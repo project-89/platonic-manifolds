@@ -21,7 +21,8 @@ import numpy as np
 # Resolve `zero_nn` whether executed inside `platonic-manifolds` or `wayfaring`
 HERE = Path(__file__).resolve().parent
 CANDIDATES = [
-    HERE.parents[1],                               # platonic-manifolds root
+    HERE.parents[1],  # platonic-manifolds root
+    HERE.parents[5] / "coherence-lattice" / "platonic-manifolds" if len(HERE.parents) > 5 else HERE,
     HERE.parents[5] / "platonic-manifolds" if len(HERE.parents) > 5 else HERE,
 ]
 for cand in CANDIDATES:
