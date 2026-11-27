@@ -1,0 +1,257 @@
+{
+  "law1_nematic_lohe_vs_sgd_infonce": {
+    "solve_time_sec": {
+      "nematic_lohe": 3.467,
+      "nystrom": 0.214,
+      "sgd_infonce_400ep": 6.606
+    },
+    "sgd_infonce_loss_trajectory": [
+      6.79501,
+      6.45934,
+      5.95841,
+      5.28328,
+      5.05916
+    ],
+    "gram_correlation_upper_tri": {
+      "lohe_vs_sgd_infonce": 0.776,
+      "nystrom_vs_sgd_infonce": 0.6438,
+      "lohe_vs_nystrom": 0.9261
+    },
+    "heldout_procrustes_cos_lohe_to_infonce": 0.7327,
+    "wang_isola_metrics_on_train_graph": {
+      "nematic_lohe_g20": {
+        "alignment_l2sq": 1.222,
+        "alignment_cos": 0.389,
+        "uniformity_log_exp": -3.72685,
+        "quadrupole_frob2": 0.013226,
+        "participation_ratio": 73.93
+      },
+      "fenichel_nystrom_t05": {
+        "alignment_l2sq": 1.44294,
+        "alignment_cos": 0.27853,
+        "uniformity_log_exp": -3.90274,
+        "quadrupole_frob2": 0.006718,
+        "participation_ratio": 146.56
+      },
+      "sgd_infonce_400ep": {
+        "alignment_l2sq": 1.02707,
+        "alignment_cos": 0.48646,
+        "uniformity_log_exp": -3.55627,
+        "quadrupole_frob2": 0.039565,
+        "participation_ratio": 25.32
+      },
+      "real_5_llms_mean_alignment_cos": 0.17936,
+      "real_5_llms_mean_uniformity": -3.70392,
+      "real_5_llms_mean_pr": 102.25
+    },
+    "heldout_5llm_procrustes_alignment": {
+      "nematic_lohe_g20": {
+        "mean_5llm_heldout_cos": 0.2882,
+        "per_llm": {
+          "llama3_8b": 0.3156,
+          "qwen25_7b": 0.2186,
+          "gemma2_9b": 0.3254,
+          "mistral_7b": 0.3249,
+          "falcon3_7b": 0.2563
+        }
+      },
+      "fenichel_nystrom_t05": {
+        "mean_5llm_heldout_cos": 0.2419,
+        "per_llm": {
+          "llama3_8b": 0.2638,
+          "qwen25_7b": 0.1851,
+          "gemma2_9b": 0.2729,
+          "mistral_7b": 0.2727,
+          "falcon3_7b": 0.2151
+        }
+      },
+      "sgd_infonce_400ep": {
+        "mean_5llm_heldout_cos": 0.3415,
+        "per_llm": {
+          "llama3_8b": 0.3791,
+          "qwen25_7b": 0.243,
+          "gemma2_9b": 0.3963,
+          "mistral_7b": 0.3939,
+          "falcon3_7b": 0.295
+        }
+      }
+    }
+  },
+  "law2_symmetry_breaking_e7b": {
+    "K_domains": 5,
+    "within_domain_coupling_fraction": 0.5985,
+    "cross_domain_coupling_fraction": 0.4015,
+    "top_12_eigenvalues_Kt": [
+      1.0,
+      0.8797,
+      0.8329,
+      0.8288,
+      0.7478,
+      0.6922,
+      0.6004,
+      0.5691,
+      0.5502,
+      0.5383,
+      0.5235,
+      0.5118
+    ],
+    "spectral_gap_lambda_K_minus_lambda_K1": 0.0556,
+    "effective_rank_D64": 47.57,
+    "symmetry_group_dimension_unsupervised": "S_5 (order 120 discrete domain permutations) x prod_k O(d_k)",
+    "theoretical_min_anchors_for_discrete_S_K_break": 5,
+    "theoretical_min_anchors_for_O_reff_gauge_break": 48,
+    "anchor_conditioning_curve": {
+      "N=6": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.0,
+        "s32_over_s1": 0.0,
+        "anchor_to_reff_ratio": 0.126
+      },
+      "N=12": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.0,
+        "s32_over_s1": 0.0,
+        "anchor_to_reff_ratio": 0.252
+      },
+      "N=16": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.2697,
+        "s32_over_s1": 0.0,
+        "anchor_to_reff_ratio": 0.336
+      },
+      "N=24": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.4698,
+        "s32_over_s1": 0.0,
+        "anchor_to_reff_ratio": 0.505
+      },
+      "N=32": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.5004,
+        "s32_over_s1": 0.0992,
+        "anchor_to_reff_ratio": 0.673
+      },
+      "N=48": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.4732,
+        "s32_over_s1": 0.2432,
+        "anchor_to_reff_ratio": 1.009
+      },
+      "N=64": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.4783,
+        "s32_over_s1": 0.2908,
+        "anchor_to_reff_ratio": 1.345
+      },
+      "N=96": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.5353,
+        "s32_over_s1": 0.3758,
+        "anchor_to_reff_ratio": 2.018
+      },
+      "N=128": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.5553,
+        "s32_over_s1": 0.4045,
+        "anchor_to_reff_ratio": 2.691
+      },
+      "N=256": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.5514,
+        "s32_over_s1": 0.4327,
+        "anchor_to_reff_ratio": 5.382
+      },
+      "N=900": {
+        "domains_anchored": 5.0,
+        "s16_over_s1": 0.612,
+        "s32_over_s1": 0.5059,
+        "anchor_to_reff_ratio": 18.92
+      }
+    }
+  },
+  "law3_cross_modal_davis_kahan_e7c": {
+    "n_train": 203,
+    "K_classes": 12,
+    "train_top12_eigenspace_mean_cos_principal_angle_to_ATC": {
+      "pure_2d_chemistry_K_mol": 0.5483,
+      "drug_name_morphology_K_name": 0.4656,
+      "random_12d_subspace": 0.2
+    },
+    "train_top12_davis_kahan_mean_sin_theta_to_ATC": {
+      "pure_2d_chemistry_K_mol": 0.7401,
+      "drug_name_morphology_K_name": 0.7804,
+      "random_12d_subspace": 0.9704
+    },
+    "mol_gram_corr_lohe_vs_sgd_infonce": 0.7521,
+    "heldout_linear_subspace_transfer": {
+      "all_test_notwin": {
+        "n": 143,
+        "n_classes_present": 12,
+        "pure_2d_mol_lohe_g10": {
+          "oos_linear_class_acc": 0.5874,
+          "oos_class_logit_cos": 0.6309
+        },
+        "drug_name_lohe_g10": {
+          "oos_linear_class_acc": 0.5804,
+          "oos_class_logit_cos": 0.6277
+        },
+        "haar_random": {
+          "oos_linear_class_acc": 0.1119,
+          "oos_class_logit_cos": -0.0487
+        },
+        "oos_residual_R2_mol_beyond_name": 0.1971
+      },
+      "listed_stem_free_v2": {
+        "n": 40,
+        "n_classes_present": 12,
+        "pure_2d_mol_lohe_g10": {
+          "oos_linear_class_acc": 0.425,
+          "oos_class_logit_cos": 0.4912
+        },
+        "drug_name_lohe_g10": {
+          "oos_linear_class_acc": 0.3,
+          "oos_class_logit_cos": 0.3819
+        },
+        "haar_random": {
+          "oos_linear_class_acc": 0.075,
+          "oos_class_logit_cos": -0.1213
+        },
+        "oos_residual_R2_mol_beyond_name": 0.1052
+      },
+      "name_knn10_wrong": {
+        "n": 58,
+        "n_classes_present": 12,
+        "pure_2d_mol_lohe_g10": {
+          "oos_linear_class_acc": 0.2931,
+          "oos_class_logit_cos": 0.4295
+        },
+        "drug_name_lohe_g10": {
+          "oos_linear_class_acc": 0.1034,
+          "oos_class_logit_cos": 0.2407
+        },
+        "haar_random": {
+          "oos_linear_class_acc": 0.069,
+          "oos_class_logit_cos": -0.0545
+        },
+        "oos_residual_R2_mol_beyond_name": 0.0834
+      },
+      "strict_novel_scaf_lt04": {
+        "n": 35,
+        "n_classes_present": 10,
+        "pure_2d_mol_lohe_g10": {
+          "oos_linear_class_acc": 0.3714,
+          "oos_class_logit_cos": 0.4795
+        },
+        "drug_name_lohe_g10": {
+          "oos_linear_class_acc": 0.4857,
+          "oos_class_logit_cos": 0.5598
+        },
+        "haar_random": {
+          "oos_linear_class_acc": 0.0857,
+          "oos_class_logit_cos": -0.0939
+        },
+        "oos_residual_R2_mol_beyond_name": 0.1155
+      }
+    }
+  }
+}

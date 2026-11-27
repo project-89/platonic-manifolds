@@ -1,0 +1,173 @@
+{
+  "world_graph_e6_v4": {
+    "n_anchors": 900,
+    "n_fresh_inserted": 1775,
+    "anchor_bath_fit_sec": 1.796,
+    "nystrom_basis_fit_sec": 0.199,
+    "anchor_drift_online": 0.0,
+    "global_basin_uniqueness_rand_vs_warm_cos": 0.999834,
+    "global_basin_uniqueness_min_cos": 0.964762,
+    "nystrom_online": {
+      "ms_per_entity": 0.0215,
+      "fresh_knn10_acc": 0.213
+    },
+    "lohe_frozen_bath_curve": {
+      "T=1": {
+        "ms_per_entity": 0.0973,
+        "cos_to_converged_fixed_point": 0.889573,
+        "mean_l2_to_fixed_point": 0.449674,
+        "fresh_knn10_acc": 0.1854
+      },
+      "T=5": {
+        "ms_per_entity": 0.231,
+        "cos_to_converged_fixed_point": 0.943826,
+        "mean_l2_to_fixed_point": 0.314156,
+        "fresh_knn10_acc": 0.1893
+      },
+      "T=10": {
+        "ms_per_entity": 0.4653,
+        "cos_to_converged_fixed_point": 0.973323,
+        "mean_l2_to_fixed_point": 0.211344,
+        "fresh_knn10_acc": 0.1915
+      },
+      "T=20": {
+        "ms_per_entity": 0.6019,
+        "cos_to_converged_fixed_point": 0.991489,
+        "mean_l2_to_fixed_point": 0.113988,
+        "fresh_knn10_acc": 0.1938
+      },
+      "T=40": {
+        "ms_per_entity": 1.3315,
+        "cos_to_converged_fixed_point": 0.998198,
+        "mean_l2_to_fixed_point": 0.047753,
+        "fresh_knn10_acc": 0.1927
+      },
+      "T=100": {
+        "ms_per_entity": 3.1761,
+        "cos_to_converged_fixed_point": 0.999912,
+        "mean_l2_to_fixed_point": 0.008002,
+        "fresh_knn10_acc": 0.1932
+      }
+    },
+    "vs_transductive_full_recompute_oracle": {
+      "n_sampled": 25,
+      "mean_cos_online_vs_recompute": 0.9977,
+      "min_cos_online_vs_recompute": 0.98574,
+      "mean_l2_online_vs_recompute": 0.0605,
+      "mean_recompute_anchor_drift": 0.037397,
+      "recompute_ms_per_entity": 979.0,
+      "speedup_T20_vs_recompute": 1626.6
+    },
+    "live_5llm_heldout_procrustes_alignment": {
+      "nystrom_closed_form": {
+        "mean_5llm_centered_cos": 0.2419,
+        "mean_5llm_top10_retrieval": 0.5933,
+        "per_llm_cos": {
+          "llama3_8b": 0.2638,
+          "qwen25_7b": 0.1851,
+          "gemma2_9b": 0.2729,
+          "mistral_7b": 0.2727,
+          "falcon3_7b": 0.2151
+        }
+      },
+      "lohe_online_T10": {
+        "mean_5llm_centered_cos": 0.3078,
+        "mean_5llm_top10_retrieval": 0.5335,
+        "per_llm_cos": {
+          "llama3_8b": 0.337,
+          "qwen25_7b": 0.2322,
+          "gemma2_9b": 0.3483,
+          "mistral_7b": 0.3472,
+          "falcon3_7b": 0.2743
+        }
+      },
+      "lohe_online_T20": {
+        "mean_5llm_centered_cos": 0.2955,
+        "mean_5llm_top10_retrieval": 0.5593,
+        "per_llm_cos": {
+          "llama3_8b": 0.3237,
+          "qwen25_7b": 0.2236,
+          "gemma2_9b": 0.3339,
+          "mistral_7b": 0.3332,
+          "falcon3_7b": 0.2629
+        }
+      },
+      "lohe_online_T200_converged": {
+        "mean_5llm_centered_cos": 0.2881,
+        "mean_5llm_top10_retrieval": 0.5701,
+        "per_llm_cos": {
+          "llama3_8b": 0.3155,
+          "qwen25_7b": 0.2186,
+          "gemma2_9b": 0.3253,
+          "mistral_7b": 0.3249,
+          "falcon3_7b": 0.2564
+        }
+      }
+    }
+  },
+  "molecular_graph_e7c": {
+    "n_anchors": 203,
+    "n_test_inserted": 143,
+    "anchor_bath_fit_sec": 0.132,
+    "rdkit_featurize_ms_per_smiles": 2.554,
+    "anchor_drift_online": 0.0,
+    "global_basin_uniqueness_rand_vs_warm_cos": 0.998993,
+    "global_basin_uniqueness_min_cos": 0.980511,
+    "nystrom_online": {
+      "ms_per_molecule_graph_settle": 0.0058,
+      "ms_per_molecule_end_to_end_from_smiles": 2.56,
+      "test_knn10_acc": 0.5944
+    },
+    "lohe_frozen_bath_curve": {
+      "T=1": {
+        "ms_per_molecule_graph_settle": 0.0302,
+        "ms_per_molecule_end_to_end_from_smiles": 2.584,
+        "cos_to_converged_fixed_point": 0.842557,
+        "test_knn10_acc": 0.5245
+      },
+      "T=5": {
+        "ms_per_molecule_graph_settle": 0.0599,
+        "ms_per_molecule_end_to_end_from_smiles": 2.614,
+        "cos_to_converged_fixed_point": 0.905116,
+        "test_knn10_acc": 0.5455
+      },
+      "T=10": {
+        "ms_per_molecule_graph_settle": 0.1038,
+        "ms_per_molecule_end_to_end_from_smiles": 2.658,
+        "cos_to_converged_fixed_point": 0.947833,
+        "test_knn10_acc": 0.5524
+      },
+      "T=20": {
+        "ms_per_molecule_graph_settle": 0.188,
+        "ms_per_molecule_end_to_end_from_smiles": 2.742,
+        "cos_to_converged_fixed_point": 0.980785,
+        "test_knn10_acc": 0.5664
+      },
+      "T=40": {
+        "ms_per_molecule_graph_settle": 0.3546,
+        "ms_per_molecule_end_to_end_from_smiles": 2.909,
+        "cos_to_converged_fixed_point": 0.995069,
+        "test_knn10_acc": 0.5664
+      },
+      "T=100": {
+        "ms_per_molecule_graph_settle": 0.8647,
+        "ms_per_molecule_end_to_end_from_smiles": 3.419,
+        "cos_to_converged_fixed_point": 0.999632,
+        "test_knn10_acc": 0.5664
+      }
+    },
+    "vs_transductive_full_recompute_oracle": {
+      "n_sampled": 25,
+      "mean_cos_online_vs_recompute": 0.9985,
+      "min_cos_online_vs_recompute": 0.99615,
+      "mean_recompute_anchor_drift": 0.062365,
+      "recompute_ms_per_molecule": 55.9
+    },
+    "zero_retrain_unseen_drug_class_cohesion": {
+      "n_classes_held_out": 12,
+      "mean_within_unseen_class_top1_cos": 0.7382,
+      "mean_to_other_11_classes_top1_cos": 0.6594,
+      "mean_1nn_finds_fellow_unseen_class_drug": 0.7088
+    }
+  }
+}
