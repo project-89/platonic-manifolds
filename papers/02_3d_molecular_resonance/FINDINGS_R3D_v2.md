@@ -5,7 +5,7 @@ date: 2026-11-28
 status: opus_audited_v2_1_revisions_applied
 author: Michael Sharpe
 prereg_sha256: 95e53d45ae52385d99eaa5297c9aadc498b16e57c6665a6ec8cb8f0dec8ef4b4
-lean4_companion_commit: c14c967ad6eb0c7acc507c027a61787e6f209f37
+lean4_companion_commit: 99783ebc09a3fb7a061a8eaafac67f85012f5063
 audit_basis: OPUS_ADVERSARIAL_AUDIT_R3D_v2_2026-11-28.md
 data_attribution: Data from the ChEMBL Database (https://chembl.gitbook.io/chembl-interface-documentation/about)
 ---
@@ -53,7 +53,7 @@ Under the frozen unified **`m = 8` Holm–Bonferroni confirmatory family** (`α 
 
 ## 2. Formal Lean 4 Companion & Exact Scope (`MolecularFieldGeometry.lean`)
 
-The abstract mathematical identities behind `R3D v2` are formally proved in Lean 4 in `Foundation/Rung2_Matter_3D/MolecularFieldGeometry.lean` (`1790` lines, `50` headline `theorem` declarations matched 1-to-1 with `50` `NodeMeta` records, **`0` `sorry` in code, `0` custom axioms**). **Branch & verification provenance (`P1-17`):** this file currently lives on unmerged feature branch `feat/r3d-v2-molecular-field-lean` @ commit `c14c967ad6eb0c7acc507c027a61787e6f209f37` (pending merge into `Foundation/main`); `lake build Foundation.Rung2_Matter_3D.MolecularFieldGeometry` (`8,494` jobs, `0` errors) and live `#print axioms` across all `50/50` headline theorems (strictly `[propext, Classical.choice, Quot.sound]`, `bad = 0`) are archived in `lean4_molecular_field_verification.txt` (SHA-256 `10759a3a9e9b5909...`), following a 3-round Claude Opus adversarial audit (`VERDICT: PASS, 0 P0, 0 P1`).
+The abstract mathematical identities behind `R3D v2` are formally proved in Lean 4 in `Foundation/Rung2_Matter_3D/MolecularFieldGeometry.lean` (`1790` lines, `50` headline `theorem` declarations matched 1-to-1 with `50` `NodeMeta` records, **`0` `sorry` in code, `0` custom axioms**). **Branch & verification provenance (`P1-17` resolved):** merged cleanly (fast-forward) onto `Foundation` **`main` @ commit `99783ebc09a3fb7a061a8eaafac67f85012f5063`** (`2,177` `GenViews`-verified nodes, `PROGRAM CHECK PASS`, `0` inferred rung mappings); `lake build Foundation` (`8,926` jobs, `0` errors) and live `#print axioms` across all `50/50` headline theorems (strictly `[propext, Classical.choice, Quot.sound]`, `bad = 0`) are archived in `lean4_molecular_field_verification.txt` (SHA-256 `10759a3a9e9b5909...`), following a 3-round Claude Opus adversarial audit (`VERDICT: PASS, 0 P0, 0 P1`).
 
 **Strict Application Boundary (`P1-12`):** Lean 4 Family 1 (`gaussianFieldOverlap_gram_posSemidef`) and Family 5 (`posSemidef_hadamard_schur`, `schur_neighborhood_sharpening`, `r3d_v2_fusion_kernel_psd`) prove **abstract** PSD closure for **fixed-pose Gaussian Gram matrices** and **PSD input kernels**. They do **NOT** certify PSD for: (a) the 4-flip-maximized `K_ROCS_*` matrices (max of kernels is non-PSD, and aromatic cosine reweighting breaks per-flip PSD; empirical `min_eig = -0.462 .. -1.000` on `1,011` drugs), or (b) zero-diagonal LOO training matrices (`min_eig = -1.0`). Empirical `1,011 × 1,011` spectra are reported verbatim in Section 3 below.
 
