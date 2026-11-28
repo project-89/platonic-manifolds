@@ -1,15 +1,20 @@
-# Paper B: From 3D Electron Clouds to Human Language (`E7c` + `R3D v0`)
+# Paper B: Do $E(3)$-Invariant 3D Electron-Density and Electrostatic Spectra Beat 2D Molecular Graphs on Novel Scaffolds? (`E7c` + `R3D v1.1`)
 
-Dedicated cross-modal chemistry & 3D molecular electron-density paper folder inside the **Platonic Manifolds** research program (`project-89/platonic-manifolds`).
+Dedicated cross-modal chemistry & 3D molecular resonance paper folder inside the **Platonic Manifolds** research program (`project-89/platonic-manifolds`).
 
-- **Paper Draft (`v0.1.0`):** `PAPER_DRAFT.md`
+- **Paper Draft (`v1.1.0`, Opus-audited, scoped to supported + negative findings):** `PAPER_DRAFT.md`
+- **Master Auto-Generated Findings Report (`R3D v1.1`, `20` distinct `5`-fold splits):** `FINDINGS_R3D_v1_1.md` (archived `v0` report retained in `FINDINGS_R3D_v0.md`)
 - **Core Zero-NN Theory Companion (Paper A):** `../zero_nn_platonic_manifold/MANUSCRIPT.md`
-- **Source Code & Frozen Results (in `wayfaring`):**
-  - `experiments/r3d_zero_nn_electron_density/r3d_physics.py`
-  - `experiments/r3d_zero_nn_electron_density/verify_r3d_gates.py` (`7/7` CI gates PASS)
-  - `experiments/r3d_zero_nn_electron_density/validate_tier_b_dft.py` (PySCF `B3LYP/def2-SVP ddCOSMO`, `r = 0.9788`)
-  - `experiments/r3d_zero_nn_electron_density/bench_r3d_vs_2d_and_language.py` (16-arm strict scaffold/Butina-0.4 benchmark)
+- **Source Code, Pre-Registration, Raw JSONs & Independent Opus Audits (in `wayfaring`):**
+  - `experiments/r3d_v1_molecular_resonance/PREREGISTRATION_R3D_v1.md` (frozen before runs, SHA-256 `bcdca9989bd96517`)
+  - `experiments/r3d_v1_molecular_resonance/protonation_engine_v1_1.py` (`73/73` in-sample panel; full-cohort OpenBabel 3.1.0 adjudication in `cache/protonation_v1_1_adjudication_155.json`)
+  - `experiments/r3d_v1_molecular_resonance/r3d_v1_1_physics.py` & `verify_r3d_v1_1_gates.py` (`9/9` CI gates PASS)
+  - `experiments/r3d_v1_molecular_resonance/compute_r3d_v1_1_cohort.py` (`N = 1,011`, `27` classes, `469` non-chaining clusters)
+  - `experiments/r3d_v1_molecular_resonance/bench_r3d_v1_1.py` (`20` genuinely distinct `5`-fold splits, unified `m = 10` Holm: `4/10` PASS — `H2a/b/c`, `H7`; `6/10` FAIL — `H1`, `H3`, `H4`, `H5`, `H6`, `H8`)
+  - `experiments/r3d_v1_molecular_resonance/validate_tier_b_v2_1_dft.py` (`36/36` converged `RI-JK B3LYP/def2-SVP(D)+ddCOSMO`, `4/5` gates PASS)
+  - `experiments/r3d_v1_molecular_resonance/eval_e7c_3d_gpu.py` (5-LLM A100 steering, `H8` FAIL / INCONCLUSIVE)
+  - `experiments/r3d_v1_molecular_resonance/OPUS_ADVERSARIAL_AUDIT_R3D_v1_2026-11-27.md` & `OPUS_ADVERSARIAL_AUDIT_R3D_v1_1_2026-11-27.md`
+  - `experiments/r3d_zero_nn_electron_density/` (archived `R3D v0` + `OPUS_ADVERSARIAL_AUDIT_R3D_v0_2026-11-27.md`)
   - `experiments/zero_nn_e7_frontier/FINDINGS_E7.md` (`E7c` live 5-LLM 2D steering, Opus-audited)
-  - `experiments/zero_nn_e7_frontier/AUDIT_LEGACY_ELECTRON_DENSITY_2026-11-27.md` (quarantined Nov 2025 legacy audit)
 
 Data attribution: Data from the ChEMBL Database (https://chembl.gitbook.io/chembl-interface-documentation/about).
