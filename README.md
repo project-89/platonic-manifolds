@@ -49,13 +49,13 @@ Optional domain extras: `pip install -e ".[chem]"` (`RDKit`, `scikit-learn`), `.
 |---|---|---|---|
 | **Paper 0 — *The Platonic Rotation*** | [`papers/00_platonic_rotation/`](papers/00_platonic_rotation/README.md) | `MEASURED` | Constructive orthogonal rotation aligns `gemini-embedding-001` ↔ `text-embedding-3-large` at **`99.3%` held-out top-1** across 10 domains (`D* ≈ 109`, 7 embedders, Platonic Centroid Score). |
 | **Paper 1 — *The Analytical Shape of Shared Representations* (Zero-NN Core)** | [`papers/01_zero_nn_platonic_manifold/`](papers/01_zero_nn_platonic_manifold/MANUSCRIPT.md) | `PROVEN (Lean 4)` + `MEASURED (Opus-Audited)` | InfoNCE 2nd-order uniformity `≡` Nematic Lohe (`|err| ≤ 2.2e-16`); universal 1-D Pareto collapse (`59.9%` Top-10 across 5 LLMs); live 5-LLM fail-closed `E6 v4` causal steering **`24.61%` vs. `2.92%`** (`p = 0.0002`); `E7b` $O(d)$ symmetry breaking (`N0` null confirmed → `16–128` anchors). |
-| **Paper 2 — *From 3D Electron Clouds to Human Language*** | [`papers/02_3d_molecular_resonance/`](papers/02_3d_molecular_resonance/PAPER_DRAFT.md) | `MEASURED (Opus-Audited E7c)` + `PRELIMINARY (R3D v0)` | Pure 2D graphs causally steer 5 live LLMs (`34.68%` vs. `2.03%`, `p ≤ 0.0002`); clean-room $E(3)$-invariant 3D `R3D v0` passes `7/7` CI gates (`~1e-15`), matches `PySCF B3LYP/def2-SVP ddCOSMO` (`r = 0.9788`), beats geometry-ablated control (`p = 0.0004` size-residualized), and lifts 2D novel-scaffold pharmacology by **`+9.3 pp`** (`p_holm = 0.0078`). |
+| **Paper 2 — *Do $E(3)$-Invariant 3D Spectra Beat 2D Graphs on Novel Scaffolds?*** | [`papers/02_3d_molecular_resonance/`](papers/02_3d_molecular_resonance/PAPER_DRAFT.md) | `MEASURED (Opus-Audited E7c + R3D v1.1)` | Pure 2D graphs steer 5 live LLMs (`E7c`: `34.68%` vs. `2.03%`, `p ≤ 0.0002`). Scaled `R3D v1.1` (`N = 1,011`, `27` classes, `469` clusters, `20` distinct `5`-fold splits, `9/9` CI gates, DFT `4/5` gates `r = 0.966–0.999`): `4/10` Holm PASS (`H2a/b/c` residualized 3D vs. 2D distance matrices `+2.5–2.8 pp`; `H7` item-level language geometry `+0.033`); **`H6` 50/50 2D+3D fusion (`0.2278` vs. `0.2392` 2D) and `H8` live 5-LLM fusion lift (`ORACLE_CLASS +3.76` nats / `53.5%` Bal Acc; `COMB` vs. best control `Δ = -0.013`, `p = 0.534`) are not supported**, while exploratory live steering shifts all `5` LLMs well above chance on novel scaffolds (`max ECFP4 = 0.3934`; `2D_only = 15.4%`, `COMB = 14.6%`, `R3D_plusQ = 13.4%` vs. `2.2%` random / `3.7%` chance). |
 
 ---
 
 ## Formal Lean 4 Verification (`project-89/Foundation`)
 
-All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0 sorry`, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`, independently audited to Unconditional PASS by Claude Opus) in **`project-89/Foundation`** (`2,092` `GenViews`-verified nodes across Modules 1–11, including `PlatonicProcrustes.lean`, `CouplingLaplacianPlatonic.lean`, and `ZeroNNFrontierTheorems.lean`).
+All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0 sorry`, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`, reviewed via Claude Opus adversarial audit to Unconditional PASS) in **`project-89/Foundation`** (`2,127` `GenViews`-verified nodes across Modules 1–11, including `PlatonicProcrustes.lean`, `CouplingLaplacianPlatonic.lean`, and `ZeroNNFrontierTheorems.lean`).
 
 ---
 
@@ -90,7 +90,7 @@ platonic-manifolds/
 | Repository | Focus | License |
 |---|---|---|
 | **`project-89/coherence-lattice`** | Thin front-door meta-repo, `PROGRAM_MAP.md`, `.gitmodules`, stewardship | `Apache-2.0` / `CC-BY-4.0` |
-| **`project-89/Foundation`** | Lean 4 formal math spine (`2,092` nodes, `0 sorry`) + `Living Mind` organisms | `Apache-2.0` / `CC-BY-4.0` / `AGPL-3.0-only` |
+| **`project-89/Foundation`** | Lean 4 formal math spine (`2,127` nodes, `0 sorry`) + `Living Mind` organisms | `Apache-2.0` / `CC-BY-4.0` / `AGPL-3.0-only` |
 | **`project-89/platonic-manifolds`** *(this repo)* | Zero-NN representation geometry, `zero_nn` library, Platonic Rotation, 2D/3D molecular resonance | `Apache-2.0` / `CC-BY-4.0` |
 | **`project-89/coherence-compression`** | Transformer & Video-DiT anatomy, `M7+M8` virtual-memory KV folding, `Gate 18` portable memory | `Apache-2.0` / `CC-BY-4.0` |
 | **`project-89/llama.cpp-fold`** | Experimental C++/Metal GGUF runtime fork (`Fold-KV`) | `MIT` |

@@ -1,0 +1,108 @@
+{
+  "version": "r3d_v1_1_gates_1.1.0",
+  "elapsed_s": 189.7,
+  "code_hashes": {
+    "r3d_v1_1_physics_sha256": "cc72770ac29de7f21d270f8abbe473a91069466dc2b95259de817515e1a856c2",
+    "r3d_v1_physics_sha256": "e383ed69995a02635b1bfbe3d4b1b0e542121d0c5ce6ac493e42f9d064d497cf",
+    "protonation_engine_v1_1_sha256": "c5e6ebd084c1ba071f78500b5506c34b303578a6846fa079485abb33fe607b0a",
+    "protonation_engine_version": "r3d_v1_1_smarts_pka_1.1.0",
+    "wk1995_table_sha256": "3443e817e4da1624d81c9f6b331e5cd114e82ec038ff959230bc2de7e87e7ecb",
+    "openbabel_version": "Open Babel 3.1.0 -- May  8 2020 -- 15:48:11"
+  },
+  "all_pass": true,
+  "gates": {
+    "T1_E3_SE3_Invariance": {
+      "pass": true,
+      "max_abs_err": {
+        "D1_log": 7.994e-15,
+        "D2": 6.661e-15,
+        "D4": 9.592e-14,
+        "D5a": 5.773e-15,
+        "D5b": 6.165e-15
+      },
+      "d3_max_rel_var": 0.000116,
+      "elapsed_s": 1.92
+    },
+    "T2_Analytic_Identities": {
+      "pass": true,
+      "err_free_H": 0.0,
+      "err_diatomic": 2.220446049250313e-16,
+      "elapsed_s": 0.0
+    },
+    "T3_Halogen_Monotonicity": {
+      "pass": true,
+      "mean_D1_log_power": [
+        -1.1176,
+        -0.96924,
+        -0.63329,
+        -0.54421
+      ],
+      "elapsed_s": 0.05
+    },
+    "T4_Protonation_73Drug": {
+      "pass": true,
+      "n_drugs": 73,
+      "n_pass_74": 73,
+      "n_pass_10": 73,
+      "n_mmff_ok": 73,
+      "fluox_d3_rel_shift": 1.0608,
+      "elapsed_s": 2.85
+    },
+    "T5_Conformer_Stability_incl_D5b": {
+      "pass": true,
+      "r_seed_42_vs_137": {
+        "D1": 0.99994,
+        "D2": 0.99981,
+        "D3": 0.99993,
+        "D4": 0.99975,
+        "D5a": 0.9999,
+        "D5b": 0.86298
+      },
+      "r_nconfs_24_vs_64": {
+        "D1": 0.99998,
+        "D2": 0.99992,
+        "D3": 0.99997,
+        "D4": 0.9997,
+        "D5a": 0.99996,
+        "D5b": 0.87319
+      },
+      "min_o3_seed": 0.99975,
+      "min_o3_24_vs_64": 0.9997,
+      "elapsed_s": 159.24
+    },
+    "T6_2D_Size_Residualizer": {
+      "pass": true,
+      "train_max_corr_MW": 0.0416,
+      "test_raw_corr": 0.9857,
+      "test_resid_corr": 0.2593,
+      "elapsed_s": 16.58
+    },
+    "T7_Bitwise_Determinism": {
+      "pass": true,
+      "max_abs_diff": 0.0,
+      "elapsed_s": 3.62
+    },
+    "T8_Production_Inductive_Isolation": {
+      "pass": true,
+      "train_diff": 0.0,
+      "unperturbed_test_diff": 0.0,
+      "elapsed_s": 0.15
+    },
+    "T9_Chirality_Real_Drugs": {
+      "pass": true,
+      "mirror_antisymmetry_err": 0.0,
+      "o3_mirror_inv_err": 4.857e-17,
+      "zero_case_norms": {
+        "benzene": 0.0,
+        "aspirin": 0.0,
+        "diphenhydramine_flex_achiral": 0.0,
+        "meso_tartaric_2R3S": 0.0,
+        "racemic_bupivacaine": 0.0
+      },
+      "levobupivacaine_pH74_d5b_norm": 0.2194,
+      "levobupivacaine_n_unassigned": 0,
+      "L_vs_D_alanine_cos": -1.0,
+      "elapsed_s": 5.29
+    }
+  }
+}
