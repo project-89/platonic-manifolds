@@ -1,0 +1,53 @@
+{
+  "version": "r3d_v2_gates_2.0.0",
+  "all_pass": true,
+  "code_hashes": {
+    "prereg_v2_sha256": "95e53d45ae52385d99eaa5297c9aadc498b16e57c6665a6ec8cb8f0dec8ef4b4",
+    "r3d_v2_physics_sha256": "39675c9411cd0733335e4f10c445b3878f50b8379196616722c69783cb6a2d45",
+    "verify_r3d_v2_gates_sha256": "11ee422bd02cd41138467735ba4eb26de3a46d4e90196ef2246ae88388a5552c"
+  },
+  "gates": {
+    "V2_T1_gaussian_product_identity": {
+      "max_err": 1.3322676295501878e-15,
+      "pass": true
+    },
+    "V2_T2_SO3_invariance_and_MPS": {
+      "max_so3_desc_err": 7.389644451905042e-13,
+      "max_so3_rocs_err": 7.771561172376096e-16,
+      "max_mps_vs_fp64_err": 4.543294799264075e-07,
+      "max_sym_err": 0.0,
+      "max_diag_err": 0.0,
+      "pass": true
+    },
+    "V2_T3_chiral_separation_vs_2pt_blindness": {
+      "rocs_shape_LL": 1.0,
+      "rocs_shape_LD": 0.8839654950786021,
+      "rocs_combo_LD": 0.8830390367126888,
+      "p2_2pt_diff_LD": 0.0,
+      "pass": true
+    },
+    "V2_T4_mercer_psd_ruzicka_schur": {
+      "min_eig_ruzicka": 0.3863429201549043,
+      "min_eig_schur_fuse": 0.5632298299356745,
+      "pass": true
+    },
+    "V2_T5_matched_3d_vs_2d_topo": {
+      "max_fold_l1": 1846.237098452391,
+      "pass": true
+    },
+    "V2_T6_bitwise_determinism": {
+      "max_diff": 0.0,
+      "pass": true
+    },
+    "V2_T7_inductive_isolation_D192": {
+      "tr_drift": 0.0,
+      "other_test_drift": 0.0,
+      "pass": true
+    },
+    "V2_T8_atom_order_1011": {
+      "n_matched": 1011,
+      "n_total": 1011,
+      "pass": true
+    }
+  }
+}

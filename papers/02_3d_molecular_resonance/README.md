@@ -1,9 +1,9 @@
-# Paper B: Do $E(3)$-Invariant 3D Electron-Density and Electrostatic Spectra Beat 2D Molecular Graphs on Novel Scaffolds? (`E7c` + `R3D v1.1`)
+# Paper B: Do $E(3)$-Invariant 3D Electron-Density and Electrostatic Spectra Beat 2D Molecular Graphs on Novel Scaffolds? (`E7c` + `R3D v1.1` + `R3D v2`)
 
 Dedicated cross-modal chemistry & 3D molecular resonance paper folder inside the **Platonic Manifolds** research program (`project-89/platonic-manifolds`).
 
-- **Paper Draft (`v1.1.2`, AI-assisted Claude Opus audited, all P1/P2 revisions applied):** `PAPER_DRAFT.md`
-- **Master Auto-Generated Findings Report (`R3D v1.1` + new live `H8 v1.1`, two-way bootstrap & Holm-26):** `FINDINGS_R3D_v1_1.md` (archived `v0` report retained in `FINDINGS_R3D_v0.md`)
+- **Paper Draft (`v2.0.0`, AI-assisted Claude Opus audited across `v0`, `v1`, `v1.1`, `H8 v1.1`, and `R3D v2`, all P0/P1/P2 revisions applied):** `PAPER_DRAFT.md`
+- **Master Auto-Generated Findings Reports:** `FINDINGS_R3D_v2.md` (`v2.1` post-Opus audit: matched 2D-topological controls, parameter-free Schur-product fusion, real `1,011 × 1,011` PSD & harmonized spectral audit, calibrated live 5-LLM steering, 50-thm Lean 4 companion) and `FINDINGS_R3D_v1_1.md` (`R3D v1.1` + `H8 v1.1`; archived `v0` report retained in `FINDINGS_R3D_v0.md`)
 - **Core Zero-NN Theory Companion (Paper A):** `../zero_nn_platonic_manifold/MANUSCRIPT.md`
 - **Source Code, Pre-Registration, Raw JSONs & AI-Assisted Opus Audits (in `wayfaring`):**
   - `experiments/r3d_v1_molecular_resonance/PREREGISTRATION_R3D_v1.md` (frozen before runs, SHA-256 `bcdca9989bd96517`)
