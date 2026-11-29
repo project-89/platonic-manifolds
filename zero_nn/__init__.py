@@ -10,11 +10,13 @@ Pure NumPy/SciPy implementation of:
 
 Formal proofs verified in Lean 4 (`0 sorry`): project-89/Foundation
 (PlatonicProcrustes.lean, CouplingLaplacianPlatonic.lean, ZeroNNFrontierTheorems.lean,
-MolecularFieldGeometry.lean, DarbouxEnsembleGeometry.lean, SpectralLoheNystromDuality.lean).
+MolecularFieldGeometry.lean, DarbouxEnsembleGeometry.lean, SpectralLoheNystromDuality.lean,
+CausalBurgShermanMorrison.lean).
 """
 
 from .burg_resolvent import (
     FrozenBurgBath,
+    adiabatic_burg_step,
     insert_online_burg_lohe,
     solve_burg_logdet_lohe,
     solve_directed_bipartite_product_sphere,
@@ -22,7 +24,12 @@ from .burg_resolvent import (
     solve_tikhonov_resolvent,
     water_filling_diagnostics,
 )
-from .causal_nematic import causal_nematic_lohe_rollout, causal_prefix_nematic_force
+from .causal_nematic import (
+    causal_nematic_lohe_rollout,
+    causal_prefix_nematic_force,
+    causal_sherman_morrison_resolvent_force,
+    causal_sherman_morrison_rollout,
+)
 from .nematic_lohe import (
     build_sym_knn_coupling,
     participation_ratio,
@@ -50,7 +57,7 @@ from .procrustes import (
     pairwise_rsa_spearman,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "__version__",
@@ -65,6 +72,7 @@ __all__ = [
     "FrozenBurgBath",
     "solve_burg_logdet_lohe",
     "insert_online_burg_lohe",
+    "adiabatic_burg_step",
     "solve_tikhonov_resolvent",
     "solve_tikhonov_heat_kernel",
     "solve_directed_bipartite_product_sphere",
@@ -75,6 +83,8 @@ __all__ = [
     "insert_online_frozen_bath",
     "causal_prefix_nematic_force",
     "causal_nematic_lohe_rollout",
+    "causal_sherman_morrison_resolvent_force",
+    "causal_sherman_morrison_rollout",
     "ProcrustesChart",
     "fit_rigid_procrustes",
     "fit_csls_icp",

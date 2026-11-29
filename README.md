@@ -31,6 +31,7 @@ from zero_nn import (
     build_sym_knn_coupling,
     solve_nematic_lohe,
     solve_burg_logdet_lohe,
+    adiabatic_burg_step,
     insert_online_burg_lohe,
     solve_tikhonov_resolvent,
     solve_tikhonov_heat_kernel,
@@ -40,6 +41,8 @@ from zero_nn import (
     insert_online_nystrom,
     insert_online_frozen_bath,
     causal_prefix_nematic_force,
+    causal_sherman_morrison_resolvent_force,
+    causal_sherman_morrison_rollout,
     fit_rigid_procrustes,
     verify_infonce_nematic_identity,
 )
@@ -61,9 +64,10 @@ Optional domain extras: `pip install -e ".[chem]"` (`RDKit`, `scikit-learn`), `.
 
 ## Formal Lean 4 Verification (`project-89/Foundation`)
 
-All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0 sorry`, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`) in **`project-89/Foundation`** (`2,256` `GenViews`-verified nodes on `main @ 796c3cd51`, including `PlatonicProcrustes.lean`, `CouplingLaplacianPlatonic.lean`, `ZeroNNFrontierTheorems.lean`, `SpectralLoheNystromDuality.lean` (`38` thms, Fable 5.2 2-round PASS: water-filling Fiedler transition, Nematic Lohe ≡ Diffusion Nyström at $\gamma_{\text{Nys}}=\mathrm{Tr}(K_+)$, Von Neumann Heat Kernel & Burg Log-Det Resolvent full-rank cures, Jordan–Wielandt directed product sphere), `MolecularFieldGeometry.lean` (`50` thms), and `DarbouxEnsembleGeometry.lean` (`41` thms)).
+All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0 sorry`, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`) in **`project-89/Foundation`** (`2,256` `GenViews`-verified nodes on `main @ 796c3cd51`, expanding to **`2,275` nodes** on verified branch `feat/causal-burg-sherman-morrison-lean @ 548c8e680`, including `PlatonicProcrustes.lean`, `CouplingLaplacianPlatonic.lean`, `ZeroNNFrontierTheorems.lean`, `SpectralLoheNystromDuality.lean` (`38` thms, Fable 5.2 2-round PASS: water-filling Fiedler transition, Nematic Lohe ≡ Diffusion Nyström at $\gamma_{\text{Nys}}=\mathrm{Tr}(K_+)$, Von Neumann Heat Kernel & Burg Log-Det Resolvent full-rank cures, Jordan–Wielandt directed product sphere), `CausalBurgShermanMorrison.lean` (`19` thms, `1 .rooted` + `18 .mathematics`, 3-round Fable 5.2 PASS `0 P0 / 0 P1`: $O(D^2)$ Sherman–Morrison rank-1 precision & Matrix Determinant Lemma information-gain telescoping, Resolvent ≡ Huber-Nematic tangent duality, sign-flip chart instability vs. adiabatic retraction stability, and `SU(2)` spine bridge), `MolecularFieldGeometry.lean` (`50` thms), and `DarbouxEnsembleGeometry.lean` (`41` thms)).
 
 - **Exploratory `R3D v3.2` Spectral Duality Validation (`results/FINDINGS_SPECTRAL_LOHE_NYSTROM_DUALITY.md`):** On `20 × 5` strict novel-scaffold folds across both Cohort B (`N=597`, `28` targets) and Cohort A Tier 1 (`N=1,011`, `27` ATC-2 classes), scale-invariant zero-eigendecomposition **Burg Log-Det Lohe** (`solve_burg_logdet_lohe`, `PR = 188.9 / 188.4`, `0.00e+00` inductive drift) lifts fixed-$\gamma=10$ Lohe by **`+9.93 pp` (`45.86%`)** on Cohort B and **`+7.95 pp` (`33.99%`)** on Cohort A (`p_holm42 = 0.0042` on both), matching its exact closed-form Graph Laplacian Resolvent optimum (`45.87%` B / `33.41%` A) to `0.01 pp` on Cohort B and beating Diffusion Nyström $t=0.5$ (`+2.84 pp` B / `+2.29 pp` A; `tikh_resolvent` `+2.86 pp` `p_holm42 = 0.0042` on Cohort B).
+- **Exploratory Spectral-Oscillator Dynamics Suite (`results/FINDINGS_OVERNIGHT_SPECTRAL_DYNAMICS_2026-11-29.md`, `zero_nn v0.3.0`, Fable 5.2 R2 Empirical `0 P0 / 0 P1` + R3 Lean `PASS`):** Across 5 real 7B–9B LLMs (`val_241 → test_388`), all 5 full-rank analytical families form a narrow Pareto plateau (`66.5%–68.6%` test Top-10; `nematic_lohe_auto_g=45.4` `68.6%` vs `nystrom_t=0.5` `68.2%`, `p=0.529`; $S^{127} \times S^{127}$ product sphere `68.5%`). Under streaming `30% → 100%` vocabulary updates behind a frozen Procrustes chart $R_0$ (`5` seeds, object-cluster Holm-9), **zero-drift fresh query insertion into a frozen $t=0$ bath** accounts for virtually the entire gain (`ctrl_frozen_res_t0_fresh_rows = 57.24%`, `+7.55 pp` vs stale `49.68%`, `p_holm9 ≤ 0.0009`, zero `eigh` / zero ODE; frozen-bath Burg/Nematic `57.86% / 57.77%`), while moving Burg anchors behind frozen $R_0$ carries a `-0.95 pp` cost (`p_holm9 = 0.0336`) and sign-canonicalized fresh `eigh` collapses (`2.22%`). For causal sequence anti-collapse, $O(T D^2)$ Sherman–Morrison satisfies exact FP64/FP32 invariants (`0.0e+00` Gate 0 causality) and recovers quadratic nematic accuracy in the large-ridge Huber limit (`39.6% → 80.6%` vs `81.8%` at `m=48`), while being `~1.3–1.4×` slower than fair running-sum `causal_prefix_nematic_force` (making running-sum nematic preferred unless online $P_t$ and information gains $\log(1 + z_t^\top P_{t-1} z_t)$ are required).
 
 ---
 
@@ -71,7 +75,7 @@ All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0
 
 ```text
 platonic-manifolds/
-├── zero_nn/                  # Core NumPy/SciPy library v0.2.0 (nematic_lohe, burg_resolvent, nystrom, causal_nematic, procrustes)
+├── zero_nn/                  # Core NumPy/SciPy library v0.3.0 (nematic_lohe, burg_resolvent, nystrom, causal_nematic, procrustes)
 ├── domains/                  # Plug-in zero-NN physical domain encoders
 │   └── chemistry_3d_r3d/     # R3D v0: exact Waasmaier-Kirfel Debye + pH 7.4 Lebedev ESP + PySCF DFT check
 ├── papers/

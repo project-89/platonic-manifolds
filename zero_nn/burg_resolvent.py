@@ -47,11 +47,24 @@ class FrozenBurgBath:
     gamma_mean: float
 
 
-def water_filling_diagnostics(Kt_tt: np.ndarray, gamma: float = 10.0) -> Dict[str, float]:
+def _canonicalize_eigenvector_signs(U: np.ndarray) -> np.ndarray:
+    """Fix deterministic sign per column: largest-magnitude entry is strictly positive."""
+    idx = np.argmax(np.abs(U), axis=0)
+    signs = np.sign(U[idx, np.arange(U.shape[1])])
+    signs = np.where(signs == 0.0, 1.0, signs)
+    return U * signs[None, :]
+
+
+def water_filling_diagnostics(
+    Kt_tt: np.ndarray,
+    gamma: float = 10.0,
+    dim: Optional[int] = None,
+) -> Dict[str, float]:
     """
     Compute exact analytical spectral water-filling diagnostics for symmetric coupling Kt_tt:
-      - `fiedler_gap`: lambda_1 - lambda_2 (= gamma_crit(2), rank-1 consensus threshold)
-      - `gamma_nys`: Tr(K_+) over non-trivial positive spectrum (exact Nyström t=1/2 match)
+      - `fiedler_gap`: lambda_1 - lambda_2 (= gamma_crit(1), rank-1 consensus threshold)
+      - `gamma_nys`: Tr(K_+) over all positive non-trivial eigenvalues (or top-`dim` when `dim` given
+        in `gamma_nys_top_dim`; exact Nyström t=1/2 trace match on the spectrahedron)
       - `wf_tau`: water-filling Lagrange threshold tau(gamma)
       - `wf_rank`: exact active rank k*(gamma)
       - `wf_pr`: exact predicted participation ratio of the spectrahedron minimizer
@@ -61,12 +74,16 @@ def water_filling_diagnostics(Kt_tt: np.ndarray, gamma: float = 10.0) -> Dict[st
     fiedler_gap = float(ev[0] - ev[1]) if len(ev) >= 2 else 0.0
     # Drop stationary mode only when top eigenvalue is ~1 and matrix has >= 3 modes
     lam = ev[1:] if (len(ev) >= 3 and ev[0] > 0.999) else ev
-    gamma_nys = float(np.sum(lam[lam > 0.0]))
+    pos_lam = lam[lam > 0.0]
+    gamma_nys = float(np.sum(pos_lam))
+    gamma_nys_top = float(np.sum(pos_lam[: int(dim)])) if dim is not None else gamma_nys
 
     if len(lam) == 0 or gamma <= 0.0:
         return {
             "fiedler_gap": fiedler_gap,
             "gamma_nys": gamma_nys,
+            "gamma_nys_top_dim": gamma_nys_top,
+            "n_pos_eigs": float(len(pos_lam)),
             "wf_tau": float(ev[0]) if len(ev) else 0.0,
             "wf_rank": 1,
             "wf_pr": 1.0,
@@ -87,6 +104,8 @@ def water_filling_diagnostics(Kt_tt: np.ndarray, gamma: float = 10.0) -> Dict[st
     return {
         "fiedler_gap": fiedler_gap,
         "gamma_nys": gamma_nys,
+        "gamma_nys_top_dim": gamma_nys_top,
+        "n_pos_eigs": float(len(pos_lam)),
         "wf_tau": tau,
         "wf_rank": int(k_star),
         "wf_pr": wf_pr,
@@ -111,8 +130,11 @@ def solve_burg_logdet_lohe(
       E(Z) = -(1/2N) Tr(K Z Z^T) - (alpha / 2D) log det(C + eps I_D) + (gamma_mean / 2) ||z_bar||^2
     where C = (1/N) Z^T Z and eps = eps_scale / dim.
 
-    Its exact spectrahedron minimizer is the Graph Laplacian Resolvent (tau I - K)^{-1},
-    strictly full-rank for all alpha > 0 with an infinite logarithmic barrier against collapse.
+    In the unregularized spectrahedron relaxation (eps = 0, D = N), the exact minimizer
+    is the strictly full-rank Graph Laplacian Resolvent (tau I - K)^{-1} for all alpha > 0.
+    With finite ridge eps = eps_scale / dim > 0 (required for well-conditioning when D < N),
+    the log-det barrier is finite, so sufficiently small alpha (e.g., alpha <= 0.5) can still
+    collapse to low effective rank; moderate alpha (e.g., alpha in [1.0, 3.0]) preserves high PR.
     Inductive query rows in Kt_at settle deterministically from `row_l2_normalize(Kt_at @ Z_anc)`,
     guaranteeing exact 0.0 anchor drift and exact 0.0 inter-query transductive drift.
     """
@@ -217,6 +239,68 @@ def insert_online_burg_lohe(
     return z[0] if single else z
 
 
+def adiabatic_burg_step(
+    bath_prev: FrozenBurgBath,
+    Kt_tt: np.ndarray,
+    Kt_at: Optional[np.ndarray] = None,
+    steps: int = 15,
+    query_steps: int = 40,
+    dt: float = 0.20,
+    tol: float = 1e-4,
+) -> Tuple[np.ndarray, FrozenBurgBath, Dict[str, float]]:
+    """
+    Warm-started adiabatic Burg Log-Det Lohe tracking step for an evolving
+    world coupling graph K(t) (dK/dt != 0).
+
+    Continues the local Burg ODE smoothly from `bath_prev.Z_anc` without
+    recomputing eigendecompositions (avoiding discontinuous eigenspace jumps
+    observed in recomputed `eigh`), returning the updated bath and step-to-step
+    frame cosine. Note: when a downstream Procrustes interface R_0 is held
+    frozen to t=0 anchors and t=0 anchors are already rich, zero-drift online
+    insertion into the frozen t=0 bath (`insert_online_burg_lohe`) can
+    outperform anchor tracking by avoiding drift relative to R_0.
+    """
+    Kt_tt = np.asarray(Kt_tt, dtype=np.float64)
+    Z_prev = bath_prev.Z_anc
+    n_tr, dim = Z_prev.shape
+    Z = Z_prev.copy()
+    eps = bath_prev.eps
+    alpha = bath_prev.alpha
+    gamma_mean = bath_prev.gamma_mean
+    I_D = np.eye(dim, dtype=np.float64)
+
+    for _ in range(int(steps)):
+        C = (Z.T @ Z) / float(n_tr)
+        C_inv = np.linalg.inv(C + eps * I_D)
+        m = Z.mean(axis=0, keepdims=True)
+        G = (Kt_tt @ Z) + (alpha / float(dim)) * (Z @ C_inv) - gamma_mean * m
+        V = _tangent_project(Z, G)
+        vmax = float(np.linalg.norm(V, axis=1).max())
+        step = min(float(dt), 0.5 / max(vmax, 1e-12))
+        Z = row_l2_normalize(Z + step * V)
+
+    C_anc = (Z.T @ Z) / float(n_tr)
+    C_inv = np.linalg.inv(C_anc + eps * I_D)
+    m_anc = Z.mean(axis=0, keepdims=True)
+    new_bath = FrozenBurgBath(
+        Z_anc=Z.copy(),
+        C_inv=C_inv,
+        m_anc=m_anc,
+        alpha=alpha,
+        eps=eps,
+        gamma_mean=gamma_mean,
+    )
+    frame_cos = float(np.mean(np.sum(Z * Z_prev, axis=1)))
+    info = {
+        "frame_cos": frame_cos,
+        "train_pr": participation_ratio(Z),
+    }
+    if Kt_at is None:
+        return Z, new_bath, info
+    Z_all = insert_online_burg_lohe(Kt_at, new_bath, steps=query_steps, dt=dt, tol=tol)
+    return Z_all, new_bath, info
+
+
 def solve_tikhonov_resolvent(
     Kt_tt: np.ndarray,
     Kt_at: Optional[np.ndarray] = None,
@@ -240,11 +324,12 @@ def solve_tikhonov_resolvent(
     if start == 1 and evals[0] <= 0.999:
         start = 0
     lam = evals[start : start + d_eff]
-    U = evecs[:, start : start + d_eff]
-
+    U = _canonicalize_eigenvector_signs(evecs[:, start : start + d_eff])
+    # Restrict out-of-sample operator weight to nonnegative spectrum so negative eigenvalues do not mix signs
+    pos_mask = lam > 0.0
     tau = float(lam[0]) + float(delta)
-    w_in = 1.0 / np.sqrt(np.maximum(tau - lam, 1e-6))
-    w_op = w_in / (np.maximum(lam, 0.0) + float(eta))
+    w_in = np.where(pos_mask, 1.0 / np.sqrt(np.maximum(tau - lam, 1e-6)), 0.0)
+    w_op = np.where(pos_mask, w_in / (np.maximum(lam, 0.0) + float(eta)), 0.0)
     Z_tr = row_l2_normalize(U * w_in[None, :])
     P_op = U * w_op[None, :]
     bath = NystromBath(Z_anc=Z_tr, P_op=P_op, eigvals=lam)
@@ -265,7 +350,7 @@ def solve_tikhonov_heat_kernel(
     Closed-form floor-free Graph Heat Kernel manifold on S^{dim-1}
     (exact spectral optimum of Von Neumann Entropic Lohe):
       G* propto exp(beta K)
-      P_op = U diag( exp(0.5 * beta * lambda) / (max(lambda, 0) + eta) )
+      P_op = U diag( exp(0.5 * beta * lambda) / (max(lambda, 0) + eta) )  on lambda > 0
     """
     Kt_sym = 0.5 * (np.asarray(Kt_tt, dtype=np.float64) + np.asarray(Kt_tt, dtype=np.float64).T)
     n_tr = Kt_sym.shape[0]
@@ -277,10 +362,10 @@ def solve_tikhonov_heat_kernel(
     if start == 1 and evals[0] <= 0.999:
         start = 0
     lam = evals[start : start + d_eff]
-    U = evecs[:, start : start + d_eff]
-
-    w_in = np.exp(0.5 * float(beta) * lam)
-    w_op = w_in / (np.maximum(lam, 0.0) + float(eta))
+    U = _canonicalize_eigenvector_signs(evecs[:, start : start + d_eff])
+    pos_mask = lam > 0.0
+    w_in = np.where(pos_mask, np.exp(0.5 * float(beta) * lam), 0.0)
+    w_op = np.where(pos_mask, w_in / (np.maximum(lam, 0.0) + float(eta)), 0.0)
     Z_tr = row_l2_normalize(U * w_in[None, :])
     P_op = U * w_op[None, :]
     bath = NystromBath(Z_anc=Z_tr, P_op=P_op, eigvals=lam)

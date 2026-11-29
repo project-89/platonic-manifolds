@@ -9,9 +9,12 @@ from scipy.spatial.transform import Rotation
 from zero_nn import (
     FrozenBurgBath,
     FrozenLoheBath,
+    adiabatic_burg_step,
     build_sym_knn_coupling,
     causal_nematic_lohe_rollout,
     causal_prefix_nematic_force,
+    causal_sherman_morrison_resolvent_force,
+    causal_sherman_morrison_rollout,
     cluster_paired_test,
     fit_rigid_procrustes,
     grassmann_principal_cosines,
@@ -192,6 +195,78 @@ def test_directed_bipartite_product_sphere_unit_norm_and_harmonic_pr_bound():
     # Exact Lean 4 harmonic-mean PR lower bound: 2 / (1/PR_L + 1/PR_R) <= PR(E)
     assert info["pr_product_sphere"] >= info["pr_harmonic_lower_bound"] - 1e-12
     assert info["pr_asymmetry_gain"] > 0.0
+
+
+def test_sherman_morrison_causal_det_lemma_and_zero_future_leakage():
+    rng = np.random.default_rng(20261129)
+    T, D = 32, 16
+    eps_0 = 2.5
+    Z64 = row_l2_normalize(rng.standard_normal((T, D)))
+    _, gains = causal_sherman_morrison_resolvent_force(Z64, gamma_eff=6.0, eps_0=eps_0, mode="huber")
+
+    # Exact Matrix Determinant Lemma telescoping law: sum log(1 + q_t) == logdet(S_T) - D log(eps_0)
+    S_T = eps_0 * np.eye(D) + Z64.T @ Z64
+    _, ld_S = np.linalg.slogdet(S_T)
+    assert abs((ld_S - D * np.log(eps_0)) - float(np.sum(gains))) < 1e-12
+    assert float(np.min(gains)) >= 0.0
+
+    # FP32 Sherman-Morrison numerical accuracy check (P2-12)
+    Z32 = Z64.astype(np.float32)
+    P32 = np.eye(D, dtype=np.float32) / np.float32(eps_0)
+    S32 = np.eye(D, dtype=np.float32) * np.float32(eps_0)
+    for t in range(T):
+        zt = Z32[t]
+        u = P32 @ zt
+        q = np.float32(np.dot(zt, u))
+        S32 = S32 + np.outer(zt, zt)
+        P32 = P32 - np.outer(u, u) / (np.float32(1.0) + q)
+    assert float(np.linalg.norm(S32 @ P32 - np.eye(D, dtype=np.float32), ord="fro")) < 1e-3
+
+    # Exact spherical tangent equivalence: proj_T(+eps_0 (G+eps_0 I)^{-1} z) == -proj_T(G (G+eps_0 I)^{-1} z)
+    G = Z64[:16].T @ Z64[:16]
+    z = Z64[16]
+    M_inv = np.linalg.inv(G + eps_0 * np.eye(D))
+    v_res = eps_0 * (M_inv @ z)
+    v_res -= np.dot(v_res, z) * z
+    v_hub = (G @ M_inv) @ z
+    v_hub -= np.dot(v_hub, z) * z
+    assert float(np.linalg.norm(v_res + v_hub)) < 1e-14
+
+    # Bitwise Gate 0 strict causality across FP64 and FP32 for both huber & burg modes
+    A = np.tril(np.ones((T, T)))
+    A = A / A.sum(axis=1, keepdims=True)
+    for dtype in (np.float64, np.float32):
+        Z1 = row_l2_normalize(rng.standard_normal((T, D))).astype(dtype)
+        Z2 = Z1.copy()
+        Z2[16:] = row_l2_normalize(rng.standard_normal((T - 16, D))).astype(dtype)
+        for mode in ("huber", "burg"):
+            out1, _ = causal_sherman_morrison_rollout(Z1, A, gamma_eff=4.0, eps_0=10.0, steps=8, mode=mode)
+            out2, _ = causal_sherman_morrison_rollout(Z2, A, gamma_eff=4.0, eps_0=10.0, steps=8, mode=mode)
+            assert float(np.max(np.abs(out1[:16] - out2[:16]))) == 0.0
+
+
+def test_adiabatic_burg_step_gauge_continuity_and_zero_inter_query_drift():
+    K_at0 = _synthetic_cluster_kernel(n_tr=80, n_te=20, seed=7)
+    K_at1 = 0.85 * K_at0 + 0.15 * _synthetic_cluster_kernel(n_tr=80, n_te=20, seed=19)
+    Kt_tt0, Kt_at0 = build_sym_knn_coupling(K_at0, n_train=80, knn_k=15)
+    Kt_tt1, Kt_at1 = build_sym_knn_coupling(K_at1, n_train=80, knn_k=15)
+
+    _, bath0, _ = solve_burg_logdet_lohe(Kt_tt0, Kt_at0, dim=24, alpha=1.5, seed=42)
+    Z1, bath1, info1 = adiabatic_burg_step(bath0, Kt_tt1, Kt_at1, steps=20, query_steps=40)
+    assert info1["frame_cos"] > 0.90, f"Adiabatic frame continuity too low: {info1}"
+    assert info1["train_pr"] > 12.0
+
+    # Compare intrinsic CKA against fresh closed-form Resolvent on K_1
+    Z1_res, _ = solve_tikhonov_resolvent(Kt_tt1, Kt_at1, dim=24, delta=0.5, eta=0.05)
+    assert linear_cka(bath1.Z_anc, Z1_res[:80]) > 0.88
+
+    # Bit-for-bit zero inter-query drift on updated bath
+    Kt_pert = Kt_at1[80:].copy()
+    Kt_pert[0] = np.roll(Kt_pert[0], 5) * 0.5
+    zq_ref = insert_online_burg_lohe(Kt_at1[80:], bath1, steps=40)
+    zq_pert = insert_online_burg_lohe(Kt_pert, bath1, steps=40)
+    assert float(np.max(np.abs(zq_ref - Z1[80:]))) == 0.0
+    assert float(np.max(np.abs(zq_ref[1:] - zq_pert[1:]))) == 0.0
 
 
 def test_public_repo_zero_local_path_leaks():
