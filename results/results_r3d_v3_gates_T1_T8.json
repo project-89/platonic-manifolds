@@ -1,0 +1,65 @@
+{
+  "version": "r3d_v3_gates_3.0.0",
+  "all_pass": true,
+  "code_hashes": {
+    "prereg_v3_sha256": "c095e1c28eed31685ec0c4f14e1dd021ce00ccab1b89cb7d8b1990267bfe56f4",
+    "r3d_v3_physics_sha256": "8ca54216d2817d60a13f172081339d1ce047a9dade1a3d565aa733d6e6e7d8af",
+    "verify_r3d_v3_gates_sha256": "3a1c90175e9bd21e1f6d6bae3d94206504635827dbf592606dffb59a90c3826d"
+  },
+  "gates": {
+    "V3_T1_darboux_SO3_SE3_O3_flip": {
+      "max_orth_err": 1.2490009027033011e-15,
+      "max_det_err": 4.440892098500626e-16,
+      "max_se3_loc_err": 9.769962616701378e-15,
+      "max_o3_xy_err": 1.1546319456101628e-14,
+      "max_o3_z_flip_err": 1.199040866595169e-14,
+      "pass": true
+    },
+    "V3_T2_darboux_raw_sym_SE3_MPS": {
+      "raw_sym_rel_err": 4.355229558939551e-15,
+      "raw_diag_err": 0.0,
+      "max_so3_desc_err": 8.526512829121202e-14,
+      "max_so3_darboux_rel_err": 3.3306690738754696e-16,
+      "max_mps_vs_fp64_err": 4.422062593878451e-08,
+      "pass": true
+    },
+    "V3_T3_chiral_separation_darboux_and_4pt": {
+      "darboux_psd_LL": 1.0,
+      "darboux_psd_LD": 0.777424640453222,
+      "p3d_4pt_chiral_norm": 18.175309,
+      "p3d_4pt_chiral_cos_LD": -1.0,
+      "p2_2pt_diff_LD": 0.0,
+      "pass": true
+    },
+    "V3_T4_probe_mercer_psd": {
+      "min_eig_darboux_psd": 0.3064926883389863,
+      "min_eig_p3d_ens_ruzicka": 0.2260984856868637,
+      "min_eig_pure_schur": 0.4658196647274294,
+      "pass": true
+    },
+    "V3_T5_matched_type_dist_and_boltzmann": {
+      "max_type_count_diff": 0,
+      "max_abs_d3D_minus_dtopo_A": 9.850633,
+      "max_boltzmann_weight_sum_err": 1.1102230246251565e-16,
+      "max_ensemble_flex_l1": 81.3572,
+      "pass": true
+    },
+    "V3_T6_determinism_desc_and_mps": {
+      "max_desc_diff": 0.0,
+      "max_mps_darboux_diff": 0.0,
+      "pass": true
+    },
+    "V3_T7_harmonized_diag0_inductive_isolation_D192": {
+      "tr_drift": 0.0,
+      "other_test_drift": 0.0,
+      "pass": true
+    },
+    "V3_T8_element_whitelist_all_cohorts": {
+      "cohort_a_checked": 1011,
+      "cohort_b_checked": 597,
+      "cohort_a_violations": 0,
+      "cohort_b_violations": 0,
+      "pass": true
+    }
+  }
+}

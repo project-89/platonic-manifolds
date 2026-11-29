@@ -1,9 +1,9 @@
-# Paper B: Do $E(3)$-Invariant 3D Electron-Density and Electrostatic Spectra Beat 2D Molecular Graphs on Novel Scaffolds? (`E7c` + `R3D v1.1` + `R3D v2`)
+# Paper B: Do $E(3)$-Invariant 3D Electron-Density and Electrostatic Spectra Beat 2D Molecular Graphs on Novel Scaffolds? (`E7c` + `R3D v1.1` + `R3D v2` + `R3D v3`)
 
 Dedicated cross-modal chemistry & 3D molecular resonance paper folder inside the **Platonic Manifolds** research program (`project-89/platonic-manifolds`).
 
-- **Paper Draft (`v2.0.0`, AI-assisted Claude Opus audited across `v0`, `v1`, `v1.1`, `H8 v1.1`, and `R3D v2`, all P0/P1/P2 revisions applied):** `PAPER_DRAFT.md`
-- **Master Auto-Generated Findings Reports:** `FINDINGS_R3D_v2.md` (`v2.1` post-Opus audit: matched 2D-topological controls, parameter-free Schur-product fusion, real `1,011 × 1,011` PSD & harmonized spectral audit, calibrated live 5-LLM steering, 50-thm Lean 4 companion) and `FINDINGS_R3D_v1_1.md` (`R3D v1.1` + `H8 v1.1`; archived `v0` report retained in `FINDINGS_R3D_v0.md`)
+- **Paper Draft (`v3.0.0`, AI-assisted Claude Opus 5.5 & Claude Fable 5.2 audited across `v0`, `v1`, `v1.1`, `H8 v1.1`, `R3D v2`, and `R3D v3`):** `PAPER_DRAFT.md`
+- **Master Auto-Generated Findings Reports:** `FINDINGS_R3D_v3.md` (`v3.1.1` post-Fable-5.2 Round-2 audit: Darboux-frame 3D molecular fields, Boltzmann ensembles, expanded `N = 597` ChEMBL `SINGLE PROTEIN` bioisostere cohort, PSD–localization trade-off, Nyström vs. rank-saturated Lohe convergence proof, 41-thm Lean 4 companion `DarbouxEnsembleGeometry.lean`), `FINDINGS_R3D_v2.md` (`v2.1` post-Opus/Fable audit: matched 2D-topological controls, parameter-free Schur fusion, calibrated live 5-LLM steering, 50-thm Lean 4 companion `MolecularFieldGeometry.lean`), and `FINDINGS_R3D_v1_1.md` (`R3D v1.1` + `H8 v1.1`; archived `v0` report retained in `FINDINGS_R3D_v0.md`)
 - **Core Zero-NN Theory Companion (Paper A):** `../zero_nn_platonic_manifold/MANUSCRIPT.md`
 - **Source Code, Pre-Registration, Raw JSONs & AI-Assisted Opus Audits (in `wayfaring`):**
   - `experiments/r3d_v1_molecular_resonance/PREREGISTRATION_R3D_v1.md` (frozen before runs, SHA-256 `bcdca9989bd96517`)

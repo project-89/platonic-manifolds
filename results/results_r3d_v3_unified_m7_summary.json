@@ -1,0 +1,361 @@
+{
+  "version": "r3d_v3_unified_m7_3.1.1_post_fable_r2",
+  "data_attribution": "Data from the ChEMBL Database (https://chembl.gitbook.io/chembl-interface-documentation/about)",
+  "gates_all_pass": true,
+  "deposited_psd_prereg_m1e9_cohort_a_pass": true,
+  "deposited_psd_prereg_m1e9_cohort_b_pass": true,
+  "deposited_psd_strict_counts": {
+    "cohort_a": "11/11",
+    "cohort_b": "11/11"
+  },
+  "train_fold_psd_prereg_m1e9_cohort_a_pass": true,
+  "train_fold_psd_prereg_m1e9_cohort_b_pass": true,
+  "in_memory_mps_fp32_cohort_b_prereg_m1e9_pass": false,
+  "all_hashes_match": true,
+  "hash_checks": {
+    "prereg_matches_gates": true,
+    "prereg_matches_prov": true,
+    "prereg_matches_bench": true,
+    "physics_matches_gates": true,
+    "physics_matches_prov": true,
+    "physics_matches_bench": true,
+    "physics_matches_post_audit": true,
+    "post_audit_script_matches_json": true,
+    "cohort_a_npz_matches_prov": true,
+    "cohort_b_npz_matches_prov": true,
+    "cohort_a_npz_matches_bench": true,
+    "cohort_b_npz_matches_bench": true,
+    "cohort_a_npz_matches_post_audit": true,
+    "cohort_b_npz_matches_post_audit": true,
+    "bench_script_matches_bench": true,
+    "lean_file_matches_verification_log": true
+  },
+  "disk_hashes": {
+    "PREREGISTRATION_R3D_v3.md": "c095e1c28eed31685ec0c4f14e1dd021ce00ccab1b89cb7d8b1990267bfe56f4",
+    "r3d_v3_physics.py": "8ca54216d2817d60a13f172081339d1ce047a9dade1a3d565aa733d6e6e7d8af",
+    "verify_r3d_v3_gates.py": "3a1c90175e9bd21e1f6d6bae3d94206504635827dbf592606dffb59a90c3826d",
+    "compute_r3d_v3_cohorts.py": "ee223098afb7a295564177247c325b72e2bdb50190b57503604881ef38a497d8",
+    "bench_r3d_v3.py": "cf4d083c87e0800457d4ce769b0f9c0180f0733236ca9d3d54541f32d82d2155",
+    "build_r3d_v3_bioisostere_cohort.py": "25fc3f7b041e93dceb1b448eaae1190e49c4e33519439dd1a48c5cf9df92777f",
+    "audit_r3d_v3_post_fable.py": "426cf9aded20daf53e29efdcd2b600add5aeb1de10a8f80bf862790266b5a157",
+    "results_r3d_v3_gates_T1_T8.json": "a81a894fda498ec6b64977020071212f412b64dde6d0c0b67ec190183f9768e3",
+    "r3d_v3_provenance.json": "6344e3b6603d5b2ba7a46b96f5f7fd507c1794dad11d5bd97b119d193998d0c4",
+    "results_r3d_v3_benchmark.json": "0eadf0b5ece4cdd07ba93359af5f90f72fcd69681a9f49fc7b2bf5bf3cfcc36e",
+    "results_r3d_v3_post_fable_audit.json": "6b43fab8161f49a681be32fee751cc16039fce7ea87af5c08044f9fe14f70f14",
+    "r3d_v3_cohort_a.npz": "900efde1c301e90f7a5e1c9418aa4b575d4bddfc67ea1859d7cc8a40cad7ca87",
+    "r3d_v3_cohort_b.npz": "94066011a59c690bcd58b8d31e0a136c0810ad007d8728007cf4dd0eab8e37d8",
+    "lean4_darboux_ensemble_verification.txt": "f1e926f0463f2a68e79d608a817c08242478ef7d899588cfc2f8a8384433ffc0",
+    "Foundation/Rung2_Matter_3D/DarbouxEnsembleGeometry.lean": "ec6a009c017732b7d72f587bd0f8aa4723aa39856324c4b5923e05f099bd5eb3"
+  },
+  "lean4_status": {
+    "verification_log_present": true,
+    "lean_file_present_in_foundation_repo": true,
+    "foundation_main_commit": "749cb4487870f09810276d1be56cda79b13adae8",
+    "commit_match_wt_and_main": true,
+    "lean_file_sha256_matches_log": true,
+    "build_jobs": 8927,
+    "total_lean_nodes": 2218,
+    "program_check_pass": true,
+    "public_headline_theorems": 41,
+    "axiom_verified_theorems": 41,
+    "all_axioms_strictly_standard_and_zero_sorry": true,
+    "log_sha256": "f1e926f0463f2a68e79d608a817c08242478ef7d899588cfc2f8a8384433ffc0",
+    "lean_file_sha256": "ec6a009c017732b7d72f587bd0f8aa4723aa39856324c4b5923e05f099bd5eb3"
+  },
+  "confirmatory_n_pass": 2,
+  "confirmatory_m": 7,
+  "confirmatory_holm7": {
+    "V3_H1_darboux_max_gt_rocs_v2_atc2": {
+      "cohort": "cohort_a_tier1_atc2",
+      "mean_a": 0.1874,
+      "mean_b": 0.14674,
+      "diff": 0.04066,
+      "ci95": [
+        0.01866,
+        0.06477
+      ],
+      "p_one_sided_signflip": 0.0002,
+      "n_perm_ge": 1,
+      "n_perm": 10000,
+      "arm_a": "K_Darboux_Field_Max_rawknn",
+      "arm_b": "K_ROCS_Combo_v2_rawknn",
+      "p_holm7": 0.0012,
+      "pass": true
+    },
+    "V3_H2_p3d_ens_gt_p3d_v2_single_atc2": {
+      "cohort": "cohort_a_tier1_atc2",
+      "mean_a": 0.19883,
+      "mean_b": 0.19911,
+      "diff": -0.00028,
+      "ci95": [
+        -0.00991,
+        0.00982
+      ],
+      "p_one_sided_signflip": 0.522448,
+      "n_perm_ge": 5224,
+      "n_perm": 10000,
+      "arm_a": "P3D_3D_ens_matched_rawknn",
+      "arm_b": "P3D_3D_v2_matched_rawknn",
+      "p_holm7": 1.0,
+      "pass": false
+    },
+    "V3_H3_p3d_ens_gt_best_2d_topo_cohort_b": {
+      "cohort": "cohort_b_single_protein",
+      "best_comparator_selected": "P3D_2D_topo_cal_rawknn",
+      "mean_a": 0.22289,
+      "mean_b": 0.22485,
+      "diff": -0.00196,
+      "ci95": [
+        -0.02169,
+        0.01727
+      ],
+      "p_one_sided_signflip": 0.592041,
+      "n_perm_ge": 5920,
+      "n_perm": 10000,
+      "arm_a": "P3D_3D_ens_matched_rawknn",
+      "arm_b": "P3D_2D_topo_cal_rawknn",
+      "p_holm7": 1.0,
+      "pass": false
+    },
+    "V3_H4_r3d_v3_full_gt_r3d_v2_full_atc2": {
+      "cohort": "cohort_a_tier1_atc2",
+      "mean_a": 0.24322,
+      "mean_b": 0.24018,
+      "diff": 0.00303,
+      "ci95": [
+        -0.01461,
+        0.02068
+      ],
+      "p_one_sided_signflip": 0.361664,
+      "n_perm_ge": 3616,
+      "n_perm": 10000,
+      "arm_a": "R3D_v3_full_rawknn",
+      "arm_b": "R3D_v2_full_rawknn",
+      "p_holm7": 1.0,
+      "pass": false
+    },
+    "V3_H5_pure_schur_v3_gt_2d_e7c_cohort_b": {
+      "cohort": "cohort_b_single_protein",
+      "mean_a": 0.43048,
+      "mean_b": 0.40603,
+      "diff": 0.02444,
+      "ci95": [
+        -0.0086,
+        0.05614
+      ],
+      "p_one_sided_signflip": 0.066693,
+      "n_perm_ge": 666,
+      "n_perm": 10000,
+      "arm_a": "FUSE_PURE_SCHUR_2D_x_R3D_v3_full",
+      "arm_b": "2D_E7c_rawknn",
+      "p_holm7": 0.333465,
+      "pass": false
+    },
+    "V3_H6_pure_schur_v3_gt_best_placebo_cohort_b": {
+      "cohort": "cohort_b_single_protein",
+      "best_comparator_selected": "FUSE_PURE_SCHUR_2D_x_SIZE_CHARGE",
+      "mean_a": 0.43048,
+      "mean_b": 0.41231,
+      "diff": 0.01816,
+      "ci95": [
+        -0.02318,
+        0.05982
+      ],
+      "p_one_sided_signflip": 0.19638,
+      "n_perm_ge": 1963,
+      "n_perm": 10000,
+      "arm_a": "FUSE_PURE_SCHUR_2D_x_R3D_v3_full",
+      "arm_b": "FUSE_PURE_SCHUR_2D_x_SIZE_CHARGE",
+      "p_holm7": 0.78552,
+      "pass": false
+    },
+    "V3_H7_nystrom_D192_gt_lohe_D192_diag0_cohort_b": {
+      "cohort": "cohort_b_single_protein",
+      "mean_a": 0.43017,
+      "mean_b": 0.35939,
+      "diff": 0.07078,
+      "ci95": [
+        0.04389,
+        0.10086
+      ],
+      "p_one_sided_signflip": 0.0001,
+      "n_perm_ge": 0,
+      "n_perm": 10000,
+      "arm_a": "FUSE_PURE_SCHUR_2D_x_R3D_v3_full_nys_D192_diag0",
+      "arm_b": "FUSE_PURE_SCHUR_2D_x_R3D_v3_full_lohe_D192_diag0",
+      "p_holm7": 0.0007,
+      "pass": true
+    }
+  },
+  "exploratory_m": 32,
+  "exploratory_n_sig": 8,
+  "tier_cluster_n_eff": {
+    "cohort_a_tier1_atc2": {
+      "n_clusters": 469,
+      "n_eff": 60.48,
+      "max_cluster_weight": 0.07229,
+      "top5_sum_weight": 0.23135
+    },
+    "cohort_a_tier2_atc3": {
+      "n_clusters": 367,
+      "n_eff": 53.5,
+      "max_cluster_weight": 0.08027,
+      "top5_sum_weight": 0.24349
+    },
+    "cohort_a_tier3_target": {
+      "n_clusters": 117,
+      "n_eff": 34.71,
+      "max_cluster_weight": 0.08039,
+      "top5_sum_weight": 0.27831
+    },
+    "cohort_b_single_protein": {
+      "n_clusters": 287,
+      "n_eff": 72.05,
+      "max_cluster_weight": 0.08549,
+      "top5_sum_weight": 0.19034
+    }
+  },
+  "post_fable_key_findings": {
+    "p1_3_cohort_a_darboux_max_vs_inertial_only_v3": {
+      "mean_a": 0.1874,
+      "mean_b": 0.17394,
+      "diff": 0.01347,
+      "ci95": [
+        -0.00531,
+        0.03472
+      ],
+      "p_one_sided_signflip": 0.080192,
+      "n_perm_ge": 801,
+      "n_perm": 10000
+    },
+    "p1_3_cohort_a_darboux_psd_vs_inertial_only_psd_v3": {
+      "mean_a": 0.17234,
+      "mean_b": 0.18224,
+      "diff": -0.0099,
+      "ci95": [
+        -0.04143,
+        0.02075
+      ],
+      "p_one_sided_signflip": 0.729127,
+      "n_perm_ge": 7291,
+      "n_perm": 10000
+    },
+    "p1_3_cohort_a_inertial_only_v3_vs_rocs_v2": {
+      "mean_a": 0.17394,
+      "mean_b": 0.14674,
+      "diff": 0.0272,
+      "ci95": [
+        0.00707,
+        0.04798
+      ],
+      "p_one_sided_signflip": 0.006399,
+      "n_perm_ge": 63,
+      "n_perm": 10000
+    },
+    "p1_3_cohort_b_darboux_max_vs_inertial_only_v3": {
+      "mean_a": 0.2685,
+      "mean_b": 0.24051,
+      "diff": 0.02799,
+      "ci95": [
+        0.00417,
+        0.05121
+      ],
+      "p_one_sided_signflip": 0.012099,
+      "n_perm_ge": 120,
+      "n_perm": 10000
+    },
+    "p1_3_cohort_b_darboux_psd_vs_inertial_only_psd_v3": {
+      "mean_a": 0.16529,
+      "mean_b": 0.2179,
+      "diff": -0.05261,
+      "ci95": [
+        -0.09949,
+        -0.00969
+      ],
+      "p_one_sided_signflip": 0.993801,
+      "n_perm_ge": 9938,
+      "n_perm": 10000
+    },
+    "p1_4_strict_PSD_nys_fl05_vs_lohe_350": {
+      "mean_a": 0.41806,
+      "mean_b": 0.34679,
+      "diff": 0.07126,
+      "ci95": [
+        0.04414,
+        0.10225
+      ],
+      "p_one_sided_signflip": 0.0001,
+      "n_perm_ge": 0,
+      "n_perm": 10000
+    },
+    "p1_4_strict_PSD_nys_fl01_vs_lohe_350": {
+      "mean_a": 0.4261,
+      "mean_b": 0.34679,
+      "diff": 0.0793,
+      "ci95": [
+        0.04979,
+        0.1122
+      ],
+      "p_one_sided_signflip": 0.0001,
+      "n_perm_ge": 0,
+      "n_perm": 10000
+    },
+    "p1_4_full_nys_fl001_vs_lohe_350": {
+      "mean_a": 0.43928,
+      "mean_b": 0.35939,
+      "diff": 0.07989,
+      "ci95": [
+        0.05146,
+        0.11099
+      ],
+      "p_one_sided_signflip": 0.0001,
+      "n_perm_ge": 0,
+      "n_perm": 10000
+    },
+    "p1_5_lohe_1000_vs_350_full": {
+      "n_repeats": 5,
+      "bal_acc_mean_r0_4": 0.35649,
+      "matched_lohe_350_mean_r0_4": 0.35742,
+      "delta_1000_minus_350_r0_4": -0.00093
+    },
+    "p1_5_lohe_1000_vs_350_strict_PSD": {
+      "n_repeats": 5,
+      "bal_acc_mean_r0_4": 0.33952,
+      "matched_lohe_350_mean_r0_4": 0.34069,
+      "delta_1000_minus_350_r0_4": -0.00117
+    },
+    "p1_6_v3_t9_atom_permutation": {
+      "n_tested": 20,
+      "max_p3d_ens_diff": 264.6855240874933,
+      "max_p3d_flex_diff": 8.526512829121202e-14,
+      "max_4pt_chiral_diff": 1.4210854715202004e-14,
+      "max_darboux_psd_self_err": 3.3306690738754696e-16,
+      "max_darboux_max_self_err": 4.440892098500626e-16,
+      "n_molecules_with_frame_count_diff": 0,
+      "exact_perm_invariant_1e11": false,
+      "worst_molecule": {
+        "idx": 0,
+        "name": "Carbenoxolone",
+        "n_atoms": 89,
+        "n_frames_orig": 60,
+        "n_frames_perm": 60,
+        "d_ens": 264.6855240874933,
+        "d_4pt": 8.881784197001252e-15,
+        "d_darb_psd": 0.0,
+        "d_darb_max": 2.220446049250313e-16
+      }
+    },
+    "p1_6_nf_gt28_counts": {
+      "cohort_a": {
+        "n_gt28": 69,
+        "pct_gt28": 6.8,
+        "max_nf": 41
+      },
+      "cohort_b": {
+        "n_gt28": 72,
+        "pct_gt28": 12.1,
+        "max_nf": 43
+      }
+    }
+  }
+}
