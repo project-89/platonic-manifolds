@@ -7,6 +7,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from zero_nn import (
+    FrozenBurgBath,
     FrozenLoheBath,
     build_sym_knn_coupling,
     causal_nematic_lohe_rollout,
@@ -15,14 +16,20 @@ from zero_nn import (
     fit_rigid_procrustes,
     grassmann_principal_cosines,
     holm_adjust,
+    insert_online_burg_lohe,
     insert_online_frozen_bath,
     insert_online_nystrom,
     linear_cka,
     participation_ratio,
     row_l2_normalize,
+    solve_burg_logdet_lohe,
+    solve_directed_bipartite_product_sphere,
     solve_nematic_lohe,
     solve_nystrom,
+    solve_tikhonov_heat_kernel,
+    solve_tikhonov_resolvent,
     verify_infonce_nematic_identity,
+    water_filling_diagnostics,
 )
 
 
@@ -121,6 +128,70 @@ def test_rigid_procrustes_exact_rotation_recovery_and_stats():
     cl = np.arange(40) // 2
     res = cluster_paired_test(a, b, cl, n_boot=500, seed=1)
     assert res["delta"] == 1.0 and res["p_one_sided"] < 0.01
+
+
+def test_spectral_waterfilling_and_fiedler_phase_transition():
+    # Exact K_2 witness from Lean 4 `witness_K2_waterfilling_phase_transition`:
+    # Adjacency K = [[0, 1], [1, 0]], eigenvalues [1, -1], Fiedler gap mu_F = 2.
+    K2 = np.array([[0.0, 1.0], [1.0, 0.0]])
+    wf_below = water_filling_diagnostics(K2, gamma=1.5)
+    wf_crit = water_filling_diagnostics(K2, gamma=2.0)
+    wf_above = water_filling_diagnostics(K2, gamma=4.0)
+    assert abs(wf_below["fiedler_gap"] - 2.0) < 1e-12
+    assert wf_below["wf_rank"] == 1 and wf_below["wf_pr"] == 1.0
+    assert wf_crit["wf_rank"] == 1 and wf_crit["wf_pr"] == 1.0
+    assert wf_above["wf_rank"] == 2 and wf_above["wf_pr"] > 1.0
+
+    # Alternating 4-cycle C_4(2, 1) witness (`witness_C4_alternating_higher_modes`):
+    # Eigenvalues [3, 1, -1, -3], mu_F = 2, gamma_crit(2) = 6, at gamma = 4 active rank = 2, PR = 8/5.
+    C4 = np.array(
+        [[0.0, 2.0, 0.0, 1.0], [2.0, 0.0, 1.0, 0.0], [0.0, 1.0, 0.0, 2.0], [1.0, 0.0, 2.0, 0.0]]
+    )
+    wf_c4 = water_filling_diagnostics(C4, gamma=4.0)
+    assert abs(wf_c4["fiedler_gap"] - 2.0) < 1e-12
+    assert wf_c4["wf_rank"] == 2
+    assert abs(wf_c4["wf_pr"] - 1.6) < 1e-12
+
+
+def test_burg_logdet_lohe_and_tikhonov_resolvent_full_rank_zero_drift():
+    K_at = _synthetic_cluster_kernel(n_tr=80, n_te=20)
+    Kt_tt, Kt_at = build_sym_knn_coupling(K_at, n_train=80, knn_k=15)
+
+    Z_burg, bath_b, info_b = solve_burg_logdet_lohe(Kt_tt, Kt_at, dim=24, alpha=3.0, seed=42)
+    assert isinstance(bath_b, FrozenBurgBath)
+    assert info_b["energy_delta"] < 0.0, f"Burg Lohe energy did not decrease: {info_b}"
+    assert info_b["train_pr"] > 15.0, f"Burg Lohe failed to preserve high PR: {info_b}"
+
+    # Bit-for-bit zero anchor drift AND bit-for-bit zero inter-query drift!
+    anc_before = bath_b.Z_anc.copy()
+    Kt_te_pert = Kt_at[80:].copy()
+    Kt_te_pert[0] = np.roll(Kt_te_pert[0], 5) * 0.5
+    Z_q_ref = insert_online_burg_lohe(Kt_at[80:], bath_b)
+    Z_q_pert = insert_online_burg_lohe(Kt_te_pert, bath_b)
+    assert np.max(np.abs(bath_b.Z_anc - anc_before)) == 0.0
+    assert np.max(np.abs(Z_q_ref - Z_burg[80:])) == 0.0
+    assert np.max(np.abs(Z_q_ref[1:] - Z_q_pert[1:])) == 0.0
+    assert np.max(np.abs(Z_q_ref[0] - Z_q_pert[0])) > 1e-3
+
+    # Closed-form Tikhonov Resolvent & Heat Kernel zero anchor drift
+    for fn in (solve_tikhonov_resolvent, solve_tikhonov_heat_kernel):
+        Z_s, bath_s = fn(Kt_tt, Kt_at, dim=24)
+        anc_s = bath_s.Z_anc.copy()
+        z_online = insert_online_nystrom(Kt_at[80:], bath_s)
+        assert np.max(np.abs(bath_s.Z_anc - anc_s)) == 0.0
+        assert np.max(np.abs(z_online - Z_s[80:])) < 1e-14
+
+
+def test_directed_bipartite_product_sphere_unit_norm_and_harmonic_pr_bound():
+    rng = np.random.default_rng(2026)
+    M = rng.standard_normal((40, 40)) + 2.0 * np.roll(np.eye(40), 1, axis=1)
+    E, info = solve_directed_bipartite_product_sphere(M, dim=24, power=0.5)
+    assert E.shape == (40, 24)
+    norms = np.linalg.norm(E, axis=1)
+    assert np.max(np.abs(norms - 1.0)) < 1e-14
+    # Exact Lean 4 harmonic-mean PR lower bound: 2 / (1/PR_L + 1/PR_R) <= PR(E)
+    assert info["pr_product_sphere"] >= info["pr_harmonic_lower_bound"] - 1e-12
+    assert info["pr_asymmetry_gain"] > 0.0
 
 
 def test_public_repo_zero_local_path_leaks():

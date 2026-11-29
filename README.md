@@ -30,6 +30,12 @@ Designed to be imported cleanly by sibling repos (`project-89/lohecore`, `projec
 from zero_nn import (
     build_sym_knn_coupling,
     solve_nematic_lohe,
+    solve_burg_logdet_lohe,
+    insert_online_burg_lohe,
+    solve_tikhonov_resolvent,
+    solve_tikhonov_heat_kernel,
+    solve_directed_bipartite_product_sphere,
+    water_filling_diagnostics,
     solve_nystrom,
     insert_online_nystrom,
     insert_online_frozen_bath,
@@ -55,7 +61,9 @@ Optional domain extras: `pip install -e ".[chem]"` (`RDKit`, `scikit-learn`), `.
 
 ## Formal Lean 4 Verification (`project-89/Foundation`)
 
-All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0 sorry`, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`) in **`project-89/Foundation`** (`2,218` `GenViews`-verified nodes across Modules 1–11 + `Rung2_Matter_3D/MolecularFieldGeometry.lean` (`50` thms) + `Rung2_Matter_3D/DarbouxEnsembleGeometry.lean` (`41` thms), including `PlatonicProcrustes.lean`, `CouplingLaplacianPlatonic.lean`, `ZeroNNFrontierTheorems.lean`, `MolecularFieldGeometry.lean`, and `DarbouxEnsembleGeometry.lean`).
+All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0 sorry`, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`) in **`project-89/Foundation`** (`2,256` `GenViews`-verified nodes on `main @ 796c3cd51`, including `PlatonicProcrustes.lean`, `CouplingLaplacianPlatonic.lean`, `ZeroNNFrontierTheorems.lean`, `SpectralLoheNystromDuality.lean` (`38` thms, Fable 5.2 2-round PASS: water-filling Fiedler transition, Nematic Lohe ≡ Diffusion Nyström at $\gamma_{\text{Nys}}=\mathrm{Tr}(K_+)$, Von Neumann Heat Kernel & Burg Log-Det Resolvent full-rank cures, Jordan–Wielandt directed product sphere), `MolecularFieldGeometry.lean` (`50` thms), and `DarbouxEnsembleGeometry.lean` (`41` thms)).
+
+- **Exploratory `R3D v3.2` Spectral Duality Validation (`results/FINDINGS_SPECTRAL_LOHE_NYSTROM_DUALITY.md`):** On `20 × 5` strict novel-scaffold folds across both Cohort B (`N=597`, `28` targets) and Cohort A Tier 1 (`N=1,011`, `27` ATC-2 classes), scale-invariant zero-eigendecomposition **Burg Log-Det Lohe** (`solve_burg_logdet_lohe`, `PR = 188.9 / 188.4`, `0.00e+00` inductive drift) lifts fixed-$\gamma=10$ Lohe by **`+9.93 pp` (`45.86%`)** on Cohort B and **`+7.95 pp` (`33.99%`)** on Cohort A (`p_holm42 = 0.0042` on both), matching its exact closed-form Graph Laplacian Resolvent optimum (`45.87%` B / `33.41%` A) to `0.01 pp` on Cohort B and beating Diffusion Nyström $t=0.5$ (`+2.84 pp` B / `+2.29 pp` A; `tikh_resolvent` `+2.86 pp` `p_holm42 = 0.0042` on Cohort B).
 
 ---
 
@@ -63,7 +71,7 @@ All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0
 
 ```text
 platonic-manifolds/
-├── zero_nn/                  # Core NumPy/SciPy library (nematic_lohe, nystrom, causal_nematic, procrustes)
+├── zero_nn/                  # Core NumPy/SciPy library v0.2.0 (nematic_lohe, burg_resolvent, nystrom, causal_nematic, procrustes)
 ├── domains/                  # Plug-in zero-NN physical domain encoders
 │   └── chemistry_3d_r3d/     # R3D v0: exact Waasmaier-Kirfel Debye + pH 7.4 Lebedev ESP + PySCF DFT check
 ├── papers/
@@ -90,7 +98,7 @@ platonic-manifolds/
 | Repository | Focus | License |
 |---|---|---|
 | **`project-89/coherence-lattice`** | Thin front-door meta-repo, `PROGRAM_MAP.md`, `.gitmodules`, stewardship | `Apache-2.0` / `CC-BY-4.0` |
-| **`project-89/Foundation`** | Lean 4 formal math spine (`2,218` nodes, `0 sorry`) + `Living Mind` organisms | `Apache-2.0` / `CC-BY-4.0` / `AGPL-3.0-only` |
+| **`project-89/Foundation`** | Lean 4 formal math spine (`2,256` nodes, `0 sorry`) + `Living Mind` organisms | `Apache-2.0` / `CC-BY-4.0` / `AGPL-3.0-only` |
 | **`project-89/platonic-manifolds`** *(this repo)* | Zero-NN representation geometry, `zero_nn` library, Platonic Rotation, 2D/3D molecular resonance | `Apache-2.0` / `CC-BY-4.0` |
 | **`project-89/coherence-compression`** | Transformer & Video-DiT anatomy, `M7+M8` virtual-memory KV folding, `Gate 18` portable memory | `Apache-2.0` / `CC-BY-4.0` |
 | **`project-89/llama.cpp-fold`** | Experimental C++/Metal GGUF runtime fork (`Fold-KV`) | `MIT` |

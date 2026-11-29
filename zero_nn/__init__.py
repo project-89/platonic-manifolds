@@ -9,9 +9,19 @@ Pure NumPy/SciPy implementation of:
   - Rigid orthogonal Procrustes alignment, CSLS-ICP symmetry breaking & cluster Holm stats
 
 Formal proofs verified in Lean 4 (`0 sorry`): project-89/Foundation
-(PlatonicProcrustes.lean, CouplingLaplacianPlatonic.lean, ZeroNNFrontierTheorems.lean).
+(PlatonicProcrustes.lean, CouplingLaplacianPlatonic.lean, ZeroNNFrontierTheorems.lean,
+MolecularFieldGeometry.lean, DarbouxEnsembleGeometry.lean, SpectralLoheNystromDuality.lean).
 """
 
+from .burg_resolvent import (
+    FrozenBurgBath,
+    insert_online_burg_lohe,
+    solve_burg_logdet_lohe,
+    solve_directed_bipartite_product_sphere,
+    solve_tikhonov_heat_kernel,
+    solve_tikhonov_resolvent,
+    water_filling_diagnostics,
+)
 from .causal_nematic import causal_nematic_lohe_rollout, causal_prefix_nematic_force
 from .nematic_lohe import (
     build_sym_knn_coupling,
@@ -40,7 +50,7 @@ from .procrustes import (
     pairwise_rsa_spearman,
 )
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "__version__",
@@ -51,6 +61,13 @@ __all__ = [
     "verify_infonce_nematic_identity",
     "participation_ratio",
     "wang_isola_uniformity",
+    "water_filling_diagnostics",
+    "FrozenBurgBath",
+    "solve_burg_logdet_lohe",
+    "insert_online_burg_lohe",
+    "solve_tikhonov_resolvent",
+    "solve_tikhonov_heat_kernel",
+    "solve_directed_bipartite_product_sphere",
     "solve_nystrom",
     "NystromBath",
     "FrozenLoheBath",
