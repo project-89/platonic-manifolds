@@ -1,0 +1,38 @@
+--- experiments/r3d_v2_pharmacophore_field/eval_e7c_3d_v2_gpu_pre_gemma_eager_patch.py	2026-11-28 12:45:56
++++ experiments/r3d_v2_pharmacophore_field/eval_e7c_3d_v2_gpu.py	2026-11-28 11:40:36
+@@ -388,7 +388,7 @@
+         "cuda_version": torch.version.cuda,
+         "gpu_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
+         "gpu_vram_gb": round(torch.cuda.get_device_properties(0).total_memory / (1024 ** 3), 2) if torch.cuda.is_available() else 0.0,
+-        "attn_implementation": "sdpa",
++        "attn_implementation_policy": "eager for gemma2_9b (logit soft-capping), sdpa for llama3/qwen25/mistral/falcon3",
+     }
+     print("[Environment]", json.dumps(env_info), flush=True)
+ 
+@@ -477,15 +477,16 @@
+         cls_tok_lists = tokenize_class_suffixes_joint(tok, prompts[:5], all_p_ids[:5], classes)
+         atc3_tok_lists = tokenize_class_suffixes_joint(tok, mech_prompts[:5], all_m_ids[:5], atc3_names)
+ 
++        attn_impl = "eager" if m_key == "gemma2_9b" else "sdpa"
+         model = AutoModelForCausalLM.from_pretrained(
+-            repo_id, dtype=torch.bfloat16, device_map="auto", attn_implementation="sdpa"
++            repo_id, dtype=torch.bfloat16, device_map="auto", attn_implementation=attn_impl
+         ).eval()
+ 
+         model_rev = resolve_hf_commit_sha(repo_id, model)
+         tok_vocab_sha = hashlib.sha256(
+             json.dumps(sorted(tok.get_vocab().items()), ensure_ascii=False).encode("utf-8")
+         ).hexdigest()
+-        print(f"  [Provenance] commit={model_rev} | vocab={tok_vocab_sha[:16]} | non_penult={n_not_penult}", flush=True)
++        print(f"  [Provenance] commit={model_rev} | attn={attn_impl} | vocab={tok_vocab_sha[:16]} | non_penult={n_not_penult}", flush=True)
+ 
+         H_all = extract_subject_last_token_hidden(model, all_p_ids, all_s_idx, layer_idx=layer_idx, batch_size=32)
+         H_tr = H_all[tr_idx]
+@@ -515,6 +516,7 @@
+         m_res: Dict[str, Any] = {
+             "repo_id": repo_id,
+             "layer": layer_idx,
++            "attn_implementation": attn_impl,
+             "commit_hash": model_rev,
+             "tokenizer_full_vocab_sha256": tok_vocab_sha,
+             "eval_script_sha256": eval_sha,
