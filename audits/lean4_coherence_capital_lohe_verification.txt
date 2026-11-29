@@ -1,0 +1,42 @@
+=== Foundation main & worktree commit equality ===
+coherence-lattice/foundation main HEAD: f24a8f7b4f43c22c64933f64702226c7d0ef510b
+wt-manifold-unification-lean HEAD:      f24a8f7b4f43c22c64933f64702226c7d0ef510b
+COMMIT_MATCH: True
+Module commit: f4d2b2b4f (parent: eecd7b8bb, 2,412-node unified Foundation main incl. Module 22 FoldCoreVirtualMemoryLaws)
+Views commit:  f24a8f7b4f43c22c64933f64702226c7d0ef510b
+420a37df251494419f334ee33452e8b5d8b7f0d558e3904b7e05e7ddfb7e4f6c  Foundation/Rung0_Substrate/CoherenceCapitalPlatonicLohe.lean
+
+=== lake build Foundation && lake build gen_views && lake exe gen_views ===
+gen_views OK — 2431 nodes; all `proven` nodes ⊆ allowlist, no sorry; rung-clean (no cross-rung leaks); root flags checked.
+
+=== build_formal_declaration_map.py --check ===
+FORMAL DECLARATION MAP CURRENT: 2431 declarations; 2380 proven + 0 assumed claim-orphaned; 0 inferred rung mappings
+
+=== ./foundationctl check (exact commit f24a8f7b4f43c22c64933f64702226c7d0ef510b) ===
+PROGRAM CHECK PASS: 31 claims, 21 packets, 2542 events, 18 organs, 2431 Lean nodes
+
+=== Independent Claude Fable 5.2 (--effort xhigh) 2-Round Adversarial Audit ===
+Round 1 (e3ff9d7d...): FAIL (0 P0, 5 P1, 11 P2)
+Round 2 (420a37df...): PASS (0 P0, 0 P1, 6 P2; 0 violations across all 2,431 rows)
+
+=== #print axioms on all 19 CoherenceCapitalPlatonicLohe theorems (exact merged 2,431-node HEAD) ===
+Public headline theorems found: 19 (2 .rooted + 17 .mathematics; 0 sorry; 0 forbidden tokens)
+'Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_both_required_and_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_scale_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_sitewise_directional_deriv_eq_selfTuning_nematic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_stationary_iff_selfTuning_nematic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_nystrom_selfTuning_fixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_fiedler_instability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_Burg_log_eq_neg_burgEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.gradientFlow_energyReserve_capital_ascent_and_legal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.su2_lohe_capital_ascent_rate_and_spine_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_quat_ascent_eq_su2Flow_add_nematic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.discrete_capital_ascent_certified_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.shermanMorrison_infoGain_step_thermodynamic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.shermanMorrison_cumulative_thermodynamic_capital_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.rank1_collapse_coherent_bond_and_npd_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.sphere_spawn_consensus_is_global_argmin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.sphere_differentiation_separates_collided_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.witness_coherenceCapital_PR_fin2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.witness_sphere_spawn_and_differentiation_fin2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Foundation.Rung0.CoherenceCapitalLohe.witness_thermodynamic_shermanMorrison_ledger_fin2' depends on axioms: [propext, Classical.choice, Quot.sound]

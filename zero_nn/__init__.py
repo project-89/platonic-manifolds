@@ -30,6 +30,26 @@ from .causal_nematic import (
     causal_sherman_morrison_resolvent_force,
     causal_sherman_morrison_rollout,
 )
+from .coherence_capital import (
+    CoherenceCapitalBath,
+    CoherenceCapitalBurgBath,
+    coherence_capital_log_gradient,
+    coherence_capital_value,
+    insert_online_coherence_capital,
+    insert_online_coherence_capital_burg,
+    solve_coherence_capital_burg,
+    solve_coherence_capital_lohe,
+)
+from .living_manifold import (
+    BatchIngestResult,
+    IngestRecord,
+    LivingPlatonicManifold,
+    RatioMarginResult,
+    SubsetSelectionResult,
+    ratio_margin_score,
+    scale_invariant_sep_ratio,
+    select_max_surprise_subset,
+)
 from .nematic_lohe import (
     build_sym_knn_coupling,
     participation_ratio,
@@ -57,7 +77,7 @@ from .procrustes import (
     pairwise_rsa_spearman,
 )
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "__version__",
@@ -85,6 +105,22 @@ __all__ = [
     "causal_nematic_lohe_rollout",
     "causal_sherman_morrison_resolvent_force",
     "causal_sherman_morrison_rollout",
+    "CoherenceCapitalBath",
+    "CoherenceCapitalBurgBath",
+    "coherence_capital_value",
+    "coherence_capital_log_gradient",
+    "solve_coherence_capital_lohe",
+    "insert_online_coherence_capital",
+    "solve_coherence_capital_burg",
+    "insert_online_coherence_capital_burg",
+    "LivingPlatonicManifold",
+    "IngestRecord",
+    "BatchIngestResult",
+    "SubsetSelectionResult",
+    "RatioMarginResult",
+    "select_max_surprise_subset",
+    "ratio_margin_score",
+    "scale_invariant_sep_ratio",
     "ProcrustesChart",
     "fit_rigid_procrustes",
     "fit_csls_icp",

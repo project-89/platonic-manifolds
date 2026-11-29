@@ -1,25 +1,26 @@
-=== Foundation branch commit & sha256 verification ===
-Branch: feat/causal-burg-sherman-morrison-lean (branched from Foundation main @ 796c3cd517ba968554064bdcf20a3f2dcb90f5d3)
-Module commit: ac9b8d54dd6ef0e41cdaae92f2312860a8d2e2b8
-Views commit:  548c8e6801a9d764fa8bb0ca50c109cbae055763
-(Note: fetched into coherence-lattice/foundation object store; working tree merge deferred because an independent sibling local_unified/hourglass merge was in progress in coherence-lattice/foundation.)
+=== Foundation main & worktree commit equality ===
+coherence-lattice/foundation main HEAD: 1a48860a995ecaf53180735c619439e4dac2a50b
+wt-manifold-unification-lean HEAD:      1a48860a995ecaf53180735c619439e4dac2a50b
+COMMIT_MATCH: True
+Module commit: 307a84a17 (parent: 11d395545, 2,388-node unified Foundation main)
+Views commit:  1a48860a995ecaf53180735c619439e4dac2a50b
 6031cd0c87d80c945d699350764eb8247ae634b7d0e5f030fcea7ca5cf19f139  Foundation/Rung0_Substrate/CausalBurgShermanMorrison.lean
 
 === lake build Foundation && lake build gen_views && lake exe gen_views ===
-gen_views OK — 2275 nodes; all `proven` nodes ⊆ allowlist, no sorry; rung-clean (no cross-rung leaks); root flags checked.
+gen_views OK — 2407 nodes; all `proven` nodes ⊆ allowlist, no sorry; rung-clean (no cross-rung leaks); root flags checked.
 
 === build_formal_declaration_map.py --check ===
-FORMAL DECLARATION MAP CURRENT: 2275 declarations; 2224 proven + 0 assumed claim-orphaned; 0 inferred rung mappings
+FORMAL DECLARATION MAP CURRENT: 2407 declarations; 2356 proven + 0 assumed claim-orphaned; 0 inferred rung mappings
 
-=== ./foundationctl check (exact commit 548c8e6801a9d764fa8bb0ca50c109cbae055763) ===
-PROGRAM CHECK PASS: 31 claims, 21 packets, 2542 events, 18 organs, 2275 Lean nodes
+=== ./foundationctl check (exact commit 1a48860a995ecaf53180735c619439e4dac2a50b) ===
+PROGRAM CHECK PASS: 31 claims, 21 packets, 2542 events, 18 organs, 2407 Lean nodes
 
 === Independent Claude Fable 5.2 (--effort xhigh) 3-Round Adversarial Audit ===
 Round 1 (3b95922f...): FAIL (0 P0, 7 P1 prose-only, 6 P2)
 Round 2 (79bb7069...): FAIL (0 P0, 1 P1 prose-only, 6 P2)
-Round 3 (6031cd0c...): PASS (0 P0, 0 P1, 2 cosmetic P2; 0 violations across all 2275 rows)
+Round 3 (6031cd0c...): PASS (0 P0, 0 P1, 2 cosmetic P2; 0 violations across all nodes)
 
-=== #print axioms on all 19 CausalBurgShermanMorrison theorems ===
+=== #print axioms on all 19 CausalBurgShermanMorrison theorems (exact merged 2,407-node HEAD) ===
 Public headline theorems found: 19 (1 .rooted + 18 .mathematics; 0 sorry; 0 forbidden tokens)
 'Foundation.Rung0.CausalBurgSM.rankOneUpdate_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Foundation.Rung0.CausalBurgSM.shermanMorrison_denom_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
