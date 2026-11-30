@@ -1,4 +1,3 @@
-Warning: this sign-in ends between 2026-12-03 and 2026-12-06 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
 # Track A (CONV-014) Round-2 Audit: Fiber-Bundle 50K Hybrid LM (`zero_nn v0.5.0`)
 
 **Verdict: PASS. P0 = 0, P1 = 0, P2 = 1** (what is left of P2-3), plus 3 minor nits.

@@ -31,7 +31,7 @@ Verifies all six analytical invariants live via `zero_nn v0.5.0` AND audits pinn
 3. **Orthogonal Procrustes $O(d)$ Polar Optimality vs. Abelian $SO(2)^{d/2}$, Signed Commuting ($\det = -1$) & Ridge**
 4. **Wave 12 Theorem 5a `R_super` Associative Folding Identity (`< 1e-14`)**
 5. **Backtracking Spherical Nematic Relaxation Monotonic Energy Decrease & Gradient Collapse**
-6. **Fiber-Bundle LM (`zero_nn.fiber_bundle_lm`) `0.0e+00` Causality & Article Reset, Exact `< 1e-14` Float64 MKN-3/MKN-4 & Canonical Boltzmann–Gibbs Normalization**
+6. **Fiber-Bundle LM (`zero_nn.fiber_bundle_lm`) `0.0e+00` Causality & Article Reset, Exact `< 1e-14` Float64 Chen–Goodman `MKN-3` / Non-Standard `4-gram→MKN-3` & Canonical Boltzmann–Gibbs Normalization**
 7. **Pinned Frozen Audited JSON Receipt Audit (`7/7`):** 12-hex SHA-256 prefix locks + exact headline numerical assertions on `results_coherence_capital_lohe_5llm.json`, `results_coherence_capital_50k_wikitext.json`, `val_calibration_organ4_procrustes_50k.json`, `results_organ4_procrustes_50k.json`, `val_calibration_fiber_bundle_50k.json`, `results_fiber_bundle_50k_lm.json`, and `results_track_b_compositional_algebra.json`.
 
 ## Regenerating Figures

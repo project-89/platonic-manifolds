@@ -1,4 +1,3 @@
-Warning: this sign-in ends between 2026-12-03 and 2026-12-06 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
 # Track A (CONV-014) Round-1 Adversarial Audit: Fiber-Bundle 50K Hybrid LM (`zero_nn v0.5.0`)
 
 **Auditor:** Claude Opus 5.5 (`claude-opus-5-5`). This round ran on Opus because Claude Fable 5.2 had hit its weekly usage limit.

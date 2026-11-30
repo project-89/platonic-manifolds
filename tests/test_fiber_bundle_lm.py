@@ -4,10 +4,10 @@ Verifies:
   1. Exact 0.0e+00 causality of `rollout_causal_semantic_base` (mutating future tokens or
      subsequent articles produces bit-exact zero change at every earlier step).
   2. Train-mean cone centering removes background bias while keeping inactive rows zero.
-  3. Exact Chen & Goodman (1999) MKN-3 and MKN-4 unit probability sums (< 1e-14 in float64)
+  3. Exact Chen & Goodman (1999) MKN-3 and non-standard 4-gram→raw-MKN-3 unit probability sums (< 1e-14 in float64)
      across every evaluation context, including unseen bigrams/trigrams and block starts.
   4. Exact canonical Boltzmann-Gibbs Fiber-Bundle normalization (< 1e-14 in float64) and
-     exact reduction to MKN-3 / MKN-4 when beta_base = beta_fib = 0, tau_base = 1.
+     exact reduction to MKN-3 / non-standard 4-gram→MKN-3 when beta_base = beta_fib = 0, tau_base = 1.
 """
 
 from __future__ import annotations

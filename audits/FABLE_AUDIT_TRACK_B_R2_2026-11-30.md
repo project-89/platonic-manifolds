@@ -1,4 +1,3 @@
-Warning: this sign-in ends between 2026-12-03 and 2026-12-06 (in 3 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
 # Round-2 Adversarial Audit — Track B Compositional Algebra Closure (`v1.1.0`)
 
 **Auditor:** Claude Fable 5.2 · **Date:** 2026-11-30 · **Mode:** read-only. All checks ran in memory on CPU with `PYTHONDONTWRITEBYTECODE=1` (MPS allocated 0 bytes). No file in the experiment directory or in `platonic-manifolds/zero_nn` is newer than the start of this audit, and the 211-byte `FABLE_AUDIT_TRACK_B_R2_2026-11-30.md` placeholder was not touched.
