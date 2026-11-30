@@ -40,6 +40,18 @@ from .coherence_capital import (
     solve_coherence_capital_burg,
     solve_coherence_capital_lohe,
 )
+from .fiber_bundle_lm import (
+    ExactMKN3EvalTables,
+    ExactMKN4EvalTables,
+    build_centered_semantic_atlas,
+    build_exact_mkn_prob_batch,
+    compute_exact_train_4gram_discounts,
+    fit_mkn3_eval_tables,
+    fit_mkn4_eval_tables,
+    mkn_discounts_from_counts,
+    rollout_causal_semantic_base,
+    score_gibbs_fiber_bundle_cpu64,
+)
 from .living_manifold import (
     BatchIngestResult,
     IngestRecord,
@@ -102,10 +114,20 @@ from .sparse_coherence_capital import (
     solve_sparse_directed_coherence_capital,
 )
 
-__version__ = "0.4.2"
+__version__ = "0.5.0"
 
 __all__ = [
     "__version__",
+    "ExactMKN3EvalTables",
+    "ExactMKN4EvalTables",
+    "mkn_discounts_from_counts",
+    "build_centered_semantic_atlas",
+    "rollout_causal_semantic_base",
+    "compute_exact_train_4gram_discounts",
+    "fit_mkn3_eval_tables",
+    "fit_mkn4_eval_tables",
+    "build_exact_mkn_prob_batch",
+    "score_gibbs_fiber_bundle_cpu64",
     "row_l2_normalize",
     "build_sym_knn_coupling",
     "solve_nematic_lohe",
