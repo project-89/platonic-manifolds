@@ -76,6 +76,22 @@ from .procrustes import (
     linear_cka,
     pairwise_rsa_spearman,
 )
+from .procrustes_gauge import (
+    SuperNodeFoldResult,
+    TrigramGaugeOperatorBank,
+    fit_abelian_torus_u1,
+    fit_commuting_signed_orthogonal,
+    fit_procrustes_orthogonal,
+    fit_ridge_linear_operator,
+    fit_trigram_gauge_operators,
+    fold_sequence_with_r_super,
+    max_orthogonality_error,
+    max_pairwise_commutator,
+    real_schur_torus_basis,
+    relax_spherical_nematic_batch,
+    relax_spherical_nematic_batch_diagnostics,
+    transport_sentence_bidirectional_gauge,
+)
 from .sparse_coherence_capital import (
     SparseCoherenceCapitalBath,
     SparseDirectedCoherenceCapitalBath,
@@ -86,7 +102,7 @@ from .sparse_coherence_capital import (
     solve_sparse_directed_coherence_capital,
 )
 
-__version__ = "0.4.1"
+__version__ = "0.4.2"
 
 __all__ = [
     "__version__",
@@ -129,6 +145,20 @@ __all__ = [
     "insert_online_sparse_directed_coherence_capital",
     "build_sif_weights",
     "embed_sentence_coherence_capital",
+    "SuperNodeFoldResult",
+    "TrigramGaugeOperatorBank",
+    "fit_procrustes_orthogonal",
+    "real_schur_torus_basis",
+    "fit_abelian_torus_u1",
+    "fit_commuting_signed_orthogonal",
+    "fit_ridge_linear_operator",
+    "max_orthogonality_error",
+    "max_pairwise_commutator",
+    "fit_trigram_gauge_operators",
+    "transport_sentence_bidirectional_gauge",
+    "relax_spherical_nematic_batch",
+    "relax_spherical_nematic_batch_diagnostics",
+    "fold_sequence_with_r_super",
     "LivingPlatonicManifold",
     "IngestRecord",
     "BatchIngestResult",
