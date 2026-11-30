@@ -113,8 +113,30 @@ from .sparse_coherence_capital import (
     solve_sparse_coherence_capital,
     solve_sparse_directed_coherence_capital,
 )
+from .wave14_continuous_fiber import (
+    ExactRecursiveMKN4EvalTables,
+    apply_affine_reflection,
+    asymmetric_whitened_cosine,
+    block_diag_orthogonal,
+    build_sparse_article_cache_rows,
+    build_true_recursive_mkn4_prob_batch,
+    contrastive_basin_energy,
+    contrastive_spherical_gradient_force,
+    contrastive_spherical_relaxation,
+    fit_affine_domain_reflections,
+    fit_base_sector_operators_single_stage,
+    fit_symmetric_mahalanobis_whitener,
+    fit_true_recursive_mkn4_eval_tables,
+    householder_origin_reflection,
+    rollout_article_unigram_cache_logprobs,
+    rollout_continuous_curve_with_pivots,
+    route_and_apply_affine_reflection,
+    spectral_fiber_dimensions,
+    symmetric_mahalanobis_cosine,
+    truncate_atlas_subspace,
+)
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 __all__ = [
     "__version__",
@@ -197,4 +219,24 @@ __all__ = [
     "grassmann_principal_cosines",
     "cluster_paired_test",
     "holm_adjust",
+    "ExactRecursiveMKN4EvalTables",
+    "spectral_fiber_dimensions",
+    "truncate_atlas_subspace",
+    "rollout_continuous_curve_with_pivots",
+    "fit_true_recursive_mkn4_eval_tables",
+    "build_true_recursive_mkn4_prob_batch",
+    "fit_base_sector_operators_single_stage",
+    "rollout_article_unigram_cache_logprobs",
+    "build_sparse_article_cache_rows",
+    "block_diag_orthogonal",
+    "fit_symmetric_mahalanobis_whitener",
+    "symmetric_mahalanobis_cosine",
+    "asymmetric_whitened_cosine",
+    "householder_origin_reflection",
+    "apply_affine_reflection",
+    "fit_affine_domain_reflections",
+    "route_and_apply_affine_reflection",
+    "contrastive_basin_energy",
+    "contrastive_spherical_gradient_force",
+    "contrastive_spherical_relaxation",
 ]
