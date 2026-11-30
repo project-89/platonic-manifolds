@@ -76,8 +76,17 @@ from .procrustes import (
     linear_cka,
     pairwise_rsa_spearman,
 )
+from .sparse_coherence_capital import (
+    SparseCoherenceCapitalBath,
+    SparseDirectedCoherenceCapitalBath,
+    build_sif_weights,
+    embed_sentence_coherence_capital,
+    insert_online_sparse_directed_coherence_capital,
+    solve_sparse_coherence_capital,
+    solve_sparse_directed_coherence_capital,
+)
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 __all__ = [
     "__version__",
@@ -113,6 +122,13 @@ __all__ = [
     "insert_online_coherence_capital",
     "solve_coherence_capital_burg",
     "insert_online_coherence_capital_burg",
+    "SparseCoherenceCapitalBath",
+    "SparseDirectedCoherenceCapitalBath",
+    "solve_sparse_coherence_capital",
+    "solve_sparse_directed_coherence_capital",
+    "insert_online_sparse_directed_coherence_capital",
+    "build_sif_weights",
+    "embed_sentence_coherence_capital",
     "LivingPlatonicManifold",
     "IngestRecord",
     "BatchIngestResult",
