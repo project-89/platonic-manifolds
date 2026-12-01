@@ -154,7 +154,7 @@ from .unsupervised_fiber_transfer import (
     select_precision_weighted_fisher_subset,
 )
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
 
 __all__ = [
     "__version__",
