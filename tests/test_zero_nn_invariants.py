@@ -272,9 +272,15 @@ def test_adiabatic_burg_step_gauge_continuity_and_zero_inter_query_drift():
 def test_public_repo_zero_local_path_leaks():
     repo = pathlib.Path(__file__).resolve().parents[1]
     needle = "/" + "Users/"
+    skip_dirs = {".git", ".venv", "__pycache__", ".pytest_cache", "cache", "build", "dist"}
     bad = []
     for p in repo.rglob("*"):
-        if p.is_file() and ".git" not in p.parts and p.suffix in {".py", ".md", ".toml", ".cff", ".yaml", ".yml", ".json"}:
+        if (
+            p.is_file()
+            and not (skip_dirs & set(p.parts))
+            and not any(part.endswith(".egg-info") for part in p.parts)
+            and p.suffix in {".py", ".md", ".toml", ".cff", ".yaml", ".yml", ".json"}
+        ):
             txt = p.read_text(errors="ignore")
             if needle in txt:
                 bad.append(str(p.relative_to(repo)))

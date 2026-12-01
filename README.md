@@ -4,6 +4,8 @@
 
 > **Core Ethos:** *No hype, all physics, math, and geometry.* Pretrained neural models trained by backpropagation converge onto a shared relational subspace (up to orthogonal rotation) because gradient descent approximates a pre-existing convex spherical equilibrium of the underlying coupling operator. Here we provide the reusable pure-math **`zero_nn`** library, plug-in physical domain encoders (starting with fail-closed world graphs and $E(3)$-invariant 3D molecular electron density), reproducible benchmarks, focused preprints, and verbatim independent Claude Opus adversarial audits.
 
+> **Program Status & Roadmap (`2026-12-01`):** See [`STATUS_AND_NEXT.md`](STATUS_AND_NEXT.md) for the complete standalone workspace status, pure geometric intelligence transfer assessment, and ordered roadmap (`EXP-NEXT-16`, Lean 4 Cross-Company Cancellation, Living Mind closed-loop integration). All `9` experiment suites (`94` scripts, `16` pre-registrations) are unified under [`experiments/`](experiments/README.md).
+
 ---
 
 ## 2-Second CPU Quickstart (`pip install -e .`, NumPy + SciPy Only)
@@ -187,8 +189,17 @@ platonic-manifolds/
 ├── zero_nn/                  # Core NumPy/SciPy library v0.10.0 (nematic_lohe, burg_resolvent, coherence_capital, sparse_coherence_capital, procrustes_gauge, fiber_bundle_lm, wave14_continuous_fiber, trace_manifold_transfer, unsupervised_fiber_transfer, gauge_coherence_capital, multimodel_geometric_harvesting, living_manifold, nystrom, causal_nematic, procrustes)
 ├── domains/                  # Plug-in zero-NN physical domain encoders
 │   └── chemistry_3d_r3d/     # R3D v0: exact Waasmaier-Kirfel Debye + pH 7.4 Lebedev ESP + PySCF DFT check
-├── experiments/
-│   └── exp_next_15_multimodel_harvesting/  # Preregistered EXP-NEXT-15 scripts & lock (gitignored cache/)
+├── experiments/              # All 9 unified experiment suites (94 scripts, 16 preregs; gitignored cache/)
+│   ├── platonic_centroid_causal/           # Paper 0: Platonic Rotation & centroid causal probing
+│   ├── zero_nn_platonic_plm/               # Paper 1: E6, E6 v4, E7b
+│   ├── r3d_zero_nn_electron_density/       # Paper 2: R3D v0 + PySCF DFT
+│   ├── r3d_v1_molecular_resonance/         # Paper 2: R3D v1 / v1.1
+│   ├── r3d_v2_pharmacophore_field/         # Paper 2: R3D v2
+│   ├── r3d_v3_kabsch_bioisostere/          # Paper 2: R3D v3 + v3.2
+│   ├── zero_nn_e7_frontier/                # Papers 1, 3, 4: E7, Living Manifold, 50K Atlas, Organ 4, Fiber-Bundle LM, Wave 14
+│   ├── geometric_intelligence_transfer/    # Paper 5: EXP-NEXT-12, EXP-NEXT-13, EXP-NEXT-14
+│   └── exp_next_15_multimodel_harvesting/  # CONV-021 / EXP-NEXT-15: 3-Company Cross-Model Harvesting (R3 PASS)
+├── STATUS_AND_NEXT.md        # Executive program status, geometric intelligence transfer & ordered roadmap
 ├── papers/
 │   ├── 00_platonic_rotation/
 │   ├── 01_zero_nn_platonic_manifold/       # Paper 1 v2.1.0 (Static Zero-NN Core + 5-LLM Steering + Transformer Theory)
