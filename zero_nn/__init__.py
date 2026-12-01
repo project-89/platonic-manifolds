@@ -175,8 +175,15 @@ from .gauge_coherence_capital import (
     unified_space_gauge_observables,
     unified_spherical_grads,
 )
+from .multimodel_geometric_harvesting import (
+    discover_prose_gauge_operators,
+    harvest_multimodel_geometric_bundle,
+    rollout_prose_subspace_fold,
+    score_donor_sector_coherence,
+    select_multimodel_precision_fisher_schedule,
+)
 
-__version__ = "0.9.0"
+__version__ = "0.10.0"
 
 __all__ = [
     "__version__",
@@ -313,4 +320,9 @@ __all__ = [
     "apply_subspace_factored_gauge_fold",
     "estimate_algebraic_equivariance_precision",
     "filter_transitions_by_equivariance",
+    "score_donor_sector_coherence",
+    "harvest_multimodel_geometric_bundle",
+    "discover_prose_gauge_operators",
+    "rollout_prose_subspace_fold",
+    "select_multimodel_precision_fisher_schedule",
 ]
