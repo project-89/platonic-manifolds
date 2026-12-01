@@ -38,6 +38,26 @@ from .wave14_continuous_fiber import (
 )
 
 
+def _polar_orth_canonical(M: np.ndarray, tol: float = 1e-10) -> np.ndarray:
+    """
+    Canonical orthogonal polar factor of M in R^{D x D} that leaves the zero-singular-value
+    nullspace aligned as close to I_D as possible (eliminating arbitrary LAPACK nullspace
+    rotations while preserving exact machine-precision orthogonality and active-subspace fit).
+    """
+    M64 = np.asarray(M, dtype=np.float64)
+    D = M64.shape[0]
+    U, S, Vt = np.linalg.svd(M64, full_matrices=True)
+    if S.size == 0 or S[0] <= 1e-15:
+        return np.eye(D, dtype=np.float64)
+    r = int(np.sum(S > tol * S[0]))
+    if r >= D:
+        return U @ Vt
+    U_r, Vt_r = U[:, :r], Vt[:r, :]
+    U_p, V_p = U[:, r:], Vt[r:, :].T
+    Wu, _, Wvt = np.linalg.svd(U_p.T @ V_p, full_matrices=False)
+    return U_r @ Vt_r + U_p @ (Wu @ Wvt) @ V_p.T
+
+
 def _deterministic_kmeans_sphere(
     X: np.ndarray,
     n_clusters: int,
@@ -147,7 +167,9 @@ def build_trace_coherence_capital_manifold(
     norm_vals = np.log1p(A_coo.data / np.sqrt(row_deg[A_coo.row] * col_deg[A_coo.col]) * float(n_v))
     K_dir = sparse.coo_matrix((norm_vals, (A_coo.row, A_coo.col)), shape=(n_v, n_v), dtype=np.float64).tocsr()
 
-    d_use = min(int(dim), n_v)
+    d_use = int(dim)
+    if d_use < 4 or d_use % 2 != 0:
+        raise ValueError(f"dim must be an even integer >= 4, got {d_use}")
     _, bath = solve_sparse_directed_coherence_capital(
         K_dir,
         dim=d_use,
@@ -166,11 +188,14 @@ def build_trace_coherence_capital_manifold(
     # Spectral decay exponent via log-log slope of top half eigenvalues of U^T U
     svals = np.linalg.svd(U, compute_uv=False)
     eigs = np.maximum(svals ** 2, 1e-15)
-    k_fit = max(4, min(len(eigs) // 2, 32))
-    xs = np.log(np.arange(1, k_fit + 1, dtype=np.float64))
-    ys = np.log(eigs[:k_fit])
-    slope, _ = np.polyfit(xs, ys, 1)
-    decay_exp = float(-slope)
+    k_fit = min(len(eigs), max(2, min(len(eigs) // 2, 32)))
+    if k_fit >= 2:
+        xs = np.log(np.arange(1, k_fit + 1, dtype=np.float64))
+        ys = np.log(eigs[:k_fit])
+        slope, _ = np.polyfit(xs, ys, 1)
+        decay_exp = float(-slope)
+    else:
+        decay_exp = 0.0
 
     UV = U @ V.T
     asym_num = float(np.linalg.norm(UV - UV.T, ord="fro"))
@@ -268,7 +293,7 @@ def fit_sector_step_procrustes_bank(
     else:
         centroids, sec_labels = _deterministic_kmeans_sphere(X_route, n_clusters=K, seed=seed)
 
-    # Global K=1 Procrustes operator per move
+    # Global K=1 Procrustes operator per move (canonical nullspace-identity completion)
     R_global = np.broadcast_to(np.eye(D, dtype=np.float64), (M_cnt, D, D)).copy()
     M_global = np.zeros((M_cnt, D, D), dtype=np.float64)
     for m in range(M_cnt):
@@ -276,8 +301,7 @@ def fit_sector_step_procrustes_bank(
         if np.any(mask):
             Mm = Xp[mask].T @ Xn[mask]
             M_global[m] = Mm
-            U_s, _, Vt_s = np.linalg.svd(Mm, full_matrices=False)
-            R_global[m] = U_s @ Vt_s
+            R_global[m] = _polar_orth_canonical(Mm)
 
     # Sector-conditioned single-stage shrunk Procrustes operators
     R_sectors = np.zeros((K, M_cnt, D, D), dtype=np.float64)
@@ -289,8 +313,7 @@ def fit_sector_step_procrustes_bank(
             if np.any(mask):
                 M_sm = Xp[mask].T @ Xn[mask]
                 M_reg = M_sm + float(shrink_lambda) * R_global[m]
-                U_s, _, Vt_s = np.linalg.svd(M_reg, full_matrices=False)
-                R_sm = U_s @ Vt_s
+                R_sm = _polar_orth_canonical(M_reg)
                 R_sectors[s, m] = R_sm
                 # Verify Wave 16-C Thm 3 alignment contribution on training moments
                 sector_align_sum += float(np.sum(R_sm * M_sm))
@@ -369,7 +392,7 @@ def fit_abelian_step_bank(
                 best_cnt, best_m = cnt, m
         seed_mask = sec_mask & (mids == best_m)
         if np.any(seed_mask):
-            R_seed = fit_procrustes_orthogonal(Xp[seed_mask].T @ Xn[seed_mask])
+            R_seed = _polar_orth_canonical(Xp[seed_mask].T @ Xn[seed_mask])
             Q_ab = real_schur_torus_basis(R_seed)
         else:
             Q_ab = np.eye(D, dtype=np.float64)
@@ -573,19 +596,18 @@ def eval_context_anchored_negation_reflection(
     rank_eff = max(1, int(round(float(np.trace(P)))))
 
     def _pair_sq_gain_and_dcos(anchor_mat: np.ndarray, P_mat: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
+        """Strictly causal one-way forward a -> b evaluation (zero backward target-a peeking)."""
         sq_gains = np.empty(N, dtype=np.float64)
         dcos = np.empty(N, dtype=np.float64)
         for i in range(N):
             a_i, b_i, mh = A[i], B[i], anchor_mat[i]
             ta = apply_affine_reflection(a_i, mh, P_mat)
-            tb = apply_affine_reflection(b_i, mh, P_mat)
             base_sq = float(np.sum((a_i - b_i) ** 2))
-            sq_gains[i] = 0.5 * ((base_sq - float(np.sum((ta - b_i) ** 2))) + (base_sq - float(np.sum((tb - a_i) ** 2))))
+            sq_gains[i] = base_sq - float(np.sum((ta - b_i) ** 2))
             a_u = a_i / max(float(np.linalg.norm(a_i)), 1e-12)
             b_u = b_i / max(float(np.linalg.norm(b_i)), 1e-12)
             ta_u = ta / max(float(np.linalg.norm(ta)), 1e-12)
-            tb_u = tb / max(float(np.linalg.norm(tb)), 1e-12)
-            dcos[i] = 0.5 * ((float(np.dot(ta_u, b_u)) - float(np.dot(a_u, b_u))) + (float(np.dot(tb_u, a_u)) - float(np.dot(b_u, a_u))))
+            dcos[i] = float(np.dot(ta_u, b_u)) - float(np.dot(a_u, b_u))
         return sq_gains, dcos
 
     M_true = 0.5 * (A + B)

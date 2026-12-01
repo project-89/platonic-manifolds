@@ -159,3 +159,38 @@ def test_wave16c_thm5c_d_optimal_beats_uniform_logdet() -> None:
         _, ld = np.linalg.slogdet(np.eye(10) + (Xs.T @ Xs) / 0.1)
         unif_vols.append(float(ld))
     assert d_opt["logdet_volume"] > float(np.mean(unif_vols)) + 1.0
+
+
+def test_wave16c_pre_audit_regressions_odd_vocab_causal_anchor_and_nullspace_commutator() -> None:
+    # 1. Odd n_v < dim must stay at fixed even dim (no odd-dim crash or shape mismatch)
+    seqs_odd = [[int((i + s) % 9) for s in range(12)] for i in range(20)]
+    m_odd = build_trace_coherence_capital_manifold(seqs_odd, dim=16, window=2, n_steps=20, seed=12001, min_count=1)
+    assert m_odd["n_active_vocab"] == 9
+    assert m_odd["Z"].shape == (9, 16)
+
+    # 2. Zero-knowledge anchor M_hat = A must yield exact 0.0 causal ctx_anchored_dcos (no backward peek!)
+    rng = np.random.default_rng(1699)
+    A = rng.standard_normal((20, 12))
+    B = rng.standard_normal((20, 12))
+    Q, _ = np.linalg.qr(rng.standard_normal((12, 2)))
+    P = Q @ Q.T
+    res_zero = eval_context_anchored_negation_reflection(A, B, A.copy(), P, np.mean(0.5 * (A + B), axis=0), n_rand_draws=10)
+    assert abs(res_zero["ctx_anchored_dcos"]) < 1e-14
+    assert res_zero["thm2_identity_max_err"] < 1e-13
+
+    # 3. Rank-deficient commuting operators embedded in R^16 must have < 1e-12 commutator
+    theta1, theta2 = 0.7, 1.3
+    R1 = np.eye(16)
+    R2 = np.eye(16)
+    R1[:2, :2] = [[np.cos(theta1), -np.sin(theta1)], [np.sin(theta1), np.cos(theta1)]]
+    R2[:2, :2] = [[np.cos(theta2), -np.sin(theta2)], [np.sin(theta2), np.cos(theta2)]]
+    Xp = np.zeros((40, 16))
+    ang = np.linspace(0, 2 * np.pi, 40, endpoint=False)
+    Xp[:, 0] = np.cos(ang)
+    Xp[:, 1] = np.sin(ang)
+    Xn = np.vstack([Xp @ R1, Xp @ R2])
+    bank = fit_sector_step_procrustes_bank(
+        np.vstack([Xp, Xp]), Xn, np.array([0] * 40 + [1] * 40, dtype=np.int64), n_moves=2, n_sectors=1
+    )
+    assert bank["max_orth_err"] < 1e-13
+    assert bank["max_commutator_frob"] < 1e-12
