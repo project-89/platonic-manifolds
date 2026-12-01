@@ -63,6 +63,20 @@ from zero_nn import (
     fit_mkn4_eval_tables,
     build_exact_mkn_prob_batch,
     score_gibbs_fiber_bundle_cpu64,
+    spectral_fiber_dimensions,
+    truncate_atlas_subspace,
+    rollout_continuous_curve_with_pivots,
+    fit_true_recursive_mkn4_eval_tables,
+    build_true_recursive_mkn4_prob_batch,
+    fit_base_sector_operators_single_stage,
+    build_sparse_article_cache_rows,
+    block_diag_orthogonal,
+    fit_symmetric_mahalanobis_whitener,
+    symmetric_mahalanobis_cosine,
+    fit_affine_domain_reflections,
+    route_and_apply_affine_reflection,
+    contrastive_basin_energy,
+    contrastive_spherical_relaxation,
     LivingPlatonicManifold,
     select_max_surprise_subset,
     ratio_margin_score,
@@ -89,7 +103,12 @@ Optional domain extras: `pip install -e ".[chem]"` (`RDKit`, `scikit-learn`), `.
 
 ## Formal Lean 4 Verification (`project-89/Foundation`)
 
-All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0 sorry`, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`) in **`project-89/Foundation`** (**`2,561` unified `GenViews`-verified nodes on `main @ eb7ee333a`**, `PROGRAM CHECK PASS`), including `PlatonicProcrustes.lean`, `CouplingLaplacianPlatonic.lean`, `ZeroNNFrontierTheorems.lean` (`26` thms), `SpectralLoheNystromDuality.lean` (`38` thms, Fable 5.2 2-round PASS), `CausalBurgShermanMorrison.lean` (`19` thms, 3-round Fable 5.2 PASS), **`CoherenceCapitalPlatonicLohe.lean` (`19` thms, `2 .rooted` + `17 .mathematics`, 2-round Fable 5.2 `--effort xhigh` PASS: literal $C_p = I_\phi \cdot \mathrm{PR}^p \equiv$ self-tuning scale-invariant Nematic Lohe, exact `p = 1/2` Diffusion Nyström fixed point, `SU(2)` `MotherSpine` lifting, Sherman–Morrison thermodynamic ledger, sub-Fiedler `NPD = 0` collapse, and $S^{D-1}$ spawn/differentiation)**, `IsotropySNRTradeoffLaws.lean` (`5` thms), `ScaleInvariantActiveProbingLaws.lean` (`11` thms), `MolecularFieldGeometry.lean` (`50` thms), and `DarbouxEnsembleGeometry.lean` (`41` thms).
+All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0 sorry`, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`) in **`project-89/Foundation`** (**`2,579` unified `GenViews`-verified nodes on `main @ e84238aae`**, `PROGRAM CHECK PASS`), including `PlatonicProcrustes.lean`, `CouplingLaplacianPlatonic.lean`, `ZeroNNFrontierTheorems.lean` (`26` thms), `SpectralLoheNystromDuality.lean` (`38` thms, Fable 5.2 2-round PASS), `CausalBurgShermanMorrison.lean` (`19` thms, 3-round Fable 5.2 PASS), **`CoherenceCapitalPlatonicLohe.lean` (`19` thms, `2 .rooted` + `17 .mathematics`, 2-round Fable 5.2 `--effort xhigh` PASS)**, **Wave 14 (`ContinuousCurveFiberSymbolicTransport.lean`, `MetricCompatibilityAndShrinkage.lean`, `BipartiteFiberFoldingVsEMA.lean`, `DriftRobustNavigationAndSwitching.lean`, `+13` Rung-0 thms, 3–4 round Opus 5.5 PASS)**, `IsotropySNRTradeoffLaws.lean` (`5` thms), `ScaleInvariantActiveProbingLaws.lean` (`11` thms), `MolecularFieldGeometry.lean` (`50` thms), and `DarbouxEnsembleGeometry.lean` (`41` thms).
+
+- **Wave 14 Continuous-Curve Fiber & Symbolic Transport Zero-NN Suite (`CONV-017`, `zero_nn v0.6.0`, `49/49` `pytest` PASS; `results/FINDINGS_WAVE14_CONTINUOUS_FIBER_2026-11-30.md` `v2.1.1`; Neon Xhigh R3 `PASS: 0 P0 / 0 P1`, `13/13` SHA-256 verified, `0.0e+00` 6-way causality, `<= 2.34e-06` all-9-arm MPS-vs-CPU64 parity; Claude Opus 5.5 R1 audited, R3 pending 5-hour CLI quota reset):** Operationalizes all 5 pillars of Wave 14-D + Wave 14-A/B across full `50,257`-token WikiText-103 (`60` test articles / `20` disjoint chunks, `277,498` transitions), real-50K English nested clauses, 8-step symbolic depth tracking (`20` unseen seeds), antonym domains, and exact-$\alpha$ `S^{127}` / `S^3 ≅ SU(2)` contrastive basins — achieving **`10 / 26` substantive empirical PASS + `3 / 26` deterministic/analytic verification PASS**:
+  - **W1 (`3/3` Holm-3 PASS):** Clean EMA + full-`val` (`242K`) standalone truncation is strictly monotone (`583.23 [r=52] → 533.08 [r=105] → 531.17 [r=118] → 518.61 [r=128]` PPL, `p_holm3 <= 5.86e-04`, `d_total` recovering `13.24%` of the `105→128` gap); neutral 4-matrix spectra + `M(λ)` sweep (`1.74×–1.97×` for `B_val`, `1.12×` for `U_cent`).
+  - **W2-a (`2/2` Holm-7 PASS) & W2-b (`4/5` LM Holm-7 PASS):** True `blk[0]` boundary detection reaches **`P_geo = 0.5664` AUROC** (`H-W2.1: 18/0/2, p_holm7 = 1.89e-04`; `H-W2.2` vs `unigram_surp` `0.5195`: `13/0/7, p_holm7 = 2.66e-02`, with read-only prose-only diagnostic confirming `0.5556` `18/0/2` above chance without `" ="` headings while attributing `H-W2.2` over `unigram_surp` to frequent `" ="` headings). Nested `MKN-4` (`82.91`) + continuous semantic base (`73.11`, `20/0/0`) + **`K = 16` single-stage-shrunk `U_out → W_in` base-sector fibers (`72.82`, `19/0/1`, beating `K = 1` global control `73.00` `20/0/0` and edging out `2,000`-op per-token fiber `72.88` with `125×` fewer operators)** + discrete unigram cache (`70.58`) reaches **`64.55` PPL (`Top-1 = 31.57%`)** (`-6.03` PPL atop cache, `20/0/0`, `p_holm7 = 1.34e-05`, **`69.26%`** of Fiber-Bundle NLL gain retained strictly outside discrete token caching). `H-W2.5` (`pivot_base = 73.43`) is cleanly refuted (`2/0/18` vs `base_only`, `0/0/20` vs matched fixed `0.99`).
+  - **W3 (`1/7` Holm-7), W4 (`0/5` Holm-5 + Own-Midpoint Discovery), & W5 (`3/4` Deterministic/Analytic Tier):** Unified-64D `I_32 ⊕ Q_32` (`0.0e+00` outer drift) leads `test_d2` (`23.33%` vs dense `19.17%` / `span_del` `17.50%` / `2vec_flat` `15.00%`, `0/3` under `38`-noun clustering). Under fair matched `0.15` disturbance & non-identity `O(8) ⊕ O(8)`, `factored_O16` (`89.12%` mean / `95.62%` median) crushes data-fitted Abelian (`0.38%`, `H-W3.6: 20/0/0, p_holm7 = 1.34e-05`; block-factored `SO(2)^4` `0.62%`) and leads `contractive` (`70.25%`) & exact-ALS `ridge` (`73.44%`) on `17/0/3` seeds (`p_holm7 = 0.138` trend). W4 static cluster-mean reflections are cleanly refuted (`0/5`), while moving the exact same learned rank-1 `P_c` to each unseen pair's midpoint `m_new` yields **`+0.00915` (`W4-a`, `2.7×` `random_P` floor `+0.00338`, `p = 2.00e-04`)** and **`+0.01284` unsup / `+0.01599` oracle / `+0.01562` `K=1` (`W4-b`, `3.2×–4.0×` floor `+0.00399`, `p <= 0.0100`)**. W5 exact literal $\alpha$ stateful trajectories + `S³ ≅ SU(2)` RK4 + FD/directional Hessian audit pass `3/4` (`max_err = 5.551e-16`, honest `H-W5.2` accuracy tie).
 
 - **Full `50,257`-Token WikiText-103 Fiber-Bundle Hybrid LM & Compositional Algebra Closure (`CONV-014`, `zero_nn v0.5.0`, `43/43` `pytest` PASS; Track A Opus 5.5 R2 `PASS: 0 P0 / 0 P1`, Track B Fable 5.2 R2 `PASS: 0 P0 / 0 P1`, Paper 4 Opus 5.5 R2 `PASS: 0 P0 / 0 P1`, plus Dual-Model Neon Xhigh + Opus 5.5 Post-Commit Audit P1-1/P1-2 closed):**
   - **Track A (`results/FINDINGS_FIBER_BUNDLE_50K_LM_2026-11-30.md`, `12/12` pre-registered Holm-12 PASS across `60` test articles / `20` disjoint chunks, `277,498` transitions, `0.0e+00` causality, `<= 2.22e-16` float64 norm err):** Standalone pure-continuous zero-count Fiber-Bundle (`Base_contractive ⊕ Fiber_O(128)`) cuts perplexity from `614.41` to **`518.43` PPL** (`H1: -95.98`, `20/0/0`) and **`504.24` PPL** (`H3: -14.19`, split `-5.29` renorm/re-$\beta$ + `-8.90` relaxation); canonical Gibbs coupling (`tau = 1.0`, zero token-ID cache) beats exact Chen–Goodman `MKN-3` **`99.47 -> 85.82` PPL** (`H5: -13.65`, `20/0/0`, `p_holm12 = 2.29e-05`; `98.1%` PPL / `98.0%` overall NLL from centered base + significant `-0.26` PPL `H8` syntax lift & `-0.14/-0.16` `H10/H11` vs Abelian/Ridge; Opus R1 verified first-occurrence gain `+0.100` > repeat `+0.091` nats on chunk 0) and beats order-4 **`76.51` PPL** vs non-standard `4-gram→MKN-3` `85.65` (`H12: -9.14`, `20/0/0`) and vs post-hoc Opus R1 true recursive Chen–Goodman `MKN-4` `82.14` (`-5.63` PPL, `20/0/0`).
@@ -106,7 +125,7 @@ All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0
 
 ```text
 platonic-manifolds/
-├── zero_nn/                  # Core NumPy/SciPy library v0.5.0 (nematic_lohe, burg_resolvent, coherence_capital, sparse_coherence_capital, procrustes_gauge, fiber_bundle_lm, living_manifold, nystrom, causal_nematic, procrustes)
+├── zero_nn/                  # Core NumPy/SciPy library v0.6.0 (nematic_lohe, burg_resolvent, coherence_capital, sparse_coherence_capital, procrustes_gauge, fiber_bundle_lm, wave14_continuous_fiber, living_manifold, nystrom, causal_nematic, procrustes)
 ├── domains/                  # Plug-in zero-NN physical domain encoders
 │   └── chemistry_3d_r3d/     # R3D v0: exact Waasmaier-Kirfel Debye + pH 7.4 Lebedev ESP + PySCF DFT check
 ├── papers/
@@ -115,9 +134,9 @@ platonic-manifolds/
 │   ├── 02_3d_molecular_resonance/          # Paper 2 (2D/3D Molecular Resonance & R3D)
 │   ├── 03_living_platonic_dynamics/        # Paper 3 v1.0.2 (Living-World dK/dt!=0, Causal SM & Active Anchors)
 │   └── 04_coherence_capital_gauge_atlas/   # Paper 4 v1.0.1 (50K Coherence Capital Atlas, Procrustes Gauge & Fiber-Bundle Hybrid LM)
-├── results/                  # Compact verified JSON benchmark summaries (Pareto, online, causal, Living Manifold, Coherence Capital, 50K WikiText + Sentences, Organ 4 Procrustes Gauge, Fiber-Bundle 50K LM & Track B, R3D, DFT)
-├── audits/                   # Verbatim independent Claude Opus & Fable 5.2 pre-run & post-run audits
-└── tests/                    # Fast CPU CI invariant & hygiene tests (43/43 pytest PASS)
+├── results/                  # Compact verified JSON benchmark summaries (Pareto, online, causal, Living Manifold, Coherence Capital, 50K WikiText + Sentences, Organ 4 Procrustes Gauge, Fiber-Bundle 50K LM & Track B, Wave 14 Continuous Fiber CONV-017, R3D, DFT)
+├── audits/                   # Verbatim independent Claude Opus, Fable 5.2 & Neon Xhigh pre-run & post-run audits
+└── tests/                    # Fast CPU CI invariant & hygiene tests (49/49 pytest PASS)
 ```
 
 ---
@@ -135,7 +154,7 @@ platonic-manifolds/
 | Repository | Focus | License |
 |---|---|---|
 | **`project-89/coherence-lattice`** | Thin front-door meta-repo, `PROGRAM_MAP.md`, `.gitmodules`, stewardship | `Apache-2.0` / `CC-BY-4.0` |
-| **`project-89/Foundation`** | Lean 4 formal math spine (**`2,561` unified nodes**, `0 sorry`) + `Living Mind` organisms | `Apache-2.0` / `CC-BY-4.0` / `AGPL-3.0-only` |
+| **`project-89/Foundation`** | Lean 4 formal math spine (**`2,579` unified nodes**, `0 sorry`) + `Living Mind` organisms | `Apache-2.0` / `CC-BY-4.0` / `AGPL-3.0-only` |
 | **`project-89/platonic-manifolds`** *(this repo)* | Zero-NN representation geometry, `zero_nn` library, Platonic Rotation, 2D/3D molecular resonance | `Apache-2.0` / `CC-BY-4.0` |
 | **`project-89/coherence-compression`** | Transformer & Video-DiT anatomy, `M7+M8` virtual-memory KV folding, `Gate 18` portable memory | `Apache-2.0` / `CC-BY-4.0` |
 | **`project-89/llama.cpp-fold`** | Experimental C++/Metal GGUF runtime fork (`Fold-KV`) | `MIT` |
