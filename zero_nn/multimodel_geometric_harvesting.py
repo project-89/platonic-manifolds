@@ -158,6 +158,7 @@ def score_donor_sector_coherence(
                 "loop_closure_score": None,
                 "change_rate": 0.0,
                 "d_eff_pr": 1.0,
+                "op_pr_delta": 1.0,
                 "non_trivial_gate": 0.0,
                 "raw_equiv": 0.5,
                 "shrunk_equiv": 0.5,
@@ -228,6 +229,15 @@ def score_donor_sector_coherence(
                     R_ops[mid] = _polar_orth_canonical(Zn.T @ Zp)
                     max_orth_err = max(max_orth_err, float(np.linalg.norm(R_ops[mid].T @ R_ops[mid] - I_D, ord="fro")))
 
+            # 2b. Module 25 Gauge Operator Participation Ratio PR(G_op), G_op[a,b] = <R_a Z_f^T, R_b Z_f^T>_F
+            # Exact O(D) conjugation invariant restricted to the active state fiber (eliminating nullspace & -I shift):
+            # equals M (e.g. 4.0) for M distinct orthogonal group actions and collapses to 1.0 under rank-1 operator collapse!
+            op_acts = np.stack([(R_ops[m] @ Z_f.T).ravel() for m in range(int(n_moves))], axis=0)
+            G_op = op_acts @ op_acts.T
+            tr_op = float(np.trace(G_op))
+            frob2_op = float(np.sum(G_op * G_op))
+            op_pr_delta = float((tr_op * tr_op) / frob2_op) if frob2_op > 1e-18 else 1.0
+
             fit_hits, fit_cos = [], []
             for mid, src, dst in recs:
                 if 0 <= mid < int(n_moves):
@@ -278,6 +288,7 @@ def score_donor_sector_coherence(
             mean_loop_cos = float(np.mean(loop_cos_vals)) if loop_cos_vals else None
         else:
             d_eff_pr = 1.0
+            op_pr_delta = 1.0
             mono_s = True
             orth_fit_acc = 0.0
             orth_fit_cos = 0.0
@@ -303,8 +314,14 @@ def score_donor_sector_coherence(
         n_eff = float(n_tr) + 0.5 * (det_den + bij_den)
         shrunk_equiv = (n_eff * raw_equiv + float(prior_strength) * 0.5) / (n_eff + float(prior_strength))
 
-        # Coherence-Capital non-collapse gate (prevents trivial constant A->A or gibberish parse-fail gaming!)
-        non_trivial_gate = min(1.0, change_rate / 0.25) * min(1.0, max(d_eff_pr - 1.0, 0.0) / 1.5)
+        # Coherence-Capital non-collapse gate (Spatial PR + Module 25 Gauge Operator PR):
+        # Prevents constant A->A collapse, gibberish parse-fail, AND rank-1 operator collapse (all moves -> same rival)!
+        spatial_gate = min(1.0, change_rate / 0.25) * min(1.0, max(d_eff_pr - 1.0, 0.0) / 1.5)
+        # Normalized Gauge Operator PR gate: saturates cleanly at 1.0 once PR(G_op) >= 1 + 0.75*(M-1)
+        # (accommodating finite-sample Z_CC off-diagonal cosines) and drops linearly to 0.0 at rank-1 collapse!
+        op_div_denom = max(0.75 * (float(n_moves) - 1.0), 1.0)
+        gauge_gate = min(1.0, max(op_pr_delta - 1.0, 0.0) / op_div_denom) if int(n_moves) >= 2 else 1.0
+        non_trivial_gate = float(spatial_gate * gauge_gate)
         coh_score = float(parse_cov * non_trivial_gate * shrunk_equiv)
         tau_s = max(float(min_tau), coh_score ** float(power))
 
@@ -326,6 +343,7 @@ def score_donor_sector_coherence(
             "loop_closure_score": loop_closure_score,
             "change_rate": float(change_rate),
             "d_eff_pr": float(d_eff_pr),
+            "op_pr_delta": float(op_pr_delta),
             "non_trivial_gate": float(non_trivial_gate),
             "raw_equiv": float(raw_equiv),
             "shrunk_equiv": float(shrunk_equiv),
@@ -635,6 +653,7 @@ def select_multimodel_precision_fisher_schedule(
     total_budget: int,
     warm_pairs: Sequence[Tuple[int, int]],
     eps_reg: float = 1.0,
+    allow_duplicate_prompts: bool = False,
 ) -> Dict[str, Any]:
     """
     Greedy Multi-Model Precision-Weighted Fisher D-Optimal Active Query Router
@@ -668,6 +687,8 @@ def select_multimodel_precision_fisher_schedule(
     selected: List[Tuple[int, int]] = []
     selected_set = set()
     sum_gains = 0.0
+    live_counts = np.zeros((M_d, K), dtype=np.int64)
+    live_donor_tot = np.zeros(M_d, dtype=np.int64)
 
     def _apply_sm(d_idx: int, p_idx: int) -> float:
         s = int(sec_arr[p_idx])
@@ -681,6 +702,8 @@ def select_multimodel_precision_fisher_schedule(
         A_inv[s] -= (w / denom) * np.outer(Ax, Ax)
         selected.append((int(d_idx), int(p_idx)))
         selected_set.add((int(d_idx), int(p_idx)))
+        live_counts[int(d_idx), s] += 1
+        live_donor_tot[int(d_idx)] += 1
         return gain
 
     for d_idx, p_idx in warm_pairs:
@@ -692,8 +715,10 @@ def select_multimodel_precision_fisher_schedule(
 
     # Pre-group prompts by sector for fast vectorized leverage evaluation
     sec_prompts = [np.where(sec_arr == s)[0] for s in range(K)]
+    queried_prompts = {p_idx for _d_idx, p_idx in selected_set}
     while len(selected) < int(total_budget):
         best_gain = -1.0
+        best_tie_key: Optional[Tuple[int, int, int, int]] = None
         best_pair: Optional[Tuple[int, int]] = None
         for s in range(K):
             p_idxs = sec_prompts[s]
@@ -702,24 +727,38 @@ def select_multimodel_precision_fisher_schedule(
             Xs = X[p_idxs]
             # Exact leverage q_i = x_i^T A_s^{-1} x_i for all prompts in sector s
             quads = np.einsum("ij,jk,ik->i", Xs, A_inv[s], Xs)
-            # Only the highest-tau available donor matters for each prompt, so scan donors by descending tau
-            d_order = np.argsort(-taus[:, s])
+            # Round-robin balanced tie-breaking under equal tau: sort by (-tau, sector_count, total_donor_count, d)
+            d_order = sorted(
+                range(M_d),
+                key=lambda di: (-round(float(taus[di, s]), 12), int(live_counts[di, s]), int(live_donor_tot[di]), di),
+            )
+            max_q = float(np.max(quads))
             for d_idx in d_order:
-                tau = float(taus[int(d_idx), s])
+                tau = float(taus[d_idx, s])
                 w = inv_eps * tau
-                # Upper bound check: if even max quad cannot beat best_gain, skip remaining lower-tau donors in sector s
-                if math.log(1.0 + w * float(np.max(quads))) <= best_gain + 1e-15:
+                if math.log(1.0 + w * max_q) < best_gain - 1e-12:
                     break
                 for loc_j, p_idx in enumerate(p_idxs.tolist()):
-                    if (int(d_idx), p_idx) in selected_set:
+                    if (d_idx, p_idx) in selected_set:
+                        continue
+                    if (not allow_duplicate_prompts) and (p_idx in queried_prompts):
                         continue
                     g = math.log(1.0 + w * float(quads[loc_j]))
-                    if g > best_gain + 1e-15:
+                    tie_key = (int(live_counts[d_idx, s]), int(live_donor_tot[d_idx]), d_idx, p_idx)
+                    if (g > best_gain + 1e-12) or (
+                        abs(g - best_gain) <= 1e-12 and (best_tie_key is None or tie_key < best_tie_key)
+                    ):
                         best_gain = g
-                        best_pair = (int(d_idx), p_idx)
+                        best_tie_key = tie_key
+                        best_pair = (d_idx, p_idx)
         if best_pair is None:
+            if not allow_duplicate_prompts:
+                # Fallback only if every prompt has already been queried once
+                allow_duplicate_prompts = True
+                continue
             break
         sum_gains += _apply_sm(best_pair[0], best_pair[1])
+        queried_prompts.add(best_pair[1])
 
     # Exact direct log-det check for Sherman-Morrison MDL telescoping verification
     exact_logdet = 0.0

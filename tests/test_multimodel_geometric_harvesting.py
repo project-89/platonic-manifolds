@@ -230,3 +230,48 @@ def test_multimodel_precision_fisher_routing_sm_telescoping():
     # Every active call after the 27 warm calls must route exclusively to the diagonal specialist!
     assert cm[0, 0] > 15 and cm[1, 1] > 15 and cm[2, 2] > 15
     assert cm[0, 1] == 3 and cm[0, 2] == 3 and cm[1, 0] == 3 and cm[2, 0] == 3
+
+
+def test_gauge_operator_pr_catches_rank1_rival_operator_collapse():
+    rng = np.random.default_rng(1505)
+    states = [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
+    # Sector 0: true 4 distinct S_3 moves; Sector 1: ALL 4 moves deterministically apply swap_01 (rank-1 gauge collapse!)
+    tr = []
+    for _ in range(200):
+        s0 = states[int(rng.integers(0, 6))]
+        m = int(rng.integers(0, 4))
+        tr.append((0, m, s0, _s3_apply(s0, m)))
+        tr.append((1, m, s0, _s3_apply(s0, 0)))  # 100% deterministic & bijective, yet rank-1 collapsed!
+    sc = score_donor_sector_coherence(tr, n_sectors=2, n_moves=4, expected_steps_by_sector=[200, 200], fiber_dim=16, seed=1505)
+    assert sc["sector_details"][0]["op_pr_delta"] > 3.0
+    assert sc["sector_details"][1]["op_pr_delta"] < 1.05
+    assert sc["sector_coherence_scores"][0] > 0.90
+    assert sc["sector_coherence_scores"][1] < 0.05
+
+
+def test_unweighted_multimodel_fisher_balanced_tie_breaking():
+    rng = np.random.default_rng(1506)
+    N, d = 90, 12
+    X = rng.standard_normal((N, d))
+    X /= np.linalg.norm(X, axis=1, keepdims=True)
+    sec_ids = [i // 30 for i in range(N)]
+    donors = ["donor_A", "donor_B", "donor_C"]
+    taus_unw = np.ones((3, 3), dtype=np.float64)
+    warm = [(di, s * 30 + j) for s in range(3) for j in range(3) for di in range(3)]
+    sched = select_multimodel_precision_fisher_schedule(
+        X, sec_ids, donors, taus_unw, total_budget=81, warm_pairs=warm, eps_reg=1.0, allow_duplicate_prompts=False
+    )
+    assert sched["total_calls"] == 81
+    assert sched["sm_telescoping_err"] < 1e-12
+    cm = sched["counts_matrix"]
+    # Under equal tau === 1, all 3 donors must share active calls evenly (27 each total, max imbalance <= 1 per sector!)
+    donor_totals = cm.sum(axis=1)
+    assert np.all(donor_totals == 27), f"Unbalanced unweighted totals: {donor_totals}"
+    for s in range(3):
+        assert int(np.max(cm[:, s]) - np.min(cm[:, s])) <= 1, f"Unbalanced sector {s}: {cm[:, s]}"
+    # Permuting donor order must produce the exact same total Fisher logdet and sorted allocation profile
+    sched_perm = select_multimodel_precision_fisher_schedule(
+        X, sec_ids, ["donor_C", "donor_A", "donor_B"], taus_unw, total_budget=81, warm_pairs=warm, eps_reg=1.0, allow_duplicate_prompts=False
+    )
+    assert abs(sched["total_fisher_logdet"] - sched_perm["total_fisher_logdet"]) < 1e-12
+    assert np.all(sched_perm["counts_matrix"].sum(axis=1) == 27)
