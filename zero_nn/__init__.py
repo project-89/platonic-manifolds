@@ -153,8 +153,30 @@ from .unsupervised_fiber_transfer import (
     polar_procrustes_denoising_margin,
     select_precision_weighted_fisher_subset,
 )
+from .gauge_coherence_capital import (
+    anti_self_dual_su2_4,
+    apply_subspace_factored_gauge_fold,
+    chirality_index_so4,
+    direct_sum_density,
+    discover_gauge_operators_from_stream,
+    estimate_algebraic_equivariance_precision,
+    filter_transitions_by_equivariance,
+    gauge_curv_grad,
+    gauge_curvature,
+    gauge_frobsq_grad,
+    gauge_gram,
+    gauge_spherical_grad,
+    hodge_dual_so4,
+    normalized_gauge_capital,
+    participation_ratio_gram,
+    riemannian_hessian_su2_crystal,
+    self_dual_su2_4,
+    solve_unified_metriplectic_ascent,
+    unified_space_gauge_observables,
+    unified_spherical_grads,
+)
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"
 
 __all__ = [
     "__version__",
@@ -271,4 +293,24 @@ __all__ = [
     "fit_self_consistent_precision_weights",
     "select_precision_weighted_fisher_subset",
     "polar_procrustes_denoising_margin",
+    "gauge_gram",
+    "gauge_curvature",
+    "participation_ratio_gram",
+    "direct_sum_density",
+    "normalized_gauge_capital",
+    "unified_space_gauge_observables",
+    "gauge_curv_grad",
+    "gauge_frobsq_grad",
+    "gauge_spherical_grad",
+    "unified_spherical_grads",
+    "solve_unified_metriplectic_ascent",
+    "self_dual_su2_4",
+    "anti_self_dual_su2_4",
+    "hodge_dual_so4",
+    "chirality_index_so4",
+    "riemannian_hessian_su2_crystal",
+    "discover_gauge_operators_from_stream",
+    "apply_subspace_factored_gauge_fold",
+    "estimate_algebraic_equivariance_precision",
+    "filter_transitions_by_equivariance",
 ]
