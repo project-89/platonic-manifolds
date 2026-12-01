@@ -146,6 +146,13 @@ from .trace_manifold_transfer import (
     rollout_associative_step_chain,
     select_d_optimal_prompt_subset,
 )
+from .unsupervised_fiber_transfer import (
+    discover_unsupervised_transition_fiber,
+    filter_transitions_by_self_consistency,
+    fit_self_consistent_precision_weights,
+    polar_procrustes_denoising_margin,
+    select_precision_weighted_fisher_subset,
+)
 
 __version__ = "0.7.0"
 
@@ -259,4 +266,9 @@ __all__ = [
     "competing_basin_contrastive_relax",
     "eval_context_anchored_negation_reflection",
     "select_d_optimal_prompt_subset",
+    "discover_unsupervised_transition_fiber",
+    "filter_transitions_by_self_consistency",
+    "fit_self_consistent_precision_weights",
+    "select_precision_weighted_fisher_subset",
+    "polar_procrustes_denoising_margin",
 ]
