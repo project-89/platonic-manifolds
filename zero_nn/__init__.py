@@ -135,8 +135,19 @@ from .wave14_continuous_fiber import (
     symmetric_mahalanobis_cosine,
     truncate_atlas_subspace,
 )
+from .trace_manifold_transfer import (
+    build_trace_coherence_capital_manifold,
+    competing_basin_contrastive_relax,
+    eval_context_anchored_negation_reflection,
+    fit_abelian_step_bank,
+    fit_ridge_step_bank,
+    fit_sector_step_procrustes_bank,
+    o_d_invariant_gram_distance,
+    rollout_associative_step_chain,
+    select_d_optimal_prompt_subset,
+)
 
-__version__ = "0.6.0"
+__version__ = "0.7.0"
 
 __all__ = [
     "__version__",
@@ -239,4 +250,13 @@ __all__ = [
     "contrastive_basin_energy",
     "contrastive_spherical_gradient_force",
     "contrastive_spherical_relaxation",
+    "build_trace_coherence_capital_manifold",
+    "o_d_invariant_gram_distance",
+    "fit_sector_step_procrustes_bank",
+    "fit_abelian_step_bank",
+    "fit_ridge_step_bank",
+    "rollout_associative_step_chain",
+    "competing_basin_contrastive_relax",
+    "eval_context_anchored_negation_reflection",
+    "select_d_optimal_prompt_subset",
 ]
