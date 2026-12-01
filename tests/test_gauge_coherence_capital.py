@@ -130,6 +130,23 @@ def test_zero_backprop_filler_vs_nonabelian_operator_discovery_and_subspace_fold
     assert set(disc["discovered_fillers"]) == set(fillers)
     assert disc["mean_group_commutator_frob"] > 0.5
     assert disc["max_orth_err"] < 1e-13
+    # Nullspace-clean canonical polar factor must keep filler displacements tiny (< 0.10) even when dim > |state_vocab|
+    filler_idx = [disc["token_to_idx"][t] for t in fillers]
+    assert float(np.max(disc["disp_scores"][filler_idx])) < 0.10
+
+    # All-filler stream guard: 0 operators falsely discovered when all tokens are jittered fillers!
+    tr_all_fillers = []
+    cur_af = perms[0]
+    for _ in range(1200):
+        tok = fillers[int(rng.integers(0, len(fillers)))]
+        nxt = perms[int(rng.integers(0, 6))] if rng.random() < 0.03 else cur_af
+        tr_all_fillers.append((tok, cur_af, nxt))
+        cur_af = nxt
+    disc_af = discover_gauge_operators_from_stream(
+        tr_all_fillers, perms, fillers, dim=16, cc_steps=40, seed=1409, min_disp_floor=0.12
+    )
+    assert len(disc_af["discovered_operators"]) == 0
+    assert float(np.max(disc_af["disp_scores"])) < 0.10
 
     # Verify exact 20-step deep rollout with 90% interleaved fillers via subspace-factored fold!
     Z_f = disc["fiber"]["Z_fiber"]
@@ -190,3 +207,25 @@ def test_zero_extra_draw_algebraic_equivariance_precision_and_filtering():
     cons_err = np.mean([0.0 if truth[i] else 1.0 for i in filt["consistent_indices"]])
     incs_err = np.mean([0.0 if truth[i] else 1.0 for i in filt["inconsistent_indices"]])
     assert incs_err > cons_err + 0.40
+
+
+def test_all_filler_stream_zero_false_positives_and_nullspace_cleanliness():
+    """Verify P0-1 canonical polar guard: all-filler stream with 3% jitter discovers ZERO operators."""
+    rng = np.random.default_rng(1404)
+    perms = [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]
+    fillers = [f"bg_{i:02d}" for i in range(20)]
+    transitions = []
+    cur = perms[0]
+    for _ in range(2400):
+        tok = fillers[int(rng.integers(0, len(fillers)))]
+        nxt = perms[int(rng.integers(0, len(perms)))] if rng.random() < 0.03 else cur
+        transitions.append((tok, cur, nxt))
+        cur = nxt
+
+    disc = discover_gauge_operators_from_stream(
+        transitions, perms, fillers, dim=16, cc_steps=60, shrink_lambda=0.0, seed=1404, min_disp_floor=0.12
+    )
+    assert len(disc["discovered_operators"]) == 0
+    assert set(disc["discovered_fillers"]) == set(fillers)
+    assert float(np.max(disc["disp_scores"])) < 0.10
+    assert disc["max_orth_err"] < 1e-13

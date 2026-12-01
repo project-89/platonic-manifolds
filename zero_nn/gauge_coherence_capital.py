@@ -39,6 +39,7 @@ from typing import Any, Dict, Hashable, List, Optional, Sequence, Tuple
 import numpy as np
 
 from .nematic_lohe import row_l2_normalize
+from .trace_manifold_transfer import _polar_orth_canonical
 from .unsupervised_fiber_transfer import discover_unsupervised_transition_fiber
 
 
@@ -124,6 +125,7 @@ def unified_space_gauge_observables(
 ) -> Dict[str, float]:
     """Exact Module 25/26 Unified Space ⊕ Gauge observables for (z, Om)."""
     K64 = np.asarray(K, dtype=np.float64)
+    K64 = 0.5 * (K64 + K64.T)
     z64 = np.asarray(z, dtype=np.float64)
     Om64 = np.asarray(Om, dtype=np.float64)
     G_S = z64 @ z64.T
@@ -219,6 +221,7 @@ def unified_spherical_grads(
 ) -> Tuple[np.ndarray, np.ndarray]:
     """Exact Module 26 Thm 2b analytical spherical gradients (unifiedSpaceGrad, unifiedGaugeGrad)."""
     K64 = np.asarray(K, dtype=np.float64)
+    K64 = 0.5 * (K64 + K64.T)
     z64 = np.asarray(z, dtype=np.float64)
     Om64 = np.asarray(Om, dtype=np.float64)
     G_S = z64 @ z64.T
@@ -436,8 +439,8 @@ def riemannian_hessian_su2_crystal(p: float = 1.0, eps: float = 1e-5) -> Dict[st
 # 3. Zero-Backprop Unsupervised Filler (R = I) vs. Curved Operator Discovery
 # ---------------------------------------------------------------------------
 def _polar_procrustes(M: np.ndarray) -> np.ndarray:
-    U, _, Vt = np.linalg.svd(M, full_matrices=False)
-    return U @ Vt
+    """Canonical orthogonal polar factor leaving the zero-singular-value nullspace aligned to I."""
+    return _polar_orth_canonical(M)
 
 
 def discover_gauge_operators_from_stream(
@@ -455,13 +458,16 @@ def discover_gauge_operators_from_stream(
       Given anonymous `(token, prev_state, next_state)` transitions with ZERO token-type labels
       and ZERO hand-built state frames:
         1. Discovers the unit-sphere state fiber `Z_CC` strictly from state-to-state co-transitions.
-        2. Fits a candidate orthogonal operator `R_v ∈ O(dim)` via polar Procrustes for every token `v`.
-        3. Scores every token by displacement `delta_v = ||R_v - I||_F / sqrt(dim)` AND marginal
-           non-Abelian Yang-Mills commutator activity `kappa_v = sum_u ||[Om_v, Om_u]||_F^2`, where
-           `Om_v = (1/2)(R_v - R_v^T)`.
+        2. Fits a canonical orthogonal operator `R_v ∈ O(dim)` via nullspace-aligned polar
+           Procrustes (`_polar_orth_canonical`) for every token `v`, avoiding arbitrary nullspace
+           rotations when `dim > |state_vocab|`.
+        3. Scores every token by displacement `delta_v = ||R_v - I||_F / sqrt(dim)`, empirical
+           state-change rate, and marginal discrete group commutator activity
+           `kappa_v = sqrt(mean_{u != v} ||[R_v, R_u]||_F^2) / sqrt(dim)` (which cleanly detects
+           non-Abelian order-2 reflections even when `R_v^T = R_v` has zero skew part).
         4. Separates transparent fillers (`R_v := I`, Module 25 Thm 4a) from curved non-Abelian
-           operators (`R_v ∈ O(dim)`, Module 25 Thm 3) via unsupervised Otsu / largest-gap bimodal
-           thresholding on displacement + curvature scores (zero token-type labels!).
+           operators (`R_v ∈ O(dim)`, Module 25 Thm 3) via unsupervised largest-gap bimodal
+           thresholding guarded by `min_disp_floor` (zero token-type labels!).
     """
     tok_list = list(dict.fromkeys(token_vocab))
     tok_to_idx = {t: i for i, t in enumerate(tok_list)}
@@ -507,8 +513,8 @@ def discover_gauge_operators_from_stream(
         R_raw[ti] = _polar_procrustes(M_t)
         disp_scores[ti] = math.sqrt(_frob_sq(R_raw[ti] - I_D)) / math.sqrt(float(D))
 
-    # Step 3: Compute skew generators & marginal non-Abelian commutator curvature activity per token!
-    # Include both skew commutator [Om_a, Om_b] AND group commutator [R_a, R_b] (crucial for order-2 reflections where R^T=R => Om=0!)
+    # Step 3: Compute skew parts (for Lie-algebra Gauge Capital diagnostic) and marginal discrete
+    # group commutator activity ||[R_a, R_b]||_F (detects both rotations and order-2 reflections where R^T=R => Om=0!)
     Om_raw = 0.5 * (R_raw - np.swapaxes(R_raw, 1, 2))
     comm_activity = np.zeros(n_toks, dtype=np.float64)
     for a in range(n_toks):
@@ -606,10 +612,11 @@ def apply_subspace_factored_gauge_fold(
         Q_acc = R_t @ Q_acc
     f_comp = Q_acc @ np.asarray(fiber_vec, dtype=np.float64)
     assoc_err = float(np.linalg.norm(f - f_comp))
+    base_drift = float(np.linalg.norm(b0 - np.asarray(base_vec, dtype=np.float64)))
     return {
         "base_final": b0,
         "fiber_final": f,
-        "base_drift": 0.0,
+        "base_drift": base_drift,
         "associativity_err": assoc_err,
         "Q_composed": Q_acc,
     }
