@@ -256,8 +256,19 @@ from .spontaneous_organogenesis import (
     sample_haar_so,
     sympathetic_reawakening_cascade,
 )
+from .hierarchical_npd_10k import (
+    PHYSICAL_10K_ZERO_ARGMAX_FUNCTIONS,
+    c0_naive_global_all_osc_ode,
+    c0_scale_invariant_lit_only_ode,
+    evolve_blank_10k_bank,
+    grow_tier2_meta_coupling,
+    hierarchical_npd_sympathetic_cascade,
+    recruit_sparse_tier2_npd_bridges,
+    sparse_npd_memory_stats,
+    tier2_noncircular_meta_weights,
+)
 
-__version__ = "0.14.0"
+__version__ = "0.15.0"
 
 __all__ = [
     "__version__",
@@ -465,4 +476,13 @@ __all__ = [
     "random_orthogonal_split",
     "sample_haar_so",
     "sympathetic_reawakening_cascade",
+    "PHYSICAL_10K_ZERO_ARGMAX_FUNCTIONS",
+    "c0_naive_global_all_osc_ode",
+    "c0_scale_invariant_lit_only_ode",
+    "evolve_blank_10k_bank",
+    "grow_tier2_meta_coupling",
+    "hierarchical_npd_sympathetic_cascade",
+    "recruit_sparse_tier2_npd_bridges",
+    "sparse_npd_memory_stats",
+    "tier2_noncircular_meta_weights",
 ]
