@@ -212,8 +212,28 @@ from .goc_battery_and_mouth import (
     svd_ridge_gcv_fit_predict,
     vr_max_h1_persistence_exact,
 )
+from .reflexive_self_monitoring import (
+    build_so_self_basis,
+    build_so_self_rotation,
+    calibrate_c3_prime_intrinsic_ruler,
+    canonical_gibbs_50k_surprisal_batch,
+    center_group_orbit_fiber,
+    compute_auroc_exact,
+    fit_affine_organ4_mouth,
+    fit_autoregressive_abelian_mouth,
+    fit_autoregressive_o256_mouth,
+    global_homothety_norm,
+    init_so_self_state,
+    intrinsic_boltzmann_coherence,
+    polar_hemisphere_lift,
+    read_so_confidence_signal,
+    read_so_metacognitive_angle,
+    run_c3_prime_intrinsic_curvature,
+    speak_autoregressive_o256_mouth,
+    step_so_self_gauge,
+)
 
-__version__ = "0.12.0"
+__version__ = "0.13.0"
 
 __all__ = [
     "__version__",
@@ -381,4 +401,22 @@ __all__ = [
     "speak_organ4_50k_mouth",
     "svd_ridge_gcv_fit_predict",
     "vr_max_h1_persistence_exact",
+    "build_so_self_basis",
+    "build_so_self_rotation",
+    "calibrate_c3_prime_intrinsic_ruler",
+    "canonical_gibbs_50k_surprisal_batch",
+    "center_group_orbit_fiber",
+    "compute_auroc_exact",
+    "fit_affine_organ4_mouth",
+    "fit_autoregressive_abelian_mouth",
+    "fit_autoregressive_o256_mouth",
+    "global_homothety_norm",
+    "init_so_self_state",
+    "intrinsic_boltzmann_coherence",
+    "polar_hemisphere_lift",
+    "read_so_confidence_signal",
+    "read_so_metacognitive_angle",
+    "run_c3_prime_intrinsic_curvature",
+    "speak_autoregressive_o256_mouth",
+    "step_so_self_gauge",
 ]
