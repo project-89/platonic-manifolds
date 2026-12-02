@@ -4,7 +4,7 @@
 
 > **Core Ethos:** *No hype, all physics, math, and geometry.* Pretrained neural models trained by backpropagation converge onto a shared relational subspace (up to orthogonal rotation) because gradient descent approximates a pre-existing convex spherical equilibrium of the underlying coupling operator. Here we provide the reusable pure-math **`zero_nn`** library, plug-in physical domain encoders (starting with fail-closed world graphs and $E(3)$-invariant 3D molecular electron density), reproducible benchmarks, focused preprints, and verbatim independent Claude Opus adversarial audits.
 
-> **Program Status & Roadmap (`2026-12-01`):** See [`STATUS_AND_NEXT.md`](STATUS_AND_NEXT.md) for the complete standalone workspace status, pure geometric intelligence transfer assessment, and ordered roadmap (`EXP-NEXT-16`, Lean 4 Cross-Company Cancellation, Living Mind closed-loop integration). All `9` experiment suites (`94` scripts, `16` pre-registrations) are unified under [`experiments/`](experiments/README.md).
+> **Program Status & Roadmap (`2026-12-01`):** See [`STATUS_AND_NEXT.md`](STATUS_AND_NEXT.md) for the complete standalone workspace status, pure geometric intelligence transfer assessment, and ordered roadmap (`EXP-NEXT-16` **12/12 PASS**, Lean 4 Cross-Company Cancellation + Paper 6, `Organ 4` Mouth & Continuous Lie-Group Sectors). All `11` experiment suites (`97` scripts, `17` pre-registrations) are unified under [`experiments/`](experiments/README.md).
 
 ---
 
@@ -115,6 +115,12 @@ from zero_nn import (
     discover_prose_gauge_operators,
     rollout_prose_subspace_fold,
     select_multimodel_precision_fisher_schedule,
+    harvest_soft_gated_multimodel_bundle,
+    embed_o_to_so_ambient,
+    embed_vec_to_ambient_sphere,
+    build_train_whitened_timecell_keys,
+    apply_angular_cue_noise,
+    physical_c0_candidate_wta_decision,
     LivingPlatonicManifold,
     select_max_surprise_subset,
     ratio_margin_score,
@@ -143,6 +149,12 @@ Optional domain extras: `pip install -e ".[chem]"` (`RDKit`, `scikit-learn`), `.
 ## Formal Lean 4 Verification (`project-89/Foundation`)
 
 All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0 sorry`, `#print axioms ⊆ [propext, Classical.choice, Quot.sound]`) in **`project-89/Foundation`** (**`2,604` live `GenViews`-verified nodes at `ba83b3b50`**; `generated/registry.yaml @ 110b73cbc` at `2,598` pre-M25 view refresh, `PROGRAM CHECK PASS`), including `PlatonicProcrustes.lean`, `CouplingLaplacianPlatonic.lean`, `ZeroNNFrontierTheorems.lean` (`26` thms), `SpectralLoheNystromDuality.lean` (`38` thms, Fable 5.2 2-round PASS), `CausalBurgShermanMorrison.lean` (`19` thms, 3-round Fable 5.2 PASS), **`CoherenceCapitalPlatonicLohe.lean` (`19` thms, `2 .rooted` + `17 .mathematics`, 2-round Fable 5.2 `--effort xhigh` PASS)**, **Wave 14 (`ContinuousCurveFiberSymbolicTransport.lean`, `MetricCompatibilityAndShrinkage.lean`, `BipartiteFiberFoldingVsEMA.lean`, `DriftRobustNavigationAndSwitching.lean`, `+13` Rung-0 thms, 3–4 round Opus 5.5 PASS)**, **Wave 16-C (`TraceManifoldTransferAndAnchorGeometry.lean`, `+5` `.rooted` Rung-0 thms, Opus 5.5 R1 remediated → Cold Referee R2 `APPROVE: 0B/0S`)**, **Wave 17-B (`HeteroscedasticFisherAndUnsupervisedFiber.lean`, `+4` `.rooted` Rung-0 thms, Cold Neon Xhigh Referee `APPROVE: 0B/0S`)**, **Module 25 (`GaugeCoherenceCapitalAndMetriplecticDynamics.lean`, `Foundation/main @ ba83b3b50`, Dual-Family PASS)** + **Module 26 (`UnifiedGaugeMetriplecticAscent.lean`, staged on `exp/lean-m26-unified-ascent @ de06157ad`, Gemini R2 PASS)**, `IsotropySNRTradeoffLaws.lean` (`5` thms), `ScaleInvariantActiveProbingLaws.lean` (`11` thms), `MolecularFieldGeometry.lean` (`50` thms), and `DarbouxEnsembleGeometry.lean` (`41` thms).
+
+- **Soft Cross-Company Coherence-Gated Pooling & Stressed Confirmatory `Stage S3` Living Mind Organ Transplant (`CONV-022` / `EXP-NEXT-16`, `zero_nn v0.11.0`, `77/77` `pytest` PASS; `results/FINDINGS_EXP_NEXT_16_STAGE_S3_LIVING_MIND_2026-12-01.md` `v1.1.0`; Pre-Run Cold Neon Xhigh R2 `PASS` + Cold Post-Run Neon Xhigh R2 `PASS: 0 P0 / 0 P1 / 0 P2`; `git_dirty = False` across both processes at `2eb1ee9`, `10/10` cross-process SHA-256 locks matched, `20/20` mandatory audits PASS, `zero_ml_imports = True`, `zero_argmax_in_wta_ast = True`, `zero_writes_to_foundation = True`, `0/1,800` cross-process parser mismatches, `max_orth = 1.02e-14`, `max_det = 1.13e-14`, `max_noether = 1.78e-15`, `max_abelian_comm = 5.69e-15`):** On a fresh, strictly disjoint `seed = 16000` benchmark (`0` overlap vs `EXP-NEXT-15`) across **four real offline MLX black-box models** (**Alibaba `Qwen3-4B`**, **Microsoft `Phi-4-mini`**, **Google `Gemma-3-4B`**, plus real weak 4th model **Alibaba `Qwen3-0.6B`**, `1,800` single-draw traces), **all `12 / 12` pre-registered directional Holm-3 hypotheses PASS** (`119.06 s` pure CPU64):
+  - **Family 1 (`3/3`, `p_holm <= 0.0332`):** With zero ground-truth labels, `Soft-Gated (p=0.5, abs=0.30, rel=0.45)` automatically assigns exact `0.0` weight to weak `Qwen3-0.6B` across all 3 sectors AND surgically excises weak `Phi-4-mini` on $S_3$, hitting **`75.56%`** (`D1=60.0%`, `D2=100.0%`, `D3=66.7%`) — beating every single-donor Zero-NN (`15.74%–53.89%`, `H1a p_holm = 9.16e-05`), beating `Winner Mosaic` (`66.11%`, `+9.44 pp`, `H1c p_holm = 0.0332`), outperforming `Sharp Fused p=4` (`69.44%`, descriptive) and `Raw Equal Pool 4-Model` (`62.22%`, descriptive), AND holding invariant at **`75.56%`** under an **8-donor Byzantine attack** (`4 real + 4 broken lazy-identity/constant-collapse`, exact `0.0` weight on all 4 broken donors) where `Raw Equal Pool 8-Model` collapses to **`16.67%`** (`+58.89 pp`, `20/0/0`, `H1b p_holm = 5.72e-06`).
+  - **Family 2 (`3/3`, all `p_holm = 5.72e-06`):** Docked strictly read-only into `Foundation`'s `LivingMindS2Body` (`O(24) ↪ SO(64)`, `det = +1.0` exact) under **tight register crowding (`M_fast = 24`, `18/24 = 75%` full)**, **`20°` geodesic angular recall noise**, and **100% zero-`argmax` physical `C0` candidate WTA** (`100.0%` 1-lit recall & WTA, `0` abstentions, `cos = 1.000000` on `180/180`), the live oscillator organism hits **`75.00%`** (`99.26%` of static `argmax`) — beating all 4 raw black-box neural LLMs (`43.24% / 26.57% / 22.69% / 22.59%`, `+31.76` to `+52.41 pp`), `Abelian SO(2)^12` (`19.44%`), `Step-Shuffled` (`26.11%`), `90° Noise` (`19.44%`), and `Identity` (`17.22%`).
+  - **Family 3 (`3/3`, all `p_holm = 1.14e-05`) & `R3` Depth-3 Mid-Thought Reboot:** Across `60` strictly cross-sector stacked episodes (`depth = 1..3`, ZERO Python stack) with `3` `Q_in` distractors + `1` FP outer commit write (`25%` FP rate) at every level, live `metriplectic_push_outer`/`pop_outer` scores **`85.00%`** overall (`d=1: 100.0%`, `d=2: 80.0%`, `d=3: 75.0%`) vs `No-Push` `19.72%`, **`77.50%`** on deep `d = 2, 3` vs `Abelian` `15.42%`, **`92.50%`** Joint Dual-Task Score (`100.0%` distractor survival, `min_pop_cos = 1.000000`), and **`20/20` bit-exact `R3` depth-3 mid-thought reboots** (`596.3 KB`, `0.0` state & post-pop readout diff).
+  - **Family 4 (`3/3`, all `20/0/0`, `p_holm = 5.72e-06`):** Under **`25%` corrupted action transitions (`η = 0.25`) + `90%` jittered narrative fillers**, unsupervised `CC_dirJW_p0.5` discovery achieves **`min F1 = 1.0000`** (`0` all-filler FP) and runs live inside `LivingMindS2Body` across **`400` unseen paraphrased `512–1,024`-clause stories** (`302,859` native `R_bg = I` filler steps, `100.0%` 1-lit recall & WTA) at **`91.50%`** (`86.50%` on deep `T = 1,024`) vs `Ungated` `20.75%`, `Abelian SO(2)^8` `18.00%`, `Order-Shuffled` `43.25%`, and `Identity` `12.00%`.
 
 - **Cross-Company Black-Box Geometric Harvesting, Closed-Loop Holonomy Tomography, Raw-Prose Operator Discovery & Equal-Budget Multi-Model Fisher Routing (`CONV-021` / `EXP-NEXT-15`, `zero_nn v0.10.0`, `70/70` `pytest` PASS; `results/FINDINGS_EXP_NEXT_15_MULTIMODEL_HARVESTING_2026-12-01.md` `v1.1.0`; Pre-Run Cold Neon Xhigh R2 `PASS` + Cold Post-Run Neon Xhigh R3 `PASS: 0 P0 / 0 P1 / 0 P2`; `git_dirty = False` across both processes, `8/8` strict SHA-256 locks, `16/16` mandatory audits PASS, `torch=False / mlx=False / transformers=False`, `0` parser mismatches across `1,350` single-draw traces, `max_orth <= 9.9e-15`, `max_assoc <= 9.9e-16`, `max_abel_comm <= 8.4e-15`, `base_drift = 0.0`, `sm_telescoping <= 4.0e-14`, `constant_collapse = 0.0`):** On a fresh `seed = 15000` 3-group benchmark ($S_3$, $\mathrm{Aff}(\mathbb{Z}/13\mathbb{Z})$, $D_4$) across **three competing companies' ~4B black-box LLMs** (**Alibaba `Qwen3-4B-4bit`**, **Microsoft `Phi-4-mini-instruct-4bit`**, **Google `Gemma-3-4B-it-4bit`**, strictly 1 `temp=0` draw per prompt), **`9 / 12` pre-registered Holm-3 hypotheses PASS** (`10.49s` CPU64) plus a major post-hoc discovery:
   - **Family 1 (`3/3`, all `20/0/0`, `p_holm = 5.72e-06`):** Pure-physics Coherence Capital (`CC_dirJW_p0.5`) separates non-Abelian English actions from `90%`-jittered narrative fillers at **`min F1 = 1.0000`** (`35.1×` $S_3$ / `30.6×` $D_4$ gap, `0` all-filler FP), hitting **`400/400 = 100.0%`** on unseen paraphrased `512–1024`-clause stories across 16 novel narrative scenes (`0.0` drift vs `joint_o24_diag` `max 1.08e-01`), crushing `Ungated` (`19.5%`), `Abelian SO(2)^8` (`27.0%`), `Coupled Thm 4b` (`15.0%`), `Deep Order-Shuffled` (`39.0%`), and `Identity` (`12.5%`).
@@ -186,10 +198,10 @@ All mathematical theorems underlying `zero_nn` are machine-checked in Lean 4 (`0
 
 ```text
 platonic-manifolds/
-├── zero_nn/                  # Core NumPy/SciPy library v0.10.0 (nematic_lohe, burg_resolvent, coherence_capital, sparse_coherence_capital, procrustes_gauge, fiber_bundle_lm, wave14_continuous_fiber, trace_manifold_transfer, unsupervised_fiber_transfer, gauge_coherence_capital, multimodel_geometric_harvesting, living_manifold, nystrom, causal_nematic, procrustes)
+├── zero_nn/                  # Core NumPy/SciPy library v0.11.0 (16 modules: nematic_lohe, burg_resolvent, coherence_capital, sparse_coherence_capital, procrustes_gauge, fiber_bundle_lm, wave14_continuous_fiber, trace_manifold_transfer, unsupervised_fiber_transfer, gauge_coherence_capital, multimodel_geometric_harvesting, living_mind_organ_transplant, living_manifold, nystrom, causal_nematic, procrustes)
 ├── domains/                  # Plug-in zero-NN physical domain encoders
 │   └── chemistry_3d_r3d/     # R3D v0: exact Waasmaier-Kirfel Debye + pH 7.4 Lebedev ESP + PySCF DFT check
-├── experiments/              # All 9 unified experiment suites (94 scripts, 16 preregs; gitignored cache/)
+├── experiments/              # All 11 unified experiment suites (97 scripts, 17 preregs; gitignored cache/)
 │   ├── platonic_centroid_causal/           # Paper 0: Platonic Rotation & centroid causal probing
 │   ├── zero_nn_platonic_plm/               # Paper 1: E6, E6 v4, E7b
 │   ├── r3d_zero_nn_electron_density/       # Paper 2: R3D v0 + PySCF DFT
@@ -198,7 +210,9 @@ platonic-manifolds/
 │   ├── r3d_v3_kabsch_bioisostere/          # Paper 2: R3D v3 + v3.2
 │   ├── zero_nn_e7_frontier/                # Papers 1, 3, 4: E7, Living Manifold, 50K Atlas, Organ 4, Fiber-Bundle LM, Wave 14
 │   ├── geometric_intelligence_transfer/    # Paper 5: EXP-NEXT-12, EXP-NEXT-13, EXP-NEXT-14
-│   └── exp_next_15_multimodel_harvesting/  # CONV-021 / EXP-NEXT-15: 3-Company Cross-Model Harvesting (R3 PASS)
+│   ├── exp_next_15_multimodel_harvesting/  # CONV-021 / EXP-NEXT-15: 3-Company Cross-Model Harvesting (R3 PASS)
+│   ├── stage_s3_living_mind_transplant/    # Stage S3 Living Mind Organ Transplant Pilot (read-only d433)
+│   └── exp_next_16_stage_s3_living_mind_confirmatory/ # CONV-022 / EXP-NEXT-16: Soft Gated Pooling + Stressed Stage S3 Confirmatory (12/12 PASS, R2 PASS)
 ├── STATUS_AND_NEXT.md        # Executive program status, geometric intelligence transfer & ordered roadmap
 ├── papers/
 │   ├── 00_platonic_rotation/
@@ -207,9 +221,9 @@ platonic-manifolds/
 │   ├── 03_living_platonic_dynamics/        # Paper 3 v1.0.2 (Living-World dK/dt!=0, Causal SM & Active Anchors)
 │   ├── 04_coherence_capital_gauge_atlas/   # Paper 4 v1.0.1 (50K Coherence Capital Atlas, Procrustes Gauge & Fiber-Bundle Hybrid LM)
 │   └── 05_geometric_extraction_gauge_capital/  # Paper 5 v1.0.0 (Black-Box Geometric Extraction & Unified Space ⊕ Gauge Capital, R2 PASS)
-├── results/                  # Compact verified JSON benchmark summaries (Pareto, online, causal, Living Manifold, Coherence Capital, 50K WikiText + Sentences, Organ 4 Procrustes Gauge, Fiber-Bundle 50K LM & Track B, Wave 14 CONV-017, EXP-NEXT-12..15 CONV-018..021, R3D, DFT)
+├── results/                  # Compact verified JSON benchmark summaries (Pareto, online, causal, Living Manifold, Coherence Capital, 50K WikiText + Sentences, Organ 4 Procrustes Gauge, Fiber-Bundle 50K LM & Track B, Wave 14 CONV-017, EXP-NEXT-12..16 CONV-018..022, Stage S3 Pilot, R3D, DFT)
 ├── audits/                   # Verbatim independent Claude Opus, Fable 5.2 & Neon Xhigh pre-run & post-run audits
-└── tests/                    # Fast CPU CI invariant & hygiene tests (70/70 pytest PASS)
+└── tests/                    # Fast CPU CI invariant & hygiene tests (77/77 pytest PASS)
 ```
 
 ---

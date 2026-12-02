@@ -10,11 +10,11 @@ All active `platonic-manifolds` development, library code, experiment scripts, f
 
 | Dimension | Current State | Verification |
 |---|---|---|
-| **Core Library (`zero_nn`)** | **`v0.10.0`** (`15` pure-NumPy/SciPy modules) | **`70 / 70` `pytest` PASS** (`< 2 s` CPU, zero ML/NN dependencies) |
+| **Core Library (`zero_nn`)** | **`v0.11.0`** (`16` pure-NumPy/SciPy modules) | **`77 / 77` `pytest` PASS** (`~3 s` CPU, zero ML/NN dependencies) |
 | **Research Papers (`papers/`)** | **`6` focused preprints (`00`–`05`)** | Papers `01`, `03`, `04`, `05` have `< 0.2 s` CPU `reproduce.py` suites + independent R2–R4 audits (**Paper 5 `v1.0.0` R2 `PASS: 0 P0 / 0 P1 / 0 P2`**) |
-| **Unified Experiments (`experiments/`)** | **`9` unified suites (`94` scripts, `16` pre-registrations)** | All `8` legacy `wayfaring/` suites cleanly migrated + `EXP-NEXT-15` built natively here (`0` path leaks, `94/94` syntax PASS) |
-| **Latest Frontier Run (`CONV-021` / `EXP-NEXT-15`)** | **Cross-Company Black-Box Harvesting (`Alibaba` + `Microsoft` + `Google`)** | **`9 / 12` Holm-3 PASS**, `16 / 16` mandatory audits, `8 / 8` SHA-256 locks, Pre-Run R2 `PASS` + **Cold Post-Run R3 `PASS (0 P0 / 0 P1 / 0 P2)`**, plus **`73.33%` Cross-Company Rival-Operator Cancellation** discovery |
-| **Formal Proof Spine (`../foundation/`)** | **`2,604` unified Lean 4 nodes (`0 sorry`)** | Waves 12, 14, 16-C, 17-B + Modules 25/26 (`GaugeCoherenceCapitalAndMetriplecticDynamics.lean` & `UnifiedGaugeMetriplecticAscent.lean`) |
+| **Unified Experiments (`experiments/`)** | **`11` unified suites (`97` scripts, `17` pre-registrations)** | All `8` legacy `wayfaring/` suites cleanly migrated + `EXP-NEXT-15`, `Stage S3` Pilot & `EXP-NEXT-16` built natively here (`0` path leaks) |
+| **Latest Frontier Run (`CONV-022` / `EXP-NEXT-16`)** | **Soft Coherence-Gated 4-Model Pooling + Stressed Confirmatory `Stage S3` Living Mind Organ Transplant** | **`12 / 12` Holm-3 PASS**, **`20 / 20` mandatory audits**, `10 / 10` cross-process SHA-256 locks, Pre-Run R2 `PASS` + **Cold Post-Run Neon Xhigh R2 `PASS (0 P0 / 0 P1 / 0 P2)`** (`75.56%` soft-gated / Byzantine-invariant; `75.00%` stressed zero-`argmax` Living Mind; `85.00%` depth 1–3 stacked multitasking + `20/20` `0.0`-diff `R3` depth-3 reboots; `91.50%` 25%-noisy raw-prose Living Mind across `400` stories) |
+| **Formal Proof Spine (`../foundation/`)** | **`2,612` unified Lean 4 nodes (`0 sorry`)** | Waves 12, 14, 16-C, 17-B + Modules 25–28 (`GaugeCoherenceCapitalAndMetriplecticDynamics`, `UnifiedGaugeMetriplecticAscent`, chiral Hessian/holonomy, context-lift semigroup) |
 | **Standalone Environment** | Local gitignored `.venv/` (`Python 3.11`, `platonic-manifolds[dev]`, `matplotlib`, `mlx-lm`) | Fully self-contained inside `coherence-lattice/platonic-manifolds/` |
 
 ---
@@ -47,24 +47,22 @@ All active `platonic-manifolds` development, library code, experiment scripts, f
 
 ## 3. Exact Ordered Roadmap — What Is Next
 
-### Priority 1 — `EXP-NEXT-16` (`CONV-022`): Soft Cross-Company Pooling & Noisy Multi-Model Prose Discovery
-- **Goal 1 (Unifying `EXP-NEXT-15`'s Phase Duality):** Test **soft sub-linear / linear cross-company precision pooling** (`power ∈ {0.5, 1.0}` + catastrophic-donor coherence gate) against equal pooling (`power = 0`), sharp weighting (`power = 4`), and winner-take-all — including an explicit **adversarial / garbage-donor injection stress test** (e.g., adding a 4th broken/random donor alongside Alibaba + Microsoft + Google) to verify that soft-gated pooling **preserves `73%+` Cross-Company Rival-Operator Cancellation** while automatically rejecting poisoned donors where raw equal pooling degrades.
-- **Goal 2 (Scaling Raw-Prose Operator Discovery):** Move Family 1 from synthetic jittered action templates to **real black-box LLM multi-step prose narratives** containing naturalistic distractors, noisy phrasing, and cross-company paraphrased actions — extracting clean `I_base ⊕ Q_fiber` operators with zero backprop and zero clause labels.
+### Completed Milestones (`2026-12-01`) — `EXP-NEXT-16` (`CONV-022`): Soft Cross-Company Pooling & Stressed Confirmatory `Stage S3` Living Mind Organ Transplant (**`12 / 12` HOLM-3 PASS, R2 `PASS: 0 P0 / 0 P1 / 0 P2`**)
+- **Frozen Results & Findings:** [`results/FINDINGS_EXP_NEXT_16_STAGE_S3_LIVING_MIND_2026-12-01.md`](results/FINDINGS_EXP_NEXT_16_STAGE_S3_LIVING_MIND_2026-12-01.md) (`v1.1.0`) + [`results/exp_next_16_stage_s3_living_mind_results.json`](results/exp_next_16_stage_s3_living_mind_results.json) + [`audits/NEON_XHIGH_POST_AUDIT_EXP_NEXT_16_2026-12-01.md`](audits/NEON_XHIGH_POST_AUDIT_EXP_NEXT_16_2026-12-01.md).
+- **Fam 1 (`3/3` PASS):** On fresh `seed = 16000` (`4` real offline MLX models: `Qwen3-4B`, `Phi-4-mini`, `Gemma-3-4B`, + real weak `Qwen3-0.6B`), zero-label `Soft-Gated (p=0.5, abs=0.30, rel=0.45)` excised weak `Qwen3-0.6B` everywhere and weak `Phi-4-mini` on $S_3$, hitting **`75.56%`** vs `Winner Mosaic` **`66.11%`** (`+9.44 pp`, `H1c p_holm = 0.0332`), `Sharp Fused p=4` (`69.44%`, descriptive), `Raw Equal Pool 4-Model` (`62.22%`, descriptive), and every single-donor Zero-NN (`15.74%–53.89%`, `H1a p_holm = 9.16e-05`); under an **8-donor Byzantine attack** (`4 real + 4 broken`), it stayed invariant at **`75.56%`** (`0.0` weight on all 4 broken donors) while `Raw Equal Pool` collapsed to **`16.67%`** (`H1b p_holm = 5.72e-06`).
+- **Fam 2 (`3/3` PASS):** Docked read-only into `Foundation`'s `LivingMindS2Body` (`M_fast = 24`, `75%` full, `20°` geodesic noise, 100% zero-`argmax` physical `C0` candidate WTA, `100.0%` 1-lit recall & WTA, `0` abstentions), the live oscillator mind scored **`75.00%`** (`99.26%` of static `argmax`), beating all 4 raw LLMs (`22.59%–43.24%`), `Abelian` (`19.44%`), `Step-Shuffled` (`26.11%`), `90° Noise` (`19.44%`), and `Identity` (`17.22%`) (all `p_holm = 5.72e-06`).
+- **Fam 3 (`3/3` PASS) & `R3` Depth-3 Reboot:** Across `60` strictly cross-sector `depth = 1..3` stacked episodes (`25%` FP outer writes, ZERO Python stack), live `push_outer`/`pop_outer` achieved **`85.00%`** overall (`d=1: 100%`, `d=2: 80%`, `d=3: 75%`) vs `No-Push` `19.72%`, **`77.50%`** on deep `d = 2, 3` vs `Abelian` `15.42%`, **`92.50%`** Joint Dual-Task Score (`100.0%` distractor survival, `min_pop_cos = 1.000000`), and **`20/20` bit-exact `R3` depth-3 mid-thought reboots** (`596.3 KB`, `0.0` state & post-pop readout diff).
+- **Fam 4 (`3/3` PASS):** Under **`25%` corrupted action transitions (`η = 0.25`) + `90%` jittered narrative fillers**, unsupervised `CC_dirJW_p0.5` achieved **`min F1 = 1.0000`** (`0` all-filler FP) and scored **`91.50%`** inside `LivingMindS2Body` across `400` unseen `512–1,024`-clause stories (`302,859` native `R_bg = I` filler steps; `86.50%` on deep `T = 1,024`) vs `Ungated` `20.75%`, `Abelian` `18.00%`, `Order-Shuffled` `43.25%`, and `Identity` `12.00%`.
 
-### Priority 2 — Lean 4 Formalization & Paper 6
-- **Lean 4 (`Foundation`):** Formalize the **Cross-Company Rival-Operator Cancellation Theorem** extending Wave 17-B Thm 4b1/4b2: proving exact orthogonal-Procrustes recovery thresholds when $K$ independent donors share true operator $R^\star$ with per-donor error rates $\eta_k$ and cross-donor wrong-operator overlap $\rho_{ij} < 1$ (showing that multi-donor cancellation rescues recovery even when individual donors approach or breach the single-donor $\eta = 1/2$ cliff!).
-- **Paper 6 (`papers/06_cross_company_geometric_harvesting/`):** Publication preprint unifying `EXP-NEXT-15` + `EXP-NEXT-16` + the new Lean 4 Cross-Company Cancellation theorem.
+### Priority 1 — Lean 4 Cross-Company Cancellation Theorem & Paper 6
+- **Lean 4 (`Foundation`):** Formalize the **Cross-Company Rival-Operator Cancellation & Soft Coherence-Gating Theorem** extending Wave 17-B Thm 4b1/4b2: proving exact orthogonal-Procrustes recovery thresholds when $K$ independent donors share true operator $R^\star$ with per-donor error rates $\eta_k$ and cross-donor wrong-operator overlap $\rho_{ij} < 1$, plus coherence-floor rejection bounds for lazy-identity/constant-collapse Byzantine donors.
+- **Paper 6 (`papers/06_cross_company_stage_s3_transplant/`):** Publication preprint unifying `EXP-NEXT-15` + `EXP-NEXT-16` (`Stage S3` Living Mind Organ Transplant) + the new Lean 4 Cross-Company Cancellation theorem.
 
-### Priority 3 — Closing the Loop Into the Living Mind (`Foundation` × `platonic-manifolds`) — **PILOT VERIFIED (`stage_s3_living_mind_transplant/`)!**
-- **First Surgical Organ Transplant Pilot Completed (`results/stage_s3_living_mind_transplant_pilot.json`, `34.98 s` CPU64, `zero_ml_imports = True`, strictly read-only import of `d433_body.py`):** Docked our cross-company `EXP-NEXT-15` `O(24) ↪ SO(64)` harvested reasoning organs + `CC_dirJW_p0.5` raw-prose filler gate directly into `Foundation`'s calibrated **`LivingMindS2Body`** (`d433`) coupled-oscillator core:
-  - **Live `C0` ODE Recall (`180` held-out test problems, `100.0%` single-lit, `cos = 1.0000`, `det_err <= 1.0e-14`):** `73.33%` (3-company pool) / `62.78%` (winner mosaic) strictly inside live zero-`argmax` coupled-oscillator dynamics — beating all three 4B neural LLMs (`+28.7` to `+44.9 pp`, `p <= 1.91e-05`) and Abelian/Shuffled controls (`18.3%`/`26.7%`).
-  - **Live Interrupted Cross-Domain Multitasking (`60` episodes + `600` episodic distractors, ZERO Python stack):** `75.0%` outer resumed vs. `15.0%` no-push ablation (`+60.0 pp`, `18/2/0`, `p = 7.63e-06`), `73.3%` interrupting-domain accuracy, `min pop_outer C0 restore cos = 1.00000`, and `100.0%` 10-distractor survival.
-  - **Curing `d433` `Probe C`'s Pre-Parsed Harness Gap (`100` unseen paraphrased `512–1,024`-clause English stories):** **`100.0%`** (`min F1 = 1.0000`, `75,663` native `R_bg = I` filler steps) vs. `20.0%` Ungated / `23.0%` Abelian (`10/0/0`).
-  - **`R3` Mid-Thought Persistent Reboot (`20` folds, `644.68 KB` raw bytes, zero `pickle`):** `0.0e+00` state diff and `0.0e+00` post-pop readout diff!
-- **Next Living Mind Integration Step:** Promote this pilot into a formal pre-registered confirmatory study (adding `Organ 4` natural-language Mouth readout + multi-sector continuous routing + `geometry-of-consciousness` before/after battery).
+### Priority 2 — Closed-Loop `Organ 4` Natural-Language Mouth & Consciousness Measurement Battery (`Foundation` × `platonic-manifolds` × `geometry-of-consciousness`)
+- Couple the `Stage S3` transplanted `LivingMindS2Body` with `Organ 4` continuous-curve `50,257`-token Fiber-Bundle language generation (eliminating fixed candidate sets) and run the `geometry-of-consciousness` before/after battery on the living oscillator mind with vs. without transplanted organs.
 
-### Priority 4 — Open-World Continuous-Lie-Group & Multi-Hop Relational Extraction
-- Generalize Polar Procrustes harvesting from discrete finite groups to **continuous Lie-group trajectories ($SO(d) / SU(2)^K$)** and **open-vocabulary relational chains** (bridging symbolic group actions with continuous semantic transport on the `50,257`-token Coherence Capital atlas).
+### Priority 3 — Open-World Continuous-Lie-Group Sectors & Multi-Entity Product Manifolds
+- Generalize Polar Procrustes harvesting from discrete finite groups to **continuous Lie-group trajectories ($SO(d) / SU(2)^K / SE(3)$)**, **multi-entity product manifolds**, and **cross-donor consensus alignment** (closing the single-donor alternative-isomorphism blind spot noted in `EXP-NEXT-16` §9).
 
 ---
 
@@ -75,7 +73,7 @@ Run everything directly inside `coherence-lattice/platonic-manifolds/`:
 ```bash
 cd /path/to/coherence-lattice/platonic-manifolds
 source .venv/bin/activate          # or create via: uv venv .venv --python 3.11 && uv pip install -e ".[dev]" matplotlib mlx-lm
-pytest -q                          # 70/70 unit & invariant tests (< 2 s CPU)
+pytest -q                          # 77/77 unit & invariant tests (~3 s CPU)
 python papers/01_zero_nn_platonic_manifold/reproduce.py
 python papers/03_living_platonic_dynamics/reproduce.py
 python papers/04_coherence_capital_gauge_atlas/reproduce.py
