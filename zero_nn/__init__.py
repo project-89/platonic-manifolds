@@ -182,8 +182,16 @@ from .multimodel_geometric_harvesting import (
     score_donor_sector_coherence,
     select_multimodel_precision_fisher_schedule,
 )
+from .living_mind_organ_transplant import (
+    apply_angular_cue_noise,
+    build_train_whitened_timecell_keys,
+    embed_o_to_so_ambient,
+    embed_vec_to_ambient_sphere,
+    harvest_soft_gated_multimodel_bundle,
+    physical_c0_candidate_wta_decision,
+)
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 __all__ = [
     "__version__",
@@ -325,4 +333,10 @@ __all__ = [
     "discover_prose_gauge_operators",
     "rollout_prose_subspace_fold",
     "select_multimodel_precision_fisher_schedule",
+    "embed_o_to_so_ambient",
+    "embed_vec_to_ambient_sphere",
+    "apply_angular_cue_noise",
+    "build_train_whitened_timecell_keys",
+    "harvest_soft_gated_multimodel_bundle",
+    "physical_c0_candidate_wta_decision",
 ]
