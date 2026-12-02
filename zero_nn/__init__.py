@@ -190,8 +190,30 @@ from .living_mind_organ_transplant import (
     harvest_soft_gated_multimodel_bundle,
     physical_c0_candidate_wta_decision,
 )
+from .goc_battery_and_mouth import (
+    MatchedGaussianNull,
+    calibrate_c1_ruler,
+    calibrate_c3_prime_curvature_ruler,
+    center_renorm,
+    fit_analytical_organ4_mouth,
+    loop_fisher_holonomy_angle,
+    mouth_full_vocab_distribution_batch,
+    mouth_slice_distribution,
+    pas_sphere_prefix,
+    physical_c0_internal_cleanup,
+    run_c1_shape_battery,
+    run_c2_looping_battery,
+    run_c3a_fisher_holonomy_battery,
+    run_c3b_gauge_holonomy_and_closure,
+    run_c4_poise_battery,
+    run_c5_self_access_battery,
+    sample_cov_matched_directions,
+    speak_organ4_50k_mouth,
+    svd_ridge_gcv_fit_predict,
+    vr_max_h1_persistence_exact,
+)
 
-__version__ = "0.11.0"
+__version__ = "0.12.0"
 
 __all__ = [
     "__version__",
@@ -339,4 +361,24 @@ __all__ = [
     "build_train_whitened_timecell_keys",
     "harvest_soft_gated_multimodel_bundle",
     "physical_c0_candidate_wta_decision",
+    "MatchedGaussianNull",
+    "calibrate_c1_ruler",
+    "calibrate_c3_prime_curvature_ruler",
+    "center_renorm",
+    "fit_analytical_organ4_mouth",
+    "loop_fisher_holonomy_angle",
+    "mouth_full_vocab_distribution_batch",
+    "mouth_slice_distribution",
+    "pas_sphere_prefix",
+    "physical_c0_internal_cleanup",
+    "run_c1_shape_battery",
+    "run_c2_looping_battery",
+    "run_c3a_fisher_holonomy_battery",
+    "run_c3b_gauge_holonomy_and_closure",
+    "run_c4_poise_battery",
+    "run_c5_self_access_battery",
+    "sample_cov_matched_directions",
+    "speak_organ4_50k_mouth",
+    "svd_ridge_gcv_fit_predict",
+    "vr_max_h1_persistence_exact",
 ]

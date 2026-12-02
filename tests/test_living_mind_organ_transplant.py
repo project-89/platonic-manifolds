@@ -33,7 +33,8 @@ def _s3_apply(st: tuple[int, int, int], m: int) -> tuple[int, int, int]:
 
 
 def test_version_and_exports_v011():
-    assert zero_nn.__version__ == "0.11.0"
+    parts = tuple(int(x) for x in zero_nn.__version__.split(".")[:3])
+    assert parts >= (0, 11, 0)
     for name in (
         "embed_o_to_so_ambient",
         "embed_vec_to_ambient_sphere",
