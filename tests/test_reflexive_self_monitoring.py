@@ -30,7 +30,8 @@ from zero_nn import (
 
 
 def test_version_0130() -> None:
-    assert zero_nn.__version__ == "0.13.0"
+    parts = tuple(int(x) for x in zero_nn.__version__.split(".")[:3])
+    assert parts >= (0, 13, 0)
 
 
 def test_center_group_orbit_fiber_zero_mean_and_unit_norm() -> None:
