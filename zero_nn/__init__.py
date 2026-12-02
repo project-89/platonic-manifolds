@@ -267,8 +267,26 @@ from .hierarchical_npd_10k import (
     sparse_npd_memory_stats,
     tier2_noncircular_meta_weights,
 )
+from .continual_thought_and_sleep import (
+    PHYSICAL_THOUGHT_SLEEP_ZERO_ARGMAX_FUNCTIONS,
+    PureNumPyCSC,
+    c0_lit_only_pure_np,
+    compute_physical_speech_certainty_drive,
+    evolve_pure_np_tier1_bank,
+    exact_binary_auroc,
+    kuramoto_meta_sync_pure_np,
+    pure_np_sparse_memory_stats,
+    recruit_pure_np_csc_tier2_bridges,
+    run_continual_inner_monologue,
+    run_sleep_consolidation_cycle,
+    sleep_npd_cross_day_reawakening,
+    sleep_replay_bind_tier2_j22,
+    sleep_tier2_noncircular_meta_weights,
+    step_free_running_inner_monologue,
+    voluntary_mouth_gate_ode,
+)
 
-__version__ = "0.15.0"
+__version__ = "0.16.0"
 
 __all__ = [
     "__version__",
@@ -485,4 +503,20 @@ __all__ = [
     "recruit_sparse_tier2_npd_bridges",
     "sparse_npd_memory_stats",
     "tier2_noncircular_meta_weights",
+    "PHYSICAL_THOUGHT_SLEEP_ZERO_ARGMAX_FUNCTIONS",
+    "PureNumPyCSC",
+    "c0_lit_only_pure_np",
+    "compute_physical_speech_certainty_drive",
+    "evolve_pure_np_tier1_bank",
+    "exact_binary_auroc",
+    "kuramoto_meta_sync_pure_np",
+    "pure_np_sparse_memory_stats",
+    "recruit_pure_np_csc_tier2_bridges",
+    "run_continual_inner_monologue",
+    "run_sleep_consolidation_cycle",
+    "sleep_npd_cross_day_reawakening",
+    "sleep_replay_bind_tier2_j22",
+    "sleep_tier2_noncircular_meta_weights",
+    "step_free_running_inner_monologue",
+    "voluntary_mouth_gate_ode",
 ]
