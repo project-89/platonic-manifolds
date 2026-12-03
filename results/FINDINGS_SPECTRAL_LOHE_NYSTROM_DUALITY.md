@@ -54,7 +54,7 @@ Across four independent tracks (`Paper A` Pareto collapse, `R3D v2/v3` molecular
 ## 1. Formal Lean 4 Architecture & Audited Boundaries
 
 **File:** `Foundation/Rung0_Substrate/SpectralLoheNystromDuality.lean` (`5,112` lines, `38` registered theorems, `0` public lemmas, `41` private lemmas, `0 sorry`, `38/38` `[propext, Classical.choice, Quot.sound]`).  
-**Audit archive:** [FABLE_AUDIT_SPECTRAL_LOHE_NYSTROM_LEAN_2026-11-28.md](../zero_nn_e7_frontier/FABLE_AUDIT_SPECTRAL_LOHE_NYSTROM_LEAN_2026-11-28.md) — Round 1 `FAIL (0 P0, 4 P1 prose/statement gaps, 12 P2)` $\to$ all 4 P1s + 11 P2s closed + 38th multi-mode `C₄(2, 1)` witness added $\to$ Round 2 **`PASS (0 P0, 0 P1, 4 non-blocking P2)`**.
+**Audit archive:** [FABLE_AUDIT_SPECTRAL_LOHE_NYSTROM_LEAN_2026-11-28.md](../audits/FABLE_AUDIT_SPECTRAL_LOHE_NYSTROM_LEAN_2026-11-28.md) — Round 1 `FAIL (0 P0, 4 P1 prose/statement gaps, 12 P2)` $\to$ all 4 P1s + 11 P2s closed + 38th multi-mode `C₄(2, 1)` witness added $\to$ Round 2 **`PASS (0 P0, 0 P1, 4 non-blocking P2)`**.
 
 | Family | Nodes | Root Flags | Core Formalized Results |
 |---|---:|---|---|
@@ -73,7 +73,7 @@ Across four independent tracks (`Paper A` Pareto collapse, `R3D v2/v3` molecular
 
 ## 2. Full `20 × 5` Exploratory Empirical Validation (`R3D v3.2`)
 
-**Script:** [bench_spectral_duality_v3_2.py](bench_spectral_duality_v3_2.py)  
+**Script:** [bench_spectral_duality_v3_2.py](../experiments/r3d_v3_kabsch_bioisostere/bench_spectral_duality_v3_2.py)  
 **Raw results:** [results_r3d_v3_2_spectral_duality.json](results_r3d_v3_2_spectral_duality.json)  
 **Protocol:** Identical `20 × 5` distinct `StratifiedGroupKFold` splits to frozen `R3D v3.1.1` (`max OOF ECFP4 < 0.40` asserted on all `20/20` repeats; `100` folds per cohort; $D = 192$, `diag = 0.0`, `knn_k = 25`), two-level cluster-paired inference (`10,000` bootstrap resamples & separate-RNG `10,000` donor-cluster sign-flip permutations; unified exploratory Holm-Bonferroni `m = 42`).  
 **Inductive isolation CI Gate (`T_iso_duality`):** **PASS** on both cohorts (`tr_drift = 0.00e+00`, `other_te_drift = 0.00e+00` bit-for-bit across all solvers; `nys_t05` matches `bv4.inductive_nystrom_sym_loo` to `< 1e-6`).

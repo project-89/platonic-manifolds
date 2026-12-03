@@ -24,7 +24,7 @@ sync_notes: v2.2.0 — Adds completed Section 4 Lean 4 companion verification (C
 
 **Epistemic Status:** All empirical results below are **exploratory** (CPU-only, single-thread BLAS pinned, zero neural networks, zero backpropagation). Each script programmatically asserts zero train and inter-query drift (`0.0`) on its primary iterative/closed-form solver families (Pillar 1: Nyström, Nematic, Burg, Resolvent, Heat Kernel; Pillar 2: Resolvent/Burg/Nematic insertion; Pillar 3: Gate 0 `0.0` future leakage on `burg` and `huber` Sherman–Morrison modes).
 
-**Audit Provenance (`v1.0.0 → v2.1.0`):** Independent Round-1 ([FABLE_AUDIT_OVERNIGHT_EMPIRICAL_2026-11-29.md](FABLE_AUDIT_OVERNIGHT_EMPIRICAL_2026-11-29.md)) and Round-2 ([FABLE_AUDIT_OVERNIGHT_EMPIRICAL_R2_2026-11-29.md](FABLE_AUDIT_OVERNIGHT_EMPIRICAL_R2_2026-11-29.md)) adversarial audits by Claude Fable 5.2 identified two decisive control omissions (`P0-1`, `P0-2`) and eight `P1` items in `v1.0.0`. All `P0` and `P1` findings were closed in `v2.0.0` (`Round-2 Verdict: CONDITIONAL PASS — 0 P0, 0 P1`), and all six Round-2 prose/reporting conditions (`R2-1..R2-4`, `R2-6`, `R2-8`) plus `R2-9..R2-13` are closed below in `v2.1.0`.
+**Audit Provenance (`v1.0.0 → v2.1.0`):** Independent Round-1 ([FABLE_AUDIT_OVERNIGHT_EMPIRICAL_2026-11-29.md](../audits/FABLE_AUDIT_OVERNIGHT_EMPIRICAL_2026-11-29.md)) and Round-2 ([FABLE_AUDIT_OVERNIGHT_EMPIRICAL_R2_2026-11-29.md](../audits/FABLE_AUDIT_OVERNIGHT_EMPIRICAL_R2_2026-11-29.md)) adversarial audits by Claude Fable 5.2 identified two decisive control omissions (`P0-1`, `P0-2`) and eight `P1` items in `v1.0.0`. All `P0` and `P1` findings were closed in `v2.0.0` (`Round-2 Verdict: CONDITIONAL PASS — 0 P0, 0 P1`), and all six Round-2 prose/reporting conditions (`R2-1..R2-4`, `R2-6`, `R2-8`) plus `R2-9..R2-13` are closed below in `v2.1.0`.
 
 ---
 
@@ -56,7 +56,7 @@ sync_notes: v2.2.0 — Adds completed Section 4 Lean 4 companion verification (C
 
 ## 1. Pillar 1 — 5-LLM Pareto Plateau (`results_pareto_burg_resolvent_5llm.json`)
 
-**Driver:** [bench_pareto_burg_resolvent_directed_5llm.py](bench_pareto_burg_resolvent_directed_5llm.py) · **JSON:** [results_pareto_burg_resolvent_5llm.json](results_pareto_burg_resolvent_5llm.json)  
+**Driver:** [bench_pareto_burg_resolvent_directed_5llm.py](../experiments/zero_nn_e7_frontier/bench_pareto_burg_resolvent_directed_5llm.py) · **JSON:** [results_pareto_burg_resolvent_5llm.json](results_pareto_burg_resolvent_5llm.json)  
 **Inductive Gate (`T_iso_all_5_families`):** **PASS** (`tr_drift = 0.0`, `other_te_drift = 0.0` across Nyström, Nematic Lohe, Burg Lohe, Tikhonov Resolvent, and Tikhonov Heat Kernel).  
 **World Graph Diagnostics:** `n_tr = 900`, `val = 241`, `test = 388`, `fiedler_gap = 0.12028`, `gamma_nys = 45.39` (`top-256 = 44.25`, `~335–336` positive eigenvalues near `0`), `WF_PR(10) = 32.6`.
 
@@ -91,7 +91,7 @@ sync_notes: v2.2.0 — Adds completed Section 4 Lean 4 companion verification (C
 
 ## 2. Pillar 2 — Controlled Evaluation Behind Frozen $R_0$ (`dK/dt ≠ 0`)
 
-**Drivers:** [bench_adiabatic_ablation_5seed.py](bench_adiabatic_ablation_5seed.py), [bench_adiabatic_gauge_tracking_5llm.py](bench_adiabatic_gauge_tracking_5llm.py)  
+**Drivers:** [bench_adiabatic_ablation_5seed.py](../experiments/zero_nn_e7_frontier/bench_adiabatic_ablation_5seed.py), [bench_adiabatic_gauge_tracking_5llm.py](../experiments/zero_nn_e7_frontier/bench_adiabatic_gauge_tracking_5llm.py)  
 **JSONs:** [results_adiabatic_ablation_5seed.json](results_adiabatic_ablation_5seed.json), [results_adiabatic_gauge_tracking_5llm.json](results_adiabatic_gauge_tracking_5llm.json)  
 **Hygiene:** Train-only reveal vocabulary; inductive isolation asserted (`0.0` drift); harmonized `query_steps = 40` at `t = 0` and `t > 0`; `water_filling_diagnostics` timed inside `nematic_auto_adiabatic`; single-thread pinned BLAS (note: wall-clock timings below are single-shot under background machine load and are not interpreted as speed rankings).
 
@@ -145,7 +145,7 @@ sync_notes: v2.2.0 — Adds completed Section 4 Lean 4 companion verification (C
 
 ## 3. Pillar 3 — Causal $O(T D^2)$ Sherman–Morrison Resolvent vs. Fair Running-Sum Nematic
 
-**Driver:** [bench_causal_sherman_morrison_burg.py](bench_causal_sherman_morrison_burg.py) · **JSON:** [results_causal_sherman_morrison_burg.json](results_causal_sherman_morrison_burg.json)
+**Driver:** [bench_causal_sherman_morrison_burg.py](../experiments/zero_nn_e7_frontier/bench_causal_sherman_morrison_burg.py) · **JSON:** [results_causal_sherman_morrison_burg.json](results_causal_sherman_morrison_burg.json)
 
 **Exact Invariants (Single Pinned-Thread Run):**
 - FP64 (`T=64, D=32`): `‖S_t P_t − I‖_F ≤ 4.64e-15`, `‖P_t z_t − u/(1+q)‖ ≤ 4.86e-16`, Matrix Determinant Lemma telescoping error `< 1e-14`, spherical tangent Resolvent–Huber equivalence `2.78e-16`.
@@ -171,12 +171,12 @@ sync_notes: v2.2.0 — Adds completed Section 4 Lean 4 companion verification (C
 
 **Module:** `Foundation/Rung0_Substrate/CausalBurgShermanMorrison.lean` (`1,528` lines, `sha256: 6031cd0c87d80c945d699350764eb8247ae634b7d0e5f030fcea7ca5cf19f139`)  
 **Branch & Commits:** `feat/causal-burg-sherman-morrison-lean` (parent: `Foundation/main @ 796c3cd51`) — module commit `ac9b8d54d`, full governance views commit **`548c8e680`** (fetched into `coherence-lattice/foundation` object store; working-tree merge cleanly deferred so an independent sibling `local_unified/hourglass` merge already in progress in `coherence-lattice/foundation` is not disturbed).  
-**Governance & Verification ([lean4_causal_burg_sm_verification.txt](lean4_causal_burg_sm_verification.txt)):**
+**Governance & Verification ([lean4_causal_burg_sm_verification.txt](../audits/lean4_causal_burg_sm_verification.txt)):**
 - `lake build Foundation && lake build gen_views && lake exe gen_views`: **`gen_views OK — 2275 nodes`** (`2256 + 19`; `0` errors, `0` warnings on the module, `0` sorry, `0` forbidden tokens, `0` cross-rung leaks, `0` root-flag violations).
 - `build_formal_declaration_map.py --check`: **`FORMAL DECLARATION MAP CURRENT: 2275 declarations`**.
 - `./foundationctl check`: **`PROGRAM CHECK PASS: 31 claims, 21 packets, 2542 events, 18 organs, 2275 Lean nodes`**.
 - `#print axioms` (all 19 public theorems): **19/19 strictly `[propext, Classical.choice, Quot.sound]`**.
-- **Independent 3-Round Claude Fable 5.2 (`--effort xhigh`) Adversarial Audit ([FABLE_AUDIT_CAUSAL_BURG_SM_LEAN_2026-11-29.md](FABLE_AUDIT_CAUSAL_BURG_SM_LEAN_2026-11-29.md)):** Round 1 `0 P0, 7 P1` (prose only) → Round 2 `0 P0, 1 P1` (prose only) → Round 3 **`Verdict: PASS (0 P0, 0 P1, 2 cosmetic P2)`**.
+- **Independent 3-Round Claude Fable 5.2 (`--effort xhigh`) Adversarial Audit ([FABLE_AUDIT_CAUSAL_BURG_SM_LEAN_2026-11-29.md](../audits/FABLE_AUDIT_CAUSAL_BURG_SM_LEAN_2026-11-29.md)):** Round 1 `0 P0, 7 P1` (prose only) → Round 2 `0 P0, 1 P1` (prose only) → Round 3 **`Verdict: PASS (0 P0, 0 P1, 2 cosmetic P2)`**.
 
 **19 Registered Rung-0 Public Theorems (`1 .rooted` + `18 .mathematics`, `Foundation.Rung0.CausalBurgSM`):**
 1. **Family 1 — Sherman–Morrison Precision Update & Information-Gain Telescoping (`7 .mathematics`):** `rankOneUpdate_posDef`, `shermanMorrison_denom_ge_one`, `shermanMorrison_rankOne_inv`, `shermanMorrison_apply_vec`, `shermanMorrison_loewner_contraction`, `matrix_determinant_lemma_rankOne`, `causal_burg_logDet_telescoping_info_gain` ($\log\det S_T = D\log\varepsilon_0 + \sum_{t<T}\log(1 + z_t^\top S_t^{-1} z_t)$).

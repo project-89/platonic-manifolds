@@ -5,6 +5,7 @@ import ast
 import inspect
 
 import numpy as np
+import pytest
 
 import zero_nn
 from zero_nn import (
@@ -211,6 +212,10 @@ def test_compute_auroc_exact_matches_known_values_and_ulp_ties() -> None:
 def test_exp18_v11_seed_disjointness_and_zero_argmax_ast() -> None:
     import importlib.util
     from pathlib import Path
+
+    foundation_root = Path(__file__).resolve().parents[2] / "foundation"
+    if not (foundation_root / ".git").exists():
+        pytest.skip("Sibling foundation/ git checkout not present in this standalone clone")
 
     bench_path = (
         Path(__file__).resolve().parents[1]

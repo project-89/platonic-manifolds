@@ -14,7 +14,7 @@ related_docs:
 # Experiment E6 v4 Confirmatory Report: Strictly Inductive, Fail-Closed Zero-NN World-Graph Geometry → Live 5-LLM Causal Verification
 
 > **Status & Historical Hygiene (Opus Step 0 #1 & Post-Run Verification `CONDITIONAL PASS → ALL 7 P1s + DISK CHECKS CLOSED`):**
-> Prior iterations (`E6 v1`, `E6 v2`, `E6 v3`) on the legacy 388-item test split are permanently classified as **exploratory internal diagnostics only** and are excluded from confirmatory inference. Every confirmatory statistic below comes exclusively from the **pre-registered, SHA-256-locked `E6 v4` evaluation** ([PREREGISTRATION_E6_v4.md](../experiments/zero_nn_platonic_plm/PREREGISTRATION_E6_v4.md)) run on `1,775` brand-new, strictly subject+QID-disjoint CounterFact entities across all **5 flagship 7B–9B LLMs** (`llama3_8b`, `qwen25_7b`, `gemma2_9b`, `mistral_7b`, `falcon3_7b`). All 7 P1 wording/scope edits and both disk integrity checks from [OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md](../experiments/zero_nn_platonic_plm/OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md) are incorporated in v1.1.0 below.
+> Prior iterations (`E6 v1`, `E6 v2`, `E6 v3`) on the legacy 388-item test split are permanently classified as **exploratory internal diagnostics only** and are excluded from confirmatory inference. Every confirmatory statistic below comes exclusively from the **pre-registered, SHA-256-locked `E6 v4` evaluation** ([PREREGISTRATION_E6_v4.md](../experiments/zero_nn_platonic_plm/PREREGISTRATION_E6_v4.md)) run on `1,775` brand-new, strictly subject+QID-disjoint CounterFact entities across all **5 flagship 7B–9B LLMs** (`llama3_8b`, `qwen25_7b`, `gemma2_9b`, `mistral_7b`, `falcon3_7b`). All 7 P1 wording/scope edits and both disk integrity checks from [OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md](../audits/OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md) are incorporated in v1.1.0 below.
 
 ---
 
@@ -127,9 +127,9 @@ All hashes verified bit-for-bit on disk against `PREREGISTRATION_E6_v4.md` AND f
 
 ## 4. Saved Artifacts (All Verified Locally; `e6-v4-gpu` Terminated)
 
-- Summary JSON: [e6_v4_gpu_results.json](../experiments/zero_nn_platonic_plm/v4_results/e6_v4_gpu_results.json) (`2.0 MB`)
-- Full Run Log: [e6_v4_full.log](../experiments/zero_nn_platonic_plm/v4_results/e6_v4_full.log) (`74 KB`)
-- Per-Recipient Full Decoded Generation Logs: `v4_eval_{llama3_8b,qwen25_7b,gemma2_9b,mistral_7b,falcon3_7b}.json`
-- Step 0 Offline Forensics: [e6_step0_opus_forensics.json](../experiments/zero_nn_platonic_plm/e6_step0_opus_forensics.json)
+- Summary JSON: `e6_v4_gpu_results.json` (`2.0 MB`, archived externally)
+- Full Run Log: `e6_v4_full.log` (`74 KB`, archived externally)
+- Per-Recipient Full Decoded Generation Logs: `v4_eval_{llama3_8b,qwen25_7b,gemma2_9b,mistral_7b,falcon3_7b}.json` (archived externally)
+- Step 0 Offline Forensics: `e6_step0_opus_forensics.json` (archived externally)
 - Pre-Registration Lock: [PREREGISTRATION_E6_v4.md](../experiments/zero_nn_platonic_plm/PREREGISTRATION_E6_v4.md)
-- Opus Verification Review: [OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md](../experiments/zero_nn_platonic_plm/OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md)
+- Opus Verification Review: [OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md](../audits/OPUS_ADVERSARIAL_VERIFICATION_E6_v4_2026-11-27.md)
