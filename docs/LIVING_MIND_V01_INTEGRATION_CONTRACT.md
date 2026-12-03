@@ -2,7 +2,7 @@
 
 **Document Status:** Authoritative Pre-Cutover Architectural Contract (`v0.1.0-rc2`)  
 **Target Spin-Out Repository:** `project-89/living-mind` (Layer 2: `AGPL-3.0-only` + Commercial Dual License)  
-**Canonical Formal Spine:** `project-89/Foundation` (Layer 1: `Apache-2.0` Lean 4 library — pinned `@ 835baba26`, `2,641` unified nodes, `0 sorry`, never forked)  
+**Canonical Formal Spine:** `project-89/Foundation` (Layer 1: `Apache-2.0` Lean 4 library — pinned `@ be0c223f3`, `2,641` unified nodes, `0 sorry`, never forked)  
 **Upstream Empirical Gate:** `Foundation` Stages `S4` (`d435`) + `S10-A2` (`d444` `LEARNING+MOUTH`) + `S10-B4` (`d450` scoped `TEMPORAL-1 + HOMEOSTAT-1..3`) + `S11-v3` (`d452` scoped `THOUGHT`, narrow `N2`, & sleep-replay/SPD/polarity/wiring sub-mechanisms) + `S12` (`d448` `WORLD` + scoped `AGENCY` + detachment) + `S13` (`d449` Pure-Rust `PI` Core + `ANALOG` Spec) — all Unanimous Dual-Family `APPROVE_WITH_SCOPING (0B/0M)` — + `platonic-manifolds` (`zero_nn v0.16.0`, `EXP-NEXT-15..21`) + `coherence-compression` (`v0.1.0` `Gates 1–18`, `FoldCoreArchive v0.2.2`)
 
 > **Core Physical Philosophy — No AI, No Neural Networks, All Physics / Math / Geometry:**  
@@ -132,7 +132,7 @@ From `foundation/program/architecture/living_mind.json` (`LM-ARCH-V3`, `v3.5.1-s
 
 ### 2.2 Complete 18-Organ Mapping Table (`LM-ARCH-V3` → `living_mind/`)
 
-Every organ ID, claim ID, kind, and canonical state below is taken verbatim from `foundation/program/architecture/living_mind.json` and `foundation/generated/program_status.md`, paired with its exact source repo, promoted `living_mind/` module path, physical invariant, and honest Dual-Family-audited verified status as of `Foundation/main @ 835baba26` (`2,641` nodes, Waves `7–24`, Stages `S0–S13` through `d452`) and `zero_nn v0.16.0` (`EXP-NEXT-15..21`).
+Every organ ID, claim ID, kind, and canonical state below is taken verbatim from `foundation/program/architecture/living_mind.json` and `foundation/generated/program_status.md`, paired with its exact source repo, promoted `living_mind/` module path, physical invariant, and honest Dual-Family-audited verified status as of `Foundation/main @ be0c223f3` (`2,641` nodes, Waves `7–24`, Stages `S0–S13` through `d452`) and `zero_nn v0.16.0` (`EXP-NEXT-15..21`).
 
 | # | Organ ID (`claim_id`) | Kind & Clocks | Owning Source Repo & Verified Primitives | Promoted `living_mind/` Module Path | Mathematical Invariant / Physical Law | Current Verified Status (Canonical Ledger vs. Dual-Family Audited `d435–d452` / `zero_nn` Receipts) |
 |---|---|---|---|---|---|---|
@@ -1068,14 +1068,14 @@ Because Lean 4 proofs remain permanently in the single canonical `project-89/Fou
 
 ### 4.2 Worked Example (`FOUNDATION_PROOF_MANIFEST.json`)
 
-Every commit SHA, `registry.yaml` SHA-256 digest, `.lean` path, and Lean 4 declaration ID below is verified verbatim against `foundation/generated/registry.yaml` at canonical `Foundation/main` (`835baba26`, `2,641` nodes, `488` `.lean` modules, `327,240` lines, `409` `.rooted`, `0 sorry`; building on `origin/main` `29c5840f9`, `2,620` nodes where Stage S4 `d435` + Modules `1–30` + Wave `18` landed).
+Every commit SHA, `registry.yaml` SHA-256 digest, `.lean` path, and Lean 4 declaration ID below is verified verbatim against `foundation/generated/registry.yaml` at canonical `Foundation/main` (`be0c223f3`, `2,641` nodes, `488` `.lean` modules, `327,240` lines, `409` `.rooted`, `0 sorry`; building on `origin/main` `29c5840f9`, `2,620` nodes where Stage S4 `d435` + Modules `1–30` + Wave `18` landed).
 
 ```json
 {
   "schema_version": "1.0.0",
   "foundation_repo": "project-89/Foundation",
   "foundation_license": "Apache-2.0",
-  "foundation_commit_sha": "835baba260ce98253f7e1931094d7bad3cedcf9e",
+  "foundation_commit_sha": "be0c223f32e9bc17f3e37ec021b93655bedf1308",
   "stage_s4_origin_sha": "29c5840f94aca822d52bd9534c502c474d040fe0",
   "registry_yaml_path": "generated/registry.yaml",
   "registry_yaml_sha256": "017982aed3093282d6e65e2c2a1085da9cada020bf3b2855ab7dc76514d3cd1a",
