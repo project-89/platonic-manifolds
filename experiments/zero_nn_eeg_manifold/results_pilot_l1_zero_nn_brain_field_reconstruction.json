@@ -1,0 +1,3983 @@
+{
+  "pilot": "Pilot L1 \u2014 Lean-Governed Zero-NN Spatiotemporal Brain-Field Reconstruction (4ch Muse + Traveling Waves -> 64ch/128ch Generalized Cortical Manifold)",
+  "lean_companion_module": "foundation/Foundation/Rung0_Substrate/ZeroNNBrainFieldReconstructionLaws.lean (Edges 12-17, 18 theorems, Cold Referee R2 APPROVE)",
+  "epistemic_tier": "MEASURED (Pending Cold Referee L1 Audit)",
+  "zero_nn_zero_backprop_zero_test_leak": true,
+  "lean_edge_runtime_self_checks": {
+    "edge12a_wiener_sq_err": 1e-14,
+    "edge12c_blindspot_var_err": 0.0,
+    "edge15a_harmonic_linf_gain": 1.0,
+    "edge17a_car4_trace_err": 0.0,
+    "edge17c_inst_real_lift_zerolag_im_rel": 0.0,
+    "edge17c_2lag_fir_fabricated_wpli": 1.0
+  },
+  "part1_physionet_20human_64ch_virtual_electrodes": {
+    "muse_4ch_fpz_ref": {
+      "n_observed": 4,
+      "n_unobserved_virtual": 60,
+      "ref_mode": "fpz",
+      "spherical_harmonic_lmax3_sigma_min_K": 0.0,
+      "spherical_harmonic_lmax3_sigma_min_nonzero": 0.26865,
+      "spherical_harmonic_lmax3_nullspace_dim": 11,
+      "spherical_harmonic_lmax3_op_gain": 2.199,
+      "loso_20human_zero_shot": {
+        "graph_harmonic_interp": {
+          "overall_mean_r": 0.4382,
+          "overall_median_r": 0.4497,
+          "overall_std_r": 0.0874,
+          "overall_mean_r2": 0.1253,
+          "overall_median_r2": 0.1216,
+          "overall_std_r2": 0.0357,
+          "n_ch_positive_r2": 57,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6022,
+              "mean_r2": 0.2387
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4185,
+              "mean_r2": 0.1125
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.2869,
+              "mean_r2": 0.066
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.4893,
+              "mean_r2": 0.088
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.848,
+              "r2": 0.642
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.713,
+              "r2": 0.305
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.789,
+              "r2": 0.277
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.771,
+              "r2": 0.269
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.732,
+              "r2": 0.264
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Cpz.",
+              "r": 0.271,
+              "r2": 0.021
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.177,
+              "r2": 0.02
+            },
+            {
+              "ch": "C2..",
+              "r": 0.056,
+              "r2": -0.001
+            },
+            {
+              "ch": "C1..",
+              "r": 0.03,
+              "r2": -0.004
+            },
+            {
+              "ch": "Cz..",
+              "r": -0.101,
+              "r2": -0.015
+            }
+          ]
+        },
+        "spherical_harmonic_ridge": {
+          "overall_mean_r": 0.017,
+          "overall_median_r": 0.0291,
+          "overall_std_r": 0.0359,
+          "overall_mean_r2": -0.1415,
+          "overall_median_r2": -0.116,
+          "overall_std_r2": 0.1482,
+          "n_ch_positive_r2": 15,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.3104,
+              "mean_r2": -0.0322
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.0674,
+              "mean_r2": -0.0933
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": -0.1759,
+              "mean_r2": -0.2929
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": -0.2409,
+              "mean_r2": -0.1927
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Af3.",
+              "r": 0.629,
+              "r2": 0.298
+            },
+            {
+              "ch": "Af4.",
+              "r": 0.589,
+              "r2": 0.258
+            },
+            {
+              "ch": "Iz..",
+              "r": 0.482,
+              "r2": 0.215
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.502,
+              "r2": 0.179
+            },
+            {
+              "ch": "T8..",
+              "r": 0.374,
+              "r2": 0.131
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Oz..",
+              "r": -0.435,
+              "r2": -0.428
+            },
+            {
+              "ch": "P5..",
+              "r": -0.285,
+              "r2": -0.44
+            },
+            {
+              "ch": "Cp5.",
+              "r": -0.348,
+              "r2": -0.491
+            },
+            {
+              "ch": "Cp6.",
+              "r": -0.328,
+              "r2": -0.539
+            },
+            {
+              "ch": "F8..",
+              "r": 0.18,
+              "r2": -0.543
+            }
+          ]
+        },
+        "instantaneous_wiener": {
+          "overall_mean_r": 0.4655,
+          "overall_median_r": 0.4647,
+          "overall_std_r": 0.0935,
+          "overall_mean_r2": 0.2373,
+          "overall_median_r2": 0.2366,
+          "overall_std_r2": 0.0994,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6183,
+              "mean_r2": 0.3985
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4411,
+              "mean_r2": 0.2054
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.3451,
+              "mean_r2": 0.1428
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.4972,
+              "mean_r2": 0.2366
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.883,
+              "r2": 0.773
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.806,
+              "r2": 0.643
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.795,
+              "r2": 0.628
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.733,
+              "r2": 0.514
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.711,
+              "r2": 0.497
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "C1..",
+              "r": 0.163,
+              "r2": 0.028
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.211,
+              "r2": 0.017
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.201,
+              "r2": 0.014
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.084,
+              "r2": 0.009
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.191,
+              "r2": 0.006
+            }
+          ]
+        },
+        "causal_traveling_wave_wiener": {
+          "overall_mean_r": 0.4855,
+          "overall_median_r": 0.4881,
+          "overall_std_r": 0.0957,
+          "overall_mean_r2": 0.2478,
+          "overall_median_r2": 0.258,
+          "overall_std_r2": 0.1101,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6206,
+              "mean_r2": 0.4021
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4646,
+              "mean_r2": 0.2199
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.3773,
+              "mean_r2": 0.1566
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.5149,
+              "mean_r2": 0.2409
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.883,
+              "r2": 0.776
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.807,
+              "r2": 0.647
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.797,
+              "r2": 0.633
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.736,
+              "r2": 0.518
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.719,
+              "r2": 0.508
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "C1..",
+              "r": 0.249,
+              "r2": 0.058
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.24,
+              "r2": 0.048
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.283,
+              "r2": 0.045
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.271,
+              "r2": 0.036
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.273,
+              "r2": 0.033
+            }
+          ]
+        },
+        "symmetric_traveling_wave_wiener": {
+          "overall_mean_r": 0.5039,
+          "overall_median_r": 0.5207,
+          "overall_std_r": 0.1001,
+          "overall_mean_r2": 0.2598,
+          "overall_median_r2": 0.2829,
+          "overall_std_r2": 0.1196,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6213,
+              "mean_r2": 0.404
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4868,
+              "mean_r2": 0.2357
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.4095,
+              "mean_r2": 0.1765
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.5266,
+              "mean_r2": 0.2457
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.884,
+              "r2": 0.778
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.809,
+              "r2": 0.652
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.798,
+              "r2": 0.637
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.736,
+              "r2": 0.519
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.723,
+              "r2": 0.512
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "C2..",
+              "r": 0.334,
+              "r2": 0.1
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.369,
+              "r2": 0.1
+            },
+            {
+              "ch": "Fc3.",
+              "r": 0.35,
+              "r2": 0.099
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.365,
+              "r2": 0.088
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.355,
+              "r2": 0.086
+            }
+          ]
+        }
+      },
+      "within_subject_chronological_ceiling": {
+        "instantaneous_wiener": {
+          "overall_mean_r": 0.5087,
+          "overall_median_r": 0.506,
+          "overall_std_r": 0.0933,
+          "overall_mean_r2": 0.2942,
+          "overall_median_r2": 0.2855,
+          "overall_std_r2": 0.098,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.652,
+              "mean_r2": 0.4622
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.494,
+              "mean_r2": 0.2722
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.397,
+              "mean_r2": 0.189
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.5147,
+              "mean_r2": 0.2743
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.889,
+              "r2": 0.794
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.809,
+              "r2": 0.67
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.8,
+              "r2": 0.654
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.76,
+              "r2": 0.599
+            },
+            {
+              "ch": "Af4.",
+              "r": 0.729,
+              "r2": 0.557
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "C2..",
+              "r": 0.289,
+              "r2": 0.096
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.29,
+              "r2": 0.083
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.276,
+              "r2": 0.077
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.228,
+              "r2": 0.073
+            },
+            {
+              "ch": "C1..",
+              "r": 0.238,
+              "r2": 0.069
+            }
+          ]
+        },
+        "causal_traveling_wave_wiener": {
+          "overall_mean_r": 0.5339,
+          "overall_median_r": 0.5517,
+          "overall_std_r": 0.1005,
+          "overall_mean_r2": 0.3182,
+          "overall_median_r2": 0.3367,
+          "overall_std_r2": 0.1042,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6573,
+              "mean_r2": 0.4695
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.525,
+              "mean_r2": 0.3043
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.4265,
+              "mean_r2": 0.206
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.5465,
+              "mean_r2": 0.311
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.891,
+              "r2": 0.798
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.812,
+              "r2": 0.675
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.803,
+              "r2": 0.659
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.764,
+              "r2": 0.605
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.747,
+              "r2": 0.569
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Fc1.",
+              "r": 0.366,
+              "r2": 0.137
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.363,
+              "r2": 0.137
+            },
+            {
+              "ch": "C2..",
+              "r": 0.345,
+              "r2": 0.125
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.334,
+              "r2": 0.121
+            },
+            {
+              "ch": "C1..",
+              "r": 0.323,
+              "r2": 0.11
+            }
+          ]
+        },
+        "symmetric_traveling_wave_wiener": {
+          "overall_mean_r": 0.5514,
+          "overall_median_r": 0.5759,
+          "overall_std_r": 0.1007,
+          "overall_mean_r2": 0.3342,
+          "overall_median_r2": 0.3571,
+          "overall_std_r2": 0.1061,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6615,
+              "mean_r2": 0.4743
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.5459,
+              "mean_r2": 0.3242
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.4509,
+              "mean_r2": 0.2246
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.5634,
+              "mean_r2": 0.3288
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.892,
+              "r2": 0.8
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.813,
+              "r2": 0.678
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.805,
+              "r2": 0.663
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.766,
+              "r2": 0.607
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.754,
+              "r2": 0.579
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Fc5.",
+              "r": 0.402,
+              "r2": 0.185
+            },
+            {
+              "ch": "Cpz.",
+              "r": 0.391,
+              "r2": 0.17
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.401,
+              "r2": 0.168
+            },
+            {
+              "ch": "C2..",
+              "r": 0.394,
+              "r2": 0.16
+            },
+            {
+              "ch": "C1..",
+              "r": 0.382,
+              "r2": 0.15
+            }
+          ]
+        }
+      },
+      "loso_median_selected_rel_ridges": {
+        "instantaneous_wiener": 0.01,
+        "causal_traveling_wave_wiener": 0.01,
+        "symmetric_traveling_wave_wiener": 0.01
+      },
+      "loso_per_band_virtual_reconstruction": {
+        "delta": {
+          "instantaneous_wiener": {
+            "mean_r": 0.616,
+            "mean_r2": 0.391
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.6318,
+            "mean_r2": 0.425
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.644,
+            "mean_r2": 0.4447
+          }
+        },
+        "theta": {
+          "instantaneous_wiener": {
+            "mean_r": 0.5488,
+            "mean_r2": 0.3272
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.5216,
+            "mean_r2": 0.3023
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.5582,
+            "mean_r2": 0.3352
+          }
+        },
+        "alpha": {
+          "instantaneous_wiener": {
+            "mean_r": 0.4478,
+            "mean_r2": 0.1855
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.4895,
+            "mean_r2": 0.2112
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.5067,
+            "mean_r2": 0.2154
+          }
+        },
+        "beta": {
+          "instantaneous_wiener": {
+            "mean_r": 0.2906,
+            "mean_r2": 0.0654
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.2847,
+            "mean_r2": 0.0378
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.2867,
+            "mean_r2": 0.0038
+          }
+        },
+        "low_gamma": {
+          "instantaneous_wiener": {
+            "mean_r": 0.1821,
+            "mean_r2": -0.0791
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.1728,
+            "mean_r2": -0.1225
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.1751,
+            "mean_r2": -0.115
+          }
+        }
+      },
+      "paired_wilcoxon_20humans": {
+        "causal_wave_vs_instantaneous_loso_r2": {
+          "mean_diff": 0.01044,
+          "wins_of_20": 14,
+          "losses_of_20": 6,
+          "wilcoxon_p_greater": 0.031861
+        },
+        "symmetric_wave_vs_instantaneous_loso_r2": {
+          "mean_diff": 0.02249,
+          "wins_of_20": 14,
+          "losses_of_20": 6,
+          "wilcoxon_p_greater": 0.016384
+        },
+        "causal_wave_vs_instantaneous_loso_r": {
+          "mean_diff": 0.02004,
+          "wins_of_20": 14,
+          "losses_of_20": 6,
+          "wilcoxon_p_greater": 0.000716
+        },
+        "symmetric_wave_vs_instantaneous_loso_r": {
+          "mean_diff": 0.03836,
+          "wins_of_20": 16,
+          "losses_of_20": 4,
+          "wilcoxon_p_greater": 0.000161
+        },
+        "causal_wave_vs_instantaneous_within_subj_r2": {
+          "mean_diff": 0.02391,
+          "wins_of_20": 18,
+          "losses_of_20": 2,
+          "wilcoxon_p_greater": 4.1e-05
+        },
+        "symmetric_wave_vs_instantaneous_within_subj_r2": {
+          "mean_diff": 0.03992,
+          "wins_of_20": 18,
+          "losses_of_20": 2,
+          "wilcoxon_p_greater": 1.3e-05
+        },
+        "instantaneous_wiener_vs_graph_harmonic_loso_r2": {
+          "mean_diff": 0.11201,
+          "wins_of_20": 18,
+          "losses_of_20": 2,
+          "wilcoxon_p_greater": 1e-05
+        }
+      },
+      "loso_59ch_excl_fpz_physical_ref": {
+        "graph_harmonic_interp": {
+          "mean_r": 0.4313,
+          "mean_r2": 0.1166
+        },
+        "spherical_harmonic_ridge": {
+          "mean_r": 0.0112,
+          "mean_r2": -0.1446
+        },
+        "instantaneous_wiener": {
+          "mean_r": 0.4584,
+          "mean_r2": 0.2282
+        },
+        "causal_traveling_wave_wiener": {
+          "mean_r": 0.4788,
+          "mean_r2": 0.2388
+        },
+        "symmetric_traveling_wave_wiener": {
+          "mean_r": 0.4974,
+          "mean_r2": 0.251
+        }
+      }
+    },
+    "muse_4ch_car": {
+      "n_observed": 4,
+      "n_unobserved_virtual": 60,
+      "ref_mode": "subset_car",
+      "spherical_harmonic_lmax3_sigma_min_K": 0.0,
+      "spherical_harmonic_lmax3_sigma_min_nonzero": 0.49052,
+      "spherical_harmonic_lmax3_nullspace_dim": 12,
+      "spherical_harmonic_lmax3_op_gain": 1.688,
+      "loso_20human_zero_shot": {
+        "graph_harmonic_interp": {
+          "overall_mean_r": 0.4209,
+          "overall_median_r": 0.4413,
+          "overall_std_r": 0.0924,
+          "overall_mean_r2": 0.1047,
+          "overall_median_r2": 0.1021,
+          "overall_std_r2": 0.0313,
+          "n_ch_positive_r2": 57,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.5809,
+              "mean_r2": 0.1867
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4011,
+              "mean_r2": 0.0975
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.2748,
+              "mean_r2": 0.0597
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.47,
+              "mean_r2": 0.0751
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Afz.",
+              "r": 0.677,
+              "r2": 0.235
+            },
+            {
+              "ch": "Tp8.",
+              "r": 0.608,
+              "r2": 0.231
+            },
+            {
+              "ch": "Tp7.",
+              "r": 0.606,
+              "r2": 0.23
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.755,
+              "r2": 0.227
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.72,
+              "r2": 0.224
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Cpz.",
+              "r": 0.267,
+              "r2": 0.017
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.158,
+              "r2": 0.015
+            },
+            {
+              "ch": "C2..",
+              "r": 0.059,
+              "r2": -0.001
+            },
+            {
+              "ch": "C1..",
+              "r": 0.033,
+              "r2": -0.004
+            },
+            {
+              "ch": "Cz..",
+              "r": -0.104,
+              "r2": -0.014
+            }
+          ]
+        },
+        "spherical_harmonic_ridge": {
+          "overall_mean_r": 0.1482,
+          "overall_median_r": 0.1505,
+          "overall_std_r": 0.049,
+          "overall_mean_r2": 0.0199,
+          "overall_median_r2": 0.0363,
+          "overall_std_r2": 0.0369,
+          "n_ch_positive_r2": 33,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.5135,
+              "mean_r2": 0.2387
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.0818,
+              "mean_r2": -0.048
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.0674,
+              "mean_r2": -0.023
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": -0.0768,
+              "mean_r2": -0.0482
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.755,
+              "r2": 0.523
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.736,
+              "r2": 0.498
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.697,
+              "r2": 0.444
+            },
+            {
+              "ch": "F7..",
+              "r": 0.533,
+              "r2": 0.276
+            },
+            {
+              "ch": "Iz..",
+              "r": 0.524,
+              "r2": 0.26
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "C6..",
+              "r": -0.323,
+              "r2": -0.179
+            },
+            {
+              "ch": "Oz..",
+              "r": -0.48,
+              "r2": -0.292
+            },
+            {
+              "ch": "F2..",
+              "r": -0.475,
+              "r2": -0.543
+            },
+            {
+              "ch": "F1..",
+              "r": -0.482,
+              "r2": -0.543
+            },
+            {
+              "ch": "Fz..",
+              "r": -0.47,
+              "r2": -0.842
+            }
+          ]
+        },
+        "instantaneous_wiener": {
+          "overall_mean_r": 0.4484,
+          "overall_median_r": 0.4441,
+          "overall_std_r": 0.0989,
+          "overall_mean_r2": 0.2181,
+          "overall_median_r2": 0.2236,
+          "overall_std_r2": 0.1071,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.5966,
+              "mean_r2": 0.3615
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4184,
+              "mean_r2": 0.1867
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.342,
+              "mean_r2": 0.1376
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.4798,
+              "mean_r2": 0.2198
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fp1.",
+              "r": 0.766,
+              "r2": 0.574
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.758,
+              "r2": 0.557
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.751,
+              "r2": 0.555
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.727,
+              "r2": 0.48
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.679,
+              "r2": 0.443
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "C1..",
+              "r": 0.168,
+              "r2": 0.03
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.097,
+              "r2": 0.014
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.172,
+              "r2": 0.012
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.179,
+              "r2": 0.01
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.155,
+              "r2": 0.003
+            }
+          ]
+        },
+        "causal_traveling_wave_wiener": {
+          "overall_mean_r": 0.4654,
+          "overall_median_r": 0.4815,
+          "overall_std_r": 0.1021,
+          "overall_mean_r2": 0.2261,
+          "overall_median_r2": 0.2457,
+          "overall_std_r2": 0.116,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.5995,
+              "mean_r2": 0.3672
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4379,
+              "mean_r2": 0.1964
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.3701,
+              "mean_r2": 0.1504
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.493,
+              "mean_r2": 0.2189
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fp1.",
+              "r": 0.769,
+              "r2": 0.583
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.762,
+              "r2": 0.568
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.755,
+              "r2": 0.564
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.73,
+              "r2": 0.488
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.687,
+              "r2": 0.454
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Fc3.",
+              "r": 0.269,
+              "r2": 0.051
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.225,
+              "r2": 0.043
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.237,
+              "r2": 0.028
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.238,
+              "r2": 0.021
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.23,
+              "r2": 0.019
+            }
+          ]
+        },
+        "symmetric_traveling_wave_wiener": {
+          "overall_mean_r": 0.4814,
+          "overall_median_r": 0.5044,
+          "overall_std_r": 0.1072,
+          "overall_mean_r2": 0.2337,
+          "overall_median_r2": 0.2635,
+          "overall_std_r2": 0.1264,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6004,
+              "mean_r2": 0.3696
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4574,
+              "mean_r2": 0.2055
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.3991,
+              "mean_r2": 0.1667
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.5016,
+              "mean_r2": 0.2168
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fp1.",
+              "r": 0.771,
+              "r2": 0.59
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.765,
+              "r2": 0.575
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.758,
+              "r2": 0.571
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.731,
+              "r2": 0.491
+            },
+            {
+              "ch": "Afz.",
+              "r": 0.69,
+              "r2": 0.457
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Cz..",
+              "r": 0.316,
+              "r2": 0.081
+            },
+            {
+              "ch": "Fc3.",
+              "r": 0.326,
+              "r2": 0.075
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.319,
+              "r2": 0.062
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.318,
+              "r2": 0.049
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.315,
+              "r2": 0.048
+            }
+          ]
+        }
+      },
+      "within_subject_chronological_ceiling": {
+        "instantaneous_wiener": {
+          "overall_mean_r": 0.4819,
+          "overall_median_r": 0.4888,
+          "overall_std_r": 0.1062,
+          "overall_mean_r2": 0.2675,
+          "overall_median_r2": 0.2709,
+          "overall_std_r2": 0.1097,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6237,
+              "mean_r2": 0.4219
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4578,
+              "mean_r2": 0.2406
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.3839,
+              "mean_r2": 0.1794
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.4936,
+              "mean_r2": 0.2534
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fp1.",
+              "r": 0.764,
+              "r2": 0.603
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.759,
+              "r2": 0.59
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.758,
+              "r2": 0.588
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.728,
+              "r2": 0.551
+            },
+            {
+              "ch": "Af4.",
+              "r": 0.697,
+              "r2": 0.514
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Fc2.",
+              "r": 0.27,
+              "r2": 0.081
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.198,
+              "r2": 0.063
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.239,
+              "r2": 0.062
+            },
+            {
+              "ch": "C1..",
+              "r": 0.22,
+              "r2": 0.062
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.217,
+              "r2": 0.054
+            }
+          ]
+        },
+        "causal_traveling_wave_wiener": {
+          "overall_mean_r": 0.5087,
+          "overall_median_r": 0.536,
+          "overall_std_r": 0.1143,
+          "overall_mean_r2": 0.2909,
+          "overall_median_r2": 0.3037,
+          "overall_std_r2": 0.1178,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6314,
+              "mean_r2": 0.4317
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.4908,
+              "mean_r2": 0.2709
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.4143,
+              "mean_r2": 0.1967
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.526,
+              "mean_r2": 0.2876
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fp1.",
+              "r": 0.77,
+              "r2": 0.613
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.768,
+              "r2": 0.604
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.764,
+              "r2": 0.599
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.737,
+              "r2": 0.563
+            },
+            {
+              "ch": "Af4.",
+              "r": 0.706,
+              "r2": 0.525
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "C2..",
+              "r": 0.319,
+              "r2": 0.114
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.321,
+              "r2": 0.111
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.308,
+              "r2": 0.108
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.31,
+              "r2": 0.107
+            },
+            {
+              "ch": "C1..",
+              "r": 0.306,
+              "r2": 0.102
+            }
+          ]
+        },
+        "symmetric_traveling_wave_wiener": {
+          "overall_mean_r": 0.5272,
+          "overall_median_r": 0.5597,
+          "overall_std_r": 0.1153,
+          "overall_mean_r2": 0.3074,
+          "overall_median_r2": 0.3349,
+          "overall_std_r2": 0.1201,
+          "n_ch_positive_r2": 60,
+          "n_ch_total_unobs": 60,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 13,
+              "mean_r": 0.6362,
+              "mean_r2": 0.4373
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 24,
+              "mean_r": 0.5135,
+              "mean_r2": 0.2916
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 14,
+              "mean_r": 0.4388,
+              "mean_r2": 0.2149
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.5436,
+              "mean_r2": 0.306
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fp1.",
+              "r": 0.771,
+              "r2": 0.616
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.772,
+              "r2": 0.611
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.768,
+              "r2": 0.605
+            },
+            {
+              "ch": "Af3.",
+              "r": 0.741,
+              "r2": 0.57
+            },
+            {
+              "ch": "Af4.",
+              "r": 0.712,
+              "r2": 0.531
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Cpz.",
+              "r": 0.375,
+              "r2": 0.158
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.382,
+              "r2": 0.156
+            },
+            {
+              "ch": "Cz..",
+              "r": 0.375,
+              "r2": 0.153
+            },
+            {
+              "ch": "C2..",
+              "r": 0.366,
+              "r2": 0.145
+            },
+            {
+              "ch": "C1..",
+              "r": 0.363,
+              "r2": 0.139
+            }
+          ]
+        }
+      },
+      "loso_median_selected_rel_ridges": {
+        "instantaneous_wiener": 0.01,
+        "causal_traveling_wave_wiener": 0.03,
+        "symmetric_traveling_wave_wiener": 0.03
+      },
+      "loso_per_band_virtual_reconstruction": {
+        "delta": {
+          "instantaneous_wiener": {
+            "mean_r": 0.6136,
+            "mean_r2": 0.3907
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.6297,
+            "mean_r2": 0.4193
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.6388,
+            "mean_r2": 0.4323
+          }
+        },
+        "theta": {
+          "instantaneous_wiener": {
+            "mean_r": 0.5399,
+            "mean_r2": 0.3122
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.5172,
+            "mean_r2": 0.2924
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.5495,
+            "mean_r2": 0.3187
+          }
+        },
+        "alpha": {
+          "instantaneous_wiener": {
+            "mean_r": 0.431,
+            "mean_r2": 0.1698
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.4753,
+            "mean_r2": 0.1953
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.4941,
+            "mean_r2": 0.2064
+          }
+        },
+        "beta": {
+          "instantaneous_wiener": {
+            "mean_r": 0.2571,
+            "mean_r2": 0.0164
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.2488,
+            "mean_r2": -0.0083
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.2455,
+            "mean_r2": -0.0459
+          }
+        },
+        "low_gamma": {
+          "instantaneous_wiener": {
+            "mean_r": 0.1595,
+            "mean_r2": -0.1367
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.1517,
+            "mean_r2": -0.1688
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.1562,
+            "mean_r2": -0.1657
+          }
+        }
+      },
+      "paired_wilcoxon_20humans": {
+        "causal_wave_vs_instantaneous_loso_r2": {
+          "mean_diff": 0.008,
+          "wins_of_20": 14,
+          "losses_of_20": 6,
+          "wilcoxon_p_greater": 0.03479
+        },
+        "symmetric_wave_vs_instantaneous_loso_r2": {
+          "mean_diff": 0.01565,
+          "wins_of_20": 14,
+          "losses_of_20": 6,
+          "wilcoxon_p_greater": 0.029129
+        },
+        "causal_wave_vs_instantaneous_loso_r": {
+          "mean_diff": 0.01696,
+          "wins_of_20": 14,
+          "losses_of_20": 6,
+          "wilcoxon_p_greater": 0.000845
+        },
+        "symmetric_wave_vs_instantaneous_loso_r": {
+          "mean_diff": 0.03303,
+          "wins_of_20": 16,
+          "losses_of_20": 4,
+          "wilcoxon_p_greater": 0.000241
+        },
+        "causal_wave_vs_instantaneous_within_subj_r2": {
+          "mean_diff": 0.02342,
+          "wins_of_20": 18,
+          "losses_of_20": 2,
+          "wilcoxon_p_greater": 1e-05
+        },
+        "symmetric_wave_vs_instantaneous_within_subj_r2": {
+          "mean_diff": 0.0399,
+          "wins_of_20": 19,
+          "losses_of_20": 1,
+          "wilcoxon_p_greater": 3e-06
+        },
+        "instantaneous_wiener_vs_graph_harmonic_loso_r2": {
+          "mean_diff": 0.11341,
+          "wins_of_20": 19,
+          "losses_of_20": 1,
+          "wilcoxon_p_greater": 1.8e-05
+        }
+      },
+      "edge17c_wpli_fabrication_audit": {
+        "probe_virtual_channels": [
+          "C3..",
+          "Cz..",
+          "C4..",
+          "Pz..",
+          "O1..",
+          "O2.."
+        ],
+        "zero_lag_single_source_true_wpli": 0.0,
+        "zero_lag_source_through_learned_instantaneous_wiener_wpli": 0.0,
+        "zero_lag_source_through_learned_causal_lag_wiener_wpli": 0.8898,
+        "real_s001_ec_true_6ch_alpha_wpli": 0.1791,
+        "real_s001_ec_instantaneous_virtual_6ch_alpha_wpli": 0.3645,
+        "real_s001_ec_causal_lag_virtual_6ch_alpha_wpli": 0.4241
+      }
+    },
+    "earcup_plus_arch_16ch": {
+      "n_observed": 16,
+      "n_unobserved_virtual": 48,
+      "ref_mode": "subset_car",
+      "spherical_harmonic_lmax3_sigma_min_K": 0.0,
+      "spherical_harmonic_lmax3_sigma_min_nonzero": 0.01623,
+      "spherical_harmonic_lmax3_nullspace_dim": 4,
+      "spherical_harmonic_lmax3_op_gain": 2.115,
+      "loso_20human_zero_shot": {
+        "graph_harmonic_interp": {
+          "overall_mean_r": 0.5365,
+          "overall_median_r": 0.5743,
+          "overall_std_r": 0.0904,
+          "overall_mean_r2": 0.172,
+          "overall_median_r2": 0.187,
+          "overall_std_r2": 0.0768,
+          "n_ch_positive_r2": 48,
+          "n_ch_total_unobs": 48,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 9,
+              "mean_r": 0.4231,
+              "mean_r2": 0.0824
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 23,
+              "mean_r": 0.5413,
+              "mean_r2": 0.1885
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 7,
+              "mean_r": 0.5864,
+              "mean_r2": 0.2693
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.599,
+              "mean_r2": 0.1436
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fcz.",
+              "r": 0.732,
+              "r2": 0.331
+            },
+            {
+              "ch": "P5..",
+              "r": 0.662,
+              "r2": 0.319
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.684,
+              "r2": 0.319
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.66,
+              "r2": 0.307
+            },
+            {
+              "ch": "Cp5.",
+              "r": 0.574,
+              "r2": 0.306
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Af4.",
+              "r": 0.391,
+              "r2": 0.058
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.38,
+              "r2": 0.055
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.458,
+              "r2": 0.045
+            },
+            {
+              "ch": "Af8.",
+              "r": 0.323,
+              "r2": 0.044
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.342,
+              "r2": 0.031
+            }
+          ]
+        },
+        "spherical_harmonic_ridge": {
+          "overall_mean_r": 0.2678,
+          "overall_median_r": 0.2762,
+          "overall_std_r": 0.0614,
+          "overall_mean_r2": -0.146,
+          "overall_median_r2": 0.1217,
+          "overall_std_r2": 1.0667,
+          "n_ch_positive_r2": 18,
+          "n_ch_total_unobs": 48,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 9,
+              "mean_r": 0.1342,
+              "mean_r2": -0.4664
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 23,
+              "mean_r": 0.2676,
+              "mean_r2": -0.1064
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 7,
+              "mean_r": 0.5724,
+              "mean_r2": 0.0486
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.1651,
+              "mean_r2": -0.0781
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Po7.",
+              "r": 0.753,
+              "r2": 0.499
+            },
+            {
+              "ch": "Fc3.",
+              "r": 0.642,
+              "r2": 0.393
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.643,
+              "r2": 0.381
+            },
+            {
+              "ch": "Fc4.",
+              "r": 0.647,
+              "r2": 0.352
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.583,
+              "r2": 0.318
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Afz.",
+              "r": -0.491,
+              "r2": -0.674
+            },
+            {
+              "ch": "Fc6.",
+              "r": 0.524,
+              "r2": -0.849
+            },
+            {
+              "ch": "Af8.",
+              "r": 0.261,
+              "r2": -0.854
+            },
+            {
+              "ch": "F6..",
+              "r": 0.46,
+              "r2": -0.935
+            },
+            {
+              "ch": "F8..",
+              "r": 0.556,
+              "r2": -2.078
+            }
+          ]
+        },
+        "instantaneous_wiener": {
+          "overall_mean_r": 0.6244,
+          "overall_median_r": 0.6726,
+          "overall_std_r": 0.1282,
+          "overall_mean_r2": 0.0369,
+          "overall_median_r2": 0.4352,
+          "overall_std_r2": 1.5449,
+          "n_ch_positive_r2": 30,
+          "n_ch_total_unobs": 48,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 9,
+              "mean_r": 0.5119,
+              "mean_r2": -0.4277
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 23,
+              "mean_r": 0.6425,
+              "mean_r2": 0.143
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 7,
+              "mean_r": 0.6419,
+              "mean_r2": -0.0256
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.6769,
+              "mean_r2": 0.2789
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fcz.",
+              "r": 0.767,
+              "r2": 0.572
+            },
+            {
+              "ch": "Po7.",
+              "r": 0.809,
+              "r2": 0.564
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.751,
+              "r2": 0.554
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.746,
+              "r2": 0.54
+            },
+            {
+              "ch": "Fc3.",
+              "r": 0.74,
+              "r2": 0.515
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.476,
+              "r2": -0.602
+            },
+            {
+              "ch": "Af4.",
+              "r": 0.51,
+              "r2": -0.686
+            },
+            {
+              "ch": "F6..",
+              "r": 0.511,
+              "r2": -0.743
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.451,
+              "r2": -0.786
+            },
+            {
+              "ch": "F8..",
+              "r": 0.589,
+              "r2": -1.062
+            }
+          ]
+        },
+        "causal_traveling_wave_wiener": {
+          "overall_mean_r": 0.6372,
+          "overall_median_r": 0.6771,
+          "overall_std_r": 0.1364,
+          "overall_mean_r2": -0.0395,
+          "overall_median_r2": 0.4517,
+          "overall_std_r2": 1.9772,
+          "n_ch_positive_r2": 28,
+          "n_ch_total_unobs": 48,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 9,
+              "mean_r": 0.534,
+              "mean_r2": -0.7032
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 23,
+              "mean_r": 0.6524,
+              "mean_r2": 0.116
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 7,
+              "mean_r": 0.6584,
+              "mean_r2": -0.117
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.6851,
+              "mean_r2": 0.2873
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fcz.",
+              "r": 0.767,
+              "r2": 0.558
+            },
+            {
+              "ch": "Po7.",
+              "r": 0.81,
+              "r2": 0.553
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.75,
+              "r2": 0.547
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.748,
+              "r2": 0.533
+            },
+            {
+              "ch": "Fc3.",
+              "r": 0.744,
+              "r2": 0.508
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Af8.",
+              "r": 0.474,
+              "r2": -0.887
+            },
+            {
+              "ch": "Af4.",
+              "r": 0.527,
+              "r2": -0.912
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.51,
+              "r2": -1.072
+            },
+            {
+              "ch": "F8..",
+              "r": 0.594,
+              "r2": -1.198
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.485,
+              "r2": -1.315
+            }
+          ]
+        },
+        "symmetric_traveling_wave_wiener": {
+          "overall_mean_r": 0.6445,
+          "overall_median_r": 0.682,
+          "overall_std_r": 0.1392,
+          "overall_mean_r2": -0.0463,
+          "overall_median_r2": 0.4544,
+          "overall_std_r2": 2.0459,
+          "n_ch_positive_r2": 28,
+          "n_ch_total_unobs": 48,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 9,
+              "mean_r": 0.5454,
+              "mean_r2": -0.7036
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 23,
+              "mean_r": 0.6579,
+              "mean_r2": 0.0998
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 7,
+              "mean_r": 0.6691,
+              "mean_r2": -0.1121
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.6902,
+              "mean_r2": 0.2889
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Fcz.",
+              "r": 0.772,
+              "r2": 0.562
+            },
+            {
+              "ch": "Po7.",
+              "r": 0.812,
+              "r2": 0.551
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.754,
+              "r2": 0.55
+            },
+            {
+              "ch": "Fc1.",
+              "r": 0.754,
+              "r2": 0.542
+            },
+            {
+              "ch": "Fc3.",
+              "r": 0.75,
+              "r2": 0.519
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Af8.",
+              "r": 0.487,
+              "r2": -0.856
+            },
+            {
+              "ch": "Af4.",
+              "r": 0.537,
+              "r2": -0.914
+            },
+            {
+              "ch": "Fpz.",
+              "r": 0.524,
+              "r2": -1.081
+            },
+            {
+              "ch": "F8..",
+              "r": 0.599,
+              "r2": -1.212
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.502,
+              "r2": -1.308
+            }
+          ]
+        }
+      },
+      "within_subject_chronological_ceiling": {
+        "instantaneous_wiener": {
+          "overall_mean_r": 0.7067,
+          "overall_median_r": 0.7098,
+          "overall_std_r": 0.1039,
+          "overall_mean_r2": 0.5,
+          "overall_median_r2": 0.504,
+          "overall_std_r2": 0.1274,
+          "n_ch_positive_r2": 48,
+          "n_ch_total_unobs": 48,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 9,
+              "mean_r": 0.6154,
+              "mean_r2": 0.3803
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 23,
+              "mean_r": 0.725,
+              "mean_r2": 0.5234
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 7,
+              "mean_r": 0.723,
+              "mean_r2": 0.5299
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.7383,
+              "mean_r2": 0.5369
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Po7.",
+              "r": 0.847,
+              "r2": 0.713
+            },
+            {
+              "ch": "P5..",
+              "r": 0.824,
+              "r2": 0.678
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.802,
+              "r2": 0.634
+            },
+            {
+              "ch": "P8..",
+              "r": 0.803,
+              "r2": 0.632
+            },
+            {
+              "ch": "Fc2.",
+              "r": 0.791,
+              "r2": 0.624
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.598,
+              "r2": 0.346
+            },
+            {
+              "ch": "Af7.",
+              "r": 0.588,
+              "r2": 0.34
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.574,
+              "r2": 0.321
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.57,
+              "r2": 0.319
+            },
+            {
+              "ch": "Af8.",
+              "r": 0.557,
+              "r2": 0.318
+            }
+          ]
+        },
+        "causal_traveling_wave_wiener": {
+          "overall_mean_r": 0.7153,
+          "overall_median_r": 0.7145,
+          "overall_std_r": 0.1135,
+          "overall_mean_r2": 0.5192,
+          "overall_median_r2": 0.5064,
+          "overall_std_r2": 0.1358,
+          "n_ch_positive_r2": 48,
+          "n_ch_total_unobs": 48,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 9,
+              "mean_r": 0.6348,
+              "mean_r2": 0.4113
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 23,
+              "mean_r": 0.7302,
+              "mean_r2": 0.5386
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 7,
+              "mean_r": 0.7313,
+              "mean_r2": 0.545
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.7451,
+              "mean_r2": 0.5578
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Po7.",
+              "r": 0.849,
+              "r2": 0.725
+            },
+            {
+              "ch": "P5..",
+              "r": 0.825,
+              "r2": 0.686
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.809,
+              "r2": 0.649
+            },
+            {
+              "ch": "P8..",
+              "r": 0.805,
+              "r2": 0.646
+            },
+            {
+              "ch": "Po3.",
+              "r": 0.804,
+              "r2": 0.642
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "Fpz.",
+              "r": 0.632,
+              "r2": 0.396
+            },
+            {
+              "ch": "Af7.",
+              "r": 0.614,
+              "r2": 0.381
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.609,
+              "r2": 0.371
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.603,
+              "r2": 0.364
+            },
+            {
+              "ch": "Af8.",
+              "r": 0.583,
+              "r2": 0.354
+            }
+          ]
+        },
+        "symmetric_traveling_wave_wiener": {
+          "overall_mean_r": 0.726,
+          "overall_median_r": 0.7258,
+          "overall_std_r": 0.1146,
+          "overall_mean_r2": 0.5357,
+          "overall_median_r2": 0.5176,
+          "overall_std_r2": 0.1404,
+          "n_ch_positive_r2": 48,
+          "n_ch_total_unobs": 48,
+          "regions": {
+            "rim_adjacent_frontal_temporal": {
+              "n_ch": 9,
+              "mean_r": 0.6494,
+              "mean_r2": 0.4316
+            },
+            "mid_frontal_parietal_belt": {
+              "n_ch": 23,
+              "mean_r": 0.7396,
+              "mean_r2": 0.5533
+            },
+            "motor_crown_vertex_zone": {
+              "n_ch": 7,
+              "mean_r": 0.7418,
+              "mean_r2": 0.5617
+            },
+            "occipital_pole": {
+              "n_ch": 9,
+              "mean_r": 0.7559,
+              "mean_r2": 0.5747
+            }
+          },
+          "top5_electrodes": [
+            {
+              "ch": "Po7.",
+              "r": 0.854,
+              "r2": 0.736
+            },
+            {
+              "ch": "P5..",
+              "r": 0.83,
+              "r2": 0.695
+            },
+            {
+              "ch": "Fcz.",
+              "r": 0.818,
+              "r2": 0.663
+            },
+            {
+              "ch": "P8..",
+              "r": 0.812,
+              "r2": 0.66
+            },
+            {
+              "ch": "Po3.",
+              "r": 0.813,
+              "r2": 0.658
+            }
+          ],
+          "bottom5_blindspot_electrodes": [
+            {
+              "ch": "F6..",
+              "r": 0.621,
+              "r2": 0.417
+            },
+            {
+              "ch": "Af7.",
+              "r": 0.636,
+              "r2": 0.408
+            },
+            {
+              "ch": "Fp2.",
+              "r": 0.628,
+              "r2": 0.396
+            },
+            {
+              "ch": "Fp1.",
+              "r": 0.624,
+              "r2": 0.39
+            },
+            {
+              "ch": "Af8.",
+              "r": 0.598,
+              "r2": 0.375
+            }
+          ]
+        }
+      },
+      "loso_median_selected_rel_ridges": {
+        "instantaneous_wiener": 0.3,
+        "causal_traveling_wave_wiener": 0.3,
+        "symmetric_traveling_wave_wiener": 0.3
+      },
+      "loso_per_band_virtual_reconstruction": {
+        "delta": {
+          "instantaneous_wiener": {
+            "mean_r": 0.6216,
+            "mean_r2": -0.309
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.6374,
+            "mean_r2": -0.6297
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.6468,
+            "mean_r2": -0.6883
+          }
+        },
+        "theta": {
+          "instantaneous_wiener": {
+            "mean_r": 0.6597,
+            "mean_r2": -0.3455
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.6484,
+            "mean_r2": -0.2514
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.6538,
+            "mean_r2": -0.1736
+          }
+        },
+        "alpha": {
+          "instantaneous_wiener": {
+            "mean_r": 0.7309,
+            "mean_r2": 0.4428
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.7463,
+            "mean_r2": 0.4977
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.7597,
+            "mean_r2": 0.5283
+          }
+        },
+        "beta": {
+          "instantaneous_wiener": {
+            "mean_r": 0.5617,
+            "mean_r2": 0.1426
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.5522,
+            "mean_r2": 0.1965
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.5476,
+            "mean_r2": 0.2138
+          }
+        },
+        "low_gamma": {
+          "instantaneous_wiener": {
+            "mean_r": 0.4502,
+            "mean_r2": -0.0497
+          },
+          "causal_traveling_wave_wiener": {
+            "mean_r": 0.4337,
+            "mean_r2": -0.0812
+          },
+          "symmetric_traveling_wave_wiener": {
+            "mean_r": 0.419,
+            "mean_r2": -0.1655
+          }
+        }
+      },
+      "paired_wilcoxon_20humans": {
+        "causal_wave_vs_instantaneous_loso_r2": {
+          "mean_diff": -0.07638,
+          "wins_of_20": 17,
+          "losses_of_20": 3,
+          "wilcoxon_p_greater": 0.000605
+        },
+        "symmetric_wave_vs_instantaneous_loso_r2": {
+          "mean_diff": -0.0832,
+          "wins_of_20": 18,
+          "losses_of_20": 2,
+          "wilcoxon_p_greater": 0.000508
+        },
+        "causal_wave_vs_instantaneous_loso_r": {
+          "mean_diff": 0.01285,
+          "wins_of_20": 17,
+          "losses_of_20": 3,
+          "wilcoxon_p_greater": 0.000241
+        },
+        "symmetric_wave_vs_instantaneous_loso_r": {
+          "mean_diff": 0.02009,
+          "wins_of_20": 17,
+          "losses_of_20": 3,
+          "wilcoxon_p_greater": 8.4e-05
+        },
+        "causal_wave_vs_instantaneous_within_subj_r2": {
+          "mean_diff": 0.01922,
+          "wins_of_20": 18,
+          "losses_of_20": 2,
+          "wilcoxon_p_greater": 0.000354
+        },
+        "symmetric_wave_vs_instantaneous_within_subj_r2": {
+          "mean_diff": 0.03569,
+          "wins_of_20": 19,
+          "losses_of_20": 1,
+          "wilcoxon_p_greater": 1.8e-05
+        },
+        "instantaneous_wiener_vs_graph_harmonic_loso_r2": {
+          "mean_diff": -0.13505,
+          "wins_of_20": 18,
+          "losses_of_20": 2,
+          "wilcoxon_p_greater": 0.004154
+        }
+      },
+      "s004_outlier_diagnostic_transparency": {
+        "s004_loso_r2": {
+          "graph_harmonic_interp": -0.1283,
+          "spherical_harmonic_ridge": -4.7701,
+          "instantaneous_wiener": -6.666,
+          "causal_traveling_wave_wiener": -8.634,
+          "symmetric_traveling_wave_wiener": -8.9385
+        },
+        "excl_s004_19human_mean_r2": {
+          "graph_harmonic_interp": 0.1878,
+          "spherical_harmonic_ridge": 0.0974,
+          "instantaneous_wiener": 0.3897,
+          "causal_traveling_wave_wiener": 0.4129,
+          "symmetric_traveling_wave_wiener": 0.4217
+        }
+      }
+    },
+    "pop_64ch_cortical_manifold_spectrum": {
+      "participation_ratio_pr": 5.401,
+      "cum_var_explained_top4": 0.6624,
+      "cum_var_explained_top8": 0.7709,
+      "cum_var_explained_top16": 0.8656,
+      "cum_var_explained_top32": 0.9524
+    },
+    "edge13_20human_64ch_loso_denoising": {
+      "snr_+3dB": {
+        "r=4": {
+          "mean_anatomical_leak_eps": 22.296,
+          "crossover_margin_D_minus_r_sig2": 30.071,
+          "raw_total_mse": 32.065,
+          "hard_proj_total_mse": 24.3,
+          "hard_proj_lean_pred_mse": 24.3,
+          "wiener_shrink_total_mse": 24.162,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 1.2,
+          "snr_gain_db_wiener": 1.23
+        },
+        "r=8": {
+          "mean_anatomical_leak_eps": 17.12,
+          "crossover_margin_D_minus_r_sig2": 28.066,
+          "raw_total_mse": 32.08,
+          "hard_proj_total_mse": 21.127,
+          "hard_proj_lean_pred_mse": 21.129,
+          "wiener_shrink_total_mse": 20.451,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 1.81,
+          "snr_gain_db_wiener": 1.96
+        },
+        "r=16": {
+          "mean_anatomical_leak_eps": 11.624,
+          "crossover_margin_D_minus_r_sig2": 24.057,
+          "raw_total_mse": 32.068,
+          "hard_proj_total_mse": 19.632,
+          "hard_proj_lean_pred_mse": 19.643,
+          "wiener_shrink_total_mse": 17.274,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 2.13,
+          "snr_gain_db_wiener": 2.69
+        },
+        "r=32": {
+          "mean_anatomical_leak_eps": 3.727,
+          "crossover_margin_D_minus_r_sig2": 16.038,
+          "raw_total_mse": 32.07,
+          "hard_proj_total_mse": 19.753,
+          "hard_proj_lean_pred_mse": 19.765,
+          "wiener_shrink_total_mse": 13.539,
+          "wiener_beats_hard_subjects": 19,
+          "snr_gain_db_hard": 2.1,
+          "snr_gain_db_wiener": 3.75
+        },
+        "r=64": {
+          "mean_anatomical_leak_eps": 0.0,
+          "crossover_margin_D_minus_r_sig2": 0.0,
+          "raw_total_mse": 32.093,
+          "hard_proj_total_mse": 32.093,
+          "hard_proj_lean_pred_mse": 32.076,
+          "wiener_shrink_total_mse": 12.819,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 0.0,
+          "snr_gain_db_wiener": 3.99
+        }
+      },
+      "snr_+0dB": {
+        "r=4": {
+          "mean_anatomical_leak_eps": 22.296,
+          "crossover_margin_D_minus_r_sig2": 60.0,
+          "raw_total_mse": 63.99,
+          "hard_proj_total_mse": 26.292,
+          "hard_proj_lean_pred_mse": 26.296,
+          "wiener_shrink_total_mse": 25.786,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 3.86,
+          "snr_gain_db_wiener": 3.95
+        },
+        "r=8": {
+          "mean_anatomical_leak_eps": 17.12,
+          "crossover_margin_D_minus_r_sig2": 56.0,
+          "raw_total_mse": 64.005,
+          "hard_proj_total_mse": 25.129,
+          "hard_proj_lean_pred_mse": 25.12,
+          "wiener_shrink_total_mse": 22.93,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 4.06,
+          "snr_gain_db_wiener": 4.46
+        },
+        "r=16": {
+          "mean_anatomical_leak_eps": 11.624,
+          "crossover_margin_D_minus_r_sig2": 48.0,
+          "raw_total_mse": 63.982,
+          "hard_proj_total_mse": 27.62,
+          "hard_proj_lean_pred_mse": 27.624,
+          "wiener_shrink_total_mse": 20.694,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 3.65,
+          "snr_gain_db_wiener": 4.9
+        },
+        "r=32": {
+          "mean_anatomical_leak_eps": 3.727,
+          "crossover_margin_D_minus_r_sig2": 32.0,
+          "raw_total_mse": 64.001,
+          "hard_proj_total_mse": 35.724,
+          "hard_proj_lean_pred_mse": 35.727,
+          "wiener_shrink_total_mse": 18.261,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 2.53,
+          "snr_gain_db_wiener": 5.45
+        },
+        "r=64": {
+          "mean_anatomical_leak_eps": 0.0,
+          "crossover_margin_D_minus_r_sig2": 0.0,
+          "raw_total_mse": 64.028,
+          "hard_proj_total_mse": 64.028,
+          "hard_proj_lean_pred_mse": 64.0,
+          "wiener_shrink_total_mse": 17.853,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": -0.0,
+          "snr_gain_db_wiener": 5.55
+        }
+      },
+      "snr_-3dB": {
+        "r=4": {
+          "mean_anatomical_leak_eps": 22.296,
+          "crossover_margin_D_minus_r_sig2": 119.716,
+          "raw_total_mse": 127.74,
+          "hard_proj_total_mse": 30.293,
+          "hard_proj_lean_pred_mse": 30.277,
+          "wiener_shrink_total_mse": 28.522,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 6.25,
+          "snr_gain_db_wiener": 6.51
+        },
+        "r=8": {
+          "mean_anatomical_leak_eps": 17.12,
+          "crossover_margin_D_minus_r_sig2": 111.735,
+          "raw_total_mse": 127.705,
+          "hard_proj_total_mse": 33.089,
+          "hard_proj_lean_pred_mse": 33.082,
+          "wiener_shrink_total_mse": 26.578,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 5.87,
+          "snr_gain_db_wiener": 6.82
+        },
+        "r=16": {
+          "mean_anatomical_leak_eps": 11.624,
+          "crossover_margin_D_minus_r_sig2": 95.773,
+          "raw_total_mse": 127.646,
+          "hard_proj_total_mse": 43.537,
+          "hard_proj_lean_pred_mse": 43.548,
+          "wiener_shrink_total_mse": 25.167,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 4.67,
+          "snr_gain_db_wiener": 7.05
+        },
+        "r=32": {
+          "mean_anatomical_leak_eps": 3.727,
+          "crossover_margin_D_minus_r_sig2": 63.848,
+          "raw_total_mse": 127.649,
+          "hard_proj_total_mse": 67.593,
+          "hard_proj_lean_pred_mse": 67.575,
+          "wiener_shrink_total_mse": 23.753,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 2.76,
+          "snr_gain_db_wiener": 7.3
+        },
+        "r=64": {
+          "mean_anatomical_leak_eps": 0.0,
+          "crossover_margin_D_minus_r_sig2": 0.0,
+          "raw_total_mse": 127.75,
+          "hard_proj_total_mse": 127.75,
+          "hard_proj_lean_pred_mse": 127.697,
+          "wiener_shrink_total_mse": 23.544,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": -0.0,
+          "snr_gain_db_wiener": 7.34
+        }
+      },
+      "snr_-6dB": {
+        "r=4": {
+          "mean_anatomical_leak_eps": 22.296,
+          "crossover_margin_D_minus_r_sig2": 238.864,
+          "raw_total_mse": 254.588,
+          "hard_proj_total_mse": 38.207,
+          "hard_proj_lean_pred_mse": 38.22,
+          "wiener_shrink_total_mse": 32.617,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 8.24,
+          "snr_gain_db_wiener": 8.92
+        },
+        "r=8": {
+          "mean_anatomical_leak_eps": 17.12,
+          "crossover_margin_D_minus_r_sig2": 222.94,
+          "raw_total_mse": 254.873,
+          "hard_proj_total_mse": 48.996,
+          "hard_proj_lean_pred_mse": 48.968,
+          "wiener_shrink_total_mse": 31.496,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 7.16,
+          "snr_gain_db_wiener": 9.08
+        },
+        "r=16": {
+          "mean_anatomical_leak_eps": 11.624,
+          "crossover_margin_D_minus_r_sig2": 191.091,
+          "raw_total_mse": 254.801,
+          "hard_proj_total_mse": 75.329,
+          "hard_proj_lean_pred_mse": 75.321,
+          "wiener_shrink_total_mse": 30.68,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 5.29,
+          "snr_gain_db_wiener": 9.19
+        },
+        "r=32": {
+          "mean_anatomical_leak_eps": 3.727,
+          "crossover_margin_D_minus_r_sig2": 127.394,
+          "raw_total_mse": 254.663,
+          "hard_proj_total_mse": 131.0,
+          "hard_proj_lean_pred_mse": 131.121,
+          "wiener_shrink_total_mse": 29.868,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": 2.89,
+          "snr_gain_db_wiener": 9.31
+        },
+        "r=64": {
+          "mean_anatomical_leak_eps": 0.0,
+          "crossover_margin_D_minus_r_sig2": 0.0,
+          "raw_total_mse": 254.84,
+          "hard_proj_total_mse": 254.84,
+          "hard_proj_lean_pred_mse": 254.789,
+          "wiener_shrink_total_mse": 29.79,
+          "wiener_beats_hard_subjects": 20,
+          "snr_gain_db_hard": -0.0,
+          "snr_gain_db_wiener": 9.32
+        }
+      }
+    }
+  },
+  "part2_broderick_128ch_superres_and_edge13_denoising": {
+    "super_resolution_scaling_128ch": {
+      "muse_4ch": {
+        "n_obs": 4,
+        "n_unobs": 124,
+        "sh_lmax3_sigma_min_K": 0.0,
+        "sh_lmax3_sigma_min_nonzero": 0.35648,
+        "sh_lmax3_nullspace_dim": 12,
+        "sh_lmax3_op_gain": 2.013,
+        "within_sub001_runs6to6": {
+          "graph_harmonic_interp": {
+            "mean_r": 0.6827,
+            "mean_r2": 0.148
+          },
+          "spherical_harmonic_ridge": {
+            "mean_r": 0.1973,
+            "mean_r2": 0.1046
+          },
+          "instantaneous_wiener": {
+            "mean_r": 0.7065,
+            "mean_r2": 0.2968,
+            "rel_ridge": 0.001
+          },
+          "traveling_wave_wiener": {
+            "mean_r": 0.7327,
+            "mean_r2": 0.3686,
+            "rel_ridge": 0.001
+          }
+        },
+        "cross_subject_sub001_to_sub002": {
+          "graph_harmonic_interp": {
+            "mean_r": 0.2368,
+            "mean_r2": 0.0387
+          },
+          "spherical_harmonic_ridge": {
+            "mean_r": 0.0658,
+            "mean_r2": 0.0054
+          },
+          "instantaneous_wiener": {
+            "mean_r": 0.1627,
+            "mean_r2": -0.348,
+            "rel_ridge": 0.003
+          },
+          "traveling_wave_wiener": {
+            "mean_r": 0.1778,
+            "mean_r2": -0.4346,
+            "rel_ridge": 0.001
+          }
+        }
+      },
+      "8ch": {
+        "n_obs": 8,
+        "n_unobs": 120,
+        "sh_lmax3_sigma_min_K": 0.0,
+        "sh_lmax3_sigma_min_nonzero": 0.28013,
+        "sh_lmax3_nullspace_dim": 8,
+        "sh_lmax3_op_gain": 2.18,
+        "within_sub001_runs6to6": {
+          "graph_harmonic_interp": {
+            "mean_r": 0.7328,
+            "mean_r2": 0.2765
+          },
+          "spherical_harmonic_ridge": {
+            "mean_r": 0.6263,
+            "mean_r2": 0.3869
+          },
+          "instantaneous_wiener": {
+            "mean_r": 0.834,
+            "mean_r2": 0.5293,
+            "rel_ridge": 0.001
+          },
+          "traveling_wave_wiener": {
+            "mean_r": 0.8502,
+            "mean_r2": 0.5836,
+            "rel_ridge": 0.001
+          }
+        },
+        "cross_subject_sub001_to_sub002": {
+          "graph_harmonic_interp": {
+            "mean_r": 0.4339,
+            "mean_r2": 0.1169
+          },
+          "spherical_harmonic_ridge": {
+            "mean_r": 0.2864,
+            "mean_r2": 0.0846
+          },
+          "instantaneous_wiener": {
+            "mean_r": 0.369,
+            "mean_r2": -0.4387,
+            "rel_ridge": 0.01
+          },
+          "traveling_wave_wiener": {
+            "mean_r": 0.3743,
+            "mean_r2": -0.6211,
+            "rel_ridge": 0.003
+          }
+        }
+      },
+      "16ch": {
+        "n_obs": 16,
+        "n_unobs": 112,
+        "sh_lmax3_sigma_min_K": 0.0402,
+        "sh_lmax3_sigma_min_nonzero": 0.0402,
+        "sh_lmax3_nullspace_dim": 0,
+        "sh_lmax3_op_gain": 2.231,
+        "within_sub001_runs6to6": {
+          "graph_harmonic_interp": {
+            "mean_r": 0.7975,
+            "mean_r2": 0.3803
+          },
+          "spherical_harmonic_ridge": {
+            "mean_r": 0.8165,
+            "mean_r2": 0.2804
+          },
+          "instantaneous_wiener": {
+            "mean_r": 0.9177,
+            "mean_r2": 0.7012,
+            "rel_ridge": 0.001
+          },
+          "traveling_wave_wiener": {
+            "mean_r": 0.9241,
+            "mean_r2": 0.7702,
+            "rel_ridge": 0.001
+          }
+        },
+        "cross_subject_sub001_to_sub002": {
+          "graph_harmonic_interp": {
+            "mean_r": 0.52,
+            "mean_r2": 0.1963
+          },
+          "spherical_harmonic_ridge": {
+            "mean_r": 0.4951,
+            "mean_r2": 0.2183
+          },
+          "instantaneous_wiener": {
+            "mean_r": 0.4205,
+            "mean_r2": -0.697,
+            "rel_ridge": 0.001
+          },
+          "traveling_wave_wiener": {
+            "mean_r": 0.4182,
+            "mean_r2": -0.7334,
+            "rel_ridge": 0.001
+          }
+        }
+      },
+      "32ch": {
+        "n_obs": 32,
+        "n_unobs": 96,
+        "sh_lmax3_sigma_min_K": 0.32753,
+        "sh_lmax3_sigma_min_nonzero": 0.32753,
+        "sh_lmax3_nullspace_dim": 0,
+        "sh_lmax3_op_gain": 2.083,
+        "within_sub001_runs6to6": {
+          "graph_harmonic_interp": {
+            "mean_r": 0.824,
+            "mean_r2": 0.5147
+          },
+          "spherical_harmonic_ridge": {
+            "mean_r": 0.8829,
+            "mean_r2": 0.5397
+          },
+          "instantaneous_wiener": {
+            "mean_r": 0.9425,
+            "mean_r2": 0.8178,
+            "rel_ridge": 0.001
+          },
+          "traveling_wave_wiener": {
+            "mean_r": 0.947,
+            "mean_r2": 0.8579,
+            "rel_ridge": 0.001
+          }
+        },
+        "cross_subject_sub001_to_sub002": {
+          "graph_harmonic_interp": {
+            "mean_r": 0.5495,
+            "mean_r2": 0.2785
+          },
+          "spherical_harmonic_ridge": {
+            "mean_r": 0.5558,
+            "mean_r2": 0.2854
+          },
+          "instantaneous_wiener": {
+            "mean_r": 0.4558,
+            "mean_r2": -1.8755,
+            "rel_ridge": 0.001
+          },
+          "traveling_wave_wiener": {
+            "mean_r": 0.4506,
+            "mean_r2": -1.9292,
+            "rel_ridge": 0.001
+          }
+        }
+      }
+    },
+    "edge13_cross_human_manifold_denoising": {
+      "snr_+3dB": {
+        "r=4": {
+          "anatomical_leak_eps": 86.655,
+          "crossover_margin_D_minus_r_sig2": 62.147,
+          "lean_edge13b_predicts_win": false,
+          "raw_total_mse": 64.164,
+          "hard_proj_total_mse": 88.669,
+          "hard_proj_lean_pred_mse": 88.66,
+          "wiener_shrink_total_mse": 88.546,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": -1.4
+        },
+        "r=8": {
+          "anatomical_leak_eps": 77.412,
+          "crossover_margin_D_minus_r_sig2": 60.142,
+          "lean_edge13b_predicts_win": false,
+          "raw_total_mse": 64.164,
+          "hard_proj_total_mse": 81.429,
+          "hard_proj_lean_pred_mse": 81.422,
+          "wiener_shrink_total_mse": 80.981,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": -1.01
+        },
+        "r=16": {
+          "anatomical_leak_eps": 70.556,
+          "crossover_margin_D_minus_r_sig2": 56.133,
+          "lean_edge13b_predicts_win": false,
+          "raw_total_mse": 64.164,
+          "hard_proj_total_mse": 78.58,
+          "hard_proj_lean_pred_mse": 78.575,
+          "wiener_shrink_total_mse": 76.819,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": -0.78
+        },
+        "r=32": {
+          "anatomical_leak_eps": 41.017,
+          "crossover_margin_D_minus_r_sig2": 48.114,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 64.164,
+          "hard_proj_total_mse": 57.05,
+          "hard_proj_lean_pred_mse": 57.055,
+          "wiener_shrink_total_mse": 63.118,
+          "wiener_beats_hard": false,
+          "snr_gain_db_wiener": 0.07
+        },
+        "r=64": {
+          "anatomical_leak_eps": 23.478,
+          "crossover_margin_D_minus_r_sig2": 32.076,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 64.164,
+          "hard_proj_total_mse": 55.56,
+          "hard_proj_lean_pred_mse": 55.554,
+          "wiener_shrink_total_mse": 59.179,
+          "wiener_beats_hard": false,
+          "snr_gain_db_wiener": 0.35
+        },
+        "r=128": {
+          "anatomical_leak_eps": 0.0,
+          "crossover_margin_D_minus_r_sig2": 0.0,
+          "lean_edge13b_predicts_win": false,
+          "raw_total_mse": 64.164,
+          "hard_proj_total_mse": 64.164,
+          "hard_proj_lean_pred_mse": 64.152,
+          "wiener_shrink_total_mse": 58.98,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 0.37
+        }
+      },
+      "snr_+0dB": {
+        "r=4": {
+          "anatomical_leak_eps": 86.655,
+          "crossover_margin_D_minus_r_sig2": 124.0,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 127.966,
+          "hard_proj_total_mse": 90.648,
+          "hard_proj_lean_pred_mse": 90.655,
+          "wiener_shrink_total_mse": 90.192,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 1.52
+        },
+        "r=8": {
+          "anatomical_leak_eps": 77.412,
+          "crossover_margin_D_minus_r_sig2": 120.0,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 127.966,
+          "hard_proj_total_mse": 85.401,
+          "hard_proj_lean_pred_mse": 85.412,
+          "wiener_shrink_total_mse": 83.828,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 1.84
+        },
+        "r=16": {
+          "anatomical_leak_eps": 70.556,
+          "crossover_margin_D_minus_r_sig2": 112.0,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 127.966,
+          "hard_proj_total_mse": 86.537,
+          "hard_proj_lean_pred_mse": 86.556,
+          "wiener_shrink_total_mse": 80.935,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 1.99
+        },
+        "r=32": {
+          "anatomical_leak_eps": 41.017,
+          "crossover_margin_D_minus_r_sig2": 96.0,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 127.966,
+          "hard_proj_total_mse": 72.992,
+          "hard_proj_lean_pred_mse": 73.017,
+          "wiener_shrink_total_mse": 72.19,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 2.49
+        },
+        "r=64": {
+          "anatomical_leak_eps": 23.478,
+          "crossover_margin_D_minus_r_sig2": 64.0,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 127.966,
+          "hard_proj_total_mse": 87.429,
+          "hard_proj_lean_pred_mse": 87.478,
+          "wiener_shrink_total_mse": 69.994,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 2.62
+        },
+        "r=128": {
+          "anatomical_leak_eps": 0.0,
+          "crossover_margin_D_minus_r_sig2": 0.0,
+          "lean_edge13b_predicts_win": false,
+          "raw_total_mse": 127.966,
+          "hard_proj_total_mse": 127.966,
+          "hard_proj_lean_pred_mse": 128.0,
+          "wiener_shrink_total_mse": 69.893,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 2.63
+        }
+      },
+      "snr_-3dB": {
+        "r=4": {
+          "anatomical_leak_eps": 86.655,
+          "crossover_margin_D_minus_r_sig2": 247.413,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 255.43,
+          "hard_proj_total_mse": 94.645,
+          "hard_proj_lean_pred_mse": 94.636,
+          "wiener_shrink_total_mse": 93.032,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 4.39
+        },
+        "r=8": {
+          "anatomical_leak_eps": 77.412,
+          "crossover_margin_D_minus_r_sig2": 239.431,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 255.43,
+          "hard_proj_total_mse": 93.386,
+          "hard_proj_lean_pred_mse": 93.374,
+          "wiener_shrink_total_mse": 88.294,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 4.61
+        },
+        "r=16": {
+          "anatomical_leak_eps": 70.556,
+          "crossover_margin_D_minus_r_sig2": 223.469,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 255.43,
+          "hard_proj_total_mse": 102.524,
+          "hard_proj_lean_pred_mse": 102.48,
+          "wiener_shrink_total_mse": 86.569,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 4.7
+        },
+        "r=32": {
+          "anatomical_leak_eps": 41.017,
+          "crossover_margin_D_minus_r_sig2": 191.545,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 255.43,
+          "hard_proj_total_mse": 104.937,
+          "hard_proj_lean_pred_mse": 104.865,
+          "wiener_shrink_total_mse": 81.475,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 4.96
+        },
+        "r=64": {
+          "anatomical_leak_eps": 23.478,
+          "crossover_margin_D_minus_r_sig2": 127.697,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 255.43,
+          "hard_proj_total_mse": 151.231,
+          "hard_proj_lean_pred_mse": 151.175,
+          "wiener_shrink_total_mse": 80.307,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 5.03
+        },
+        "r=128": {
+          "anatomical_leak_eps": 0.0,
+          "crossover_margin_D_minus_r_sig2": 0.0,
+          "lean_edge13b_predicts_win": false,
+          "raw_total_mse": 255.43,
+          "hard_proj_total_mse": 255.43,
+          "hard_proj_lean_pred_mse": 255.394,
+          "wiener_shrink_total_mse": 80.256,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 5.03
+        }
+      },
+      "snr_-6dB": {
+        "r=4": {
+          "anatomical_leak_eps": 86.655,
+          "crossover_margin_D_minus_r_sig2": 493.653,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 509.535,
+          "hard_proj_total_mse": 102.541,
+          "hard_proj_lean_pred_mse": 102.58,
+          "wiener_shrink_total_mse": 97.321,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 7.19
+        },
+        "r=8": {
+          "anatomical_leak_eps": 77.412,
+          "crossover_margin_D_minus_r_sig2": 477.729,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 509.535,
+          "hard_proj_total_mse": 109.246,
+          "hard_proj_lean_pred_mse": 109.261,
+          "wiener_shrink_total_mse": 94.281,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 7.33
+        },
+        "r=16": {
+          "anatomical_leak_eps": 70.556,
+          "crossover_margin_D_minus_r_sig2": 445.88,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 509.535,
+          "hard_proj_total_mse": 134.227,
+          "hard_proj_lean_pred_mse": 134.253,
+          "wiener_shrink_total_mse": 93.383,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 7.37
+        },
+        "r=32": {
+          "anatomical_leak_eps": 41.017,
+          "crossover_margin_D_minus_r_sig2": 382.183,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 509.535,
+          "hard_proj_total_mse": 168.315,
+          "hard_proj_lean_pred_mse": 168.411,
+          "wiener_shrink_total_mse": 90.603,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 7.5
+        },
+        "r=64": {
+          "anatomical_leak_eps": 23.478,
+          "crossover_margin_D_minus_r_sig2": 254.789,
+          "lean_edge13b_predicts_win": true,
+          "raw_total_mse": 509.535,
+          "hard_proj_total_mse": 278.2,
+          "hard_proj_lean_pred_mse": 278.267,
+          "wiener_shrink_total_mse": 89.999,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 7.53
+        },
+        "r=128": {
+          "anatomical_leak_eps": 0.0,
+          "crossover_margin_D_minus_r_sig2": 0.0,
+          "lean_edge13b_predicts_win": false,
+          "raw_total_mse": 509.535,
+          "hard_proj_total_mse": 509.535,
+          "hard_proj_lean_pred_mse": 509.577,
+          "wiener_shrink_total_mse": 89.974,
+          "wiener_beats_hard": true,
+          "snr_gain_db_wiener": 7.53
+        }
+      }
+    },
+    "runtime_s": 25.41
+  },
+  "part3_downstream_edge16_dpi_and_live_muse2": {
+    "physionet_20human_downstream_loso": {
+      "eo_vs_ec": {
+        "raw_4ch_b5_dip": {
+          "dim": 134,
+          "mean_within_subject_auc": 0.9665,
+          "std_within_subject_auc": 0.035,
+          "online_pooled_auc": 0.8406,
+          "online_single_window_acc": 0.725,
+          "n_subjects_above_chance": 20
+        },
+        "raw_4ch_plus_wavelags": {
+          "dim": 278,
+          "mean_within_subject_auc": 0.9664,
+          "std_within_subject_auc": 0.0395,
+          "online_pooled_auc": 0.8417,
+          "online_single_window_acc": 0.7293,
+          "n_subjects_above_chance": 20
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "dim": 184,
+          "mean_within_subject_auc": 0.9502,
+          "std_within_subject_auc": 0.0679,
+          "online_pooled_auc": 0.8082,
+          "online_single_window_acc": 0.719,
+          "n_subjects_above_chance": 20
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "dim": 184,
+          "mean_within_subject_auc": 0.955,
+          "std_within_subject_auc": 0.0586,
+          "online_pooled_auc": 0.8158,
+          "online_single_window_acc": 0.7491,
+          "n_subjects_above_chance": 20
+        },
+        "true_64ch_mode_bandpower_oracle": {
+          "dim": 100,
+          "mean_within_subject_auc": 0.9929,
+          "std_within_subject_auc": 0.0148,
+          "online_pooled_auc": 0.8789,
+          "online_single_window_acc": 0.8095,
+          "n_subjects_above_chance": 20
+        },
+        "paired_vs_raw4ch": {
+          "raw_4ch_plus_wavelags_vs_raw4": {
+            "mean_diff_auc": -0.0001,
+            "wins": 8,
+            "losses": 5,
+            "wilcoxon_p_greater": 0.50708
+          },
+          "virtual64_inst_wiener_plus_phys4dip_vs_raw4": {
+            "mean_diff_auc": -0.0163,
+            "wins": 5,
+            "losses": 8,
+            "wilcoxon_p_greater": 0.91882
+          },
+          "virtual64_causal_wave_plus_phys4dip_vs_raw4": {
+            "mean_diff_auc": -0.0115,
+            "wins": 4,
+            "losses": 8,
+            "wilcoxon_p_greater": 0.8623
+          }
+        }
+      },
+      "rest_vs_imagery_all4runs": {
+        "raw_4ch_b5_dip": {
+          "dim": 134,
+          "mean_within_subject_auc": 0.733,
+          "std_within_subject_auc": 0.1504,
+          "online_pooled_auc": 0.7053,
+          "online_single_window_acc": 0.6679,
+          "n_subjects_above_chance": 18
+        },
+        "raw_4ch_plus_wavelags": {
+          "dim": 278,
+          "mean_within_subject_auc": 0.7482,
+          "std_within_subject_auc": 0.136,
+          "online_pooled_auc": 0.7105,
+          "online_single_window_acc": 0.665,
+          "n_subjects_above_chance": 19
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "dim": 184,
+          "mean_within_subject_auc": 0.7402,
+          "std_within_subject_auc": 0.157,
+          "online_pooled_auc": 0.697,
+          "online_single_window_acc": 0.665,
+          "n_subjects_above_chance": 18
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "dim": 184,
+          "mean_within_subject_auc": 0.7421,
+          "std_within_subject_auc": 0.1571,
+          "online_pooled_auc": 0.6974,
+          "online_single_window_acc": 0.665,
+          "n_subjects_above_chance": 18
+        },
+        "true_64ch_mode_bandpower_oracle": {
+          "dim": 100,
+          "mean_within_subject_auc": 0.7597,
+          "std_within_subject_auc": 0.1538,
+          "online_pooled_auc": 0.6614,
+          "online_single_window_acc": 0.6033,
+          "n_subjects_above_chance": 19
+        },
+        "paired_vs_raw4ch": {
+          "raw_4ch_plus_wavelags_vs_raw4": {
+            "mean_diff_auc": 0.0152,
+            "wins": 13,
+            "losses": 7,
+            "wilcoxon_p_greater": 0.04865
+          },
+          "virtual64_inst_wiener_plus_phys4dip_vs_raw4": {
+            "mean_diff_auc": 0.0072,
+            "wins": 13,
+            "losses": 7,
+            "wilcoxon_p_greater": 0.08248
+          },
+          "virtual64_causal_wave_plus_phys4dip_vs_raw4": {
+            "mean_diff_auc": 0.0091,
+            "wins": 13,
+            "losses": 7,
+            "wilcoxon_p_greater": 0.05843
+          }
+        }
+      },
+      "imagined_left_vs_right_hand": {
+        "raw_4ch_b5_dip": {
+          "dim": 134,
+          "mean_within_subject_auc": 0.5546,
+          "std_within_subject_auc": 0.0795,
+          "online_pooled_auc": 0.5435,
+          "online_single_window_acc": 0.52,
+          "n_subjects_above_chance": 16
+        },
+        "raw_4ch_plus_wavelags": {
+          "dim": 278,
+          "mean_within_subject_auc": 0.5086,
+          "std_within_subject_auc": 0.0927,
+          "online_pooled_auc": 0.4849,
+          "online_single_window_acc": 0.4933,
+          "n_subjects_above_chance": 11
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "dim": 184,
+          "mean_within_subject_auc": 0.541,
+          "std_within_subject_auc": 0.0661,
+          "online_pooled_auc": 0.5166,
+          "online_single_window_acc": 0.5083,
+          "n_subjects_above_chance": 13
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "dim": 184,
+          "mean_within_subject_auc": 0.5393,
+          "std_within_subject_auc": 0.0693,
+          "online_pooled_auc": 0.5168,
+          "online_single_window_acc": 0.5217,
+          "n_subjects_above_chance": 13
+        },
+        "true_64ch_mode_bandpower_oracle": {
+          "dim": 100,
+          "mean_within_subject_auc": 0.4976,
+          "std_within_subject_auc": 0.0803,
+          "online_pooled_auc": 0.496,
+          "online_single_window_acc": 0.495,
+          "n_subjects_above_chance": 8
+        },
+        "paired_vs_raw4ch": {
+          "raw_4ch_plus_wavelags_vs_raw4": {
+            "mean_diff_auc": -0.0461,
+            "wins": 2,
+            "losses": 17,
+            "wilcoxon_p_greater": 0.99896
+          },
+          "virtual64_inst_wiener_plus_phys4dip_vs_raw4": {
+            "mean_diff_auc": -0.0136,
+            "wins": 8,
+            "losses": 11,
+            "wilcoxon_p_greater": 0.89494
+          },
+          "virtual64_causal_wave_plus_phys4dip_vs_raw4": {
+            "mean_diff_auc": -0.0154,
+            "wins": 8,
+            "losses": 12,
+            "wilcoxon_p_greater": 0.89791
+          }
+        }
+      },
+      "imagined_fists_vs_feet": {
+        "raw_4ch_b5_dip": {
+          "dim": 134,
+          "mean_within_subject_auc": 0.5464,
+          "std_within_subject_auc": 0.1135,
+          "online_pooled_auc": 0.5273,
+          "online_single_window_acc": 0.525,
+          "n_subjects_above_chance": 13
+        },
+        "raw_4ch_plus_wavelags": {
+          "dim": 278,
+          "mean_within_subject_auc": 0.5525,
+          "std_within_subject_auc": 0.091,
+          "online_pooled_auc": 0.5444,
+          "online_single_window_acc": 0.5283,
+          "n_subjects_above_chance": 13
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "dim": 184,
+          "mean_within_subject_auc": 0.5371,
+          "std_within_subject_auc": 0.1211,
+          "online_pooled_auc": 0.5147,
+          "online_single_window_acc": 0.51,
+          "n_subjects_above_chance": 11
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "dim": 184,
+          "mean_within_subject_auc": 0.5404,
+          "std_within_subject_auc": 0.1206,
+          "online_pooled_auc": 0.5157,
+          "online_single_window_acc": 0.52,
+          "n_subjects_above_chance": 12
+        },
+        "true_64ch_mode_bandpower_oracle": {
+          "dim": 100,
+          "mean_within_subject_auc": 0.6647,
+          "std_within_subject_auc": 0.104,
+          "online_pooled_auc": 0.6198,
+          "online_single_window_acc": 0.5917,
+          "n_subjects_above_chance": 19
+        },
+        "paired_vs_raw4ch": {
+          "raw_4ch_plus_wavelags_vs_raw4": {
+            "mean_diff_auc": 0.006,
+            "wins": 10,
+            "losses": 9,
+            "wilcoxon_p_greater": 0.42814
+          },
+          "virtual64_inst_wiener_plus_phys4dip_vs_raw4": {
+            "mean_diff_auc": -0.0094,
+            "wins": 10,
+            "losses": 10,
+            "wilcoxon_p_greater": 0.78897
+          },
+          "virtual64_causal_wave_plus_phys4dip_vs_raw4": {
+            "mean_diff_auc": -0.006,
+            "wins": 10,
+            "losses": 10,
+            "wilcoxon_p_greater": 0.65248
+          }
+        }
+      },
+      "holm_bonferroni_vs_raw4ch": {
+        "rest_vs_imagery_all4runs|raw_4ch_plus_wavelags_vs_raw4": 0.583843,
+        "rest_vs_imagery_all4runs|virtual64_causal_wave_plus_phys4dip_vs_raw4": 0.642707,
+        "rest_vs_imagery_all4runs|virtual64_inst_wiener_plus_phys4dip_vs_raw4": 0.824785,
+        "imagined_fists_vs_feet|raw_4ch_plus_wavelags_vs_raw4": 1.0,
+        "eo_vs_ec|raw_4ch_plus_wavelags_vs_raw4": 1.0,
+        "imagined_fists_vs_feet|virtual64_causal_wave_plus_phys4dip_vs_raw4": 1.0,
+        "imagined_fists_vs_feet|virtual64_inst_wiener_plus_phys4dip_vs_raw4": 1.0,
+        "eo_vs_ec|virtual64_causal_wave_plus_phys4dip_vs_raw4": 1.0,
+        "imagined_left_vs_right_hand|virtual64_inst_wiener_plus_phys4dip_vs_raw4": 1.0,
+        "imagined_left_vs_right_hand|virtual64_causal_wave_plus_phys4dip_vs_raw4": 1.0,
+        "eo_vs_ec|virtual64_inst_wiener_plus_phys4dip_vs_raw4": 1.0,
+        "imagined_left_vs_right_hand|raw_4ch_plus_wavelags_vs_raw4": 1.0
+      },
+      "strict_nested_loso_verified": true
+    },
+    "muse2_live_eo_ec_transfer_and_edge16c_fewshot": {
+      "native": {
+        "raw_4ch_b5_dip": {
+          "dim": 134,
+          "gcv_interior": true,
+          "zero_shot_auc": 0.7408,
+          "zero_shot_online_acc": 0.5172,
+          "zero_shot_offline_median_threshold_acc": 0.6897,
+          "few_shot_edge16c": {
+            "k=2": {
+              "muse_only_acc": 0.5192,
+              "muse_only_auc": 0.4822,
+              "prior_shrunk_acc": 0.4808,
+              "prior_shrunk_auc": 0.4985,
+              "prior_auc_lift": 0.0163
+            },
+            "k=4": {
+              "muse_only_acc": 0.6875,
+              "muse_only_auc": 0.7812,
+              "prior_shrunk_acc": 0.7917,
+              "prior_shrunk_auc": 0.8524,
+              "prior_auc_lift": 0.0712
+            },
+            "k=8": {
+              "muse_only_acc": 0.75,
+              "muse_only_auc": 0.8625,
+              "prior_shrunk_acc": 0.825,
+              "prior_shrunk_auc": 0.855,
+              "prior_auc_lift": -0.0075
+            }
+          }
+        },
+        "raw_4ch_plus_wavelags": {
+          "dim": 278,
+          "gcv_interior": true,
+          "zero_shot_auc": 0.7693,
+          "zero_shot_online_acc": 0.5172,
+          "zero_shot_offline_median_threshold_acc": 0.7241,
+          "few_shot_edge16c": {
+            "k=2": {
+              "muse_only_acc": 0.5962,
+              "muse_only_auc": 0.5858,
+              "prior_shrunk_acc": 0.5577,
+              "prior_shrunk_auc": 0.6065,
+              "prior_auc_lift": 0.0207
+            },
+            "k=4": {
+              "muse_only_acc": 0.6667,
+              "muse_only_auc": 0.8576,
+              "prior_shrunk_acc": 0.75,
+              "prior_shrunk_auc": 0.9375,
+              "prior_auc_lift": 0.0799
+            },
+            "k=8": {
+              "muse_only_acc": 0.75,
+              "muse_only_auc": 0.89,
+              "prior_shrunk_acc": 0.875,
+              "prior_shrunk_auc": 0.885,
+              "prior_auc_lift": -0.005
+            }
+          }
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "dim": 184,
+          "gcv_interior": true,
+          "zero_shot_auc": 0.5624,
+          "zero_shot_online_acc": 0.5,
+          "zero_shot_offline_median_threshold_acc": 0.5517,
+          "few_shot_edge16c": {
+            "k=2": {
+              "muse_only_acc": 0.5385,
+              "muse_only_auc": 0.4571,
+              "prior_shrunk_acc": 0.5,
+              "prior_shrunk_auc": 0.5133,
+              "prior_auc_lift": 0.0562
+            },
+            "k=4": {
+              "muse_only_acc": 0.7292,
+              "muse_only_auc": 0.8785,
+              "prior_shrunk_acc": 0.6875,
+              "prior_shrunk_auc": 0.8507,
+              "prior_auc_lift": -0.0278
+            },
+            "k=8": {
+              "muse_only_acc": 0.95,
+              "muse_only_auc": 0.9425,
+              "prior_shrunk_acc": 0.825,
+              "prior_shrunk_auc": 0.885,
+              "prior_auc_lift": -0.0575
+            }
+          }
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "dim": 184,
+          "gcv_interior": true,
+          "zero_shot_auc": 0.6385,
+          "zero_shot_online_acc": 0.5172,
+          "zero_shot_offline_median_threshold_acc": 0.6552,
+          "few_shot_edge16c": {
+            "k=2": {
+              "muse_only_acc": 0.5577,
+              "muse_only_auc": 0.6509,
+              "prior_shrunk_acc": 0.5192,
+              "prior_shrunk_auc": 0.5636,
+              "prior_auc_lift": -0.0873
+            },
+            "k=4": {
+              "muse_only_acc": 0.875,
+              "muse_only_auc": 0.8854,
+              "prior_shrunk_acc": 0.8125,
+              "prior_shrunk_auc": 0.875,
+              "prior_auc_lift": -0.0104
+            },
+            "k=8": {
+              "muse_only_acc": 0.95,
+              "muse_only_auc": 0.9425,
+              "prior_shrunk_acc": 0.825,
+              "prior_shrunk_auc": 0.8975,
+              "prior_auc_lift": -0.045
+            }
+          }
+        }
+      },
+      "subset_car": {
+        "raw_4ch_b5_dip": {
+          "dim": 134,
+          "gcv_interior": true,
+          "zero_shot_auc": 0.6968,
+          "zero_shot_online_acc": 0.4828,
+          "zero_shot_offline_median_threshold_acc": 0.6207,
+          "few_shot_edge16c": {
+            "k=2": {
+              "muse_only_acc": 0.5192,
+              "muse_only_auc": 0.5044,
+              "prior_shrunk_acc": 0.5962,
+              "prior_shrunk_auc": 0.6805,
+              "prior_auc_lift": 0.176
+            },
+            "k=4": {
+              "muse_only_acc": 0.7083,
+              "muse_only_auc": 0.8385,
+              "prior_shrunk_acc": 0.75,
+              "prior_shrunk_auc": 0.8958,
+              "prior_auc_lift": 0.0573
+            },
+            "k=8": {
+              "muse_only_acc": 0.85,
+              "muse_only_auc": 0.8925,
+              "prior_shrunk_acc": 0.725,
+              "prior_shrunk_auc": 0.8,
+              "prior_auc_lift": -0.0925
+            }
+          }
+        },
+        "raw_4ch_plus_wavelags": {
+          "dim": 278,
+          "gcv_interior": true,
+          "zero_shot_auc": 0.7229,
+          "zero_shot_online_acc": 0.5,
+          "zero_shot_offline_median_threshold_acc": 0.6552,
+          "few_shot_edge16c": {
+            "k=2": {
+              "muse_only_acc": 0.4038,
+              "muse_only_auc": 0.4334,
+              "prior_shrunk_acc": 0.5769,
+              "prior_shrunk_auc": 0.6109,
+              "prior_auc_lift": 0.1775
+            },
+            "k=4": {
+              "muse_only_acc": 0.5833,
+              "muse_only_auc": 0.7465,
+              "prior_shrunk_acc": 0.5417,
+              "prior_shrunk_auc": 0.8438,
+              "prior_auc_lift": 0.0972
+            },
+            "k=8": {
+              "muse_only_acc": 0.75,
+              "muse_only_auc": 0.87,
+              "prior_shrunk_acc": 0.775,
+              "prior_shrunk_auc": 0.8875,
+              "prior_auc_lift": 0.0175
+            }
+          }
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "dim": 184,
+          "gcv_interior": true,
+          "zero_shot_auc": 0.6683,
+          "zero_shot_online_acc": 0.5,
+          "zero_shot_offline_median_threshold_acc": 0.5862,
+          "few_shot_edge16c": {
+            "k=2": {
+              "muse_only_acc": 0.4808,
+              "muse_only_auc": 0.4024,
+              "prior_shrunk_acc": 0.6154,
+              "prior_shrunk_auc": 0.6139,
+              "prior_auc_lift": 0.2115
+            },
+            "k=4": {
+              "muse_only_acc": 0.7083,
+              "muse_only_auc": 0.9097,
+              "prior_shrunk_acc": 0.7917,
+              "prior_shrunk_auc": 0.8611,
+              "prior_auc_lift": -0.0486
+            },
+            "k=8": {
+              "muse_only_acc": 0.75,
+              "muse_only_auc": 0.95,
+              "prior_shrunk_acc": 0.775,
+              "prior_shrunk_auc": 0.82,
+              "prior_auc_lift": -0.13
+            }
+          }
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "dim": 184,
+          "gcv_interior": true,
+          "zero_shot_auc": 0.6599,
+          "zero_shot_online_acc": 0.5172,
+          "zero_shot_offline_median_threshold_acc": 0.6207,
+          "few_shot_edge16c": {
+            "k=2": {
+              "muse_only_acc": 0.5769,
+              "muse_only_auc": 0.6065,
+              "prior_shrunk_acc": 0.6154,
+              "prior_shrunk_auc": 0.6834,
+              "prior_auc_lift": 0.0769
+            },
+            "k=4": {
+              "muse_only_acc": 0.7917,
+              "muse_only_auc": 0.8906,
+              "prior_shrunk_acc": 0.7708,
+              "prior_shrunk_auc": 0.8993,
+              "prior_auc_lift": 0.0087
+            },
+            "k=8": {
+              "muse_only_acc": 0.775,
+              "muse_only_auc": 0.95,
+              "prior_shrunk_acc": 0.775,
+              "prior_shrunk_auc": 0.8275,
+              "prior_auc_lift": -0.1225
+            }
+          }
+        }
+      }
+    },
+    "muse2_honest_4word_combined240_edge16a_check": {
+      "native": {
+        "raw_4ch_b5_dip": {
+          "acc": 0.2875,
+          "hits": 69,
+          "n": 240,
+          "binom_p": 0.10376
+        },
+        "raw_4ch_plus_wavelags": {
+          "acc": 0.3083,
+          "hits": 74,
+          "n": 240,
+          "binom_p": 0.02391
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "acc": 0.325,
+          "hits": 78,
+          "n": 240,
+          "binom_p": 0.00544
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "acc": 0.325,
+          "hits": 78,
+          "n": 240,
+          "binom_p": 0.00544
+        },
+        "paired_mcnemar_vs_raw4ch": {
+          "raw_4ch_plus_wavelags_vs_raw4": {
+            "n10_cand_only": 30,
+            "n01_raw4_only": 25,
+            "mcnemar_exact_p_greater": 0.29503
+          },
+          "virtual64_inst_wiener_plus_phys4dip_vs_raw4": {
+            "n10_cand_only": 30,
+            "n01_raw4_only": 21,
+            "mcnemar_exact_p_greater": 0.13122
+          },
+          "virtual64_causal_wave_plus_phys4dip_vs_raw4": {
+            "n10_cand_only": 30,
+            "n01_raw4_only": 21,
+            "mcnemar_exact_p_greater": 0.13122
+          }
+        },
+        "leave_one_session_out_3sessions": {
+          "raw_4ch_b5_dip": {
+            "acc": 0.25,
+            "hits": 60,
+            "n": 240,
+            "binom_p": 0.52476
+          },
+          "raw_4ch_plus_wavelags": {
+            "acc": 0.3,
+            "hits": 72,
+            "n": 240,
+            "binom_p": 0.04525
+          },
+          "virtual64_inst_wiener_plus_phys4dip": {
+            "acc": 0.275,
+            "hits": 66,
+            "n": 240,
+            "binom_p": 0.20498
+          },
+          "virtual64_causal_wave_plus_phys4dip": {
+            "acc": 0.2917,
+            "hits": 70,
+            "n": 240,
+            "binom_p": 0.08002
+          }
+        }
+      },
+      "subset_car": {
+        "raw_4ch_b5_dip": {
+          "acc": 0.25,
+          "hits": 60,
+          "n": 240,
+          "binom_p": 0.52476
+        },
+        "raw_4ch_plus_wavelags": {
+          "acc": 0.275,
+          "hits": 66,
+          "n": 240,
+          "binom_p": 0.20498
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "acc": 0.2917,
+          "hits": 70,
+          "n": 240,
+          "binom_p": 0.08002
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "acc": 0.3,
+          "hits": 72,
+          "n": 240,
+          "binom_p": 0.04525
+        },
+        "paired_mcnemar_vs_raw4ch": {
+          "raw_4ch_plus_wavelags_vs_raw4": {
+            "n10_cand_only": 30,
+            "n01_raw4_only": 24,
+            "mcnemar_exact_p_greater": 0.24831
+          },
+          "virtual64_inst_wiener_plus_phys4dip_vs_raw4": {
+            "n10_cand_only": 24,
+            "n01_raw4_only": 14,
+            "mcnemar_exact_p_greater": 0.07165
+          },
+          "virtual64_causal_wave_plus_phys4dip_vs_raw4": {
+            "n10_cand_only": 26,
+            "n01_raw4_only": 14,
+            "mcnemar_exact_p_greater": 0.04035
+          }
+        },
+        "leave_one_session_out_3sessions": {
+          "raw_4ch_b5_dip": {
+            "acc": 0.2042,
+            "hits": 49,
+            "n": 240,
+            "binom_p": 0.95921
+          },
+          "raw_4ch_plus_wavelags": {
+            "acc": 0.3083,
+            "hits": 74,
+            "n": 240,
+            "binom_p": 0.02391
+          },
+          "virtual64_inst_wiener_plus_phys4dip": {
+            "acc": 0.2917,
+            "hits": 70,
+            "n": 240,
+            "binom_p": 0.08002
+          },
+          "virtual64_causal_wave_plus_phys4dip": {
+            "acc": 0.2667,
+            "hits": 64,
+            "n": 240,
+            "binom_p": 0.29783
+          }
+        }
+      },
+      "holm_bonferroni_p": {
+        "native|virtual64_inst_wiener_plus_phys4dip": 0.043486,
+        "native|virtual64_causal_wave_plus_phys4dip": 0.043486,
+        "native|raw_4ch_plus_wavelags": 0.143443,
+        "subset_car|virtual64_causal_wave_plus_phys4dip": 0.226229,
+        "subset_car|virtual64_inst_wiener_plus_phys4dip": 0.320067,
+        "native|raw_4ch_b5_dip": 0.320067,
+        "subset_car|raw_4ch_plus_wavelags": 0.409953,
+        "subset_car|raw_4ch_b5_dip": 0.524764
+      },
+      "holm_bonferroni_paired_mcnemar_vs_raw4ch": {
+        "subset_car|virtual64_causal_wave_plus_phys4dip_vs_raw4": 0.242071,
+        "subset_car|virtual64_inst_wiener_plus_phys4dip_vs_raw4": 0.358267,
+        "native|virtual64_inst_wiener_plus_phys4dip_vs_raw4": 0.524875,
+        "native|virtual64_causal_wave_plus_phys4dip_vs_raw4": 0.524875,
+        "subset_car|raw_4ch_plus_wavelags_vs_raw4": 0.524875,
+        "native|raw_4ch_plus_wavelags_vs_raw4": 0.524875
+      },
+      "holm_bonferroni_leave_one_session_out_p": {
+        "subset_car|raw_4ch_plus_wavelags": 0.191257,
+        "native|raw_4ch_plus_wavelags": 0.31672,
+        "native|virtual64_causal_wave_plus_phys4dip": 0.4801,
+        "subset_car|virtual64_inst_wiener_plus_phys4dip": 0.4801,
+        "native|virtual64_inst_wiener_plus_phys4dip": 0.819905,
+        "subset_car|virtual64_causal_wave_plus_phys4dip": 0.893479,
+        "native|raw_4ch_b5_dip": 1.0,
+        "subset_car|raw_4ch_b5_dip": 1.0
+      }
+    },
+    "muse2_honest_17page_story_edge16a_check": {
+      "native": {
+        "raw_4ch_b5_dip": {
+          "traj_K5_mf_2afc": 0.5798,
+          "hits": 4,
+          "perm_p_1000": 0.2028
+        },
+        "raw_4ch_plus_wavelags": {
+          "traj_K5_mf_2afc": 0.4622,
+          "hits": 1,
+          "perm_p_1000": 0.5994
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "traj_K5_mf_2afc": 0.4454,
+          "hits": 3,
+          "perm_p_1000": 0.56743
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "traj_K5_mf_2afc": 0.4286,
+          "hits": 3,
+          "perm_p_1000": 0.62837
+        }
+      },
+      "subset_car": {
+        "raw_4ch_b5_dip": {
+          "traj_K5_mf_2afc": 0.4622,
+          "hits": 1,
+          "perm_p_1000": 0.59041
+        },
+        "raw_4ch_plus_wavelags": {
+          "traj_K5_mf_2afc": 0.3361,
+          "hits": 1,
+          "perm_p_1000": 0.91808
+        },
+        "virtual64_inst_wiener_plus_phys4dip": {
+          "traj_K5_mf_2afc": 0.4874,
+          "hits": 1,
+          "perm_p_1000": 0.42458
+        },
+        "virtual64_causal_wave_plus_phys4dip": {
+          "traj_K5_mf_2afc": 0.4706,
+          "hits": 0,
+          "perm_p_1000": 0.48551
+        }
+      },
+      "holm_bonferroni_p": {
+        "native|raw_4ch_b5_dip": 1.0,
+        "subset_car|virtual64_inst_wiener_plus_phys4dip": 1.0,
+        "subset_car|virtual64_causal_wave_plus_phys4dip": 1.0,
+        "native|virtual64_inst_wiener_plus_phys4dip": 1.0,
+        "subset_car|raw_4ch_b5_dip": 1.0,
+        "native|raw_4ch_plus_wavelags": 1.0,
+        "native|virtual64_causal_wave_plus_phys4dip": 1.0,
+        "subset_car|raw_4ch_plus_wavelags": 1.0
+      }
+    },
+    "runtime_s": 113.29
+  },
+  "total_runtime_s": 193.09
+}

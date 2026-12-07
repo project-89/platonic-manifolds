@@ -1,0 +1,219 @@
+{
+  "timestamp": "2026-12-02 20:42:02",
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "layer_idx": 12,
+  "n_content_words": 203,
+  "offline_eeg_llm_cos": 0.02354851729590101,
+  "offline_resid_llm_cos": -0.002494427372915344,
+  "summary": {
+    "SHAM_ZERO": {
+      "mean_donor_nbr_logp": -11.401514976639271,
+      "mean_donor_vs_base_margin": -0.98943259954844,
+      "mean_8cls_logodds": 0.09742051822495155,
+      "acc_8cls": 0.12807881773399016
+    },
+    "ORACLE_FULL_2560D": {
+      "mean_donor_nbr_logp": -10.324681198003189,
+      "mean_donor_vs_base_margin": 0.8424526204159826,
+      "mean_8cls_logodds": 0.8654905145922858,
+      "acc_8cls": 0.28078817733990147
+    },
+    "ORACLE_PCA20_SHELL": {
+      "mean_donor_nbr_logp": -10.295570557692955,
+      "mean_donor_vs_base_margin": 0.6635288382594416,
+      "mean_8cls_logodds": 0.6853024111406409,
+      "acc_8cls": 0.28078817733990147
+    },
+    "ZERO_NN_EEG": {
+      "mean_donor_nbr_logp": -10.934388946508147,
+      "mean_donor_vs_base_margin": 0.07063748631636556,
+      "mean_8cls_logodds": 0.24560729085162322,
+      "acc_8cls": 0.12315270935960591
+    },
+    "ZERO_NN_EEG_RESID": {
+      "mean_donor_nbr_logp": -10.950015868890068,
+      "mean_donor_vs_base_margin": 0.017160987958401715,
+      "mean_8cls_logodds": 0.19956637324947518,
+      "acc_8cls": 0.08374384236453201
+    },
+    "SHUFFLED_EEG_NULL": {
+      "mean_donor_nbr_logp": -11.035124557946116,
+      "mean_donor_vs_base_margin": -0.09323600848385331,
+      "mean_8cls_logodds": 0.1586220169417293,
+      "acc_8cls": 0.10837438423645321
+    },
+    "NORM_MATCHED_RANDOM": {
+      "mean_donor_nbr_logp": -11.009199527057717,
+      "mean_donor_vs_base_margin": -0.0739378078817734,
+      "mean_8cls_logodds": 0.20885069177363536,
+      "acc_8cls": 0.09852216748768473
+    }
+  },
+  "contrasts": {
+    "ORACLE_FULL_2560D_vs_SHUFFLED_EEG_NULL": {
+      "delta_nbr_logp": 0.7104433599429243,
+      "win_rate_nbr": 0.7783251231527094,
+      "wilcoxon_p_nbr": 8.363703282591907e-21,
+      "delta_8cls_logodds": 0.7068684976505565,
+      "win_rate_8cls": 0.8620689655172413,
+      "wilcoxon_p_8cls": 8.661358358298001e-26
+    },
+    "ORACLE_FULL_2560D_vs_NORM_MATCHED_RANDOM": {
+      "delta_nbr_logp": 0.684518329054525,
+      "win_rate_nbr": 0.8275862068965517,
+      "wilcoxon_p_nbr": 1.486476749359433e-22,
+      "delta_8cls_logodds": 0.6566398228186505,
+      "win_rate_8cls": 0.8029556650246306,
+      "wilcoxon_p_8cls": 1.2488634881506362e-21
+    },
+    "ORACLE_FULL_2560D_vs_SHAM_ZERO": {
+      "delta_nbr_logp": 1.0768337786360787,
+      "win_rate_nbr": 0.8719211822660099,
+      "wilcoxon_p_nbr": 5.286559790229097e-28,
+      "delta_8cls_logodds": 0.7680699963673344,
+      "win_rate_8cls": 0.8719211822660099,
+      "wilcoxon_p_8cls": 7.977306550059179e-29
+    },
+    "ORACLE_PCA20_SHELL_vs_SHUFFLED_EEG_NULL": {
+      "delta_nbr_logp": 0.7395540002531605,
+      "win_rate_nbr": 0.8669950738916257,
+      "wilcoxon_p_nbr": 8.01588149061176e-24,
+      "delta_8cls_logodds": 0.5266803941989116,
+      "win_rate_8cls": 0.8177339901477833,
+      "wilcoxon_p_8cls": 3.805212776383954e-21
+    },
+    "ORACLE_PCA20_SHELL_vs_NORM_MATCHED_RANDOM": {
+      "delta_nbr_logp": 0.7136289693647614,
+      "win_rate_nbr": 0.812807881773399,
+      "wilcoxon_p_nbr": 2.701206558469383e-25,
+      "delta_8cls_logodds": 0.4764517193670055,
+      "win_rate_8cls": 0.8029556650246306,
+      "wilcoxon_p_8cls": 6.344172030293595e-22
+    },
+    "ORACLE_PCA20_SHELL_vs_SHAM_ZERO": {
+      "delta_nbr_logp": 1.1059444189463148,
+      "win_rate_nbr": 0.896551724137931,
+      "wilcoxon_p_nbr": 5.041458278866571e-30,
+      "delta_8cls_logodds": 0.5878818929156894,
+      "win_rate_8cls": 0.8571428571428571,
+      "wilcoxon_p_8cls": 2.506943401559062e-25
+    },
+    "ZERO_NN_EEG_vs_SHUFFLED_EEG_NULL": {
+      "delta_nbr_logp": 0.1007356114379682,
+      "win_rate_nbr": 0.5320197044334976,
+      "wilcoxon_p_nbr": 0.050422464322404284,
+      "delta_8cls_logodds": 0.08698527390989391,
+      "win_rate_8cls": 0.5221674876847291,
+      "wilcoxon_p_8cls": 0.035038600011571545
+    },
+    "ZERO_NN_EEG_vs_NORM_MATCHED_RANDOM": {
+      "delta_nbr_logp": 0.07481058054956898,
+      "win_rate_nbr": 0.5517241379310345,
+      "wilcoxon_p_nbr": 0.086483017965378,
+      "delta_8cls_logodds": 0.036756599077987874,
+      "win_rate_8cls": 0.5467980295566502,
+      "wilcoxon_p_8cls": 0.13099695967175506
+    },
+    "ZERO_NN_EEG_vs_SHAM_ZERO": {
+      "delta_nbr_logp": 0.4671260301311224,
+      "win_rate_nbr": 0.6699507389162561,
+      "wilcoxon_p_nbr": 1.0885874264947057e-10,
+      "delta_8cls_logodds": 0.1481867726266717,
+      "win_rate_8cls": 0.5270935960591133,
+      "wilcoxon_p_8cls": 0.006708717712573854
+    },
+    "ZERO_NN_EEG_RESID_vs_SHUFFLED_EEG_NULL": {
+      "delta_nbr_logp": 0.08510868905604567,
+      "win_rate_nbr": 0.5369458128078818,
+      "wilcoxon_p_nbr": 0.0554419383211857,
+      "delta_8cls_logodds": 0.040944356307745865,
+      "win_rate_8cls": 0.5123152709359606,
+      "wilcoxon_p_8cls": 0.22537715107670053
+    },
+    "ZERO_NN_EEG_RESID_vs_NORM_MATCHED_RANDOM": {
+      "delta_nbr_logp": 0.059183658167646466,
+      "win_rate_nbr": 0.5665024630541872,
+      "wilcoxon_p_nbr": 0.08424770240973711,
+      "delta_8cls_logodds": -0.009284318524160168,
+      "win_rate_8cls": 0.5172413793103449,
+      "wilcoxon_p_8cls": 0.44495368429378407
+    },
+    "ZERO_NN_EEG_RESID_vs_SHAM_ZERO": {
+      "delta_nbr_logp": 0.4514991077491998,
+      "win_rate_nbr": 0.6650246305418719,
+      "wilcoxon_p_nbr": 1.505855362638459e-10,
+      "delta_8cls_logodds": 0.10214585502452367,
+      "win_rate_8cls": 0.5320197044334976,
+      "wilcoxon_p_8cls": 0.04168478316135692
+    }
+  },
+  "qualitative_examples": [
+    {
+      "base_word": "institutions",
+      "donor_eeg_word": "commodity",
+      "delta_nbr_vs_shuf": 3.175932312011719,
+      "SHAM": "the idea of the organization, but in",
+      "ORACLE": "the idea of a good market. In",
+      "ORACLE_PCA20": "the idea of a market, but the",
+      "ZERO_NN_EEG": "the idea of money. The word is",
+      "ZERO_NN_EEG_RESID": "the concept of the law of the land",
+      "SHUFFLED_EEG": "the concept of the human condition. The"
+    },
+    {
+      "base_word": "laws",
+      "donor_eeg_word": "payment",
+      "delta_nbr_vs_shuf": 3.0813255310058594,
+      "SHAM": "the concept of the rule of law.",
+      "ORACLE": "the idea of money, but in the",
+      "ORACLE_PCA20": "the idea of money, but the word",
+      "ZERO_NN_EEG": "the idea of a single, unified,",
+      "ZERO_NN_EEG_RESID": "the idea of a game, but in",
+      "SHUFFLED_EEG": "the idea of rules, but the word"
+    },
+    {
+      "base_word": "modern",
+      "donor_eeg_word": "planet",
+      "delta_nbr_vs_shuf": 2.442857360839845,
+      "SHAM": "the idea of the present, but in",
+      "ORACLE": "the idea of a planet that orbits the",
+      "ORACLE_PCA20": "the idea of a place where people gather",
+      "ZERO_NN_EEG": "the idea of the whole, the total",
+      "ZERO_NN_EEG_RESID": "the idea of a place where people gather",
+      "SHUFFLED_EEG": "the idea of a system of rules,"
+    },
+    {
+      "base_word": "variety",
+      "donor_eeg_word": "politics",
+      "delta_nbr_vs_shuf": 2.282247543334961,
+      "SHAM": "the concept of diversity. The term \"",
+      "ORACLE": "the word \"state\" in the sense",
+      "ORACLE_PCA20": "the idea of a game, but in",
+      "ZERO_NN_EEG": "the concept of the \"living\" or",
+      "ZERO_NN_EEG_RESID": "the word \"life\". The word \"",
+      "SHUFFLED_EEG": "the word 'term' in mathematics."
+    },
+    {
+      "base_word": "typically",
+      "donor_eeg_word": "portion",
+      "delta_nbr_vs_shuf": 1.845998382568359,
+      "SHAM": "the idea of a single, unchanging",
+      "ORACLE": "the idea of a part of a whole",
+      "ORACLE_PCA20": "the concept of a single, unchanging",
+      "ZERO_NN_EEG": "the idea of a place where things are",
+      "ZERO_NN_EEG_RESID": "the idea of a place, but it",
+      "SHUFFLED_EEG": "the idea of something that can be experienced"
+    },
+    {
+      "base_word": "american",
+      "donor_eeg_word": "systems",
+      "delta_nbr_vs_shuf": 1.703786087036132,
+      "SHAM": "the United States of America, but it",
+      "ORACLE": "the concept of a group of people,",
+      "ORACLE_PCA20": "the idea of a system of government.",
+      "ZERO_NN_EEG": "the idea of a job, but in",
+      "ZERO_NN_EEG_RESID": "the idea of a business, but in",
+      "SHUFFLED_EEG": "the idea of a place where people can"
+    }
+  ],
+  "elapsed_s": 40.57
+}

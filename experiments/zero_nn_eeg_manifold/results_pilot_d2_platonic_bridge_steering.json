@@ -1,0 +1,169 @@
+{
+  "timestamp": "2026-12-02 20:45:43",
+  "n_content_words": 203,
+  "n_disjoint_anchors": 940,
+  "hop1_raw_cos": 0.0877631061178624,
+  "hop1_resid_cos": 0.053285473103382226,
+  "hop2_cc_llm_cos": 0.5478168096773137,
+  "full_bridge_raw_cos": 0.06539015241843125,
+  "full_bridge_resid_cos": 0.044153015229343374,
+  "summary": {
+    "SHAM_ZERO": {
+      "mean_donor_nbr_logp": -11.401514976639271,
+      "mean_8cls_logodds": 0.09742051822495155,
+      "acc_8cls": 0.12807881773399016
+    },
+    "CC50K_PLATONIC_ORACLE": {
+      "mean_donor_nbr_logp": -9.843879424723108,
+      "mean_8cls_logodds": 1.0711664861151051,
+      "acc_8cls": 0.3497536945812808
+    },
+    "BRIDGE_EEG_RAW": {
+      "mean_donor_nbr_logp": -10.957844118766596,
+      "mean_8cls_logodds": 0.21293650441534248,
+      "acc_8cls": 0.1477832512315271
+    },
+    "BRIDGE_EEG_RESID": {
+      "mean_donor_nbr_logp": -10.954959704018579,
+      "mean_8cls_logodds": 0.20146949749775234,
+      "acc_8cls": 0.1330049261083744
+    },
+    "SHUFFLED_BRIDGE_NULL": {
+      "mean_donor_nbr_logp": -11.082766674565827,
+      "mean_8cls_logodds": 0.10608372437955396,
+      "acc_8cls": 0.12807881773399016
+    },
+    "NORM_MATCHED_RANDOM": {
+      "mean_donor_nbr_logp": -11.172745391770537,
+      "mean_8cls_logodds": 0.18674135831729877,
+      "acc_8cls": 0.11822660098522167
+    }
+  },
+  "contrasts": {
+    "CC50K_PLATONIC_ORACLE_vs_SHUFFLED_BRIDGE_NULL": {
+      "delta_nbr_logp": 1.2388872498427184,
+      "win_rate_nbr": 0.9359605911330049,
+      "wilcoxon_p_nbr": 3.309605179007547e-33,
+      "delta_8cls_logodds": 0.9650827617355512,
+      "win_rate_8cls": 0.9359605911330049,
+      "wilcoxon_p_8cls": 6.305577893482641e-33
+    },
+    "CC50K_PLATONIC_ORACLE_vs_NORM_MATCHED_RANDOM": {
+      "delta_nbr_logp": 1.32886596704743,
+      "win_rate_nbr": 0.9556650246305419,
+      "wilcoxon_p_nbr": 2.0782828880146724e-34,
+      "delta_8cls_logodds": 0.8844251277978064,
+      "win_rate_8cls": 0.896551724137931,
+      "wilcoxon_p_8cls": 6.802893495008635e-31
+    },
+    "CC50K_PLATONIC_ORACLE_vs_SHAM_ZERO": {
+      "delta_nbr_logp": 1.5576355519161633,
+      "win_rate_nbr": 0.9458128078817734,
+      "wilcoxon_p_nbr": 3.464628661646731e-34,
+      "delta_8cls_logodds": 0.9737459678901537,
+      "win_rate_8cls": 0.9408866995073891,
+      "wilcoxon_p_8cls": 1.4567628667179929e-33
+    },
+    "BRIDGE_EEG_RAW_vs_SHUFFLED_BRIDGE_NULL": {
+      "delta_nbr_logp": 0.12492255579922837,
+      "win_rate_nbr": 0.5615763546798029,
+      "wilcoxon_p_nbr": 0.01457948388403395,
+      "delta_8cls_logodds": 0.10685278003578852,
+      "win_rate_8cls": 0.5665024630541872,
+      "wilcoxon_p_8cls": 0.006466314592792969
+    },
+    "BRIDGE_EEG_RAW_vs_NORM_MATCHED_RANDOM": {
+      "delta_nbr_logp": 0.21490127300393988,
+      "win_rate_nbr": 0.5960591133004927,
+      "wilcoxon_p_nbr": 0.00027315736903752027,
+      "delta_8cls_logodds": 0.026195146098043708,
+      "win_rate_8cls": 0.4827586206896552,
+      "wilcoxon_p_8cls": 0.5831734639136699
+    },
+    "BRIDGE_EEG_RAW_vs_SHAM_ZERO": {
+      "delta_nbr_logp": 0.44367085787267324,
+      "win_rate_nbr": 0.7142857142857143,
+      "wilcoxon_p_nbr": 4.095840556092769e-12,
+      "delta_8cls_logodds": 0.11551598619039095,
+      "win_rate_8cls": 0.5467980295566502,
+      "wilcoxon_p_8cls": 0.007411101566983058
+    },
+    "BRIDGE_EEG_RESID_vs_SHUFFLED_BRIDGE_NULL": {
+      "delta_nbr_logp": 0.12780697054724652,
+      "win_rate_nbr": 0.5270935960591133,
+      "wilcoxon_p_nbr": 0.007193875365774341,
+      "delta_8cls_logodds": 0.09538577311819839,
+      "win_rate_8cls": 0.6009852216748769,
+      "wilcoxon_p_8cls": 0.0044679832229426895
+    },
+    "BRIDGE_EEG_RESID_vs_NORM_MATCHED_RANDOM": {
+      "delta_nbr_logp": 0.21778568775195806,
+      "win_rate_nbr": 0.6206896551724138,
+      "wilcoxon_p_nbr": 1.7132397320575225e-05,
+      "delta_8cls_logodds": 0.014728139180453575,
+      "win_rate_8cls": 0.4482758620689655,
+      "wilcoxon_p_8cls": 0.729782990032735
+    },
+    "BRIDGE_EEG_RESID_vs_SHAM_ZERO": {
+      "delta_nbr_logp": 0.44655527262069133,
+      "win_rate_nbr": 0.7339901477832512,
+      "wilcoxon_p_nbr": 2.565578602808423e-13,
+      "delta_8cls_logodds": 0.10404897927280084,
+      "win_rate_8cls": 0.5566502463054187,
+      "wilcoxon_p_8cls": 0.021990579574431336
+    }
+  },
+  "qualitative_examples": [
+    {
+      "base_word": "artificial",
+      "donor_eeg_word": "played",
+      "delta_nbr_resid_vs_shuf": 1.9021434783935547,
+      "SHAM": "the idea of something that is made,",
+      "CC50K_ORACLE": "the idea of a game, but in",
+      "BRIDGE_EEG_RAW": "the idea of a \"non-organic",
+      "BRIDGE_EEG_RESID": "the idea of a person or thing that",
+      "SHUFFLED_BRIDGE": "the idea of being important, but in"
+    },
+    {
+      "base_word": "quantities",
+      "donor_eeg_word": "political",
+      "delta_nbr_resid_vs_shuf": 1.8924751281738281,
+      "SHAM": "the concept of numbers. In the context",
+      "CC50K_ORACLE": "the concept of the state, but in",
+      "BRIDGE_EEG_RAW": "the concept of weight, but in the",
+      "BRIDGE_EEG_RESID": "the concept of the group, and the",
+      "SHUFFLED_BRIDGE": "the concept of the mind. The mind"
+    },
+    {
+      "base_word": "capital",
+      "donor_eeg_word": "science",
+      "delta_nbr_resid_vs_shuf": 1.6799663543701175,
+      "SHAM": "the idea of money, but in the",
+      "CC50K_ORACLE": "the idea of a field of study,",
+      "BRIDGE_EEG_RAW": "the concept of the rule of law.",
+      "BRIDGE_EEG_RESID": "the concept of the \"invisible hand\"",
+      "SHUFFLED_BRIDGE": "the concept of energy, but in the"
+    },
+    {
+      "base_word": "institutions",
+      "donor_eeg_word": "commodity",
+      "delta_nbr_resid_vs_shuf": 1.64283332824707,
+      "SHAM": "the idea of the organization, but in",
+      "CC50K_ORACLE": "the idea of money, but in the",
+      "BRIDGE_EEG_RAW": "the concept of the \"university\"",
+      "BRIDGE_EEG_RESID": "the concept of the \"Great Warming",
+      "SHUFFLED_BRIDGE": "the idea of a group of people,"
+    },
+    {
+      "base_word": "occur",
+      "donor_eeg_word": "value",
+      "delta_nbr_resid_vs_shuf": 1.631612396240234,
+      "SHAM": "the word 'happen'. The two",
+      "CC50K_ORACLE": "the concept of value. The term \"",
+      "BRIDGE_EEG_RAW": "the concept of the \"right to the",
+      "BRIDGE_EEG_RESID": "the idea of a large amount of something",
+      "SHUFFLED_BRIDGE": "the idea of a group of people,"
+    }
+  ],
+  "elapsed_s": 52.24
+}

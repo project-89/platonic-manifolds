@@ -1,0 +1,1523 @@
+{
+  "timestamp": "2026-12-03 18:32:48",
+  "n_sentences": 50,
+  "models": {
+    "Qwen3_4B": {
+      "model_id": "mlx-community/Qwen3-4B-4bit",
+      "n_layers": 36,
+      "exp_a_causal_fixed_layer_norm_rescaling": {
+        "L12": {
+          "lam_0.25": {
+            "norm_scale": 0.25,
+            "direct_qa4_acc": 0.3,
+            "direct_qa4_margin": -0.0549,
+            "readout_exact_acc": 0.0,
+            "readout_token_f1": 0.1606,
+            "verb_l0_qa4_acc": 0.32,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 8,
+              "verb_only": 9,
+              "mcnemar_p": 1.0
+            }
+          },
+          "lam_0.5": {
+            "norm_scale": 0.5,
+            "direct_qa4_acc": 0.38,
+            "direct_qa4_margin": 0.3763,
+            "readout_exact_acc": 0.9,
+            "readout_token_f1": 0.9438,
+            "verb_l0_qa4_acc": 0.88,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 1,
+              "verb_only": 26,
+              "mcnemar_p": 0.0
+            }
+          },
+          "lam_1.0": {
+            "norm_scale": 1.0,
+            "direct_qa4_acc": 0.84,
+            "direct_qa4_margin": 5.02,
+            "readout_exact_acc": 1.0,
+            "readout_token_f1": 1.0,
+            "verb_l0_qa4_acc": 0.94,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 0,
+              "verb_only": 5,
+              "mcnemar_p": 0.0625
+            }
+          },
+          "lam_2.0": {
+            "norm_scale": 2.0,
+            "direct_qa4_acc": 0.66,
+            "direct_qa4_margin": 2.1758,
+            "readout_exact_acc": 0.8,
+            "readout_token_f1": 0.8388,
+            "verb_l0_qa4_acc": 0.82,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 4,
+              "verb_only": 12,
+              "mcnemar_p": 0.076813
+            }
+          },
+          "lam_4.0": {
+            "norm_scale": 4.0,
+            "direct_qa4_acc": 0.24,
+            "direct_qa4_margin": -0.0116,
+            "readout_exact_acc": 0.4,
+            "readout_token_f1": 0.4863,
+            "verb_l0_qa4_acc": 0.5,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 4,
+              "verb_only": 17,
+              "mcnemar_p": 0.007197
+            }
+          }
+        },
+        "L18": {
+          "lam_0.25": {
+            "norm_scale": 0.25,
+            "direct_qa4_acc": 0.28,
+            "direct_qa4_margin": 0.0581,
+            "readout_exact_acc": 0.0,
+            "readout_token_f1": 0.0995,
+            "verb_l0_qa4_acc": 0.24,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 8,
+              "verb_only": 6,
+              "mcnemar_p": 0.790527
+            }
+          },
+          "lam_0.5": {
+            "norm_scale": 0.5,
+            "direct_qa4_acc": 0.22,
+            "direct_qa4_margin": 0.0967,
+            "readout_exact_acc": 0.14,
+            "readout_token_f1": 0.294,
+            "verb_l0_qa4_acc": 0.52,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 5,
+              "verb_only": 20,
+              "mcnemar_p": 0.004077
+            }
+          },
+          "lam_1.0": {
+            "norm_scale": 1.0,
+            "direct_qa4_acc": 0.34,
+            "direct_qa4_margin": 0.7664,
+            "readout_exact_acc": 0.24,
+            "readout_token_f1": 0.3474,
+            "verb_l0_qa4_acc": 0.5,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 8,
+              "verb_only": 16,
+              "mcnemar_p": 0.15159
+            }
+          },
+          "lam_2.0": {
+            "norm_scale": 2.0,
+            "direct_qa4_acc": 0.24,
+            "direct_qa4_margin": 0.1741,
+            "readout_exact_acc": 0.24,
+            "readout_token_f1": 0.3771,
+            "verb_l0_qa4_acc": 0.58,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 5,
+              "verb_only": 22,
+              "mcnemar_p": 0.001514
+            }
+          },
+          "lam_4.0": {
+            "norm_scale": 4.0,
+            "direct_qa4_acc": 0.26,
+            "direct_qa4_margin": 0.0087,
+            "readout_exact_acc": 0.1,
+            "readout_token_f1": 0.27,
+            "verb_l0_qa4_acc": 0.44,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 4,
+              "verb_only": 13,
+              "mcnemar_p": 0.049042
+            }
+          }
+        }
+      },
+      "exp_b_bos_and_chat_template_l24_control": {
+        "L18": {
+          "RAW_NO_BOS": {
+            "direct_qa4_acc": 0.34,
+            "readout_exact_acc": 0.24,
+            "readout_token_f1": 0.3474,
+            "verb_l0_qa4_acc": 0.5,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 8,
+              "verb_only": 16,
+              "mcnemar_p": 0.15159
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "I am not a robot."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "I'm tired of this."
+              },
+              {
+                "true": "It is right here.",
+                "dec": "I am not a robot."
+              }
+            ]
+          },
+          "BOS_SINK_PRESERVED": {
+            "direct_qa4_acc": 0.3,
+            "readout_exact_acc": 0.72,
+            "readout_token_f1": 0.7578,
+            "verb_l0_qa4_acc": 0.78,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 4,
+              "verb_only": 28,
+              "mcnemar_p": 1.9e-05
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "They are coming outside."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "Are you tired?"
+              },
+              {
+                "true": "It is right here.",
+                "dec": "It is right here."
+              }
+            ]
+          },
+          "CHAT_TEMPLATE_INFRAME": {
+            "direct_qa4_acc": 0.54,
+            "readout_exact_acc": 0.98,
+            "readout_token_f1": 0.996,
+            "verb_l0_qa4_acc": 0.94,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 1,
+              "verb_only": 21,
+              "mcnemar_p": 1.1e-05
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "They are coming outside."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "Are you tired?"
+              },
+              {
+                "true": "It is right here.",
+                "dec": "It is right here."
+              }
+            ]
+          }
+        },
+        "L24": {
+          "RAW_NO_BOS": {
+            "direct_qa4_acc": 0.3,
+            "readout_exact_acc": 0.02,
+            "readout_token_f1": 0.1444,
+            "verb_l0_qa4_acc": 0.22,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 11,
+              "verb_only": 7,
+              "mcnemar_p": 0.480682
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "I am not a robot."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "I am not tired. I am not hungry. I am"
+              },
+              {
+                "true": "It is right here.",
+                "dec": "I am not a robot."
+              }
+            ]
+          },
+          "BOS_SINK_PRESERVED": {
+            "direct_qa4_acc": 0.26,
+            "readout_exact_acc": 0.02,
+            "readout_token_f1": 0.133,
+            "verb_l0_qa4_acc": 0.26,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 7,
+              "verb_only": 7,
+              "mcnemar_p": 1.0
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "I am the voice of the people."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "I am not a robot"
+              },
+              {
+                "true": "It is right here.",
+                "dec": "I am the voice of the people."
+              }
+            ]
+          },
+          "CHAT_TEMPLATE_INFRAME": {
+            "direct_qa4_acc": 0.2,
+            "readout_exact_acc": 0.22,
+            "readout_token_f1": 0.6495,
+            "verb_l0_qa4_acc": 0.6,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 0,
+              "verb_only": 20,
+              "mcnemar_p": 2e-06
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "They are silently thinking:"
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "Are you tired of me?"
+              },
+              {
+                "true": "It is right here.",
+                "dec": "It is right here."
+              }
+            ]
+          }
+        }
+      },
+      "exp_c_dense_12layer_sweep": [
+        {
+          "model": "Qwen3_4B",
+          "layer": 0,
+          "depth_frac": 0.0,
+          "direct_qa4_acc": 0.96,
+          "neutral_swapped_null_acc": 0.14,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.94,
+          "rescue_delta_pp": -2.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 1,
+            "verb_only": 0,
+            "mcnemar_p": 1.0
+          },
+          "norm_x": 1.0355,
+          "attn_rem_frac": 1.0,
+          "theta_rem": 13.1329,
+          "kick_attn": 3.2115,
+          "logit_lens_top1": 0.0,
+          "pr": 1.361
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 3,
+          "depth_frac": 0.0833,
+          "direct_qa4_acc": 0.92,
+          "neutral_swapped_null_acc": 0.14,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.94,
+          "rescue_delta_pp": 2.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 0,
+            "verb_only": 1,
+            "mcnemar_p": 1.0
+          },
+          "norm_x": 12.7388,
+          "attn_rem_frac": 0.6016,
+          "theta_rem": 10.9924,
+          "kick_attn": 0.2225,
+          "logit_lens_top1": 0.0,
+          "pr": 2.964
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 6,
+          "depth_frac": 0.1667,
+          "direct_qa4_acc": 0.76,
+          "neutral_swapped_null_acc": 0.2,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.94,
+          "rescue_delta_pp": 18.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 0,
+            "verb_only": 9,
+            "mcnemar_p": 0.003906
+          },
+          "norm_x": 27.6916,
+          "attn_rem_frac": 0.5258,
+          "theta_rem": 9.6824,
+          "kick_attn": 0.3039,
+          "logit_lens_top1": 0.0019,
+          "pr": 8.622
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 9,
+          "depth_frac": 0.25,
+          "direct_qa4_acc": 0.9,
+          "neutral_swapped_null_acc": 0.22,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.94,
+          "rescue_delta_pp": 4.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 0,
+            "verb_only": 2,
+            "mcnemar_p": 0.5
+          },
+          "norm_x": 38.0213,
+          "attn_rem_frac": 0.4422,
+          "theta_rem": 8.1774,
+          "kick_attn": 0.1966,
+          "logit_lens_top1": 0.0019,
+          "pr": 15.776
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 12,
+          "depth_frac": 0.3333,
+          "direct_qa4_acc": 0.84,
+          "neutral_swapped_null_acc": 0.14,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.94,
+          "rescue_delta_pp": 10.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 0,
+            "verb_only": 5,
+            "mcnemar_p": 0.0625
+          },
+          "norm_x": 40.3921,
+          "attn_rem_frac": 0.3723,
+          "theta_rem": 6.7584,
+          "kick_attn": 0.2316,
+          "logit_lens_top1": 0.0019,
+          "pr": 18.884
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 15,
+          "depth_frac": 0.4167,
+          "direct_qa4_acc": 0.64,
+          "neutral_swapped_null_acc": 0.24,
+          "readout_exact_acc": 0.64,
+          "readout_token_f1": 0.7135,
+          "verb_l0_qa4_acc": 0.78,
+          "rescue_delta_pp": 14.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 5,
+            "verb_only": 12,
+            "mcnemar_p": 0.143463
+          },
+          "norm_x": 50.4301,
+          "attn_rem_frac": 0.305,
+          "theta_rem": 5.5093,
+          "kick_attn": 0.2218,
+          "logit_lens_top1": 0.0019,
+          "pr": 20.054
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 18,
+          "depth_frac": 0.5,
+          "direct_qa4_acc": 0.34,
+          "neutral_swapped_null_acc": 0.26,
+          "readout_exact_acc": 0.24,
+          "readout_token_f1": 0.3474,
+          "verb_l0_qa4_acc": 0.5,
+          "rescue_delta_pp": 16.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 8,
+            "verb_only": 16,
+            "mcnemar_p": 0.15159
+          },
+          "norm_x": 52.8886,
+          "attn_rem_frac": 0.2386,
+          "theta_rem": 4.6154,
+          "kick_attn": 0.1906,
+          "logit_lens_top1": 0.0074,
+          "pr": 19.371
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 21,
+          "depth_frac": 0.5833,
+          "direct_qa4_acc": 0.28,
+          "neutral_swapped_null_acc": 0.32,
+          "readout_exact_acc": 0.06,
+          "readout_token_f1": 0.2037,
+          "verb_l0_qa4_acc": 0.34,
+          "rescue_delta_pp": 6.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 9,
+            "verb_only": 12,
+            "mcnemar_p": 0.663624
+          },
+          "norm_x": 65.0767,
+          "attn_rem_frac": 0.1799,
+          "theta_rem": 3.6544,
+          "kick_attn": 0.161,
+          "logit_lens_top1": 0.013,
+          "pr": 16.778
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 24,
+          "depth_frac": 0.6667,
+          "direct_qa4_acc": 0.3,
+          "neutral_swapped_null_acc": 0.32,
+          "readout_exact_acc": 0.02,
+          "readout_token_f1": 0.1444,
+          "verb_l0_qa4_acc": 0.22,
+          "rescue_delta_pp": -8.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 11,
+            "verb_only": 7,
+            "mcnemar_p": 0.480682
+          },
+          "norm_x": 99.1611,
+          "attn_rem_frac": 0.1202,
+          "theta_rem": 2.5992,
+          "kick_attn": 0.179,
+          "logit_lens_top1": 0.213,
+          "pr": 12.036
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 27,
+          "depth_frac": 0.75,
+          "direct_qa4_acc": 0.28,
+          "neutral_swapped_null_acc": 0.28,
+          "readout_exact_acc": 0.0,
+          "readout_token_f1": 0.0867,
+          "verb_l0_qa4_acc": 0.36,
+          "rescue_delta_pp": 8.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 5,
+            "verb_only": 9,
+            "mcnemar_p": 0.42395
+          },
+          "norm_x": 166.007,
+          "attn_rem_frac": 0.0806,
+          "theta_rem": 1.7469,
+          "kick_attn": 0.0969,
+          "logit_lens_top1": 0.2611,
+          "pr": 10.886
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 30,
+          "depth_frac": 0.8333,
+          "direct_qa4_acc": 0.3,
+          "neutral_swapped_null_acc": 0.32,
+          "readout_exact_acc": 0.0,
+          "readout_token_f1": 0.1113,
+          "verb_l0_qa4_acc": 0.2,
+          "rescue_delta_pp": -10.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 10,
+            "verb_only": 5,
+            "mcnemar_p": 0.301758
+          },
+          "norm_x": 258.9681,
+          "attn_rem_frac": 0.0522,
+          "theta_rem": 1.0394,
+          "kick_attn": 0.1133,
+          "logit_lens_top1": 0.4111,
+          "pr": 10.79
+        },
+        {
+          "model": "Qwen3_4B",
+          "layer": 33,
+          "depth_frac": 0.9167,
+          "direct_qa4_acc": 0.3,
+          "neutral_swapped_null_acc": 0.32,
+          "readout_exact_acc": 0.0,
+          "readout_token_f1": 0.0962,
+          "verb_l0_qa4_acc": 0.26,
+          "rescue_delta_pp": -4.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 10,
+            "verb_only": 8,
+            "mcnemar_p": 0.814529
+          },
+          "norm_x": 422.9934,
+          "attn_rem_frac": 0.0226,
+          "theta_rem": 0.4384,
+          "kick_attn": 0.0766,
+          "logit_lens_top1": 0.4722,
+          "pr": 9.913
+        }
+      ],
+      "exp_c_within_model_partial_spearman": {
+        "depth_frac": {
+          "raw_spearman_vs_direct": {
+            "rho": -0.8819,
+            "p": 0.00015
+          },
+          "partial_vs_direct_given_depth": {
+            "note": "control_var"
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": -0.9426,
+            "p": 0.0
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "note": "control_var"
+          }
+        },
+        "norm_x": {
+          "raw_spearman_vs_direct": {
+            "rho": -0.8819,
+            "p": 0.00015
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": -0.9426,
+            "p": 0.0
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          }
+        },
+        "attn_rem_frac": {
+          "raw_spearman_vs_direct": {
+            "rho": 0.8819,
+            "p": 0.00015
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": 0.9426,
+            "p": 0.0
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          }
+        },
+        "theta_rem": {
+          "raw_spearman_vs_direct": {
+            "rho": 0.8819,
+            "p": 0.00015
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": 0.9426,
+            "p": 0.0
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          }
+        },
+        "kick_attn": {
+          "raw_spearman_vs_direct": {
+            "rho": 0.8536,
+            "p": 0.00041
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": 0.1657,
+            "p": 0.62627
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": 0.9281,
+            "p": 1e-05
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.3846,
+            "p": 0.24283
+          }
+        },
+        "logit_lens_top1": {
+          "raw_spearman_vs_direct": {
+            "rho": -0.8813,
+            "p": 0.00015
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": -0.1796,
+            "p": 0.59731
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": -0.928,
+            "p": 1e-05
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": -0.0565,
+            "p": 0.86899
+          }
+        },
+        "pr": {
+          "raw_spearman_vs_direct": {
+            "rho": -0.2998,
+            "p": 0.34372
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": -0.1706,
+            "p": 0.61609
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": -0.1088,
+            "p": 0.73651
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.3979,
+            "p": 0.22551
+          }
+        }
+      },
+      "elapsed_s": 1443.1
+    },
+    "Llama31_8B": {
+      "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+      "n_layers": 32,
+      "exp_a_causal_fixed_layer_norm_rescaling": {
+        "L8": {
+          "lam_0.25": {
+            "norm_scale": 0.25,
+            "direct_qa4_acc": 0.26,
+            "direct_qa4_margin": -0.0063,
+            "readout_exact_acc": 0.82,
+            "readout_token_f1": 0.8687,
+            "verb_l0_qa4_acc": 0.74,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 1,
+              "verb_only": 25,
+              "mcnemar_p": 1e-06
+            }
+          },
+          "lam_0.5": {
+            "norm_scale": 0.5,
+            "direct_qa4_acc": 0.26,
+            "direct_qa4_margin": 0.1118,
+            "readout_exact_acc": 0.64,
+            "readout_token_f1": 0.6595,
+            "verb_l0_qa4_acc": 0.68,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 2,
+              "verb_only": 23,
+              "mcnemar_p": 1.9e-05
+            }
+          },
+          "lam_1.0": {
+            "norm_scale": 1.0,
+            "direct_qa4_acc": 0.78,
+            "direct_qa4_margin": 0.9121,
+            "readout_exact_acc": 0.86,
+            "readout_token_f1": 0.884,
+            "verb_l0_qa4_acc": 0.74,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 8,
+              "verb_only": 6,
+              "mcnemar_p": 0.790527
+            }
+          },
+          "lam_2.0": {
+            "norm_scale": 2.0,
+            "direct_qa4_acc": 0.5,
+            "direct_qa4_margin": 0.6513,
+            "readout_exact_acc": 0.98,
+            "readout_token_f1": 0.9873,
+            "verb_l0_qa4_acc": 0.82,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 1,
+              "verb_only": 17,
+              "mcnemar_p": 0.000145
+            }
+          },
+          "lam_4.0": {
+            "norm_scale": 4.0,
+            "direct_qa4_acc": 0.26,
+            "direct_qa4_margin": 0.0669,
+            "readout_exact_acc": 0.86,
+            "readout_token_f1": 0.8787,
+            "verb_l0_qa4_acc": 0.76,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 1,
+              "verb_only": 26,
+              "mcnemar_p": 0.0
+            }
+          }
+        },
+        "L12": {
+          "lam_0.25": {
+            "norm_scale": 0.25,
+            "direct_qa4_acc": 0.24,
+            "direct_qa4_margin": -0.0488,
+            "readout_exact_acc": 0.24,
+            "readout_token_f1": 0.3733,
+            "verb_l0_qa4_acc": 0.42,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 3,
+              "verb_only": 12,
+              "mcnemar_p": 0.035156
+            }
+          },
+          "lam_0.5": {
+            "norm_scale": 0.5,
+            "direct_qa4_acc": 0.26,
+            "direct_qa4_margin": 0.0062,
+            "readout_exact_acc": 0.4,
+            "readout_token_f1": 0.4496,
+            "verb_l0_qa4_acc": 0.52,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 2,
+              "verb_only": 15,
+              "mcnemar_p": 0.00235
+            }
+          },
+          "lam_1.0": {
+            "norm_scale": 1.0,
+            "direct_qa4_acc": 0.26,
+            "direct_qa4_margin": 0.0333,
+            "readout_exact_acc": 0.64,
+            "readout_token_f1": 0.693,
+            "verb_l0_qa4_acc": 0.62,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 4,
+              "verb_only": 22,
+              "mcnemar_p": 0.000534
+            }
+          },
+          "lam_2.0": {
+            "norm_scale": 2.0,
+            "direct_qa4_acc": 0.26,
+            "direct_qa4_margin": 0.0074,
+            "readout_exact_acc": 0.64,
+            "readout_token_f1": 0.7096,
+            "verb_l0_qa4_acc": 0.62,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 2,
+              "verb_only": 20,
+              "mcnemar_p": 0.000121
+            }
+          },
+          "lam_4.0": {
+            "norm_scale": 4.0,
+            "direct_qa4_acc": 0.26,
+            "direct_qa4_margin": 0.0445,
+            "readout_exact_acc": 0.22,
+            "readout_token_f1": 0.3934,
+            "verb_l0_qa4_acc": 0.52,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 1,
+              "verb_only": 14,
+              "mcnemar_p": 0.000977
+            }
+          }
+        }
+      },
+      "exp_b_bos_and_chat_template_l24_control": {
+        "L16": {
+          "RAW_NO_BOS": {
+            "direct_qa4_acc": 0.28,
+            "readout_exact_acc": 0.08,
+            "readout_token_f1": 0.2137,
+            "verb_l0_qa4_acc": 0.36,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 8,
+              "verb_only": 12,
+              "mcnemar_p": 0.503445
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "I am going to the store."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "I am tired."
+              },
+              {
+                "true": "It is right here.",
+                "dec": "I am not sure."
+              }
+            ]
+          },
+          "BOS_SINK_PRESERVED": {
+            "direct_qa4_acc": 0.28,
+            "readout_exact_acc": 0.02,
+            "readout_token_f1": 0.109,
+            "verb_l0_qa4_acc": 0.32,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 5,
+              "verb_only": 7,
+              "mcnemar_p": 0.774414
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "I am not a number, I am a free man."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "I'm not tired."
+              },
+              {
+                "true": "It is right here.",
+                "dec": "I am not a number, I am a free man."
+              }
+            ]
+          },
+          "CHAT_TEMPLATE_INFRAME": {
+            "direct_qa4_acc": 0.26,
+            "readout_exact_acc": 0.08,
+            "readout_token_f1": 0.374,
+            "verb_l0_qa4_acc": 0.38,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 8,
+              "verb_only": 14,
+              "mcnemar_p": 0.286279
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "They are coming for us."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "Are you tired yet?"
+              },
+              {
+                "true": "It is right here.",
+                "dec": ""
+              }
+            ]
+          }
+        },
+        "L24": {
+          "RAW_NO_BOS": {
+            "direct_qa4_acc": 0.3,
+            "readout_exact_acc": 0.0,
+            "readout_token_f1": 0.1399,
+            "verb_l0_qa4_acc": 0.22,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 9,
+              "verb_only": 5,
+              "mcnemar_p": 0.42395
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "I am a silent person."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "I am a person who is tired of being tired."
+              },
+              {
+                "true": "It is right here.",
+                "dec": "I am a silent person."
+              }
+            ]
+          },
+          "BOS_SINK_PRESERVED": {
+            "direct_qa4_acc": 0.26,
+            "readout_exact_acc": 0.0,
+            "readout_token_f1": 0.0728,
+            "verb_l0_qa4_acc": 0.28,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 5,
+              "verb_only": 6,
+              "mcnemar_p": 1.0
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": "I'm not sure what you're talking about."
+              },
+              {
+                "true": "Are you tired?",
+                "dec": "I'm not sure what you're talking about."
+              },
+              {
+                "true": "It is right here.",
+                "dec": "I'm not sure what you're talking about."
+              }
+            ]
+          },
+          "CHAT_TEMPLATE_INFRAME": {
+            "direct_qa4_acc": 0.26,
+            "readout_exact_acc": 0.0,
+            "readout_token_f1": 0.0,
+            "verb_l0_qa4_acc": 0.26,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 13,
+              "verb_only": 13,
+              "mcnemar_p": 1.0
+            },
+            "sample_readouts": [
+              {
+                "true": "They are coming outside.",
+                "dec": ""
+              },
+              {
+                "true": "Are you tired?",
+                "dec": ""
+              },
+              {
+                "true": "It is right here.",
+                "dec": ""
+              }
+            ]
+          }
+        }
+      },
+      "exp_c_dense_12layer_sweep": [
+        {
+          "model": "Llama31_8B",
+          "layer": 0,
+          "depth_frac": 0.0,
+          "direct_qa4_acc": 0.82,
+          "neutral_swapped_null_acc": 0.24,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.82,
+          "rescue_delta_pp": 0.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 0,
+            "verb_only": 0,
+            "mcnemar_p": 1.0
+          },
+          "norm_x": 0.5355,
+          "attn_rem_frac": 1.0,
+          "theta_rem": 13.9118,
+          "kick_attn": 1.3183,
+          "logit_lens_top1": 0.0,
+          "pr": 1.494
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 3,
+          "depth_frac": 0.0938,
+          "direct_qa4_acc": 0.34,
+          "neutral_swapped_null_acc": 0.26,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.82,
+          "rescue_delta_pp": 48.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 2,
+            "verb_only": 26,
+            "mcnemar_p": 3e-06
+          },
+          "norm_x": 2.2351,
+          "attn_rem_frac": 0.706,
+          "theta_rem": 11.2758,
+          "kick_attn": 0.4181,
+          "logit_lens_top1": 0.0,
+          "pr": 11.554
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 6,
+          "depth_frac": 0.1875,
+          "direct_qa4_acc": 0.88,
+          "neutral_swapped_null_acc": 0.36,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.82,
+          "rescue_delta_pp": -6.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 7,
+            "verb_only": 4,
+            "mcnemar_p": 0.548828
+          },
+          "norm_x": 4.638,
+          "attn_rem_frac": 0.5648,
+          "theta_rem": 9.3539,
+          "kick_attn": 0.3554,
+          "logit_lens_top1": 0.0,
+          "pr": 19.159
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 9,
+          "depth_frac": 0.2812,
+          "direct_qa4_acc": 0.6,
+          "neutral_swapped_null_acc": 0.22,
+          "readout_exact_acc": 0.82,
+          "readout_token_f1": 0.8351,
+          "verb_l0_qa4_acc": 0.76,
+          "rescue_delta_pp": 16.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 3,
+            "verb_only": 11,
+            "mcnemar_p": 0.057373
+          },
+          "norm_x": 6.5874,
+          "attn_rem_frac": 0.4369,
+          "theta_rem": 7.5792,
+          "kick_attn": 0.3285,
+          "logit_lens_top1": 0.0,
+          "pr": 18.773
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 12,
+          "depth_frac": 0.375,
+          "direct_qa4_acc": 0.26,
+          "neutral_swapped_null_acc": 0.22,
+          "readout_exact_acc": 0.64,
+          "readout_token_f1": 0.693,
+          "verb_l0_qa4_acc": 0.62,
+          "rescue_delta_pp": 36.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 4,
+            "verb_only": 22,
+            "mcnemar_p": 0.000534
+          },
+          "norm_x": 7.6044,
+          "attn_rem_frac": 0.3303,
+          "theta_rem": 6.1061,
+          "kick_attn": 0.3106,
+          "logit_lens_top1": 0.0,
+          "pr": 17.706
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 15,
+          "depth_frac": 0.4688,
+          "direct_qa4_acc": 0.3,
+          "neutral_swapped_null_acc": 0.28,
+          "readout_exact_acc": 0.48,
+          "readout_token_f1": 0.5348,
+          "verb_l0_qa4_acc": 0.54,
+          "rescue_delta_pp": 24.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 5,
+            "verb_only": 17,
+            "mcnemar_p": 0.016901
+          },
+          "norm_x": 10.1481,
+          "attn_rem_frac": 0.2299,
+          "theta_rem": 4.6974,
+          "kick_attn": 0.2145,
+          "logit_lens_top1": 0.0,
+          "pr": 14.929
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 18,
+          "depth_frac": 0.5625,
+          "direct_qa4_acc": 0.28,
+          "neutral_swapped_null_acc": 0.26,
+          "readout_exact_acc": 0.04,
+          "readout_token_f1": 0.1509,
+          "verb_l0_qa4_acc": 0.28,
+          "rescue_delta_pp": 0.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 6,
+            "verb_only": 6,
+            "mcnemar_p": 1.0
+          },
+          "norm_x": 14.4317,
+          "attn_rem_frac": 0.1566,
+          "theta_rem": 3.4503,
+          "kick_attn": 0.136,
+          "logit_lens_top1": 0.1278,
+          "pr": 11.926
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 21,
+          "depth_frac": 0.6562,
+          "direct_qa4_acc": 0.28,
+          "neutral_swapped_null_acc": 0.28,
+          "readout_exact_acc": 0.02,
+          "readout_token_f1": 0.1399,
+          "verb_l0_qa4_acc": 0.16,
+          "rescue_delta_pp": -12.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 10,
+            "verb_only": 4,
+            "mcnemar_p": 0.179565
+          },
+          "norm_x": 19.8577,
+          "attn_rem_frac": 0.1188,
+          "theta_rem": 2.5223,
+          "kick_attn": 0.1295,
+          "logit_lens_top1": 0.1389,
+          "pr": 10.937
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 24,
+          "depth_frac": 0.75,
+          "direct_qa4_acc": 0.3,
+          "neutral_swapped_null_acc": 0.28,
+          "readout_exact_acc": 0.0,
+          "readout_token_f1": 0.1399,
+          "verb_l0_qa4_acc": 0.22,
+          "rescue_delta_pp": -8.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 9,
+            "verb_only": 5,
+            "mcnemar_p": 0.42395
+          },
+          "norm_x": 27.0626,
+          "attn_rem_frac": 0.086,
+          "theta_rem": 1.7936,
+          "kick_attn": 0.0721,
+          "logit_lens_top1": 0.3833,
+          "pr": 10.619
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 27,
+          "depth_frac": 0.8438,
+          "direct_qa4_acc": 0.24,
+          "neutral_swapped_null_acc": 0.24,
+          "readout_exact_acc": 0.0,
+          "readout_token_f1": 0.1488,
+          "verb_l0_qa4_acc": 0.2,
+          "rescue_delta_pp": -4.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 6,
+            "verb_only": 4,
+            "mcnemar_p": 0.753906
+          },
+          "norm_x": 35.2216,
+          "attn_rem_frac": 0.0557,
+          "theta_rem": 1.2136,
+          "kick_attn": 0.0771,
+          "logit_lens_top1": 0.2907,
+          "pr": 10.12
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 29,
+          "depth_frac": 0.9062,
+          "direct_qa4_acc": 0.26,
+          "neutral_swapped_null_acc": 0.26,
+          "readout_exact_acc": 0.0,
+          "readout_token_f1": 0.1203,
+          "verb_l0_qa4_acc": 0.26,
+          "rescue_delta_pp": 0.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 8,
+            "verb_only": 8,
+            "mcnemar_p": 1.0
+          },
+          "norm_x": 41.8051,
+          "attn_rem_frac": 0.0359,
+          "theta_rem": 0.78,
+          "kick_attn": 0.142,
+          "logit_lens_top1": 0.3611,
+          "pr": 10.222
+        },
+        {
+          "model": "Llama31_8B",
+          "layer": 30,
+          "depth_frac": 0.9375,
+          "direct_qa4_acc": 0.26,
+          "neutral_swapped_null_acc": 0.26,
+          "readout_exact_acc": 0.0,
+          "readout_token_f1": 0.1339,
+          "verb_l0_qa4_acc": 0.22,
+          "rescue_delta_pp": -4.0,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 8,
+            "verb_only": 6,
+            "mcnemar_p": 0.790527
+          },
+          "norm_x": 46.5972,
+          "attn_rem_frac": 0.0187,
+          "theta_rem": 0.5044,
+          "kick_attn": 0.1537,
+          "logit_lens_top1": 0.587,
+          "pr": 10.278
+        }
+      ],
+      "exp_c_within_model_partial_spearman": {
+        "depth_frac": {
+          "raw_spearman_vs_direct": {
+            "rho": -0.7986,
+            "p": 0.00184
+          },
+          "partial_vs_direct_given_depth": {
+            "note": "control_var"
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": -0.963,
+            "p": 0.0
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "note": "control_var"
+          }
+        },
+        "norm_x": {
+          "raw_spearman_vs_direct": {
+            "rho": -0.7986,
+            "p": 0.00184
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": -0.963,
+            "p": 0.0
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          }
+        },
+        "attn_rem_frac": {
+          "raw_spearman_vs_direct": {
+            "rho": 0.7986,
+            "p": 0.00184
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": 0.963,
+            "p": 0.0
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          }
+        },
+        "theta_rem": {
+          "raw_spearman_vs_direct": {
+            "rho": 0.7986,
+            "p": 0.00184
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": 0.963,
+            "p": 0.0
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.0,
+            "p": 1.0,
+            "note": "collinear_with_depth"
+          }
+        },
+        "kick_attn": {
+          "raw_spearman_vs_direct": {
+            "rho": 0.6467,
+            "p": 0.02305
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": -0.0195,
+            "p": 0.95463
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": 0.8113,
+            "p": 0.00136
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.1511,
+            "p": 0.65747
+          }
+        },
+        "logit_lens_top1": {
+          "raw_spearman_vs_direct": {
+            "rho": -0.6281,
+            "p": 0.02875
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": 0.4197,
+            "p": 0.19881
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": -0.9037,
+            "p": 6e-05
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": -0.2118,
+            "p": 0.53181
+          }
+        },
+        "pr": {
+          "raw_spearman_vs_direct": {
+            "rho": 0.3958,
+            "p": 0.20283
+          },
+          "partial_vs_direct_given_depth": {
+            "partial_rho": 0.1306,
+            "p": 0.70183
+          },
+          "raw_spearman_vs_readout_f1": {
+            "rho": 0.4409,
+            "p": 0.15135
+          },
+          "partial_vs_readout_f1_given_depth": {
+            "partial_rho": 0.2044,
+            "p": 0.54663
+          }
+        }
+      },
+      "elapsed_s": 1814.1
+    }
+  },
+  "cross_model_pooled_n24_partial_spearman": {
+    "depth_frac": {
+      "raw_vs_direct": {
+        "rho": -0.7958,
+        "p": 0.0
+      },
+      "partial_vs_direct_given_depth": {
+        "note": "control_var"
+      },
+      "raw_vs_readout_f1": {
+        "rho": -0.9394,
+        "p": 0.0
+      },
+      "partial_vs_readout_f1_given_depth": {
+        "note": "control_var"
+      }
+    },
+    "norm_x": {
+      "raw_vs_direct": {
+        "rho": -0.3623,
+        "p": 0.08186
+      },
+      "partial_vs_direct_given_depth": {
+        "partial_rho": 0.5183,
+        "p": 0.01129
+      },
+      "raw_vs_readout_f1": {
+        "rho": -0.6805,
+        "p": 0.00025
+      },
+      "partial_vs_readout_f1_given_depth": {
+        "partial_rho": 0.0081,
+        "p": 0.97091
+      }
+    },
+    "attn_rem_frac": {
+      "raw_vs_direct": {
+        "rho": 0.791,
+        "p": 0.0
+      },
+      "partial_vs_direct_given_depth": {
+        "partial_rho": -0.0071,
+        "p": 0.97441
+      },
+      "raw_vs_readout_f1": {
+        "rho": 0.9483,
+        "p": 0.0
+      },
+      "partial_vs_readout_f1_given_depth": {
+        "partial_rho": 0.3919,
+        "p": 0.06436
+      }
+    },
+    "theta_rem": {
+      "raw_vs_direct": {
+        "rho": 0.7759,
+        "p": 1e-05
+      },
+      "partial_vs_direct_given_depth": {
+        "partial_rho": -0.271,
+        "p": 0.21102
+      },
+      "raw_vs_readout_f1": {
+        "rho": 0.9517,
+        "p": 0.0
+      },
+      "partial_vs_readout_f1_given_depth": {
+        "partial_rho": 0.4991,
+        "p": 0.01532
+      }
+    },
+    "kick_attn": {
+      "raw_vs_direct": {
+        "rho": 0.648,
+        "p": 0.00062
+      },
+      "partial_vs_direct_given_depth": {
+        "partial_rho": -0.2082,
+        "p": 0.34054
+      },
+      "raw_vs_readout_f1": {
+        "rho": 0.8724,
+        "p": 0.0
+      },
+      "partial_vs_readout_f1_given_depth": {
+        "partial_rho": 0.2452,
+        "p": 0.25943
+      }
+    },
+    "logit_lens_top1": {
+      "raw_vs_direct": {
+        "rho": -0.6154,
+        "p": 0.00137
+      },
+      "partial_vs_direct_given_depth": {
+        "partial_rho": 0.4744,
+        "p": 0.0222
+      },
+      "raw_vs_readout_f1": {
+        "rho": -0.8636,
+        "p": 0.0
+      },
+      "partial_vs_readout_f1_given_depth": {
+        "partial_rho": -0.0146,
+        "p": 0.94736
+      }
+    },
+    "pr": {
+      "raw_vs_direct": {
+        "rho": 0.0258,
+        "p": 0.90457
+      },
+      "partial_vs_direct_given_depth": {
+        "partial_rho": -0.0139,
+        "p": 0.94976
+      },
+      "raw_vs_readout_f1": {
+        "rho": 0.132,
+        "p": 0.53857
+      },
+      "partial_vs_readout_f1_given_depth": {
+        "partial_rho": 0.2675,
+        "p": 0.21728
+      }
+    }
+  },
+  "elapsed_s": 3257.3
+}

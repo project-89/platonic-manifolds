@@ -1,0 +1,301 @@
+{
+  "timestamp": "2026-12-04 12:43:42",
+  "dataset": "Kunz et al. (Cell 2025) T12 Pure Inner Speech (100 held-out eval sentences, strict causal online)",
+  "f3c_audited_baseline_reference": {
+    "wer": 0.629,
+    "word_f1": 0.5532,
+    "exact_hits": 8,
+    "within_1_word": 29,
+    "zero_llm_cc50k_qa4": 46,
+    "zero_llm_cc50k_qa2": 70
+  },
+  "train_only_val_architecture_ablation": {
+    "substate2_lda_only": {
+      "n": 40,
+      "exact_hits": 16,
+      "one_word_off_hits": 8,
+      "within_1_word": 24,
+      "wer": 0.3376,
+      "word_f1": 0.6939,
+      "elapsed_s": 82.5
+    },
+    "substate2_coral_proc_lda": {
+      "n": 40,
+      "exact_hits": 13,
+      "one_word_off_hits": 5,
+      "within_1_word": 18,
+      "wer": 0.4522,
+      "word_f1": 0.629,
+      "elapsed_s": 84.6
+    },
+    "substate2_coral_proc_lda_ridge30": {
+      "n": 40,
+      "exact_hits": 10,
+      "one_word_off_hits": 12,
+      "within_1_word": 22,
+      "wer": 0.3758,
+      "word_f1": 0.6499,
+      "elapsed_s": 85.7
+    }
+  },
+  "train_only_val_grid": [
+    {
+      "cfg": {
+        "lm_weight": 3.5,
+        "word_ins_pen": -2.5,
+        "bag_weight": 2.0,
+        "sil_bonus": 0.25
+      },
+      "val_metrics": {
+        "n": 40,
+        "exact_hits": 14,
+        "one_word_off_hits": 8,
+        "within_1_word": 22,
+        "wer": 0.3822,
+        "word_f1": 0.6626
+      }
+    },
+    {
+      "cfg": {
+        "lm_weight": 4.0,
+        "word_ins_pen": -3.0,
+        "bag_weight": 2.5,
+        "sil_bonus": 0.3
+      },
+      "val_metrics": {
+        "n": 40,
+        "exact_hits": 16,
+        "one_word_off_hits": 8,
+        "within_1_word": 24,
+        "wer": 0.3376,
+        "word_f1": 0.6939
+      }
+    },
+    {
+      "cfg": {
+        "lm_weight": 4.5,
+        "word_ins_pen": -3.5,
+        "bag_weight": 2.5,
+        "sil_bonus": 0.3
+      },
+      "val_metrics": {
+        "n": 40,
+        "exact_hits": 15,
+        "one_word_off_hits": 7,
+        "within_1_word": 22,
+        "wer": 0.3631,
+        "word_f1": 0.6768
+      }
+    },
+    {
+      "cfg": {
+        "lm_weight": 4.5,
+        "word_ins_pen": -4.0,
+        "bag_weight": 3.0,
+        "sil_bonus": 0.35
+      },
+      "val_metrics": {
+        "n": 40,
+        "exact_hits": 16,
+        "one_word_off_hits": 7,
+        "within_1_word": 23,
+        "wer": 0.3567,
+        "word_f1": 0.6804
+      }
+    },
+    {
+      "cfg": {
+        "lm_weight": 5.0,
+        "word_ins_pen": -4.0,
+        "bag_weight": 3.0,
+        "sil_bonus": 0.35
+      },
+      "val_metrics": {
+        "n": 40,
+        "exact_hits": 16,
+        "one_word_off_hits": 7,
+        "within_1_word": 23,
+        "wer": 0.3567,
+        "word_f1": 0.6787
+      }
+    }
+  ],
+  "train_only_val_multirate_check": {
+    "n": 40,
+    "exact_hits": 13,
+    "one_word_off_hits": 7,
+    "within_1_word": 20,
+    "wer": 0.4076,
+    "word_f1": 0.6475
+  },
+  "locked_primary_spec": {
+    "arch": "substate2_lda_only",
+    "cfg": {
+      "lm_weight": 4.0,
+      "word_ins_pen": -3.0,
+      "bag_weight": 2.5,
+      "sil_bonus": 0.3
+    },
+    "warps": [
+      1.0
+    ]
+  },
+  "arms": {
+    "PRIMARY_i2_causal_online_val_locked": {
+      "causality": "CAUSAL_ONLINE",
+      "causal_mu_drift": true,
+      "warps": [
+        1.0
+      ],
+      "decode_metrics": {
+        "n": 100,
+        "exact_hits": 16,
+        "one_word_off_hits": 22,
+        "within_1_word": 38,
+        "wer": 0.4889,
+        "word_f1": 0.6163
+      },
+      "exact_novel_of_98": 15,
+      "exact_novel_missed_by_ruxy_e2e": 9,
+      "exact_novel_missed_by_ruxy_lattice": 9,
+      "zero_llm_cc50k_qa": {
+        "qa4_hits": 52,
+        "qa4_acc": 0.52,
+        "qa4_binom_p": 6.582141982313222e-09,
+        "qa2_hits": 72,
+        "qa2_acc": 0.72,
+        "qa2_binom_p": 6.289575008339427e-06,
+        "mean_margin": 0.1272,
+        "neutral_derangement_null_qa4_mean": 0.2462,
+        "neutral_derangement_null_qa2_mean": 0.4932,
+        "adversarial_foil0_swap_qa4": 0.16,
+        "adversarial_foil0_swap_qa2": 0.28
+      }
+    },
+    "SECONDARY_i2_causal_online_nodrift": {
+      "causality": "CAUSAL_ONLINE",
+      "causal_mu_drift": false,
+      "warps": [
+        1.0
+      ],
+      "decode_metrics": {
+        "n": 100,
+        "exact_hits": 13,
+        "one_word_off_hits": 24,
+        "within_1_word": 37,
+        "wer": 0.5184,
+        "word_f1": 0.5776
+      },
+      "exact_novel_of_98": 12,
+      "exact_novel_missed_by_ruxy_e2e": 6,
+      "exact_novel_missed_by_ruxy_lattice": 6,
+      "zero_llm_cc50k_qa": {
+        "qa4_hits": 42,
+        "qa4_acc": 0.42,
+        "qa4_binom_p": 0.00014707429844147522,
+        "qa2_hits": 66,
+        "qa2_acc": 0.66,
+        "qa2_binom_p": 0.0008949651957434264,
+        "mean_margin": 0.1075,
+        "neutral_derangement_null_qa4_mean": 0.2406,
+        "neutral_derangement_null_qa2_mean": 0.4946,
+        "adversarial_foil0_swap_qa4": 0.19,
+        "adversarial_foil0_swap_qa2": 0.34
+      }
+    },
+    "SECONDARY_i2_causal_native_val_locked": {
+      "causality": "CAUSAL_NATIVE",
+      "causal_mu_drift": true,
+      "warps": [
+        1.0
+      ],
+      "decode_metrics": {
+        "n": 100,
+        "exact_hits": 12,
+        "one_word_off_hits": 20,
+        "within_1_word": 32,
+        "wer": 0.5774,
+        "word_f1": 0.5968
+      },
+      "exact_novel_of_98": 11,
+      "exact_novel_missed_by_ruxy_e2e": 5,
+      "exact_novel_missed_by_ruxy_lattice": 5,
+      "zero_llm_cc50k_qa": {
+        "qa4_hits": 54,
+        "qa4_acc": 0.54,
+        "qa4_binom_p": 5.587546773453658e-10,
+        "qa2_hits": 73,
+        "qa2_acc": 0.73,
+        "qa2_binom_p": 2.346206306321115e-06,
+        "mean_margin": 0.1361,
+        "neutral_derangement_null_qa4_mean": 0.2442,
+        "neutral_derangement_null_qa2_mean": 0.4976,
+        "adversarial_foil0_swap_qa4": 0.15,
+        "adversarial_foil0_swap_qa2": 0.27
+      }
+    },
+    "SECONDARY_i2_causal_online_nobag": {
+      "causality": "CAUSAL_ONLINE",
+      "causal_mu_drift": true,
+      "warps": [
+        1.0
+      ],
+      "decode_metrics": {
+        "n": 100,
+        "exact_hits": 15,
+        "one_word_off_hits": 28,
+        "within_1_word": 43,
+        "wer": 0.5086,
+        "word_f1": 0.5814
+      },
+      "exact_novel_of_98": 14,
+      "exact_novel_missed_by_ruxy_e2e": 8,
+      "exact_novel_missed_by_ruxy_lattice": 8,
+      "zero_llm_cc50k_qa": {
+        "qa4_hits": 48,
+        "qa4_acc": 0.48,
+        "qa4_binom_p": 5.737124366798958e-07,
+        "qa2_hits": 67,
+        "qa2_acc": 0.67,
+        "qa2_binom_p": 0.0004368599184561862,
+        "mean_margin": 0.114,
+        "neutral_derangement_null_qa4_mean": 0.2432,
+        "neutral_derangement_null_qa2_mean": 0.4902,
+        "adversarial_foil0_swap_qa4": 0.18,
+        "adversarial_foil0_swap_qa2": 0.33
+      }
+    },
+    "REFERENCE_TRANSDUCTIVE_i2_batch_locked": {
+      "causality": "TRANSDUCTIVE_BATCH",
+      "causal_mu_drift": true,
+      "warps": [
+        1.0
+      ],
+      "decode_metrics": {
+        "n": 100,
+        "exact_hits": 15,
+        "one_word_off_hits": 26,
+        "within_1_word": 41,
+        "wer": 0.4767,
+        "word_f1": 0.6163
+      },
+      "exact_novel_of_98": 14,
+      "exact_novel_missed_by_ruxy_e2e": 9,
+      "exact_novel_missed_by_ruxy_lattice": 9,
+      "zero_llm_cc50k_qa": {
+        "qa4_hits": 52,
+        "qa4_acc": 0.52,
+        "qa4_binom_p": 6.582141982313222e-09,
+        "qa2_hits": 74,
+        "qa2_acc": 0.74,
+        "qa2_binom_p": 8.336813247250504e-07,
+        "mean_margin": 0.1336,
+        "neutral_derangement_null_qa4_mean": 0.2438,
+        "neutral_derangement_null_qa2_mean": 0.4938,
+        "adversarial_foil0_swap_qa4": 0.17,
+        "adversarial_foil0_swap_qa2": 0.26
+      }
+    }
+  },
+  "elapsed_s": 1164.49
+}

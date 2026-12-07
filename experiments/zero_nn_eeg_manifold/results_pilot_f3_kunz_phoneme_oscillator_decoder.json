@@ -1,0 +1,320 @@
+{
+  "timestamp": "2026-12-03 16:04:25",
+  "dataset": "Kunz et al. (Cell 2025) T12 100 Held-Out Imagined Sentences (ZERO NNs)",
+  "ruxytrace_49M_BiGRU_ref": {
+    "exact_hits": 21,
+    "one_word_off_hits": 23,
+    "within_1_word": 44,
+    "qa4_cot": 62,
+    "qa4_nocot": 25,
+    "qa4_swapped": 15
+  },
+  "locked_val_cfg": {
+    "lm_weight": 4.0,
+    "word_ins_pen": -3.0,
+    "bag_weight": 2.5,
+    "sil_bonus": 0.3,
+    "val_wer": 0.3694
+  },
+  "unlabeled_cadence_ratio": 0.6862,
+  "primary_arm": "pure_phoneme_viterbi_rate_matched",
+  "arms": {
+    "pure_phoneme_viterbi_native_cadence": {
+      "n": 100,
+      "exact_hits": 9,
+      "one_word_off_hits": 20,
+      "within_1_word": 29,
+      "wer": 0.6364,
+      "word_f1": 0.5408,
+      "zero_llm_cc50k_qa4": {
+        "qa4_hits": 47,
+        "qa4_acc": 0.47,
+        "qa4_binom_p": 1.5919267776240253e-06,
+        "qa2_acc": 0.71
+      },
+      "zero_llm_cc50k_swapped": {
+        "qa4_hits": 14,
+        "qa4_acc": 0.14,
+        "qa4_binom_p": 0.9975421774571982,
+        "qa2_acc": 0.29
+      },
+      "decode_elapsed_s": 136.71
+    },
+    "pure_phoneme_plus_bag_native_cadence": {
+      "n": 100,
+      "exact_hits": 8,
+      "one_word_off_hits": 16,
+      "within_1_word": 24,
+      "wer": 0.7346,
+      "word_f1": 0.5571,
+      "zero_llm_cc50k_qa4": {
+        "qa4_hits": 53,
+        "qa4_acc": 0.53,
+        "qa4_binom_p": 1.9554821683523967e-09,
+        "qa2_acc": 0.77
+      },
+      "zero_llm_cc50k_swapped": {
+        "qa4_hits": 14,
+        "qa4_acc": 0.14,
+        "qa4_binom_p": 0.9975421774571982,
+        "qa2_acc": 0.23
+      },
+      "decode_elapsed_s": 135.46
+    },
+    "pure_phoneme_viterbi_rate_matched": {
+      "n": 100,
+      "exact_hits": 10,
+      "one_word_off_hits": 27,
+      "within_1_word": 37,
+      "wer": 0.543,
+      "word_f1": 0.5546,
+      "zero_llm_cc50k_qa4": {
+        "qa4_hits": 46,
+        "qa4_acc": 0.46,
+        "qa4_binom_p": 4.2505975567559265e-06,
+        "qa2_acc": 0.69
+      },
+      "zero_llm_cc50k_swapped": {
+        "qa4_hits": 19,
+        "qa4_acc": 0.19,
+        "qa4_binom_p": 0.9369885827374098,
+        "qa2_acc": 0.31
+      },
+      "decode_elapsed_s": 96.4
+    },
+    "pure_phoneme_plus_bag_rate_matched": {
+      "n": 100,
+      "exact_hits": 10,
+      "one_word_off_hits": 26,
+      "within_1_word": 36,
+      "wer": 0.602,
+      "word_f1": 0.5616,
+      "zero_llm_cc50k_qa4": {
+        "qa4_hits": 50,
+        "qa4_acc": 0.5,
+        "qa4_binom_p": 6.63850248347667e-08,
+        "qa2_acc": 0.73
+      },
+      "zero_llm_cc50k_swapped": {
+        "qa4_hits": 14,
+        "qa4_acc": 0.14,
+        "qa4_binom_p": 0.9975421774571982,
+        "qa2_acc": 0.27
+      },
+      "decode_elapsed_s": 86.92
+    }
+  },
+  "sample_first15": [
+    {
+      "idx": 0,
+      "true_sentence": "I need success.",
+      "abstract_intent": "Desire for achievement",
+      "zero_nn_phoneme_decoded": "my nurse",
+      "zero_nn_edit_dist": 3,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "how is closer",
+        "pure_phoneme_plus_bag_native_cadence": "how is closer",
+        "pure_phoneme_viterbi_rate_matched": "my nurse",
+        "pure_phoneme_plus_bag_rate_matched": "my nurse"
+      },
+      "ruxy_49M_BiGRU_decoded": "I do not like success."
+    },
+    {
+      "idx": 1,
+      "true_sentence": "Bad music.",
+      "abstract_intent": "Poor quality music",
+      "zero_nn_phoneme_decoded": "music",
+      "zero_nn_edit_dist": 1,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "please music",
+        "pure_phoneme_plus_bag_native_cadence": "please music",
+        "pure_phoneme_viterbi_rate_matched": "music",
+        "pure_phoneme_plus_bag_rate_matched": "i like music"
+      },
+      "ruxy_49M_BiGRU_decoded": "What is success?"
+    },
+    {
+      "idx": 2,
+      "true_sentence": "Hope you are comfortable.",
+      "abstract_intent": "Wish for comfort",
+      "zero_nn_phoneme_decoded": "hope you are comfortable",
+      "zero_nn_edit_dist": 0,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "hope you are comfortable",
+        "pure_phoneme_plus_bag_native_cadence": "i hope you are comfortable",
+        "pure_phoneme_viterbi_rate_matched": "hope you are comfortable",
+        "pure_phoneme_plus_bag_rate_matched": "i hope you are comfortable"
+      },
+      "ruxy_49M_BiGRU_decoded": "Hope you feel comfortable."
+    },
+    {
+      "idx": 3,
+      "true_sentence": "You are good.",
+      "abstract_intent": "Praise for abilities",
+      "zero_nn_phoneme_decoded": "you are very good",
+      "zero_nn_edit_dist": 1,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "you are very good",
+        "pure_phoneme_plus_bag_native_cadence": "you are very good",
+        "pure_phoneme_viterbi_rate_matched": "you are very good",
+        "pure_phoneme_plus_bag_rate_matched": "you are very good"
+      },
+      "ruxy_49M_BiGRU_decoded": "How are you going?"
+    },
+    {
+      "idx": 4,
+      "true_sentence": "Do you feel that?",
+      "abstract_intent": "Check your feeling",
+      "zero_nn_phoneme_decoded": "you have faith",
+      "zero_nn_edit_dist": 3,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "you are thirsty",
+        "pure_phoneme_plus_bag_native_cadence": "you do not feel thirsty",
+        "pure_phoneme_viterbi_rate_matched": "you have faith",
+        "pure_phoneme_plus_bag_rate_matched": "you are thirsty"
+      },
+      "ruxy_49M_BiGRU_decoded": "Do you feel that?"
+    },
+    {
+      "idx": 5,
+      "true_sentence": "It is very bad.",
+      "abstract_intent": "Severe negative evaluation",
+      "zero_nn_phoneme_decoded": "is very good",
+      "zero_nn_edit_dist": 2,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "that is very good",
+        "pure_phoneme_plus_bag_native_cadence": "that is very good",
+        "pure_phoneme_viterbi_rate_matched": "is very good",
+        "pure_phoneme_plus_bag_rate_matched": "that is very good"
+      },
+      "ruxy_49M_BiGRU_decoded": "What is that?"
+    },
+    {
+      "idx": 6,
+      "true_sentence": "Tell my nurse I feel comfortable.",
+      "abstract_intent": "Patient expresses comfort to nurse",
+      "zero_nn_phoneme_decoded": "tell my nurse i am comfortable",
+      "zero_nn_edit_dist": 1,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "tell my nurse i am comfortable",
+        "pure_phoneme_plus_bag_native_cadence": "tell my nurse i am comfortable",
+        "pure_phoneme_viterbi_rate_matched": "tell my nurse i am comfortable",
+        "pure_phoneme_plus_bag_rate_matched": "tell my nurse i am comfortable"
+      },
+      "ruxy_49M_BiGRU_decoded": "Tell my family I am comfortable."
+    },
+    {
+      "idx": 7,
+      "true_sentence": "Is my music very bad?",
+      "abstract_intent": "Seeking opinion on music quality",
+      "zero_nn_phoneme_decoded": "is my family very good",
+      "zero_nn_edit_dist": 2,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "is my family is very good",
+        "pure_phoneme_plus_bag_native_cadence": "is my family is very good",
+        "pure_phoneme_viterbi_rate_matched": "is my family very good",
+        "pure_phoneme_plus_bag_rate_matched": "is my family is very good"
+      },
+      "ruxy_49M_BiGRU_decoded": "What is my nurse?"
+    },
+    {
+      "idx": 8,
+      "true_sentence": "Clean up.",
+      "abstract_intent": "Sanitize and organize",
+      "zero_nn_phoneme_decoded": "i clean up",
+      "zero_nn_edit_dist": 1,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "i clean up",
+        "pure_phoneme_plus_bag_native_cadence": "clean that up",
+        "pure_phoneme_viterbi_rate_matched": "i clean up",
+        "pure_phoneme_plus_bag_rate_matched": "is my hope"
+      },
+      "ruxy_49M_BiGRU_decoded": "Clean up."
+    },
+    {
+      "idx": 9,
+      "true_sentence": "Hope you like it.",
+      "abstract_intent": "Wish for positive reception",
+      "zero_nn_phoneme_decoded": "hope you like that",
+      "zero_nn_edit_dist": 1,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "hope you like that",
+        "pure_phoneme_plus_bag_native_cadence": "i hope you do it like that",
+        "pure_phoneme_viterbi_rate_matched": "hope you like that",
+        "pure_phoneme_plus_bag_rate_matched": "i hope you do it like that"
+      },
+      "ruxy_49M_BiGRU_decoded": "Hope you like it."
+    },
+    {
+      "idx": 10,
+      "true_sentence": "Tell my family goodbye.",
+      "abstract_intent": "Say farewell to my family",
+      "zero_nn_phoneme_decoded": "tell my family going",
+      "zero_nn_edit_dist": 1,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "tell my family going good",
+        "pure_phoneme_plus_bag_native_cadence": "tell my family going good",
+        "pure_phoneme_viterbi_rate_matched": "tell my family going",
+        "pure_phoneme_plus_bag_rate_matched": "tell my family going"
+      },
+      "ruxy_49M_BiGRU_decoded": "Tell my family goodbye."
+    },
+    {
+      "idx": 11,
+      "true_sentence": "Please do it.",
+      "abstract_intent": "Request for action",
+      "zero_nn_phoneme_decoded": "very not good",
+      "zero_nn_edit_dist": 3,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "very not good",
+        "pure_phoneme_plus_bag_native_cadence": "very not good",
+        "pure_phoneme_viterbi_rate_matched": "very not good",
+        "pure_phoneme_plus_bag_rate_matched": "very not good"
+      },
+      "ruxy_49M_BiGRU_decoded": "Yes, do it."
+    },
+    {
+      "idx": 12,
+      "true_sentence": "I am not okay.",
+      "abstract_intent": "Expressing emotional distress",
+      "zero_nn_phoneme_decoded": "i am not hungry",
+      "zero_nn_edit_dist": 1,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "i am not good",
+        "pure_phoneme_plus_bag_native_cadence": "i hope i am not good",
+        "pure_phoneme_viterbi_rate_matched": "i am not hungry",
+        "pure_phoneme_plus_bag_rate_matched": "i am not hungry"
+      },
+      "ruxy_49M_BiGRU_decoded": "I am not going."
+    },
+    {
+      "idx": 13,
+      "true_sentence": "They tell you I am hungry.",
+      "abstract_intent": "Communicating hunger through others",
+      "zero_nn_phoneme_decoded": "they tell my family good",
+      "zero_nn_edit_dist": 4,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "they tell my family good",
+        "pure_phoneme_plus_bag_native_cadence": "they tell my family good",
+        "pure_phoneme_viterbi_rate_matched": "they tell my family good",
+        "pure_phoneme_plus_bag_rate_matched": "they tell my family good"
+      },
+      "ruxy_49M_BiGRU_decoded": "They hope I am comfortable."
+    },
+    {
+      "idx": 14,
+      "true_sentence": "I need my nurse right here.",
+      "abstract_intent": "Immediate nursing assistance required",
+      "zero_nn_phoneme_decoded": "where is my nurse is here",
+      "zero_nn_edit_dist": 3,
+      "zero_nn_all_arms": {
+        "pure_phoneme_viterbi_native_cadence": "where is my nurse is here",
+        "pure_phoneme_plus_bag_native_cadence": "my music is my nurse is here",
+        "pure_phoneme_viterbi_rate_matched": "where is my nurse is here",
+        "pure_phoneme_plus_bag_rate_matched": "where is my nurse is here"
+      },
+      "ruxy_49M_BiGRU_decoded": "My nurse is very hungry."
+    }
+  ],
+  "elapsed_s": 710.3
+}

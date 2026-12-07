@@ -1,0 +1,1126 @@
+{
+  "timestamp": "2026-12-03 17:04:48",
+  "preregistered_primary_arm": "train_24_stories.pooled.spectral_ridge",
+  "declared_secondary_arms": [
+    "train_24_stories.pooled.svd_procrustes",
+    "fullvox_8000_dual_24st"
+  ],
+  "test_stories": [
+    "sweetaspie",
+    "againstthewind",
+    "myfathershands",
+    "thetiniestbouquet"
+  ],
+  "train_only_trim_calibration": {
+    "calibration_split": "train_pool[0:20] -> train_pool[20:24] (ZERO test stories)",
+    "scores_by_trim_tr": {
+      "0": 0.01272,
+      "3": 0.05409,
+      "5": 0.0672,
+      "8": 0.01879,
+      "10": -0.00094,
+      "15": 0.00213
+    },
+    "locked_trim_start_tr": 5
+  },
+  "evaluation_invariants": {
+    "segment_centering": "strict_train_only_y_mu_train (ZERO test mean)",
+    "straddling_segments": 0,
+    "pooled_circular_shift": "within_story_independent_5000_draws (ZERO cross-story wrap)"
+  },
+  "scaling_curve": {
+    "train_3_stories": {
+      "n_train_stories": 3,
+      "n_train_content_trs": 538,
+      "train_duration_min": 19.4,
+      "gcv_alpha": 12115.28,
+      "gcv_interior_minimum": true,
+      "gcv_grid_range": [
+        100.0,
+        10000000.0
+      ],
+      "pooled": {
+        "svd_procrustes": {
+          "tr_ccos": 0.02945,
+          "null_mean": -0.00203,
+          "circ_z": 5.371,
+          "circ_p": 0.0002,
+          "n_draws": 5000,
+          "p_floor": 0.0002,
+          "cross_story_wrap": false,
+          "mean_story_2way": 0.6157,
+          "mean_story_4way": 0.3273,
+          "mean_story_10way": 0.1583,
+          "pooled_within_story_segments": {
+            "n_segments": 58,
+            "acc_2way": 0.6016,
+            "acc_full_nway": 0.0517,
+            "mean_diag_ccos": 0.0421,
+            "acc_4way": 0.3122,
+            "acc_10way": 0.1252,
+            "acc_20way": 0.0687
+          }
+        },
+        "spectral_ridge": {
+          "tr_ccos": 0.09143,
+          "null_mean": -0.00283,
+          "circ_z": 10.369,
+          "circ_p": 0.0002,
+          "n_draws": 5000,
+          "p_floor": 0.0002,
+          "cross_story_wrap": false,
+          "mean_story_2way": 0.6901,
+          "mean_story_4way": 0.4928,
+          "mean_story_10way": 0.3172,
+          "pooled_within_story_segments": {
+            "n_segments": 58,
+            "acc_2way": 0.6954,
+            "acc_full_nway": 0.069,
+            "mean_diag_ccos": 0.1279,
+            "acc_4way": 0.4925,
+            "acc_10way": 0.297,
+            "acc_20way": 0.1808
+          }
+        }
+      },
+      "per_story": {
+        "sweetaspie": {
+          "svd_procrustes": {
+            "tr_ccos": 0.02022,
+            "null_mean": -0.00211,
+            "circ_z": 1.953,
+            "circ_p": 0.026316,
+            "n_valid_shifts": 113,
+            "p_floor": 0.008772,
+            "n_segments": 13,
+            "acc_2way": 0.5769,
+            "acc_full_nway": 0.0769,
+            "mean_diag_ccos": 0.0114,
+            "acc_4way": 0.2715,
+            "acc_10way": 0.0942
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.10668,
+            "null_mean": -0.00418,
+            "circ_z": 6.024,
+            "circ_p": 0.008772,
+            "n_valid_shifts": 113,
+            "p_floor": 0.008772,
+            "n_segments": 13,
+            "acc_2way": 0.6795,
+            "acc_full_nway": 0.2308,
+            "mean_diag_ccos": 0.1066,
+            "acc_4way": 0.5008,
+            "acc_10way": 0.3127
+          }
+        },
+        "againstthewind": {
+          "svd_procrustes": {
+            "tr_ccos": 0.01691,
+            "null_mean": -0.00149,
+            "circ_z": 1.603,
+            "circ_p": 0.037879,
+            "n_valid_shifts": 131,
+            "p_floor": 0.007576,
+            "n_segments": 15,
+            "acc_2way": 0.5238,
+            "acc_full_nway": 0.0667,
+            "mean_diag_ccos": 0.0088,
+            "acc_4way": 0.26,
+            "acc_10way": 0.117
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.0592,
+            "null_mean": 0.00036,
+            "circ_z": 4.021,
+            "circ_p": 0.007576,
+            "n_valid_shifts": 131,
+            "p_floor": 0.007576,
+            "n_segments": 15,
+            "acc_2way": 0.6095,
+            "acc_full_nway": 0.2667,
+            "mean_diag_ccos": 0.0672,
+            "acc_4way": 0.441,
+            "acc_10way": 0.3147
+          }
+        },
+        "myfathershands": {
+          "svd_procrustes": {
+            "tr_ccos": 0.01631,
+            "null_mean": 3e-05,
+            "circ_z": 1.528,
+            "circ_p": 0.075188,
+            "n_valid_shifts": 132,
+            "p_floor": 0.007519,
+            "n_segments": 15,
+            "acc_2way": 0.6238,
+            "acc_full_nway": 0.0667,
+            "mean_diag_ccos": 0.0382,
+            "acc_4way": 0.2757,
+            "acc_10way": 0.077
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.07395,
+            "null_mean": 0.00012,
+            "circ_z": 3.802,
+            "circ_p": 0.007519,
+            "n_valid_shifts": 132,
+            "p_floor": 0.007519,
+            "n_segments": 15,
+            "acc_2way": 0.6714,
+            "acc_full_nway": 0.1333,
+            "mean_diag_ccos": 0.1107,
+            "acc_4way": 0.4263,
+            "acc_10way": 0.2167
+          }
+        },
+        "thetiniestbouquet": {
+          "svd_procrustes": {
+            "tr_ccos": 0.06291,
+            "null_mean": -0.00481,
+            "circ_z": 5.203,
+            "circ_p": 0.007463,
+            "n_valid_shifts": 133,
+            "p_floor": 0.007463,
+            "n_segments": 15,
+            "acc_2way": 0.7381,
+            "acc_full_nway": 0.3333,
+            "mean_diag_ccos": 0.1057,
+            "acc_4way": 0.502,
+            "acc_10way": 0.345
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.12736,
+            "null_mean": -0.0081,
+            "circ_z": 7.522,
+            "circ_p": 0.007463,
+            "n_valid_shifts": 133,
+            "p_floor": 0.007463,
+            "n_segments": 15,
+            "acc_2way": 0.8,
+            "acc_full_nway": 0.4,
+            "mean_diag_ccos": 0.2242,
+            "acc_4way": 0.603,
+            "acc_10way": 0.4247
+          }
+        }
+      },
+      "elapsed_s": 2.2
+    },
+    "train_7_stories": {
+      "n_train_stories": 7,
+      "n_train_content_trs": 1323,
+      "train_duration_min": 48.0,
+      "gcv_alpha": 12115.28,
+      "gcv_interior_minimum": true,
+      "gcv_grid_range": [
+        100.0,
+        10000000.0
+      ],
+      "pooled": {
+        "svd_procrustes": {
+          "tr_ccos": 0.01809,
+          "null_mean": -0.00107,
+          "circ_z": 3.475,
+          "circ_p": 0.0004,
+          "n_draws": 5000,
+          "p_floor": 0.0002,
+          "cross_story_wrap": false,
+          "mean_story_2way": 0.5992,
+          "mean_story_4way": 0.3382,
+          "mean_story_10way": 0.1849,
+          "pooled_within_story_segments": {
+            "n_segments": 58,
+            "acc_2way": 0.5874,
+            "acc_full_nway": 0.0517,
+            "mean_diag_ccos": 0.0404,
+            "acc_4way": 0.3269,
+            "acc_10way": 0.1475,
+            "acc_20way": 0.0893
+          }
+        },
+        "spectral_ridge": {
+          "tr_ccos": 0.11046,
+          "null_mean": -0.00166,
+          "circ_z": 11.306,
+          "circ_p": 0.0002,
+          "n_draws": 5000,
+          "p_floor": 0.0002,
+          "cross_story_wrap": false,
+          "mean_story_2way": 0.7117,
+          "mean_story_4way": 0.5069,
+          "mean_story_10way": 0.3311,
+          "pooled_within_story_segments": {
+            "n_segments": 58,
+            "acc_2way": 0.6894,
+            "acc_full_nway": 0.1034,
+            "mean_diag_ccos": 0.1514,
+            "acc_4way": 0.482,
+            "acc_10way": 0.2807,
+            "acc_20way": 0.1887
+          }
+        }
+      },
+      "per_story": {
+        "sweetaspie": {
+          "svd_procrustes": {
+            "tr_ccos": 0.03246,
+            "null_mean": -0.00324,
+            "circ_z": 2.858,
+            "circ_p": 0.008772,
+            "n_valid_shifts": 113,
+            "p_floor": 0.008772,
+            "n_segments": 13,
+            "acc_2way": 0.6346,
+            "acc_full_nway": 0.2308,
+            "mean_diag_ccos": 0.0552,
+            "acc_4way": 0.3838,
+            "acc_10way": 0.2377
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.13454,
+            "null_mean": -0.00369,
+            "circ_z": 6.894,
+            "circ_p": 0.008772,
+            "n_valid_shifts": 113,
+            "p_floor": 0.008772,
+            "n_segments": 13,
+            "acc_2way": 0.7564,
+            "acc_full_nway": 0.1538,
+            "mean_diag_ccos": 0.1554,
+            "acc_4way": 0.5058,
+            "acc_10way": 0.2354
+          }
+        },
+        "againstthewind": {
+          "svd_procrustes": {
+            "tr_ccos": 0.00658,
+            "null_mean": 0.00083,
+            "circ_z": 0.612,
+            "circ_p": 0.25,
+            "n_valid_shifts": 131,
+            "p_floor": 0.007576,
+            "n_segments": 15,
+            "acc_2way": 0.5905,
+            "acc_full_nway": 0.0667,
+            "mean_diag_ccos": 0.0413,
+            "acc_4way": 0.3357,
+            "acc_10way": 0.141
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.06393,
+            "null_mean": 0.00116,
+            "circ_z": 4.202,
+            "circ_p": 0.007576,
+            "n_valid_shifts": 131,
+            "p_floor": 0.007576,
+            "n_segments": 15,
+            "acc_2way": 0.5667,
+            "acc_full_nway": 0.2,
+            "mean_diag_ccos": 0.0759,
+            "acc_4way": 0.3877,
+            "acc_10way": 0.2423
+          }
+        },
+        "myfathershands": {
+          "svd_procrustes": {
+            "tr_ccos": 0.00801,
+            "null_mean": -0.00046,
+            "circ_z": 0.749,
+            "circ_p": 0.255639,
+            "n_valid_shifts": 132,
+            "p_floor": 0.007519,
+            "n_segments": 15,
+            "acc_2way": 0.4905,
+            "acc_full_nway": 0.1333,
+            "mean_diag_ccos": 0.0021,
+            "acc_4way": 0.2477,
+            "acc_10way": 0.1553
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.09754,
+            "null_mean": 9e-05,
+            "circ_z": 4.548,
+            "circ_p": 0.007519,
+            "n_valid_shifts": 132,
+            "p_floor": 0.007519,
+            "n_segments": 15,
+            "acc_2way": 0.719,
+            "acc_full_nway": 0.3333,
+            "mean_diag_ccos": 0.1241,
+            "acc_4way": 0.519,
+            "acc_10way": 0.366
+          }
+        },
+        "thetiniestbouquet": {
+          "svd_procrustes": {
+            "tr_ccos": 0.02696,
+            "null_mean": -0.00176,
+            "circ_z": 2.584,
+            "circ_p": 0.007463,
+            "n_valid_shifts": 133,
+            "p_floor": 0.007463,
+            "n_segments": 15,
+            "acc_2way": 0.681,
+            "acc_full_nway": 0.2,
+            "mean_diag_ccos": 0.065,
+            "acc_4way": 0.3857,
+            "acc_10way": 0.2057
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.14829,
+            "null_mean": -0.00473,
+            "circ_z": 7.242,
+            "circ_p": 0.007463,
+            "n_valid_shifts": 133,
+            "p_floor": 0.007463,
+            "n_segments": 15,
+            "acc_2way": 0.8048,
+            "acc_full_nway": 0.4667,
+            "mean_diag_ccos": 0.2507,
+            "acc_4way": 0.615,
+            "acc_10way": 0.4807
+          }
+        }
+      },
+      "elapsed_s": 8.9
+    },
+    "train_15_stories": {
+      "n_train_stories": 15,
+      "n_train_content_trs": 3202,
+      "train_duration_min": 114.3,
+      "gcv_alpha": 12115.28,
+      "gcv_interior_minimum": true,
+      "gcv_grid_range": [
+        100.0,
+        10000000.0
+      ],
+      "pooled": {
+        "svd_procrustes": {
+          "tr_ccos": 0.03553,
+          "null_mean": -0.0014,
+          "circ_z": 6.009,
+          "circ_p": 0.0002,
+          "n_draws": 5000,
+          "p_floor": 0.0002,
+          "cross_story_wrap": false,
+          "mean_story_2way": 0.6263,
+          "mean_story_4way": 0.4218,
+          "mean_story_10way": 0.2816,
+          "pooled_within_story_segments": {
+            "n_segments": 58,
+            "acc_2way": 0.5986,
+            "acc_full_nway": 0.069,
+            "mean_diag_ccos": 0.0557,
+            "acc_4way": 0.3944,
+            "acc_10way": 0.2304,
+            "acc_20way": 0.145
+          }
+        },
+        "spectral_ridge": {
+          "tr_ccos": 0.13112,
+          "null_mean": -0.0023,
+          "circ_z": 11.41,
+          "circ_p": 0.0002,
+          "n_draws": 5000,
+          "p_floor": 0.0002,
+          "cross_story_wrap": false,
+          "mean_story_2way": 0.7645,
+          "mean_story_4way": 0.5499,
+          "mean_story_10way": 0.3294,
+          "pooled_within_story_segments": {
+            "n_segments": 58,
+            "acc_2way": 0.7393,
+            "acc_full_nway": 0.1379,
+            "mean_diag_ccos": 0.1857,
+            "acc_4way": 0.498,
+            "acc_10way": 0.2934,
+            "acc_20way": 0.2082
+          }
+        }
+      },
+      "per_story": {
+        "sweetaspie": {
+          "svd_procrustes": {
+            "tr_ccos": 0.04445,
+            "null_mean": -0.00481,
+            "circ_z": 3.506,
+            "circ_p": 0.008772,
+            "n_valid_shifts": 113,
+            "p_floor": 0.008772,
+            "n_segments": 13,
+            "acc_2way": 0.7051,
+            "acc_full_nway": 0.3077,
+            "mean_diag_ccos": 0.0939,
+            "acc_4way": 0.4938,
+            "acc_10way": 0.3331
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.15531,
+            "null_mean": -0.00572,
+            "circ_z": 6.662,
+            "circ_p": 0.008772,
+            "n_valid_shifts": 113,
+            "p_floor": 0.008772,
+            "n_segments": 13,
+            "acc_2way": 0.7628,
+            "acc_full_nway": 0.3077,
+            "mean_diag_ccos": 0.1855,
+            "acc_4way": 0.5558,
+            "acc_10way": 0.3512
+          }
+        },
+        "againstthewind": {
+          "svd_procrustes": {
+            "tr_ccos": 0.02019,
+            "null_mean": -0.00122,
+            "circ_z": 2.011,
+            "circ_p": 0.022727,
+            "n_valid_shifts": 131,
+            "p_floor": 0.007576,
+            "n_segments": 15,
+            "acc_2way": 0.6143,
+            "acc_full_nway": 0.3333,
+            "mean_diag_ccos": 0.046,
+            "acc_4way": 0.4077,
+            "acc_10way": 0.3357
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.07074,
+            "null_mean": -0.00038,
+            "circ_z": 4.624,
+            "circ_p": 0.007576,
+            "n_valid_shifts": 131,
+            "p_floor": 0.007576,
+            "n_segments": 15,
+            "acc_2way": 0.7476,
+            "acc_full_nway": 0.2,
+            "mean_diag_ccos": 0.1525,
+            "acc_4way": 0.4903,
+            "acc_10way": 0.26
+          }
+        },
+        "myfathershands": {
+          "svd_procrustes": {
+            "tr_ccos": 0.02062,
+            "null_mean": 0.00046,
+            "circ_z": 1.431,
+            "circ_p": 0.082707,
+            "n_valid_shifts": 132,
+            "p_floor": 0.007519,
+            "n_segments": 15,
+            "acc_2way": 0.4714,
+            "acc_full_nway": 0.1333,
+            "mean_diag_ccos": -0.0099,
+            "acc_4way": 0.249,
+            "acc_10way": 0.1393
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.12489,
+            "null_mean": -0.00027,
+            "circ_z": 5.015,
+            "circ_p": 0.007519,
+            "n_valid_shifts": 132,
+            "p_floor": 0.007519,
+            "n_segments": 15,
+            "acc_2way": 0.7762,
+            "acc_full_nway": 0.2667,
+            "mean_diag_ccos": 0.1832,
+            "acc_4way": 0.5807,
+            "acc_10way": 0.3603
+          }
+        },
+        "thetiniestbouquet": {
+          "svd_procrustes": {
+            "tr_ccos": 0.05772,
+            "null_mean": -0.00085,
+            "circ_z": 5.332,
+            "circ_p": 0.007463,
+            "n_valid_shifts": 133,
+            "p_floor": 0.007463,
+            "n_segments": 15,
+            "acc_2way": 0.7143,
+            "acc_full_nway": 0.2,
+            "mean_diag_ccos": 0.0979,
+            "acc_4way": 0.5367,
+            "acc_10way": 0.3183
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.17588,
+            "null_mean": -0.00362,
+            "circ_z": 6.666,
+            "circ_p": 0.007463,
+            "n_valid_shifts": 133,
+            "p_floor": 0.007463,
+            "n_segments": 15,
+            "acc_2way": 0.7714,
+            "acc_full_nway": 0.2667,
+            "mean_diag_ccos": 0.2216,
+            "acc_4way": 0.5727,
+            "acc_10way": 0.346
+          }
+        }
+      },
+      "elapsed_s": 38.5
+    },
+    "train_24_stories": {
+      "n_train_stories": 24,
+      "n_train_content_trs": 5676,
+      "train_duration_min": 204.9,
+      "gcv_alpha": 12115.28,
+      "gcv_interior_minimum": true,
+      "gcv_grid_range": [
+        100.0,
+        10000000.0
+      ],
+      "pooled": {
+        "svd_procrustes": {
+          "tr_ccos": 0.04769,
+          "null_mean": -0.00159,
+          "circ_z": 8.599,
+          "circ_p": 0.0002,
+          "n_draws": 5000,
+          "p_floor": 0.0002,
+          "cross_story_wrap": false,
+          "mean_story_2way": 0.6681,
+          "mean_story_4way": 0.4332,
+          "mean_story_10way": 0.2167,
+          "pooled_within_story_segments": {
+            "n_segments": 58,
+            "acc_2way": 0.6428,
+            "acc_full_nway": 0.069,
+            "mean_diag_ccos": 0.0737,
+            "acc_4way": 0.4006,
+            "acc_10way": 0.1976,
+            "acc_20way": 0.1123
+          }
+        },
+        "spectral_ridge": {
+          "tr_ccos": 0.1462,
+          "null_mean": -0.00314,
+          "circ_z": 12.238,
+          "circ_p": 0.0002,
+          "n_draws": 5000,
+          "p_floor": 0.0002,
+          "cross_story_wrap": false,
+          "mean_story_2way": 0.7717,
+          "mean_story_4way": 0.5534,
+          "mean_story_10way": 0.3366,
+          "pooled_within_story_segments": {
+            "n_segments": 58,
+            "acc_2way": 0.7586,
+            "acc_full_nway": 0.1379,
+            "mean_diag_ccos": 0.2068,
+            "acc_4way": 0.5247,
+            "acc_10way": 0.3118,
+            "acc_20way": 0.2104
+          }
+        }
+      },
+      "per_story": {
+        "sweetaspie": {
+          "svd_procrustes": {
+            "tr_ccos": 0.06292,
+            "null_mean": -0.00302,
+            "circ_z": 5.173,
+            "circ_p": 0.008772,
+            "n_valid_shifts": 113,
+            "p_floor": 0.008772,
+            "n_segments": 13,
+            "acc_2way": 0.7436,
+            "acc_full_nway": 0.1538,
+            "mean_diag_ccos": 0.1052,
+            "acc_4way": 0.5385,
+            "acc_10way": 0.2562
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.16934,
+            "null_mean": -0.00496,
+            "circ_z": 7.907,
+            "circ_p": 0.008772,
+            "n_valid_shifts": 113,
+            "p_floor": 0.008772,
+            "n_segments": 13,
+            "acc_2way": 0.7821,
+            "acc_full_nway": 0.1538,
+            "mean_diag_ccos": 0.1953,
+            "acc_4way": 0.5215,
+            "acc_10way": 0.2008
+          }
+        },
+        "againstthewind": {
+          "svd_procrustes": {
+            "tr_ccos": 0.03918,
+            "null_mean": -0.00353,
+            "circ_z": 4.514,
+            "circ_p": 0.007576,
+            "n_valid_shifts": 131,
+            "p_floor": 0.007576,
+            "n_segments": 15,
+            "acc_2way": 0.7286,
+            "acc_full_nway": 0.1333,
+            "mean_diag_ccos": 0.0875,
+            "acc_4way": 0.4837,
+            "acc_10way": 0.227
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.08968,
+            "null_mean": -0.0037,
+            "circ_z": 6.594,
+            "circ_p": 0.007576,
+            "n_valid_shifts": 131,
+            "p_floor": 0.007576,
+            "n_segments": 15,
+            "acc_2way": 0.7429,
+            "acc_full_nway": 0.3333,
+            "mean_diag_ccos": 0.1897,
+            "acc_4way": 0.496,
+            "acc_10way": 0.356
+          }
+        },
+        "myfathershands": {
+          "svd_procrustes": {
+            "tr_ccos": 0.03359,
+            "null_mean": 0.0001,
+            "circ_z": 2.788,
+            "circ_p": 0.007519,
+            "n_valid_shifts": 132,
+            "p_floor": 0.007519,
+            "n_segments": 15,
+            "acc_2way": 0.5619,
+            "acc_full_nway": 0.0667,
+            "mean_diag_ccos": 0.0343,
+            "acc_4way": 0.3007,
+            "acc_10way": 0.1017
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.13525,
+            "null_mean": -0.0003,
+            "circ_z": 5.376,
+            "circ_p": 0.007519,
+            "n_valid_shifts": 132,
+            "p_floor": 0.007519,
+            "n_segments": 15,
+            "acc_2way": 0.7857,
+            "acc_full_nway": 0.4,
+            "mean_diag_ccos": 0.2145,
+            "acc_4way": 0.599,
+            "acc_10way": 0.442
+          }
+        },
+        "thetiniestbouquet": {
+          "svd_procrustes": {
+            "tr_ccos": 0.05685,
+            "null_mean": -0.00031,
+            "circ_z": 4.702,
+            "circ_p": 0.007463,
+            "n_valid_shifts": 133,
+            "p_floor": 0.007463,
+            "n_segments": 15,
+            "acc_2way": 0.6381,
+            "acc_full_nway": 0.2667,
+            "mean_diag_ccos": 0.0721,
+            "acc_4way": 0.41,
+            "acc_10way": 0.282
+          },
+          "spectral_ridge": {
+            "tr_ccos": 0.19276,
+            "null_mean": -0.00447,
+            "circ_z": 6.385,
+            "circ_p": 0.007463,
+            "n_valid_shifts": 133,
+            "p_floor": 0.007463,
+            "n_segments": 15,
+            "acc_2way": 0.7762,
+            "acc_full_nway": 0.2,
+            "mean_diag_ccos": 0.2261,
+            "acc_4way": 0.597,
+            "acc_10way": 0.3477
+          }
+        }
+      },
+      "elapsed_s": 88.2
+    }
+  },
+  "fullvox_8000_dual_24st": {
+    "n_selected_voxels": 8000,
+    "n_fir_features": 32000,
+    "gcv_alpha": 510896.98,
+    "gcv_interior_minimum": true,
+    "gcv_grid_range": [
+      1000.0,
+      100000000.0
+    ],
+    "pooled": {
+      "tr_ccos": 0.14879,
+      "null_mean": -0.00247,
+      "circ_z": 11.536,
+      "circ_p": 0.0002,
+      "n_draws": 5000,
+      "p_floor": 0.0002,
+      "cross_story_wrap": false,
+      "mean_story_2way": 0.7736,
+      "mean_story_4way": 0.57,
+      "mean_story_10way": 0.3615,
+      "pooled_within_story_segments": {
+        "n_segments": 58,
+        "acc_2way": 0.7402,
+        "acc_full_nway": 0.1379,
+        "mean_diag_ccos": 0.2006,
+        "acc_4way": 0.4942,
+        "acc_10way": 0.2812,
+        "acc_20way": 0.1984
+      }
+    },
+    "per_story": {
+      "sweetaspie": {
+        "tr_ccos": 0.16862,
+        "null_mean": -0.00452,
+        "circ_z": 7.066,
+        "circ_p": 0.008772,
+        "n_valid_shifts": 113,
+        "p_floor": 0.008772,
+        "n_segments": 13,
+        "acc_2way": 0.7756,
+        "acc_full_nway": 0.2308,
+        "mean_diag_ccos": 0.1737,
+        "acc_4way": 0.57,
+        "acc_10way": 0.295
+      },
+      "againstthewind": {
+        "tr_ccos": 0.09765,
+        "null_mean": -0.00248,
+        "circ_z": 6.42,
+        "circ_p": 0.007576,
+        "n_valid_shifts": 131,
+        "p_floor": 0.007576,
+        "n_segments": 15,
+        "acc_2way": 0.8095,
+        "acc_full_nway": 0.3333,
+        "mean_diag_ccos": 0.2142,
+        "acc_4way": 0.6013,
+        "acc_10way": 0.4107
+      },
+      "myfathershands": {
+        "tr_ccos": 0.13741,
+        "null_mean": 0.00149,
+        "circ_z": 4.802,
+        "circ_p": 0.007519,
+        "n_valid_shifts": 132,
+        "p_floor": 0.007519,
+        "n_segments": 15,
+        "acc_2way": 0.7571,
+        "acc_full_nway": 0.3333,
+        "mean_diag_ccos": 0.1844,
+        "acc_4way": 0.548,
+        "acc_10way": 0.3553
+      },
+      "thetiniestbouquet": {
+        "tr_ccos": 0.19333,
+        "null_mean": -0.00542,
+        "circ_z": 6.206,
+        "circ_p": 0.007463,
+        "n_valid_shifts": 133,
+        "p_floor": 0.007463,
+        "n_segments": 15,
+        "acc_2way": 0.7524,
+        "acc_full_nway": 0.3333,
+        "mean_diag_ccos": 0.2265,
+        "acc_4way": 0.5607,
+        "acc_10way": 0.385
+      }
+    },
+    "elapsed_s": 75.1
+  },
+  "goldilocks_readout_audit": {
+    "whitener_fit": "strictly train_24_stories Y_tr_24_cat (max_kappa=6.0, ridge_frac=0.05)",
+    "lexicon_size": 8016,
+    "hubness_mean_centered": {
+      "n_segments": 58,
+      "unique_top1": 44,
+      "unique_top6": 199,
+      "top1_entropy_nats": 3.656,
+      "most_frequent_top1": {
+        "word": "didn",
+        "count": 5
+      }
+    },
+    "hubness_goldilocks": {
+      "n_segments": 58,
+      "unique_top1": 55,
+      "unique_top6": 311,
+      "top1_entropy_nats": 3.989,
+      "most_frequent_top1": {
+        "word": "thin",
+        "count": 2
+      }
+    },
+    "systematic_segment_samples_seg1_seg5": [
+      {
+        "story": "sweetaspie",
+        "seg_idx": 1,
+        "pred_norm_centered": 0.04531,
+        "spoken_words_sample": [
+          "asking",
+          "get",
+          "you",
+          "wedding",
+          "present",
+          "you",
+          "register",
+          "stores",
+          "combining",
+          "two"
+        ],
+        "mean_centered_top6": [
+          "didn",
+          "knew",
+          "tell",
+          "anybody",
+          "doesn",
+          "else"
+        ],
+        "goldilocks_top6": [
+          "recipes",
+          "advice",
+          "actions",
+          "help",
+          "prepared",
+          "mistakes"
+        ]
+      },
+      {
+        "story": "sweetaspie",
+        "seg_idx": 5,
+        "pred_norm_centered": 0.0712,
+        "spoken_words_sample": [
+          "you",
+          "tell",
+          "him",
+          "cut",
+          "hair",
+          "shave",
+          "beard",
+          "why",
+          "course",
+          "you"
+        ],
+        "mean_centered_top6": [
+          "didn",
+          "myself",
+          "feel",
+          "else",
+          "remember",
+          "wasn"
+        ],
+        "goldilocks_top6": [
+          "constitutional",
+          "strict",
+          "moral",
+          "passed",
+          "toward",
+          "violation"
+        ]
+      },
+      {
+        "story": "againstthewind",
+        "seg_idx": 1,
+        "pred_norm_centered": 0.0368,
+        "spoken_words_sample": [
+          "looking",
+          "each",
+          "tape",
+          "deck",
+          "turned",
+          "singing",
+          "baby",
+          "baby",
+          "wild",
+          "world"
+        ],
+        "mean_centered_top6": [
+          "tears",
+          "lips",
+          "crying",
+          "throat",
+          "chest",
+          "smile"
+        ],
+        "goldilocks_top6": [
+          "chest",
+          "hair",
+          "throat",
+          "tears",
+          "neck",
+          "shoulder"
+        ]
+      },
+      {
+        "story": "againstthewind",
+        "seg_idx": 5,
+        "pred_norm_centered": 0.06358,
+        "spoken_words_sample": [
+          "turn",
+          "turn",
+          "best",
+          "part",
+          "ate",
+          "cereal",
+          "whenever",
+          "hell",
+          "wanted",
+          "you"
+        ],
+        "mean_centered_top6": [
+          "else",
+          "myself",
+          "didn",
+          "anybody",
+          "everybody",
+          "maybe"
+        ],
+        "goldilocks_top6": [
+          "valued",
+          "else",
+          "worth",
+          "monetary",
+          "profits",
+          "debt"
+        ]
+      },
+      {
+        "story": "myfathershands",
+        "seg_idx": 1,
+        "pred_norm_centered": 0.03318,
+        "spoken_words_sample": [
+          "drawing",
+          "saw",
+          "fingers",
+          "wet",
+          "clay",
+          "grace",
+          "fingers",
+          "hands",
+          "remember",
+          "fascinated"
+        ],
+        "mean_centered_top6": [
+          "narrative",
+          "concepts",
+          "facts",
+          "abstract",
+          "detail",
+          "symbols"
+        ],
+        "goldilocks_top6": [
+          "errors",
+          "designs",
+          "arguments",
+          "iconic",
+          "comic",
+          "coin"
+        ]
+      },
+      {
+        "story": "myfathershands",
+        "seg_idx": 5,
+        "pred_norm_centered": 0.04683,
+        "spoken_words_sample": [
+          "eighty",
+          "two",
+          "diagnosed",
+          "scared",
+          "called",
+          "you",
+          "got",
+          "online",
+          "looked",
+          "learn"
+        ],
+        "mean_centered_top6": [
+          "outside",
+          "school",
+          "entrance",
+          "floor",
+          "onto",
+          "inside"
+        ],
+        "goldilocks_top6": [
+          "campus",
+          "school",
+          "programs",
+          "entrance",
+          "student",
+          "arts"
+        ]
+      },
+      {
+        "story": "thetiniestbouquet",
+        "seg_idx": 1,
+        "pred_norm_centered": 0.09353,
+        "spoken_words_sample": [
+          "night",
+          "when",
+          "five",
+          "six",
+          "having",
+          "dinner",
+          "gay",
+          "music",
+          "house",
+          "down"
+        ],
+        "mean_centered_top6": [
+          "floor",
+          "doors",
+          "entrance",
+          "onto",
+          "door",
+          "rooms"
+        ],
+        "goldilocks_top6": [
+          "doors",
+          "rooms",
+          "entrance",
+          "lobby",
+          "floor",
+          "dining"
+        ]
+      },
+      {
+        "story": "thetiniestbouquet",
+        "seg_idx": 5,
+        "pred_norm_centered": 0.06518,
+        "spoken_words_sample": [
+          "dirty",
+          "oil",
+          "all",
+          "flowers",
+          "says",
+          "absolutely",
+          "til",
+          "sixteen",
+          "okay",
+          "crushed"
+        ],
+        "mean_centered_top6": [
+          "anybody",
+          "nobody",
+          "else",
+          "knows",
+          "everybody",
+          "sorry"
+        ],
+        "goldilocks_top6": [
+          "pregnant",
+          "loves",
+          "pregnancy",
+          "knows",
+          "normal",
+          "drug"
+        ]
+      }
+    ]
+  },
+  "elapsed_s": 280.2
+}

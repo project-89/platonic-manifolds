@@ -1,0 +1,529 @@
+{
+  "timestamp": "2026-12-04 11:13:25",
+  "shared_fs_hz": 128.0,
+  "evaluation_invariants": {
+    "h2a_cv": "strict_5fold_cross_subject_unseen_humans",
+    "h2b_transfer": "zero_muse_training_data_for_zero_shot_20_physionet_humans_only",
+    "h2c_cv": "strict_4fold_run_grouped_unseen_audiobook_chapters_plus_within_run_circular_shift"
+  },
+  "physionet_subjects": 20,
+  "muse4_channel_names": [
+    "T9..",
+    "Af7.",
+    "Af8.",
+    "T10."
+  ],
+  "h2a_64ch_to_muse4_degradation": {
+    "64ch": {
+      "n_channels": 64,
+      "eo_vs_ec_cross_subject": {
+        "band5_raw": {
+          "n_windows": 1200,
+          "acc": 0.805,
+          "roc_auc": 0.8906,
+          "dim": 6560
+        },
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.9508,
+          "roc_auc": 0.9904,
+          "dim": 6560
+        },
+        "bucket_free_raw": {
+          "n_windows": 1200,
+          "acc": 0.81,
+          "roc_auc": 0.8894,
+          "dim": 2912
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.9575,
+          "roc_auc": 0.9911,
+          "dim": 2912
+        }
+      },
+      "rest_vs_motor_imagery_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.7067,
+          "roc_auc": 0.7718,
+          "dim": 6560
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.6975,
+          "roc_auc": 0.7698,
+          "dim": 2912
+        }
+      },
+      "imagined_fists_vs_feet_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.68,
+          "roc_auc": 0.7461,
+          "dim": 6560
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.6233,
+          "roc_auc": 0.688,
+          "dim": 2912
+        }
+      },
+      "elapsed_s": 43.19
+    },
+    "32ch": {
+      "n_channels": 32,
+      "eo_vs_ec_cross_subject": {
+        "band5_raw": {
+          "n_windows": 1200,
+          "acc": 0.81,
+          "roc_auc": 0.8959,
+          "dim": 1744
+        },
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.9567,
+          "roc_auc": 0.9925,
+          "dim": 1744
+        },
+        "bucket_free_raw": {
+          "n_windows": 1200,
+          "acc": 0.8383,
+          "roc_auc": 0.9019,
+          "dim": 944
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.9567,
+          "roc_auc": 0.9907,
+          "dim": 944
+        }
+      },
+      "rest_vs_motor_imagery_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.6958,
+          "roc_auc": 0.7723,
+          "dim": 1744
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.68,
+          "roc_auc": 0.7529,
+          "dim": 944
+        }
+      },
+      "imagined_fists_vs_feet_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.67,
+          "roc_auc": 0.7166,
+          "dim": 1744
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.6583,
+          "roc_auc": 0.7134,
+          "dim": 944
+        }
+      },
+      "elapsed_s": 21.33
+    },
+    "16ch": {
+      "n_channels": 16,
+      "eo_vs_ec_cross_subject": {
+        "band5_raw": {
+          "n_windows": 1200,
+          "acc": 0.7833,
+          "roc_auc": 0.8716,
+          "dim": 760
+        },
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.9608,
+          "roc_auc": 0.9934,
+          "dim": 760
+        },
+        "bucket_free_raw": {
+          "n_windows": 1200,
+          "acc": 0.7675,
+          "roc_auc": 0.8413,
+          "dim": 344
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.9342,
+          "roc_auc": 0.9834,
+          "dim": 344
+        }
+      },
+      "rest_vs_motor_imagery_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.7075,
+          "roc_auc": 0.7741,
+          "dim": 760
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.6875,
+          "roc_auc": 0.7536,
+          "dim": 344
+        }
+      },
+      "imagined_fists_vs_feet_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.64,
+          "roc_auc": 0.7042,
+          "dim": 760
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.6717,
+          "roc_auc": 0.7061,
+          "dim": 344
+        }
+      },
+      "elapsed_s": 10.02
+    },
+    "8ch": {
+      "n_channels": 8,
+      "eo_vs_ec_cross_subject": {
+        "band5_raw": {
+          "n_windows": 1200,
+          "acc": 0.795,
+          "roc_auc": 0.8886,
+          "dim": 220
+        },
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.96,
+          "roc_auc": 0.9928,
+          "dim": 220
+        },
+        "bucket_free_raw": {
+          "n_windows": 1200,
+          "acc": 0.7875,
+          "roc_auc": 0.8762,
+          "dim": 600
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.9458,
+          "roc_auc": 0.9873,
+          "dim": 600
+        }
+      },
+      "rest_vs_motor_imagery_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.7117,
+          "roc_auc": 0.7755,
+          "dim": 220
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.6942,
+          "roc_auc": 0.7731,
+          "dim": 600
+        }
+      },
+      "imagined_fists_vs_feet_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.5817,
+          "roc_auc": 0.6394,
+          "dim": 220
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.5767,
+          "roc_auc": 0.6173,
+          "dim": 600
+        }
+      },
+      "elapsed_s": 5.99
+    },
+    "muse_4ch": {
+      "n_channels": 4,
+      "eo_vs_ec_cross_subject": {
+        "band5_raw": {
+          "n_windows": 1200,
+          "acc": 0.78,
+          "roc_auc": 0.8738,
+          "dim": 70
+        },
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.925,
+          "roc_auc": 0.9771,
+          "dim": 70
+        },
+        "bucket_free_raw": {
+          "n_windows": 1200,
+          "acc": 0.7525,
+          "roc_auc": 0.831,
+          "dim": 172
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.9217,
+          "roc_auc": 0.9769,
+          "dim": 172
+        },
+        "band5_pt_plus_prior_subspace": {
+          "n_windows": 1200,
+          "acc": 0.9342,
+          "roc_auc": 0.981,
+          "dim": 70
+        }
+      },
+      "rest_vs_motor_imagery_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.6933,
+          "roc_auc": 0.7596,
+          "dim": 70
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 1200,
+          "acc": 0.6975,
+          "roc_auc": 0.7647,
+          "dim": 172
+        },
+        "band5_pt_plus_prior_subspace": {
+          "n_windows": 1200,
+          "acc": 0.6917,
+          "roc_auc": 0.7587,
+          "dim": 70
+        }
+      },
+      "imagined_fists_vs_feet_cross_subject": {
+        "band5_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.5783,
+          "roc_auc": 0.5974,
+          "dim": 70
+        },
+        "bucket_free_parallel_transport": {
+          "n_windows": 600,
+          "acc": 0.5483,
+          "roc_auc": 0.5776,
+          "dim": 172
+        }
+      },
+      "elapsed_s": 3.04
+    }
+  },
+  "h2b_live_transfer_20humans_to_your_muse2": {
+    "eo_vs_ec_band5": {
+      "n_muse_windows": 60,
+      "zero_shot_raw": {
+        "acc": 0.5,
+        "roc_auc": 0.7278,
+        "binom_p": 0.551289
+      },
+      "zero_shot_parallel_transport": {
+        "acc": 0.7,
+        "roc_auc": 0.7278,
+        "binom_p": 0.001335
+      },
+      "few_shot_muse_calibration": {
+        "k_2_per_class": {
+          "muse_only_acc": 0.7393,
+          "generalized_prior_assisted_acc": 0.7271,
+          "prior_gain": -0.0121
+        },
+        "k_5_per_class": {
+          "muse_only_acc": 0.81,
+          "generalized_prior_assisted_acc": 0.795,
+          "prior_gain": -0.015
+        },
+        "k_10_per_class": {
+          "muse_only_acc": 0.838,
+          "generalized_prior_assisted_acc": 0.8388,
+          "prior_gain": 0.0008
+        }
+      }
+    },
+    "eo_vs_ec_bucket_free": {
+      "n_muse_windows": 60,
+      "zero_shot_raw": {
+        "acc": 0.5,
+        "roc_auc": 0.8056,
+        "binom_p": 0.551289
+      },
+      "zero_shot_parallel_transport": {
+        "acc": 0.7167,
+        "roc_auc": 0.8056,
+        "binom_p": 0.000533
+      },
+      "few_shot_muse_calibration": {
+        "k_2_per_class": {
+          "muse_only_acc": 0.7405,
+          "generalized_prior_assisted_acc": 0.733,
+          "prior_gain": -0.0075
+        },
+        "k_5_per_class": {
+          "muse_only_acc": 0.8006,
+          "generalized_prior_assisted_acc": 0.7848,
+          "prior_gain": -0.0158
+        },
+        "k_10_per_class": {
+          "muse_only_acc": 0.8288,
+          "generalized_prior_assisted_acc": 0.8083,
+          "prior_gain": -0.0205
+        }
+      }
+    },
+    "canonical_80_4word_prior_denoise_check": {
+      "band5": {
+        "canonical_80_40to40_raw_acc": 0.2,
+        "canonical_80_40to40_20human_prior_denoised_acc": 0.3,
+        "chance": 0.25
+      },
+      "bucket_free": {
+        "canonical_80_40to40_raw_acc": 0.225,
+        "canonical_80_40to40_20human_prior_denoised_acc": 0.225,
+        "chance": 0.25
+      }
+    }
+  },
+  "dataset": "OpenNeuro ds004408 (Broderick/Di Liberto/Lalor, 128ch BioSemi ActiveTwo, The Old Man and the Sea)",
+  "sub1_runs": 12,
+  "sub2_prior_runs": 6,
+  "muse4_biosemi_channels": [
+    "D24 (TP7/TP9)",
+    "C30 (AF7)",
+    "C8 (AF8)",
+    "B14 (TP8/TP10)"
+  ],
+  "h2c_128ch_to_muse4_speech_and_semantics": {
+    "128ch": {
+      "n_channels": 128,
+      "raw": {
+        "speech_phoneme_rate_tracking": {
+          "pearson_r": 0.08889,
+          "circ_z": 5.988,
+          "circ_p": 0.001,
+          "n_bins": 8616
+        },
+        "semantic_cc50k_trajectory": {
+          "content_bin_ccos": 0.01056,
+          "circ_z": -0.664,
+          "circ_p": 0.75325,
+          "seg_2way_acc": 0.5554,
+          "n_segments": 169
+        }
+      }
+    },
+    "64ch": {
+      "n_channels": 64,
+      "raw": {
+        "speech_phoneme_rate_tracking": {
+          "pearson_r": 0.08258,
+          "circ_z": 5.746,
+          "circ_p": 0.001,
+          "n_bins": 8616
+        },
+        "semantic_cc50k_trajectory": {
+          "content_bin_ccos": 0.01133,
+          "circ_z": -0.694,
+          "circ_p": 0.75025,
+          "seg_2way_acc": 0.5581,
+          "n_segments": 169
+        }
+      }
+    },
+    "32ch": {
+      "n_channels": 32,
+      "raw": {
+        "speech_phoneme_rate_tracking": {
+          "pearson_r": 0.06561,
+          "circ_z": 5.345,
+          "circ_p": 0.001,
+          "n_bins": 8616
+        },
+        "semantic_cc50k_trajectory": {
+          "content_bin_ccos": 0.00966,
+          "circ_z": -0.912,
+          "circ_p": 0.82418,
+          "seg_2way_acc": 0.5476,
+          "n_segments": 169
+        }
+      }
+    },
+    "16ch": {
+      "n_channels": 16,
+      "raw": {
+        "speech_phoneme_rate_tracking": {
+          "pearson_r": 0.06309,
+          "circ_z": 4.844,
+          "circ_p": 0.001,
+          "n_bins": 8616
+        },
+        "semantic_cc50k_trajectory": {
+          "content_bin_ccos": 0.00988,
+          "circ_z": -1.03,
+          "circ_p": 0.84815,
+          "seg_2way_acc": 0.5503,
+          "n_segments": 169
+        }
+      }
+    },
+    "8ch": {
+      "n_channels": 8,
+      "raw": {
+        "speech_phoneme_rate_tracking": {
+          "pearson_r": 0.03757,
+          "circ_z": 2.885,
+          "circ_p": 0.001,
+          "n_bins": 8616
+        },
+        "semantic_cc50k_trajectory": {
+          "content_bin_ccos": 0.00895,
+          "circ_z": -1.31,
+          "circ_p": 0.90509,
+          "seg_2way_acc": 0.5615,
+          "n_segments": 169
+        }
+      }
+    },
+    "muse_4ch": {
+      "n_channels": 4,
+      "raw": {
+        "speech_phoneme_rate_tracking": {
+          "pearson_r": 0.04577,
+          "circ_z": 3.277,
+          "circ_p": 0.001,
+          "n_bins": 8616
+        },
+        "semantic_cc50k_trajectory": {
+          "content_bin_ccos": 0.01104,
+          "circ_z": -1.079,
+          "circ_p": 0.86314,
+          "seg_2way_acc": 0.5453,
+          "n_segments": 169
+        }
+      },
+      "cross_subject_prior_denoised": {
+        "speech_phoneme_rate_tracking": {
+          "pearson_r": 0.03416,
+          "circ_z": 2.585,
+          "circ_p": 0.004,
+          "n_bins": 8616
+        },
+        "semantic_cc50k_trajectory": {
+          "content_bin_ccos": 0.01193,
+          "circ_z": -0.786,
+          "circ_p": 0.78022,
+          "seg_2way_acc": 0.5467,
+          "n_segments": 169
+        }
+      }
+    }
+  },
+  "elapsed_s": 123.58
+}

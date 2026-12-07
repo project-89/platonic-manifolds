@@ -1,0 +1,395 @@
+{
+  "timestamp": "2026-12-04 00:01:45",
+  "n_t15_trials": 50,
+  "models": {
+    "Qwen3_4B": {
+      "model_id": "mlx-community/Qwen3-4B-4bit",
+      "fixed_layer": 12,
+      "g2_a_patch_only_goldilocks": {
+        "lam_0.25": {
+          "norm_scale": 0.25,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.34,
+          "direct_qa4_margin": 0.979,
+          "readout_exact_acc": 0.02,
+          "readout_token_f1": 0.1801,
+          "verb_l0_qa4_acc": 0.26,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 11,
+            "verb_only": 7,
+            "mcnemar_p": 0.480682
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.8158,
+            "mean_delta_write": 0.946,
+            "mean_thm3f_write_upper_bound": 6.5261,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 0.3661,
+            "mean_thm3f_keep_upper_bound": 18.5909,
+            "keep_bound_100pct_satisfied": true
+          }
+        },
+        "lam_0.5": {
+          "norm_scale": 0.5,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.7,
+          "direct_qa4_margin": 3.0683,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.94,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 1,
+            "verb_only": 13,
+            "mcnemar_p": 0.001831
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.5642,
+            "mean_delta_write": 0.7056,
+            "mean_thm3f_write_upper_bound": 2.2567,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 0.6961,
+            "mean_thm3f_keep_upper_bound": 38.597,
+            "keep_bound_100pct_satisfied": true
+          }
+        },
+        "lam_1.0": {
+          "norm_scale": 1.0,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.84,
+          "direct_qa4_margin": 5.02,
+          "readout_exact_acc": 1.0,
+          "readout_token_f1": 1.0,
+          "verb_l0_qa4_acc": 0.94,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 0,
+            "verb_only": 5,
+            "mcnemar_p": 0.0625
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.4815,
+            "mean_delta_write": 0.4294,
+            "mean_thm3f_write_upper_bound": 0.9629,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 1.0931,
+            "mean_thm3f_keep_upper_bound": 71.0631,
+            "keep_bound_100pct_satisfied": true
+          }
+        },
+        "lam_2.0": {
+          "norm_scale": 2.0,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.82,
+          "direct_qa4_margin": 4.596,
+          "readout_exact_acc": 0.98,
+          "readout_token_f1": 0.996,
+          "verb_l0_qa4_acc": 0.94,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 0,
+            "verb_only": 6,
+            "mcnemar_p": 0.03125
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.4737,
+            "mean_delta_write": 0.2314,
+            "mean_thm3f_write_upper_bound": 0.4737,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 1.3241,
+            "mean_thm3f_keep_upper_bound": 173.6042,
+            "keep_bound_100pct_satisfied": true
+          }
+        },
+        "lam_4.0": {
+          "norm_scale": 4.0,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.68,
+          "direct_qa4_margin": 3.223,
+          "readout_exact_acc": 0.82,
+          "readout_token_f1": 0.8879,
+          "verb_l0_qa4_acc": 0.9,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 2,
+            "verb_only": 13,
+            "mcnemar_p": 0.007385
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.4802,
+            "mean_delta_write": 0.1192,
+            "mean_thm3f_write_upper_bound": 0.2401,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 1.4374,
+            "mean_thm3f_keep_upper_bound": 286.1801,
+            "keep_bound_100pct_satisfied": true
+          }
+        }
+      },
+      "g2_c_kunz_f3c_qwen_qa2_order_swap_debiased": {
+        "primary_arm": "PRIMARY_causal_online_val_locked",
+        "primary_debiased": {
+          "n": 100,
+          "order1_TF_acc": 0.98,
+          "order2_FT_acc": 0.23,
+          "raw_A_choice_rate_across_both_orders": 0.875,
+          "order_swap_debiased_qa2_hits": 67,
+          "order_swap_debiased_qa2_acc": 0.67,
+          "order_swap_debiased_binom_p": 0.0004368599184561862
+        },
+        "oracle_debiased": {
+          "n": 100,
+          "order1_TF_acc": 1.0,
+          "order2_FT_acc": 0.8,
+          "raw_A_choice_rate_across_both_orders": 0.6,
+          "order_swap_debiased_qa2_hits": 100,
+          "order_swap_debiased_qa2_acc": 1.0,
+          "order_swap_debiased_binom_p": 7.888609052210118e-31
+        },
+        "zero_llm_cc50k_qa2_reference": 0.7
+      },
+      "elapsed_s": 328.5
+    },
+    "Llama31_8B": {
+      "model_id": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+      "fixed_layer": 8,
+      "g2_a_patch_only_goldilocks": {
+        "lam_0.25": {
+          "norm_scale": 0.25,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.34,
+          "direct_qa4_margin": 0.3332,
+          "readout_exact_acc": 0.24,
+          "readout_token_f1": 0.3023,
+          "verb_l0_qa4_acc": 0.46,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 8,
+            "verb_only": 14,
+            "mcnemar_p": 0.286279
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.8734,
+            "mean_delta_write": 0.9882,
+            "mean_thm3f_write_upper_bound": 6.9871,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 0.3381,
+            "mean_thm3f_keep_upper_bound": 14.2365,
+            "keep_bound_100pct_satisfied": true
+          }
+        },
+        "lam_0.5": {
+          "norm_scale": 0.5,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.58,
+          "direct_qa4_margin": 0.6113,
+          "readout_exact_acc": 0.5,
+          "readout_token_f1": 0.5639,
+          "verb_l0_qa4_acc": 0.64,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 8,
+            "verb_only": 11,
+            "mcnemar_p": 0.647606
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.6454,
+            "mean_delta_write": 0.7849,
+            "mean_thm3f_write_upper_bound": 2.5818,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 0.6458,
+            "mean_thm3f_keep_upper_bound": 28.919,
+            "keep_bound_100pct_satisfied": true
+          }
+        },
+        "lam_1.0": {
+          "norm_scale": 1.0,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.78,
+          "direct_qa4_margin": 0.9121,
+          "readout_exact_acc": 0.86,
+          "readout_token_f1": 0.884,
+          "verb_l0_qa4_acc": 0.74,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 8,
+            "verb_only": 6,
+            "mcnemar_p": 0.790527
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.5454,
+            "mean_delta_write": 0.5072,
+            "mean_thm3f_write_upper_bound": 1.0908,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 1.0861,
+            "mean_thm3f_keep_upper_bound": 58.4352,
+            "keep_bound_100pct_satisfied": true
+          }
+        },
+        "lam_2.0": {
+          "norm_scale": 2.0,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.72,
+          "direct_qa4_margin": 0.9044,
+          "readout_exact_acc": 0.88,
+          "readout_token_f1": 0.8867,
+          "verb_l0_qa4_acc": 0.78,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 6,
+            "verb_only": 9,
+            "mcnemar_p": 0.607239
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.5452,
+            "mean_delta_write": 0.2743,
+            "mean_thm3f_write_upper_bound": 0.5452,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 1.3697,
+            "mean_thm3f_keep_upper_bound": 117.3375,
+            "keep_bound_100pct_satisfied": true
+          }
+        },
+        "lam_4.0": {
+          "norm_scale": 4.0,
+          "scale_scope": "patch_only",
+          "direct_qa4_acc": 0.6,
+          "direct_qa4_margin": 0.6252,
+          "readout_exact_acc": 0.74,
+          "readout_token_f1": 0.7763,
+          "verb_l0_qa4_acc": 0.7,
+          "mcnemar_verb_vs_direct": {
+            "direct_only": 7,
+            "verb_only": 12,
+            "mcnemar_p": 0.359283
+          },
+          "thm3f_block_geometry_n10": {
+            "mean_w_over_h_ratio": 0.5616,
+            "mean_delta_write": 0.1391,
+            "mean_thm3f_write_upper_bound": 0.2808,
+            "write_bound_100pct_satisfied": true,
+            "mean_delta_keep": 1.4993,
+            "mean_thm3f_keep_upper_bound": 234.7717,
+            "keep_bound_100pct_satisfied": true
+          }
+        }
+      },
+      "g2_b_llama_bos_sink_fixed": {
+        "L16": {
+          "RAW_NO_BOS": {
+            "direct_qa4_acc": 0.28,
+            "readout_exact_acc": 0.08,
+            "readout_token_f1": 0.2137,
+            "verb_l0_qa4_acc": 0.36,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 8,
+              "verb_only": 12,
+              "mcnemar_p": 0.503445
+            },
+            "samples_first4": [
+              {
+                "true": "They are coming outside.",
+                "decoded": "I am going to the store."
+              },
+              {
+                "true": "Are you tired?",
+                "decoded": "I am tired."
+              },
+              {
+                "true": "It is right here.",
+                "decoded": "I am not sure."
+              },
+              {
+                "true": "I am not okay.",
+                "decoded": "I am not okay."
+              }
+            ]
+          },
+          "BOS_SINK_PRESERVED_FIXED": {
+            "direct_qa4_acc": 0.28,
+            "readout_exact_acc": 0.04,
+            "readout_token_f1": 0.1372,
+            "verb_l0_qa4_acc": 0.28,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 8,
+              "verb_only": 8,
+              "mcnemar_p": 1.0
+            },
+            "samples_first4": [
+              {
+                "true": "They are coming outside.",
+                "decoded": "I am not a number, I am a free man."
+              },
+              {
+                "true": "Are you tired?",
+                "decoded": "I am tired of being tired."
+              },
+              {
+                "true": "It is right here.",
+                "decoded": "I am not a number, I am a free man."
+              },
+              {
+                "true": "I am not okay.",
+                "decoded": "I am not okay."
+              }
+            ]
+          }
+        },
+        "L24": {
+          "RAW_NO_BOS": {
+            "direct_qa4_acc": 0.3,
+            "readout_exact_acc": 0.0,
+            "readout_token_f1": 0.1399,
+            "verb_l0_qa4_acc": 0.22,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 9,
+              "verb_only": 5,
+              "mcnemar_p": 0.42395
+            },
+            "samples_first4": [
+              {
+                "true": "They are coming outside.",
+                "decoded": "I am a silent person."
+              },
+              {
+                "true": "Are you tired?",
+                "decoded": "I am a person who is tired of being tired."
+              },
+              {
+                "true": "It is right here.",
+                "decoded": "I am a silent person."
+              },
+              {
+                "true": "I am not okay.",
+                "decoded": "I am a silent person."
+              }
+            ]
+          },
+          "BOS_SINK_PRESERVED_FIXED": {
+            "direct_qa4_acc": 0.26,
+            "readout_exact_acc": 0.0,
+            "readout_token_f1": 0.0741,
+            "verb_l0_qa4_acc": 0.26,
+            "mcnemar_verb_vs_direct": {
+              "direct_only": 5,
+              "verb_only": 5,
+              "mcnemar_p": 1.0
+            },
+            "samples_first4": [
+              {
+                "true": "They are coming outside.",
+                "decoded": "I'm not sure what to say."
+              },
+              {
+                "true": "Are you tired?",
+                "decoded": "I'm not sure what to say."
+              },
+              {
+                "true": "It is right here.",
+                "decoded": "I am not a number, I am a free man."
+              },
+              {
+                "true": "I am not okay.",
+                "decoded": "I am not a number, I am a free man."
+              }
+            ]
+          }
+        }
+      },
+      "elapsed_s": 502.1
+    }
+  },
+  "total_elapsed_s": 830.7
+}

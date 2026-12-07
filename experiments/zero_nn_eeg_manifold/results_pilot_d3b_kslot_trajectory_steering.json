@@ -1,0 +1,425 @@
+{
+  "timestamp": "2026-12-03 14:42:59",
+  "model": "mlx-community/Qwen3-4B-4bit",
+  "substrate_1_live_muse_17pages": {
+    "n_paragraphs": 17,
+    "channels": "clean(AF7+AF8)",
+    "by_layer": {
+      "L6": {
+        "K1_pooled": {
+          "direct_qa4_hits": 5,
+          "direct_qa4_acc": 0.29411764705882354,
+          "direct_qa4_p": 0.4261,
+          "direct_margin": 0.2619,
+          "verbalized_qa4_hits": 5,
+          "verbalized_qa4_acc": 0.29411764705882354,
+          "verbalized_qa4_p": 0.4261
+        },
+        "K6_trajectory": {
+          "direct_qa4_hits": 5,
+          "direct_qa4_acc": 0.29411764705882354,
+          "direct_qa4_p": 0.4261,
+          "direct_margin": 0.3883,
+          "verbalized_qa4_hits": 4,
+          "verbalized_qa4_acc": 0.23529411764705882,
+          "verbalized_qa4_p": 0.647
+        },
+        "K6_shuffled_null": {
+          "direct_qa4_hits": 3,
+          "direct_qa4_acc": 0.17647058823529413,
+          "direct_qa4_p": 0.8363,
+          "direct_margin": 0.2099,
+          "verbalized_qa4_hits": 5,
+          "verbalized_qa4_acc": 0.29411764705882354,
+          "verbalized_qa4_p": 0.4261
+        },
+        "ORACLE_cc50k": {
+          "direct_qa4_hits": 5,
+          "direct_qa4_acc": 0.29411764705882354,
+          "direct_qa4_p": 0.4261,
+          "direct_margin": 0.108,
+          "verbalized_qa4_hits": 5,
+          "verbalized_qa4_acc": 0.29411764705882354,
+          "verbalized_qa4_p": 0.4261
+        }
+      },
+      "L12": {
+        "K1_pooled": {
+          "direct_qa4_hits": 6,
+          "direct_qa4_acc": 0.35294117647058826,
+          "direct_qa4_p": 0.2347,
+          "direct_margin": 0.3126,
+          "verbalized_qa4_hits": 5,
+          "verbalized_qa4_acc": 0.29411764705882354,
+          "verbalized_qa4_p": 0.4261
+        },
+        "K6_trajectory": {
+          "direct_qa4_hits": 7,
+          "direct_qa4_acc": 0.4117647058823529,
+          "direct_qa4_p": 0.1071,
+          "direct_margin": 0.2992,
+          "verbalized_qa4_hits": 5,
+          "verbalized_qa4_acc": 0.29411764705882354,
+          "verbalized_qa4_p": 0.4261
+        },
+        "K6_shuffled_null": {
+          "direct_qa4_hits": 5,
+          "direct_qa4_acc": 0.29411764705882354,
+          "direct_qa4_p": 0.4261,
+          "direct_margin": 0.353,
+          "verbalized_qa4_hits": 5,
+          "verbalized_qa4_acc": 0.29411764705882354,
+          "verbalized_qa4_p": 0.4261
+        },
+        "ORACLE_cc50k": {
+          "direct_qa4_hits": 4,
+          "direct_qa4_acc": 0.23529411764705882,
+          "direct_qa4_p": 0.647,
+          "direct_margin": 0.2284,
+          "verbalized_qa4_hits": 5,
+          "verbalized_qa4_acc": 0.29411764705882354,
+          "verbalized_qa4_p": 0.4261
+        }
+      }
+    }
+  },
+  "substrate_2_32ch_reading_eeg": {
+    "n_spans": 80,
+    "layer": 6,
+    "arms": {
+      "ORACLE_K6": {
+        "qa4_hits": 22,
+        "qa4_acc": 0.275,
+        "binom_p": 0.3426,
+        "mean_margin": 0.2123
+      },
+      "K1_pooled": {
+        "qa4_hits": 19,
+        "qa4_acc": 0.2375,
+        "binom_p": 0.6437,
+        "mean_margin": -0.0474
+      },
+      "K6_trajectory": {
+        "qa4_hits": 20,
+        "qa4_acc": 0.25,
+        "binom_p": 0.5428,
+        "mean_margin": 0.0476
+      },
+      "K6_time_reversed": {
+        "qa4_hits": 23,
+        "qa4_acc": 0.2875,
+        "binom_p": 0.2553,
+        "mean_margin": 0.0031
+      },
+      "K6_shuffled_null": {
+        "qa4_hits": 17,
+        "qa4_acc": 0.2125,
+        "binom_p": 0.8159,
+        "mean_margin": 0.0827
+      }
+    }
+  },
+  "substrate_3_tang_ds003020_fmri": {
+    "n_segments": 58,
+    "by_layer": {
+      "L6": {
+        "ORACLE_K5": {
+          "qa4_hits": 15,
+          "qa4_acc": 0.25862068965517243,
+          "binom_p": 0.48982,
+          "mean_margin": -0.0479
+        },
+        "FMRI_PROC_K1": {
+          "qa4_hits": 12,
+          "qa4_acc": 0.20689655172413793,
+          "binom_p": 0.8174,
+          "mean_margin": -0.0108
+        },
+        "FMRI_PROC_K5": {
+          "qa4_hits": 12,
+          "qa4_acc": 0.20689655172413793,
+          "binom_p": 0.8174,
+          "mean_margin": -0.1162
+        },
+        "FMRI_RIDGE_K5": {
+          "qa4_hits": 13,
+          "qa4_acc": 0.22413793103448276,
+          "binom_p": 0.72226,
+          "mean_margin": -0.0571
+        },
+        "FMRI_SHUFFLED_NULL": {
+          "qa4_hits": 13,
+          "qa4_acc": 0.22413793103448276,
+          "binom_p": 0.72226,
+          "mean_margin": -0.0757
+        }
+      },
+      "L18": {
+        "ORACLE_K5": {
+          "qa4_hits": 16,
+          "qa4_acc": 0.27586206896551724,
+          "binom_p": 0.37226,
+          "mean_margin": 0.0368
+        },
+        "FMRI_PROC_K1": {
+          "qa4_hits": 14,
+          "qa4_acc": 0.2413793103448276,
+          "binom_p": 0.61005,
+          "mean_margin": 0.0439
+        },
+        "FMRI_PROC_K5": {
+          "qa4_hits": 15,
+          "qa4_acc": 0.25862068965517243,
+          "binom_p": 0.48982,
+          "mean_margin": 0.0565
+        },
+        "FMRI_RIDGE_K5": {
+          "qa4_hits": 15,
+          "qa4_acc": 0.25862068965517243,
+          "binom_p": 0.48982,
+          "mean_margin": 0.0487
+        },
+        "FMRI_SHUFFLED_NULL": {
+          "qa4_hits": 15,
+          "qa4_acc": 0.25862068965517243,
+          "binom_p": 0.48982,
+          "mean_margin": 0.0421
+        }
+      }
+    }
+  },
+  "substrate_4_kunz_cell2025_t12": {
+    "n_eval": 100,
+    "ruxytrace_49M_BiGRU_ref": {
+      "qa4_cot": 62,
+      "qa4_nocot": 25,
+      "qa4_swapped": 15,
+      "exact": 21
+    },
+    "latent_kslot": {
+      "L6__ZERO_NN_LATENT_K8": {
+        "qa4_hits": 25,
+        "qa4_acc": 0.25,
+        "binom_p": 0.53833,
+        "mean_margin": 0.0059
+      },
+      "L6__ZERO_NN_LATENT_K1": {
+        "qa4_hits": 24,
+        "qa4_acc": 0.24,
+        "binom_p": 0.62892,
+        "mean_margin": -0.0408
+      },
+      "L6__LATENT_SWAPPED_NULL": {
+        "qa4_hits": 25,
+        "qa4_acc": 0.25,
+        "binom_p": 0.53833,
+        "mean_margin": -0.0615
+      },
+      "L18__ZERO_NN_LATENT_K8": {
+        "qa4_hits": 28,
+        "qa4_acc": 0.28,
+        "binom_p": 0.27762,
+        "mean_margin": -0.0908
+      },
+      "L18__ZERO_NN_LATENT_K1": {
+        "qa4_hits": 27,
+        "qa4_acc": 0.27,
+        "binom_p": 0.35826,
+        "mean_margin": -0.0353
+      },
+      "L18__LATENT_SWAPPED_NULL": {
+        "qa4_hits": 21,
+        "qa4_acc": 0.21,
+        "binom_p": 0.85117,
+        "mean_margin": -0.2826
+      }
+    },
+    "layer0_zero_nn_readout": {
+      "ZERO_NN_ORDERED_TRAJ_L0": {
+        "qa4_hits": 43,
+        "qa4_acc": 0.43,
+        "binom_p": 6.424e-05,
+        "mean_margin": 1.4171,
+        "reconstructed_exact_hits": 0,
+        "reconstructed_word_f1": 0.4268
+      },
+      "ZERO_NN_SWAPPED_L0": {
+        "qa4_hits": 16,
+        "qa4_acc": 0.16,
+        "binom_p": 0.98891673,
+        "mean_margin": -0.5494
+      }
+    },
+    "sample_reconstructions": [
+      {
+        "idx": 0,
+        "true": "I need success.",
+        "zero_nn_words": [
+          "i",
+          "do",
+          "going",
+          "computer",
+          "success"
+        ],
+        "qwen_l0_reconstructed": "I do going computer success",
+        "ruxy_49M_BiGRU_decoded": "I do not like success.",
+        "qa4_hit": true
+      },
+      {
+        "idx": 1,
+        "true": "Bad music.",
+        "zero_nn_words": [
+          "need",
+          "very",
+          "is",
+          "computer",
+          "like"
+        ],
+        "qwen_l0_reconstructed": "I need a computer like this.",
+        "ruxy_49M_BiGRU_decoded": "What is success?",
+        "qa4_hit": false
+      },
+      {
+        "idx": 2,
+        "true": "Hope you are comfortable.",
+        "zero_nn_words": [
+          "hope",
+          "you",
+          "do",
+          "i",
+          "comfortable"
+        ],
+        "qwen_l0_reconstructed": "I hope you are comfortable.",
+        "ruxy_49M_BiGRU_decoded": "Hope you feel comfortable.",
+        "qa4_hit": true
+      },
+      {
+        "idx": 3,
+        "true": "You are good.",
+        "zero_nn_words": [
+          "where",
+          "going",
+          "are",
+          "they",
+          "is"
+        ],
+        "qwen_l0_reconstructed": "Where are they going?",
+        "ruxy_49M_BiGRU_decoded": "How are you going?",
+        "qa4_hit": false
+      },
+      {
+        "idx": 4,
+        "true": "Do you feel that?",
+        "zero_nn_words": [
+          "do",
+          "you",
+          "thirsty",
+          "that",
+          "hungry"
+        ],
+        "qwen_l0_reconstructed": "Do you feel thirsty or hungry?",
+        "ruxy_49M_BiGRU_decoded": "Do you feel that?",
+        "qa4_hit": false
+      },
+      {
+        "idx": 5,
+        "true": "It is very bad.",
+        "zero_nn_words": [
+          "it",
+          "is",
+          "what",
+          "very",
+          "right"
+        ],
+        "qwen_l0_reconstructed": "It is what very right",
+        "ruxy_49M_BiGRU_decoded": "What is that?",
+        "qa4_hit": false
+      },
+      {
+        "idx": 6,
+        "true": "Tell my nurse I feel comfortable.",
+        "zero_nn_words": [
+          "tell",
+          "have",
+          "my",
+          "nurse",
+          "comfortable"
+        ],
+        "qwen_l0_reconstructed": "I told my nurse I have a comfortable chair.",
+        "ruxy_49M_BiGRU_decoded": "Tell my family I am comfortable.",
+        "qa4_hit": true
+      },
+      {
+        "idx": 7,
+        "true": "Is my music very bad?",
+        "zero_nn_words": [
+          "is",
+          "goodbye",
+          "my",
+          "like",
+          "very"
+        ],
+        "qwen_l0_reconstructed": "Is goodbye my like very",
+        "ruxy_49M_BiGRU_decoded": "What is my nurse?",
+        "qa4_hit": false
+      },
+      {
+        "idx": 8,
+        "true": "Clean up.",
+        "zero_nn_words": [
+          "up",
+          "have",
+          "very",
+          "hungry",
+          "here"
+        ],
+        "qwen_l0_reconstructed": "I am very hungry here.",
+        "ruxy_49M_BiGRU_decoded": "Clean up.",
+        "qa4_hit": false
+      },
+      {
+        "idx": 9,
+        "true": "Hope you like it.",
+        "zero_nn_words": [
+          "do",
+          "how",
+          "hope",
+          "i",
+          "it"
+        ],
+        "qwen_l0_reconstructed": "I hope it does how you do.",
+        "ruxy_49M_BiGRU_decoded": "Hope you like it.",
+        "qa4_hit": false
+      },
+      {
+        "idx": 10,
+        "true": "Tell my family goodbye.",
+        "zero_nn_words": [
+          "need",
+          "are",
+          "my",
+          "family",
+          "they"
+        ],
+        "qwen_l0_reconstructed": "My family are my need they.",
+        "ruxy_49M_BiGRU_decoded": "Tell my family goodbye.",
+        "qa4_hit": true
+      },
+      {
+        "idx": 11,
+        "true": "Please do it.",
+        "zero_nn_words": [
+          "very",
+          "do",
+          "where",
+          "going",
+          "that"
+        ],
+        "qwen_l0_reconstructed": "Very where going that do",
+        "ruxy_49M_BiGRU_decoded": "Yes, do it.",
+        "qa4_hit": false
+      }
+    ]
+  },
+  "total_elapsed_s": 672.0
+}
