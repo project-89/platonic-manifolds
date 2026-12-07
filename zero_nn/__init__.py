@@ -18,7 +18,7 @@ from __future__ import annotations
 import importlib
 from typing import Any
 
-__version__ = "0.16.0"
+__version__ = "0.17.0"
 
 # PEP 562 lazy submodule registry: importing `zero_nn` or pure-NumPy submodules
 # (e.g. `zero_nn.continual_thought_and_sleep`) does NOT transitively import `scipy`.
@@ -273,6 +273,29 @@ _LAZY_EXPORTS: dict[str, str] = {
     "sleep_tier2_noncircular_meta_weights": "continual_thought_and_sleep",
     "step_free_running_inner_monologue": "continual_thought_and_sleep",
     "voluntary_mouth_gate_ode": "continual_thought_and_sleep",
+    # .generative_gauge_lm
+    "DualisticAtlas": "generative_gauge_lm",
+    "FixedP2TensorSketchState": "generative_gauge_lm",
+    "GaussDelimiterChargeState": "generative_gauge_lm",
+    "GenerationMode": "generative_gauge_lm",
+    "MobiusSchurMultipoleRing": "generative_gauge_lm",
+    "NonAbelianGaugeBundle": "generative_gauge_lm",
+    "PurePhysicsGenerativeManifold": "generative_gauge_lm",
+    "ZeroTaxBornDensityState": "generative_gauge_lm",
+    "analyze_gauge_operator": "generative_gauge_lm",
+    "effective_rank": "generative_gauge_lm",
+    "fit_dualistic_atlas": "generative_gauge_lm",
+    "fit_nonabelian_gauge_bundle": "generative_gauge_lm",
+    "gauge_commutator_ratio": "generative_gauge_lm",
+    "make_orthogonal_bank": "generative_gauge_lm",
+    "mobius_invert_schur_chain": "generative_gauge_lm",
+    "renyi2_purity": "generative_gauge_lm",
+    "soft_dirichlet_floor": "generative_gauge_lm",
+    "sparse_p2_spherical_lift": "generative_gauge_lm",
+    "split_uv_ir_log_ratio": "generative_gauge_lm",
+    "unit_rows": "generative_gauge_lm",
+    "whiten_to_sphere": "generative_gauge_lm",
+    "zero_tax_excess_born": "generative_gauge_lm",
 }
 
 __all__ = [
@@ -506,6 +529,28 @@ __all__ = [
     "sleep_tier2_noncircular_meta_weights",
     "step_free_running_inner_monologue",
     "voluntary_mouth_gate_ode",
+    "DualisticAtlas",
+    "FixedP2TensorSketchState",
+    "GaussDelimiterChargeState",
+    "GenerationMode",
+    "MobiusSchurMultipoleRing",
+    "NonAbelianGaugeBundle",
+    "PurePhysicsGenerativeManifold",
+    "ZeroTaxBornDensityState",
+    "analyze_gauge_operator",
+    "effective_rank",
+    "fit_dualistic_atlas",
+    "fit_nonabelian_gauge_bundle",
+    "gauge_commutator_ratio",
+    "make_orthogonal_bank",
+    "mobius_invert_schur_chain",
+    "renyi2_purity",
+    "soft_dirichlet_floor",
+    "sparse_p2_spherical_lift",
+    "split_uv_ir_log_ratio",
+    "unit_rows",
+    "whiten_to_sphere",
+    "zero_tax_excess_born",
 ]
 
 
