@@ -1,0 +1,72 @@
+{
+  "atlas_id": "atlas_v2_1b_multidomain",
+  "abi_version": "2.0.0",
+  "created_utc": "2026-12-10T22:20:52.156356+00:00",
+  "preset": "multidomain_1b",
+  "profile": "wave14a_full",
+  "denoising_mode": "static_ppmi",
+  "no_wikipedia": false,
+  "tokenizer": "gpt2",
+  "vocab_size": 50257,
+  "total_tokens": 1000051935,
+  "stream_sha256": "d515008eacfe74f80770e25f6e00789b866b91be37b8b7d84b1ecbc28c378b3a",
+  "domain_mix_tokens": {
+    "web_culture": 300000148,
+    "world_facts": 150000893,
+    "physics_math": 200001503,
+    "lean4_proofs": 150009804,
+    "lit_stories": 150039050,
+    "reflective_prose": 50000537
+  },
+  "boilerplate_filter_hits": 1027,
+  "vault_episodes_L256": 100000,
+  "vault_domain_counts": {
+    "web_culture": 30000,
+    "world_facts": 15000,
+    "physics_math": 20000,
+    "lean4_proofs": 15000,
+    "lit_stories": 15000,
+    "reflective_prose": 5000
+  },
+  "coherence_capital": {
+    "skipped": false,
+    "dim": 512,
+    "p": 0.5,
+    "pr_jw": 173.85,
+    "monotone_legal": true,
+    "gamma_self": 57544.342829198875,
+    "I_phi": 33183561.84330705,
+    "elapsed_s": 889.22
+  },
+  "files": {
+    "atlas_highdim_v2.npz": {
+      "size_bytes": 1698694218,
+      "size_mb": 1698.69,
+      "sha256": "7ab1c449e3aa2a54ce8b14362fd739147c5667ba8a5451875bc890c1260b8bbb"
+    },
+    "atlas_manifold_v2.npz": {
+      "size_bytes": 181574770,
+      "size_mb": 181.57,
+      "sha256": "8543f99dc276997a42ad8f7c09dcacaab57e1d463de0a818e6bca62db3175ac4"
+    },
+    "vaults/vault_multidomain_L256.npz": {
+      "size_bytes": 179701780,
+      "size_mb": 179.7,
+      "sha256": "301b3383d26b8d4397eebd5cd7e60a63c0084b3f77ef904d77183683ac2204e4"
+    }
+  },
+  "total_elapsed_s": 3522.6,
+  "benchmark_receipt": {
+    "file": "benchmark_receipt.json",
+    "sha256": "7a844474532e7cba3e98edea67fe2081df2cc1ad29489636a2cd783a2afd225a",
+    "summary": {
+      "z_spec_d768_gpt2_t10": 99.05,
+      "z_spec_d768_oai_t10": 100.0,
+      "z_spec_d768_5llm_d192_u_t10": 82.58,
+      "z_spec_d768_5llm_d256_u_t10": 83.09,
+      "z_cc_d512_oai_t10": 100.0,
+      "dualistic_4lag_val_ppl": 499.38,
+      "wave30_invH_tau_val_ppl": 524.32
+    }
+  }
+}
