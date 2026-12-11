@@ -276,6 +276,67 @@ def _load_scaling_export_block(results_dir: pathlib.Path) -> Dict:
         out["nonwiki_200m_oai_512"] = nw["nonwiki_0pct_wikipedia_by_scale"]["199.4M"]["spectral_by_dim"]["512"]["openai_3_large"]["top10"]
         out["nonwiki_200m_gpt2_768"] = nw["nonwiki_0pct_wikipedia_by_scale"]["199.4M"]["spectral_by_dim"]["768"]["gpt2_wte"]["top10"]
         out["nonwiki_200m_llm5_u_768"] = nw["nonwiki_0pct_wikipedia_by_scale"]["199.4M"]["spectral_by_dim"]["768"]["llm5"]["d_proj_256"]["unred_mean"]["top10"]
+
+    lad_p = results_dir / "results_model_size_ladder_gpu.json"
+    if lad_p.exists():
+        lad = json.loads(lad_p.read_text(encoding="utf-8"))
+        py_labels = {
+            "pythia_70m": "70M",
+            "pythia_160m": "160M",
+            "pythia_410m": "410M",
+            "pythia_1b": "1B",
+            "pythia_2p8b": "2.8B",
+            "pythia_6p9b": "6.9B",
+        }
+        py_rows = []
+        for mk in lad["meta"]["pythia_models"]:
+            rec = lad["static_e6_d192"][mk]
+            dn = rec["donors"]
+            py_rows.append({
+                "key": mk,
+                "label": py_labels[mk],
+                "params_m": round(rec["meta"]["n_params"] / 1e6, 1),
+                "layer": rec["meta"]["layer"],
+                "zero_0w": round(dn["ZeroNN_200M_0pctWiki_D768_unred"]["top10"], 2),
+                "zero_1b": round(dn["ZeroNN_1B_D768_unred"]["top10"], 2),
+                "zero_blind": round(dn["ZeroNN_1B_D768_red"]["top10"], 2),
+                "xf_nn": round(dn["NN_CrossFamily_Anchor"]["top10"], 2),
+                "haar": round(dn["CTRL_Haar_Random"]["top10"], 2),
+            })
+        qw_labels = {
+            "qwen25_0p5b": "0.5B",
+            "qwen25_1p5b": "1.5B",
+            "qwen25_3b": "3B",
+            "qwen25_7b": "7B",
+        }
+        qw_rows = []
+        st_q = lad["live_steering_qwen25"]
+        for mk in lad["meta"]["qwen25_models"]:
+            mrec = st_q["by_model"][mk]
+            ua = mrec["unanimous_all"]
+            e6_dn = lad["static_e6_d192"][mk]["donors"]
+            qw_rows.append({
+                "key": mk,
+                "label": qw_labels[mk],
+                "params_b": round(mrec["meta"]["n_params"] / 1e9, 2),
+                "layer": mrec["meta"]["layer"],
+                "self_swap": round(ua["ORACLE_donor_hidden"]["acc"], 2),
+                "zero_0w": round(ua["ZeroNN_200M_0pctWiki_D768_unred"]["acc"], 2),
+                "zero_1b": round(ua["ZeroNN_1B_D768_unred"]["acc"], 2),
+                "zero_blind": round(ua["ZeroNN_1B_D768_red"]["acc"], 2),
+                "haar": round(ua["CTRL_Haar_Random"]["acc"], 2),
+                "static_0w": round(e6_dn["ZeroNN_200M_0pctWiki_D768_unred"]["top10"], 2),
+            })
+        pc_b = st_q["paired_contrasts"]["unanimous_all_qwen25_7b_vs_qwen25_0p5b"]["ZeroNN_1B_D768_red"]
+        out["models"] = {
+            "d_proj": lad["meta"]["d_proj_locked"],
+            "n_entities": 388,
+            "n_qwen_pairs": st_q["n_unanimous_all_pairs"],
+            "pythia": py_rows,
+            "qwen_steer": qw_rows,
+            "qwen_blind_diff_pp": pc_b["diff_pp"],
+            "qwen_blind_p": pc_b["p_mcnemar"],
+        }
     return out
 
 
