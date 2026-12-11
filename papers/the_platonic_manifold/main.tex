@@ -1,0 +1,840 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\PR}{PR}
+\DeclareMathOperator{\Procrustes}{Procrustes}
+\DeclareMathOperator{\softmax}{softmax}
+\DeclareMathOperator{\normalize}{normalize}
+
+\definecolor{scopebg}{gray}{0.96}
+\definecolor{scopeframe}{gray}{0.45}
+\definecolor{hypbg}{rgb}{1.0,0.97,0.90}
+\definecolor{hypframe}{rgb}{0.75,0.42,0.0}
+
+\newsavebox{\calloutbox}
+\newenvironment{scopebox}[1]{%
+  \def\callouttitle{#1}%
+  \begin{lrbox}{\calloutbox}%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}%
+  \textbf{\small\callouttitle}\par\smallskip\small
+}{%
+  \end{minipage}\end{lrbox}%
+  \par\medskip\noindent\fcolorbox{scopeframe}{scopebg}{\usebox{\calloutbox}}\par\medskip
+}
+\newenvironment{hypbox}[1]{%
+  \def\callouttitle{#1}%
+  \begin{lrbox}{\calloutbox}%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}%
+  \textbf{\small\color{hypframe}\callouttitle}\par\smallskip\small
+}{%
+  \end{minipage}\end{lrbox}%
+  \par\medskip\noindent\fcolorbox{hypframe}{hypbg}{\usebox{\calloutbox}}\par\medskip
+}
+
+\title{\textbf{The Platonic Manifold:}\\[4pt]
+\large Coherence Capital Ascent, Algebraic Unification, and Sub-Millisecond\\
+Zero-NN Alignment of Language Models}
+
+\author{
+  Michael Sharpe\\
+  \small Project 89 / Green Loom Association\\
+  \small \texttt{https://github.com/project-89/platonic-manifolds}
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Independently trained neural networks with different architectures, tokenizers, and training objectives increasingly align in representational similarity~\citep{Huh2024Platonic}---and in several recent language and vision-language settings, agree up to a rigid orthogonal rotation $R \in O(D)$~\citep{Sharpe2026PlatonicRotation,Balestriero2026JEPA,Cheng2026PlatosKey}, though the scope and metric depth of that convergence remain actively debated~\citep{Groger2026Aristotelian,You2026Structure,Wang2026PRHDebates}. Recent work on \emph{Plato's Key}~\citep{Cheng2026PlatosKey} demonstrated that a single closed-form orthogonal rotation (plus global scale) transfers internal hidden states directly across twelve pretrained large language models (LLMs), enabling cross-model factual steering without fine-tuning. Yet every prior demonstration rotates one \emph{neural} model into another, leaving open a foundational question of the Platonic Representation Hypothesis: does cross-model alignment arise strictly from shared neural architectures and gradient-based optimizers, or can a substantial part of that shared geometry---the \textbf{Platonic Manifold}---be computed analytically from relational language statistics alone?
+
+We test this hypothesis constructively by deriving, formalizing, and building the Platonic Manifold with \textbf{zero neural networks, zero backpropagation, and zero gradient descent} in manifold construction, scaling it across $300\times$ more English text (plus a $1\text{B}$-token multi-domain extension) and $32\times$ wider dimensionality, rotating it directly into live frozen LLMs, and updating it online in sub-millisecond time. Combining analytical coupled-oscillator physics, machine-checked Lean~4 verification (\textbf{209 registered nodes}, \textbf{300 theorems/lemmas}, \texttt{0 sorry}, standard axioms only across 15 modules in \texttt{project-89/Foundation}), independently audited confirmatory interventions (\texttt{E6~v4}, \texttt{E7}), and an exploratory $1\text{M}\to 300\text{M}$ resolution-scaling study on five flagship 7B--9B LLMs (\texttt{Llama-3.1-8B}, \texttt{Qwen2.5-7B}, \texttt{Gemma-2-9B}, \texttt{Mistral-7B-v0.1}, \texttt{Falcon3-7B-Base}), we report six formal and empirical results:
+\begin{enumerate}
+  \item \textbf{From Platonic Rotation to the Platonic Centroid:} Extending our May 2026 constructive alignment across seven text embedders ($99.3\%$ held-out top-1 \texttt{Gemini-001} $\leftrightarrow$ \texttt{OpenAI-3-large}) and its \emph{Platonic Centroid} ($\mathrm{PCS} \in [0.977, 0.998]$)~\citep{Sharpe2026PlatonicRotation}, we close the circle directly: rotating our pure-physics Wikipedia-only 50K Zero-NN \emph{Platonic Manifold coordinates} into all seven embedders hits \textbf{97.3\%} Top-10 among 600 held-out sentences into \texttt{OpenAI-3-large} (\textbf{98.2\%} under inductive corpus Coherence Capital; \textbf{99.7\%} within-domain, \textbf{91.5\%} leave-one-domain-out) and \textbf{82.0\%} Top-1 / \textbf{88.0\%} within-domain T1 / \textbf{95.5\%} leave-one-domain-out T10 into the equal-weighted 7-encoder spherical centroid.
+  \item \textbf{Exact Algebraic Unification of Five Analytical Constructions (90 theorems across two core Lean~4 modules):} Grounded in hyperspherical/$\mathrm{SU}(2)$ Lohe coupled oscillators, second-order spherical InfoNCE uniformity equals mean-centered Nematic Lohe repulsion to float64 machine precision ($|\mathrm{err}| \le \varepsilon_{\mathrm{mach}} \approx 2.22 \times 10^{-16}$), factoring $O(N^2 D)$ repulsion into $O(N D^2)$, reaching Higham's Nearest Correlation Matrix optimum ($\mathrm{CKA}=0.9991$), and coinciding identically with Diffusion Nystr\"om ($t=\tfrac{1}{2}$) at $\gamma_{\mathrm{Nys}}=\Tr(K_+)$ above the Fiedler rank-1 collapse threshold $\gamma_{\mathrm{crit}}(1)=\mu_F$ (on $d$-regular connected graphs). Replacing quadratic repulsion with Von Neumann entropy or Burg log-det yields strictly full-rank Graph Heat Kernel and Laplacian Resolvent equilibria. Empirically, all five analytical families converge onto one $66.55\%$--$68.61\%$ five-LLM Pareto plateau (among 388 held-out entities; $58.54\%$--$60.10\%$ combined vs.\ $94.79\%$ LLM-to-LLM).
+  \item \textbf{Coherence Capital Ascent ($C_p(Z)=I_\phi(Z)\cdot \PR(Z)^p$, 19 Lean~4 theorems):} Ascending log Coherence Capital yields self-tuning, scale-invariant Nematic Lohe dynamics ($\gamma_{\mathrm{auto}}=2pNI_\phi/\|Z^\top Z\|_F^2$) that eliminate \emph{both} the free repulsion knob $\gamma$ and dense eigendecomposition (\texttt{eigh}). At $p=\tfrac{1}{2}$, its exact spectrahedron fixed point equals Diffusion Nystr\"om with $0.00\text{ pp}$ drift across $10^6\times$ coupling rescaling ($68.87\%$ five-LLM Top-10, $0$~\texttt{eigh}). On a full \textbf{50,257-word English corpus} ($49.15\text{M}$ WikiText-103 tokens, zero NNs, zero SVD), bipartite Coherence Capital (\texttt{CC\_dirJW\_p1.0}) aligns to \texttt{GPT-2} embeddings at \textbf{72.20\% Top-1 / 95.40\% Top-10} among 2,000 held-out words behind one $O(256)$ rotation---beating symmetric randomized PMI-SVD ($+3.05\text{ pp}$ T1, $+2.15\text{ pp}$ T10) and matching randomized directed SVD within $-0.90\text{ pp}$ T10---and hits \textbf{91.92\%} three-LLM Top-10 on fresh sentences.
+  \item \textbf{Rotating the Zero-NN Platonic Manifold into Live LLMs:} Fitting a single closed-form orthogonal Procrustes rotation $R_m \in O(D)$ into early-to-mid layers ($21\%$--$29\%$ depth) causally steers factual recall across \textbf{5/5 live 7B--9B LLMs} on a small, strictly blindfolded 1,775-entity world graph (\texttt{E6~v4}) at \textbf{24.61\%} vs.\ \textbf{2.92\%} same-domain null ($+21.69\text{ pp}$, $5/5$ exact McNemar $p < 10^{-20}$; unredacted reference \textbf{49.27\%}; held-out domain \texttt{LORFO} drops to $6.16\%$ vs.\ $1.23\%$, cities $0.0\%$, and held-out type \texttt{LOTO} to $3.20\%$ vs.\ $1.69\%$), amplifies Dark Memory ($29.62\%$ vs.\ $17.37\%$ Haar, $+12.25\text{ pp}$, and vs.\ $21.60\%$ shuffled control, $+8.02\text{ pp}$, $p=2.23\times 10^{-4}$), and obeys our Lean-proven $O(D)\times S_K$ anchor threshold ($N=0$ Gromov--Wasserstein yields $-0.27\text{ pp}$ null; $16$--$128$ anchors break symmetry cleanly).
+  \item \textbf{Exploratory Resolution Scaling Without Neural Networks (14 Lean~4 Theorems/Lemmas, 6 Registered Nodes):} Formalizing a stylized additive spectral-resolution model in Lean~4 (\texttt{SpectralResolutionScalingLaws.lean}), we sweep a strictly nested $1\text{M}\to 300\text{M}$-token English stream (2:1 Non-Wiki / WikiText-103, zero Wikidata, zero neural networks in manifold solving) across $D\in\{32,\dots,1024\}$, backed by a strictly $0\%$-Wikipedia non-Wiki ablation, a $1\text{B}$-token multi-domain atlas, and per-item paired cluster-bootstrap CIs ($B=5{,}000$) plus 5-seed variance audits. Rigid-rotation alignment improves along a \textbf{concave, front-loaded curve} (not a single-slope power law: $67\%$--$89\%$ of $1\text{M}\to 300\text{M}$ gains arrive by $20\text{M}$, and \texttt{GPT-2} Top-1 log-log error slopes bend from $-0.57$ to $-0.11$), reaching \textbf{99.65\%} Top-10 on \texttt{GPT-2} (\texttt{wte}, $2{,}000$ held-out words, $D=768$), \textbf{100.0\%} cross-corpus on \texttt{OpenAI-3-large} ($600$ held-out sentences; matched by Zero-SVD Coherence Capital), and \textbf{38.97\% Top-1 / 83.20\% Top-10} at $D=768$ (\textbf{40.62\% / 83.04\%} at $D=1024$; $1\text{B}$ atlas \textbf{40.57\% / 83.09\%} unredacted and \textbf{26.96\%} blindfolded T1) across five frozen 7B--9B LLMs ($388$ held-out entities, pooled cluster $\mathrm{SE}\approx 1.4$--$2.0\text{ pp}$; all $300\text{M}$ vs.\ $1\text{M}$ paired 95\% CIs exclude zero). In \textbf{live 5-LLM causal steering} ($437$ unanimous pairs, $2{,}185$ interventions/arm), dimension $D$ is the dominant lever ($20.69\%\to \mathbf{45.77\%}$ unredacted---$79.8\%$ of the \textbf{57.39\%} self-swap reference; $12.91\%\to \mathbf{28.33\%}$ blindfolded), while corpus growth adds a shallower front-loaded lift ($+6.00\text{ pp}$ unredacted, $+10.30\text{ pp}$ blindfolded from $1\text{M}\to 300\text{M}$; Zero-SVD Coherence Capital $+7.87\text{ pp}$ / $+10.11\text{ pp}$, all $p_{\mathrm{holm16}}<0.0032$). \textbf{Subject-name-only} lookup steers 5/5 LLMs at \textbf{26.64\%} ($p<10^{-19}$ vs.\ $1.92\%$ null); exploratory fusion with the small curated graph ($48.56\%$ alone) reaches \textbf{51.58\%} (\textbf{89.9\%} of self-swap; object-class oracle $60.37\%$); and 300M continuous coordinates beat matched pre-Procrustes k-means quantization ($+7.14\text{ pp}$ unredacted, $+5.81\text{ pp}$ blindfolded), while same-object peer contrasts ($+3.76\text{ pp}$ at $D=512$, raw $p=0.0258$) do not survive 11-way Holm correction ($p_{\mathrm{holm11}}=0.284$).
+  \item \textbf{Sub-Millisecond Living Insertion Behind a Frozen Key (19 Lean~4 theorems):} When new concepts arrive ($dK/dt \ne 0$), recomputing \texttt{eigh} rotates the eigenbasis and shatters alignment behind a frozen rotation key $R_0$ (\textbf{2.22\%} collapse, $\mathrm{frame\_cos}=0.0418$). In contrast, settling new concepts into the frozen Coherence-Capital/oscillator bath preserves exact \textbf{0.0 anchor drift} in \textbf{0.156--0.602\,ms/entity} on world graphs ($T=20$: $1{,}626.6\times$ faster than full recomputation at $\cos=0.9915$ to fixed point; converged $T\le 250$: $\cos=0.9977$ vs.\ recompute on $n=25$; recovering $75\%$--$81\%$ of the full-refit gap) and \textbf{1.523\,ms/word} (\textbf{81.60\% T1 / 99.40\% T10}) on the 50,257-word English atlas.
+\end{enumerate}
+Every negative control, scoped boundary, and failed pre-registered hypothesis is published verbatim in our unified Falsification Ledger (Section~\ref{sec:falsification}).
+\end{abstract}
+
+\begin{scopebox}{Epistemic Scope \& Independent Audit Disclosures}
+\begin{enumerate}
+  \item \textbf{Exact ``Zero-NN'' boundary \& terminology:} We refer to our analytical unit vectors $z_i \in S^{D-1}$ as \textbf{Platonic Manifold coordinates}: geometrically interchangeable with neural embeddings for cosine retrieval, Procrustes rotation, and residual-stream injection, yet computed from relational co-occurrence via coupled-oscillator physics or shifted-PPMI SVD rather than a trained neural network. Manifold construction ($Z_{\mathrm{math}}$), Coherence Capital ascent, frozen-bath online settling, and causal Sherman--Morrison precision updates use pure analytical NumPy/SciPy geometry with \textbf{zero neural networks, zero backpropagation, and zero gradient descent}. \emph{Upstream corpus caveat:} the 200M non-Wikipedia portion of our Section~\ref{sec:scaling} corpus (\texttt{clean\_nonwiki\_corpus\_200m\_v1.npz}) mixes \texttt{PG-19}, \texttt{OpenWebText}, \texttt{OpenWebMath}, and \texttt{FineWeb-Edu} (whose upstream release used a neural quality filter; Section~\ref{sec:next_steps} flags unfiltered public-domain corpora for future scaling). Measuring alignment or intervening inside a recipient model $m$ fits only a closed-form orthogonal Procrustes compass $R_m \in O(D)$ on strictly separated train items ($N=900$ in \texttt{E6~v4}; $N \in \{16,32,64,128\}$ in \texttt{E7b}; $N=1{,}400$ on the 7-embedder corpus).
+  \item \textbf{Steering granularity (small-graph tie vs.\ 300M scaling \& multiplicity boundary):} On the small, strictly blindfolded 1,775-entity \texttt{E6~v4} graph (Section~\ref{sec:steering}, $438$ pairs), live zero-NN steering is strictly \textbf{answer-class-level} (\texttt{PRIMARY} $24.61\%$ ties k-means quantization $24.84\%$, $p_{\mathrm{holm}}=0.8281$, and same-object peer Null~(c), $p_{\mathrm{holm}}=0.2108$). In our exploratory 300M-token scaling follow-up (Section~\ref{sec:scaling}, $437$ re-extracted pairs), continuous zero-NN coordinates beat matched k-means quantization under both unredacted ($38.22\%$ vs.\ $31.07\%$, $+7.14\text{ pp}$, $p_{\mathrm{holm16}}<0.0032$) and blindfolded ($24.85\%$ vs.\ $19.04\%$, $+5.81\text{ pp}$, raw $p=0.0004$, $p_{\mathrm{holm16}}=0.0064$) regimes (noting k-means quantizes before Procrustes fitting, and \texttt{ORACLE\_object\_centroid} $60.37\%$ exceeds \texttt{ORACLE\_donor\_hidden} $57.39\%$). Against same-object different-entity peers (Null~c), unredacted $D=512$ ($48.51\%$ vs.\ $44.75\%$, $+3.76\text{ pp}$, raw $p=0.0258$) and exploratory fused ($57.28\%$ vs.\ $53.99\%$, $+3.29\text{ pp}$, raw $p=0.0426$) show positive point estimates, but \textbf{none survive 11-way Holm--Bonferroni correction across all Null~(c) arms} ($p_{\mathrm{holm11}}=0.284$ and $0.426$; $D=256$ ties both unredacted $p=0.3278$ and blindfolded $p=0.2580$); entity-unique causal resolution beyond answer class therefore remains \textbf{unconfirmed}.
+  \item \textbf{Confirmatory vs.\ exploratory audit provenance:} Pre-registered, multi-round independently audited confirmatory suites (\texttt{E6~v4}, \texttt{E6} Step~0, \texttt{E7a--b}, Pareto, Coherence Capital, 50K English, and streaming/causal suites) carry SHA-256 manifests and verbatim audit logs in \texttt{project-89/platonic-manifolds/results/} and \texttt{audits/}. Section~\ref{sec:scaling} (the $1\text{M}\to 300\text{M}$ resolution-scaling sweep, per-item paired CI/5-seed audit, live 5-LLM steering scaling, 0\%-Wikipedia confound ablation, and $1\text{B}$ multi-domain check) is an \textbf{exploratory follow-up} (not pre-registered) documented in \texttt{audits/FINDINGS\_SCALING\_AND\_CONFOUND\_AUDIT\_2026-12-10.md} and \texttt{audits/AUDIT\_THE\_PLATONIC\_MANIFOLD\_V1\_1\_0\_REMEDIATION\_2026-12-10.md}, with all 14 bundled JSON receipts verified by SHA-256 locks and direct headline-table numeric assertions in \texttt{reproduce.py} ($<1\text{ s}$ CLI). All 15 Lean~4 modules (300 theorems/lemmas, 209 registered nodes) are verified against \texttt{project-89/Foundation} (3,197 unified nodes across 572 \texttt{.lean} files, 3,196 kernel-proven + 1 explicitly marked \texttt{.assumed}, \texttt{0 sorry}). Section~\ref{sec:transformers} is explicitly fenced as \textbf{Hypothesis / Interpretive Discussion}.
+\end{enumerate}
+\end{scopebox}
+
+% =========================================================================
+\section{Introduction: What Does Plato's Key Open?}
+\label{sec:intro}
+% =========================================================================
+
+A striking empirical regularity has emerged across modern representation learning: neural networks trained independently with different architectures, parameter scales, tokenizers, and corpora converge onto internal geometries that agree up to a rigid orthogonal transformation $R \in O(D)$. \citet{Huh2024Platonic} articulated this phenomenon as the \emph{Platonic Representation Hypothesis} (PRH), documenting monotonic growth in cross-model similarity with scale across vision and language encoders. In May 2026, our companion study \emph{The Platonic Rotation}~\citep{Sharpe2026PlatonicRotation} verified this convergence constructively across seven text embedders---achieving $99.3\%$ held-out top-1 paired retrieval between \texttt{gemini-embedding-001} (768d) and \texttt{text-embedding-3-large} (3072d) under a single rigid orthogonal rotation---and introduced the \emph{Platonic Centroid}, projecting the family's convergence toward a single limiting spherical geometry. In October 2026, \citet{Balestriero2026JEPA} proved a \emph{Platonic Representation Theorem} for Joint-Embedding Predictive Architectures (JEPAs), showing that independently trained neural JEPAs on ``good views'' converge up to linear rotation. Most recently, \citet{Cheng2026PlatosKey} (\emph{Plato's Key}) extended rigid orthogonal Procrustes alignment directly into the internal residual streams of twelve pretrained base LLMs (1.5B--27B), showing that rotating a donor model's hidden state into a recipient model steers factual recall ($41\%$ median vs.\ $55\%$ self-swap), chains across models ($99\%$ retention), and rescues $18\%$ of ``dark memories.''
+
+Yet this rapid progress sharpens a deeper scientific fork that cross-neural alignment alone cannot resolve:
+\begin{itemize}
+  \item \textbf{Hypothesis A (Architectural/Optimization Convergence):} Independent neural networks converge onto similar representations primarily because they share gradient-based optimization, deep residual-attention inductive biases, and neural parameterization.
+  \item \textbf{Hypothesis B (Pre-Existing Natural Geometry---The Platonic Manifold):} Neural models are not inventing a shared coordinate system; they are \emph{uncovering a pre-existing geometric equilibrium} determined directly by the relational co-occurrence operator of language itself.
+\end{itemize}
+
+Every prior demonstration of PRH---including mutual $k$-NN~\citep{Huh2024Platonic}, \texttt{vec2vec}~\citep{Jha2025Vec2Vec}, JEPA theory~\citep{Balestriero2026JEPA}, our own May 2026 \emph{Platonic Rotation}~\citep{Sharpe2026PlatonicRotation}, and \emph{Plato's Key}~\citep{Cheng2026PlatosKey}---rotates or aligns one \emph{neural} network to another. Such comparisons cannot separate Hypothesis~A from Hypothesis~B.
+
+\paragraph{The decisive constructive test.}
+The resulting lineage is now unmistakable: \citet{Huh2024Platonic} conjectured cross-model convergence; our May 2026 \emph{Platonic Rotation}~\citep{Sharpe2026PlatonicRotation} demonstrated rigid $O(D)$ alignment ($99.3\%$) and the \emph{Platonic Centroid} across text embedders; \citet{Balestriero2026JEPA} proved that good-view neural JEPAs converge up to orthogonal rotation onto the top eigenspace of the world's positive-pair operator $K_\pi = D^{-1/2}\Pi D^{-1/2}$; and \emph{Plato's Key}~\citep{Cheng2026PlatosKey} showed internal LLM hidden states can be swapped directly through that rotation. We ask the decisive next question: \emph{if the shared target reflects an intrinsic equilibrium of relational co-occurrence rather than purely a neural artifact, can we compute the \textbf{Platonic Manifold} directly from coupled-oscillator physics and zero-knob \textbf{Coherence Capital ascent}---with zero neural networks---rotate it straight into live LLMs to steer them, and insert new concepts in sub-millisecond time without breaking the rotation key?} If Hypothesis~B holds, five concrete predictions must follow:
+\begin{enumerate}
+  \item \textbf{Analytical Constructibility \& Algebraic Equivalence:} Seemingly distinct mathematical derivations of relational equilibria---contrastive InfoNCE, coupled hyperspherical oscillators (Nematic Lohe), Higham's Nearest Correlation Matrix, Diffusion Nystr\"om, Graph Heat Kernels, and Laplacian Resolvents---should reduce algebraically to one unified spherical family computable on a CPU with zero neural networks.
+  \item \textbf{Zero-Free-Parameter Physical Generation:} A scale-invariant physical objective should discover this manifold automatically without hand-tuned repulsion constants ($\gamma$) or intractable dense eigendecompositions (\texttt{eigh}), scaling cleanly to a full 50,257-word English vocabulary.
+  \item \textbf{Live Causal Interoperability With Frozen LLMs:} Rotating that zero-NN analytical manifold directly into the internal hidden layers of pretrained LLMs using the exact same closed-form orthogonal Procrustes key $R_m \in O(D)$ should causally steer live factual recall across independent model families---and obey sharp group-theoretic symmetry-breaking bounds ($O(D) \times S_K$).
+  \item \textbf{Zero-NN Resolution Scaling ($T \times D$):} If part of neural scaling reflects progressively sharper resolution of a pre-existing relational equilibrium rather than neural-network capacity alone, then increasing corpus volume $T$ and chart width $D$ in a pure-physics oscillator bath should sharpen rigid-rotation alignment and live 5-LLM causal steering even with zero neural networks (while leaving open how much additional structure neural models share beyond count statistics).
+  \item \textbf{Sub-Millisecond Physical Settling Behind a Frozen Key:} Because the manifold is a physical equilibrium of coupled oscillators rather than a brittle static eigendecomposition, newly arriving concepts should settle into a frozen anchor bath in milliseconds with zero anchor drift, keeping a frozen rotation key $R_0$ valid where recomputed \texttt{eigh} collapses.
+\end{enumerate}
+
+This paper tests all five predictions with machine-checked Lean~4 proofs (\textbf{209 registered nodes}, \textbf{300 theorems/lemmas}, \texttt{0 sorry}) and audited experiments, while reporting every falsified hypothesis, weak out-of-domain control, and scoped boundary verbatim.
+
+% =========================================================================
+\section{Related Work and Explicit Novelty Boundaries}
+\label{sec:related}
+% =========================================================================
+
+To situate our contributions accurately and avoid overclaiming against a rich literature spanning representation alignment, spectral self-supervised learning, matrix factorization, and mathematical physics, Table~\ref{tab:prior_art} summarizes the closest prior work alongside our specific additions.
+
+\paragraph{Platonic Representation Hypothesis, Procrustes Alignment, and Cross-Model Transfer.}
+Orthogonal Procrustes alignment~\citep{Schonemann1966} has long aligned bilingual word embeddings~\citep{Smith2017Offline,Conneau2018MUSE}. \citet{Kornblith2019CKA} introduced Centered Kernel Alignment (CKA) for comparing neural layers, while \citet{Moschella2023RelReps} demonstrated zero-shot latent communication via anchor-relative representations. \citet{Huh2024Platonic} formulated the Platonic Representation Hypothesis across vision and language; \citet{Jha2025Vec2Vec} trained unsupervised neural translators (\texttt{vec2vec}) between black-box embedding spaces. Our May 2026 study~\citep{Sharpe2026PlatonicRotation} showed rigid orthogonal rotations achieve $99.3\%$ top-1 retrieval across commercial embedders and proposed the \emph{Platonic Centroid} as a family convergence limit. \citet{Balestriero2026JEPA} proved theoretically that neural JEPAs trained on ``good views'' converge up to linear rotation ($42\times$ more sample-efficient than next-token prediction), and \citet{Cheng2026PlatosKey} (\emph{Plato's Key}) showed closed-form orthogonal rotation plus scalar scaling transfers internal hidden states causally across twelve pretrained LLMs. Unlike all of the above, we remove the donor neural network entirely: we construct the manifold analytically from relational co-occurrence via coupled-oscillator physics, rotate it directly into five live 7B--9B LLMs via closed-form Procrustes, and isolate exact $O(D)\times S_K$ anchor thresholds.
+
+\paragraph{Contrastive Learning, Distributional Matrix Factorization, Activation Steering, and Effective Dimensionality.}
+\citet{Levy2014PMI} proved that skip-gram word embeddings implicitly factorize shifted pointwise mutual information (PMI) matrices, \citet{Levy2015Improving} showed that explicit truncated SVD of shifted PPMI with eigenvalue weighting $p \in \{0, 0.5\}$ matches neural word embeddings across distributional benchmarks, \citet{Pennington2014GloVe} formalized weighted log-bilinear co-occurrence factorization (\texttt{GloVe}), and \citet{Arora2016RandWalk,Arora2017SIF} derived the \texttt{RAND-WALK} generative PMI model and smooth inverse-frequency (\texttt{SIF}) sentence pooling used throughout our text-pooling evaluations. In parallel, activation steering and representation engineering~\citep{Li2023ITI,Zou2023RepE,Meng2022ROME} established that linear directions inside frozen transformer layers causally modulate factual recall and truthfulness. \citet{Wang2020AlignUniform} decomposed spherical InfoNCE into alignment and uniformity potentials on $S^{D-1}$, and \citet{HaoChen2021Spectral} linked spectral contrastive loss to eigen-decomposition of an augmentation graph. \citet{Higham2002NCM} established convexity of the Nearest Correlation Matrix (NCM) over the elliptope, whose low-rank factorization follows \citet{Burer2003} and \citet{Boumal2016BM}. Out-of-sample spectral extensions via the Nystr\"om operator date to \citet{Bengio2004OutOfSample} and \citet{Coifman2006Diffusion}; Shannon-entropy spectral effective rank was formalized by \citet{Roy2007EffectiveRank}, while the inverse-Simpson spectral Participation Ratio originates in condensed-matter localization~\citep{Bell1970PR} and neural dimensionality theory~\citep{Gao2017PR}. Building explicitly on this distributional lineage---where our spectral reference arm in Section~\ref{sec:scaling} is directly the directed bipartite \citet{Levy2014PMI,Levy2015Improving} shifted-PPMI SVD with $p=\tfrac{1}{2}$ and $p=0$ eigenvalue weighting---our novel contributions are: (i)~a machine-checked Lean~4 unification showing second-order InfoNCE, Nematic Lohe oscillators, Burer--Monteiro NCM, Fiedler water-filling, Diffusion Nystr\"om ($t=\tfrac{1}{2}$), Heat Kernel, and Burg Resolvent form one algebraic family; (ii)~\textbf{Coherence Capital} $C_p(Z)=I_\phi(Z)\cdot \PR(Z)^p$, a multiplicative variational law whose log-gradient produces self-tuning, $10^6\times$ scale-invariant Nematic Lohe dynamics with zero $\gamma$ knob and zero SVD/\texttt{eigh}, scaling to $V=50{,}257$ English tokens and matching randomized directed SVD in live 5-LLM steering; (iii)~live causal orthogonal-Procrustes steering of five frozen 7B--9B LLMs from zero-NN distributional/world-graph manifolds on a 3-domain CounterFact benchmark; and (iv)~frozen-bath sub-millisecond insertion coupled to exact $O(D^2)$ Sherman--Morrison precision behind a frozen Procrustes key $R_0$, explicitly contrasted against the eigenbasis collapse of recomputed \texttt{eigh}.
+
+\paragraph{Direct Technical Relationship to \citet{Balestriero2026JEPA}.}
+Among concurrent works, \citet{Balestriero2026JEPA} is the closest neural-network twin to our framework, and comparing both papers side by side clarifies what is uniquely theirs versus uniquely ours. Credit belongs squarely to \citet{Balestriero2026JEPA} for formalizing ``good-view vs.\ bad-view'' nuisance bounds (Theorems~2--4), demonstrating massive vision--text JEPA scaling (a 109M text JEPA outperforming 72B LLMs against DINOv2 with $42\times$ higher sample efficiency than next-token prediction), cross-dataset COCO captioning via a single rigid rotation fitted on 30k Flickr pairs, and pair-free zero-shot classification. Five concrete connections link our results to theirs:
+\begin{enumerate}
+  \item \emph{Closely related relational operators, zero neural network:} Their Proposition~1 defines the normalized positive-pair operator $K_\pi = D^{-1/2}\Pi D^{-1/2}$ and shows whitened neural JEPAs approximate its top eigenvectors up to $Q\in O(k)$. On our symmetric world graphs (\texttt{E6}, Sections~\ref{sec:unification}--\ref{sec:capital}), our degree-normalized coupling $\tilde{K} = D^{-1/2} W D^{-1/2}$ has the identical normalized operator form (whereas our 50K English corpus construction uses the related log-transformed, shifted, positive-clipped shifted-PPMI operator of \citet{Levy2014PMI}). We prove in Lean~4 that five analytical families unify $\tilde{K}$'s spherical equilibria, and show empirically that they can be computed directly on a CPU with zero neural networks.
+  \item \emph{Total-covariance whitening vs.\ truncated-band weighting:} Their Proposition~1 assumes strict hard whitening ($\mathbb{E}_p[hh^\top]=I_k$), yet their Figure~6 empirically observes alignment concentrating in leading high-variance directions and decaying along trailing modes. Our Lean~4 module \texttt{IsotropySNRTradeoffLaws.lean} proves that total-covariance whitening across an unresolved noise zone ($0<|S|<D$) crashes semantic $\mathrm{traceSNR}$ and amplifies nearest-centroid noise quadratically by $(1+s^2/\sigma^2)^2$---matching the $59.33\%\to 50.33\%$ 5-LLM crash on our small \texttt{E6} graph. Conversely, Section~\ref{sec:scaling} shows transparently that unweighted singular vectors ($p=0$) restricted to the truncated top-$k$ modes of a large 300M-token shifted-PPMI SVD do \emph{not} crash (matching \citet{Levy2015Improving} and tying or slightly outperforming $p=\tfrac{1}{2}$), illustrating why the retained noise-zone hypothesis is essential.
+  \item \emph{\texttt{SIGReg} weight sensitivity vs.\ zero-knob Coherence Capital:} In their Sections~3.2 and~4.3, their anti-collapse \texttt{SIGReg} weight requires careful stabilization---without gradient clipping, 3 of 36 runs at the default weight collapse abruptly between epochs 20 and 60 (as does every alternative weight tried; gradient clipping stabilizes $\lambda\in\{0.005,0.02,0.1\}$), and at scale a fourth seed with twice the effective \texttt{SIGReg} weight drops WIT alignment from $.184$ to $.121$. This mirrors fixed-$\gamma$ sensitivity, eliminated analytically in our non-neural solver by scale-invariant Coherence Capital $C_p(Z)=I_\phi(Z)\cdot\PR(Z)^p$ ($0.00\text{ pp}$ drift across $10^6\times$ coupling rescaling, zero \texttt{eigh}, scaling to $50{,}257$ words).
+  \item \emph{``Good views'' and eigengap bounds explain our empirical signatures:} Their Theorem~2 (eigengap mismatch) aligns with the $D^\star\approx 100$ saturation and $D=1024$ degradation observed in our May 2026 \emph{Platonic Rotation}; their Proposition~4 (next-token prediction as a ``bad-view JEPA'' with softmax log-partition uniformity) contextualizes why nuisance-free world-graph relations steer $5/5$ LLMs cleanly, why stripping token-0 attention sinks lifts 3-LLM sentence alignment to $91.92\%$, and connects softmax uniformity directly to Theorem~\ref{thm:infonce_nematic}'s exact Nematic expansion.
+  \item \emph{Rigid rotation OOD generalization \& symmetry breaking:} Their Table~10 confirms that replacing an orthogonal rotation with an unconstrained linear map or 2-layer MLP overfits Flickr and loses $\sim 20\%$ OOD on COCO (CIDEr $.635$/$.585$ vs.\ $.802$ beam~3; $.652$/$.597$ vs.\ $.832$ consensus), corroborating our May 2026 leave-one-domain-out transfer ($95.5\%$--$100.0\%$). Likewise, our Lean~4 $K!$ Gram-automorphism theorem sharpens their Proposition~2 into the exact symmetry-breaking obstruction tested in \texttt{E7b}.
+\end{enumerate}
+
+\paragraph{Positioning Within the December 2026 PRH Debates and Co-Occurrence Theory.}
+Concurrent theoretical work has connected word co-occurrence statistics directly to emergent representation geometry---\citet{Karkada2026Symmetry} show how statistical symmetries shape geometric structures, \citet{Nava2026Hierarchy} derive hierarchical concept trees from pairwise word co-occurrence, and \citet{Doshi2026Theory} propose a belief-propagation theory of Platonic representations in language models---while \citet{Wang2026PRHDebates} synthesize four live debates in the field that sharpen both what our experiments establish and what remains open:
+\begin{enumerate}
+  \item \emph{Debate 1 (``Is PRH proven?''):} Idealized neural proofs~\citep{Huh2024Platonic,Balestriero2026JEPA} face formal critiques when real networks violate simplifying assumptions---for instance, \citet{Li2026SameState} identifies vacuous same-state pair assumptions in one JEPA uniqueness argument. Rather than claiming a universal proof over arbitrary neural networks, we take a \textbf{constructive approach}: we build analytical distributional/oscillator equilibria on a CPU with zero neural networks, machine-check their algebraic equivalences in Lean~4, and test whether five fixed 7B--9B LLMs align with and respond causally to those equilibria as the count/oscillator corpus scales (noting explicitly that varying \emph{LLM} scale across e.g.\ Pythia checkpoints remains an important next step in Section~\ref{sec:next_steps}).
+  \item \emph{Debate 2 (``What structure is shared?''):} Skeptical null-calibrated analyses argue that unsupervised global spectral similarity collapses to local neighborhoods~\citep{Groger2026Aristotelian} or qualitative relational structure rather than metric geometry~\citep{You2026Structure}. Our experiments test a supervised, anchor-fitted rigid orthogonal rotation $R\in O(D)$ (evaluated strictly out-of-sample via Top-$k$ retrieval, leave-one-domain-out transfer, and live causal intervention inside five 7B--9B LLMs)---demonstrating substantial shared $O(D)$ metric geometry under anchored rotation while leaving pair-free global calibration as an explicit $O(D)\times S_K$ boundary (\texttt{E7b}).
+  \item \emph{Debate 3 (``Input richness'' and ``Converging with respect to what?''):} \citet{Wang2026PRHDebates} note that sparse descriptions bound measurable alignment and that neural-to-neural agreement leaves the convergence target unspecified. Our blindfolded vs.\ unredacted contrast directly illustrates how entity-level text richness bounds measurable steering ($24.85\%$--$28.33\%$ blindfolded vs.\ $38.22\%$--$45.77\%$ unredacted; note that subject-name-only $26.64\%$ exceeds blindfolded at $D=256$ by activating entity identity stored in unanimous-recall LLMs, see Section~\ref{sec:scaling}), while evaluating frozen LLMs against a fixed non-neural analytical equilibrium specifies an explicit non-neural reference point.
+  \item \emph{Debate 4 (``Reality'' and ``Senses of similarity''):} Following \citet{Wang2026PRHDebates}, we explicitly do \textbf{not} claim that text-only convergence proves convergence to physical reality, nor that shared corpus statistics eliminate architectural contributions (top-1 alignment on 5 LLMs is $\approx 39\%$--$41\%$ at $d_{\mathrm{proj}}=256$, leaving substantial model-specific structure). Rather, zero-NN alignment and steering show that an appreciable core of the shared $O(D)$ geometry is already recoverable from linguistic co-occurrence without backpropagation, while physical grounding belongs to cross-modal and scientific domains and context-dependent similarity (e.g., color vs.\ size) motivates task-selected projections or gauge sections (Section~\ref{sec:transformers}).
+\end{enumerate}
+
+\paragraph{Hyperspherical and Coupled-Oscillator Views of Transformers.}
+\citet{Lohe2009} generalized \citet{Kuramoto1984} synchronization to $S^{D-1}$ and $\mathrm{SU}(2)$. \citet{Geshkovski2025Transformers} modeled continuous-depth self-attention as an interacting particle / Kuramoto-like system on $S^{d-1}$ exhibiting clustering, and \citet{Loshchilov2024nGPT} (\texttt{nGPT}) constrained transformer states and weights to the unit hypersphere for $4$--$20\times$ faster convergence. In Section~\ref{sec:transformers}, we cite these works directly and pair them with three Lean~4 single-step structural modules—explicitly including a formal obstruction theorem showing where discrete normalized blocks \emph{cannot} be a reversible continuous ODE flow.
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}p{2.95cm}ccccX@{}}
+\toprule
+\textbf{Work} & \textbf{\shortstack{Zero-NN\\Manifold}} & \textbf{\shortstack{Scale-Inv.\\0-Knob}} & \textbf{\shortstack{Live LLM\\Steering}} & \textbf{\shortstack{Sub-ms\\Frozen $R_0$}} & \textbf{Key Mechanism / Distinction} \\
+\midrule
+\citet{Levy2014PMI,Levy2015Improving}; \citet{Pennington2014GloVe}; \citet{Arora2016RandWalk,Arora2017SIF} & Yes (SVD-PPMI) & No & No & No & Shifted-PPMI SVD ($p\in\{0,\tfrac{1}{2}\}$), \texttt{GloVe}, \texttt{RAND-WALK}, \texttt{SIF} pooling (foundation of our \S\ref{sec:scaling} spectral arm; no spherical oscillator dynamics, LLM steering, or frozen-$R_0$ settling) \\
+\citet{Wang2020AlignUniform}; \citet{HaoChen2021Spectral} & No & No & No & No & Hyperspherical InfoNCE uniformity; spectral contrastive loss for neural encoders \\
+\citet{Bengio2004OutOfSample}; \citet{Coifman2006Diffusion} & Yes (spectral) & No & No & Row proj. & Classical Nystr\"om / Diffusion Maps (requires dense \texttt{eigh}; no frozen-$R_0$ stability) \\
+\citet{Huh2024Platonic} (PRH) & No & No & No & No & Empirical cross-model convergence (vision $\leftrightarrow$ language) via mutual $k$-NN / CKA \\
+\citet{Jha2025Vec2Vec} (\texttt{vec2vec}) & No & No & No & No & Unsupervised neural CycleGAN-style translation between neural embedding spaces \\
+\citet{Sharpe2026PlatonicRotation} (May 2026) & No & No & No & No & Constructive $99.3\%$ Procrustes rotation + \emph{Platonic Centroid} across 7 text embedders \\
+\citet{Balestriero2026JEPA} (Oct 2026) & No & No & No & No & Formal PRH theorem for neural JEPAs trained on ``good views'' ($42\times$ sample efficiency) \\
+\citet{Cheng2026PlatosKey} (\emph{Plato's Key}) & No & No & Yes (12) & No & Orthogonal Procrustes + scale swaps internal hidden states between two neural LLMs \\
+\citet{Geshkovski2025Transformers}; \citet{Loshchilov2024nGPT} & No & No & No & No & Spherical Kuramoto-like view of self-attention; unit-hypersphere normalized GPT \\
+\citet{Karkada2026Symmetry}; \citet{Nava2026Hierarchy}; \citet{Doshi2026Theory} & Partial (theory) & No & No & No & Co-occurrence symmetry, hierarchical trees, and belief-propagation theory of PRH \\
+\citet{Wang2026PRHDebates}; \citet{Groger2026Aristotelian}; \citet{You2026Structure} & No & No & No & No & Synthesis of 4 PRH debates; null-calibrated local vs.\ global relational critiques \\
+\midrule
+\textbf{This Work (\emph{The Platonic Manifold})} & \textbf{Yes} & \textbf{Yes ($C_p$)} & \textbf{Yes (5/5)} & \textbf{Yes} & \textbf{Lean~4 spine (209 nodes) + Coherence Capital $C_p=I_\phi\cdot\PR^p$ ($10^6\times$ invariant, 0 SVD) + $1\text{M}\to 300\text{M}$ scaling \& 0\%-Wiki audit ($99.7\%$ GPT-2, $100\%$ OAI, $45.8\%$--$51.6\%$ 5-LLM steering) + $0.16$--$1.52\text{ ms}$ frozen-$R_0$ settling} \\
+\bottomrule
+\end{tabularx}
+\caption{Positioning of \emph{The Platonic Manifold} relative to prior work on PRH, spectral contrastive learning, coupled-oscillator transformers, and cross-model representation transfer.}
+\label{tab:prior_art}
+\end{table}
+
+% =========================================================================
+\section{From the Platonic Centroid to Algebraic Unification}
+\label{sec:unification}
+% =========================================================================
+
+\subsection{Empirical Starting Point: Rigid Rotation and the Platonic Centroid}
+\label{sec:centroid}
+
+In our May 2026 study \emph{The Platonic Rotation}~\citep{Sharpe2026PlatonicRotation}, we aligned seven pretrained text embedders on a 2,000-sentence, ten-domain corpus in a shared $D$-dimensional spherical chart via closed-form orthogonal Procrustes~\citep{Schonemann1966}. Between \texttt{gemini-embedding-001} (768d) and OpenAI \texttt{text-embedding-3-large} (3072d), a single rigid rotation achieved \textbf{99.3\%} held-out top-1 paired retrieval ($95.5\%$--$100.0\%$ when holding out entire semantic domains), with shared intrinsic dimensionality saturating at $D^\star \approx 100$--$134$ (capturing $\approx 56\%$ of each encoder's variance; trailing dimensions overfit in-sample and hurt generalization).
+
+Projecting all seven encoders into one Procrustes-aligned chart and computing their capability-weighted spherical mean defined the \textbf{Platonic Centroid} $C^\star$ and leave-self-out \emph{Platonic Centroid Score} $\mathrm{PCS}(e) \in [0.977, 0.998]$ (Figure~\ref{fig:centroid}), with high-capacity encoders clustering at $\ge 0.994$. That observation posed the guiding question of this paper: \emph{if independent models all orbit a single limiting centroid $C^\star$, what analytical equation defines $C^\star$---and can we compute it from pure relational physics with zero neural networks?}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_platonic_centroid.png}
+\caption{Motivating observation from \citet{Sharpe2026PlatonicRotation}: Platonic Centroid Score (PCS) of seven independent text embedders aligned via rigid orthogonal Procrustes to the leave-self-out capability-weighted spherical centroid $C^\star$ ($\mathrm{PCS}\in[0.977,0.998]$). Convergent high-capacity encoders motivate asking whether $C^\star$ is an analytical equilibrium of relational co-occurrence rather than a neural-architecture artifact.}
+\label{fig:centroid}
+\end{figure}
+
+\subsection{Hyperspherical Lohe Oscillators \texorpdfstring{$\equiv$}{=} 2nd-Order InfoNCE \texorpdfstring{$\equiv$}{=} Higham NCM}
+\label{sec:algebraic}
+
+Given a strictly train-only, symmetric, degree-normalized sparse relational coupling matrix $\tilde{K} \in \mathbb{R}^{N \times N}$, place $N$ unit-norm oscillators $Z = [z_1,\dots,z_N]^\top \in (S^{D-1})^N$ on the hypersphere with empirical mean $\bar{z} = \frac{1}{N}\sum_{i=1}^N z_i$ and second-moment covariance $C = \frac{1}{N} Z^\top Z$. Attractive coupling alone collapses all oscillators to rank-1 consensus; adding mean-centering and nematic quadrupole repulsion defines the \textbf{mean-centered Nematic Lohe free energy}:
+\begin{equation}
+\label{eq:nematic_lohe}
+F(Z) \;=\; \frac{1}{2}\Tr(Z^\top \tilde{K} Z) \;-\; \frac{\gamma_{\mathrm{nem}}}{4N}\|Z^\top Z\|_F^2 \;-\; \frac{\gamma_m N}{2}\|\bar{z}\|^2.
+\end{equation}
+Projecting the Euclidean gradient $\nabla_{z_i} F(Z) = \sum_{j=1}^N \tilde{K}_{ij} z_j - \gamma_{\mathrm{nem}} C z_i - \gamma_m \bar{z}$ onto $T_{z_i} S^{D-1}$ gives the continuous-time spherical Lohe flow~\citep{Lohe2009}:
+\begin{equation}
+\label{eq:lohe_flow}
+\dot{z}_i \;=\; \Pi_{T_{z_i} S^{D-1}}\!\left(\sum_{j=1}^N \tilde{K}_{ij} z_j - \gamma_{\mathrm{nem}} C z_i - \gamma_m \bar{z}\right).
+\end{equation}
+In \texttt{SpectralLoheNystromDuality.lean}, two spine-rooted Lean~4 theorems (\texttt{nematicLoheEnergy\_su2Energy\_bridge}, \texttt{nematicLohe\_quat\_descent\_eq\_loheRHS\_sub\_nematic}) ground~\eqref{eq:nematic_lohe}--\eqref{eq:lohe_flow} directly in quaternionic $\mathrm{SU}(2)$ oscillator dynamics at $D=4$ ($S^3 \cong \mathrm{SU}(2)$), generalizing seamlessly to $S^{D-1}$ in $O(N D^2)$ per step.
+
+Three seemingly distinct frameworks now collapse identically into~\eqref{eq:nematic_lohe}:
+\begin{theorem}[Algebraic Equivalence: InfoNCE $\equiv$ Nematic Lohe $\equiv$ Burer--Monteiro NCM]
+\label{thm:infonce_nematic}
+For any $Z \in (S^{D-1})^N$ with Gram matrix $X = Z Z^\top \succeq 0$ ($\diag(X)=\mathbf{1}$) and any $\beta \in \mathbb{R}$:
+\begin{enumerate}
+  \item \textbf{Second-Order Spherical InfoNCE Uniformity (\textup{\texttt{infonce\_second\_order\_eq\_mean\_plus\_nematic}}):}
+  \begin{equation}
+  \frac{1}{N^2}\sum_{i=1}^N \sum_{j=1}^N \left(1 + \beta\langle z_i, z_j\rangle + \frac{\beta^2}{2}\langle z_i, z_j\rangle^2\right)
+  \;=\; 1 + \beta\|\bar{z}\|^2 + \frac{\beta^2}{2}\|C\|_F^2.
+  \end{equation}
+  Thus first-order InfoNCE repulsion is exact mean-centering $-\gamma_m\bar{z}$ and second-order repulsion is exact Nematic quadrupole repulsion $-\gamma_{\mathrm{nem}} C z_i$, collapsing $O(N^2 D)$ pairwise sums into $O(N D^2)$.
+  \item \textbf{Burer--Monteiro Nearest Correlation Factorization (\textup{\texttt{nematicLoheEnergy\_complete\_square}}):} Using $\|Z^\top Z\|_F^2 = \|X\|_F^2$ and $N\|\bar{z}\|^2 = \frac{1}{N}\mathbf{1}^\top X \mathbf{1}$,
+  \begin{equation}
+  F(Z) \;=\; -\frac{\gamma_{\mathrm{nem}}}{4N}\left\|X - \frac{N}{\gamma_{\mathrm{nem}}}\tilde{K}\right\|_F^2 - \frac{\gamma_m}{2N}\mathbf{1}^\top X \mathbf{1} + \mathrm{const}.
+  \end{equation}
+  Over the full elliptope $\{X\succeq 0:\diag(X)=\mathbf{1}\}$, Higham's Nearest Correlation Matrix problem~\citep{Higham2002NCM} is globally convex; $X=ZZ^\top$ is its rank-$D$ Burer--Monteiro factorization~\citep{Burer2003,Boumal2016BM}.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{In words.} Contrastive learning (second-order InfoNCE), hyperspherical oscillator physics (Nematic Lohe), and convex correlation-matrix geometry (Higham's NCM) are not merely analogous---they are algebraically the exact same optimization problem. First-order contrastive repulsion removes the global mean direction, while second-order repulsion prevents dimensional collapse through a low-rank $O(N D^2)$ quadrupole force.
+
+Direct numerical verification via \texttt{reproduce.py} ($N=128$, $D=32$, seed 42) confirms $|\mathrm{LHS}-\mathrm{RHS}| \le \varepsilon_{\mathrm{mach}} \approx 2.22\times 10^{-16}$ across $\beta\in\{0.5,1,2,5\}$ (truncation error vs.\ exact $\mathbb{E}[\exp(\beta\langle z_i,z_j\rangle)]$ is $0.019\%$ at $\beta=0.5$, $0.177\%$ at $\beta=1$, $1.841\%$ at $\beta=2$, diverging to $41.919\%$ at $\beta=5$). On our 900-entity world graph (\texttt{FINDINGS\_E6\_v4.md} Step~0 forensics), Nematic Lohe reaches Higham's convex NCM optimum to \textbf{CKA = 0.9991} ($\mathrm{Gram}\ r = 0.9991$, $98.19\%$ variance inside the top-256 eigenspace), correlates at $\mathrm{Gram}\ r = 0.7760$ with 400-epoch SGD InfoNCE (\texttt{results\_analytical\_theory\_suite.json}), and at $\gamma=20$ matches the five flagship LLMs' Wang--Isola uniformity ($-3.7269$ vs.\ $-3.7039$).
+
+\subsection{Spectral Water-Filling, Fiedler Collapse, and Strictly Full-Rank Cures}
+\label{sec:spectral_duality}
+
+Relaxing the elliptope $\{G \succeq 0 : G_{ii}=1\}$ to the trace-matched spectrahedron $\{G \succeq 0 : \Tr(G)=N\}$ exposes the exact spectral geometry of~\eqref{eq:nematic_lohe} (38 Lean~4 theorems in \texttt{SpectralLoheNystromDuality.lean}, \texttt{0 sorry}):
+
+\begin{theorem}[Spectral Lohe--Nystr\"om--Fiedler Unification \& Full-Rank Cures]
+\label{thm:spectral_unification}
+Let $K = dI - \mathcal{L} \in \mathbb{R}^{N\times N}$ be Hermitian with eigenvalues $\lambda_0 \ge \lambda_1 \ge \dots \ge \lambda_{N-1}$ and positive-part trace $\gamma_{\mathrm{Nys}} := \Tr(K_+) = \sum_{\lambda_m>0}\lambda_m > 0$:
+\begin{enumerate}
+  \item \textbf{Exact Matrix Water-Filling \& $d$-Regular Fiedler Collapse (\textup{\texttt{spectral\_waterfilling\_global\_minimizer}}, \textup{\texttt{fiedler\_bifurcation\_threshold\_and\_rank1\_collapse}}):} Over the full matrix spectrahedron $\{G\succeq 0 : \Tr(G)=N\}$, minimizing $E_{\mathrm{Lohe}}(G;\gamma) = -\frac{1}{2}\Tr(KG) + \frac{\gamma}{4N}\|G\|_F^2$ admits the unique global minimizer sharing the eigenbasis of $K$ with eigenvalues
+  \begin{equation}
+  \sigma_m^\star(\gamma) = \frac{N}{\gamma}\bigl(\lambda_m - \tau(\gamma)\bigr)_+, \qquad \sum_{m=0}^{N-1} \sigma_m^\star(\gamma) = N.
+  \end{equation}
+  Mode $k$ activates iff $\gamma > \gamma_{\mathrm{crit}}(k) := \sum_{m<k}(\lambda_m-\lambda_k)$. On a connected $d$-regular coupling graph ($\forall i,\sum_j K_{ij}=d$) with simple Fiedler eigenpair, $\gamma_{\mathrm{crit}}(1) = \lambda_0 - \lambda_1 = \mu_F$: for $0 < \gamma \le \mu_F$, Nematic Lohe collapses strictly to rank-1 consensus ($\PR(G^\star)=1$).
+  \item \textbf{Exact Coincidence With Diffusion Nystr\"om ($t=\tfrac{1}{2}$)} ({\small\textup{\texttt{nematicLohe\_eq\_diffusionNystrom\_half\_at\_trace\_gamma}}}, {\small\textup{\texttt{schatten\_p\_lohe\_eq\_diffusionNystrom\_t}}}): At $\gamma=\gamma_{\mathrm{Nys}}=\Tr(K_+)$, $\tau=0$ and
+  \begin{equation}
+  G_{\mathrm{Lohe}}^\star(\gamma_{\mathrm{Nys}}) \;=\; \frac{N}{\Tr(K_+)}\,K_+.
+  \end{equation}
+  Over $K$-commuting spectra $\{\sigma \ge 0:\sum_m \sigma_m=N\}$, Schatten-$p$ repulsion with $p=1+\frac{1}{2t}$ recovers arbitrary-$t$ Diffusion Nystr\"om ($\sigma_m^\star \propto \lambda_{m,+}^{2t}$), while retaining a hard cutoff on $\lambda_m \le \tau$.
+  \item \textbf{Two Strictly Full-Rank Analytical Cures (\textup{\texttt{entropicLohe\_eq\_graphHeatKernel\_full\_rank}}, \textup{\texttt{entropicLohe\_heatKernel\_matrix\_posDef\_and\_no\_collapse}}, \textup{\texttt{burgLogDetLohe\_eq\_laplacianResolvent\_full\_rank}}, \textup{\texttt{burg\_logDet\_sitewise\_directional\_deriv}}):} Over $K$-commuting spectra, replacing quadratic repulsion with Von Neumann entropy $\frac{1}{2\beta}\sum_m \sigma_m\log \sigma_m$ yields the strictly positive-definite \textbf{Graph Heat Kernel} $G_{\mathrm{VN}}^\star(\beta) = \frac{N}{\Tr(\exp(-\beta\mathcal{L}))}\exp(-\beta\mathcal{L})\succ 0$; replacing it with $-\frac{\alpha}{2}\sum_m \log\sigma_m$ yields the exact \textbf{Graph Laplacian Resolvent} $G_{\mathrm{Burg}}^\star(\alpha) = \alpha((\tau-d)I+\mathcal{L})^{-1}\succ 0$, whose sitewise spherical directional derivative requires zero \texttt{eigh} ($+\frac{\alpha}{N} C^{-1} z_i$).
+  \item \textbf{Directed Bipartite Jordan--Wielandt Duality (\textup{\texttt{jordanWielandt\_eigenpair\_iff\_svd}}, \textup{\texttt{bipartite\_productSphere\_frobSq\_identity}}):} Asymmetric couplings $M\in\mathbb{R}^{N\times N}$ embed onto $S^{d/2-1}\times S^{d/2-1}$ via $\mathcal{H}(M)=\left(\begin{smallmatrix}0&M\\M^\top&0\end{smallmatrix}\right)$ with exact harmonic-mean PR lower bound $\frac{2}{\PR(z_L)^{-1}+\PR(z_R)^{-1}} \le \PR(e)$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{In words.} The repulsion strength $\gamma$ acts like a water level filling up the eigenmodes of the relational graph from strongest to weakest: if $\gamma$ is below the graph's Fiedler gap, every concept collapses onto a single point; when $\gamma$ equals the positive spectral trace $\Tr(K_+)$, oscillator equilibrium coincides identically with Diffusion Nystr\"om ($t=\tfrac{1}{2}$). Swapping quadratic repulsion for Von Neumann entropy or a Burg log-determinant removes the hard cutoff altogether, yielding the Graph Heat Kernel and Graph Laplacian Resolvent.
+
+\subsection{Empirical Convergence: The Five-LLM Pareto Plateau \& Isotropy--SNR Trade-Off}
+\label{sec:pareto}
+
+Evaluating all five analytical geometry families against five flagship 7B--9B LLMs (\texttt{Llama-3.1-8B}, \texttt{Qwen2.5-7B}, \texttt{Gemma-2-9B}, \texttt{Mistral-7B-v0.1}, \texttt{Falcon3-7B-Base}) on the fail-closed \texttt{E6~v4} world graph ($n_{\mathrm{tr}}=900$, $\mathrm{val}=241$, $\mathrm{test}=388$, $\mathrm{comb}=629$, $D=256$, $D_{\mathrm{proj}}=192$; Figure~\ref{fig:pareto} and Table~\ref{tab:pareto}) reveals two decisive results:
+\begin{enumerate}
+  \item \textbf{Universal Pareto Plateau:} All five val-selected analytical families---both hard-cutoff operators (Nystr\"om, trace-matched Lohe) and all three full-rank cures (Heat Kernel, Resolvent, Burg Lohe)---plus an unfused $S^{127}\times S^{127}$ product sphere ($68.51\%$) converge onto a narrow \textbf{66.55\%--68.61\%} \texttt{test\_388} Top-10 plateau ($22.99\%$--$23.51\%$ Top-1; $58.54\%$--$60.10\%$ \texttt{comb-629}). Setting $\gamma=\gamma_{\mathrm{Nys}}=45.39$ lifts Nematic Lohe empirical PR from $38.49$ (at rank-starved $\gamma=10$) to $146.28$, matching \texttt{nystrom\_t=0.5} ($146.56$) to $0.2\%$ and gaining $+9.85\text{ pp}$ on \texttt{test\_388}.
+  \item \textbf{Isotropy--SNR Trade-Off:} At $\PR > 200$, unregularized whitening (\texttt{nystrom\_t=0.0}, floor $10^{-6}$, $\PR=218.49$) crashes combined Top-10 to \textbf{50.33\%}, whereas Tikhonov-regularized whitening ($\eta=0.05$, $\PR=205.16$) avoids collapse ($58.70\%$ comb / $65.88\%$ test). Two Lean~4 modules explain this mechanistically: \texttt{IsotropySNRTradeoffLaws.lean} (13 thms / 5 reg.) proves that in a two-zone spiked model, total whitening maximizes $\mathrm{matPR}$ while collapsing semantic $\mathrm{traceSNR} < r/(D-r)$ and inflating nearest-centroid noise-to-signal quadratically by $(1+s^2/\sigma^2)^2$; \texttt{OutOfSampleSpectralTransferLaws.lean} (11 thms / 8 reg.) proves why diagonal-only rescaling cannot break equicorrelation ceilings.
+\end{enumerate}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig2_pareto_spectral_unification.png}
+\caption{Continuous five-LLM Pareto convergence across analytical families (left) and val-selected \texttt{test\_388} Top-10 plateau (right; \texttt{results\_pareto\_burg\_resolvent\_5llm.json}). All five unified families converge to $66.55\%$--$68.61\%$, whereas rank-starved fixed $\gamma=10$ ($58.76\%$) and unregularized whitening ($50.33\%$ comb) fail at opposite ends of the Goldilocks spectral ridge.}
+\label{fig:pareto}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+\toprule
+\textbf{Analytical Family ($D=256$, $D_{\mathrm{proj}}=192$)} & \textbf{PR} & \textbf{val\_241} & \textbf{test T1} & \textbf{test T10} & \textbf{MRR} & \textbf{comb T10} \\
+\midrule
+\texttt{nystrom\_t=0.5} \emph{(val-sel baseline, $0.646\text{ s}$)} & 146.56 & 76.85\% & 23.51\% & 68.20\% & 0.3769 & 59.33\% \\
+\texttt{nematic\_lohe\_auto\_g=45.4} \emph{(val-sel)} & 146.28 & 77.26\% & 23.40\% & 68.61\% & 0.3782 & 60.10\% \\
+\textbf{\texttt{coherence\_capital\_p=0.5}}$^\dagger$ \emph{(0-$\gamma$, 0-\texttt{eigh}, \S\ref{sec:capital})} & 144.75 & 77.76\% & 23.30\% & \textbf{68.87\%} & 0.3777 & 59.94\% \\
+\texttt{tikh\_heat\_kernel\_b=2.0} \emph{(full-rank cure)} & 153.50 & 76.93\% & 22.99\% & 67.73\% & 0.3725 & 59.46\% \\
+\texttt{tikh\_resolvent\_d=1.0} \emph{(full-rank cure)} & 193.86 & 76.68\% & 23.35\% & 67.22\% & 0.3754 & 59.62\% \\
+\texttt{burg\_logdet\_lohe\_a=2.0} \emph{(0-\texttt{eigh} full-rank)} & 214.44 & 75.85\% & 23.45\% & 66.55\% & 0.3730 & 58.54\% \\
+\texttt{product\_sphere\_wk\_x\_wd\_burg\_a1} ($S^{127}\!\times\!S^{127}$) & 144.89 & 77.18\% & 21.24\% & 68.51\% & 0.3639 & 59.84\% \\
+\midrule
+\texttt{tikh\_nys\_t=0.0} \emph{(reg.\ whitening, $\eta=0.05$)} & 205.16 & 75.60\% & 23.25\% & 65.88\% & 0.3716 & 58.70\% \\
+\texttt{nematic\_lohe\_g=10} \emph{(rank-starved control)} & 38.49 & 69.63\% & 13.71\% & 58.76\% & 0.2768 & 48.52\% \\
+\texttt{nystrom\_t=0.0} \emph{(unreg.\ whitening crash)} & 218.49 & --- & --- & --- & --- & 50.33\% \\
+\midrule
+\emph{REF: \texttt{bge-large} / \texttt{e5-large} (335M neural)} & \emph{39.3/31.7} & \emph{87.4/86.6\%} & \emph{35.5/37.0\%} & \emph{78.6/80.4\%} & \emph{0.494/0.514} & \emph{71.6/73.0\%} \\
+\emph{REF: LLM-to-LLM (20 pairs, 7B--9B)} & \emph{72.35} & \emph{---} & \emph{---} & \emph{---} & \emph{---} & \emph{94.79\%} \\
+\bottomrule
+\end{tabularx}
+\caption{Five-LLM Pareto plateau on the fail-closed \texttt{E6~v4} world graph (\texttt{results\_pareto\_burg\_resolvent\_5llm.json}; retrieval pools are strictly held-out items only: $n_{\mathrm{val}}=241$, $n_{\mathrm{test}}=388$, $n_{\mathrm{comb}}=629$; $^\dagger$from \texttt{results\_coherence\_capital\_lohe\_5llm.json}, where baseline \texttt{nystrom\_t=0.5} scores $68.14\%$ vs.\ $68.20\%$, a $0.06\text{ pp}$ run-to-run offset). All five analytical families plus zero-knob Coherence Capital ($p=0.5$) converge onto one plateau, while LLM-to-LLM alignment ($94.79\%$ comb) remains substantially higher.}
+\label{tab:pareto}
+\end{table}
+
+% =========================================================================
+\section{Coherence Capital Ascent: Zero-Knob Discovery of a 50,257-Word English Platonic Manifold}
+\label{sec:capital}
+% =========================================================================
+
+Theorem~\ref{thm:spectral_unification} explains why fixed-$\gamma$ Nematic Lohe starves, but it leaves two severe obstacles to scaling analytical manifolds to natural language ($V=50{,}257$ tokens): (i) fixed-$\gamma$ Lohe collapses whenever couplings are rescaled ($K \mapsto cK$) or vocabulary grows ($200 \to 900 \to 50{,}257$), and (ii) computing $\gamma_{\mathrm{Nys}}=\Tr(K_+)$ or Nystr\"om requires dense eigendecomposition (\texttt{eigh}), which is intractable at $V=50{,}257$.
+
+We resolve both obstacles simultaneously with a single scale-invariant physical law---our first primary contribution.
+
+\subsection{Variational Definition, Self-Tuning Law, and Exact Fixed Point}
+
+\begin{definition}[Coherence Capital on $(S^{D-1})^N$]
+Given symmetric relational coupling $K \in \mathbb{R}^{N\times N}$ and oscillator states $Z \in (S^{D-1})^N$, define the alignment energy $I_\phi(Z) := \langle K, Z Z^\top\rangle$ and spectral participation ratio $\PR(Z) := N^2 / \|Z^\top Z\|_F^2$~\citep{Bell1970PR,Gao2017PR}. For richness exponent $p \ge 0$ (with canonical values $p=\tfrac{1}{2}$ and $p=1$), \textbf{Coherence Capital} is the product
+\begin{equation}
+\label{eq:coherence_capital}
+C_p(Z) \;:=\; I_\phi(Z)\cdot \PR(Z)^p \;=\; \langle K, Z Z^\top\rangle \cdot \left(\frac{N^2}{\|Z^\top Z\|_F^2}\right)^p.
+\end{equation}
+\end{definition}
+
+Coherence Capital requires \emph{both} relational coherence ($I_\phi > 0$) and high effective dimensionality ($\PR > 1$): rank-1 consensus crushes $\PR \to 1$, while isotropic noise crushes $I_\phi \to 0$. Ascending $\log C_p(Z)$ yields a closed-form, self-tuning Nematic Lohe law with \emph{zero} $\gamma$ hyperparameter and \emph{zero} \texttt{eigh} (19 Lean~4 theorems in \texttt{CoherenceCapitalPlatonicLohe.lean}, \texttt{0 sorry}, independently audited \texttt{PASS}):
+
+\begin{theorem}[Coherence Capital $\equiv$ Self-Tuning Scale-Invariant Nematic Lohe]
+\label{thm:coherence_capital}
+In the positive-coherence basin $I_\phi(Z) > 0$:
+\begin{enumerate}
+  \item \textbf{Exact $K\mapsto cK$ Scale Invariance (\textup{\texttt{coherenceCapital\_PR\_scale\_invariance}}):} $C_p$ is degree-1 homogeneous in $K$, so its log-gradient
+  \begin{equation}
+  \label{eq:cc_grad}
+  \nabla_Z \log C_p(Z) \;=\; \frac{2}{I_\phi(Z)}\!\left(K Z - \frac{\gamma_{\mathrm{auto}}(Z)}{N}\,Z(Z^\top Z)\right),
+  \qquad \gamma_{\mathrm{auto}}(Z) \;:=\; \frac{2 p N I_\phi(Z)}{\|Z^\top Z\|_F^2},
+  \end{equation}
+  is identically invariant under arbitrary positive rescaling $K \mapsto c K$ ($c>0$).
+  \item \textbf{Stationarity Equivalence \& Exact $p=\tfrac{1}{2}$ Nystr\"om Fixed Point (\textup{\texttt{coherenceCapital\_PR\_stationary\_iff\_selfTuning\_nematic}}, \textup{\texttt{coherenceCapital\_PR\_nystrom\_selfTuning\_fixedPoint}}):} Spherical stationarity of $C_p(Z)$ is equivalent to self-tuning Nematic Lohe stationarity at $\gamma=\gamma_{\mathrm{auto}}(Z)$. On the spectrahedron $\{G\succeq 0:\Tr(G)=N\}$, Diffusion Nystr\"om $G^\star = \frac{N}{\Tr(K_+)}K_+$ satisfies $\gamma_{\mathrm{auto}}(G^\star) = 2p\,\gamma_{\mathrm{Nys}}$, so at $p=\tfrac{1}{2}$ Coherence Capital uniquely attains the exact Diffusion Nystr\"om fixed point $\gamma_{\mathrm{auto}}(G^\star)=\Tr(K_+)$ without ever computing an eigenvalue.
+  \item \textbf{$d$-Regular Fiedler Instability, $\mathrm{SU}(2)$ Bridge \& Discrete Monotone Trace (\textup{\texttt{coherenceCapital\_PR\_fiedler\_instability}}, \textup{\texttt{coherenceCapital\_PR\_quat\_ascent\_eq\_su2Flow\_add\_nematic}}, \textup{\texttt{discrete\_capital\_ascent\_certified\_trace}}):} On any $d$-regular coupling graph, rank-1 consensus is strictly unstable whenever $2p > (d-\lambda_2)/d$; at $D=4$ log-capital ascent maps identically onto $\mathrm{SU}(2)$ Lohe flow plus nematic repulsion; and for any discrete $\mathbb{R}$-valued gating rule enforcing $C(s_{k+1}) \ge C(s_k)$, the capital trace is monotonically non-decreasing with exact telescoping gain (implemented numerically via float64 \texttt{CapitalLegal} backtracking).
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{In words.} Because Coherence Capital multiplies relational alignment by effective dimensionality, rescaling the coupling graph by $10^6\times$ leaves its ascent direction completely unchanged. The ratio of alignment to spread automatically computes the exact repulsion constant $\gamma_{\mathrm{auto}}(Z)$ at every step---landing right on the Diffusion Nystr\"om fixed point at $p=\tfrac{1}{2}$ without ever hand-tuning $\gamma$ or computing a single eigenvalue.
+
+\subsection{\texorpdfstring{$10^6\times$}{1e6x} Scale Invariance, Cross-Domain Transfer, and the 50,257-Word English Atlas}
+
+Empirical validation across two independently audited suites (\texttt{results\_coherence\_capital\_lohe\_5llm.json} and \texttt{results\_coherence\_capital\_50k\_wikitext.json}, Round-2 \texttt{PASS}; Figure~\ref{fig:cc_50k}) confirms every prediction of Theorem~\ref{thm:coherence_capital}:
+\begin{itemize}
+  \item \textbf{Self-Discovery of $\gamma_{\mathrm{Nys}}$, $10^6\times$ Scale Invariance \& Size-Scaling Boundary (\texttt{results\_coherence\_capital\_lohe\_5llm.json}):} On the 5-LLM world graph (\texttt{test\_388}), $p=0.5$ Coherence Capital self-discovers $\gamma_{\mathrm{self}} = 44.86$ vs.\ exact $\gamma_{\mathrm{Nys}}=45.39$ ($0.9883\times$, zero \texttt{eigh}), achieves \textbf{68.87\%} Top-10 ($+10.10\text{ pp}$ vs.\ fixed $\gamma=10$, $p_{\mathrm{holm}}=0.0010$; parity with Nystr\"om $68.14\%$), and maintains \textbf{0.00\,pp} drift across $10^6\times$ coupling rescaling ($\max|\Delta Z|=9.59\times 10^{-13}$), whereas fixed-$\gamma$ collapses to $4.74\%$--$5.52\%$. Across a $4.5\times$ graph-size sweep ($N\in\{200,900\}$), the over-parameterized $N=200$ split ($\mathrm{dim}/n_{\mathrm{pos}}=128/78=1.64$) exposes an explicit $p=1.0$ over-whitening boundary ($11.08\%$ vs.\ $16.70\%$ at $p=0.5$).
+  \item \textbf{Cross-Domain Transfer (ChEMBL Novel-Scaffold Molecules):} Without tuning $\gamma$ or running \texttt{eigh}, canonical $p=1.0$ Coherence Capital reaches \textbf{41.32\%} balanced accuracy across 100 novel-scaffold ChEMBL folds ($\mathrm{dim}/n_{\mathrm{pos}}\approx 1.09$), outperforming \texttt{lohe\_g10}, \texttt{lohe\_auto\_gamma}, and \texttt{nys\_t05} ($p_{\mathrm{holm}}\le 0.0120$) and tying top spectral/log-det baselines ($40.58\%$--$41.21\%$).
+  \item \textbf{Full 50,257-Word English Platonic Manifold (\texttt{results\_coherence\_capital\_50k\_wikitext.json}):} On a $49.15\text{M}$-token WikiText-103 training pool ($45{,}529$ active words, zero NNs, zero SVD/QR, zero $\gamma$), sparse bipartite Jordan--Wielandt Coherence Capital (\texttt{CC\_dirJW\_p1.0}, $119.0\text{ s}$) aligns to \texttt{GPT-2}'s learned word embeddings (\texttt{wte}) behind a single rigid $O(256)$ rotation at \textbf{72.20\% Top-1 / 95.40\% Top-10} on 2,000 held-out words---beating symmetric randomized PMI-SVD (\texttt{G2\_pmi\_svd\_unit}: $69.15\%$ T1 / $93.25\%$ T10, $56.0\text{ s}$; $+3.05\text{ pp}$ T1, $p_{\mathrm{holm10}}=0.0360$; $+2.15\text{ pp}$ T10, $p_{\mathrm{holm10}}=0.0050$) and matching randomized directed SVD (\texttt{G3\_dir\_svd\_unit}: $73.65\%$ T1 / $96.30\%$ T10, $24.85\text{ s}$) within $-0.90\text{ pp}$ T10 ($p_{\mathrm{holm10}}=0.2024$), while fixed $\gamma=10$ collapses to \textbf{6.65\%} and symmetric \texttt{CC\_sym\_p0.5} scores $60.80\%$ T1 / $88.40\%$ T10 ($194.3\text{ s}$). Both \texttt{G2} and \texttt{G3} use the same randomized SVD solver; Coherence Capital's distinction is reaching near-parity with directed SVD using strictly local, scale-invariant, zero-SVD dynamics. Removing verified token-0 attention sinks lifts mean-pooled \texttt{CC\_dirJW\_p0.5} to \textbf{91.92\%} three-LLM Top-10 on a fresh 400-sentence holdout ($+34.83\text{ pp}$ vs.\ random, $p_{\mathrm{holm8}}=0.0040$).
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig3_coherence_capital_scale_invariance_50k.png}
+\caption{Coherence Capital ascent (\texttt{results\_coherence\_capital\_lohe\_5llm.json} and \texttt{results\_coherence\_capital\_50k\_wikitext.json}): exact $10^6\times$ coupling scale invariance ($0.00\text{ pp}$ drift vs.\ fixed-$\gamma$ collapse) and zero-NN, zero-SVD alignment of the full 50,257-word English atlas (\texttt{CC\_dirJW\_p1.0}) to \texttt{GPT-2} embeddings ($72.20\%$ T1 / $95.40\%$ T10, beating symmetric randomized PMI-SVD and approaching randomized directed SVD).}
+\label{fig:cc_50k}
+\end{figure}
+
+\subsection{Closing the Circle With \emph{The Platonic Rotation}: Zero-NN Alignment to Seven Pretrained Embedders and the Platonic Centroid}
+\label{sec:seven_embedders}
+
+To close the exact empirical circle with our May 2026 \emph{Platonic Rotation} study~\citep{Sharpe2026PlatonicRotation}, we evaluate our pure-physics \textbf{Platonic Manifold coordinates} directly against all seven cached neural text embedders on the original 2,000-sentence corpus (\texttt{results\_zero\_nn\_platonic\_rotation\_7embedders.json}, Figure~\ref{fig:seven_embedders}, Table~\ref{tab:seven_embedders}; organized in the May 2026 release into 10 coarse 200-sentence domain blocks spanning 30 scientific sub-topics, with each cached embedding aligned 1-to-1 with its sentence text), alongside their equal-weighted 7-encoder spherical centroid $C^\star$ anchored on \texttt{OpenAI-3-large} (fitted strictly on train / 9-domain LODO folds), under two strictly zero-leakage regimes:
+\begin{enumerate}
+  \item \textbf{Regime A (Inductive Zero-NN Coherence Capital):} Strictly train-only TF-IDF coupling on 1,400 train sentences solved via zero-knob \texttt{solve\_coherence\_capital\_lohe} ($p=0.5$, $D=128$, zero \texttt{eigh}), settling 600 unseen test sentences via frozen-bath physical settling in \textbf{0.171\,ms/sentence} with exact \textbf{0.0} anchor drift, rotated via a single rigid $R\in O(128)$ ($\|R^\top R - I\|_F < 10^{-14}$).
+  \item \textbf{Regime B (Cross-Corpus WikiText-103 50K Zero-NN Atlas---Zero Corpus TF-IDF):} To rule out any corpus-specific lexical overlap critique, we take our pre-built 50,257-word WikiText-103 Coherence Capital atlas (\texttt{cc\_dirjw\_p05\_80st\_s911.npz}, $45{,}529$ active WT-103 tokens, built solely from Wikipedia with zero neural networks, zero SVD, and \emph{zero access to} \texttt{corpus.jsonl}), compose each sentence by unweighted mean-pooling of its Wikipedia token coordinates across \texttt{GPT-2} BPE tokens ($100.0\%$ vocabulary lookup), and fit one rigid orthogonal Procrustes rotation $R\in O(128)$ into each embedder.
+\end{enumerate}
+
+Three rigorous anti-shortcut findings emerge across both regimes (Table~\ref{tab:seven_embedders}):
+\begin{itemize}
+  \item \textbf{Exact Circle Closed Across All 7 Embedders (and Anti-Shortcut Verification):} Even in the strictly cross-corpus Wikipedia-only Regime~B, a single rigid rotation aligns Zero-NN Platonic Manifold coordinates into \texttt{OpenAI-3-large} at \textbf{73.2\% Top-1 / 97.3\% Top-10} (Regime~B Haar null: $0.2\%$ T1 / $2.1\%$ T10; Regime~A Haar null: $0.1\%$ T1 / $1.6\%$ T10), \texttt{E5-large} at \textbf{75.5\% T1 / 97.8\% T10}, \texttt{BGE-large} at \textbf{72.5\% T1 / 97.7\% T10}, and \texttt{Gemini-001} at \textbf{63.8\% T1 / 95.2\% T10}. Crucially, this is \emph{not} coarse topic clustering: retrieving the exact unseen sentence out of the 60 held-out sentences \emph{within the same semantic domain} reaches \textbf{80.2\%--81.8\% Within-Domain Top-1 / 99.5\%--99.7\% Top-10}, and holding out an \emph{entire semantic domain} (200 unseen sentences) from Procrustes fitting (\textbf{Leave-One-Domain-Out, LODO}) still achieves \textbf{85.7\%--93.0\% LODO Top-10} across all top embedders.
+  \item \textbf{Alignment to the 7-Encoder Centroid \& Scaling Pattern:} Averaging the seven Procrustes-aligned neural embedders into their equal-weighted spherical centroid $C^\star$ (refitted strictly inside each LODO fold with zero held-out-domain contamination) lifts Zero-NN alignment further to \textbf{82.0\%} Top-1, \textbf{88.0\%} Within-Domain T1, and \textbf{67.25\%} LODO T1 / \textbf{95.5\%} LODO T10 in Regime~B (Regime~A: \textbf{82.2\%} T1 / \textbf{98.7\%} T10 / \textbf{93.35\%} LODO T10). While target averaging naturally increases SNR via standard ensemble variance reduction, the decisive result supporting Hypothesis~B is that strictly zero-NN Wikipedia coordinates align to every modern neural embedder individually at $95.2\%$--$97.8\%$ Top-10 ($85.7\%$--$93.0\%$ LODO Top-10) and track the shared neural consensus cleanly. Within-family \texttt{BGE} scaling is monotonic in Regime~A (\texttt{small}$\to$\texttt{base}$\to$\texttt{large}: $70.0\%\to 71.7\%\to 74.7\%$ T1; CKA $0.464\to 0.485\to 0.486$), whereas in Regime~B all three \texttt{BGE} sizes tie at $97.7\%$ T10 with \texttt{BGE-small} slightly ahead on CKA ($0.533$ vs.\ $0.526$ for \texttt{base}/\texttt{large}) and LODO T1 ($58.7\%$ vs.\ $57.3\%$/$58.2\%$); older \texttt{MPNet-base} trails all modern encoders across both regimes ($55.8\%$--$62.5\%$ T1; $72.6\%$--$80.1\%$ LODO T10).
+  \item \textbf{Frozen-Key Collapse Verified Directly Into \texttt{OpenAI-3-large}:} Behind the frozen Procrustes key $R_0$ into \texttt{OpenAI-3-large}, frozen-bath Coherence Capital settling inserts all 600 unseen sentences at \textbf{0.171\,ms/sentence} ($0.0$ anchor drift) preserving \textbf{77.5\% Top-1 / 98.2\% Top-10} ($\cos=0.4933$), whereas recomputing sign-fixed dense \texttt{eigh} ($2{,}610\text{ ms}$ full-graph rebuild) shatters alignment to \textbf{0.67\% Top-1 / 6.67\% Top-10} ($\cos=0.0558$, $\mathrm{frame\_cos}=0.1497$).
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_zero_nn_7embedders_rotation.png}
+\caption{Closing the circle with \emph{The Platonic Rotation} (\texttt{results\_zero\_nn\_platonic\_rotation\_7embedders.json}): (A)~Inductive Zero-NN Coherence Capital and cross-corpus WikiText-103 50K Zero-NN Atlas rotated into all 7 pretrained embedders and their equal-weighted 7-encoder centroid $C^\star$ via one rigid $O(128)$ key; (B)~shared 2D PCA chart of 600 unseen sentences (\texttt{OpenAI-3-large} vs.\ rotated Zero-NN); (C)~anti-shortcut (within-domain, leave-one-domain-out) and frozen-key $R_0$ settling vs.\ recomputed \texttt{eigh} collapse into \texttt{OpenAI-3-large}.}
+\label{fig:seven_embedders}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{\textbf{Regime A: Inductive CC ($0.17\text{ ms}$)}} & \multicolumn{5}{c}{\textbf{Regime B: Cross-Corpus WT-103 50K Atlas}} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-10}
+\textbf{Target Space ($R\!\in\!O(128)$)} & \textbf{T1} & \textbf{T10} & \textbf{WD1} & \textbf{LO10} & \textbf{T1} & \textbf{T10} & \textbf{WD1/10} & \textbf{LO1/10} & \textbf{CKA} \\
+\midrule
+\textbf{7-Enc.\ Centroid $C^\star$} & \textbf{82.2} & \textbf{98.7} & \textbf{86.2} & \textbf{93.4} & \textbf{82.0} & \textbf{97.8} & \textbf{88.0/99.7} & \textbf{67.3/95.5} & 0.516 \\
+\texttt{OpenAI-3-large} & 77.5 & 98.2 & 81.8 & 88.7 & 73.2 & 97.3 & 80.2/99.7 & 53.6/91.5 & 0.517 \\
+\texttt{Gemini-001} & 72.0 & 96.8 & 77.0 & 84.1 & 63.8 & 95.2 & 71.0/99.2 & 45.3/85.7 & 0.506 \\
+\texttt{E5-large-v2} & 77.7 & 97.5 & 82.7 & 90.2 & 75.5 & 97.8 & 81.8/99.5 & 58.9/93.0 & 0.538 \\
+\texttt{BGE-large-v1.5} & 74.7 & 97.0 & 79.3 & 88.5 & 72.5 & 97.7 & 80.7/99.7 & 58.2/92.6 & 0.526 \\
+\texttt{BGE-base-v1.5} & 71.7 & 97.8 & 77.2 & 86.6 & 75.5 & 97.7 & 82.7/99.3 & 57.3/92.1 & 0.526 \\
+\texttt{BGE-small-v1.5} & 70.0 & 96.7 & 76.5 & 86.4 & 71.0 & 97.7 & 80.2/99.2 & 58.7/92.7 & 0.533 \\
+\texttt{MPNet-base-v2} & 62.5 & 95.5 & 69.8 & 72.6 & 55.8 & 92.0 & 63.3/97.5 & 37.5/80.1 & 0.444 \\
+\midrule
+\emph{Haar Null (\texttt{OpenAI})} & \emph{0.1} & \emph{1.6} & \emph{---} & \emph{---} & \emph{0.2} & \emph{2.1} & \emph{---} & \emph{---} & \emph{---} \\
+\emph{Recomp.\ \texttt{eigh} (Frozen $R_0$)} & \emph{0.7} & \emph{6.7} & \emph{---} & \emph{---} & \emph{---} & \emph{---} & \emph{---} & \emph{---} & \emph{---} \\
+\bottomrule
+\end{tabular}
+\caption{Zero-NN Platonic Manifold coordinates rotated via one rigid $O(128)$ key into all 7 pretrained embedders and their equal-weighted 7-encoder spherical centroid $C^\star$ on the May 2026 2,000-sentence corpus (all retrieval metrics in \% on 600 unseen test sentences; WD1/10 = within-domain Top-1/Top-10 among 60 same-domain sentences; LO1/10 = clean per-fold leave-one-domain-out Top-1/Top-10 across all 10 domains; half-up rounding; \texttt{results\_zero\_nn\_platonic\_rotation\_7embedders.json}).}
+\label{tab:seven_embedders}
+\end{table}
+
+% =========================================================================
+\section{Rotating the Zero-NN Platonic Manifold into Live LLMs: Causal Steering and Symmetry Breaking}
+\label{sec:steering}
+% =========================================================================
+
+Alignment metrics (CKA, retrieval Top-10) prove geometric correspondence, but \emph{Plato's Key}~\citep{Cheng2026PlatosKey} set a higher functional bar: \emph{are rotated vectors causally operative inside live forward passes of pretrained LLMs?} We apply the exact same causal intervention paradigm—replacing a recipient LLM's residual-stream state at early-to-mid layers ($21.4\%$--$28.6\%$ depth: \texttt{Falcon3-7B} L6/28, \texttt{Llama-3.1-8B} L7/32, \texttt{Mistral-7B-v0.1} L9/32, \texttt{Qwen2.5-7B} L8/28, \texttt{Gemma-2-9B} L12/42)—except that our donor vectors come from a \textbf{zero-NN analytical Platonic Manifold} rotated via a single closed-form orthogonal Procrustes key $R_m \in O(D)$, never from another neural network.
+
+\subsection{Fail-Closed Five-LLM Factual Steering (\texttt{E6~v4}, Independently Audited)}
+
+On 1,775 subject- and QID-disjoint CounterFact entities~\citep{Meng2022ROME} (438 unanimous 5/5 pairs; 2,190 live interventions across countries, languages, and cities; strictly inductive with 74 Wikidata answer/proxy properties banned and NFKD + gazetteer redaction on Wikipedia; hook-identity verified to $0.00\times 10^0$), Figure~\ref{fig:steering} and Table~\ref{tab:steering} summarize the results:
+\begin{itemize}
+  \item \textbf{5/5 Flagship LLM Replication:} Val-selected fail-closed Nematic Lohe (\texttt{PRIMARY}, centered unit-shell injection preserving the layer's radial shell while setting angular direction via $R_m z_{\mathrm{math}}$) steers factual recall at \textbf{24.61\%} pooled vs.\ \textbf{2.92\%} Same-Domain Null~(b) (\textbf{+21.69\,pp}, 95\% CI $[+18.49,+25.07]$, raw $p \le 0.0002$, \textbf{5/5 exact McNemar $p < 10^{-20}$}): \texttt{Falcon3-7B} $29.91\%$ vs.\ $4.11\%$; \texttt{Gemma-2-9B} $27.63\%$ vs.\ $3.65\%$; \texttt{Llama-3.1-8B} $27.63\%$ vs.\ $4.57\%$; \texttt{Mistral-7B} $20.55\%$ vs.\ $1.60\%$; \texttt{Qwen2.5-7B} $17.35\%$ vs.\ $0.68\%$.
+  \item \textbf{Analytical Controls \& Exact Scope Boundary:} \texttt{PRIMARY} beats onomastic 3--5-gram controls ($13.84\%$, $p_{\mathrm{holm}}=0.0014$) and coarse 9-D domain+type controls ($11.05\%$, $p_{\mathrm{holm}}=0.0014$), alongside closed-form Nystr\"om ($21.69\%$) and zero-text Wikidata-only Lohe ($15.57\%$, $+10.55\text{ pp}$ vs.\ Null~(b)). Crucially, \texttt{PRIMARY} \textbf{ties k-means class quantization} ($24.84\%$, $p_{\mathrm{holm}}=0.8281$) and same-object peer Null~(c) ($27.76\%$ vs.\ $24.64\%$, $p_{\mathrm{holm}}=0.2108$), establishing that static zero-NN world-graph steering operates strictly at \textbf{answer-class level}.
+  \item \textbf{Out-of-Domain (\texttt{LORFO}) and Cross-Type (\texttt{LOTO}) Generalization Limits (\texttt{E3} in \texttt{FINDINGS\_E6\_v4.md}):} In sharp contrast to in-domain steering ($24.61\%$), holding an entire relation domain out of Procrustes fitting (\texttt{LORFO}) drops live steering to \textbf{6.16\%} vs.\ $1.23\%$ Same-Domain Null~(b) ($+4.93\text{ pp}$, 95\% CI $[+3.38,+6.58]$, $p_{\mathrm{holm}}=0.0014$: \texttt{D4\_languages} $9.3\%$ vs.\ $2.0\%$, \texttt{D2\_countries} $3.9\%$ vs.\ $0.7\%$, and \texttt{D3\_cities} \textbf{0.0\% vs.\ 0.0\%}). Holding an entire subject entity type out (\texttt{LOTO}, 3-way) drops steering further to \textbf{3.20\%} vs.\ $1.69\%$ Null~(b) ($+1.51\text{ pp}$, 95\% CI $[+0.37,+2.69]$, $p_{\mathrm{holm}}=0.0264$: \texttt{T1\_person} $1.0\%$ vs.\ $0.9\%$, \texttt{T2\_place} $5.6\%$ vs.\ $2.6\%$, \texttt{T3\_org\_product} $4.4\%$ vs.\ $2.3\%$). Thus the rigid orthogonal map transfers weakly---and unevenly across domains---outside the relation types included in Procrustes calibration.
+  \item \textbf{Dark Memory Rescue vs.\ Haar and Shuffled Controls (Direct Connection to \emph{Plato's Key}):} On Dark Memory items ($n=449$, facts latent in at least one model's weights under union criteria \texttt{para|icl|rank} but missed under default prompting) vs.\ 0-of-5 Unknown items ($n=1{,}000$), \texttt{PRIMARY} reaches \textbf{29.62\%} vs.\ $17.37\%$ Haar ($+12.25\text{ pp}$, $p_{\mathrm{holm}}=7.50\times 10^{-7}$) and vs.\ \textbf{21.60\%} under the stricter mismatched-shuffle control (\textbf{+8.02\,pp}, $p=2.23\times 10^{-4}$), compared to $2.60\%$ vs.\ $0.70\%$ shuffle vs.\ $0.00\%$ Haar on Unknown---a $4.7\times$ net ratio over Haar ($+12.25$ vs.\ $+2.60\text{ pp}$) with identical arm ranking on Unknown, indicating mixed latent-memory amplification plus external answer-class transfer without a donor LLM.
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig4_e6_v4_live_5llm_steering.png}
+\caption{Live causal steering across five flagship 7B--9B LLMs (\texttt{E6~v4}, 2,190 interventions) rotating our zero-NN Platonic Manifold into internal residual streams ($21\%$--$29\%$ depth) via one closed-form orthogonal Procrustes key $R_m \in O(D)$.}
+\label{fig:steering}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}p{4.3cm}rrlX@{}}
+\toprule
+\textbf{\texttt{E6~v4} Arm / Control ($2{,}190$ obs)} & \textbf{Causal} & \textbf{Null(b)} & \textbf{Paired Lift (95\% CI)} & \textbf{Holm Contrast vs.\ Primary} \\
+\midrule
+\textbf{\texttt{PRIMARY} (\texttt{Z\_L3\_fc\_lohe\_g20})} & \textbf{24.61\%} & 2.92\% & \textbf{+21.69\,pp} $[+18.49,+25.07]$ & Primary ($5/5$ McNemar $p<10^{-20}$) \\
+\texttt{Z\_L3\_fc\_lohe\_g10} \emph{($\gamma=10$)} & 24.75\% & 4.34\% & $+20.41\text{ pp}$ $[+17.17,+23.79]$ & $\gamma$-invariant replication \\
+\texttt{Z\_L3\_fc\_nystrom\_t05} \emph{(Nystr\"om)} & 21.69\% & 2.51\% & $+19.18\text{ pp}$ $[+16.30,+22.28]$ & Secondary analytical solver \\
+\texttt{Z\_L4\_fc\_wd\_lohe\_g10} \emph{(WD only)} & 15.57\% & 5.02\% & $+10.55\text{ pp}$ $[+7.72,+13.47]$ & Exploratory pure-graph arm \\
+\texttt{Z\_CTRL\_name\_g10} \emph{(3--5-grams)} & 13.84\% & 2.33\% & $+11.51\text{ pp}$ $[+9.04,+14.16]$ & $+10.78\text{ pp}$ ($p_{\mathrm{holm}}=0.0014$) \\
+\texttt{Z\_CTRL\_coarse\_9d} \emph{(9-D coarse)} & 11.05\% & 11.05\% & $0.00\text{ pp}$ $[0.00,0.00]$ & $+13.56\text{ pp}$ ($p_{\mathrm{holm}}=0.0014$) \\
+\texttt{Z\_CTRL\_quant\_g20} \emph{(k-means)} & 24.84\% & 8.72\% & $+16.12\text{ pp}$ $[+12.65,+19.77]$ & $-0.23\text{ pp}$ ($p_{\mathrm{holm}}=0.8281$, tie) \\
+\texttt{Z\_NULL\_haar\_random} \emph{(random)} & 3.65\% & 4.29\% & $-0.64\text{ pp}$ $[-1.87,+0.64]$ & Null ($0\in\mathrm{CI}$) \\
+\emph{\texttt{L0\_unred\_lohe\_g10} (unredacted)} & \emph{49.27\%} & \emph{1.23\%} & \emph{$+48.04\text{ pp}$ $[+44.38,+51.78]$} & \emph{Upper bound reference} \\
+\bottomrule
+\end{tabularx}
+\caption{Pooled live 5-LLM causal steering scoreboard (\texttt{E6~v4}, 438 unanimous 5/5 pairs across \texttt{Falcon3-7B}, \texttt{Gemma-2-9B}, \texttt{Llama-3.1-8B}, \texttt{Mistral-7B}, and \texttt{Qwen2.5-7B}).}
+\label{tab:steering}
+\end{table}
+
+\subsection{\texorpdfstring{$O(D)\times S_K$}{O(D) x S\_K} Symmetry-Breaking Threshold (\texttt{E7b}) and Honest Conjunctive Null (\texttt{E7a})}
+
+Because any pure-physics equilibrium depends only on inner products $G = ZZ^\top$, it carries exact $O(D)\times S_K$ gauge freedom. \texttt{ZeroNNFrontierTheorems.lean} proves that zero-anchor Gromov--Wasserstein loss vanishes on the full Gram automorphism group ($\mathrm{gwQuadraticLoss}(G,\sigma)=0 \iff \sigma\in\mathrm{gramAut}(G)$, $K! \le |\mathrm{gramAut}(G)|$) and establishes a sharp $K-1$ discrete symmetry-breaking threshold. Testing live on the 438 \texttt{E6~v4} pairs ($D=64$, 3 nested anchor draws; Figure~\ref{fig:symmetry}):
+\begin{itemize}
+  \item \textbf{Zero-Anchor Null Confirmed (\texttt{H-E7b.2 PASS}):} Unsupervised Gromov--Wasserstein + ICP scores $3.84\%$ vs.\ $4.11\%$ Null~(b) ($-0.27\text{ pp}$, 95\% CI $[-1.28,+0.69]$), confirming the $K!$ domain-swap barrier.
+  \item \textbf{Minimal Anchors Break Symmetry:} Just \textbf{16 anchors} ($1.8\%$ of train set) break symmetry cleanly ($+5.40\text{ pp}$ net via CSLS-ICP, $5/5$ LLMs), $N=64$ reaches $+8.42\text{ pp}$ (beating raw Procrustes by $+1.20\text{ pp}$, $p_{\mathrm{holm}}=0.0004$, $5/5$ LLMs), and $N=128$ recovers \textbf{65.0\%} of the full $N=900$ net lift ($+12.88$ vs.\ $+19.82\text{ pp}$). Because CSLS-ICP tied raw Procrustes at $N=32$ ($-0.14\text{ pp}$, $p_{\mathrm{holm}}=0.7837$), the conjunctive $\{N32,N64\}$ gate \texttt{H-E7b.1} honestly returned \textbf{FAIL}.
+  \item \textbf{Honest Conjunctive Null (\texttt{E7a}):} Single-donor conjunctive steering (\texttt{P27} citizenship $\wedge$ \texttt{P106} occupation) proved underpowered ($n=23<30$, $\mathrm{val}=2$), scoring $0.87\%$ vs.\ $1.74\%$ Haar ($0/7$ Holm passes; \texttt{FAIL/INCONCLUSIVE}), defining an open frontier for multi-attribute composition.
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig5_e7b_symmetry_and_waterfilling.png}
+\caption{\textbf{Left:} Live 5-LLM $O(D)\times S_K$ symmetry-breaking anchor curve (\texttt{E7b}): $N=0$ confirms the Lean-proven $K!$ barrier ($-0.27\text{ pp}$), while $16$--$128$ anchors lock the orthogonal chart. \textbf{Right:} Water-filling phase transition at the Fiedler gap $\mu_F$ vs.\ strictly full-rank Heat Kernel and Burg Resolvent cures.}
+\label{fig:symmetry}
+\end{figure}
+
+% =========================================================================
+\section{Resolution Scaling Without Neural Networks: Corpus Volume, Effective Dimension, and Live Causal Steering}
+\label{sec:scaling}
+% =========================================================================
+
+A central empirical puzzle left by Section~\ref{sec:steering} is why blindfolded small-graph steering (\texttt{E6~v4}, 1,775 entities, fixed $\gamma=20$) reached $24.61\%$ (tying k-means class quantization) while unredacted steering on the exact same graph immediately doubled to $49.27\%$, and how scaling \emph{plain English corpus volume} $T$ and \emph{effective manifold dimensionality} $D$ in a pure-physics oscillator bath---with zero Wikidata and zero neural networks---reshapes rigid-rotation alignment and live causal steering. We study both axes analytically via a stylized Lean~4 model and empirically across $1\text{M}\to 300\text{M}$ tokens (plus a $1\text{B}$-token multi-domain extension) and $D\in\{32,\dots,1024\}$ inside five live 7B--9B LLMs.
+
+\subsection{Machine-Checked Lean~4 Stylized Spectral-Resolution Model (Module 22)}
+\label{sec:scaling_lean}
+
+In \texttt{Foundation/Rung0\_Substrate/SpectralResolutionScalingLaws.lean} (Module~22: 14 theorems/lemmas, 6 registered \texttt{NodeMeta} nodes, \texttt{0 sorry}, strictly \texttt{[propext, Classical.choice, Quot.sound]}), we analyze a stylized deterministic additive risk model for an ordered population spectrum $\lambda_0^2 \ge \lambda_1^2 \ge \dots \ge \lambda_{N-1}^2 \ge 0$ under isotropic per-mode sampling variance $\sigma^2/T$ ($T>0$), defining the truncated $D$-dimensional spectral risk
+\begin{equation}
+\label{eq:spectral_risk}
+\mathcal{R}_N(\lambda^2,\sigma^2,T,D) \;=\; \underbrace{\sum_{k=D}^{N-1}\lambda_k^2}_{\text{tail bias}} \;+\; \underbrace{D\,\frac{\sigma^2}{T}}_{\text{est.\ variance}},
+\qquad
+D^\star(T) \;:=\; \bigl|\{k < N : \lambda_k^2 > \sigma^2/T\}\bigr|.
+\end{equation}
+
+\begin{theorem}[Stylized Spectral-Resolution Model, Linear Readout Stability, and Two-Zone Whitening Cap]
+\label{thm:scaling_laws}
+For any antitone spectrum $\lambda_k^2$, $\sigma^2>0$, and $T>0$:
+\begin{enumerate}
+  \item \textbf{Exact Marginal Threshold (\textup{\texttt{spectralRisk\_step\_iff\_threshold}}):}
+  $\mathcal{R}_N(D+1)-\mathcal{R}_N(D) = \sigma^2/T - \lambda_D^2$, so widening $D\to D+1$ strictly reduces $\mathcal{R}_N$ iff $\lambda_D^2 > \sigma^2/T$ (equivalently $T > \sigma^2/\lambda_D^2$) and strictly increases $\mathcal{R}_N$ whenever $\lambda_D^2 < \sigma^2/T$.
+  \item \textbf{Global U-Curve Optimality \& Monotonicity in $T$ (\textup{\texttt{optimalDim\_achieves\_global\_min\_and\_monotone\_in\_T}}):} At fixed $T>0$, $D^\star(T)$ globally minimizes $\mathcal{R}_N(D)$ over all $D\le N$; for $0<T_1\le T_2$, optimal width widens monotonically ($D^\star(T_1)\le D^\star(T_2)$) and optimal risk decreases strictly whenever $T_1<T_2$ and $D^\star(T_1)>0$.
+  \item \textbf{Inverse-Square Spectrum Upper Envelope (\textup{\texttt{powerLaw\_spectral\_scaling\_envelope}}):} For the inverse-square model $\lambda_k^2 = c/(k+1)^2$ ($c>0$), mode $k$ crosses threshold iff $(k+1)^2 < cT/\sigma^2$; for any integer $1\le D\le N$, $\mathcal{R}_N(D)$ satisfies the telescoping upper bound $\mathcal{R}_N(D)\le c/D + D\sigma^2/T$, and the continuous real-valued envelope $f(x)=c/x + x\sigma^2/T$ ($x>0$) attains its unique AM--GM minimum $2\sqrt{c\sigma^2/T}$ at $x^\star(T)=\sqrt{cT/\sigma^2}$. \emph{(Note: this proves an upper bound on $\mathcal{R}_N$ plus the AM--GM minimum of that continuous envelope, not a lower bound on $\mathcal{R}_N$; for fixed finite $N$, $\mathcal{R}_N(N)=N\sigma^2/T = O(1/T)$ once $x^\star \gtrsim N$.)}
+  \item \textbf{Linear Readout Margin Stability \& Subset Energy Split (\textup{\texttt{causal\_steering\_margin\_stability\_and\_redaction\_gap}}):} By Cauchy--Schwarz, for \emph{any} vectors $w, h_{\mathrm{oracle}}, \hat{h} \in \mathbb{R}^d$,
+  $\langle w,\hat{h}\rangle \ge \langle w,h_{\mathrm{oracle}}\rangle - \|w\|_2\,\|\hat{h}-h_{\mathrm{oracle}}\|_2$;
+  hence $\langle w,\hat{h}\rangle > 0$ whenever $\|w\|_2>0$ and $\|\hat{h}-h_{\mathrm{oracle}}\|_2 < \langle w,h_{\mathrm{oracle}}\rangle/\|w\|_2$. Independently, splitting a finite sum over any non-empty positive subset $S_{\mathrm{red}}\subseteq\{0,\dots,D-1\}$ leaves a strictly positive omitted energy $\sum_{k\in S_{\mathrm{red}}}\lambda_k^2 > 0$.
+  \item \textbf{Linear-in-$T$ $\mathrm{traceSNR}$ Reparametrization vs.\ $T$-Invariant Two-Zone Whitening Cap} ({\small\textup{\texttt{traceSNR\_scales\_linearly\_in\_T\_while\_whitening\_stays\_capped}}}): Under Module~21's two-zone spiked covariance model ($0<|S|<D$, requiring a retained pure-noise zone), substituting $\sigma^2 \mapsto \sigma^2/T$ scales $\mathrm{traceSNR}$ linearly in $T$ for any fixed positive two-zone filter, whereas total-covariance whitening across all $D$ dimensions stays strictly capped below $|S|/(D-|S|)$ for \emph{every} $T>0$.
+\end{enumerate}
+\end{theorem}
+
+\noindent\textbf{In words (and explicit model--reality boundary).} Theorem~\ref{thm:scaling_laws} formalizes the intuition behind corpus--dimension scaling in a clean, stylized additive model: more tokens $T$ lower per-mode estimation noise, unlocking finer modes and allowing wider charts $D$ to help rather than overfit. We state the model--reality gap explicitly: real pipelines apply window-5 shifted-PPMI over a vocabulary growing with $T$ ($35{,}726\to 50{,}003$), randomized SVD or sparse Coherence Capital, SIF pooling, Procrustes alignment, centered-shell normalization, and $\sim 20$ nonlinear transformer layers. None of those nonlinear stages are formalized in Module~22; the empirical singular-value energy decays much more gently ($\alpha_E = 0.60$, $R^2=0.981$ across $k=8..512$ on $199.4\text{M}$ Non-Wiki; $\approx 0.71$ on the $300\text{M}$ sample, non-summable tail) than the inverse-square $c/(k+1)^2$ model; and two predictions of the stylized model do \emph{not} hold empirically---at very small width ($D=32$--$64$), \texttt{GPT-2} alignment actually dips from $50\text{M}\to 300\text{M}$ ($61.25\%\to 54.35\%$ at $D=32$) as rare tokens enter the graph, and no interior optimal width $D^\star(T)$ turns over within $D\le 512$ on $1\text{M}$ steering. Theorem~\ref{thm:scaling_laws} therefore serves as an exact analytical reference model rather than a literal derivation of the empirical curves below.
+
+\subsection{Strictly Nested \texorpdfstring{$1\text{M}\to 300\text{M} \times D\in\{32..1024\}$}{1M -> 300M x D in 32..1024} Representation Scaling}
+\label{sec:scaling_rep}
+
+To keep the domain mixture constant across corpus scale, we deterministically interleaved 2:1 contiguous blocks of a 200M-token non-Wikipedia English corpus (\texttt{clean\_nonwiki\_corpus\_200m\_v1.npz}: \texttt{PG-19} books, \texttt{OpenWebText}, \texttt{OpenWebMath}, and \texttt{FineWeb-Edu}, noting candidly that \texttt{FineWeb-Edu} was curated upstream by a neural quality classifier and \texttt{OpenWebText} overlaps \texttt{GPT-2}'s training distribution) and 100M tokens of WikiText-103 into a single 300M-token stream ($664{,}800$ Non-Wiki $+$ $335{,}200$ WikiText-103 tokens per $1\text{M}$ block; \texttt{exp\_zero\_nn\_scaling\_laws.py}, receipt \texttt{results\_zero\_nn\_scaling\_laws\_300m.json}, \texttt{sha256:7bd8c8537190}). Across strictly nested prefixes $T\in\{1\text{M},5\text{M},20\text{M},50\text{M},100\text{M},300\text{M}\}$ (window-5 harmonic directed shifted-PPMI over $V=50{,}257$ \texttt{GPT-2} BPE tokens, growing from $1.40\text{M}$ to $40.74\text{M}$ sparse edges, zero neural networks in manifold solving, zero Wikidata), we constructed both the product-sphere directed shifted-PPMI SVD ($p=\tfrac{1}{2}$, directly building on \citet{Levy2014PMI,Levy2015Improving}; $D\in\{32,64,128,256,512,768,1024\}$) and Zero-SVD Directed Coherence Capital (\texttt{CC\_dirJW}, $p=\tfrac{1}{2}$, zero SVD, zero QR, zero $\gamma$ knob, $100\%$ \texttt{CapitalLegal} monotone). Entity and sentence coordinates are pooled via train-unigram SIF~\citep{Arora2017SIF} ($a=10^{-4}$) and aligned strictly inductively via one rigid orthogonal Procrustes map with explicit projection caps $d_{\mathrm{proj}}=\min(D,768)$ (\texttt{GPT-2}), $\min(D,512)$ (embedders), and $\min(D,256)$ (5-LLM)---and $d_{\mathrm{proj}}=\min(D,256)$ for Zero-SVD \texttt{CC}---to three neural target families (Table~\ref{tab:scaling_rep}):
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrrr@{}}
+\toprule
+\textbf{Corpus $T$ / Solver} & \textbf{Edges} & \textbf{GPT-2} & \textbf{OAI-3} & \textbf{Gem-001} & \textbf{BGE/E5} & \textbf{5-LLM Unred.} & \textbf{5-LLM Blind.} \\
+\emph{(0 NNs, 0 WD; Top-10)} & \textbf{(nnz)} & \textbf{($d\!\le\!768$)} & \textbf{($d\!\le\!512$)} & \textbf{($d\!\le\!512$)} & \textbf{($d\!\le\!512$)} & \textbf{(T1/T10, $d\!=\!256$)} & \textbf{(T1/T10, $d\!=\!256$)} \\
+\midrule
+$T=1\text{M}$ (SVD $p=\tfrac{1}{2}$) & 1.40M & 70.8\% & 97.2\% & 95.5\% & 96.3/96.8\% & 34.3 / 77.7\% & 20.8 / 60.7\% \\
+$T=5\text{M}$ (SVD $p=\tfrac{1}{2}$) & 4.52M & 92.9\% & \textbf{100.0\%} & 99.0\% & 99.8/99.7\% & 36.2 / 80.9\% & 23.5 / 66.9\% \\
+$T=20\text{M}$ (SVD $p=\tfrac{1}{2}$) & 11.02M & 98.4\% & \textbf{100.0\%} & 99.5\% & 99.8/\textbf{100\%} & 37.7 / 82.7\% & 24.9 / 66.9\% \\
+$T=50\text{M}$ (SVD $p=\tfrac{1}{2}$) & 18.35M & 99.3\% & 99.8\% & 99.8\% & 99.8/\textbf{100\%} & 38.0 / 82.4\% & 24.9 / 67.1\% \\
+$T=100\text{M}$ (SVD $p=\tfrac{1}{2}$) & 25.29M & 99.4\% & \textbf{100.0\%} & 99.8\% & \textbf{100}/\textbf{100\%} & 38.3 / 82.5\% & 26.3 / 67.7\% \\
+\textbf{$T=300\text{M}$ ($D=768$)} & \textbf{40.74M} & \textbf{99.7\%} & \textbf{100.0\%} & \textbf{99.8\%} & \textbf{99.8}/\textbf{100\%} & \textbf{39.0 / 83.2\%} & \textbf{25.1 / 66.8\%} \\
+\textbf{$T=300\text{M}$ ($D=1024$)} & \textbf{40.74M} & 99.6\% & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100}/\textbf{100\%} & \textbf{40.6 / 83.0\%} & \textbf{25.7 / 67.7\%} \\
+$T=1\text{B}$ Multi-Dom.\ ($D=768$)$^\ddagger$ & --- & 99.5\% & \textbf{100.0\%} & \textbf{100.0\%} & \textbf{100}/\textbf{100\%} & \textbf{40.6 / 83.1\%} & \textbf{27.0 / 66.2\%} \\
+\midrule
+\textbf{$300\text{M}$ Zero-SVD \texttt{CC}}$^\dagger$ & \textbf{40.74M} & \textbf{98.3\%}$^\dagger$ & \textbf{100.0\%}$^\dagger$ & --- & --- & \textbf{36.4 / 78.5\%}$^\dagger$ & \textbf{24.6 / 66.4\%}$^\dagger$ \\
+\emph{335M NN ref (Table~\ref{tab:pareto}, $d\!=\!192$)} & --- & --- & --- & --- & --- & \emph{BGE 35.5/78.6; E5 37.0/80.4} & --- \\
+\bottomrule
+\end{tabularx}
+\caption{Zero-NN representation scaling across strictly nested $1\text{M}\to 300\text{M}$ English prefixes (2:1 Non-Wiki/WT-103; \texttt{results\_zero\_nn\_scaling\_laws\_300m.json}, \texttt{sha256:7bd8c8537190}) with per-item paired CIs and 5-seed variance audited in \texttt{results\_table5\_paired\_ci\_audit.json} (\texttt{sha256:ff6db8c50bdf}). All retrieval metrics score \textbf{strictly among held-out items only}: \texttt{GPT-2 wte} evaluates $2{,}000$ held-out frequent words locked at $T=1\text{M}$ ($d_{\mathrm{proj}}=\min(D,768)$, shared \texttt{GPT-2} BPE vocab); embedders evaluate $600$ held-out sentences from disjoint \texttt{corpus.jsonl} ($d_{\mathrm{proj}}=\min(D,512)$; $T=1\text{M}$--$100\text{M}$ rows show $D=768$ for \texttt{GPT-2}, $D=512$ for embedders, $D=1024$ for 5-LLM); 5-LLM columns report pooled means across all five frozen 7B--9B models over $388$ held-out entities ($1{,}940$ observations, $d_{\mathrm{proj}}=256$; entity-clustered $\mathrm{SE}=1.40$--$1.98\text{ pp}$, single-model $\mathrm{SE}\approx 2.3\text{ pp}$). $^\ddagger$Six-pillar $1\text{B}$-token multi-domain atlas (\texttt{atlas\_v2\_1b\_multidomain}, $D=768$; paired vs.\ $300\text{M}$ $D=768$: $+1.86\text{ pp}$ blindfolded T1, CI $[+0.41,+3.35]$, $p=0.020$; $+1.60\text{ pp}$ unredacted T1, CI $[-0.05,+3.20]$, $p=0.061$). $^\dagger$Zero-SVD \texttt{CC\_dirJW} evaluated at $D=512$ with $d_{\mathrm{proj}}=256$ across all three targets (not projection-matched to $d=768/512$ spectral rows). The 335M neural reference (\texttt{BGE}/\texttt{E5}) is the 5-LLM pooled Table~\ref{tab:pareto} benchmark at $d_{\mathrm{proj}}=192$; protocol-matched $d_{\mathrm{proj}}=192$ zero-NN scores are reported in Section~\ref{sec:nonwiki_audit}.}
+\label{tab:scaling_rep}
+\end{table}
+
+Four structural and statistical signatures emerge from Table~\ref{tab:scaling_rep}, \texttt{results\_table5\_paired\_ci\_audit.json} ($B=5{,}000$ entity-clustered paired bootstrap + 5-seed audit), and Figure~\ref{fig:scaling}A:
+\begin{enumerate}
+  \item \textbf{Front-Loaded Concave Scaling Shape (Not a Single-Slope Power Law):} Held-out \texttt{GPT-2} (\texttt{wte}) Top-1/Top-10 among $2{,}000$ unseen words rises from $40.95\%/70.80\%$ ($1\text{M}$) to \textbf{92.75\%/99.65\%} ($300\text{M}$, $D=768$; paired $300\text{M}-1\text{M}$ gain $+51.80\text{ pp}$ T1, 95\% CI $[+49.50,+54.10]$, and $+28.85\text{ pp}$ T10, CI $[+26.85,+30.80]$, $p=0.0004$). Crucially, the empirical curve is \textbf{concave and strongly front-loaded rather than a single-slope power law}: $89.4\%$ of the \texttt{GPT-2} T1 gain ($+46.30\text{ pp}$) and $95.7\%$ of the T10 gain ($+27.60\text{ pp}$) already arrive by $20\text{M}$, and piecewise log-log error slopes $d\log(1-\mathrm{acc})/d\log T$ bend steeply from $-0.460$ ($1\text{M}\to 5\text{M}$) and $-0.571$ ($5\text{M}\to 20\text{M}$) down to $-0.356$ ($20\text{M}\to 50\text{M}$), $-0.166$ ($50\text{M}\to 100\text{M}$), and $-0.112$ ($100\text{M}\to 300\text{M}$). At $D=1024$ (PCA-capped to \texttt{GPT-2}'s 768-d width), T10 dips slightly ($99.55\%$ at $300\text{M}$) while T1 reaches $93.15\%$.
+  \item \textbf{Cross-Corpus $99.8\%$--$100.0\%$ Lock-In Across Four Neural Embedders:} Among $600$ held-out sentences from disjoint \texttt{corpus.jsonl}, pure-physics coordinates reach \textbf{100.0\%} Top-10 into \texttt{OpenAI-3-large} and \texttt{E5-large} and \textbf{99.83\%} into \texttt{Gemini-001} and \texttt{BGE-large} at $D=512$ (and \textbf{100.0\%} on all four at $D=1024$; \texttt{OpenAI} T1 rises $+15.83\text{ pp}$ from $79.33\%\to 95.17\%$, CI $[+12.33,+19.17]$, saturating past $20\text{M}$ where $300\text{M}-20\text{M}=+1.33\text{ pp}$, CI $[-0.83,+3.50]$, $p=0.26$). \textbf{Zero-SVD Coherence Capital} (\texttt{CC\_dirJW}, $D=512$, $d_{\mathrm{proj}}=256$, $\PR=186.8$, \texttt{mono=True}) independently hits \textbf{100.0\%} ($600/600$) into \texttt{OpenAI-3-large} and \textbf{98.25\%} into \texttt{GPT-2}, while outperforming randomized SVD at matched $D=64$ ($89.1\%$ vs.\ $85.1\%$ \texttt{GPT-2}; $54.9\%$ vs.\ $51.4\%$ 5-LLM) and $D=128$.
+  \item \textbf{5-LLM Paired CIs, Sampling Uncertainty, and $1\text{B}$ Multi-Domain Extension:} Because Table~\ref{tab:scaling_rep}'s 5-LLM columns average over $388$ held-out entities, individual-model SEs are $\approx 2.3\text{ pp}$ and entity-clustered 5-LLM pooled SEs are $1.40$--$1.98\text{ pp}$, explaining the non-monotone adjacent-scale wiggle in the blindfolded row ($100\text{M}\to 300\text{M}$: $26.3\%\to 25.7\%$ at $D=1024$, $25.4\%\to 25.1\%$ at $D=768$). Paired entity-clustered bootstraps confirm that total $300\text{M}-1\text{M}$ gains are clearly real across every 5-LLM metric at $D=1024$: unredacted T1 $+6.29\text{ pp}$ (CI $[+3.56,+9.12]$, $p=0.0004$), unredacted T10 $+5.36\text{ pp}$ (CI $[+2.99,+7.73]$, $p=0.0004$), blindfolded T1 $+4.90\text{ pp}$ (CI $[+2.32,+7.58]$, $p=0.0012$), and blindfolded T10 $+6.96\text{ pp}$ (CI $[+4.02,+9.85]$, $p=0.0004$)---again strongly front-loaded ($\sim 2\text{ pp}$/decade overall; past $20\text{M}$, $300\text{M}-20\text{M}$ remains significant for unredacted T1 at $+2.89\text{ pp}$, CI $[+1.08,+4.74]$, $p=0.0028$, while T10 and blindfolded differences cross zero, $p\ge 0.42$). Extending to a six-pillar $1\text{B}$-token multi-domain atlas (\texttt{atlas\_v2\_1b\_multidomain}, $D=768$) adds a further $+1.86\text{ pp}$ on blindfolded 5-LLM T1 ($25.10\%\to 26.96\%$, CI $[+0.41,+3.35]$, $p=0.020$) and $+1.60\text{ pp}$ on unredacted T1 ($38.97\%\to 40.57\%$, CI $[-0.05,+3.20]$, $p=0.061$). Section~\ref{sec:nonwiki_audit} reports the protocol-matched $d_{\mathrm{proj}}=192$ comparison vs.\ 335M neural embedders (\texttt{BGE}/\texttt{E5}).
+  \item \textbf{Multi-Seed Stability Audit:} Across 5 randomized-SVD seeds ($\{42,101,202,303,404\}$) at $T\in\{1\text{M},20\text{M},300\text{M}\}$, solver variance is small: at $300\text{M}$, SVD seed standard deviation is $0.25\text{ pp}$ on \texttt{GPT-2} T1 ($0.08\text{ pp}$ T10), $0.53\text{ pp}$ on 5-LLM unredacted T1 ($0.18\text{ pp}$ T10), and $0.38\text{ pp}$ on blindfolded T1 ($0.27\text{ pp}$ T10). Across 5 independent train/test split seeds at $300\text{M}$, split standard deviation is $0.44\text{ pp}$ (\texttt{GPT-2} T1), $0.00\text{ pp}$ (\texttt{OpenAI} T10: $100.0\%$ on all 5/5 splits), $0.90\text{ pp}$ (5-LLM unredacted T1), and $0.78\text{ pp}$ (blindfolded T1).
+\end{enumerate}
+
+\subsection{Confound Audit: Strictly \texorpdfstring{$0\%$}{0\%}-Wikipedia Ablation, Baselines, Protocol-Matched \texorpdfstring{$d_{\mathrm{proj}}\!=\!192$}{d\_proj=192}, and Leak Meter}
+\label{sec:nonwiki_audit}
+
+Because the 300M interleaved stream contains $33.5\%$ WikiText-103 ($100.56\text{M}$ tokens), we ran a dedicated confound audit (\texttt{exp\_nonwiki\_confound\_audit.py}, receipt \texttt{results\_nonwiki\_200m\_confound\_audit.json}, \texttt{sha256:3a23850e0327}) isolating four core controls (Table~\ref{tab:nonwiki_audit}):
+\begin{enumerate}
+  \item \textbf{WT-103 Subject Overlap \& Lexical Independence:} Scanning all $24{,}456$ article headers and $100.56\text{M}$ tokens of our WT-103 slice reveals that only \textbf{43/1,775 (2.42\%)} of fresh CounterFact entities ($15/388 = 3.87\%$ on \texttt{legacy\_test}) have a matching WT-103 article title, and $66.03\%$ of fresh entities never appear even once in WT-103 ($33.97\%$ appear $\ge 1\times$ in WT-103 vs.\ $24.00\%$ in the $199.4\text{M}$ non-Wikipedia corpus). Exact subject-to-object lexical overlap across all $1{,}775$ fresh entities is \textbf{0.00\%} (0 substring matches, 0 shared $\ge 3$-character words).
+  \item \textbf{Strictly $0\%$-Wikipedia Ablation vs.\ Matched-Token $33.5\%$-WT-103 Stream ($T=199.44\text{M}$):} Dropping WikiText-103 completely ($T=1\text{M}\to 20\text{M}\to 199.4\text{M}$ from \texttt{PG-19}, \texttt{OpenWebText}, \texttt{OpenWebMath}, and \texttt{FineWeb-Edu} alone) leaves alignment essentially unchanged at matched $T=199.4\text{M}$: \texttt{GPT-2 wte} reaches \textbf{99.55\%} ($0\%$-Wiki) vs.\ $99.60\%$ ($33.5\%$-WT-103); \texttt{OpenAI-3-large} hits \textbf{100.00\%} ($600/600$) in both; and pooled 5-LLM alignment ($D=1024$, $d_{\mathrm{proj}}=256$) hits \textbf{39.23\% / 82.73\%} ($0\%$-Wiki) vs.\ $40.21\% / 82.58\%$ (Mixed) unredacted, \textbf{25.62\% / 66.08\%} vs.\ $25.83\% / 67.06\%$ blindfolded, and climbs from $12.73\%/38.40\%$ ($1\text{M}$) $\to 20.31\%/56.24\%$ ($20\text{M}$) $\to \mathbf{25.31\% / 64.07\%}$ ($199.4\text{M}$) on \textbf{subject-name-only} lookup with \textbf{0\% Wikipedia in the corpus}. Zero-SVD Coherence Capital (\texttt{CC\_dirJW}, $D=512$, $0\%$-Wiki, $\PR=186.5$, \texttt{mono=True}) independently hits \textbf{98.50\%} \texttt{GPT-2}, \textbf{100.00\%} \texttt{OpenAI}, and \textbf{76.85\%} unredacted / \textbf{63.87\%} blindfolded 5-LLM alignment.
+  \item \textbf{Simple Count-SVD Baselines:} On the exact same $199.4\text{M}$ $0\%$-Wikipedia co-occurrence matrix ($D=256$), \emph{Raw-Count SVD} (no log, no PMI shift) collapses to $51.18\%$ unredacted / $37.16\%$ blindfolded 5-LLM alignment ($88.80\%$ \texttt{GPT-2}, $92.17\%$ \texttt{OpenAI}), and \emph{$\log(1+C)$ SVD} (no marginal PMI normalization) scores $66.29\%$ / $53.56\%$---whereas Zero-SVD Coherence Capital reaches $72.63\%$ / $60.77\%$ ($+21.45$ / $+23.61\text{ pp}$ over Raw-Count SVD) and Shifted-PPMI SVD reaches $76.13\%$ / $60.98\%$, isolating the large empirical lift from PMI normalization and spherical equilibrium physics.
+  \item \textbf{Protocol-Matched $d_{\mathrm{proj}}=192$ vs.\ 335M Neural Embedders \& Zero-LLM Ridge Leak Meter:} Evaluating at the exact $d_{\mathrm{proj}}=192$ protocol of Table~\ref{tab:pareto}'s 335M neural embedders (\texttt{BGE-large} $35.5\%/78.6\%$, \texttt{E5-large} $37.0\%/80.4\%$, 5-LLM pooled), $300\text{M}$ Mixed ($D=768$) achieves \textbf{37.47\% T1 / 82.01\% T10} (\texttt{Llama}: $41.24\%/84.28\%$) and $199.4\text{M}$ $0\%$-Wiki ($D=768$) achieves \textbf{37.37\% T1 / 81.44\% T10}---both surpassing \texttt{BGE-large} and \texttt{E5-large} under matched $d_{\mathrm{proj}}=192$ (while matched $D=256$ trails at $33.40\%/76.75\%$, and Zero-SVD \texttt{CC} $D=512$ ties \texttt{BGE-large} at $35.93\%/78.40\%$). Finally, a Zero-LLM Ridge classifier predicting exact target objects from $Z$ alone on \texttt{fresh\_1775} (domain-majority baseline $16.51\%$; \texttt{E6~v4} \texttt{L0\_unred} $36.23\%$, \texttt{L3\_blind} $21.13\%$, name 3--5-grams $16.79\%$) yields \emph{identical} object predictability between $300\text{M}$ Mixed and $199.4\text{M}$ $0\%$-Wiki: $30.70\%$ vs.\ $30.70\%$ unredacted ($D=768$), $22.59\%$ vs.\ $22.59\%$ blindfolded ($D=256$), and $20.79\%$ vs.\ $20.45\%$ subject-name-only---confirming both zero Wikipedia leakage gain and that \texttt{SubjOnly} combines modest distributional correlates ($+4\text{ pp}$ above majority) with entity-identity activation inside unanimous-recall LLMs.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}Xrrrrrr@{}}
+\toprule
+\textbf{Confound / Baseline Arm ($199.4\text{M}$ Matched $T$)} & \textbf{$D$} & \textbf{GPT-2} & \textbf{OAI-3} & \textbf{5-LLM Unred.} & \textbf{5-LLM Blind.} & \textbf{5-LLM Subj.} \\
+\emph{($d_{\mathrm{proj}}=256$ on 5-LLM unless noted)} & & \textbf{(T10)} & \textbf{(T10)} & \textbf{(T1 / T10)} & \textbf{(T1 / T10)} & \textbf{(T1 / T10)} \\
+\midrule
+\textbf{Non-Wiki $199.4\text{M}$ ($0\%$ Wikipedia)} & 1024 & 99.5\% & \textbf{100.0\%} & \textbf{39.2 / 82.7\%} & \textbf{25.6 / 66.1\%} & \textbf{25.3 / 64.1\%} \\
+Mixed $199.4\text{M}$ ($33.5\%$ WT-103) & 1024 & 99.6\% & \textbf{100.0\%} & 40.2 / 82.6\% & 25.8 / 67.1\% & 26.6 / 65.6\% \\
+Non-Wiki $199.4\text{M}$ ($0\%$ Wiki, $d_{\mathrm{proj}}\!=\!192$) & 768 & --- & --- & \textbf{37.4 / 81.4\%} & --- & --- \\
+Mixed $300\text{M}$ ($d_{\mathrm{proj}}\!=\!192$, beats BGE/E5) & 768 & --- & --- & \textbf{37.5 / 82.0\%} & --- & --- \\
+\emph{REF: 335M Neural \texttt{BGE} / \texttt{E5} ($d_{\mathrm{proj}}\!=\!192$)} & --- & --- & --- & \emph{35.5/78.6; 37.0/80.4} & --- & --- \\
+\midrule
+Non-Wiki $199.4\text{M}$ Zero-SVD \texttt{CC} ($0\%$ Wiki) & 512 & 98.5\% & \textbf{100.0\%} & 34.9 / 76.9\% & 22.1 / 63.9\% & 22.3 / 59.5\% \\
+Non-Wiki $199.4\text{M}$ HardWhite ($p=0.0$) & 512 & 99.4\% & \textbf{100.0\%} & 38.7 / 82.8\% & 25.6 / 66.6\% & 22.7 / 61.7\% \\
+Non-Wiki $199.4\text{M}$ Shifted-PPMI SVD & 256 & 98.8\% & 99.3\% & 33.1 / 76.1\% & 21.1 / 61.0\% & 19.5 / 57.0\% \\
+Non-Wiki $199.4\text{M}$ Zero-SVD \texttt{CC} & 256 & 98.0\% & 99.8\% & 30.3 / 72.6\% & 18.1 / 60.8\% & 18.0 / 55.1\% \\
+\emph{Baseline: Log1p-Count SVD (no PMI)} & 256 & 99.1\% & 99.8\% & \emph{25.8 / 66.3\%} & \emph{16.2 / 53.6\%} & \emph{17.1 / 53.1\%} \\
+\emph{Baseline: Raw-Count SVD (no log/PMI)} & 256 & 88.8\% & 92.2\% & \emph{15.0 / 51.2\%} & \emph{8.5 / 37.2\%} & \emph{9.2 / 37.5\%} \\
+\bottomrule
+\end{tabularx}
+\caption{Strictly $0\%$-Wikipedia confound ablation, matched-token $33.5\%$-WT-103 comparison, protocol-matched $d_{\mathrm{proj}}=192$ comparison vs.\ 335M neural embedders, and raw/log1p count SVD baselines (\texttt{results\_nonwiki\_200m\_confound\_audit.json}, \texttt{sha256:3a23850e0327}; held-out retrieval pools: $2{,}000$ \texttt{GPT-2} words, $600$ \texttt{corpus.jsonl} sentences, $388$ \texttt{E6~v4} entities).}
+\label{tab:nonwiki_audit}
+\end{table}
+
+\subsection{Exploratory Live 5-LLM Causal Steering Scaling Across \texorpdfstring{$T$}{T} and \texorpdfstring{$D$}{D}}
+\label{sec:scaling_steering}
+
+We next injected the $1\text{M}\to 300\text{M}$ and $D\in\{32,64,128,256,512,768\}$ zero-NN manifolds directly into all five live 7B--9B LLMs on the SHA-256-locked \texttt{E6~v4} dataset (\texttt{eval\_zero\_nn\_scaling\_steering\_gpu.py}, receipt \texttt{results\_zero\_nn\_scaling\_steering\_5llm.json}, \texttt{sha256:d98b95690115}; $3{,}304$ unified items containing $1{,}775$ fresh disjoint CounterFact entities). Because unanimous 5/5 greedy recall was recomputed live on the target GPU runtime, $465$ entities passed (vs.\ $466$ in Section~\ref{sec:steering}'s \texttt{E6~v4} run), yielding \textbf{437 deranged swap pairs} ($383$ with same-object different-entity peers, $2{,}185$ live causal interventions per arm; 3-part runtime hook verification passed $5/5$ in stdout logs with \texttt{id\_diff = 0.00e+00}, \texttt{next\_layer\_readback\_diff = 0.00e+00}). Re-evaluating the earlier small-graph references on these exact $437$ pairs gives \texttt{REF\_E6v4\_L3\_blind\_g20} = $24.30\%$ (vs.\ $24.61\%$ on $438$ pairs) and \texttt{REF\_E6v4\_L0\_unred\_g10} = $48.56\%$ (vs.\ $49.27\%$); all Section~\ref{sec:scaling} contrasts compare strictly within this $437$-pair cohort.
+
+Every dimension-$D$ arm used $d_{\mathrm{proj}}=\min(D, n_{\mathrm{tr}}-1)=D$ ($n_{\mathrm{tr}}=900$; we note explicitly that $D=768$ approaches $n_{\mathrm{tr}}=900$ anchor capacity without per-$D$ random controls, flagged for follow-up in Section~\ref{sec:next_steps}) alongside two live neural references---\texttt{ORACLE\_donor\_hidden} (injecting each recipient's own true neural donor hidden state $H_B[\text{donor}]$, the self-swap reference of \emph{Plato's Key}: \textbf{57.39\%}) and \texttt{ORACLE\_object\_centroid} (train-only class centroid in $H_B$: \textbf{60.37\%}; note \texttt{ORACLE\_object\_centroid} exceeds \texttt{ORACLE\_donor\_hidden}, so $57.39\%$ is a self-swap reference rather than an absolute ceiling)---plus matched per-domain k-means quantizers, Same-Domain Null~(b), Same-Object Different-Entity Null~(c), and $B=10{,}000$ pair-level bootstraps averaged over the five fixed recipients with 16-way Holm--Bonferroni correction (bootstrap floor $2/(B+1)\approx 0.0002$, so $16$-way Holm values at the floor are reported strictly as $p_{\mathrm{holm16}}<0.0032$; Figure~\ref{fig:scaling}B--D and Table~\ref{tab:scaling_steering}). Note transparently that on the two oracle arms, \texttt{Llama-3.1-8B} ($4096$-d L7, \texttt{perm\_logit\_diff}=8.94) and \texttt{Falcon3-7B} ($3072$-d L6, \texttt{perm\_logit\_diff}=14.13) independently landed on the exact same integer hit counts ($275/437=62.93\%$ and $298/437=68.19\%$, consistent with their close \texttt{E6~v4} centroid oracles $67.35\%$ and $68.95\%$, while diverging by $3$--$7\text{ pp}$ across all other $49$ arms).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_zero_nn_scaling_laws.png}
+\caption{Exploratory Zero-NN Platonic Manifold Resolution Scaling (\texttt{results\_zero\_nn\_scaling\_laws\_300m.json} and \texttt{results\_zero\_nn\_scaling\_steering\_5llm.json}). \textbf{A:} Held-out rigid-rotation alignment scales along a concave, front-loaded curve across $T$ and $D$ to $99.7\%$ (\texttt{GPT-2}, $2{,}000$ held-out words, $d_{\mathrm{proj}}\le 768$) and $83.2\%$ ($D=768$, $d_{\mathrm{proj}}=256$, 5 frozen 7B--9B LLMs, $388$ held-out entities). \textbf{B:} Live 5-LLM causal steering rises modestly and front-loaded across $1\text{M}\to 300\text{M}$ English tokens (2:1 Non-Wiki/WT-103; $67\%$--$89\%$ of gains by $20\text{M}$) for Spectral Equilibrium (monotone pooled) and Zero-SVD Coherence Capital (with a $-0.32\text{ pp}$ dip at $100\text{M}$; $5\text{M}$/$100\text{M}$ blindfolded CC not run). \textbf{C:} Effective dimension $D$ ($32\to 768$) is the dominant axis ($20.7\%\to 45.8\%$), with the empirical $300\text{M}-1\text{M}$ gap widening from $+1.5\text{ pp}$ ($D=32$) to $+7.8\text{ pp}$ ($D=512$), while blindfolded steering saturates at $28.3\%$. \textbf{D:} Across 2,185 interventions/arm, 300M English reaches $45.8\%$ ($79.8\%$ of the $57.4\%$ self-swap reference), small curated \texttt{E6~v4} reaches $48.6\%$, exploratory fusion reaches $51.6\%$ ($89.9\%$), name-only lookup steers at $26.6\%$, and continuous coordinates beat matched k-means quantization.}
+\label{fig:scaling}
+\end{figure}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{0.96}
+\begin{tabularx}{\textwidth}{@{}p{4.05cm}rrrrrX@{}}
+\toprule
+\textbf{Live 5-LLM Arm ($2{,}185$ obs/arm)} & \textbf{$D$} & \textbf{Pooled} & \textbf{Falcon} & \textbf{Llama} & \textbf{Null(b)} & \textbf{Key Paired Contrast ($B=10\text{k}$ Pair Bootstrap)} \\
+\midrule
+\emph{\texttt{ORACLE\_object\_centroid} (train $H_B$)} & --- & \emph{60.37\%} & \emph{68.2\%} & \emph{68.2\%} & --- & \emph{Train-only object-class oracle (exceeds self-swap)} \\
+\emph{\texttt{ORACLE\_donor\_hidden} (self-swap $H_B$)} & --- & \emph{57.39\%} & \emph{62.9\%} & \emph{62.9\%} & --- & \emph{Same-model true donor hidden state (self-swap ref.)} \\
+\midrule
+\textbf{\texttt{FUSED\_300M\_plus\_E6v4\_unred}} \emph{(expl.)} & 256 & \textbf{51.58\%} & \textbf{60.0\%} & \textbf{56.8\%} & 0.55\% & \textbf{89.9\% of self-swap}; $+3.02\text{ pp}$ vs.\ \texttt{REF\_L0} ($p_{\mathrm{h16}}<.0032$); Null(c) raw $p=.0426$ ($p_{\mathrm{h11}}=.426$ ns) \\
+\texttt{REF\_E6v4\_L0\_unred\_g10} \emph{(1.8K graph)} & 192 & 48.56\% & 57.4\% & 53.3\% & 1.19\% & Earlier curated graph (unred., 437-pair re-eval; \textbf{84.6\%} of self-swap) \\
+\textbf{\texttt{spec\_300M\_D768\_unred} \emph{(0 Wikidata)}} & 768 & \textbf{45.77\%} & \textbf{55.4\%} & \textbf{48.5\%} & --- & \textbf{79.8\% of self-swap} ($+7.55\text{ pp}$ vs.\ $D=256$, $p_{\mathrm{h16}}<.0032$; span $+25.08\text{ pp}$) \\
+\textbf{\texttt{spec\_300M\_D512\_unred} \emph{(0 Wikidata)}} & 512 & \textbf{43.71\%} & 52.4\% & 46.5\% & 0.46\% & $5/5$ $p<10^{-39}$; Null(c) $48.51\%$ vs.\ $44.75\%$ ($+3.76\text{ pp}$, raw $p=.0258$, $p_{\mathrm{h11}}=.284$ ns) \\
+\textbf{\texttt{cc\_300M\_D512\_unred} \emph{(Zero-SVD CC)}} & 512 & \textbf{43.53\%} & 51.9\% & 46.5\% & --- & Zero SVD, zero $\gamma$ knob; tracks Spectral within $0.18\text{ pp}$ ($33.2\%$ \texttt{Qwen}) \\
+\texttt{CTRL\_HardWhite\_300M\_D256/512} & 256/512 & 38.85/44.58\% & 48.5/53.8\% & 40.7/48.1\% & 0.55/0.41\% & Unweighted truncated SVD ($p=0$): ties $t=\tfrac{1}{2}$ ($p_{\mathrm{h16}}=.799/.409$) \\
+\textbf{\texttt{cc\_300M\_D256\_unred} \emph{(Zero-SVD CC)}} & 256 & \textbf{38.63\%} & 46.5\% & 41.0\% & 0.64\% & $+7.87\text{ pp}$ vs.\ \texttt{cc\_1M} ($p_{\mathrm{h16}}<.0032$); ties \texttt{spec\_300M} ($+0.41\text{ pp}$, $p=.54$) \\
+\texttt{spec\_300M\_D256\_unred} \emph{($1\text{M}\to 300\text{M}$)} & 256 & 38.22\% & 46.0\% & 40.5\% & 0.73\% & $+6.00\text{ pp}$ vs.\ $1\text{M}$; $+7.14\text{ pp}$ vs.\ K-Means ($p_{\mathrm{h16}}<.0032$); $-10.34\text{ pp}$ vs.\ \texttt{REF\_L0} \\
+\texttt{CTRL\_Z\_quant\_300M\_D256\_unred} & 256 & 31.07\% & 34.8\% & 32.7\% & 5.17\% & Matched per-domain k-means quantizer (fit pre-Procrustes, unredacted) \\
+\midrule
+\textbf{\texttt{spec\_300M\_D768\_red} \emph{(Blind., 0 WD)}} & 768 & \textbf{28.33\%} & \textbf{33.4\%} & \textbf{32.3\%} & --- & $+15.42\text{ pp}$ vs.\ $D=32$ blindfolded (saturates past $D=512$: $28.28\%$) \\
+\texttt{FUSED\_300M\_plus\_E6v4\_blind} \emph{(expl.)} & 256 & 26.96\% & 33.6\% & 29.8\% & 2.52\% & $+2.65\text{ pp}$ vs.\ \texttt{REF\_L3} ($24.30\%$, $p_{\mathrm{h16}}<.0032$); $5/5$ $p<10^{-21}$ \\
+\textbf{\texttt{CTRL\_SubjOnly\_300M\_D256} \emph{(no article)}} & 256 & \textbf{26.64\%} & \textbf{32.7\%} & \textbf{26.8\%} & 1.92\% & \textbf{Entity name only (no per-entity text)}; $+24.30\text{ pp}$ vs.\ Haar ($p_{\mathrm{h16}}<.0032$) \\
+\textbf{\texttt{cc\_300M\_D256\_red} \emph{(Zero-SVD Blind.)}} & 256 & \textbf{25.03\%} & 30.2\% & 27.2\% & 1.78\% & $+10.11\text{ pp}$ vs.\ \texttt{cc\_1M\_red} ($14.92\%$, $p_{\mathrm{h16}}<.0032$); $5/5$ $p<10^{-17}$ \\
+\texttt{spec\_300M\_D256\_red} \emph{($1\text{M}\to 300\text{M}$)} & 256 & 24.85\% & 31.4\% & 27.2\% & 2.15\% & $+10.30\text{ pp}$ vs.\ $1\text{M}$; $+5.81\text{ pp}$ vs.\ K-Means ($p_{\mathrm{h16}}=.0064$); ties \texttt{REF\_L3} ($p=.72$) \\
+\texttt{REF\_E6v4\_L3\_blind\_g20} \emph{(1.8K graph)} & 192 & 24.30\% & 29.3\% & 26.8\% & 3.02\% & Earlier curated graph (blindfolded, 437-pair re-eval) \\
+\texttt{CTRL\_Z\_quant\_300M\_D256\_red} & 256 & 19.04\% & 23.6\% & 19.2\% & 4.85\% & Matched per-domain k-means quantizer (fit pre-Procrustes, blindfolded) \\
+\texttt{CTRL\_Haar\_Random} \emph{(random sphere)} & 192 & 2.33\% & 2.7\% & 2.3\% & --- & Random spherical baseline ($d_{\mathrm{proj}}=192$) \\
+\bottomrule
+\end{tabularx}
+\caption{Exploratory live 5-LLM causal steering scaling scoreboard (\texttt{results\_zero\_nn\_scaling\_steering\_5llm.json}, \texttt{sha256:d98b95690115}; 437 unanimous fresh pairs across \texttt{Falcon3-7B L6}, \texttt{Gemma-2-9B L12}, \texttt{Llama-3.1-8B L7}, \texttt{Mistral-7B L9}, and \texttt{Qwen2.5-7B L8}; $p_{\mathrm{h16}}$ denotes 16-way Holm--Bonferroni adjusted pair-bootstrap $p$ with floor $<0.0032$; $p_{\mathrm{h11}}$ denotes 11-way Holm--Bonferroni across all Null~(c) arms). All 16 Holm contrasts in the receipt---including unfavorable or null comparisons---are reported explicitly.}
+\label{tab:scaling_steering}
+\end{table}
+
+Five empirical conclusions---and their explicit caveats---follow from Table~\ref{tab:scaling_steering} and Figure~\ref{fig:scaling}:
+\begin{enumerate}
+  \item \textbf{Front-Loaded Corpus Scaling ($T: 1\text{M}\to 300\text{M}$) Live Inside All 5 LLMs:} At fixed $D=256$, pooled spectral unredacted steering rises across $1\text{M}\to 5\text{M}\to 20\text{M}\to 50\text{M}\to 100\text{M}\to 300\text{M}$ from $32.22\%$ to $38.22\%$ ($+6.00\text{ pp}$, CI $[+3.75,+8.24]$, $p_{\mathrm{holm16}}<0.0032$; individual models vary slightly, e.g.\ \texttt{Llama} $42.1\%\to 40.5\%$ from $100\text{M}\to 300\text{M}$), while blindfolded steering jumps by $+10.30\text{ pp}$ ($14.55\%\to 24.85\%$, CI $[+7.64,+13.00]$, $p_{\mathrm{holm16}}<0.0032$). As with representation alignment, this effect is real yet shallow and front-loaded ($\approx 2$--$4\text{ pp}$ per decade overall, with $67\%$--$89\%$ of the $1\text{M}\to 300\text{M}$ gain already present by $20\text{M}$). \textbf{Zero-SVD Coherence Capital (\texttt{CC\_dirJW}, zero SVD, zero $\gamma$)} tracks closely and reaches statistical parity with exact SVD at $300\text{M}$ ($38.63\%$ vs.\ $38.22\%$, $+0.41\text{ pp}$, $p=0.54$): unredacted \texttt{CC\_dirJW} climbs $+7.87\text{ pp}$ ($30.76\%\to 35.24\%\to 35.28\%\to 37.53\%\to 37.21\%\to \mathbf{38.63\%}$, with one $-0.32\text{ pp}$ dip at $100\text{M}$ and trailing SVD at $1\text{M}, 5\text{M}, 20\text{M}, 100\text{M}$), and blindfolded \texttt{CC\_dirJW} climbs $+10.11\text{ pp}$ across $\{1\text{M}, 20\text{M}, 50\text{M}, 300\text{M}\}$ ($14.92\%\to \mathbf{25.03\%}$; $5\text{M}$ and $100\text{M}$ blindfolded CC were not included in the GPU grid; $5/5$ McNemar $p<10^{-35}$ unredacted / $p<10^{-17}$ blindfolded).
+  \item \textbf{Dimension Scaling ($D: 32\to 768$) and Empirical $T\times D$ Widening:} Widening chart dimension $D$ from $32\to 64\to 128\to 256\to 512\to 768$ lifts 300M unredacted steering from $20.69\%\to 25.49\%\to 32.08\%\to 38.22\%\to 43.71\%\to \mathbf{45.77\%}$ (Holm-tested increments: $32\to 256$ is $+17.53\text{ pp}$, CI $[+14.60,+20.46]$; $256\to 768$ is $+7.55\text{ pp}$, CI $[+5.81,+9.34]$, both $p_{\mathrm{holm16}}<0.0032$; total span $+25.08\text{ pp}$; Zero-SVD \texttt{CC\_dirJW} $25.68\%\to 32.63\%\to 38.63\%\to \mathbf{43.53\%}$ at $D=512$). Compared against $T=1\text{M}$ ($19.22\%\to 22.56\%\to 28.05\%\to 32.22\%\to 35.88\%$), the empirical $300\text{M}-1\text{M}$ advantage widens monotonically with $D$ ($+1.47\text{ pp}$ at $D=32$ to \textbf{$+7.83\text{ pp}$} at $D=512$; noting no formal interaction CI was computed and floor effects at low $D$ contribute). Under blindfolding, steering saturates between $D=512$ ($28.28\%$) and $D=768$ ($28.33\%$, edging down on \texttt{Qwen2.5-7B} $20.8\%\to 19.5\%$ and \texttt{Mistral-7B} $24.5\%\to 23.8\%$).
+  \item \textbf{Comparison Against the Curated Small Graph and Self-Swap Reference (All 16 Contrasts Disclosed):} At matched $D=256$, the 300M English atlas ($38.22\%$) is \textbf{$-10.34\text{ pp}$ below} the answer-bearing curated small graph \texttt{REF\_E6v4\_L0\_unred\_g10} ($48.56\%$, CI $[-13.28,-7.37]$, $p_{\mathrm{holm16}}<0.0032$), and blindfolded 300M ($24.85\%$) statistically \textbf{ties} blindfolded \texttt{REF\_E6v4\_L3\_blind\_g20} ($24.30\%$, $+0.55\text{ pp}$, $p=0.72$). Widening 300M English to $D=768$ lifts it to \textbf{45.77\%} ($79.8\%$ of the $57.39\%$ self-swap reference; read out over each entity's unredacted Wikipedia extract, categories, and links, so this is an answer-bearing upper reference rather than blindfolded text), while exploratory fusion \texttt{FUSED\_300M\_plus\_E6v4\_unred} reaches \textbf{51.58\%} (\textbf{89.9\%} of self-swap, $85.4\%$ of the $60.37\%$ object-centroid oracle, $+3.02\text{ pp}$ over \texttt{REF\_L0}, $p_{\mathrm{holm16}}<0.0032$; \texttt{Falcon3-7B} $60.0\%$ vs.\ $62.9\%$ self-swap). Because our 3-domain unanimous-recall CounterFact cohort is substantially narrower than \emph{Plato's Key}'s benchmark ($41\%$ cross-model vs.\ $55\%$ self-swap), raw percentages are not directly comparable across cohorts.
+  \item \textbf{Entity-Name-Only Steering (\textbf{26.64\%}) and Honest Class-vs-Entity Boundary:} Looking up \emph{only the subject's name tokens} in the 300M atlas---with no per-entity Wikipedia article and no Wikidata---steers 5/5 live LLMs at \textbf{26.64\%} vs.\ $1.92\%$ Same-Domain Null~(b) ($5/5$ McNemar $p<10^{-19}$; $+24.30\text{ pp}$ vs.\ Haar Random, $p_{\mathrm{holm16}}<0.0032$). Crucially, because all 437 evaluation facts are unanimously recalled by all five LLMs, \texttt{SubjOnly} ($26.64\% > 24.85\%$ blindfolded at $D=256$) primarily measures \emph{entity identification} triggering facts already stored in recipient weights rather than injecting novel external world knowledge (verified by the Zero-LLM Ridge Leak Meter in Section~\ref{sec:nonwiki_audit} above). Similarly, while continuous 300M coordinates beat matched per-domain k-means quantizers both unredacted ($38.22\%$ vs.\ $31.07\%$, $+7.14\text{ pp}$, $p_{\mathrm{holm16}}<0.0032$) and blindfolded ($24.85\%$ vs.\ $19.04\%$, $+5.81\text{ pp}$, raw $p=0.0004$, $p_{\mathrm{holm16}}=0.0064$), k-means quantizes prior to Procrustes fitting (rank-handicapping the map) and \texttt{ORACLE\_object\_centroid} ($60.37\%$) exceeds \texttt{ORACLE\_donor\_hidden} ($57.39\%$). Across all 11 Null~(c) same-object peer tests in the receipt, \texttt{spec\_300M\_D512\_unred} ($+3.76\text{ pp}$, raw $p=0.0258$) and \texttt{FUSED\_unred} ($+3.29\text{ pp}$, raw $p=0.0426$) do \textbf{not} survive 11-way Holm--Bonferroni correction ($p_{\mathrm{holm11}}=0.284$ and $0.426$; $D=256$ ties both unredacted $p=0.3278$ and blindfolded $p=0.2580$, and $D=768$ was not tested on Null~c). Entity-unique causal steering beyond answer class therefore remains suggestive rather than confirmed.
+  \item \textbf{Honest Regime Contrast on Truncated-SVD Unweighted Singular Vectors ($p=0.0$):} Contrary to our small-graph total-covariance whitening crash ($59.33\%\to 50.33\%$ on \texttt{E6}, Section~\ref{sec:pareto}), using unweighted singular vectors ($p=0.0$, \texttt{CTRL\_HardWhite\_300M}) on the truncated top-$k$ 300M shifted-PPMI SVD \textbf{outperforms $p=0.5$ on 5-LLM alignment in 12/12 $(T,D)$ cells} (e.g.\ $79.49\%$ vs.\ $76.80\%$ at $300\text{M}, D=256$), matches or beats $p=0.5$ on \texttt{GPT-2} Top-1 across $50\text{M}$--$300\text{M}$ (e.g.\ $92.45\%$ vs.\ $91.85\%$ at $300\text{M}, D=512$), and statistically ties (numerically edges out) $p=0.5$ on live steering ($38.85\%$ vs.\ $38.22\%$ at $D=256$, $p_{\mathrm{holm16}}=0.799$; $44.58\%$ vs.\ $43.71\%$ at $D=512$, $p_{\mathrm{holm16}}=0.409$). This matches \citet{Levy2015Improving}'s classical finding that $p\in\{0,0.5\}$ both excel on truncated shifted-PPMI SVD, and clarifies that Theorem~\ref{thm:scaling_laws}(5)'s two-zone whitening cap applies specifically when total-covariance whitening spans an \emph{unresolved pure-noise tail} ($0<|S|<D$), not to truncated top-$k$ singular vectors of a large corpus.
+\end{enumerate}
+
+% =========================================================================
+\section{Sub-Millisecond Physical Settling Behind a Frozen Key (\texorpdfstring{$dK/dt \ne 0$}{dK/dt != 0})}
+\label{sec:living}
+% =========================================================================
+
+A static representation---whether learned by a neural network or computed via dense \texttt{eigh}/SVD---breaks as soon as new concepts arrive behind a \emph{frozen} orthogonal rotation key $R_0 \in O(D)$ (such as a deployed \emph{Plato's Key} interface). Recomputing eigenvectors from scratch introduces arbitrary sign flips and crossing-eigenvalue subspace rotations inside $O(D)$, scrambling the coordinate frame relative to $R_0$. Our second primary contribution formalizes this instability and solves it in sub-millisecond time without recalculating the manifold.
+
+\subsection{Frozen-Chart Instability, Adiabatic Stability, and Exact \texorpdfstring{$O(D^2)$}{O(D\textasciicircum 2)} Sherman--Morrison Precision}
+
+In \texttt{CausalBurgShermanMorrison.lean} (19 Lean~4 theorems, \texttt{0 sorry}, 3-round independent audit \texttt{PASS}) and \texttt{ZeroNNFrontierTheorems.lean} (\texttt{frozen\_bath\_zero\_anchor\_drift}), we prove:
+\begin{enumerate}
+  \item \textbf{Sign-Flip \& Subspace Instability (\texttt{frozen\_chart\_alignment\_flip\_identity}):} Sign flips $z \mapsto s\odot z$ preserve $Z Z^\top$ identically yet shift alignment behind frozen $R_0$ by $-2\sum_{m:s_m=-1} z_m(R_0^\top h)_m$.
+  \item \textbf{Zero-Drift Frozen-Bath Insertion \& Bounded Adiabatic Drift (\texttt{frozen\_bath\_zero\_anchor\_drift} in \texttt{ZeroNNFrontierTheorems.lean}; \texttt{adiabatic\_multistep\_frozen\_chart\_drift} in \texttt{CausalBurgShermanMorrison.lean}):} Holding the anchor bath $Z_0 \in (S^{D-1})^{N_0}$ immutable guarantees exact $0.0$ anchor drift; under isometric $R_0$, $K$-step retraction drift is bounded by $\|R_0 z_K - R_0 z_0\|_2 \le \sum_{k<K}\delta_k$.
+  \item \textbf{Exact $O(D^2)$ Sherman--Morrison Precision \& Huber-Nematic Tangent Duality (\texttt{shermanMorrison\_rankOne\_inv}, \texttt{causal\_burg\_logDet\_telescoping\_info\_gain}, \texttt{sphere\_tangentProj\_resolvent\_eq\_neg\_huberNematic}):} For strictly prior regularized Gram sum $S_t = \varepsilon_0 I_D + \sum_{\tau<t} z_\tau z_\tau^\top$ ($P_t = S_t^{-1}$), each arriving concept updates precision in $O(D^2)$ with zero matrix inversions, telescopes the Matrix Determinant Lemma into exact sequential information gain $\log\det S_T = D\log\varepsilon_0 + \sum_{t=0}^{T-1}\log(1 + z_t^\top P_t z_t)$ (strictly causal: $0.0$ future leakage), and projects onto $T_z S^{D-1}$ as bounded Huber-saturated nematic repulsion recovering quadratic Nematic Lohe as $\varepsilon \to \infty$.
+\end{enumerate}
+
+\noindent\textbf{In words.} Recomputing eigenvectors whenever a new concept arrives silently flips signs and rotates nearly degenerate axes, shattering any deployed orthogonal key $R_0$. Holding the anchor bath fixed guarantees exact zero drift on every existing coordinate while letting each newly arriving concept settle physically in under a millisecond and updating the global covariance inverse in $O(D^2)$ without ever inverting a matrix.
+
+\subsection{Sub-Millisecond Throughput and Controlled Five-Seed Streaming Ablation}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/fig6_living_world_frozen_bath_vs_eigh.png}
+\caption{Living-world knowledge acquisition ($30\%\to 100\%$, 5 seeds, frozen $R_0$ at $30\%$; \texttt{results\_adiabatic\_ablation\_5seed.json}). Recomputing sign-fixed \texttt{eigh} collapses to $2.22\%$ ($\mathrm{frame\_cos}=0.0418$), whereas frozen-bath insertion and 40-step oscillator settling recover $75\%$--$81\%$ of the full-refit gap with exact $0.0$ anchor drift in $0.16$--$0.60\text{ ms/item}$.}
+\label{fig:living}
+\end{figure}
+
+Four independently audited benchmarks (\texttt{results\_online\_insertion\_bench.json}, \texttt{results\_living\_manifold\_surprise\_5llm.json}, \texttt{results\_adiabatic\_ablation\_5seed.json}, and \texttt{results\_coherence\_capital\_50k\_wikitext.json}; Figure~\ref{fig:living} and Table~\ref{tab:living}) establish exact timing and ablation attribution:
+\begin{itemize}
+  \item \textbf{World-Graph Frozen-Bath Settling ($1{,}626.6\times$ Speedup):} Across 1,775 insertions into 900 anchors, frozen-bath Lohe ODE settling at $T=20$ runs in \textbf{0.6019\,ms/entity} (benchmarked over $n=500$ timed queries; $0.0$ anchor drift, basin uniqueness $\cos=0.999834$, $\cos=0.9915$ to its own converged fixed point)---a \textbf{1,626.6$\times$ speedup} over full transductive recomputation ($979.0\text{ ms/entity}$, $0.0374$ anchor drift). At convergence ($T\le 250$), frozen-bath settling matches full transductive recomputation to \textbf{$\cos=0.9977$} ($n=25$ sampled entities). Closed-form Nystr\"om projection runs in $0.0215\text{ ms/entity}$.
+  \item \textbf{Integrated \texttt{LivingPlatonicManifold} Engine:} Including exact $O(D^2)$ Sherman--Morrison precision updates across 629 streamed items ($D=256$, single-thread BLAS), \texttt{frozen\_resolvent} streams at \textbf{0.1562\,ms/item} batch ($0.2055\text{ ms}$ single-item) and 40-step frozen-bath ODE modes stream at \textbf{0.2461--0.2480\,ms/item}, all with exact \textbf{0.0 anchor drift}, \textbf{0.00e+00} Matrix Determinant Lemma error, and $\|S_T P_T - I\|_F = 2.287\times 10^{-14}$.
+  \item \textbf{50,257-Word English Coherence Capital Atlas:} Inductive insertion of 500 masked words via \texttt{CC\_dirJW\_p0.5} runs at \textbf{1.523\,ms/word} with \textbf{0.0 / 0.0} anchor/inter-query drift and reaches \textbf{81.60\% Top-1 / 99.40\% Top-10} against \texttt{GPT-2} behind the frozen $O(256)$ key (for comparison, directed SVD fold-in runs at $0.288\text{ ms/word}$, $86.20\%$ T1 / $99.60\%$ T10).
+  \item \textbf{Honest Ablation Attribution (5 Seeds, $30\%\to 100\%$ Behind Frozen $R_0$):} Sign-fixed fresh \texttt{eigh} collapses to \textbf{2.22\% $\pm$ 1.52\%} ($\mathrm{frame\_cos}=0.0418$). Closed-form frozen-bath fresh-row projection already recovers \textbf{75\%} of the $49.68\% \to 59.78\%$ full-refit gap ($57.24\%$, $+7.55\text{ pp}$, $p_{\mathrm{holm9}}\le 0.0009$ obj / $0.0189$ rel) with zero \texttt{eigh} and zero ODE; 40-step frozen-bath oscillator ODE settling adds a further $\sim 5\%$--$6\%$ of the gap to \textbf{57.77\%--57.86\%} ($\sim 80\%$--$81\%$ recovery, $0.0$ drift). Conversely, moving Burg anchors behind frozen $R_0$ incurs a small drift penalty ($-0.95\text{ pp}$, $p_{\mathrm{holm9}}=0.0336$ obj / $0.1086$ rel ns), while trace-matched \texttt{nematic\_auto\_adiabatic} ($57.93\%$) ties its frozen control ($p_{\mathrm{holm9}}=1.00$).
+\end{itemize}
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}Xrcrr@{}}
+\toprule
+\textbf{Streaming Update Regime (Frozen $R_0$ at $30\%$)} & \textbf{5-Seed Top-10} & \textbf{Anchor Drift} & \textbf{Latency (Item vs.\ Stage)} & \textbf{Refit Gap Recovered} \\
+\midrule
+\texttt{fresh\_eigh\_signfixed} \emph{(recomputed \texttt{eigh})} & \textbf{2.22\% $\pm$ 1.52\%} & Basis rotates & $1{,}005\text{ ms / stage}^\ddagger$ & Collapsed ($\cos=0.0418$) \\
+\texttt{frozen\_res\_t0\_stale} \emph{(no update)} & 49.68\% $\pm$ 1.20\% & 0.0 & --- & 0\% (baseline) \\
+\texttt{ctrl\_frozen\_res\_t0\_fresh\_rows} \emph{(frozen bath)} & 57.24\% $\pm$ 0.36\% & \textbf{0.0} & \textbf{0.156\,ms / item}$^\dagger$ & \textbf{75\%} ($+7.55\text{ pp}$) \\
+\texttt{ctrl\_frozen\_nem\_auto\_t0\_fresh} \emph{(40-step Lohe)} & 57.77\% $\pm$ 0.59\% & \textbf{0.0} & \textbf{0.246\,ms / item}$^\dagger$ & \textbf{80\%} ($+8.09\text{ pp}$) \\
+\texttt{ctrl\_frozen\_burg\_t0\_fresh\_rows} \emph{(40-step Burg)} & 57.86\% $\pm$ 0.65\% & \textbf{0.0} & \textbf{0.248\,ms / item}$^\dagger$ & \textbf{81\%} ($+8.18\text{ pp}$) \\
+\texttt{nematic\_auto\_adiabatic} \emph{(adiabatic $\gamma(t)$)} & 57.93\% $\pm$ 0.58\% & Bounded & $976\text{ ms / stage}^\ddagger$ & 82\% (ties frozen ctrl) \\
+\emph{REF: Full train-only refit of $R$ at $100\%$} & \emph{59.78\% $\pm$ 0.00\%} & \emph{Refit $R$} & \emph{---} & \emph{100\% oracle} \\
+\midrule
+\emph{50K English \texttt{CC\_dirJW\_p0.5} (500 masked words)} & \emph{99.40\% T10 (81.60\% T1)} & \emph{\textbf{0.0}} & \emph{\textbf{1.523\,ms / word}} & \emph{GPT-2 aligned} \\
+\bottomrule
+\end{tabularx}
+\caption{Sub-millisecond living insertion behind a frozen rotation key $R_0$ vs.\ eigenbasis collapse of recomputed \texttt{eigh}. Accuracy columns are from \texttt{results\_adiabatic\_ablation\_5seed.json} ($^\ddagger$whole-graph reveal-stage rebuild time over 900 anchors + 629 queries); $^\dagger$per-item streaming latency is from \texttt{results\_living\_manifold\_surprise\_5llm.json} (629 streamed items); 50K English row is from \texttt{results\_coherence\_capital\_50k\_wikitext.json}.}
+\label{tab:living}
+\end{table}
+
+% =========================================================================
+\section{Transformers as Coupled Oscillators: Interpretive Discussion}
+\label{sec:transformers}
+% =========================================================================
+
+\begin{hypbox}{Epistemic Boundary Notice: Hypothesis / Interpretive Discussion}
+Sections~\ref{sec:unification}--\ref{sec:living} established machine-checked theorems (\texttt{0 sorry}) and audited empirical measurements. Here we discuss \emph{why} independently trained transformers align with---and causally respond to---a zero-NN coupled-oscillator equilibrium, and how this connects to the broader Coherence Lattice program. The propositions below are explicitly \textbf{mechanistic hypotheses}, not theorems proven about trained transformer weights.
+\end{hypbox}
+
+Building on \citet{Geshkovski2025Transformers} (who model continuous-depth self-attention as interacting Kuramoto-like particles on $S^{d-1}$) and \citet{Loshchilov2024nGPT} (\texttt{nGPT}, constraining transformer representations to the unit hypersphere), three Lean~4 modules in \texttt{project-89/Foundation} isolate the exact single-step structural correspondence and its formal limit:
+\begin{enumerate}
+  \item \textbf{Discrete Sphere Retraction (\texttt{NormalizedResidualRetraction.lean}):} Post-add Euclidean normalization $x \mapsto \normalize(x + h\cdot F(x))$ equals an explicit Euler step followed by radial retraction onto $S^{D-1}$ (for exact unit-sphere normalization, not generic affine LayerNorm).
+  \item \textbf{Directed Boltzmann Coupling (\texttt{GeneralizedDirectedLoheField.lean}):} Tangentially projecting a single-head softmax write $\sum_j \softmax(\beta\langle Q x_i, K x_j\rangle)\,(W_O W_V x_j)$ onto $T_{x_i} S^{D-1}$ yields a generalized directed Lohe field with Gibbs--Boltzmann weights and transport $B_{ij}=W_O W_V$.
+  \item \textbf{Formal Hard Boundary (\texttt{NormalizationFlowObstruction.lean}):} These are exact \emph{single-step discrete identities}, \textbf{not} proofs that real transformers integrate a continuous Lohe ODE: any block factoring strictly through non-injective normalization without an injectivity-restoring bypass cannot be a finite-time slice of a reversible two-sided flow, and real blocks contain nonlinear MLPs.
+\end{enumerate}
+
+Even with that formal caveat, the empirical evidence from Sections~\ref{sec:unification}--\ref{sec:living} favors Hypothesis~B:
+\begin{itemize}
+  \item \textbf{Spherical Direction vs.\ Radial Gain:} Centered unit-shell injection succeeded across $5/5$ LLMs ($24.61\%$), whereas uncentered scaling degraded \texttt{Falcon3-7B} ($29.91\%\to 24.89\%$) and collapsed \texttt{Qwen2.5-7B} ($17.35\%\to 6.62\%$), indicating that \emph{angular coordinates on $S^{D-1}$ carry relational identity} while \emph{radial norm acts as a depth/confidence dial}.
+  \item \textbf{The Goldilocks Spectral Ridge:} Real LLM hidden states ($\PR \approx 72$--$102$) and Coherence Capital equilibria ($\PR \approx 145$--$154$) occupy the exact corridor between Fiedler rank-1 collapse (Theorem~\ref{thm:spectral_unification}) and the whitening SNR crash (\texttt{IsotropySNRTradeoffLaws.lean}).
+  \item \textbf{Division of Labor, Reality Guardrail, and Context-Dependent Similarity:} Following Debate~4 of \citet{Wang2026PRHDebates}, we stress that English-corpus convergence refutes architectural/SGD-artifact explanations without overclaiming physical reality from language alone; physical grounding is tested separately in 3D molecular electron-density and brain-field/EEG manifolds. Likewise, reconciling one shared high-dimensional Platonic Manifold with multiple context-dependent senses of similarity (e.g., grouping objects by color vs.\ size) points naturally beyond a single static scalar metric: static relational atlases obey universal, gauge-invariant Coherence Capital physics ($dC/dt \ge 0$), while sequential syntax, context selection, and composition require non-commuting path-ordered gauge transport $R_w \in O(d)$ and continuous-time oscillator dynamics---developed in companion papers on 50K fiber-bundle and pure-physics generative gauge language modeling ($73.81$ PPL on a sealed $4{,}917$-token WikiText-103 \texttt{data/2} slice, 95\% CI $[58.3, 90.8]$, with zero neural networks), zero-NN brain-field/EEG manifolds, and standalone backprop-free \texttt{Living Mind} oscillator organisms.
+\end{itemize}
+
+\subsection{Next Steps: Scaling to \texorpdfstring{$1\text{B}\text{--}10\text{B}$}{1B-10B} Tokens, Confound-Free Causal Controls, and \texttt{FoldCore} Composition}
+\label{sec:next_steps}
+
+The scaling trends and explicit scope boundaries identified in Sections~\ref{sec:steering}--\ref{sec:living} point directly to four concrete next steps:
+
+\begin{enumerate}
+  \item \textbf{Single-Pass Streaming Scaling to $1\text{B}\text{--}10\text{B}$ Tokens ($T$-Independent Disk Footprint):} Because accumulating a window-$5$ sparse co-occurrence operator is strictly single-pass ($O(T\cdot w)$ CPU map-reduce, zero GPU) and our $50{,}257$-token BPE vocabulary already hits $99.5\%$ saturation at $300\text{M}$ tokens ($40.7\text{M}$ edges, $1.61\%$ density), scaling to $1\text{B}$--$10\text{B}$ tokens requires only $\sim 1$--$30\text{ min}$ of CPU streaming over public open corpora (such as the $8\text{T}$-token openly licensed \emph{Common Pile}, $15\text{T}$-token \emph{FineWeb}, $30\text{T}$-token \emph{RedPajama-v2}, $3\text{T}$-token \emph{Dolma}, or $3\text{T}$-token \emph{FinePDFs}---selecting unfiltered public-domain/raw splits so zero upstream neural quality filters enter the pipeline). Once accumulated, the equilibrium solver depends only on edge count and width $D$: $\sim 3$--$35\text{ min}$ on CPU ($<4\text{ min}$ on one consumer GPU) at $D=1{,}024$--$2{,}048$. Crucially, the settled manifold's disk footprint is completely independent of $T$: a $50{,}257$-token atlas at $D=768$--$2{,}048$ takes only \textbf{77--206\,MB} in \texttt{fp16} (plus \textbf{2--8\,MB} per $O(D)$ Procrustes key $R_m$), and expanding the vocabulary to $500{,}000$ native multi-word entities and phrases fits in \textbf{1.0--2.0\,GB} \texttt{fp16}---approximately $100\times$ smaller than an $8\text{B}$-parameter LLM checkpoint.
+  \item \textbf{Pre-Registered Confirmatory Causal Follow-Up:} Four clean experimental controls remain to promote our exploratory Section~\ref{sec:scaling} findings to pre-registered confirmatory status: (i)~live 5-LLM steering directly from a $0\%$-Wikipedia, zero-neural-filter corpus ($1\text{B}$--$10\text{B}$ unfiltered public-domain text); (ii)~evaluating a supervised object-centroid control in $Z$ with $R_m$ fitted on continuous $Z$ (eliminating post-quantization rank loss) alongside an \texttt{Unknown}-fact cohort to isolate external factual transfer from entity identification; (iii)~capacity-matched random and shuffled-pair nulls at every $D\in\{32,\dots,768\}$ plus an anchor-budget sweep ($N_{\mathrm{tr}}\in\{256,512,900,1800\}$) to separate manifold resolution from Procrustes capacity; and (iv)~testing \texttt{Null~(c)} on the full $D=768$--$2{,}048$ entity-rich vocabulary to settle whether scaling achieves multiplicity-corrected entity-unique steering.
+  \item \textbf{LLM-Scale Convergence Sweeps (PRH Debate~1, Harness Ready):} Section~\ref{sec:scaling} held the five recipient LLMs fixed at 7B--9B while scaling the non-neural corpus $T$, leaving open how neural convergence compares to zero-NN alignment on the exact same axes across parameter scale. We have already packaged the fixed-rank ($d_{\mathrm{proj}}=192$, $\ell=\lfloor 0.25 L\rfloor$) GPU harness (\texttt{experiments/eval\_model\_size\_ladder\_gpu.py} and \texttt{results/model\_ladder\_donors.npz}) to sweep \texttt{Pythia-deduped} ($70\text{M}\to 6.9\text{B}$) and \texttt{Qwen2.5} ($0.5\text{B}\to 7\text{B}/14\text{B}$) against our fixed $300\text{M}$, $0\%$-Wikipedia $200\text{M}$, and $1\text{B}$ multi-domain zero-NN atlases alongside neural-to-neural anchors and live \texttt{Qwen2.5} causal steering; executing this ladder on GPU is our immediate next empirical milestone.
+  \item \textbf{Composing the Platonic Manifold With Lossless Episodic Memory (\texttt{FoldCoreArchive}):} The Platonic Manifold and our companion reversible memory architecture (\texttt{FoldCoreArchive}) fulfill complementary biological roles rather than competing ones. The Platonic Manifold acts as \emph{universal semantic geometry}: a statistically compressed, slowly evolving $100$--$200\text{ MB}$ canonical coordinate globe shared across models via $2$--$8\text{ MB}$ orthogonal keys. \texttt{FoldCoreArchive} acts as \emph{individual lossless episodic memory}: personal, dated experiences and grounded facts folded overnight into $<1\text{ MB}$ cold geometric vaults with exact \texttt{0.0} outer-frame drift, causal Sherman--Morrison novelty gating, and lossless unfolding on demand. Written in the shared Platonic coordinate frame, a $<1\text{ MB}$ episodic vault becomes portable across distinct hosts and language models ($0.000\times 10^0$ orthogonal rotation loss), uniting universal language geometry with persistent individual memory.
+\end{enumerate}
+
+% =========================================================================
+\section{Machine-Checked Lean~4 Spine and Unified Falsification Ledger}
+\label{sec:falsification}
+% =========================================================================
+
+\subsection{Lean~4 Formal Verification Spine (\texttt{project-89/Foundation})}
+
+All analytical, spectral, Coherence Capital, scaling-law, symmetry-breaking, and frozen-chart theorems in this paper are machine-checked inside \texttt{project-89/Foundation} (\textbf{3,197 total registered nodes} across 572 \texttt{.lean} files, 3,196 kernel-proven + 1 explicitly marked \texttt{.assumed} in an unrelated 2D BKT module, \texttt{0 sorry}, axiom basis strictly $\subseteq [\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}]$). Table~\ref{tab:lean} enumerates all \textbf{15 modules} (\textbf{300 theorems/lemmas}, \textbf{209 registered nodes}, \texttt{0 sorry}, \texttt{0} non-proven) directly backing this paper.
+
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+\textbf{Lean~4 Module (\texttt{Foundation/Rung0\_Substrate/})} & \textbf{Thms} & \textbf{Reg.} & \textbf{Formalized Scope (\texttt{0 sorry}, standard axioms only)} \\
+\midrule
+\texttt{PlatonicProcrustes.lean} & 33 & 24 & Orthogonal Procrustes optimality, Gram rigidity, isometric chart preservation \\
+\texttt{CouplingLaplacianPlatonic.lean} & 34 & 22 & Coupling-Laplacian equilibria and spherical spectral geometry \\
+\texttt{PlatonicOscillatorBridge.lean} & 12 & 9 & Oscillator-to-Platonic representation bridge \\
+\texttt{PlatonicSubspaceGeometry.lean} & 13 & 11 & Intrinsic low-rank shared subspace geometry \\
+\texttt{ZeroNNFrontierTheorems.lean} & 52 & 26 & InfoNCE $\equiv$ mean+Nematic, $Q$-tensor Pythagorean, $K!\le|\mathrm{gramAut}(G)|$, sharp $K-1$ break, frozen-bath drift \\
+\texttt{SpectralLoheNystromDuality.lean} & 38 & 38 & $\mathrm{SU}(2)$ bridges, water-filling, Fiedler $\mu_F$, Nystr\"om ($t=\tfrac{1}{2}$), Schatten-$p$, Heat Kernel, Burg Resolvent, Jordan--Wielandt \\
+\texttt{CoherenceCapitalPlatonicLohe.lean} & 19 & 19 & $C_p=I_\phi\cdot\PR^p$ bounds, $K\mapsto cK$ invariance, self-tuning Lohe, exact $p=\tfrac{1}{2}$ Nystr\"om fixed point, $\mathrm{SU}(2)$ bridge, monotone trace \\
+\texttt{CausalBurgShermanMorrison.lean} & 19 & 19 & $O(D^2)$ Sherman--Morrison, Loewner contraction, MDL log-det telescoping, Huber-Nematic duality, strict causality, frozen-chart stability \\
+\texttt{OutOfSampleSpectralTransferLaws.lean} & 11 & 8 & Pythagorean PR compression, equicorrelation diagonal ceiling \\
+\texttt{IsotropySNRTradeoffLaws.lean} & 13 & 5 & Spiked-model isotropy-vs-$\mathrm{traceSNR}$ crash, $(1+s^2/\sigma^2)^2$ noise amplification \\
+\texttt{SpectralResolutionScalingLaws.lean} & 14 & 6 & Stylized additive risk $\lambda_D^2>\sigma^2/T$ threshold, $D^\star(T)$ monotonicity, inverse-square upper envelope \& AM--GM min, Cauchy--Schwarz readout stability \& subset split, two-zone linear-$T$ $\mathrm{traceSNR}$ vs.\ whitening cap \\
+\texttt{ScaleInvariantActiveProbingLaws.lean} & 15 & 11 & Additive-margin scale-collapse obstruction, scale-invariant separation ratio \\
+\texttt{NormalizedResidualRetraction.lean} & 13 & 3 & Single-step post-add Euclidean normalization as discrete $S^{D-1}$ retraction \\
+\texttt{GeneralizedDirectedLoheField.lean} & 8 & 5 & Single-head tangential softmax attention as directed Boltzmann Lohe field \\
+\texttt{NormalizationFlowObstruction.lean} & 6 & 3 & Hard obstruction: non-injective normalized blocks $\neq$ reversible continuous ODE \\
+\midrule
+\textbf{Total (15 Paper Modules)} & \textbf{300} & \textbf{209} & \textbf{All 209 registered nodes kernel-proven, \texttt{0 sorry}, verified via \texttt{gen\_views}} \\
+\bottomrule
+\end{tabularx}
+\caption{Machine-checked Lean~4 formal spine backing \emph{The Platonic Manifold} in \texttt{project-89/Foundation}.}
+\label{tab:lean}
+\end{table}
+
+\subsection{Unified Epistemic and Falsification Ledger}
+
+Scientific credibility requires keeping falsified paths, unfavorable contrasts, and scoped boundaries as visible as positive findings. Table~\ref{tab:falsification} collects every negative result and scope limit across all six pillars.
+
+\begin{table}[tbp]
+\centering
+\fontsize{6.8}{7.8}\selectfont
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{0.92}
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+\textbf{Hypothesis / Claim Tested} & \textbf{Outcome} & \textbf{Audited Evidence \& Exact Boundary} \\
+\midrule
+1. Entity-unique live steering & \textbf{Unconfirmed} & Small-graph blindfolded \texttt{E6~v4} ties k-means ($24.61\%$ vs.\ $24.84\%$, $p_{\mathrm{holm}}=0.8281$) and Null~(c) ($0.2108$). Scaling to 300M English beats pre-Procrustes k-means under both unredacted ($+7.14\text{ pp}$, $p_{\mathrm{h16}}<0.0032$) and blindfolded ($+5.81\text{ pp}$, $p_{\mathrm{h16}}=0.0064$) regimes, but \texttt{ORACLE\_object\_centroid} ($60.37\%$) exceeds \texttt{ORACLE\_donor\_hidden} ($57.39\%$), and Null~(c) point gains at $D=512$ ($+3.76\text{ pp}$, raw $p=0.0258$) and fused ($+3.29\text{ pp}$, raw $p=0.0426$) do \emph{not} survive 11-way Holm correction ($p_{\mathrm{h11}}=0.284, 0.426$; $D=256$ ties both $p=0.33, 0.26$). \\
+2. \texttt{E7b} \texttt{H-E7b.1} $\{N32,N64\}$ CSLS-ICP & \textbf{FAIL (Mixed)} & Won $5/5$ LLMs at $N=16,64,128$ ($N=64$: $+1.20\text{ pp}$, $p_{\mathrm{holm}}=0.0004$), but tied $N=32$ ($-0.14\text{ pp}$, $p_{\mathrm{holm}}=0.7837$). \\
+3. \texttt{E7a} conjunctive $\text{P27}\wedge\text{P106}$ & \textbf{FAIL / INC} & Underpowered ($n=23$, $\mathrm{val}=2$): $0.87\%$ vs.\ $1.74\%$ Haar ($0/7$ Holm); multi-attribute steering remains open. \\
+4. Fixed-$O(1)$ $\gamma$ universality & \textbf{Falsified} & Fixed $\gamma=10$ starves ($\PR=38.49$, $-9.85\text{ pp}$), collapses under $10^6\times$ rescaling ($4.74\%$), and collapses on 50K English ($6.65\%$). Solved by Coherence Capital $C_p$. \\
+5. Schatten-$p$ as full-rank cure & \textbf{Scoped Back} & Recovers arbitrary-$t$ Nystr\"om but keeps a hard cutoff; only Heat Kernel and Burg Resolvent are strictly full-rank. \\
+6. Unregularized whitening hurts LLMs & \textbf{Regime-Scoped} & Total-covariance \texttt{nystrom\_t=0.0} ($\PR=218.5$) crashes small-graph \texttt{E6} ($59.33\%\to 50.33\%$), whereas truncated-SVD unweighted singular vectors ($p=0.0$) on 300M English \emph{beat} $p=0.5$ in 12/12 5-LLM alignment cells and tie/edge out live steering ($38.85\%$ vs.\ $38.22\%$, $p_{\mathrm{h16}}=0.799$; $44.58\%$ vs.\ $43.71\%$, $p_{\mathrm{h16}}=0.409$), consistent with \citet{Levy2015Improving}. \\
+7. Full $O(N^2)$ Boltzmann $>$ 2nd-order & \textbf{Not Seen} & Up to $\PR=68.28$ ($56.28\%$, $6.74\text{ s}$), no Pareto gain over $O(ND^2)$ Nematic Lohe ($59.94\%$) or Nystr\"om ($59.33\%$). \\
+8. Only ODE settling recovers frozen-$R_0$ & \textbf{Scoped Back} & Closed-form frozen-bath projection ($0.16\text{ ms}$) already recovers $75\%$ of refit gap ($57.24\%$); 40-step ODE adds $\sim 5$--$6\%$ ($57.77$--$57.86\%$); moving Burg anchors costs $-0.95\text{ pp}$. \\
+9. Canonical $p=1.0$ universally optimal & \textbf{Scoped Back} & On over-parameterized $N=200$ world-graph splits ($\mathrm{dim}/n_{\mathrm{pos}}=128/78=1.64$), $p=1.0$ over-whitens ($11.08\%$ vs.\ $16.70\%$ at $p=\tfrac{1}{2}$); $p=\tfrac{1}{2}$ matches exact $K_+$ support. \\
+10. 300M English ($D=256$) beats curated \texttt{E6~v4} & \textbf{Negative / Tie} & On the 437-pair cohort at $D=256$, unredacted 300M English ($38.22\%$) is $-10.34\text{ pp}$ \emph{below} curated \texttt{REF\_L0} ($48.56\%$, $p_{\mathrm{h16}}<0.0032$), blindfolded 300M ($24.85\%$) ties \texttt{REF\_L3} ($24.30\%$, $p=0.72$), and Zero-SVD CC ($38.63\%$) ties Spectral SVD ($38.22\%$, $p=0.54$, with a $-0.32\text{ pp}$ dip at $100\text{M}$). \\
+11. Stylized Lean Module 22 vs.\ real data & \textbf{Model Gap} & Real $199.4\text{M}$ Non-Wiki shifted-PPMI energy decays as $\alpha_E=0.60$ ($0.5983$, $R^2=0.981$; $\approx 0.71$ on 300M sample, not $1/k^2$); at low $D=32$, \texttt{GPT-2} dips $61.25\%\to 54.35\%$ from $50\text{M}\to 300\text{M}$, and no interior $D^\star(T)$ turnover appears within $D\le 512$ on 1M steering. \\
+12. Out-of-domain (\texttt{LORFO}) / cross-type (\texttt{LOTO}) & \textbf{Weak / Limited} & Holding out target domains in \texttt{E6~v4} drops live steering from $24.61\%$ in-domain to $6.16\%$ vs.\ $1.23\%$ Null~(b) ($+4.93\text{ pp}$, CI $[+3.38,+6.58]$, $p_{\mathrm{holm}}=0.0014$; \texttt{D3\_cities} $0.0\%$ vs.\ $0.0\%$); holding out entity types (\texttt{LOTO}) drops to $3.20\%$ vs.\ $1.69\%$ ($+1.51\text{ pp}$, CI $[+0.37,+2.69]$, $p_{\mathrm{holm}}=0.0264$; \texttt{T1\_person} $1.0\%$ vs.\ $0.9\%$). \\
+13. Dark Memory vs.\ shuffled control & \textbf{Scoped / Mixed} & \texttt{PRIMARY} reaches $29.62\%$ vs.\ $17.37\%$ Haar ($+12.25\text{ pp}$, $p_{\mathrm{holm}}=7.50\times 10^{-7}$), shrinking to $+8.02\text{ pp}$ against the stricter mismatched-shuffle control ($21.60\%$, $p=2.23\times 10^{-4}$), with identical arm ordering on Unknown facts ($2.60\%$ vs.\ $0.70\%$ shuffle vs.\ $0.00\%$ Haar), confirming mixed latent amplification plus external answer-class transfer. \\
+14. Power-law corpus scaling \& NN parity gap & \textbf{Falsified / Gap} & Empirical corpus scaling is concave and front-loaded ($\approx 2\text{ pp}$/decade, $67\%$--$89\%$ by $20\text{M}$; \texttt{GPT-2} T1 error slope bends $-0.57\to -0.11$, \emph{not} a power law); $388$-entity 5-LLM cells carry cluster $\mathrm{SE}=1.4$--$2.0\text{ pp}$ (blindfolded column non-monotone); and LLM-to-LLM alignment ($94.79\%$ comb, Table~\ref{tab:pareto}) remains substantially higher than zero-NN alignment ($58.5\%$--$60.1\%$ comb; $83.0\%$--$83.2\%$ test T10 at $300\text{M}$). \\
+\bottomrule
+\end{tabularx}
+\caption{Unified Epistemic \& Falsification Ledger across all six pillars of \emph{The Platonic Manifold}, including every negative, weak out-of-domain, shuffled-control, and unfavorable contrast across Sections~\ref{sec:unification}--\ref{sec:living}.}
+\label{tab:falsification}
+\end{table}
+
+% =========================================================================
+\section{Reproducibility and Interactive Verification}
+\label{sec:repro}
+% =========================================================================
+
+All code, frozen JSON receipts, verbatim adversarial audit reports, and Lean~4 proofs are organized for one-command independent verification:
+\begin{enumerate}
+  \item \textbf{Zero-NN Library (\texttt{project-89/platonic-manifolds}, Apache-2.0):} Install with \texttt{pip install -e .} (core depends solely on NumPy and SciPy).
+  \item \textbf{Sub-Second Mathematical, Hash, \& Table-Value Verification:} {\sloppy Running \texttt{PYTHONPATH=../.. python3 reproduce.py} inside \texttt{papers/the\_platonic\_manifold/} verifies all live analytical, Coherence Capital ($10^6\times$ scale invariance), Procrustes, frozen-bath sub-millisecond settling, Sherman--Morrison, and strict causality invariants, checks SHA-256 locks on all fourteen bundled frozen JSON receipts (including the 300M representation scaling, Table~5 paired CI/5-seed audit, live 5-LLM steering scaling, and 199.4M strictly 0\%-Wikipedia confound audit receipts), and directly cross-checks headline manuscript table numbers against the frozen JSON receipts in $<1\text{ s}$ CLI; externally archived GPU suites (\texttt{E6~v4}, \texttt{E6} Step~0, and \texttt{E7a--b}) carry SHA-256 manifests in \texttt{results/FINDINGS\_E6\_v4.md} and \texttt{audits/FINDINGS\_E7.md}, and Section~\ref{sec:scaling} findings and remediation audits are archived in \texttt{audits/FINDINGS\_SCALING\_AND\_CONFOUND\_AUDIT\_2026-12-10.md} and \texttt{audits/AUDIT\_THE\_PLATONIC\_MANIFOLD\_V1\_1\_0\_REMEDIATION\_2026-12-10.md}.}
+  \item \textbf{60-Second Interactive Colab Notebook:} \texttt{notebooks/the\_platonic\_manifold\_quickstart.ipynb} runs on free CPU in under 60 seconds, demonstrating all four beats live---including a strictly inductive exact orthogonal Procrustes rotation aligning zero-NN Coherence Capital coordinates to pretrained \texttt{GPT-2} Layer-4 representations and a side-by-side demonstration of sub-millisecond frozen-bath insertion vs.\ \texttt{eigh} frame collapse.
+  \item \textbf{Formal Proofs (\texttt{project-89/Foundation}, Apache-2.0 for Lean~4):} All 15 modules in Table~\ref{tab:lean} compile under \texttt{lake build} and \texttt{lake exe gen\_views} with \texttt{0 sorry} and standard axioms only.
+\end{enumerate}
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
