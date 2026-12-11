@@ -274,6 +274,13 @@ def check_manuscript_table_numbers(R: dict[str, dict]) -> None:
     _eq("Tab8 Qwen2.5-0.5B Live 1B Blind Steer", ld["live_steering_qwen25"]["by_model"]["qwen25_0p5b"]["unanimous_all"]["ZeroNN_1B_D768_red"]["acc"], 18.25)
     _eq("Tab8 Qwen2.5-7B Live 1B Blind Steer", ld["live_steering_qwen25"]["by_model"]["qwen25_7b"]["unanimous_all"]["ZeroNN_1B_D768_red"]["acc"], 27.37)
     _eq("Tab8 Qwen2.5 7B-0.5B 1B Blind diff", ld["live_steering_qwen25"]["paired_contrasts"]["unanimous_all_qwen25_7b_vs_qwen25_0p5b"]["ZeroNN_1B_D768_red"]["diff_pp"], 9.12)
+    # Section 6.6 ARH Global Metric (cos & CKA) vs. Falling Independent Haar Null
+    _eq("Sec6.6 Pythia-70M 0%-Wiki cos", ld["static_e6_d192"]["pythia_70m"]["donors"]["ZeroNN_200M_0pctWiki_D768_unred"]["cos"], 0.3125, tol=1e-4)
+    _eq("Sec6.6 Pythia-6.9B 0%-Wiki cos", ld["static_e6_d192"]["pythia_6p9b"]["donors"]["ZeroNN_200M_0pctWiki_D768_unred"]["cos"], 0.4666, tol=1e-4)
+    _eq("Sec6.6 Pythia-70M 0%-Wiki CKA", ld["static_e6_d192"]["pythia_70m"]["donors"]["ZeroNN_200M_0pctWiki_D768_unred"]["cka"], 0.3890, tol=1e-4)
+    _eq("Sec6.6 Pythia-6.9B 0%-Wiki CKA", ld["static_e6_d192"]["pythia_6p9b"]["donors"]["ZeroNN_200M_0pctWiki_D768_unred"]["cka"], 0.5511, tol=1e-4)
+    _eq("Sec6.6 Pythia-70M Haar CKA", ld["static_e6_d192"]["pythia_70m"]["donors"]["CTRL_Haar_Random"]["cka"], 0.1668, tol=1e-4)
+    _eq("Sec6.6 Pythia-6.9B Haar CKA", ld["static_e6_d192"]["pythia_6p9b"]["donors"]["CTRL_Haar_Random"]["cka"], 0.1406, tol=1e-4)
 
     # Table 6 / Ledger Row 16 (50M Two-Level Corpus-Scramble & Random-BoW Floor Ablation)
     cs = R["results_corpus_scramble_ablation_50m.json"]["arms"]
