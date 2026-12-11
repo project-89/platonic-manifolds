@@ -15,6 +15,7 @@
 | `results/results_nonwiki_200m_confound_audit.json` | `experiments/exp_nonwiki_confound_audit.py` | `3a23850e0327` | Strictly `0%`-Wikipedia `199.4M` ablation, WT-103 subject overlap audit, Raw/Log1p Count SVD baselines, protocol-matched `d_proj=192` check vs. 335M `BGE/E5`, Zero-LLM Ridge leak meter, energy exponent fit |
 | `results/results_zero_nn_scaling_steering_5llm.json` | `experiments/eval_zero_nn_scaling_steering_gpu.py` (via `run_step4_colab_gpu.sh`) | `d98b95690115` | Live 5-LLM causal steering across `437` unanimous fresh pairs (`2,185` interventions/arm, `49` arms, `B=10,000` pair bootstrap, 16-way Holm & 11-way Null(c) Holm) on NVIDIA L4 (`CUDA` hook-verified `id_diff = 0.00e+00`) |
 | `atlases/atlas_v2_1b_multidomain/benchmark_receipt.json` | `experiments/build_platonic_atlas_v2.py` + `eval_atlas_v2_benchmark.py` | (tracked in `manifest.json`) | `1,000,051,935`-token six-pillar multi-domain atlas (`z_spec_d512/768`, `z_cc_d512`, `100K`-episode `FoldCore` vault) |
+| `results/results_model_size_ladder_gpu.json` | `experiments/eval_model_size_ladder_gpu.py` (via `run_model_size_ladder_colab.sh`) | `9c5bb8b48b27` | 10-model neural parameter-size ladder (`Pythia 70M -> 6.9B` + `Qwen2.5 0.5B -> 7B`, locked `d_proj = 192`, `ell = floor(0.25 L)`) against fixed Zero-NN (`300M`, `200M 0%-Wiki`, `1B`, `1B CC`) and neural anchors + live `Qwen2.5` causal steering (`n = 274` / `432` unanimous pairs) on NVIDIA L4 (`2,090s`) |
 | `results/results_mode_l2_clifford_clr_denoising.json` | `experiments/exp_mode_l2_clifford_clr_denoising.py` | `6308ad918e4f` | **Negative result (static global PPMI):** Wilson-staple `CliffordCLR` denoising underperformed `STATIC_BASE` across all static retrieval metrics (including vs. shuffled negative control); Wave 30 Inverse-Entropy PoE won `20/20` docs on Val PPL (`p = 1.9e-6`) |
 
 ---
@@ -91,11 +92,38 @@ All retrieval scores are evaluated **strictly among held-out items only**:
 
 ---
 
-## 5. Open GPU Milestone: Neural Model-Size Ladder (`Pythia 70M -> 6.9B` & `Qwen2.5 0.5B -> 7B/14B`)
+## 5. Completed GPU Neural Model-Size Ladder (`results_model_size_ladder_gpu.json`, `sha256:9c5bb8b48b27`)
 
-To put neural parameter scale and fixed Zero-NN manifolds on the exact same axes (directly addressing Section 8.1 and Fable Recommendation #5), we built and verified:
-- `results/model_ladder_donors.npz` (`87.3 MB`, `28` aligned donor arrays covering `1M`, `20M`, `300M`, `200M 0%-Wiki`, `1B` Multi-Domain, `1B` Zero-SVD CC, `OpenAI-3-large`, `Gemini-001`, `BGE-large`, `E5-large`, `E6 v4` `L3/L0`, and Haar nulls),
-- `experiments/eval_model_size_ladder_gpu.py` (locked `d_proj = 192`, strictly pre-specified `ell = floor(0.25 * n_layers)` across `Pythia-{70M, 160M, 410M, 1B, 2.8B, 6.9B}-deduped` and `Qwen2.5-{0.5B, 1.5B, 3B, 7B[, 14B]}`, plus unanimous-cohort live Qwen2.5 causal steering),
-- `experiments/run_model_size_ladder_colab.sh`.
+Executed on NVIDIA L4 (`23.7 GB` VRAM, `2,089.8 s`, locked `d_proj = 192` across all 10 models, strictly pre-specified `ell = floor(0.25 * n_layers)`):
 
-*Execution note:* Executing `colab exec` inside the agent's sandboxed shell hit a sandbox HTTP-proxy restriction (`403 Forbidden: WebSocket upgrades are not allowed` in `colab.log`) immediately after `A100` and `L4` reported `Session READY`. Running `bash experiments/run_model_size_ladder_colab.sh` directly from the host terminal executes the full ladder and saves `results/results_model_size_ladder_gpu.json` for direct inclusion in v1.2.
+### 5.1 Static Alignment (`E6 v4` `388` Held-Out Entities & `S2K` `600` Scientific Sentences, Locked `d_proj = 192`)
+
+| Model (`ell/L`, `d`) | `E6` `1B` U (T1/T10) | `E6` `0%`-Wiki (T1/T10) | `E6` `1B` Blind (T1/T10) | `E6` `1B` CC (T10) | `E6` Cross-Fam NN (T1/T10) | `S2K` Last-Tok (`1B` / `OAI` T10) | `S2K` Mean-Pool (`1B` / `OAI` T10) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Pythia-70M` (`1/6`, `512`) | `13.1 / 44.6` | `12.6 / 43.8` | `6.4 / 28.1` | `43.0` | `30.9 / 66.5` | `72.5 / 74.2` | `99.7 / 100.0` |
+| `Pythia-160M` (`3/12`, `768`) | `14.4 / 49.0` | `14.9 / 49.0` | `6.7 / 32.0` | `47.7` | `51.8 / 85.3` | `67.3 / 69.8` | `91.5 / 95.0` |
+| `Pythia-410M` (`6/24`, `1024`) | `20.4 / 57.5` | `17.5 / 55.9` | `8.8 / 39.7` | `55.9` | `62.6 / 91.2` | `97.0 / 99.2` | `90.5 / 95.8` |
+| `Pythia-1B` (`4/16`, `2048`) | `21.4 / 60.0` | `21.1 / 60.6` | `10.6 / 41.5` | `59.0` | `56.2 / 82.2` | `97.8 / 100.0` | `86.3 / 94.8` |
+| `Pythia-2.8B` (`8/32`, `2560`) | `32.0 / 73.5` | `29.9 / 70.1` | `17.0 / 55.1` | `70.1` | `54.9 / 90.2` | `55.8 / 62.5` | `88.3 / 95.5` |
+| **`Pythia-6.9B`** (`8/32`, `4096`) | **`31.2 / 71.1`** | **`30.1 / 70.6`** | **`18.6 / 53.9`** | **`68.6`** | **`61.6 / 87.6`** | **`95.8 / 99.8`** | `90.5 / 97.0` |
+| `Qwen2.5-0.5B` (`6/24`, `896`) | `27.8 / 74.0` | `26.0 / 71.4` | `15.5 / 50.8` | `68.3` | `86.3 / 99.2` | `85.7 / 95.8` | `71.8 / 82.2` |
+| `Qwen2.5-1.5B` (`7/28`, `1536`) | `32.0 / 73.2` | `30.4 / 74.5` | `16.8 / 55.7` | `72.7` | `87.1 / 99.5` | `90.0 / 97.8` | `55.7 / 68.2` |
+| `Qwen2.5-3B` (`9/36`, `2048`) | `25.8 / 69.8` | `24.7 / 69.3` | `13.9 / 50.5` | `65.7` | `91.0 / 100.0` | `92.5 / 98.2` | `79.2 / 86.7` |
+| **`Qwen2.5-7B`** (`7/28`, `3584`) | `28.9 / 70.9` | `27.3 / 69.1` | `16.5 / 53.4` | `67.8` | `83.8 / 99.5` | `89.7 / 99.2` | `55.2 / 65.7` |
+
+- **Pythia `6.9B vs 70M` paired `E6` contrasts (`n = 388`):** `0%`-Wiki `+17.53/+26.80 pp` (`ρ = 1.000`, `p = 2.87e-21`); `1B` Unred `+18.04/+26.55 pp` (`p = 5.09e-21`); `1B` Blindfolded `+12.11/+25.77 pp` (`ρ_T1 = 1.000`, `p = 2.85e-20`); `1B` Zero-SVD CC `+14.43/+25.52 pp` (`p = 5.72e-19`); Cross-Family `Qwen2.5-7B` `+30.67/+21.13 pp` (`p = 1.07e-14`).
+- **Qwen2.5 `7B vs 0.5B` paired `E6` contrasts:** Statistically flat (`p >= 0.22`) — `18T`-pretrained `0.5B` is already plateau-saturated at `71–74%`.
+- **`S2K` Pooling-Protocol Reversal:** Naive uniform mean-pooling drops with depth against both Zero-NN (`-9.17 pp` T10 in Pythia; `-16.67 pp` in Qwen) and `OpenAI` (`-3.00 pp` / `-16.50 pp`), whereas causal **last-token** pooling rises strongly (`Pythia 70M -> 6.9B`: `72.5% -> 95.8%` Zero-NN `1B`, `74.2% -> 99.8%` `OpenAI`, with one isolated `2.8B L8` sink outlier).
+
+### 5.2 Live `Qwen2.5` Causal Steering Ladder (`n = 274` Unanimous 4-Size Pairs, Locked `d_proj = 192`)
+
+| Recipient | `ORACLE` Self-Swap | `ORACLE` Obj-Centroid | `ZeroNN 1B` Unred | `ZeroNN 0%`-Wiki `200M` | `ZeroNN 1B` Blindfolded | `ZeroNN 1B` CC (`0`-SVD) | `E6 v4` `L3` Blind | `Haar` Null |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Qwen2.5-0.5B` (`L6`) | `36.13%` | `68.25%` | `41.61%` (`115%`) | `38.32%` (`p=7.1e-29`) | **`18.25%`** (`p=1.3e-10`) | `39.78%` | `14.60%` | `2.55%` |
+| `Qwen2.5-1.5B` (`L7`) | `36.86%` | `65.69%` | `48.91%` (`133%`) | `45.26%` (`p=3.8e-37`) | **`23.36%`** (`p=4.1e-12`) | `47.08%` | `20.07%` | `1.82%` |
+| `Qwen2.5-3B` (`L9`) | `42.70%` | `66.42%` | `49.27%` (`115%`) | `44.89%` (`p=3.0e-36`) | **`24.45%`** (`p=2.7e-17`) | `46.35%` | `24.09%` | `2.55%` |
+| **`Qwen2.5-7B`** (`L7`) | **`44.89%`** | `54.38%` | **`44.89%`** (`100%`) | **`42.70%`** (`p=2.4e-35`) | **`27.37%`** (`p=4.2e-18`) | `43.07%` | `18.98%` | `1.82%` |
+
+- **Paired `7B vs 0.5B` (`n = 274`):** `ORACLE_donor_hidden` `+8.76 pp` (`p = 0.0138`); `ZeroNN_1B_D768_red` **`+9.12 pp`** (CI `[+4.74, +13.87]`, `p = 2.47e-4`); `ZeroNN_300M_D768_red` **`+6.57 pp`** (`p = 0.0039`); `ORACLE_object_centroid` **`-13.87 pp`** (`p = 1.32e-4`).
+- **Paired `7B vs 1.5B` on `unanimous_ge1p5` (`n = 432`):** `ZeroNN_1B_D768_unred` drops `-6.25 pp` (`46.30% -> 40.05%`, `p = 0.0050`) mirroring `ORACLE_object_centroid` dropping `-7.41 pp` (`61.34% -> 53.94%`, `p = 0.0022`).
+

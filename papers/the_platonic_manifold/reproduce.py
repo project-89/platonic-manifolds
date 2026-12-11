@@ -11,9 +11,10 @@ Runs live analytical checks (pure NumPy + SciPy, < 1s CLI / ~0.04s post-import) 
      scale invariance, exact rigid Procrustes O(D) recovery).
   3. Sub-Millisecond Living Insertion & Causal Sherman-Morrison Precision behind frozen R_0
      (0.0 anchor drift, 0.0 Matrix Determinant Lemma telescoping error, exact prefix causality).
-  4. Exact SHA-256 & JSON integrity verification of all 14 pinned frozen experimental receipts
+  4. Exact SHA-256 & JSON integrity verification of all 15 pinned frozen experimental receipts
      (including the 300M-token scaling receipt, Table 5 paired CI & 5-seed audit receipt,
-      live 5-LLM steering scaling receipt, and 199.4M strictly 0%-Wikipedia confound receipt).
+      live 5-LLM steering scaling receipt, 199.4M strictly 0%-Wikipedia confound receipt,
+      and 10-model Pythia/Qwen2.5 neural parameter-size ladder receipt).
   5. Direct numeric cross-checks asserting headline manuscript table numbers (Tables 2, 3, 5,
      6, 7, 8, and Falsification Ledger) match the frozen JSON receipts verbatim.
 
@@ -167,7 +168,7 @@ def check_live_subms_living_insertion() -> None:
 
 
 def check_frozen_json_receipts() -> dict[str, dict]:
-    print("[4/5] Verifying SHA-256 Locks & Integrity of All 14 Frozen Experimental Receipts...")
+    print("[4/5] Verifying SHA-256 Locks & Integrity of All 15 Frozen Experimental Receipts...")
     res_dir = ROOT / "results"
     checks = [
         ("results_analytical_theory_suite.json", "6471a80b52fb"),
@@ -184,6 +185,7 @@ def check_frozen_json_receipts() -> dict[str, dict]:
         ("results_zero_nn_scaling_steering_5llm.json", "d98b95690115"),
         ("results_nonwiki_200m_confound_audit.json", "3a23850e0327"),
         ("results_table5_paired_ci_audit.json", "ff6db8c50bdf"),
+        ("results_model_size_ladder_gpu.json", "9c5bb8b48b27"),
     ]
     loaded: dict[str, dict] = {}
     for fname, exp_sha in checks:
@@ -258,6 +260,19 @@ def check_manuscript_table_numbers(R: dict[str, dict]) -> None:
     _eq("Tab7 spec_300M_D768_red", st["spec_300M_D768_red"]["mean_acc"] * 100.0, 28.33)
     _eq("Tab7 CTRL_SubjOnly_300M_D256", st["CTRL_SubjOnly_300M_D256"]["mean_acc"] * 100.0, 26.64)
     _eq("Tab7 REF_E6v4_L3_blind_g20", st["REF_E6v4_L3_blind_g20"]["mean_acc"] * 100.0, 24.30)
+
+    # Table 8 (10-Model Neural Parameter-Size Ladder: Pythia 70M->6.9B & Qwen2.5 0.5B->7B)
+    ld = R["results_model_size_ladder_gpu.json"]
+    _eq("Tab8 Pythia-70M E6 0%-Wiki T10", ld["static_e6_d192"]["pythia_70m"]["donors"]["ZeroNN_200M_0pctWiki_D768_unred"]["top10"], 43.81)
+    _eq("Tab8 Pythia-6.9B E6 0%-Wiki T10", ld["static_e6_d192"]["pythia_6p9b"]["donors"]["ZeroNN_200M_0pctWiki_D768_unred"]["top10"], 70.62)
+    _eq("Tab8 Pythia 6.9B-70M 0%-Wiki diff", ld["static_trends"]["pythia_e6"]["by_donor"]["ZeroNN_200M_0pctWiki_D768_unred"]["hi_vs_lo_t10"]["diff_pp"], 26.80)
+    _eq("Tab8 Pythia-6.9B E6 1B Blind T10", ld["static_e6_d192"]["pythia_6p9b"]["donors"]["ZeroNN_1B_D768_red"]["top10"], 53.87)
+    _eq("Tab8 Pythia-6.9B E6 XF-NN T10", ld["static_e6_d192"]["pythia_6p9b"]["donors"]["NN_CrossFamily_Anchor"]["top10"], 87.63)
+    _eq("Tab8 Pythia-6.9B S2K Last-Tok 1B T10", ld["static_s2k_last_tok_d192"]["pythia_6p9b"]["ZeroNN_1B_D768"]["top10"], 95.83)
+    _eq("Tab8 Qwen2.5-7B Live 0%-Wiki Steer", ld["live_steering_qwen25"]["by_model"]["qwen25_7b"]["unanimous_all"]["ZeroNN_200M_0pctWiki_D768_unred"]["acc"], 42.70)
+    _eq("Tab8 Qwen2.5-0.5B Live 1B Blind Steer", ld["live_steering_qwen25"]["by_model"]["qwen25_0p5b"]["unanimous_all"]["ZeroNN_1B_D768_red"]["acc"], 18.25)
+    _eq("Tab8 Qwen2.5-7B Live 1B Blind Steer", ld["live_steering_qwen25"]["by_model"]["qwen25_7b"]["unanimous_all"]["ZeroNN_1B_D768_red"]["acc"], 27.37)
+    _eq("Tab8 Qwen2.5 7B-0.5B 1B Blind diff", ld["live_steering_qwen25"]["paired_contrasts"]["unanimous_all_qwen25_7b_vs_qwen25_0p5b"]["ZeroNN_1B_D768_red"]["diff_pp"], 9.12)
     print(f"      PASS: All {n_checked} headline manuscript table & ledger values matched frozen JSON receipts verbatim!")
 
 

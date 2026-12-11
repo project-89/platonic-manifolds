@@ -25,7 +25,7 @@ PYTHONPATH=../.. python3 reproduce.py
 
 This verifies:
 - Machine-precision analytical identities (InfoNCE ↔ Nematic Lohe `≤ ε_mach ≈ 2.22e-16`, Fiedler water-filling & `γ_Nys = Tr(K_+)`, Coherence Capital `10^6×` scale invariance & monotone ascent, exact Procrustes equivariance, frozen-bath sub-ms settling, exact Sherman–Morrison inverse + Matrix Determinant Lemma telescoping + zero future leakage).
-- SHA-256 checksums, JSON integrity, and **33 direct headline manuscript table & ledger numeric assertions** across all **14 bundled frozen JSON receipts** referenced in the paper (including `results_zero_nn_scaling_laws_300m.json`, `results_table5_paired_ci_audit.json`, `results_zero_nn_scaling_steering_5llm.json`, and `results_nonwiki_200m_confound_audit.json`, alongside externally archived GPU suites `E6 v4` / `E7a–b` documented with SHA-256 manifests in `results/FINDINGS_E6_v4.md` and `audits/FINDINGS_E7.md`, and Section 6 findings & v1.1.0 remediation audits in `audits/`).
+- SHA-256 checksums, JSON integrity, and **43 direct headline manuscript table & ledger numeric assertions** across all **15 bundled frozen JSON receipts** referenced in the paper (including `results_zero_nn_scaling_laws_300m.json`, `results_table5_paired_ci_audit.json`, `results_zero_nn_scaling_steering_5llm.json`, `results_nonwiki_200m_confound_audit.json`, and the 10-model `Pythia`/`Qwen2.5` ladder receipt `results_model_size_ladder_gpu.json`, alongside externally archived GPU suites `E6 v4` / `E7a–b` documented with SHA-256 manifests in `results/FINDINGS_E6_v4.md` and `audits/FINDINGS_E7.md`, and Section 6 findings & v1.1.0 remediation audits in `audits/`).
 
 ## Machine-Checked Formal Spine
 
