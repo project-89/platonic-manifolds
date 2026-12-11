@@ -200,10 +200,11 @@ def probe_neighborhoods(Z: np.ndarray, tok, words: List[str], top_k: int = 8) ->
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--atlas-id", type=str, required=True)
+    ap.add_argument("--atlas-dir", type=pathlib.Path, default=None, help="Optional explicit atlas directory override")
     args = ap.parse_args()
     t0 = time.perf_counter()
 
-    atlas_dir = REPO_ROOT / "atlases" / args.atlas_id
+    atlas_dir = args.atlas_dir if args.atlas_dir is not None else (REPO_ROOT / "atlases" / args.atlas_id)
     manifest = json.loads((atlas_dir / "manifest.json").read_text())
     mf = np.load(atlas_dir / "atlas_manifold_v2.npz", allow_pickle=False)
     hd = np.load(atlas_dir / "atlas_highdim_v2.npz", allow_pickle=False)
@@ -282,7 +283,7 @@ def main() -> None:
 
     print(f"=== BENCHMARKING ATLAS '{args.atlas_id}' ({manifest['total_tokens']:,} tokens) ===", flush=True)
     geom_results = {}
-    for gkey in ("z_spec_d512", "z_spec_d768", "z_cc_d512"):
+    for gkey in ("z_spec_d512", "z_spec_d768", "z_spec_d1024", "z_spec_d1536", "z_cc_d512"):
         if gkey not in mf:
             continue
         W_D = mf[gkey].astype(np.float64)
@@ -297,7 +298,8 @@ def main() -> None:
         Z_r = pool_sif(W_D, p1, toks_red, a_sif=1e-4)
         Z_s = pool_sif(W_D, p1, toks_subj, a_sif=1e-4)
         llm_out = {}
-        for dp in (256, 192):
+        d_projs = (256, 192, 512) if D >= 1024 else (256, 192)
+        for dp in d_projs:
             d_use = min(D, dp)
             per_m = {}
             for mk, (H_tr, H_te) in llm_H.items():
@@ -358,6 +360,8 @@ def main() -> None:
             "z_spec_d768_oai_t10": geom_results["z_spec_d768"]["embedders"]["openai_3_large"]["top10"],
             "z_spec_d768_5llm_d192_u_t10": geom_results["z_spec_d768"]["llm5"]["d_proj_192"]["unred_t10"],
             "z_spec_d768_5llm_d256_u_t10": geom_results["z_spec_d768"]["llm5"]["d_proj_256"]["unred_t10"],
+            "z_spec_d1024_5llm_d256_u_t10": geom_results.get("z_spec_d1024", {}).get("llm5", {}).get("d_proj_256", {}).get("unred_t10"),
+            "z_spec_d1536_5llm_d256_u_t10": geom_results.get("z_spec_d1536", {}).get("llm5", {}).get("d_proj_256", {}).get("unred_t10"),
             "z_cc_d512_oai_t10": geom_results.get("z_cc_d512", {}).get("embedders", {}).get("openai_3_large", {}).get("top10"),
             "dualistic_4lag_val_ppl": ppl_res["dualistic_4lag_ppl"],
             "wave30_invH_tau_val_ppl": ppl_res["wave30_invH_tau_ppl"],

@@ -224,7 +224,7 @@ class StreamingAtlasAccumulator:
     def __init__(
         self,
         V: int = V_GPT2,
-        chunk_tokens: int = 5_000_000,
+        chunk_tokens: int = 25_000_000,
         ep_len: int = 256,
         max_vault_episodes: int = 100_000,
     ) -> None:
@@ -235,9 +235,9 @@ class StreamingAtlasAccumulator:
 
         self.unigram = np.zeros(V, dtype=np.float64)
         self.lag_mats: Dict[int, sp.csr_matrix] = {
-            lag: sp.csr_matrix((V, V), dtype=np.float64) for lag in (1, 2, 3, 4)
+            lag: sp.csr_matrix((V, V), dtype=np.float32) for lag in (1, 2, 3, 4)
         }
-        self.win5_mat = sp.csr_matrix((V, V), dtype=np.float64)
+        self.win5_mat = sp.csr_matrix((V, V), dtype=np.float32)
         self.total_tokens = 0
         self.domain_tokens: Dict[str, int] = {}
         self.boilerplate_drops = 0
@@ -274,9 +274,13 @@ class StreamingAtlasAccumulator:
             b = arr[lag:][m]
             w_ones = np.ones(a.size, dtype=np.float32)
             mat = sp.coo_matrix((w_ones, (a, b)), shape=(self.V, self.V), dtype=np.float32).tocsr()
+            del a, b, w_ones
             if lag <= 4:
-                self.lag_mats[lag] = self.lag_mats[lag] + mat
-            self.win5_mat = self.win5_mat + (mat * (1.0 / float(lag)))
+                self.lag_mats[lag] = (self.lag_mats[lag] + mat).astype(np.float32, copy=False)
+            self.win5_mat = (self.win5_mat + (mat * np.float32(1.0 / float(lag)))).astype(np.float32, copy=False)
+            del mat
+        del arr, valid, is_eos, doc_id
+        gc.collect()
 
     def ingest_document(
         self,
@@ -403,9 +407,11 @@ def fit_dualistic_lag_from_csr(
 
     coo = C_lag.tocoo(copy=False)
     keep = coo.data >= float(min_count)
-    rows = coo.row[keep]
-    cols = coo.col[keep]
-    cnts = coo.data[keep].astype(np.float64)
+    rows = coo.row[keep].astype(np.int32, copy=False)
+    cols = coo.col[keep].astype(np.int32, copy=False)
+    cnts = coo.data[keep].astype(np.float64, copy=False)
+    del coo, keep
+    gc.collect()
 
     # 1. Exact m-flat Fisher-Rao / Hellinger kernel (fp32 SpMM -> 3-4x faster at D=2048, exact fp64 inner SVD)
     r_eff = np.sqrt(r_sum + fr_smooth)
@@ -432,15 +438,37 @@ def fit_dualistic_lag_from_csr(
     w_fr = np.clip((vt_a.T * sq_a) * (sqrt_tot / c_eff)[:, None], -60000.0, 60000.0).astype(np.float16)
     del K_csr, K_t, u_a, vt_a; gc.collect()
 
-    # 2. Exact e-flat frequency-weighted shifted-PPMI
-    exp_c = np.maximum(r_sum[rows] * c_sum[cols] / tot, 1e-12)
-    pmi = np.log(np.maximum(cnts, 1e-12) / exp_c)
-    pos = pmi > 0.0
-    rp, cp, vp = rows[pos], cols[pos], np.minimum(pmi[pos], pmi_cap)
-    wr = np.power(r_sum + 10.0, pmi_alpha)
-    wc = np.power(c_sum + 10.0, pmi_alpha)
-    p_vals = (vp * wr[rp] * wc[cp]).astype(np.float32)
+    # 2. Exact e-flat frequency-weighted shifted-PPMI (chunked to keep peak RAM bounded at 10B)
+    wr = np.power(r_sum + 10.0, pmi_alpha).astype(np.float64)
+    wc = np.power(c_sum + 10.0, pmi_alpha).astype(np.float64)
+    n_e = rows.size
+    blk = 25_000_000
+    rp_parts, cp_parts, vp_parts = [], [], []
+    for e0 in range(0, n_e, blk):
+        e1 = min(n_e, e0 + blk)
+        r_b = rows[e0:e1]
+        c_b = cols[e0:e1]
+        v_b = cnts[e0:e1]
+        exp_c = np.maximum((r_sum[r_b] * c_sum[c_b]) / tot, 1e-12)
+        pmi = np.log(np.maximum(v_b, 1e-12) / exp_c)
+        pos = pmi > 0.0
+        if np.any(pos):
+            r_p = r_b[pos]
+            c_p = c_b[pos]
+            val_p = (np.minimum(pmi[pos], pmi_cap) * wr[r_p] * wc[c_p]).astype(np.float32)
+            rp_parts.append(r_p)
+            cp_parts.append(c_p)
+            vp_parts.append(val_p)
+    del rows, cols, cnts
+    gc.collect()
+    rp = np.concatenate(rp_parts) if rp_parts else np.zeros(0, dtype=np.int32)
+    cp = np.concatenate(cp_parts) if cp_parts else np.zeros(0, dtype=np.int32)
+    p_vals = np.concatenate(vp_parts) if vp_parts else np.zeros(0, dtype=np.float32)
+    del rp_parts, cp_parts, vp_parts
+    gc.collect()
     P_csr = sp.csr_matrix((p_vals, (rp, cp)), shape=(V, V), dtype=np.float32)
+    del rp, cp, p_vals
+    gc.collect()
     P_t = P_csr.T.tocsr()
     u_p, s_p, vt_p = _rand_svd_linop(
         lambda X: P_csr @ X,
@@ -460,14 +488,53 @@ def fit_dualistic_lag_from_csr(
 
 
 def build_shifted_ppmi_win5(C_win5: sp.csr_matrix, shift_k: float = 5.0) -> sp.csr_matrix:
-    coo = C_win5.tocoo(copy=False)
-    total_w = max(float(coo.data.sum()), 1.0)
+    """Chunked memory-safe shifted-PPMI directly in fp32 CSR (handles 650M+ nnz at 10B tokens in <4 GB peak)."""
+    V = C_win5.shape[0]
     r_sum = np.asarray(C_win5.sum(axis=1)).ravel().astype(np.float64)
     c_sum = np.asarray(C_win5.sum(axis=0)).ravel().astype(np.float64)
-    denom = np.maximum(r_sum[coo.row] * c_sum[coo.col], 1e-12)
-    pmi = np.log(np.maximum((coo.data.astype(np.float64) * total_w) / denom, 1e-12)) - math.log(shift_k)
-    keep = pmi > 0.0
-    M = sp.csr_matrix((pmi[keep], (coo.row[keep], coo.col[keep])), shape=C_win5.shape, dtype=np.float64)
+    total_w = max(float(r_sum.sum()), 1.0)
+    log_shift = math.log(shift_k)
+    log_tot = math.log(total_w)
+    log_r = np.log(np.maximum(r_sum, 1e-12))
+    log_c = np.log(np.maximum(c_sum, 1e-12))
+
+    indptr = C_win5.indptr
+    indices = C_win5.indices
+    data = C_win5.data
+
+    out_indptr = np.zeros(V + 1, dtype=np.int64)
+    kept_cols_list: List[np.ndarray] = []
+    kept_vals_list: List[np.ndarray] = []
+
+    row_blk = 2048
+    for r0 in range(0, V, row_blk):
+        r1 = min(V, r0 + row_blk)
+        p0, p1 = int(indptr[r0]), int(indptr[r1])
+        if p0 == p1:
+            out_indptr[r0 + 1 : r1 + 1] = out_indptr[r0]
+            continue
+        row_lens = np.diff(indptr[r0 : r1 + 1])
+        row_ids = np.repeat(np.arange(r0, r1, dtype=np.int32), row_lens)
+        col_ids = indices[p0:p1]
+        vals = data[p0:p1].astype(np.float64, copy=False)
+        pmi = (np.log(np.maximum(vals, 1e-12)) + log_tot) - (log_r[row_ids] + log_c[col_ids]) - log_shift
+        keep = pmi > 0.0
+        if np.any(keep):
+            kept_r = row_ids[keep]
+            kept_cols_list.append(col_ids[keep].astype(np.int32, copy=False))
+            kept_vals_list.append(pmi[keep].astype(np.float32, copy=False))
+            cnts_r = np.bincount(kept_r - r0, minlength=r1 - r0)
+            out_indptr[r0 + 1 : r1 + 1] = out_indptr[r0] + np.cumsum(cnts_r)
+        else:
+            out_indptr[r0 + 1 : r1 + 1] = out_indptr[r0]
+
+    all_cols = np.concatenate(kept_cols_list) if kept_cols_list else np.zeros(0, dtype=np.int32)
+    all_vals = np.concatenate(kept_vals_list) if kept_vals_list else np.zeros(0, dtype=np.float32)
+    del kept_cols_list, kept_vals_list
+    gc.collect()
+    # Keep int32 indptr when safe (<2.1B nnz) so scipy SpMM hits fast int32 BLAS path
+    ptr_arr = out_indptr.astype(np.int32) if int(out_indptr[-1]) < (2**31 - 1) else out_indptr
+    M = sp.csr_matrix((all_vals, all_cols, ptr_arr), shape=(V, V), dtype=np.float32)
     M.eliminate_zeros()
     return M
 
@@ -569,35 +636,144 @@ def build_source_plan(preset: str, no_wikipedia: bool = False) -> Tuple[int, Lis
     }
     total = budgets[preset]
     plan = [
-        ("web_culture", 0.20 if not no_wikipedia else 0.28, "hf_stream", {"dataset": "commoncrawl/atlantic-cc-v1.0", "split": "train", "mode": "atlantic_clean", "fallback": ("HuggingFaceFW/fineweb-edu", "sample-10BT", "train", "default")}),
-        ("web_culture", 0.10 if not no_wikipedia else 0.12, "hf_stream", {"dataset": "HuggingFaceFW/fineweb-edu", "config": "sample-10BT", "split": "train", "mode": "default"}),
-        ("physics_math", 0.20 if not no_wikipedia else 0.25, "hf_stream", {"dataset": "open-web-math/open-web-math", "split": "train", "mode": "default"}),
-        ("lean4_proofs", 0.15, "hf_stream", {"dataset": "nvidia/Nemotron-Math-Proofs-v1", "split": "lean", "mode": "nemotron_lean", "fallback": ("AI-MO/NuminaMath-LEAN", None, "train", "default"), "local_lean_root": fnd_root, "trust_c": 1.0}),
-        ("lit_stories", 0.12, "hf_stream", {"dataset": "emozilla/pg19", "split": "train", "mode": "default", "local_fallback": [cache_lm / "pg19_train_0.parquet", cache_lm / "pg19_train_1.parquet", cache_lm / "pg19_train_2.parquet"]}),
-        ("lit_stories", 0.03, "hf_stream", {"dataset": "roneneldan/TinyStories", "split": "train", "mode": "default"}),
-        ("reflective_prose", 0.05, "hf_stream", {"dataset": "HuggingFaceFW/fineweb-edu", "config": "sample-10BT", "split": "train", "mode": "fineweb_high_edu"}),
+        ("web_culture", 0.20 if not no_wikipedia else 0.28, "hf_stream", {
+            "dataset": "commoncrawl/atlantic-cc-v1.0", "split": "train", "mode": "atlantic_clean",
+            "spillovers": [("HuggingFaceFW/fineweb-edu", "sample-10BT", "train", "default")],
+        }),
+        ("web_culture", 0.10 if not no_wikipedia else 0.12, "hf_stream", {
+            "dataset": "HuggingFaceFW/fineweb-edu", "config": "sample-10BT", "split": "train", "mode": "default",
+            "spillovers": [("commoncrawl/atlantic-cc-v1.0", None, "train", "atlantic_clean")],
+        }),
+        ("physics_math", 0.20 if not no_wikipedia else 0.25, "hf_stream", {
+            "dataset": "open-web-math/open-web-math", "split": "train", "mode": "default",
+            "spillovers": [("HuggingFaceFW/fineweb-edu", "sample-10BT", "train", "fineweb_high_edu")],
+        }),
+        ("lean4_proofs", 0.15, "hf_stream", {
+            "dataset": "nvidia/Nemotron-Math-Proofs-v1", "split": "lean", "mode": "nemotron_lean",
+            "spillovers": [
+                ("AI-MO/NuminaMath-LEAN", None, "train", "default"),
+                ("open-web-math/open-web-math", None, "train", "default"),
+            ],
+            "local_lean_root": fnd_root, "trust_c": 1.0,
+        }),
+        ("lit_stories", 0.12, "hf_stream", {
+            "dataset": "emozilla/pg19", "split": "train", "mode": "default",
+            "spillovers": [("HuggingFaceFW/fineweb-edu", "sample-10BT", "train", "default")],
+            "local_fallback": [cache_lm / "pg19_train_0.parquet", cache_lm / "pg19_train_1.parquet", cache_lm / "pg19_train_2.parquet"],
+        }),
+        ("lit_stories", 0.03, "hf_stream", {
+            "dataset": "roneneldan/TinyStories", "split": "train", "mode": "default",
+            "spillovers": [("emozilla/pg19", None, "train", "default")],
+        }),
+        ("reflective_prose", 0.05, "hf_stream", {
+            "dataset": "HuggingFaceFW/fineweb-edu", "config": "sample-10BT", "split": "train", "mode": "fineweb_high_edu",
+            "spillovers": [("commoncrawl/atlantic-cc-v1.0", None, "train", "atlantic_clean")],
+        }),
     ]
     if not no_wikipedia:
-        plan.insert(2, ("world_facts", 0.15, "hf_stream", {"dataset": "wikimedia/wikipedia", "config": "20231101.en", "split": "train", "mode": "wiki"}))
+        plan.insert(2, ("world_facts", 0.15, "hf_stream", {
+            "dataset": "wikimedia/wikipedia", "config": "20231101.en", "split": "train", "mode": "wiki",
+            "spillovers": [("HuggingFaceFW/fineweb-edu", "sample-10BT", "train", "fineweb_high_edu")],
+        }))
     return total, plan
+
+
+def _save_counts_checkpoint(
+    acc: StreamingAtlasAccumulator,
+    out_dir: pathlib.Path,
+    stream_sha: str,
+    completed_steps: List[int],
+    all_done: bool = False,
+) -> pathlib.Path:
+    """Atomically write sparse count checkpoint so multi-billion-token runs survive network/power hiccups."""
+    t_ck = time.perf_counter()
+    acc._flush_chunk()
+    for lag in (1, 2, 3, 4):
+        acc.lag_mats[lag].sum_duplicates()
+    acc.win5_mat.sum_duplicates()
+
+    ck_path = out_dir / "counts_checkpoint.npz"
+    tmp_path = out_dir / "counts_checkpoint.tmp.npz"
+    ck_dict = {
+        "unigram": acc.unigram,
+        "win5_data": acc.win5_mat.data.astype(np.float32),
+        "win5_indices": acc.win5_mat.indices.astype(np.int32),
+        "win5_indptr": acc.win5_mat.indptr.astype(np.int32),
+        "vault_tokens": np.stack(acc.vault_blocks, axis=0).astype(np.uint16) if acc.vault_blocks else np.zeros((0, 256), dtype=np.uint16),
+        "vault_domains": np.asarray(acc.vault_domains, dtype=np.uint8),
+        "vault_trust": np.asarray(acc.vault_trust, dtype=np.float32),
+        "meta_json": np.array(json.dumps({
+            "total_tokens": acc.total_tokens,
+            "domain_tokens": acc.domain_tokens,
+            "vault_domain_counts": acc.vault_domain_counts,
+            "boilerplate_drops": acc.boilerplate_drops,
+            "stream_sha": stream_sha,
+            "completed_steps": completed_steps,
+            "all_done": bool(all_done),
+        })),
+    }
+    for lag in (1, 2, 3, 4):
+        m = acc.lag_mats[lag]
+        ck_dict[f"lag{lag}_data"] = m.data.astype(np.float32)
+        ck_dict[f"lag{lag}_indices"] = m.indices.astype(np.int32)
+        ck_dict[f"lag{lag}_indptr"] = m.indptr.astype(np.int32)
+    np.savez(tmp_path, **ck_dict)
+    tmp_path.replace(ck_path)
+    print(f"  [checkpoint] Saved sparse counts (steps={completed_steps}, all_done={all_done}) -> {ck_path} ({ck_path.stat().st_size/1e6:.1f} MB) in {time.perf_counter()-t_ck:.1f}s", flush=True)
+    del ck_dict
+    gc.collect()
+    return ck_path
+
+
+def _iter_hf_resilient(
+    dataset_name: str,
+    config_name: Optional[str] = None,
+    split: str = "train",
+    mode: str = "default",
+    max_retries: int = 5,
+) -> Iterator[str]:
+    """Yield texts from HF streaming with bounded exponential-backoff retries on transient HTTP/timeout errors."""
+    yielded = 0
+    for attempt in range(max_retries):
+        try:
+            it = iter_hf_streaming_texts(dataset_name, config_name=config_name, split=split, mode=mode)
+            if yielded > 0:
+                # Skip already-emitted rows on reconnect so we do not double-count prefix shards
+                for _ in range(yielded):
+                    next(it)
+            for txt in it:
+                yielded += 1
+                yield txt
+            return
+        except StopIteration:
+            return
+        except Exception as e:
+            wait_s = min(60, 5 * (2 ** attempt))
+            print(f"    [retry {attempt+1}/{max_retries}] HF stream {dataset_name} hiccup after {yielded:,} docs ({type(e).__name__}: {e}); sleeping {wait_s}s...", flush=True)
+            time.sleep(wait_s)
+    print(f"    [warn] HF stream {dataset_name} exhausted retries after {yielded:,} docs; moving to spillover.", flush=True)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build shared Platonic Manifold Atlas + Modular FoldCore Cartridge (ABI v2.0.0)")
     ap.add_argument("--atlas-id", type=str, required=True, help="Output folder name under platonic-manifolds/atlases/")
+    ap.add_argument("--out-dir", type=pathlib.Path, default=None, help="Optional explicit output directory (e.g. external drive); defaults to atlases/<atlas-id>")
     ap.add_argument("--preset", choices=["local_smoke", "multidomain_1b", "multidomain_2b", "multidomain_5b", "multidomain_10b"], default="local_smoke")
     ap.add_argument("--profile", choices=["compact", "wave14a_full"], default="compact")
     ap.add_argument("--denoising-mode", choices=["static_ppmi", "mode_l2_soft_05"], default="static_ppmi")
     ap.add_argument("--no-wikipedia", action="store_true", help="Exclude Wikipedia pillar strictly (0%-Wiki build)")
     ap.add_argument("--max-tokens", type=int, default=0, help="Override total token budget (0 = preset default)")
+    ap.add_argument("--chunk-tokens", type=int, default=25_000_000, help="Tokens buffered per CSR flush (25M reduces merge overhead 5x at 10B)")
+    ap.add_argument("--max-manifold-dim", type=int, choices=[768, 1024, 1536], default=768, help="Max spectral manifold dimension to pack (768, 1024, or 1536)")
     ap.add_argument("--max-vault-episodes", type=int, default=25_000, help="Max episodes folded into modular FoldCore vault")
     ap.add_argument("--skip-cc-solver", action="store_true", help="Skip Zero-SVD Coherence Capital oscillator pass (faster dry-run)")
     ap.add_argument("--save-counts", action="store_true", help="Save streamed sparse count checkpoint so future solves skip streaming")
-    ap.add_argument("--resume-counts", type=pathlib.Path, default=None, help="Resume directly from a saved counts_checkpoint.npz")
+    ap.add_argument("--save-pillar-checkpoints", action="store_true", help="Save resumable counts_checkpoint.npz after each pillar completes")
+    ap.add_argument("--resume-counts", type=pathlib.Path, default=None, help="Resume directly from a saved counts_checkpoint.npz (mid-stream or post-stream)")
     args = ap.parse_args()
 
     t0 = time.perf_counter()
-    out_dir = REPO_ROOT / "atlases" / args.atlas_id
+    out_dir = args.out_dir if args.out_dir is not None else (REPO_ROOT / "atlases" / args.atlas_id)
     vault_dir = out_dir / "vaults"
     vault_dir.mkdir(parents=True, exist_ok=True)
 
@@ -605,7 +781,11 @@ def main() -> None:
     if args.max_tokens > 0:
         total_budget = args.max_tokens
 
-    acc = StreamingAtlasAccumulator(V=V_GPT2, ep_len=256, max_vault_episodes=args.max_vault_episodes)
+    acc = StreamingAtlasAccumulator(V=V_GPT2, chunk_tokens=args.chunk_tokens, ep_len=256, max_vault_episodes=args.max_vault_episodes)
+
+    completed_steps: List[int] = []
+    stream_all_done = False
+    stream_sha = ""
 
     if args.resume_counts is not None and args.resume_counts.exists():
         print(f"=== RESUMING FROM SAVED COUNTS CHECKPOINT: {args.resume_counts} ===", flush=True)
@@ -614,35 +794,43 @@ def main() -> None:
         acc.unigram = ck["unigram"].astype(np.float64)
         for lag in (1, 2, 3, 4):
             acc.lag_mats[lag] = sp.csr_matrix(
-                (ck[f"lag{lag}_data"], ck[f"lag{lag}_indices"], ck[f"lag{lag}_indptr"]),
+                (ck[f"lag{lag}_data"].astype(np.float32, copy=False), ck[f"lag{lag}_indices"], ck[f"lag{lag}_indptr"]),
                 shape=(V_GPT2, V_GPT2),
+                dtype=np.float32,
             )
         acc.win5_mat = sp.csr_matrix(
-            (ck["win5_data"], ck["win5_indices"], ck["win5_indptr"]),
+            (ck["win5_data"].astype(np.float32, copy=False), ck["win5_indices"], ck["win5_indptr"]),
             shape=(V_GPT2, V_GPT2),
+            dtype=np.float32,
         )
         v_toks = ck["vault_tokens"]
         acc.vault_blocks = [v_toks[i] for i in range(v_toks.shape[0])]
         acc.vault_domains = ck["vault_domains"].tolist()
         acc.vault_trust = ck["vault_trust"].tolist()
+        acc._seen_ep_hashes = {hashlib.blake2b(b.tobytes(), digest_size=8).digest() for b in acc.vault_blocks}
         acc.total_tokens = int(meta_ck["total_tokens"])
         acc.domain_tokens = dict(meta_ck["domain_tokens"])
         acc.vault_domain_counts = dict(meta_ck["vault_domain_counts"])
         acc.boilerplate_drops = int(meta_ck["boilerplate_drops"])
         stream_sha = str(meta_ck["stream_sha"])
+        completed_steps = list(meta_ck.get("completed_steps", []))
+        stream_all_done = bool(meta_ck.get("all_done", True if "completed_steps" not in meta_ck else False))
         del ck; gc.collect()
-        print(f"  Loaded checkpoint: total_tokens={acc.total_tokens:,}, vault_eps={len(acc.vault_blocks):,}, sha={stream_sha[:12]}", flush=True)
-    else:
+        print(f"  Loaded checkpoint: total_tokens={acc.total_tokens:,}, vault_eps={len(acc.vault_blocks):,}, completed_steps={completed_steps}, all_done={stream_all_done}, sha={stream_sha[:12]}", flush=True)
+
+    if not stream_all_done:
         encode = get_gpt2_encoder()
         # Compute cumulative per-pillar vault quota cleanly even when a pillar has 2 sub-streams
         pillar_total_share: Dict[str, float] = {}
         for pillar, share, _, _ in plan:
             pillar_total_share[pillar] = pillar_total_share.get(pillar, 0.0) + share
 
-        print(f"=== STREAMING ATLAS BUILD: {args.atlas_id} (preset={args.preset}, budget={total_budget:,} tokens, profile={args.profile}) ===", flush=True)
-        for pillar, share, kind, spec in plan:
+        print(f"=== STREAMING ATLAS BUILD: {args.atlas_id} (preset={args.preset}, budget={total_budget:,} tokens, profile={args.profile}, max_dim={args.max_manifold_dim}, out={out_dir}) ===", flush=True)
+        for step_idx, (pillar, share, kind, spec) in enumerate(plan):
+            if step_idx in completed_steps:
+                print(f"  [skip] Step {step_idx} pillar '{pillar}' already completed in checkpoint.", flush=True)
+                continue
             pillar_budget = int(total_budget * share)
-            # Allow this sub-stream to add up to round(max_vault_episodes * share) on top of current domain count
             pillar_vault_cap = min(
                 int(round(args.max_vault_episodes * pillar_total_share[pillar])),
                 acc.vault_domain_counts.get(pillar, 0) + max(1, int(round(args.max_vault_episodes * share))),
@@ -652,7 +840,7 @@ def main() -> None:
             tp = time.perf_counter()
             trust = float(spec.get("trust_c", 0.85))
             src_lbl = spec.get("dataset", kind)
-            print(f"  [stream] Pillar '{pillar}' ({src_lbl}) target={pillar_budget:,} tokens, vault_cap={pillar_vault_cap:,}...", flush=True)
+            print(f"  [stream step {step_idx+1}/{len(plan)}] Pillar '{pillar}' ({src_lbl}) target={pillar_budget:,} tokens, vault_cap={pillar_vault_cap:,}...", flush=True)
 
             # Optional local Foundation Lean 4 proofs first for lean4_proofs pillar
             if kind == "local_lean" or "local_lean_root" in spec:
@@ -664,73 +852,62 @@ def main() -> None:
                     got += acc.ingest_document(toks, domain=pillar, trust_c=1.0, domain_vault_cap=pillar_vault_cap)
                 print(f"    -> Foundation Lean 4 local: {got:,} tokens (vault={acc.vault_domain_counts.get(pillar, 0):,})", flush=True)
                 if kind == "local_lean":
+                    completed_steps.append(step_idx)
+                    if args.save_pillar_checkpoints:
+                        _save_counts_checkpoint(acc, out_dir, acc._stream_hash.hexdigest(), completed_steps, all_done=False)
                     continue
 
+            # Build ordered list of iterators (primary + spillovers/fallbacks) so early EOF or transient HF drops never stall!
+            source_queue: List[Tuple[str, Iterator[str]]] = []
             if kind == "local_parquet":
-                it = iter_local_parquet_texts(spec["paths"])
+                source_queue.append((kind, iter_local_parquet_texts(spec["paths"])))
             else:
-                try:
-                    it = iter_hf_streaming_texts(
+                source_queue.append((
+                    spec["dataset"],
+                    _iter_hf_resilient(
                         spec["dataset"],
                         config_name=spec.get("config"),
                         split=spec.get("split", "train"),
                         mode=spec.get("mode", "default"),
-                    )
-                except Exception as e:
-                    print(f"    [warn] Primary HF stream {spec['dataset']} failed ({e}); trying fallback...", flush=True)
-                    if "fallback" in spec:
-                        fb_ds, fb_cfg, fb_sp, fb_md = spec["fallback"]
-                        it = iter_hf_streaming_texts(fb_ds, config_name=fb_cfg, split=fb_sp, mode=fb_md)
-                    elif "local_fallback" in spec:
-                        it = iter_local_parquet_texts(spec["local_fallback"])
-                    else:
-                        continue
+                    ),
+                ))
+                for fb_ds, fb_cfg, fb_sp, fb_md in spec.get("spillovers", []):
+                    source_queue.append((
+                        f"spill:{fb_ds}",
+                        _iter_hf_resilient(fb_ds, config_name=fb_cfg, split=fb_sp, mode=fb_md),
+                    ))
+                if "local_fallback" in spec:
+                    source_queue.append(("local_fallback", iter_local_parquet_texts(spec["local_fallback"])))
 
-            for raw_txt in it:
+            for sq_name, it in source_queue:
                 if got >= pillar_budget:
                     break
-                clean_txt, drops = clean_doc_text(raw_txt)
-                acc.boilerplate_drops += drops
-                if not clean_txt:
-                    continue
-                toks = encode(clean_txt)
-                got += acc.ingest_document(toks, domain=pillar, trust_c=trust, domain_vault_cap=pillar_vault_cap)
-                if got >= next_report:
-                    dt_p = max(time.perf_counter() - tp, 1e-3)
-                    print(f"    ... {got/1e6:6.1f}M / {pillar_budget/1e6:.0f}M ({got/dt_p/1e3:.0f}k tok/s | total={acc.total_tokens/1e6:.1f}M | vault={len(acc.vault_blocks):,})", flush=True)
-                    next_report += 25_000_000
+                if sq_name != src_lbl and sq_name != kind:
+                    print(f"    [spillover] Continuing '{pillar}' with {sq_name} ({(pillar_budget - got)/1e6:.1f}M remaining)...", flush=True)
+                for raw_txt in it:
+                    if got >= pillar_budget:
+                        break
+                    clean_txt, drops = clean_doc_text(raw_txt)
+                    acc.boilerplate_drops += drops
+                    if not clean_txt:
+                        continue
+                    toks = encode(clean_txt)
+                    got += acc.ingest_document(toks, domain=pillar, trust_c=trust, domain_vault_cap=pillar_vault_cap)
+                    if got >= next_report:
+                        dt_p = max(time.perf_counter() - tp, 1e-3)
+                        print(f"    ... {got/1e6:6.1f}M / {pillar_budget/1e6:.0f}M ({got/dt_p/1e3:.0f}k tok/s | total={acc.total_tokens/1e6:.1f}M | vault={len(acc.vault_blocks):,})", flush=True)
+                        next_report += 25_000_000
+
+            completed_steps.append(step_idx)
             print(f"    -> DONE '{pillar}' ({src_lbl}): {got:,} tokens in {time.perf_counter()-tp:.1f}s (total={acc.total_tokens:,}, pillar_vault={acc.vault_domain_counts.get(pillar, 0):,}, boilerplate_drops={acc.boilerplate_drops:,})", flush=True)
+            if args.save_pillar_checkpoints and step_idx < len(plan) - 1:
+                _save_counts_checkpoint(acc, out_dir, acc._stream_hash.hexdigest(), completed_steps, all_done=False)
 
         stream_sha = acc.finalize()
         print(f"=== STREAMING COMPLETE in {time.perf_counter()-t0:.1f}s | total_tokens={acc.total_tokens:,} | sha256={stream_sha[:12]} ===", flush=True)
 
-        if args.save_counts:
-            t_ck = time.perf_counter()
-            ck_path = out_dir / "counts_checkpoint.npz"
-            ck_dict = {
-                "unigram": acc.unigram,
-                "win5_data": acc.win5_mat.data.astype(np.float32),
-                "win5_indices": acc.win5_mat.indices.astype(np.int32),
-                "win5_indptr": acc.win5_mat.indptr.astype(np.int32),
-                "vault_tokens": np.stack(acc.vault_blocks, axis=0).astype(np.uint16) if acc.vault_blocks else np.zeros((0, 256), dtype=np.uint16),
-                "vault_domains": np.asarray(acc.vault_domains, dtype=np.uint8),
-                "vault_trust": np.asarray(acc.vault_trust, dtype=np.float32),
-                "meta_json": np.array(json.dumps({
-                    "total_tokens": acc.total_tokens,
-                    "domain_tokens": acc.domain_tokens,
-                    "vault_domain_counts": acc.vault_domain_counts,
-                    "boilerplate_drops": acc.boilerplate_drops,
-                    "stream_sha": stream_sha,
-                })),
-            }
-            for lag in (1, 2, 3, 4):
-                m = acc.lag_mats[lag]
-                ck_dict[f"lag{lag}_data"] = m.data.astype(np.float32)
-                ck_dict[f"lag{lag}_indices"] = m.indices.astype(np.int32)
-                ck_dict[f"lag{lag}_indptr"] = m.indptr.astype(np.int32)
-            np.savez(ck_path, **ck_dict)
-            print(f"  [checkpoint] Saved sparse counts -> {ck_path} ({ck_path.stat().st_size/1e6:.1f} MB) in {time.perf_counter()-t_ck:.1f}s", flush=True)
-            del ck_dict; gc.collect()
+        if args.save_counts or args.save_pillar_checkpoints:
+            _save_counts_checkpoint(acc, out_dir, stream_sha, completed_steps, all_done=True)
 
     p1 = (acc.unigram + 0.5) / (float(acc.unigram.sum()) + 0.5 * float(V_GPT2))
 
@@ -753,15 +930,16 @@ def main() -> None:
 
     # 2. Fit Global Platonic Manifold (Window-5 shifted-PPMI + optional Mode-L2 denoising + Zero-SVD Coherence Capital)
     tw = time.perf_counter()
-    M_win5 = build_shifted_ppmi_win5(acc.win5_mat, shift_k=5.0).astype(np.float32)
-    acc.win5_mat = sp.csr_matrix((1, 1))
+    M_win5 = build_shifted_ppmi_win5(acc.win5_mat, shift_k=5.0)
+    acc.win5_mat = sp.csr_matrix((1, 1), dtype=np.float32)
     gc.collect()
-    U_w5, s_w5, Vt_w5 = _rand_svd_linop(lambda X: M_win5 @ X, lambda X: M_win5.T @ X, V_GPT2, V_GPT2, rank=384, n_iter=4, seed=42, dtype=np.float32)
+    svd_rank = max(384, args.max_manifold_dim // 2)
+    U_w5, s_w5, Vt_w5 = _rand_svd_linop(lambda X: M_win5 @ X, lambda X: M_win5.T @ X, V_GPT2, V_GPT2, rank=svd_rank, n_iter=4, seed=42, dtype=np.float32)
     V_w5 = Vt_w5.T
     if args.denoising_mode == "mode_l2_soft_05":
         print("  [Mode-L2] Applying Mod-77 4-link Wilson-staple continuous modulation (beta=0.5)...", flush=True)
-        M_win5 = apply_mode_l2_soft_staple(M_win5, U_w5, V_w5, s_w5, beta=0.5)
-        U_w5, s_w5, Vt_w5 = _rand_svd_linop(lambda X: M_win5 @ X, lambda X: M_win5.T @ X, V_GPT2, V_GPT2, rank=384, n_iter=4, seed=42)
+        M_win5 = apply_mode_l2_soft_staple(M_win5, U_w5, V_w5, s_w5, beta=0.5).astype(np.float32)
+        U_w5, s_w5, Vt_w5 = _rand_svd_linop(lambda X: M_win5 @ X, lambda X: M_win5.T @ X, V_GPT2, V_GPT2, rank=svd_rank, n_iter=4, seed=42, dtype=np.float32)
         V_w5 = Vt_w5.T
 
     # hk_topic (50257, 256) unit-sphere coordinates for Wave 14B + FoldCore vaults
@@ -788,7 +966,14 @@ def main() -> None:
         "z_spec_d512": _pack_spec(512),
         "z_spec_d768": _pack_spec(768),
     }
-    print(f"  [Global Platonic Manifold 512D/768D] nnz={M_win5.nnz:,} solved in {time.perf_counter()-tw:.1f}s", flush=True)
+    if args.max_manifold_dim >= 1024:
+        manifold_out["z_spec_d1024"] = _pack_spec(1024)
+    if args.max_manifold_dim >= 1536:
+        manifold_out["z_spec_d1536"] = _pack_spec(1536)
+    del U_w5, V_w5, Vt_w5
+    gc.collect()
+    packed_dims = "/".join(k.replace("z_spec_d", "") + "D" for k in manifold_out if k.startswith("z_spec_d"))
+    print(f"  [Global Platonic Manifold {packed_dims}] nnz={M_win5.nnz:,} solved in {time.perf_counter()-tw:.1f}s", flush=True)
 
     # Zero-SVD Coherence Capital oscillator bath (512D) for <1 ms zero-drift online insertion
     cc_meta = {"skipped": True}

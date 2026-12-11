@@ -168,7 +168,7 @@ def check_live_subms_living_insertion() -> None:
 
 
 def check_frozen_json_receipts() -> dict[str, dict]:
-    print("[4/5] Verifying SHA-256 Locks & Integrity of All 15 Frozen Experimental Receipts...")
+    print("[4/5] Verifying SHA-256 Locks & Integrity of All 16 Frozen Experimental Receipts...")
     res_dir = ROOT / "results"
     checks = [
         ("results_analytical_theory_suite.json", "6471a80b52fb"),
@@ -186,6 +186,7 @@ def check_frozen_json_receipts() -> dict[str, dict]:
         ("results_nonwiki_200m_confound_audit.json", "3a23850e0327"),
         ("results_table5_paired_ci_audit.json", "ff6db8c50bdf"),
         ("results_model_size_ladder_gpu.json", "9c5bb8b48b27"),
+        ("results_corpus_scramble_ablation_50m.json", "d2c64a76d140"),
     ]
     loaded: dict[str, dict] = {}
     for fname, exp_sha in checks:
@@ -273,6 +274,19 @@ def check_manuscript_table_numbers(R: dict[str, dict]) -> None:
     _eq("Tab8 Qwen2.5-0.5B Live 1B Blind Steer", ld["live_steering_qwen25"]["by_model"]["qwen25_0p5b"]["unanimous_all"]["ZeroNN_1B_D768_red"]["acc"], 18.25)
     _eq("Tab8 Qwen2.5-7B Live 1B Blind Steer", ld["live_steering_qwen25"]["by_model"]["qwen25_7b"]["unanimous_all"]["ZeroNN_1B_D768_red"]["acc"], 27.37)
     _eq("Tab8 Qwen2.5 7B-0.5B 1B Blind diff", ld["live_steering_qwen25"]["paired_contrasts"]["unanimous_all_qwen25_7b_vs_qwen25_0p5b"]["ZeroNN_1B_D768_red"]["diff_pp"], 9.12)
+
+    # Table 6 / Ledger Row 16 (50M Two-Level Corpus-Scramble & Random-BoW Floor Ablation)
+    cs = R["results_corpus_scramble_ablation_50m.json"]["arms"]
+    _eq("Tab6 Scramble Intact D768 GPT-2 T1", cs["intact"]["spectral"]["768"]["gpt2_wte"]["top1"], 91.60)
+    _eq("Tab6 Scramble WithinDoc D768 GPT-2 T1", cs["within_doc_scramble"]["spectral"]["768"]["gpt2_wte"]["top1"], 28.85)
+    _eq("Tab6 Scramble Global D768 GPT-2 T1", cs["global_scramble"]["spectral"]["768"]["gpt2_wte"]["top1"], 0.25)
+    _eq("Tab6 Scramble Global CC256 GPT-2 T10", cs["global_scramble"]["cc_zero_svd_d256"]["gpt2_wte"]["top10"], 1.05)
+    _eq("Tab6 Scramble Intact D768 OAI T1", cs["intact"]["spectral"]["768"]["embedders"]["openai_3_large"]["top1"], 95.33)
+    _eq("Tab6 Scramble RandomBoW D768 OAI T1", cs["random_unit_sphere"]["spectral"]["768"]["embedders"]["openai_3_large"]["top1"], 71.00)
+    _eq("Tab6 Scramble Intact D768 5LLM U T10", cs["intact"]["spectral"]["768"]["llm5_d256"]["unred"]["top10"], 82.58)
+    _eq("Tab6 Scramble Global D768 5LLM U T10", cs["global_scramble"]["spectral"]["768"]["llm5_d256"]["unred"]["top10"], 62.94)
+    _eq("Tab6 Scramble RandomBoW D768 5LLM U T10", cs["random_unit_sphere"]["spectral"]["768"]["llm5_d256"]["unred"]["top10"], 72.37)
+    _eq("Tab6 Scramble Intact D768 5LLM Subj T10", cs["intact"]["spectral"]["768"]["llm5_d256"]["subj"]["top10"], 60.00)
     print(f"      PASS: All {n_checked} headline manuscript table & ledger values matched frozen JSON receipts verbatim!")
 
 
