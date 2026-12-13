@@ -101,6 +101,7 @@ def test_3_white_noise_fail_closed_clr() -> None:
         rng = np.random.default_rng(403)
         eng.source_mode = "white_noise"
         eng.conn_status = "STREAMING"
+        eng._last_tick_t = time.time() + 999.0
         eng.write_active = True
         eng._begin_new_word_locked(keep_trajectory=False)
         for _ in range(20):
@@ -129,6 +130,7 @@ def test_4_real_muse2_word_cursor_and_involuntary_probe() -> None:
         eng._rng = np.random.default_rng(404)
         eng.source_mode = "replay_muse"
         eng.conn_status = "STREAMING"
+        eng._last_tick_t = time.time() + 999.0
         eng.write_active = True
         eng._begin_new_word_locked(keep_trajectory=False)
         # Verify Word 0 has stricter threshold than clarified Word 2+
