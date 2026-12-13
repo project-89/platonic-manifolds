@@ -1,0 +1,1043 @@
+{
+  "experiment": "Pilot K10c \u2014 Larger Frozen Static Verbalizer Swap (Qwen2.5-0.5B vs GPT-2 124M vs Wave 14A Zero-NN)",
+  "philosophy": "No AI, No Neural Networks in Brain Prior/Coupler/Oscillator/Sync/Diffusion/CLR (Living Lattice dK/dt != 0); Qwen2.5-0.5B and GPT-2 124M are strictly quarantined frozen static (dK/dt = 0) invariant-manifold fluency verbalizers loaded via pure-NumPy safetensors (zero torch/transformers) and coupled ONLY via Edge 23 128-fiber vertical gauge conservation.",
+  "wall_clock_sec": 470.09,
+  "provenance": {
+    "worktree_commits": {
+      "wt_foundation_bci_k6": "0d1a5c32b",
+      "wt_platonic_bci_k6": "47b6ab3",
+      "wt_living_mind_bci_k6": "ee6a7cb"
+    },
+    "prebuilt_prior_artifact": "prebuilt_manifolds/unified_zero_nn_brain_prior_v1.npz",
+    "qwen_adapter_module": "qwen25_numpy_adapter.py",
+    "qwen_model_id": "Qwen/Qwen2.5-0.5B"
+  },
+  "hygiene_checks": {
+    "zero_torch_or_transformers_imported": true,
+    "prebuilt_prior_reused_without_rebuild": true,
+    "k10b_trajectory_bit_exact_parity": true
+  },
+  "part0_qwen25_pure_numpy_verification": {
+    "passed": true,
+    "kv_cache_vs_full_prefill_max_abs_err": 5.662e-05,
+    "kv_cache_vs_full_prefill_mean_abs_err": 4.185e-06,
+    "kv_cache_vs_full_prefill_max_prob_err": 3.079e-06,
+    "probe_seq_len": 24,
+    "english_prose_base_ppl_native_no_bos": 15.94,
+    "english_prose_base_ppl_with_bos": 15.43,
+    "per_passage_ppl_native_no_bos": [
+      9.59,
+      26.47
+    ],
+    "per_passage_ppl_with_bos": [
+      10.29,
+      23.15
+    ],
+    "fiber_mapping": {
+      "qwen_vocab_size": 151936,
+      "qwen_base_bpe_vocab": 151643,
+      "qwen_valid_ascii_prose_tokens": 77116,
+      "wave14a_clean_open_tokens": 16174,
+      "qwen_mapped_open_tokens": 15291,
+      "wave14a_open_overlap_frac": 0.9454,
+      "n_active_open_fibers": 70,
+      "n_total_fibers_incl_frozen_skeleton": 71
+    },
+    "weight_load_sec": 2.25
+  },
+  "k10b_bit_identical_trajectory_summary": {
+    "K10_SingleSession_Baseline": {
+      "n_locked": 18,
+      "frac_locked": 0.75,
+      "mean_ticks_among_locked": 10.5,
+      "mean_ticks_all_capped": 11.38,
+      "mean_cos_at_tick5": 0.7366,
+      "mean_cos_at_lock": 0.9467
+    },
+    "UnifiedPrior_ZeroShot_CausalOnline_k0": {
+      "n_locked": 22,
+      "frac_locked": 0.9167,
+      "mean_ticks_among_locked": 9.32,
+      "mean_ticks_all_capped": 9.71,
+      "mean_cos_at_tick5": 0.7906,
+      "mean_cos_at_lock": 0.9576
+    },
+    "UnifiedPrior_Edge16c_LivingCausalEMA_k4": {
+      "n_locked": 24,
+      "frac_locked": 1.0,
+      "mean_ticks_among_locked": 9.25,
+      "mean_ticks_all_capped": 9.25,
+      "mean_cos_at_tick5": 0.8203,
+      "mean_cos_at_lock": 0.965
+    }
+  },
+  "edge23d_perplexity_scaling_summary": {
+    "LivingMind_Wave14A_ZeroNN": {
+      "kappa": 2.0,
+      "severed_expected_ce_ppl": 253.89,
+      "k4_expected_ce_ppl": 467.47,
+      "k4_realized_gen_ppl": 24.78,
+      "k4_mean_slot_kl": 0.9661,
+      "ppl_ratio_k4_over_severed": 1.841,
+      "exp_kappa_upper_bound": 7.389,
+      "within_edge23d_bound": true,
+      "k4_wt103_2way_auc": 0.6504,
+      "k4_conv256_2way_auc": 0.6051,
+      "k4_max_skeleton_kl": 4.665e-16,
+      "p_holm3_k4_vs_severed": 0.00600278377532959
+    },
+    "FrozenGPT2_124M_StaticManifoldHarness": {
+      "kappa": 2.0,
+      "severed_expected_ce_ppl": 45.98,
+      "k4_expected_ce_ppl": 111.06,
+      "k4_realized_gen_ppl": 10.38,
+      "k4_mean_slot_kl": 0.8407,
+      "ppl_ratio_k4_over_severed": 2.415,
+      "exp_kappa_upper_bound": 7.389,
+      "within_edge23d_bound": true,
+      "k4_wt103_2way_auc": 0.6014,
+      "k4_conv256_2way_auc": 0.5815,
+      "k4_max_skeleton_kl": 2.763e-16,
+      "p_holm3_k4_vs_severed": 0.6517400485939593
+    },
+    "FrozenQwen25_0p5B_kappa2p0": {
+      "kappa": 2.0,
+      "severed_expected_ce_ppl": 26.0,
+      "k4_expected_ce_ppl": 78.88,
+      "k4_realized_gen_ppl": 10.41,
+      "k4_mean_slot_kl": 0.8828,
+      "ppl_ratio_k4_over_severed": 3.034,
+      "exp_kappa_upper_bound": 7.389,
+      "within_edge23d_bound": true,
+      "k4_wt103_2way_auc": 0.6069,
+      "k4_conv256_2way_auc": 0.5707,
+      "k4_max_skeleton_kl": 2.262e-16,
+      "p_holm3_k4_vs_severed": 0.47995591163635254
+    },
+    "FrozenQwen25_0p5B_kappa1p0": {
+      "kappa": 1.0,
+      "severed_expected_ce_ppl": 26.0,
+      "k4_expected_ce_ppl": 58.59,
+      "k4_realized_gen_ppl": 7.21,
+      "k4_mean_slot_kl": 0.4339,
+      "ppl_ratio_k4_over_severed": 2.253,
+      "exp_kappa_upper_bound": 2.718,
+      "within_edge23d_bound": true,
+      "k4_wt103_2way_auc": 0.5924,
+      "k4_conv256_2way_auc": 0.567,
+      "k4_max_skeleton_kl": 2.659e-16,
+      "p_holm3_k4_vs_severed": 0.5943687352619017
+    },
+    "FrozenQwen25_0p5B_NoBOS_kappa2p0": {
+      "kappa": 2.0,
+      "severed_expected_ce_ppl": 12.11,
+      "k4_expected_ce_ppl": 33.44,
+      "k4_realized_gen_ppl": 5.84,
+      "k4_mean_slot_kl": 0.894,
+      "ppl_ratio_k4_over_severed": 2.761,
+      "exp_kappa_upper_bound": 7.389,
+      "within_edge23d_bound": true,
+      "k4_wt103_2way_auc": 0.5326,
+      "k4_conv256_2way_auc": 0.4891,
+      "k4_max_skeleton_kl": 2.148e-16,
+      "p_holm3_k4_vs_severed": 1.0
+    },
+    "FrozenQwen25_0p5B_NoBOS_kappa1p0": {
+      "kappa": 1.0,
+      "severed_expected_ce_ppl": 12.11,
+      "k4_expected_ce_ppl": 20.12,
+      "k4_realized_gen_ppl": 4.35,
+      "k4_mean_slot_kl": 0.4581,
+      "ppl_ratio_k4_over_severed": 1.661,
+      "exp_kappa_upper_bound": 2.718,
+      "within_edge23d_bound": true,
+      "k4_wt103_2way_auc": 0.5127,
+      "k4_conv256_2way_auc": 0.4728,
+      "k4_max_skeleton_kl": 2.155e-16,
+      "p_holm3_k4_vs_severed": 1.0
+    }
+  },
+  "cross_adapter_k4_wt103_excess_wilcoxon_holm4": {
+    "Qwen25_BOS_k2p0_vs_GPT2_k2p0": {
+      "n": 24,
+      "mean_diff": 0.0029632187583433917,
+      "median_diff": 0.002420512019178256,
+      "boot95_ci": [
+        -0.01699,
+        0.02303
+      ],
+      "wins": 13,
+      "losses": 11,
+      "ties": 0,
+      "p_wilcoxon_2s": 0.7682963609695435,
+      "p_holm_family4_2s": 1.0
+    },
+    "Qwen25_BOS_k2p0_vs_Wave14A_k2p0": {
+      "n": 24,
+      "mean_diff": -0.017641440161945247,
+      "median_diff": -0.02281348831191715,
+      "boot95_ci": [
+        -0.039,
+        0.00364
+      ],
+      "wins": 8,
+      "losses": 16,
+      "ties": 0,
+      "p_wilcoxon_2s": 0.11396121978759766,
+      "p_holm_family4_2s": 0.4558448791503906
+    },
+    "Qwen25_BOS_k1p0_vs_Qwen25_BOS_k2p0": {
+      "n": 24,
+      "mean_diff": -0.0022612656640133657,
+      "median_diff": -0.002200890700488678,
+      "boot95_ci": [
+        -0.02074,
+        0.01729
+      ],
+      "wins": 11,
+      "losses": 13,
+      "ties": 0,
+      "p_wilcoxon_2s": 0.7257407903671265,
+      "p_holm_family4_2s": 1.0
+    },
+    "Qwen25_BOS_k2p0_vs_NoBOS_k2p0": {
+      "n": 24,
+      "mean_diff": 0.010444393917005523,
+      "median_diff": -0.0009010747048365797,
+      "boot95_ci": [
+        -0.00575,
+        0.02834
+      ],
+      "wins": 12,
+      "losses": 12,
+      "ties": 0,
+      "p_wilcoxon_2s": 0.45587432384490967,
+      "p_holm_family4_2s": 1.0
+    }
+  },
+  "adapters": {
+    "LivingMind_Wave14A_ZeroNN": {
+      "kappa_setting": 2.0,
+      "elapsed_sec": 96.16,
+      "arms": {
+        "Severed_Prior": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7896,
+          "wt103_0pct_overlap_excess_mean": 0.0037,
+          "wt103_0pct_overlap_2way_auc": 0.4946,
+          "conv256_0pct_overlap_cos_mean": 0.7563,
+          "conv256_0pct_overlap_excess_mean": 0.0022,
+          "conv256_0pct_overlap_2way_auc": 0.4891,
+          "kappa_budget_used": 0.0,
+          "mean_slot_kl": 0.0,
+          "max_skeleton_kl": 0.0,
+          "max_fiber_marginal_err": 0.0,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0437,
+          "adapter_self_expected_ce_ppl": 253.89,
+          "adapter_self_realized_gen_ppl": 10.55
+        },
+        "K10_SingleSession_Baseline__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7282,
+          "wt103_0pct_overlap_excess_mean": 0.0185,
+          "wt103_0pct_overlap_2way_auc": 0.5996,
+          "conv256_0pct_overlap_cos_mean": 0.7009,
+          "conv256_0pct_overlap_excess_mean": 0.0132,
+          "conv256_0pct_overlap_2way_auc": 0.5616,
+          "kappa_budget_used": 1.5,
+          "mean_slot_kl": 0.7304,
+          "max_skeleton_kl": 2.365e-16,
+          "max_fiber_marginal_err": 3.331e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0483,
+          "adapter_self_expected_ce_ppl": 407.64,
+          "adapter_self_realized_gen_ppl": 21.26,
+          "n_clr_locked_of_24": 18,
+          "mean_clr_ticks_among_locked": 10.5,
+          "mean_clr_ticks_all_capped": 11.38,
+          "edge23d_ppl_ratio_vs_severed": 1.606,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_ZeroShot_CausalOnline_k0__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7266,
+          "wt103_0pct_overlap_excess_mean": 0.0197,
+          "wt103_0pct_overlap_2way_auc": 0.6014,
+          "conv256_0pct_overlap_cos_mean": 0.6976,
+          "conv256_0pct_overlap_excess_mean": 0.0124,
+          "conv256_0pct_overlap_2way_auc": 0.5471,
+          "kappa_budget_used": 1.8334,
+          "mean_slot_kl": 0.8881,
+          "max_skeleton_kl": 4.03e-16,
+          "max_fiber_marginal_err": 3.331e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0063,
+          "adapter_self_expected_ce_ppl": 500.05,
+          "adapter_self_realized_gen_ppl": 24.82,
+          "n_clr_locked_of_24": 22,
+          "mean_clr_ticks_among_locked": 9.32,
+          "mean_clr_ticks_all_capped": 9.71,
+          "edge23d_ppl_ratio_vs_severed": 1.97,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_Edge16c_LivingCausalEMA_k4__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7066,
+          "wt103_0pct_overlap_excess_mean": 0.0373,
+          "wt103_0pct_overlap_2way_auc": 0.6504,
+          "conv256_0pct_overlap_cos_mean": 0.6885,
+          "conv256_0pct_overlap_excess_mean": 0.0341,
+          "conv256_0pct_overlap_2way_auc": 0.6051,
+          "kappa_budget_used": 2.0,
+          "mean_slot_kl": 0.9661,
+          "max_skeleton_kl": 4.665e-16,
+          "max_fiber_marginal_err": 5.551e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0346,
+          "adapter_self_expected_ce_ppl": 467.47,
+          "adapter_self_realized_gen_ppl": 24.78,
+          "n_clr_locked_of_24": 24,
+          "mean_clr_ticks_among_locked": 9.25,
+          "mean_clr_ticks_all_capped": 9.25,
+          "edge23d_ppl_ratio_vs_severed": 1.841,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        }
+      },
+      "paired_24seg_wt103_excess_holm3": {
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.03360345660611036,
+          "median_diff": 0.029991962062606792,
+          "boot95_ci": [
+            0.01516,
+            0.05131
+          ],
+          "wins": 18,
+          "losses": 6,
+          "ties": 0,
+          "p_wilcoxon_2s": 0.0020009279251098633,
+          "p_holm_family3_2s": 0.00600278377532959
+        },
+        "UnifiedPrior_ZeroShot_k0_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.01591300139947928,
+          "median_diff": 0.017045045547682935,
+          "boot95_ci": [
+            -0.00598,
+            0.03638
+          ],
+          "wins": 14,
+          "losses": 8,
+          "ties": 2,
+          "p_wilcoxon_2s": 0.061933030635496676,
+          "p_holm_family3_2s": 0.12386606127099335
+        },
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_K10Base": {
+          "n": 24,
+          "mean_diff": 0.018840593982734518,
+          "median_diff": 0.0,
+          "boot95_ci": [
+            0.00334,
+            0.03818
+          ],
+          "wins": 10,
+          "losses": 10,
+          "ties": 4,
+          "p_wilcoxon_2s": 0.1789561131984324,
+          "p_holm_family3_2s": 0.1789561131984324
+        }
+      },
+      "epistemic_role": "PRIMARY PURE-PHYSICS ENGINE (100% Zero-NN, Zero-MKN4, native Wave 14A + Edge 23 128-fiber, beam=2, kappa=2.0)"
+    },
+    "FrozenGPT2_124M_StaticManifoldHarness": {
+      "kappa_setting": 2.0,
+      "elapsed_sec": 39.39,
+      "arms": {
+        "Severed_Prior": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.722,
+          "wt103_0pct_overlap_excess_mean": 0.0095,
+          "wt103_0pct_overlap_2way_auc": 0.5435,
+          "conv256_0pct_overlap_cos_mean": 0.7323,
+          "conv256_0pct_overlap_excess_mean": 0.0006,
+          "conv256_0pct_overlap_2way_auc": 0.4946,
+          "kappa_budget_used": 0.0,
+          "mean_slot_kl": 0.0,
+          "max_skeleton_kl": 0.0,
+          "max_fiber_marginal_err": 0.0,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 45.98,
+          "adapter_self_realized_gen_ppl": 5.59
+        },
+        "K10_SingleSession_Baseline__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7424,
+          "wt103_0pct_overlap_excess_mean": 0.0136,
+          "wt103_0pct_overlap_2way_auc": 0.5815,
+          "conv256_0pct_overlap_cos_mean": 0.7344,
+          "conv256_0pct_overlap_excess_mean": 0.0076,
+          "conv256_0pct_overlap_2way_auc": 0.5435,
+          "kappa_budget_used": 1.5,
+          "mean_slot_kl": 0.6528,
+          "max_skeleton_kl": 2.83e-16,
+          "max_fiber_marginal_err": 4.441e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0151,
+          "adapter_self_expected_ce_ppl": 77.9,
+          "adapter_self_realized_gen_ppl": 8.45,
+          "n_clr_locked_of_24": 18,
+          "mean_clr_ticks_among_locked": 10.5,
+          "mean_clr_ticks_all_capped": 11.38,
+          "edge23d_ppl_ratio_vs_severed": 1.694,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_ZeroShot_CausalOnline_k0__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7512,
+          "wt103_0pct_overlap_excess_mean": 0.0296,
+          "wt103_0pct_overlap_2way_auc": 0.6667,
+          "conv256_0pct_overlap_cos_mean": 0.7365,
+          "conv256_0pct_overlap_excess_mean": 0.0202,
+          "conv256_0pct_overlap_2way_auc": 0.6214,
+          "kappa_budget_used": 1.8334,
+          "mean_slot_kl": 0.7717,
+          "max_skeleton_kl": 2.153e-16,
+          "max_fiber_marginal_err": 3.331e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.011,
+          "adapter_self_expected_ce_ppl": 94.07,
+          "adapter_self_realized_gen_ppl": 9.57,
+          "n_clr_locked_of_24": 22,
+          "mean_clr_ticks_among_locked": 9.32,
+          "mean_clr_ticks_all_capped": 9.71,
+          "edge23d_ppl_ratio_vs_severed": 2.046,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_Edge16c_LivingCausalEMA_k4__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7524,
+          "wt103_0pct_overlap_excess_mean": 0.0167,
+          "wt103_0pct_overlap_2way_auc": 0.6014,
+          "conv256_0pct_overlap_cos_mean": 0.7359,
+          "conv256_0pct_overlap_excess_mean": 0.0145,
+          "conv256_0pct_overlap_2way_auc": 0.5815,
+          "kappa_budget_used": 2.0,
+          "mean_slot_kl": 0.8407,
+          "max_skeleton_kl": 2.763e-16,
+          "max_fiber_marginal_err": 4.441e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0152,
+          "adapter_self_expected_ce_ppl": 111.06,
+          "adapter_self_realized_gen_ppl": 10.38,
+          "n_clr_locked_of_24": 24,
+          "mean_clr_ticks_among_locked": 9.25,
+          "mean_clr_ticks_all_capped": 9.25,
+          "edge23d_ppl_ratio_vs_severed": 2.415,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        }
+      },
+      "paired_24seg_wt103_excess_holm3": {
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.007290035687769199,
+          "median_diff": 0.002365255625688678,
+          "boot95_ci": [
+            -0.01411,
+            0.02951
+          ],
+          "wins": 15,
+          "losses": 9,
+          "ties": 0,
+          "p_wilcoxon_2s": 0.47316575050354004,
+          "p_holm_family3_2s": 0.6517400485939593
+        },
+        "UnifiedPrior_ZeroShot_k0_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.020128005963431533,
+          "median_diff": 0.0039034029992673913,
+          "boot95_ci": [
+            -0.00208,
+            0.04185
+          ],
+          "wins": 16,
+          "losses": 6,
+          "ties": 2,
+          "p_wilcoxon_2s": 0.0768308248533803,
+          "p_holm_family3_2s": 0.2304924745601409
+        },
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_K10Base": {
+          "n": 24,
+          "mean_diff": 0.003159780330407295,
+          "median_diff": 0.0,
+          "boot95_ci": [
+            -0.01184,
+            0.01895
+          ],
+          "wins": 11,
+          "losses": 5,
+          "ties": 8,
+          "p_wilcoxon_2s": 0.32587002429697964,
+          "p_holm_family3_2s": 0.6517400485939593
+        }
+      },
+      "epistemic_role": "QUARANTINED STATIC FLUENCY HARNESS (dK/dt=0, 124M pure-NumPy safetensors frozen GPT-2 coupled ONLY via Edge 23 128-fiber, beam=2, kappa=2.0)"
+    },
+    "FrozenQwen25_0p5B_kappa2p0": {
+      "kappa_setting": 2.0,
+      "elapsed_sec": 74.45,
+      "arms": {
+        "Severed_Prior": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.728,
+          "wt103_0pct_overlap_excess_mean": 0.0036,
+          "wt103_0pct_overlap_2way_auc": 0.5163,
+          "conv256_0pct_overlap_cos_mean": 0.713,
+          "conv256_0pct_overlap_excess_mean": 0.0008,
+          "conv256_0pct_overlap_2way_auc": 0.4801,
+          "kappa_budget_used": 0.0,
+          "mean_slot_kl": 0.0,
+          "max_skeleton_kl": 0.0,
+          "max_fiber_marginal_err": 0.0,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 26.0,
+          "adapter_self_realized_gen_ppl": 5.03
+        },
+        "K10_SingleSession_Baseline__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7302,
+          "wt103_0pct_overlap_excess_mean": 0.0094,
+          "wt103_0pct_overlap_2way_auc": 0.529,
+          "conv256_0pct_overlap_cos_mean": 0.7075,
+          "conv256_0pct_overlap_excess_mean": 0.0036,
+          "conv256_0pct_overlap_2way_auc": 0.4638,
+          "kappa_budget_used": 1.5,
+          "mean_slot_kl": 0.6677,
+          "max_skeleton_kl": 2.1e-16,
+          "max_fiber_marginal_err": 3.331e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.004,
+          "adapter_self_expected_ce_ppl": 60.34,
+          "adapter_self_realized_gen_ppl": 8.87,
+          "n_clr_locked_of_24": 18,
+          "mean_clr_ticks_among_locked": 10.5,
+          "mean_clr_ticks_all_capped": 11.38,
+          "edge23d_ppl_ratio_vs_severed": 2.321,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_ZeroShot_CausalOnline_k0__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7158,
+          "wt103_0pct_overlap_excess_mean": 0.0133,
+          "wt103_0pct_overlap_2way_auc": 0.5688,
+          "conv256_0pct_overlap_cos_mean": 0.6984,
+          "conv256_0pct_overlap_excess_mean": 0.0092,
+          "conv256_0pct_overlap_2way_auc": 0.5362,
+          "kappa_budget_used": 1.8334,
+          "mean_slot_kl": 0.8238,
+          "max_skeleton_kl": 2.056e-16,
+          "max_fiber_marginal_err": 5.551e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0019,
+          "adapter_self_expected_ce_ppl": 73.24,
+          "adapter_self_realized_gen_ppl": 9.56,
+          "n_clr_locked_of_24": 22,
+          "mean_clr_ticks_among_locked": 9.32,
+          "mean_clr_ticks_all_capped": 9.71,
+          "edge23d_ppl_ratio_vs_severed": 2.817,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_Edge16c_LivingCausalEMA_k4__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7367,
+          "wt103_0pct_overlap_excess_mean": 0.0197,
+          "wt103_0pct_overlap_2way_auc": 0.6069,
+          "conv256_0pct_overlap_cos_mean": 0.7116,
+          "conv256_0pct_overlap_excess_mean": 0.0123,
+          "conv256_0pct_overlap_2way_auc": 0.5707,
+          "kappa_budget_used": 2.0,
+          "mean_slot_kl": 0.8828,
+          "max_skeleton_kl": 2.262e-16,
+          "max_fiber_marginal_err": 4.441e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0018,
+          "adapter_self_expected_ce_ppl": 78.88,
+          "adapter_self_realized_gen_ppl": 10.41,
+          "n_clr_locked_of_24": 24,
+          "mean_clr_ticks_among_locked": 9.25,
+          "mean_clr_ticks_all_capped": 9.25,
+          "edge23d_ppl_ratio_vs_severed": 3.034,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        }
+      },
+      "paired_24seg_wt103_excess_holm3": {
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.01610846942025847,
+          "median_diff": 0.009870668552668715,
+          "boot95_ci": [
+            -0.00533,
+            0.03779
+          ],
+          "wins": 15,
+          "losses": 9,
+          "ties": 0,
+          "p_wilcoxon_2s": 0.15998530387878418,
+          "p_holm_family3_2s": 0.47995591163635254
+        },
+        "UnifiedPrior_ZeroShot_k0_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.00965679480151188,
+          "median_diff": 0.0062661348055631505,
+          "boot95_ci": [
+            -0.0083,
+            0.02749
+          ],
+          "wins": 14,
+          "losses": 8,
+          "ties": 2,
+          "p_wilcoxon_2s": 0.24910310970315597,
+          "p_holm_family3_2s": 0.47995591163635254
+        },
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_K10Base": {
+          "n": 24,
+          "mean_diff": 0.010333399072817029,
+          "median_diff": 0.0,
+          "boot95_ci": [
+            -0.00991,
+            0.02966
+          ],
+          "wins": 11,
+          "losses": 7,
+          "ties": 6,
+          "p_wilcoxon_2s": 0.18408369354964227,
+          "p_holm_family3_2s": 0.47995591163635254
+        }
+      },
+      "epistemic_role": "QUARANTINED LARGER STATIC FLUENCY HARNESS (dK/dt=0, 494M pure-NumPy BF16->f32 safetensors frozen Qwen2.5-0.5B with <|endoftext|> BOS parity matching FrozenGPT2ManifoldAdapter, coupled ONLY via pure-physics Edge 23 128-fiber map onto Wave 14A atlas, beam=2, kappa=2.0; zero torch/transformers)"
+    },
+    "FrozenQwen25_0p5B_kappa1p0": {
+      "kappa_setting": 1.0,
+      "elapsed_sec": 60.94,
+      "arms": {
+        "Severed_Prior": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.728,
+          "wt103_0pct_overlap_excess_mean": 0.0036,
+          "wt103_0pct_overlap_2way_auc": 0.5163,
+          "conv256_0pct_overlap_cos_mean": 0.713,
+          "conv256_0pct_overlap_excess_mean": 0.0008,
+          "conv256_0pct_overlap_2way_auc": 0.4801,
+          "kappa_budget_used": 0.0,
+          "mean_slot_kl": 0.0,
+          "max_skeleton_kl": 0.0,
+          "max_fiber_marginal_err": 0.0,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 26.0,
+          "adapter_self_realized_gen_ppl": 5.03
+        },
+        "K10_SingleSession_Baseline__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7346,
+          "wt103_0pct_overlap_excess_mean": 0.0061,
+          "wt103_0pct_overlap_2way_auc": 0.5,
+          "conv256_0pct_overlap_cos_mean": 0.7135,
+          "conv256_0pct_overlap_excess_mean": -0.0016,
+          "conv256_0pct_overlap_2way_auc": 0.4674,
+          "kappa_budget_used": 0.75,
+          "mean_slot_kl": 0.333,
+          "max_skeleton_kl": 2.791e-16,
+          "max_fiber_marginal_err": 5.551e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 45.35,
+          "adapter_self_realized_gen_ppl": 6.76,
+          "n_clr_locked_of_24": 18,
+          "mean_clr_ticks_among_locked": 10.5,
+          "mean_clr_ticks_all_capped": 11.38,
+          "edge23d_ppl_ratio_vs_severed": 1.744,
+          "edge23d_exp_kappa_upper_bound": 2.718,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_ZeroShot_CausalOnline_k0__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7167,
+          "wt103_0pct_overlap_excess_mean": 0.0048,
+          "wt103_0pct_overlap_2way_auc": 0.5254,
+          "conv256_0pct_overlap_cos_mean": 0.7016,
+          "conv256_0pct_overlap_excess_mean": 0.0002,
+          "conv256_0pct_overlap_2way_auc": 0.4891,
+          "kappa_budget_used": 0.9167,
+          "mean_slot_kl": 0.4039,
+          "max_skeleton_kl": 2.288e-16,
+          "max_fiber_marginal_err": 4.441e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 52.92,
+          "adapter_self_realized_gen_ppl": 6.55,
+          "n_clr_locked_of_24": 22,
+          "mean_clr_ticks_among_locked": 9.32,
+          "mean_clr_ticks_all_capped": 9.71,
+          "edge23d_ppl_ratio_vs_severed": 2.035,
+          "edge23d_exp_kappa_upper_bound": 2.718,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_Edge16c_LivingCausalEMA_k4__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7347,
+          "wt103_0pct_overlap_excess_mean": 0.0174,
+          "wt103_0pct_overlap_2way_auc": 0.5924,
+          "conv256_0pct_overlap_cos_mean": 0.7189,
+          "conv256_0pct_overlap_excess_mean": 0.0114,
+          "conv256_0pct_overlap_2way_auc": 0.567,
+          "kappa_budget_used": 1.0,
+          "mean_slot_kl": 0.4339,
+          "max_skeleton_kl": 2.659e-16,
+          "max_fiber_marginal_err": 2.22e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 58.59,
+          "adapter_self_realized_gen_ppl": 7.21,
+          "n_clr_locked_of_24": 24,
+          "mean_clr_ticks_among_locked": 9.25,
+          "mean_clr_ticks_all_capped": 9.25,
+          "edge23d_ppl_ratio_vs_severed": 2.253,
+          "edge23d_exp_kappa_upper_bound": 2.718,
+          "edge23d_ppl_within_base_exp_kappa": true
+        }
+      },
+      "paired_24seg_wt103_excess_holm3": {
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.013847203756245105,
+          "median_diff": 0.012439492566482968,
+          "boot95_ci": [
+            -0.00566,
+            0.03438
+          ],
+          "wins": 15,
+          "losses": 9,
+          "ties": 0,
+          "p_wilcoxon_2s": 0.21821892261505127,
+          "p_holm_family3_2s": 0.5943687352619017
+        },
+        "UnifiedPrior_ZeroShot_k0_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.0012290019904854048,
+          "median_diff": 0.0018349891465562207,
+          "boot95_ci": [
+            -0.01327,
+            0.01502
+          ],
+          "wins": 14,
+          "losses": 8,
+          "ties": 2,
+          "p_wilcoxon_2s": 0.4650985871802594,
+          "p_holm_family3_2s": 0.5943687352619017
+        },
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_K10Base": {
+          "n": 24,
+          "mean_diff": 0.011378572645099736,
+          "median_diff": 0.0,
+          "boot95_ci": [
+            -0.00452,
+            0.02969
+          ],
+          "wins": 10,
+          "losses": 4,
+          "ties": 10,
+          "p_wilcoxon_2s": 0.19812291175396723,
+          "p_holm_family3_2s": 0.5943687352619017
+        }
+      },
+      "epistemic_role": "QUARANTINED LARGER STATIC FLUENCY HARNESS \u2014 Edge 23d kappa=1.0 SWEEP (dK/dt=0, 494M pure-NumPy frozen Qwen2.5-0.5B with <|endoftext|> BOS parity, beam=2, kappa=1.0; testing lower-PPL fluency corridor while preserving semantic alignment)"
+    },
+    "FrozenQwen25_0p5B_NoBOS_kappa2p0": {
+      "kappa_setting": 2.0,
+      "elapsed_sec": 72.08,
+      "arms": {
+        "Severed_Prior": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7113,
+          "wt103_0pct_overlap_excess_mean": -0.0013,
+          "wt103_0pct_overlap_2way_auc": 0.4728,
+          "conv256_0pct_overlap_cos_mean": 0.692,
+          "conv256_0pct_overlap_excess_mean": 0.0018,
+          "conv256_0pct_overlap_2way_auc": 0.5,
+          "kappa_budget_used": 0.0,
+          "mean_slot_kl": 0.0,
+          "max_skeleton_kl": 0.0,
+          "max_fiber_marginal_err": 0.0,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 12.11,
+          "adapter_self_realized_gen_ppl": 3.43
+        },
+        "K10_SingleSession_Baseline__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7127,
+          "wt103_0pct_overlap_excess_mean": 0.007,
+          "wt103_0pct_overlap_2way_auc": 0.4964,
+          "conv256_0pct_overlap_cos_mean": 0.6826,
+          "conv256_0pct_overlap_excess_mean": 0.0002,
+          "conv256_0pct_overlap_2way_auc": 0.4837,
+          "kappa_budget_used": 1.5,
+          "mean_slot_kl": 0.6768,
+          "max_skeleton_kl": 2.939e-16,
+          "max_fiber_marginal_err": 4.441e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 28.65,
+          "adapter_self_realized_gen_ppl": 5.51,
+          "n_clr_locked_of_24": 18,
+          "mean_clr_ticks_among_locked": 10.5,
+          "mean_clr_ticks_all_capped": 11.38,
+          "edge23d_ppl_ratio_vs_severed": 2.366,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_ZeroShot_CausalOnline_k0__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.6978,
+          "wt103_0pct_overlap_excess_mean": 0.0002,
+          "wt103_0pct_overlap_2way_auc": 0.4764,
+          "conv256_0pct_overlap_cos_mean": 0.6736,
+          "conv256_0pct_overlap_excess_mean": -0.0059,
+          "conv256_0pct_overlap_2way_auc": 0.4656,
+          "kappa_budget_used": 1.8334,
+          "mean_slot_kl": 0.8177,
+          "max_skeleton_kl": 2.826e-16,
+          "max_fiber_marginal_err": 5.551e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0018,
+          "adapter_self_expected_ce_ppl": 33.1,
+          "adapter_self_realized_gen_ppl": 6.52,
+          "n_clr_locked_of_24": 22,
+          "mean_clr_ticks_among_locked": 9.32,
+          "mean_clr_ticks_all_capped": 9.71,
+          "edge23d_ppl_ratio_vs_severed": 2.733,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_Edge16c_LivingCausalEMA_k4__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7027,
+          "wt103_0pct_overlap_excess_mean": 0.0093,
+          "wt103_0pct_overlap_2way_auc": 0.5326,
+          "conv256_0pct_overlap_cos_mean": 0.6771,
+          "conv256_0pct_overlap_excess_mean": -0.0006,
+          "conv256_0pct_overlap_2way_auc": 0.4891,
+          "kappa_budget_used": 2.0,
+          "mean_slot_kl": 0.894,
+          "max_skeleton_kl": 2.148e-16,
+          "max_fiber_marginal_err": 6.661e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0021,
+          "adapter_self_expected_ce_ppl": 33.44,
+          "adapter_self_realized_gen_ppl": 5.84,
+          "n_clr_locked_of_24": 24,
+          "mean_clr_ticks_among_locked": 9.25,
+          "mean_clr_ticks_all_capped": 9.25,
+          "edge23d_ppl_ratio_vs_severed": 2.761,
+          "edge23d_exp_kappa_upper_bound": 7.389,
+          "edge23d_ppl_within_base_exp_kappa": true
+        }
+      },
+      "paired_24seg_wt103_excess_holm3": {
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.0105392852779245,
+          "median_diff": 0.005462178897441772,
+          "boot95_ci": [
+            -0.01653,
+            0.03631
+          ],
+          "wins": 14,
+          "losses": 10,
+          "ties": 0,
+          "p_wilcoxon_2s": 0.47316575050354004,
+          "p_holm_family3_2s": 1.0
+        },
+        "UnifiedPrior_ZeroShot_k0_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.0015089025235589873,
+          "median_diff": 0.0,
+          "boot95_ci": [
+            -0.02207,
+            0.02445
+          ],
+          "wins": 11,
+          "losses": 11,
+          "ties": 2,
+          "p_wilcoxon_2s": 0.8582823598181881,
+          "p_holm_family3_2s": 1.0
+        },
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_K10Base": {
+          "n": 24,
+          "mean_diff": 0.002235431733858271,
+          "median_diff": 0.0,
+          "boot95_ci": [
+            -0.01657,
+            0.02007
+          ],
+          "wins": 8,
+          "losses": 7,
+          "ties": 9,
+          "p_wilcoxon_2s": 0.7764250047999479,
+          "p_holm_family3_2s": 1.0
+        }
+      },
+      "epistemic_role": "HONEST ABLATION \u2014 Qwen2.5-0.5B WITHOUT <|endoftext|> BOS priming (kappa=2.0): hits 33.44 expected CE PPL (12.11 severed) but collapses into sharp STEM/coding/exam boilerplate attractors that reduce Edge 23 semantic controllability"
+    },
+    "FrozenQwen25_0p5B_NoBOS_kappa1p0": {
+      "kappa_setting": 1.0,
+      "elapsed_sec": 60.85,
+      "arms": {
+        "Severed_Prior": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.7113,
+          "wt103_0pct_overlap_excess_mean": -0.0013,
+          "wt103_0pct_overlap_2way_auc": 0.4728,
+          "conv256_0pct_overlap_cos_mean": 0.692,
+          "conv256_0pct_overlap_excess_mean": 0.0018,
+          "conv256_0pct_overlap_2way_auc": 0.5,
+          "kappa_budget_used": 0.0,
+          "mean_slot_kl": 0.0,
+          "max_skeleton_kl": 0.0,
+          "max_fiber_marginal_err": 0.0,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 12.11,
+          "adapter_self_realized_gen_ppl": 3.43
+        },
+        "K10_SingleSession_Baseline__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.6964,
+          "wt103_0pct_overlap_excess_mean": 0.0064,
+          "wt103_0pct_overlap_2way_auc": 0.5199,
+          "conv256_0pct_overlap_cos_mean": 0.674,
+          "conv256_0pct_overlap_excess_mean": 0.0016,
+          "conv256_0pct_overlap_2way_auc": 0.4909,
+          "kappa_budget_used": 0.75,
+          "mean_slot_kl": 0.3497,
+          "max_skeleton_kl": 2.032e-16,
+          "max_fiber_marginal_err": 4.441e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0,
+          "adapter_self_expected_ce_ppl": 16.59,
+          "adapter_self_realized_gen_ppl": 3.98,
+          "n_clr_locked_of_24": 18,
+          "mean_clr_ticks_among_locked": 10.5,
+          "mean_clr_ticks_all_capped": 11.38,
+          "edge23d_ppl_ratio_vs_severed": 1.37,
+          "edge23d_exp_kappa_upper_bound": 2.718,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_ZeroShot_CausalOnline_k0__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.6886,
+          "wt103_0pct_overlap_excess_mean": -0.0004,
+          "wt103_0pct_overlap_2way_auc": 0.5254,
+          "conv256_0pct_overlap_cos_mean": 0.6672,
+          "conv256_0pct_overlap_excess_mean": -0.0078,
+          "conv256_0pct_overlap_2way_auc": 0.4565,
+          "kappa_budget_used": 0.9167,
+          "mean_slot_kl": 0.4239,
+          "max_skeleton_kl": 2.863e-16,
+          "max_fiber_marginal_err": 5.551e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0018,
+          "adapter_self_expected_ce_ppl": 18.7,
+          "adapter_self_realized_gen_ppl": 4.15,
+          "n_clr_locked_of_24": 22,
+          "mean_clr_ticks_among_locked": 9.32,
+          "mean_clr_ticks_all_capped": 9.71,
+          "edge23d_ppl_ratio_vs_severed": 1.544,
+          "edge23d_exp_kappa_upper_bound": 2.718,
+          "edge23d_ppl_within_base_exp_kappa": true
+        },
+        "UnifiedPrior_Edge16c_LivingCausalEMA_k4__Strictly_CLR_Gated": {
+          "n_segments": 24,
+          "wt103_0pct_overlap_cos_mean": 0.6895,
+          "wt103_0pct_overlap_excess_mean": -0.001,
+          "wt103_0pct_overlap_2way_auc": 0.5127,
+          "conv256_0pct_overlap_cos_mean": 0.6717,
+          "conv256_0pct_overlap_excess_mean": -0.0047,
+          "conv256_0pct_overlap_2way_auc": 0.4728,
+          "kappa_budget_used": 1.0,
+          "mean_slot_kl": 0.4581,
+          "max_skeleton_kl": 2.155e-16,
+          "max_fiber_marginal_err": 3.331e-16,
+          "edge23d_uniform_ceiling_holds": true,
+          "rep3_rate": 0.0018,
+          "adapter_self_expected_ce_ppl": 20.12,
+          "adapter_self_realized_gen_ppl": 4.35,
+          "n_clr_locked_of_24": 24,
+          "mean_clr_ticks_among_locked": 9.25,
+          "mean_clr_ticks_all_capped": 9.25,
+          "edge23d_ppl_ratio_vs_severed": 1.661,
+          "edge23d_exp_kappa_upper_bound": 2.718,
+          "edge23d_ppl_within_base_exp_kappa": true
+        }
+      },
+      "paired_24seg_wt103_excess_holm3": {
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.0002848733928981148,
+          "median_diff": -0.00010379670579674372,
+          "boot95_ci": [
+            -0.02347,
+            0.02213
+          ],
+          "wins": 11,
+          "losses": 12,
+          "ties": 1,
+          "p_wilcoxon_2s": 0.8077578019309388,
+          "p_holm_family3_2s": 1.0
+        },
+        "UnifiedPrior_ZeroShot_k0_StrictlyGated_vs_Severed": {
+          "n": 24,
+          "mean_diff": 0.0009030654148841424,
+          "median_diff": 0.0,
+          "boot95_ci": [
+            -0.0192,
+            0.01931
+          ],
+          "wins": 11,
+          "losses": 10,
+          "ties": 3,
+          "p_wilcoxon_2s": 0.6893679346514224,
+          "p_holm_family3_2s": 1.0
+        },
+        "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_K10Base": {
+          "n": 24,
+          "mean_diff": -0.007419525747681996,
+          "median_diff": 0.0,
+          "boot95_ci": [
+            -0.02314,
+            0.00372
+          ],
+          "wins": 4,
+          "losses": 6,
+          "ties": 14,
+          "p_wilcoxon_2s": 0.3862707203664827,
+          "p_holm_family3_2s": 1.0
+        }
+      },
+      "epistemic_role": "HONEST ABLATION \u2014 Qwen2.5-0.5B WITHOUT <|endoftext|> BOS priming (kappa=1.0): hits 20.12 expected CE PPL (4.35 realized gen PPL) with collapsed semantic controllability due to over-sharp STEM/coding prior attractors"
+    }
+  },
+  "gallery_rel_path": "PILOT_K10C_VERBALIZER_GALLERY.md"
+}
