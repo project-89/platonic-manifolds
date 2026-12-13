@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Coherence Lattice — Muse Paginated Reading &amp; Blind Target Studio</title>
+<style>
+  :root {
+    --bg: #080b10;
+    --panel: #0f141d;
+    --panel-2: #141b27;
+    --border: #1f2a3c;
+    --text: #e6edf7;
+    --muted: #8a9bb5;
+    --accent: #38bdf8;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --font-ui: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    --font-read: "Iowan Old Style", "Georgia", "Charter", serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 20% 0%, #111927 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: var(--font-ui);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .hud-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 11px 20px;
+    background: rgba(15, 20, 29, 0.94);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 20;
+    backdrop-filter: blur(10px);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--muted); transition: all 0.25s; }
+  .brand-dot.streaming { background: var(--emerald); box-shadow: 0 0 14px var(--emerald); }
+  .brand-dot.scanning { background: var(--amber); box-shadow: 0 0 14px var(--amber); animation: pulse 1.2s infinite; }
+  .brand-dot.stalled, .brand-dot.error { background: var(--red); box-shadow: 0 0 14px var(--red); }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  .brand-title { font-weight: 700; font-size: 14.5px; letter-spacing: 0.02em; }
+  .brand-sub { font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
+
+  .sensor-strip { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .sensor-pill {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    font-family: var(--font-mono); font-size: 11px;
+  }
+  .s-dot { width: 8px; height: 8px; border-radius: 50%; background: #475569; }
+  .s-dot.GOOD { background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+  .s-dot.NOISY_USABLE { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+  .s-dot.BAD_CONTACT, .s-dot.FLATLINE { background: var(--red); box-shadow: 0 0 8px var(--red); }
+  .s-uv { color: var(--muted); }
+
+  .hud-metrics { display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; flex-wrap: wrap; }
+  .badge { padding: 4px 8px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--border); color: var(--text); }
+  .badge.ok { border-color: rgba(16,185,129,0.5); color: #6ee7b7; }
+  .badge.warn { border-color: rgba(245,158,11,0.5); color: #fcd34d; }
+  .badge.bad { border-color: rgba(239,68,68,0.5); color: #fca5a5; }
+
+  .main-grid {
+    display: grid; grid-template-columns: 390px 1fr;
+    gap: 18px; padding: 18px 20px 28px;
+    max-width: 1460px; width: 100%; margin: 0 auto; flex: 1;
+  }
+  @media (max-width: 980px) { .main-grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  .card-title {
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--muted); font-weight: 600;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  button {
+    background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 8px 12px; font-size: 12.2px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; font-family: var(--font-ui);
+  }
+  button:hover { border-color: var(--accent); background: #1a2434; }
+  button.primary { background: linear-gradient(135deg, #0284c7, #0ea5e9); border-color: #38bdf8; color: #fff; }
+  button.emerald { background: linear-gradient(135deg, #059669, #10b981); border-color: #34d399; color: #fff; }
+  button.purple { background: linear-gradient(135deg, #7c3aed, #a855f7); border-color: #c084fc; color: #fff; }
+  button.ghost { background: transparent; color: var(--muted); }
+  button.danger { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+  select, input[type="text"], textarea {
+    background: var(--panel-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 10px; font-size: 12.2px; font-family: var(--font-ui);
+  }
+  textarea { width: 100%; min-height: 86px; resize: vertical; line-height: 1.45; }
+
+  .ring-wrap { display: flex; flex-direction: column; align-items: center; padding: 2px 0; }
+  #touchidCanvas { width: 290px; height: 290px; display: block; }
+  .ring-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 9px; width: 100%; margin-top: 8px; }
+  .sec-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11.5px; padding: 5px 8px; border-radius: 7px;
+    background: rgba(20, 27, 39, 0.75); border: 1px solid transparent;
+  }
+  .sec-row.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.10); }
+  .sec-row.locked { border-color: rgba(16, 185, 129, 0.45); }
+  .sec-name { display: flex; align-items: center; gap: 6px; font-weight: 500; }
+  .sec-swatch { width: 8px; height: 8px; border-radius: 50%; }
+  .sec-pct { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+  .stage-card { min-height: 465px; justify-content: space-between; }
+  .lock-banner {
+    display: none; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 16px; border-radius: 10px;
+    background: linear-gradient(135deg, rgba(16,185,129,0.20), rgba(168,85,247,0.16));
+    border: 1px solid rgba(16,185,129,0.60); color: #d1fae5; font-size: 13px;
+  }
+  .lock-banner.show { display: flex; }
+
+  .reading-box {
+    flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 26px 32px; border-radius: 12px;
+    background: radial-gradient(circle at 50% 35%, #131c2b 0%, #0b0f17 85%);
+    border: 1px solid #1c2738;
+  }
+  .book-header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+  .sector-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--font-mono); font-size: 11.5px;
+    padding: 5px 12px; border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.35); color: #bae6fd;
+  }
+  .prev-tail { font-family: var(--font-read); font-style: italic; font-size: 14px; color: #64748b; margin: 0 0 10px; max-width: 640px; }
+  .page-title { font-size: 17px; font-weight: 600; color: #94a3b8; margin: 0 0 12px; }
+  .page-text { font-family: var(--font-read); font-size: 24px; line-height: 1.66; color: #f8fafc; max-width: 700px; margin: 0 0 20px; text-align: left; }
+  .page-hint { font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+  .kbd {
+    display: inline-block; padding: 2px 7px; border-radius: 5px;
+    background: #1e293b; border: 1px solid #334155; color: #e2e8f0;
+    font-family: var(--font-mono); font-size: 11px;
+  }
+
+  /* BLIND FOCUS DARK OVERLAY (ZERO VISUAL CONTAMINATION!) */
+  #darkOverlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 100;
+    background: #020305;
+    flex-direction: column; align-items: center; justify-content: center; gap: 26px;
+  }
+  #darkOverlay.active { display: flex; }
+  .breathe-dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 40px rgba(56, 189, 248, 0.55);
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe { 0%, 100% { transform: scale(0.85); opacity: 0.5; } 50% { transform: scale(1.25); opacity: 1.0; } }
+  .dark-timer { font-family: var(--font-mono); font-size: 15px; color: #475569; letter-spacing: 0.1em; }
+
+  /* BLIND TEST RESULT CARDS */
+  .choice-grid { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0; }
+  .choice-card {
+    padding: 12px 16px; border-radius: 10px; min-width: 145px;
+    background: #121a28; border: 2px solid #233044; text-align: center;
+  }
+  .choice-card.target { border-color: #38bdf8; background: rgba(56,189,248,0.12); }
+  .choice-card.hit { border-color: #10b981; background: rgba(16,185,129,0.20); }
+  .choice-card.miss { border-color: #f59e0b; background: rgba(245,158,11,0.16); }
+  .big-verdict {
+    font-size: 26px; font-weight: 800; letter-spacing: 0.02em; margin: 4px 0 8px;
+  }
+  .big-verdict.hit { color: #34d399; }
+  .big-verdict.miss { color: #fbbf24; }
+  .score-strip {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    font-family: var(--font-mono); font-size: 12px; margin-bottom: 12px;
+  }
+
+  .live-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; text-align: left; }
+  @media (max-width: 720px) { .live-grid { grid-template-columns: 1fr; } }
+  .prob-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; font-size: 12px; }
+  .prob-bar-lbl { width: 120px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .prob-bar-track { flex: 1; height: 10px; border-radius: 999px; background: #161f2e; overflow: hidden; }
+  .prob-bar-fill { height: 100%; border-radius: 999px; transition: width 0.22s ease; }
+  .prob-bar-val { width: 40px; text-align: right; font-family: var(--font-mono); font-size: 11px; }
+  .word-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .word-chip {
+    padding: 5px 10px; border-radius: 8px;
+    background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3);
+    font-family: var(--font-mono); font-size: 12px; color: #e0f2fe;
+  }
+  #scopeCanvas { width: 100%; height: 136px; background: #070a0f; border: 1px solid #192233; border-radius: 10px; display: block; }
+  .log-box {
+    font-family: var(--font-mono); font-size: 11px; color: #94a3b8;
+    background: #070a0f; border: 1px solid #192233; border-radius: 8px;
+    padding: 8px 11px; max-height: 100px; overflow-y: auto; line-height: 1.5;
+  }
+  .status-banner { font-size: 12px; color: var(--muted); padding: 8px 11px; border-radius: 8px; background: rgba(20, 27, 39, 0.8); border: 1px solid var(--border); }
+  .progress-track { width: 100%; max-width: 420px; height: 10px; border-radius: 999px; background: #172030; overflow: hidden; margin: 14px auto; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #0ea5e9, #10b981); transition: width 0.2s; }
+  details summary { cursor: pointer; font-size: 12px; color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ZERO-VISUAL-CONTAMINATION SAME-STATE DIM FIXATION OVERLAY -->
+<div id="darkOverlay">
+  <div class="breathe-dot"></div>
+  <div id="darkTimer" class="dark-timer">FOCUSING · 6.0s · KEEP EYES OPEN softly on dot (same state as calibration!)</div>
+</div>
+
+<header class="hud-bar">
+  <div class="brand">
+    <div id="connDot" class="brand-dot"></div>
+    <div>
+      <div class="brand-title">Coherence Lattice · Muse Paginated Reading &amp; Blind Test</div>
+      <div id="connSub" class="brand-sub">DISCONNECTED · Hum-Safe Pure-Physics Oscillator Engine</div>
+    </div>
+  </div>
+
+  <div class="sensor-strip">
+    <div class="sensor-pill" title="Left Ear"><span class="s-dot" id="dot-TP9"></span>TP9 <span class="s-uv" id="uv-TP9">--</span></div>
+    <div class="sensor-pill" title="Left Forehead"><span class="s-dot" id="dot-AF7"></span>AF7 <span class="s-uv" id="uv-AF7">--</span></div>
+    <div class="sensor-pill" title="Right Forehead"><span class="s-dot" id="dot-AF8"></span>AF8 <span class="s-uv" id="uv-AF8">--</span></div>
+    <div class="sensor-pill" title="Right Ear"><span class="s-dot" id="dot-TP10"></span>TP10 <span class="s-uv" id="uv-TP10">--</span></div>
+  </div>
+
+  <div class="hud-metrics">
+    <span class="badge" id="rateBadge">0 Hz</span>
+    <span class="badge" id="chModeBadge">CH: all4</span>
+    <span class="badge" id="iafBadge">IAF --</span>
+    <span class="badge" id="blinkBadge">Lockstep 0.00</span>
+  </div>
+</header>
+
+<main class="main-grid">
+  <!-- LEFT COLUMN -->
+  <section style="display:flex; flex-direction:column; gap:14px;">
+    <div class="card">
+      <div class="card-title">
+        <span>1 · Muse Connection &amp; Corpus</span>
+        <select id="calibModeSel" onchange="resetCalib()">
+          <option value="story">Story: Observatory of Tides (24p)</option>
+          <option value="core4">Core-4 Quick (Fire/Mtn/Music/River)</option>
+        </select>
+      </div>
+      <div class="btn-row">
+        <button class="primary" onclick="connectSource('live_lsl')">Connect Live Muse</button>
+        <button onclick="connectSource('replay_clean')">Replay Clean</button>
+        <button onclick="connectSource('replay_noisy')">Replay Noisy</button>
+        <button class="danger" onclick="disconnectSource()">Disconnect</button>
+      </div>
+      <div id="connMsg" class="status-banner">Waiting to connect. Tip: unplugging MacBook charger + slight moisture behind ears drops 60Hz ear hum cleanly!</div>
+      <div class="btn-row">
+        <button onclick="startRest()">1 · 20s Rest</button>
+        <button class="primary" onclick="startCalibration()">2 · Paginated Read</button>
+        <button class="purple" onclick="startBlindTest(2, false)">3 · Blind Target Test</button>
+        <button class="emerald" onclick="startLive()">4 · Live Stream</button>
+      </div>
+      <div class="btn-row">
+        <button class="ghost" onclick="loadSavedSession()">Load Last Saved Session</button>
+        <button class="ghost" onclick="warmStartCanonical()">Warm-Start canonical_80</button>
+        <button class="ghost" onclick="saveSession()">Save .npz</button>
+      </div>
+
+      <details id="customTextDrawer">
+        <summary>+ Paste Your Own Book Chapter or Article</summary>
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:9px;">
+          <input type="text" id="customTitle" placeholder="Title (e.g., Dune Ch. 1)" />
+          <textarea id="customText" placeholder="Paste any book chapter or article to paginate &amp; align!"></textarea>
+          <button class="primary" onclick="loadCustomText()">Paginate &amp; Start Reading</button>
+        </div>
+      </details>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>TouchID Manifold Lock Ring</span>
+        <span id="lockStats" style="font-family:var(--font-mono); color:#7dd3fc;">0% · LOPO --</span>
+      </div>
+      <div class="ring-wrap">
+        <canvas id="touchidCanvas" width="290" height="290"></canvas>
+        <div id="lockStatusMsg" class="status-banner" style="width:100%; margin-top:8px; font-size:11.5px;">
+          Read naturally &amp; press Space after each paragraph. Auto-saves every 4 pages!
+        </div>
+        <div id="ringLegend" class="ring-legend"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RIGHT COLUMN -->
+  <section style="display:flex; flex-direction:column; gap:14px;">
+    <div class="card stage-card">
+      <div class="card-title">
+        <span id="stageHeader">Continuous Paginated Reader</span>
+        <span id="stageMeta" style="font-family:var(--font-mono);">Phase: idle</span>
+      </div>
+
+      <div id="lockedBanner" class="lock-banner">
+        <div>
+          <strong>Verified Manifold Lock!</strong> Held-out LOPO passed! Jump into the <strong>Blind Target Test</strong> (dark-screen, zero visual bias) to verify live hits!
+        </div>
+        <button class="purple" onclick="startBlindTest(2, false)">Run Blind Target Test →</button>
+      </div>
+
+      <div id="stageBody" class="reading-box">
+        <div class="sector-tag">HUM-SAFE PURE PHYSICS · BLIND VERIFICATION</div>
+        <h2 class="page-title">Ready for Paginated Reading or Blind Verification</h2>
+        <p class="page-text" style="font-size:17px; color:#cbd5e1; font-family:var(--font-ui); text-align:center;">
+          • <strong>Already recorded a session?</strong> Click <strong>Load Last Saved Session</strong> on the left, connect your Muse, and jump straight into <strong>3 · Blind Target Test</strong>!<br><br>
+          • <strong>Starting fresh?</strong> Click <strong>1 · 20s Rest</strong> (auto-selects hum-free channels &amp; fits Riemannian congruence whitening), then <strong>2 · Paginated Read</strong>.<br><br>
+          • <strong>Blind Target Test</strong> blacks out the screen during your 6-second silent thought with gentle audio chimes—so the UI never influences what you're thinking—and gives you an objective <strong>HIT / MISS + statistical p-value</strong>!
+        </p>
+      </div>
+
+      <div class="btn-row" style="justify-content:space-between; align-items:center;">
+        <div id="dwellInfo" class="page-hint">Press <span class="kbd">Space</span> to advance pages or start a 6s blind focus window.</div>
+        <div class="btn-row">
+          <button id="btnSkip" style="display:none;" onclick="nextPage(true)">Skip Page</button>
+          <button id="btnNext" class="primary" style="display:none;" onclick="nextPage(false)">Next Paragraph (Space) →</button>
+          <button id="btnFinishRest" class="emerald" style="display:none;" onclick="finishRest()">Finish Rest &amp; Lock IAF</button>
+          <button id="btnBlindGo" class="purple" style="display:none;" onclick="beginBlindFocus()">Start 6s Dark Focus (Space)</button>
+          <button id="btnBlindNext" class="primary" style="display:none;" onclick="nextBlindTrial()">Next Blind Trial (Space) →</button>
+          <button id="btnToggleClr" style="display:none;" onclick="toggleClr()">Living Mind CLR: ON</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>Live 4-Channel Muse Oscilloscope (±120 µV · TP9 / AF7 / AF8 / TP10)</span>
+        <span id="scopeMeta" style="font-family:var(--font-mono);">Samples: 0</span>
+      </div>
+      <canvas id="scopeCanvas" width="880" height="136"></canvas>
+      <div id="bleLog" class="log-box">No stream logs yet.</div>
+    </div>
+  </section>
+</main>
+
+<script>
+let lastState = null;
+let restAutoFinished = false;
+let prevBlindStage = null;
+let audioCtx = null;
+
+function playTone(freq = 440, dur = 0.22, gainVal = 0.08) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(gainVal, audioCtx.currentTime + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur + 0.02);
+  } catch (e) {}
+}
+
+async function postJson(url, body = {}) {
+  const r = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  return await r.json();
+}
+
+async function connectSource(mode) { await postJson('/api/connect', { mode, auto_launch_muselsl: true, replay_speed: 1.0 }); }
+async function disconnectSource() { await postJson('/api/disconnect'); }
+async function resetCalib() { await postJson('/api/reset', { calib_mode: document.getElementById('calibModeSel').value }); }
+async function loadCustomText() {
+  const txt = document.getElementById('customText').value.trim();
+  const title = document.getElementById('customTitle').value.trim() || 'Custom Reading Passage';
+  if (txt.length < 40) { alert('Please paste at least a couple of sentences (40+ characters).'); return; }
+  const res = await postJson('/api/load_text', { text: txt, title });
+  if (res.ok) { document.getElementById('customTextDrawer').open = false; await startCalibration(); }
+}
+async function startRest() { restAutoFinished = false; await postJson('/api/start_rest', { duration_sec: 20.0 }); }
+async function finishRest() { restAutoFinished = true; await postJson('/api/finish_rest'); }
+async function startCalibration() { await postJson('/api/start_calibration'); }
+async function nextPage(skip = false) { await postJson('/api/next_page', { skip }); }
+async function startLive() { await postJson('/api/start_live'); }
+async function warmStartCanonical() { await postJson('/api/warm_start'); }
+async function loadSavedSession() {
+  const res = await postJson('/api/load_saved');
+  if (!res.ok) { alert(res.error || 'Could not load saved session.'); return; }
+  if (lastState?.source_mode === 'live_lsl' && res.manifold_locked) {
+    await startBlindTest(2, false);
+  }
+}
+async function startBlindTest(nChoices = 2, secretMode = false, resetScore = false, allowUnlocked = false) {
+  const res = await postJson('/api/blind_start', {
+    n_choices: nChoices,
+    secret_mode: secretMode,
+    focus_sec: 6.0,
+    reset_score: resetScore,
+    allow_unlocked_exploratory: allowUnlocked,
+  });
+  if (!res.ok && res.error) alert(res.error);
+}
+async function beginBlindFocus() {
+  playTone(396, 0.24, 0.07);
+  await postJson('/api/blind_focus');
+}
+async function nextBlindTrial() { await postJson('/api/blind_next'); }
+async function confirmSecret(sectorId) { await postJson('/api/blind_confirm', { sector_id: sectorId }); }
+async function toggleClr() { await postJson('/api/toggle_clr', { enabled: !(lastState?.live?.clr_enabled ?? true) }); }
+async function saveSession() {
+  const res = await postJson('/api/save_session');
+  if (res.ok) document.getElementById('connMsg').textContent = `Saved ${res.samples} raw samples -> ${res.npz_path}`;
+}
+
+window.addEventListener('keydown', (e) => {
+  const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+  if (tag === 'textarea' || tag === 'input') return;
+  if (e.code === 'Space' && lastState) {
+    if (lastState.phase === 'calibrating') {
+      e.preventDefault(); nextPage(false);
+    } else if (lastState.phase === 'blind_test') {
+      const stg = lastState.blind?.stage;
+      if (stg === 'ready') { e.preventDefault(); beginBlindFocus(); }
+      else if (stg === 'result' && (!lastState.blind?.secret_mode || lastState.blind?.result?.hit !== null)) {
+        e.preventDefault(); nextBlindTrial();
+      }
+    }
+  }
+});
+
+function drawTouchIdRing(cal, live) {
+  const canvas = document.getElementById('touchidCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2;
+  ctx.clearRect(0, 0, W, H);
+
+  const sectors = cal.sectors || [];
+  const N = Math.max(sectors.length, 1);
+  const gap = 0.08, step = (Math.PI * 2) / N;
+  const activeId = cal.current_page ? cal.current_page.sector_id : (live && live.active ? live.top_sector : null);
+  const tNow = performance.now() / 1000;
+  const nArcs = 6, rInner = 50, rOuter = 126;
+
+  for (let i = 0; i < N; i++) {
+    const s = sectors[i];
+    const a0 = -Math.PI / 2 + i * step + gap / 2;
+    const a1 = -Math.PI / 2 + (i + 1) * step - gap / 2;
+    const fillFrac = Math.max(0, Math.min(1, (s.lock_pct || 0) / 100));
+    const isAct = s.id === activeId;
+    const pulse = isAct ? (0.55 + 0.45 * Math.sin(tNow * 4.5)) : 1.0;
+
+    for (let k = 0; k < nArcs; k++) {
+      const r = rInner + ((rOuter - rInner) * k) / (nArcs - 1);
+      const ridgeThresh = (k + 1) / nArcs;
+      const lit = fillFrac >= ridgeThresh - 0.08;
+      const partial = !lit && fillFrac > (k / nArcs);
+      ctx.beginPath(); ctx.arc(cx, cy, r, a0, a1);
+      ctx.lineWidth = isAct ? 7 : 5.5; ctx.lineCap = 'round';
+      if (lit) { ctx.strokeStyle = s.locked ? '#10b981' : s.color; ctx.globalAlpha = isAct ? (0.7 + 0.3 * pulse) : 0.88; }
+      else if (partial) { ctx.strokeStyle = s.color; ctx.globalAlpha = 0.35 + 0.25 * pulse; }
+      else { ctx.strokeStyle = isAct ? s.color : '#1e293b'; ctx.globalAlpha = isAct ? (0.22 + 0.22 * pulse) : 0.55; }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1.0;
+  }
+
+  ctx.beginPath(); ctx.arc(cx, cy, 40, 0, Math.PI * 2);
+  ctx.fillStyle = cal.manifold_locked ? 'rgba(16,185,129,0.18)' : 'rgba(15,20,29,0.92)';
+  ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = cal.manifold_locked ? '#10b981' : '#334155'; ctx.stroke();
+
+  ctx.fillStyle = cal.manifold_locked ? '#6ee7b7' : '#f8fafc';
+  ctx.font = '700 21px ui-monospace, Menlo, monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(`${Math.round(cal.overall_lock_pct || 0)}%`, cx, cy - 6);
+  ctx.fillStyle = cal.manifold_locked ? '#34d399' : '#94a3b8';
+  ctx.font = '600 9px -apple-system, sans-serif';
+  ctx.fillText(cal.manifold_locked ? 'VERIFIED' : 'ALIGNING', cx, cy + 13);
+
+  document.getElementById('ringLegend').innerHTML = sectors.map(s => {
+    const cls = (s.id === activeId ? ' active' : '') + (s.locked ? ' locked' : '');
+    return `<div class="sec-row${cls}">
+      <span class="sec-name"><span class="sec-swatch" style="background:${s.locked ? '#10b981' : s.color}"></span>${s.label}</span>
+      <span class="sec-pct">${Math.round(s.lock_pct)}% (${s.windows}w)</span>
+    </div>`;
+  }).join('');
+}
+
+function drawOscilloscope(waveform, health) {
+  const canvas = document.getElementById('scopeCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const colors = ['#38bdf8', '#22c55e', '#a855f7', '#f97316'];
+  const names = ['TP9', 'AF7', 'AF8', 'TP10'];
+  const rowH = H / 4;
+  for (let ch = 0; ch < 4; ch++) {
+    const yMid = rowH * ch + rowH / 2;
+    ctx.strokeStyle = '#151e2c'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, yMid); ctx.lineTo(W, yMid); ctx.stroke();
+    const arr = (waveform && waveform[ch]) ? waveform[ch] : [];
+    const st = health?.channels?.[ch]?.status || 'NO_DATA';
+    ctx.strokeStyle = st === 'BAD_CONTACT' || st === 'FLATLINE' ? '#ef4444' : colors[ch];
+    ctx.lineWidth = 1.6; ctx.beginPath();
+    for (let i = 0; i < arr.length; i++) {
+      const x = 44 + (i / Math.max(arr.length - 1, 1)) * (W - 54);
+      const y = yMid - (Math.max(-120, Math.min(120, arr[i])) / 120) * (rowH * 0.42);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.fillStyle = '#94a3b8'; ctx.font = '600 10px ui-monospace, Menlo, monospace';
+    ctx.fillText(names[ch], 8, yMid + 3);
+  }
+}
+
+function renderState(s) {
+  lastState = s;
+
+  // Handle Blind Focus Dark Screen + Audio Chime on completion!
+  const overlay = document.getElementById('darkOverlay');
+  const b = s.blind || {};
+  const isFocusing = (s.phase === 'blind_test' && b.stage === 'focusing');
+  overlay.className = isFocusing ? 'active' : '';
+  if (isFocusing) {
+    const rem = Math.max(0, (b.focus_sec || 6) - (b.focus_elapsed || 0));
+    document.getElementById('darkTimer').textContent = `EYES-OPEN DIM FIXATION · ${rem.toFixed(1)}s remaining · keep eyes open on dot`;
+  }
+  if (prevBlindStage === 'focusing' && (b.stage === 'result' || b.stage === 'awaiting_confirm')) {
+    playTone(b.result?.hit === true ? 587 : 440, 0.35, 0.09);
+  }
+  prevBlindStage = b.stage || null;
+
+  const dot = document.getElementById('connDot');
+  dot.className = 'brand-dot ' + (s.conn_status || '').toLowerCase();
+  document.getElementById('connSub').textContent =
+    `${s.conn_status} · ${s.stream_name || s.source_mode} · ${s.book_title || ''}`;
+  document.getElementById('connMsg').textContent = s.conn_message || '';
+
+  for (const ch of (s.health?.channels || [])) {
+    const dEl = document.getElementById('dot-' + ch.name);
+    const uEl = document.getElementById('uv-' + ch.name);
+    if (dEl) dEl.className = 's-dot ' + ch.status;
+    if (uEl) {
+      if (ch.status === 'NO_DATA') uEl.textContent = '--';
+      else {
+        const humPct = Math.round((ch.hum60_ratio || 0) * 100);
+        uEl.textContent = humPct >= 45 ? `${ch.rms_uv}µV·${humPct}%60Hz` : `${ch.rms_uv}µV`;
+      }
+    }
+  }
+
+  const rateB = document.getElementById('rateBadge');
+  rateB.textContent = `${s.actual_fs || 0} Hz`;
+  rateB.className = 'badge ' + (s.conn_status === 'STREAMING' ? 'ok' : (s.conn_status === 'SCANNING' ? 'warn' : 'bad'));
+
+  const chB = document.getElementById('chModeBadge');
+  const chLbl = s.calibration?.active_channels || s.rest?.active_channels || 'all4';
+  chB.textContent = `CH: ${chLbl}`;
+  chB.className = 'badge ' + (chLbl.startsWith('clean') ? 'ok' : '');
+
+  const iafB = document.getElementById('iafBadge');
+  iafB.textContent = s.rest?.calibrated ? `IAF ${s.rest.iaf_hz}Hz` : `IAF --`;
+  iafB.className = 'badge ' + (s.rest?.calibrated ? 'ok' : '');
+
+  const blB = document.getElementById('blinkBadge');
+  blB.textContent = s.health?.blink_detected ? 'BLINK / JAW!' : `Lockstep ${s.health?.lockstep ?? 0}`;
+  blB.className = 'badge ' + (s.health?.blink_detected ? 'warn' : '');
+
+  const cal = s.calibration || {};
+  const lopoStr = (cal.lopo_8way_total > 0)
+    ? `LOPO ${cal.lopo_8way_hits}/${cal.lopo_8way_total} (p=${cal.lopo_8way_p})`
+    : `${cal.total_windows || 0} pairs`;
+  document.getElementById('lockStats').textContent = `${Math.round(cal.overall_lock_pct || 0)}% · ${lopoStr}`;
+  document.getElementById('lockStatusMsg').textContent = cal.lock_status_message || '';
+  drawTouchIdRing(cal, s.live);
+
+  document.getElementById('lockedBanner').className =
+    'lock-banner' + (cal.manifold_locked && s.phase === 'calibrating' ? ' show' : '');
+
+  drawOscilloscope(s.waveform, s.health);
+  document.getElementById('scopeMeta').textContent =
+    `Samples: ${s.total_samples} · Age: ${s.packet_age_ms >= 0 ? s.packet_age_ms + 'ms' : '--'} · Active: ${chLbl}`;
+  const logEl = document.getElementById('bleLog');
+  if (s.ble_logs && s.ble_logs.length) {
+    logEl.innerHTML = s.ble_logs.map(l => `<div>${l.replace(/</g, '&lt;')}</div>`).join('');
+    logEl.scrollTop = logEl.scrollHeight;
+  }
+
+  document.getElementById('btnSkip').style.display = s.phase === 'calibrating' ? 'inline-block' : 'none';
+  document.getElementById('btnNext').style.display = s.phase === 'calibrating' ? 'inline-block' : 'none';
+  document.getElementById('btnFinishRest').style.display = s.phase === 'rest' ? 'inline-block' : 'none';
+  document.getElementById('btnBlindGo').style.display = (s.phase === 'blind_test' && b.stage === 'ready') ? 'inline-block' : 'none';
+  document.getElementById('btnBlindNext').style.display = (s.phase === 'blind_test' && b.stage === 'result') ? 'inline-block' : 'none';
+  const btnClr = document.getElementById('btnToggleClr');
+  btnClr.style.display = s.phase === 'live' ? 'inline-block' : 'none';
+  if (s.phase === 'live') {
+    btnClr.textContent = `Living Mind CLR: ${s.live?.clr_enabled ? 'ON' : 'OFF'} [${s.live?.clr_updates || 0} upd]`;
+  }
+
+  document.getElementById('stageMeta').textContent =
+    `Phase: ${s.phase} · Pages: ${cal.pages_completed || 0} · ${lopoStr}`;
+  const body = document.getElementById('stageBody');
+
+  if (s.phase === 'rest') {
+    const pct = Math.min(100, ((s.rest?.elapsed_sec || 0) / Math.max(s.rest?.target_sec || 12, 1)) * 100);
+    document.getElementById('stageHeader').textContent = 'Eyes-Open Resting Baseline (IAF & 60Hz Hum Check)';
+    body.innerHTML = `
+      <div class="sector-tag">RESTING BASELINE CALIBRATION</div>
+      <h2 class="page-title">Relax your jaw, gaze softly at the center</h2>
+      <p class="page-text" style="font-size:17px; color:#cbd5e1; font-family:var(--font-ui); text-align:center;">
+        Detecting IAF and automatically selecting hum-free channels (clean forehead if ears have &gt;72% 60Hz wall hum).<br>
+        <strong>${(s.rest?.elapsed_sec || 0).toFixed(1)}s / ${(s.rest?.target_sec || 12).toFixed(0)}s</strong>
+      </p>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    `;
+    if ((s.rest?.elapsed_sec || 0) >= (s.rest?.target_sec || 12) && !restAutoFinished) finishRest();
+  } else if (s.phase === 'calibrating' && cal.current_page) {
+    const p = cal.current_page;
+    document.getElementById('stageHeader').textContent = `Paginated Reader — ${p.book_title}`;
+    document.getElementById('dwellInfo').innerHTML =
+      `Page <strong>${p.page_num} / ${p.total_pages}</strong> · Dwell: <strong>${(cal.page_dwell_sec || 0).toFixed(1)}s</strong> · Tap <span class="kbd">Space</span> when finished`;
+    const prevHtml = p.prev_tail ? `<div class="prev-tail">${p.prev_tail}</div>` : '';
+    body.innerHTML = `
+      <div class="book-header">
+        <span class="sector-tag">PAGE ${p.page_num} OF ${p.total_pages}</span>
+        <span class="sector-tag" style="border-color:${p.color}; color:#f8fafc;">
+          <span class="sec-swatch" style="background:${p.color}"></span>Octant: ${p.sector_label}
+        </span>
+      </div>
+      ${prevHtml}
+      <h2 class="page-title">${p.title}</h2>
+      <p class="page-text">${p.text}</p>
+      <div class="page-hint">Read naturally — press <span class="kbd">Space</span> when done. Auto-saves every 4 pages!</div>
+    `;
+  } else if (s.phase === 'blind_test') {
+    document.getElementById('stageHeader').textContent = 'Same-State Blind Target Verification (Audited v2 · Eyes-Open Fixation)';
+    const nC = b.n_choices || 2;
+    const secMode = !!b.secret_mode;
+    const collapseHtml = b.mode_collapse_warning
+      ? `<div class="status-banner" style="border-color:#ef4444; color:#fca5a5; margin-bottom:8px;">MODE-COLLAPSE WARNING: Prediction entropy H=${b.norm_entropy} &lt; 0.45. Re-run 20s Rest baseline or check sensor fit!</div>`
+      : '';
+    const modeControls = `
+      <div class="btn-row" style="justify-content:center; margin-bottom:10px;">
+        <button class="${nC===2 && !secMode ? 'primary' : ''}" onclick="startBlindTest(2, false, true)">2-Choice Guided</button>
+        <button class="${nC===4 && !secMode ? 'primary' : ''}" onclick="startBlindTest(4, false, true)">4-Choice Guided</button>
+        <button class="${nC===2 && secMode ? 'purple' : ''}" onclick="startBlindTest(2, true, true)">2-Choice Secret (Sealed)</button>
+        <button class="${nC===4 && secMode ? 'purple' : ''}" onclick="startBlindTest(4, true, true)">4-Choice Secret (Sealed)</button>
+      </div>
+      <div class="score-strip">
+        <span class="badge ok">Hits: ${b.hits || 0} / ${b.total || 0} (Target n≥${b.recommended_trials || 20})</span>
+        <span class="badge ${(b.binom_p < 0.05 && b.total > 0) ? 'ok' : ''}">Chance: ${Math.round(100/nC)}% · Exact p = ${b.total ? b.binom_p : '--'}</span>
+        <span class="badge ${b.mode_collapse_warning ? 'bad' : ''}">Entropy H=${b.norm_entropy ?? 1}</span>
+        <span class="badge">Active: ${chLbl}</span>
+      </div>
+      ${collapseHtml}
+    `;
+
+    if (b.stage === 'ready') {
+      document.getElementById('dwellInfo').innerHTML = `Press <span class="kbd">Space</span> -> KEEP EYES OPEN on dim fixation dot for 6s (same state as calibration!) -> wait for chime.`;
+      const chHtml = (b.choices || []).map(c => `
+        <div class="choice-card${c.id === b.target_id ? ' target' : ''}">
+          <div style="font-weight:700; color:${c.color}; font-size:15px;">${c.label}</div>
+          <div style="font-size:11px; color:var(--muted); margin-top:4px;">${c.cue}</div>
+        </div>
+      `).join('');
+      body.innerHTML = `
+        ${modeControls}
+        <div class="sector-tag" style="margin-top:6px;">
+          ${secMode ? 'SEALED SECRET MODE — CHOOSE ONE SILENTLY (PREDICTION STAYED SEALED UNTIL YOU CONFIRM)' : 'TARGET TO IMAGINE (EYES OPEN): ' + (b.target_label || '')}
+        </div>
+        <h2 class="page-title" style="color:#f8fafc; font-size:23px; margin:10px 0 6px;">${b.target_label || ''}</h2>
+        <div style="color:#cbd5e1; font-size:14.5px; max-width:560px; margin-bottom:10px;">${b.target_cue || ''}</div>
+        <div class="choice-grid">${chHtml}</div>
+        <div class="page-hint">Tap <span class="kbd">Space</span> (or Start 6s Focus). KEEP EYES OPEN softly on the center dot so alpha state matches reading calibration!</div>
+      `;
+    } else if (b.stage === 'awaiting_confirm') {
+      document.getElementById('dwellInfo').innerHTML = `Prediction is SEALED on server — confirm your secret choice first to prevent reporting bias!`;
+      const btns = (b.choices || []).map(c =>
+        `<button class="primary" onclick="confirmSecret('${c.id}')">I thought of: ${c.label}</button>`
+      ).join('');
+      body.innerHTML = `
+        ${modeControls}
+        <div class="big-verdict" style="color:#38bdf8;">Prediction Sealed (${b.result?.n_subwindows || '?'}×2s windows)</div>
+        <div style="font-size:13.5px; color:#cbd5e1; margin-bottom:12px;">
+          Lock in what you were secretly thinking BEFORE the decoder's prediction is revealed:
+        </div>
+        <div class="btn-row" style="justify-content:center;">${btns}</div>
+      `;
+    } else if (b.stage === 'result' && b.result) {
+      const r = b.result;
+      document.getElementById('dwellInfo').innerHTML = `Press <span class="kbd">Space</span> for next blind trial (full u_vec &amp; probs auto-saved!).`;
+      const chHtml = (b.choices || []).map(c => {
+        const pv = Math.round(((r.probs && r.probs[c.id]) || 0) * 100);
+        const isPred = c.id === r.predicted_id;
+        const cls = isPred ? (r.hit === false ? ' miss' : ' hit') : '';
+        return `<div class="choice-card${cls}">
+          <div style="font-weight:700; color:${c.color};">${c.label}</div>
+          <div style="font-family:var(--font-mono); font-size:18px; margin-top:4px;">${pv}%</div>
+        </div>`;
+      }).join('');
+      const verdictHtml = `
+        <div class="big-verdict ${r.hit ? 'hit' : 'miss'}">
+          ${r.hit ? '✓ HIT! Detected ' + r.predicted_label : '✗ MISS — Predicted ' + r.predicted_label + ' (Target: ' + r.target_label + ')'}
+        </div>
+        <div class="page-hint">Wave-21 Runner-Up Contrast C₁₂ = ${r.c12} · ${r.n_subwindows || '?'}×2.0s windows (frozen P_sem)</div>
+      `;
+      body.innerHTML = `${modeControls}${verdictHtml}<div class="choice-grid">${chHtml}</div>`;
+    }
+  } else if (s.phase === 'live') {
+    const lv = s.live || {};
+    document.getElementById('stageHeader').textContent = 'Live Streaming Manifold Readout & Living Mind CLR';
+    document.getElementById('dwellInfo').textContent =
+      `Wave-21 C₁₂ Valve: ${lv.gate_open ? 'OPEN' : 'GATED'} · Reliability: ${lv.reliability ?? 0} · Channels: ${chLbl}`;
+    const probs = lv.sector_probs || {};
+    const barsHtml = (cal.sectors || []).map(sec => {
+      const pv = probs[sec.id] || 0;
+      return `<div class="prob-bar-row">
+        <span class="prob-bar-lbl">${sec.label}</span>
+        <div class="prob-bar-track"><div class="prob-bar-fill" style="width:${Math.round(pv * 100)}%; background:${sec.color}"></div></div>
+        <span class="prob-bar-val">${Math.round(pv * 100)}%</span>
+      </div>`;
+    }).join('');
+    const wordsHtml = (lv.nearest_words || []).map(w =>
+      `<span class="word-chip">${w.word} <span style="opacity:0.6">${w.score}</span></span>`
+    ).join('') || '<span class="page-hint">Anchor ≥2 paragraphs to project into 50K CC_dirJW atlas</span>';
+
+    body.innerHTML = `
+      <div class="live-grid">
+        <div>
+          <div class="sector-tag" style="margin-bottom:10px;">TOP RESONANCE: <strong>${lv.top_label || '--'}</strong> · C₁₂ = ${lv.c12 ?? 0}</div>
+          ${barsHtml}
+        </div>
+        <div>
+          <div class="sector-tag" style="margin-bottom:10px; border-color:${lv.gate_open ? '#10b981' : '#475569'};">50,257-WORD CC_dirJW_50K ATLAS</div>
+          <div class="word-chips">${wordsHtml}</div>
+          <div style="margin-top:14px; font-family:var(--font-mono); font-size:11px; color:#94a3b8;">
+            Living Mind Zero-Label CLR: <strong>${lv.clr_enabled ? 'ACTIVE' : 'PAUSED'}</strong><br>
+            Polar O(D) Writes: <strong>${lv.clr_updates || 0}</strong> (Noise skips: ${lv.clr_gated_skips || 0})
+          </div>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function startSSE() {
+  const es = new EventSource('/api/stream');
+  es.onmessage = (ev) => { try { renderState(JSON.parse(ev.data)); } catch (e) { console.error(e); } };
+  es.onerror = () => { es.close(); setTimeout(startSSE, 1500); };
+}
+startSSE();
+</script>
+</body>
+</html>
