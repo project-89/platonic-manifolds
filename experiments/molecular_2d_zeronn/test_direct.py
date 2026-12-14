@@ -4,6 +4,7 @@ import unittest
 import numpy as np
 
 from experiments.molecular_2d_zeronn.study import association, centered_gram, indices, permute
+from experiments.molecular_2d_zeronn.residual import blocks, decompose
 from experiments.molecular_2d_zeronn.views import pooled, unit
 from experiments.molecular_2d_alignment.align import frame, project, rotate
 
@@ -26,7 +27,6 @@ class TestDirect(unittest.TestCase):
         self.assertAlmostEqual(association(x, x, cls)["cka"], 1.)
 
     def test_partition_control(self):
-        from .residual import blocks, decompose
         rng = np.random.default_rng(57)
         labels = np.array([0, 0, 0, 1, 1, 2])
         x, l = [centered_gram(rng.normal(size=(6, 7))) for _ in range(2)]
