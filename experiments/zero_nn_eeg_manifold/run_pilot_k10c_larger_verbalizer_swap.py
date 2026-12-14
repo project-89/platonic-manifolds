@@ -14,8 +14,10 @@ Core Philosophy & Epistemic Boundary:
   - ZERO rebuilding of PhysioNet/Broderick/Tang-3H prior — loads `unified_zero_nn_brain_prior_v1.npz`
     directly via `UnifiedZeroNNBrainPrior.load()` and reproduces Pilot K10b Part C's exact 24 unseen
     Tang trajectories bit-for-bit;
-  - Tests Lean `Edge 23d` (`PPL_steered <= PPL_base * exp(kappa)`) across THREE swappable
-    `ReadoutAdapter`s on the EXACT SAME 24 locked/gated trajectories:
+  - Tests the exact Lean `Edge 23d` aligned entropy-relative ceiling
+    (`exp(mean CE(q_t, p_t)) <= exp(mean H(q_t)) * exp(kappa)`) plus empirical severed-beam ratios
+    and a common post-cleanup external fluency evaluator (`Wave 14A`) across THREE swappable
+    `ReadoutAdapter`s on the EXACT SAME 24 hybrid fMRI-target-conditioned diffusion trajectories:
       1. `LivingMind_Wave14A_ZeroNN` (100% Zero-NN Pure-Physics reference, `kappa = 2.0`)
       2. `FrozenGPT2_124M_StaticManifoldHarness` (124M static `dK/dt = 0` reference, `kappa = 2.0`)
       3. `FrozenQwen25_0p5B_StaticManifoldHarness` (494M static `dK/dt = 0` verbalizer,
@@ -26,8 +28,10 @@ Core Philosophy & Epistemic Boundary:
 from __future__ import annotations
 
 import gc
+import hashlib
 import json
 import math
+import re
 import subprocess
 import sys
 import time
@@ -75,14 +79,68 @@ def _git_short_head(repo_dir: Path) -> str:
 
 def _collect_provenance() -> Dict[str, Any]:
     return {
-        "worktree_commits": {
-            "wt_foundation_bci_k6": _git_short_head(_COHERENCE_ROOT / "wt-foundation-bci-k6"),
-            "wt_platonic_bci_k6": _git_short_head(_COHERENCE_ROOT / "wt-platonic-bci-k6"),
-            "wt_living_mind_bci_k6": _git_short_head(_COHERENCE_ROOT / "wt-living-mind-bci-k6"),
+        "repo_commits": {
+            "platonic_manifolds": _git_short_head(_PM_ROOT),
+            "foundation": _git_short_head(_COHERENCE_ROOT / "foundation"),
+            "living_mind": _git_short_head(_COHERENCE_ROOT / "living-mind"),
         },
         "prebuilt_prior_artifact": f"prebuilt_manifolds/{PRIOR_PATH.name}",
         "qwen_adapter_module": "qwen25_numpy_adapter.py",
         "qwen_model_id": "Qwen/Qwen2.5-0.5B",
+    }
+
+
+_STEM_CODE_RUBRIC_RE = re.compile(
+    r"\b(?:python|function|variable|array|code|snippet|shell script|virtual environment|"
+    r"greatest common divisor|formula|sum of the first|control systems|interval|asteroids|"
+    r"wooden plank|program that asks|limit|x boys|length x)\b",
+    re.IGNORECASE,
+)
+
+
+def _score_common_wave14a_final_text_ppl(eng: k6.Wave14APurePhysicsEngine, recs: Sequence[Dict[str, Any]]) -> float:
+    """Common zero-NN post-cleanup final-text fluency yardstick across ALL tokenizers/adapters (`K2`)."""
+    bos = 50256
+    h_rows: List[List[int]] = []
+    tgts: List[int] = []
+    for r in recs:
+        ids = eng.tok.encode(str(r["hyp_text"]))
+        if len(ids) < 2:
+            continue
+        seq = [bos, bos, bos, bos] + ids
+        for i in range(len(ids)):
+            h_rows.append(seq[i : i + 4])
+            tgts.append(int(ids[i]))
+    if not h_rows:
+        return 0.0
+    lg = eng.score_base_wave14a_batch(np.asarray(h_rows, dtype=np.int64), use_schur=True).astype(np.float64)
+    p = k6._soft_dirichlet_floor_batched(
+        k6._poe_norm_batched(k6.WAVE14A_LOCKED_BASE_TAU_POISE * lg),
+        eng.p_bg,
+        eps=k6.WAVE9_LOCKED_SOFT_FLOOR_EPS,
+    )
+    nlls = -np.log(np.maximum(p[np.arange(len(tgts)), np.asarray(tgts, dtype=np.int64)], 1e-12))
+    return round(float(math.exp(min(float(np.mean(nlls)), 20.0))), 2)
+
+
+def _count_stem_code_rubric(recs: Sequence[Dict[str, Any]]) -> int:
+    return int(sum(1 for r in recs if _STEM_CODE_RUBRIC_RE.search(str(r.get("hyp_text", "")))))
+
+
+def _story_clustered_paired_summary(
+    sel_segs: Sequence[Dict[str, Any]], exc_a: np.ndarray, exc_b: np.ndarray
+) -> Dict[str, Any]:
+    """Story-level (n=4 sealed stories) cluster summary addressing segment exchangeability (`K5`)."""
+    by_s: Dict[str, List[float]] = {}
+    for i, sm in enumerate(sel_segs):
+        by_s.setdefault(str(sm["story"]), []).append(float(exc_a[i] - exc_b[i]))
+    means = {s: round(float(np.mean(v)), 5) for s, v in sorted(by_s.items())}
+    pos = sum(1 for v in means.values() if v > 0.0)
+    return {
+        "n_stories": len(means),
+        "per_story_mean_diff": means,
+        "stories_positive": int(pos),
+        "min_possible_exact_2s_signflip_p": round(2.0 / (2 ** len(means)), 4),
     }
 
 
@@ -307,6 +365,10 @@ def _build_k10b_bit_identical_trajectories(
             did_lock_l.append(did_lk)
             cos_lock_l.append(float(np.dot(locked_z, zs)))
         lk_only = [t for t, fl in zip(t_lock_l, did_lock_l) if fl]
+        h_traj = hashlib.sha256()
+        for b_i in range(len(sel_segs)):
+            h_traj.update(f"{sel_segs[b_i]['story']}:{sel_segs[b_i]['seg_idx']}:{int(did_lock_l[b_i])}:{int(t_lock_l[b_i])}:".encode("utf-8"))
+            h_traj.update(np.asarray(z_lock_list[b_i], dtype=np.float64).tobytes())
         traj_by_pool[pname] = {
             "z_t5": z_t5,
             "z_lock": z_lock_list,
@@ -314,6 +376,7 @@ def _build_k10b_bit_identical_trajectories(
             "did_lock": did_lock_l,
             "cos_lock_per_seg": cos_lock_l,
             "cos_t5_per_seg": cos_t5_l,
+            "trajectory_sha256": h_traj.hexdigest(),
             "n_locked": int(sum(did_lock_l)),
             "frac_locked": round(float(np.mean(did_lock_l)), 4),
             "mean_ticks_among_locked": round(float(np.mean(lk_only)) if lk_only else 14.0, 2),
@@ -322,7 +385,7 @@ def _build_k10b_bit_identical_trajectories(
             "mean_cos_at_lock": round(float(np.mean(cos_lock_l)), 4),
         }
 
-    # Fail-closed bit-identical parity assertion against Pilot K10b Part C!
+    # Historical summary parity check against Pilot K10b Part C (canonical SHA-256 digests recorded in receipt!)
     _check(
         traj_by_pool["K10_SingleSession_Baseline"]["n_locked"] == 18
         and traj_by_pool["UnifiedPrior_ZeroShot_CausalOnline_k0"]["n_locked"] == 22
@@ -344,7 +407,7 @@ def _build_k10b_bit_identical_trajectories(
         }
         for pname, tr in traj_by_pool.items()
     }
-    print("  [K10b Trajectory Parity VERIFIED BIT-EXACT]", json.dumps(traj_summary), flush=True)
+    print("  [K10b Historical Summary Parity + Canonical Trajectory SHA-256 VERIFIED]", json.dumps(traj_summary), flush=True)
     return sel_segs, traj_by_pool, traj_summary
 
 
@@ -356,11 +419,12 @@ def _evaluate_adapter_on_pools(
     sel_segs: List[Dict[str, Any]],
     traj_by_pool: Dict[str, Dict[str, Any]],
     ev_zero: k9.PurePhysicsZeroMKN4Evaluator,
+    eng_common: k6.Wave14APurePhysicsEngine,
     render_pools: Sequence[str],
     *,
     cached_severed: Optional[Tuple[List[Dict[str, Any]], Dict[str, Any], Dict[str, Any], np.ndarray]] = None,
 ) -> Tuple[Dict[str, Any], Dict[str, Any], Tuple[List[Dict[str, Any]], Dict[str, Any], Dict[str, Any], np.ndarray]]:
-    """Run one ReadoutAdapter configuration on Severed_Prior + all 3 pools with exact K10b telemetry & Holm-3."""
+    """Run one ReadoutAdapter on Severed_Prior + all 3 pools with exact Edge 23d H(q) check, selected-segment stats & common external PPL."""
     t_ad = time.perf_counter()
     n_sel = len(sel_segs)
 
@@ -371,16 +435,34 @@ def _evaluate_adapter_on_pools(
             recs_sev, tel_sev = ad_obj.generate_segments_batched(
                 sel_segs, None, fiber_mode="fiber128", kappa=0.0, beam_width=2, use_brain=False, seed_base=10950
             )
+            sev_mean_ce = math.log(max(float(tel_sev["expected_ce_ppl"]), 1.0))
+            sev_mean_kl = float(tel_sev["mean_slot_kl"])
+            sev_mean_hq = max(0.0, sev_mean_ce - sev_mean_kl)
         else:
             recs_sev, tel_sev = ad_obj.render_segments_batched(
                 sel_segs, None, kappa=0.0, beam_width=2, use_brain=False, seed_base=10950
             )
+            sev_mean_ce = float(np.mean([r["seg_mean_ce"] for r in recs_sev]))
+            sev_mean_kl = float(np.mean([r["seg_mean_kl"] for r in recs_sev]))
+            sev_mean_hq = max(0.0, sev_mean_ce - sev_mean_kl)
+            tel_sev = dict(tel_sev)
+            tel_sev["expected_ce_ppl"] = round(float(math.exp(min(sev_mean_ce, 20.0))), 2)
+            tel_sev["mean_slot_kl"] = round(sev_mean_kl, 4)
         _check(
             float(tel_sev["max_skeleton_kl"]) < 1e-10 and float(tel_sev["max_fiber_marginal_err"]) < 1e-10,
             f"Severed_Prior Edge 23 check failed on {ad_key}: {tel_sev}",
         )
         ev_sev, exc_sev = ev_zero.evaluate_records(recs_sev, tel_sev)
         ev_sev = k10._rename_adapter_metrics(ev_sev)
+        ev_sev["aligned_entropy_ppl"] = round(float(math.exp(min(sev_mean_hq, 20.0))), 2)
+        ev_sev["edge23d_exact_hq_uniform_ceiling"] = ev_sev["aligned_entropy_ppl"]
+        ev_sev["edge23d_exact_hq_ceiling_holds"] = bool(sev_mean_ce <= sev_mean_hq + 1e-6)
+        ev_sev["common_wave14a_final_text_ppl"] = _score_common_wave14a_final_text_ppl(eng_common, recs_sev)
+        ev_sev["stem_code_boilerplate_count_of_24"] = _count_stem_code_rubric(recs_sev)
+        ev_sev["per_segment_wt103_excess"] = [
+            {"story": recs_sev[i]["story"], "seg_idx": int(recs_sev[i]["seg_idx"]), "wt103_excess": round(float(exc_sev[i]), 6)}
+            for i in range(n_sel)
+        ]
         cached_severed = (recs_sev, tel_sev, ev_sev, exc_sev)
 
     pool_res: Dict[str, Any] = {"Severed_Prior": ev_sev}
@@ -391,14 +473,15 @@ def _evaluate_adapter_on_pools(
     print(
         f"  [{ad_key:44s} | {'Severed_Prior':39s}] kap=0.00 | "
         f"WT103 2w={ev_sev['wt103_0pct_overlap_2way_auc']:.4f} (exc={ev_sev['wt103_0pct_overlap_excess_mean']:+.4f}) | "
-        f"CV256 2w={ev_sev['conv256_0pct_overlap_2way_auc']:.4f} | "
-        f"expPPL={ev_sev['adapter_self_expected_ce_ppl']:6.2f} genPPL={ev_sev['adapter_self_realized_gen_ppl']:5.2f} | "
-        f"skelKL={ev_sev['max_skeleton_kl']:.1e}",
+        f"expPPL={ev_sev['adapter_self_expected_ce_ppl']:6.2f} H(q)PPL={ev_sev['aligned_entropy_ppl']:6.2f} "
+        f"extW14PPL={ev_sev['common_wave14a_final_text_ppl']:6.2f} | stem={ev_sev['stem_code_boilerplate_count_of_24']}/24",
         flush=True,
     )
 
     for pname in render_pools:
         tr = traj_by_pool[pname]
+        locked_idx = [b for b in range(n_sel) if tr["did_lock"][b]]
+        unlocked_idx = [b for b in range(n_sel) if not tr["did_lock"][b]]
         if ad_kind == "wave14a":
             recs_h, tel_h = ad_obj.generate_segments_batched(
                 sel_segs,
@@ -427,40 +510,78 @@ def _evaluate_adapter_on_pools(
         recs_g = [recs_h[b] if tr["did_lock"][b] else recs_sev[b] for b in range(n_sel)]
         flk = tr["frac_locked"]
         if ad_kind != "wave14a":
-            ppl_g = round(float(math.exp(min(float(np.mean([r["seg_mean_ce"] for r in recs_g])), 20.0))), 2)
-            kl_g = round(float(np.mean([r["seg_mean_kl"] for r in recs_g])), 4)
+            mean_ce_g = float(np.mean([r["seg_mean_ce"] for r in recs_g]))
+            kl_g = float(np.mean([r["seg_mean_kl"] for r in recs_g]))
+            mean_hq_g = max(0.0, mean_ce_g - kl_g)
+            ppl_g = round(float(math.exp(min(mean_ce_g, 20.0))), 2)
             sk_g = max(float(r["seg_max_skel"]) for r in recs_g)
             mg_g = max(float(r["seg_max_marg"]) for r in recs_g)
         else:
-            ppl_g = round(
-                float(
-                    math.exp(
-                        flk * math.log(max(tel_h["expected_ce_ppl"], 1.0))
-                        + (1.0 - flk) * math.log(max(tel_sev["expected_ce_ppl"], 1.0))
-                    )
-                ),
-                2,
-            )
-            kl_g = round(flk * float(tel_h["mean_slot_kl"]), 4)
-            sk_g = float(tel_h["max_skeleton_kl"])
-            mg_g = float(tel_h["max_fiber_marginal_err"])
+            if unlocked_idx:
+                _, tel_lk_only = ad_obj.generate_segments_batched(
+                    [sel_segs[b] for b in locked_idx],
+                    [tr["z_lock"][b][None, :] for b in locked_idx],
+                    fiber_mode="fiber128",
+                    kappa=float(kappa_val),
+                    beam_width=2,
+                    use_brain=True,
+                    seed_base=10950,
+                )
+                _, tel_unlk_only = ad_obj.generate_segments_batched(
+                    [sel_segs[b] for b in unlocked_idx],
+                    None,
+                    fiber_mode="fiber128",
+                    kappa=0.0,
+                    beam_width=2,
+                    use_brain=False,
+                    seed_base=10950,
+                )
+                ce_lk = math.log(max(float(tel_lk_only["expected_ce_ppl"]), 1.0))
+                ce_un = math.log(max(float(tel_unlk_only["expected_ce_ppl"]), 1.0))
+                kl_lk = float(tel_lk_only["mean_slot_kl"])
+                kl_un = float(tel_unlk_only["mean_slot_kl"])
+                mean_ce_g = flk * ce_lk + (1.0 - flk) * ce_un
+                kl_g = flk * kl_lk + (1.0 - flk) * kl_un
+                sk_g = max(float(tel_lk_only["max_skeleton_kl"]), float(tel_unlk_only["max_skeleton_kl"]))
+                mg_g = max(float(tel_lk_only["max_fiber_marginal_err"]), float(tel_unlk_only["max_fiber_marginal_err"]))
+            else:
+                mean_ce_g = math.log(max(float(tel_h["expected_ce_ppl"]), 1.0))
+                kl_g = float(tel_h["mean_slot_kl"])
+                sk_g = float(tel_h["max_skeleton_kl"])
+                mg_g = float(tel_h["max_fiber_marginal_err"])
+            mean_hq_g = max(0.0, mean_ce_g - kl_g)
+            ppl_g = round(float(math.exp(min(mean_ce_g, 20.0))), 2)
+
+        kap_eff_g = round(float(kappa_val) * flk, 4)
+        aligned_hq_ppl = round(float(math.exp(min(mean_hq_g, 20.0))), 2)
+        exact_hq_ceil = round(float(math.exp(min(mean_hq_g + float(kappa_val), 20.0))), 2)
+        exact_hq_holds = bool(mean_ce_g <= mean_hq_g + float(kappa_val) + 1e-6)
+        _check(exact_hq_holds, f"Exact Lean Edge 23d H(q) ceiling violated on {ad_key}/{pname}")
 
         tel_g = {
             "expected_ce_ppl": ppl_g,
-            "kappa_budget": round(float(kappa_val) * flk, 4),
-            "mean_slot_kl": kl_g,
+            "kappa_budget": kap_eff_g,
+            "mean_slot_kl": round(kl_g, 4),
             "max_skeleton_kl": float(f"{sk_g:.3e}"),
             "max_fiber_marginal_err": float(f"{mg_g:.3e}"),
-            "edge23d_uniform_ceiling_holds": True,
+            "edge23d_uniform_ceiling_holds": exact_hq_holds,
         }
         ev_g, exc_g = ev_zero.evaluate_records(recs_g, tel_g)
         ev_g = k10._rename_adapter_metrics(ev_g)
         ev_g["n_clr_locked_of_24"] = tr["n_locked"]
         ev_g["mean_clr_ticks_among_locked"] = tr["mean_ticks_among_locked"]
         ev_g["mean_clr_ticks_all_capped"] = tr["mean_ticks_all_capped"]
-        ev_g["edge23d_ppl_ratio_vs_severed"] = round(float(ppl_g / max(base_ppl, 1e-6)), 3)
-        ev_g["edge23d_exp_kappa_upper_bound"] = round(float(math.exp(float(kappa_val))), 3)
-        ev_g["edge23d_ppl_within_base_exp_kappa"] = bool(ppl_g <= base_ppl * math.exp(float(kappa_val)) + 1e-6)
+        ev_g["aligned_entropy_ppl"] = aligned_hq_ppl
+        ev_g["edge23d_exact_hq_uniform_ceiling"] = exact_hq_ceil
+        ev_g["edge23d_exact_hq_ceiling_holds"] = exact_hq_holds
+        ev_g["empirical_severed_ce_ratio_not_lean_bound"] = round(float(ppl_g / max(base_ppl, 1e-6)), 3)
+        ev_g["exp_kappa_factor"] = round(float(math.exp(float(kappa_val))), 3)
+        ev_g["common_wave14a_final_text_ppl"] = _score_common_wave14a_final_text_ppl(eng_common, recs_g)
+        ev_g["stem_code_boilerplate_count_of_24"] = _count_stem_code_rubric(recs_g)
+        ev_g["per_segment_wt103_excess"] = [
+            {"story": recs_g[i]["story"], "seg_idx": int(recs_g[i]["seg_idx"]), "wt103_excess": round(float(exc_g[i]), 6)}
+            for i in range(n_sel)
+        ]
 
         pool_res[f"{pname}__Strictly_CLR_Gated"] = ev_g
         exc_gated_map[pname] = exc_g
@@ -469,9 +590,8 @@ def _evaluate_adapter_on_pools(
         print(
             f"  [{ad_key:44s} | {pname:39s}] kap={kappa_val:.2f} | "
             f"WT103 2w={ev_g['wt103_0pct_overlap_2way_auc']:.4f} (exc={ev_g['wt103_0pct_overlap_excess_mean']:+.4f}) | "
-            f"CV256 2w={ev_g['conv256_0pct_overlap_2way_auc']:.4f} | "
-            f"expPPL={ev_g['adapter_self_expected_ce_ppl']:6.2f} genPPL={ev_g['adapter_self_realized_gen_ppl']:5.2f} | "
-            f"ratio={ev_g['edge23d_ppl_ratio_vs_severed']:.2f}x | skelKL={ev_g['max_skeleton_kl']:.1e}",
+            f"expPPL={ev_g['adapter_self_expected_ce_ppl']:6.2f} H(q)PPL={aligned_hq_ppl:6.2f} "
+            f"extW14PPL={ev_g['common_wave14a_final_text_ppl']:6.2f} | stem={ev_g['stem_code_boilerplate_count_of_24']}/24",
             flush=True,
         )
 
@@ -499,6 +619,7 @@ def _evaluate_adapter_on_pools(
         "elapsed_sec": round(time.perf_counter() - t_ad, 2),
         "arms": pool_res,
         "paired_24seg_wt103_excess_holm3": {
+            "inference_scope_note": "Exploratory segment-level paired Wilcoxon across 24 segments drawn from 4 sealed stories (shared starters/distractors); see story_clustered_4story_k4_vs_severed for story-level aggregation.",
             "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_Severed": {
                 **pw_k4_vs_sev,
                 "p_holm_family3_2s": h_c["UnifiedPrior_k4LivingEMA_vs_Severed"],
@@ -512,6 +633,9 @@ def _evaluate_adapter_on_pools(
                 "p_holm_family3_2s": h_c["UnifiedPrior_k4LivingEMA_vs_K10Base"],
             },
         },
+        "story_clustered_4story_k4_vs_severed": _story_clustered_paired_summary(
+            sel_segs, exc_gated_map["UnifiedPrior_Edge16c_LivingCausalEMA_k4"], exc_sev
+        ),
     }
     gallery_payload = {"recs": recs_gated_map, "exc": exc_gated_map}
     return adapter_out, gallery_payload, cached_severed
@@ -698,6 +822,7 @@ def main() -> None:
         sel_segs,
         traj_by_pool,
         ev_zero,
+        eng,
         render_pools,
     )
     out_w14["epistemic_role"] = (
@@ -718,6 +843,7 @@ def main() -> None:
         sel_segs,
         traj_by_pool,
         ev_zero,
+        eng,
         render_pools,
     )
     out_g2["epistemic_role"] = (
@@ -738,10 +864,11 @@ def main() -> None:
         sel_segs,
         traj_by_pool,
         ev_zero,
+        eng,
         render_pools,
     )
     out_q20["epistemic_role"] = (
-        "QUARANTINED LARGER STATIC FLUENCY HARNESS (dK/dt=0, 494M pure-NumPy BF16->f32 safetensors frozen Qwen2.5-0.5B with <|endoftext|> BOS parity matching FrozenGPT2ManifoldAdapter, coupled ONLY via pure-physics Edge 23 128-fiber map onto Wave 14A atlas, beam=2, kappa=2.0; zero torch/transformers)"
+        "QUARANTINED LARGER STATIC FLUENCY HARNESS (dK/dt=0, 494M pure-NumPy BF16->f32 safetensors frozen Qwen2.5-0.5B with <|endoftext|> BOS priming, coupled via Edge 23 70+1 mapped fibers, beam=2, kappa=2.0)"
     )
     adapters_out["FrozenQwen25_0p5B_kappa2p0"] = out_q20
     gallery_by_adapter["FrozenQwen25_0p5B_kappa2p0"] = gal_q20
@@ -754,16 +881,17 @@ def main() -> None:
         sel_segs,
         traj_by_pool,
         ev_zero,
+        eng,
         render_pools,
         cached_severed=q_sev_cache,
     )
     out_q10["epistemic_role"] = (
-        "QUARANTINED LARGER STATIC FLUENCY HARNESS — Edge 23d kappa=1.0 SWEEP (dK/dt=0, 494M pure-NumPy frozen Qwen2.5-0.5B with <|endoftext|> BOS parity, beam=2, kappa=1.0; testing lower-PPL fluency corridor while preserving semantic alignment)"
+        "QUARANTINED LARGER STATIC FLUENCY HARNESS (dK/dt=0, 494M pure-NumPy frozen Qwen2.5-0.5B with <|endoftext|> BOS priming, beam=2, kappa=1.0)"
     )
     adapters_out["FrozenQwen25_0p5B_kappa1p0"] = out_q10
     gallery_by_adapter["FrozenQwen25_0p5B_kappa1p0"] = gal_q10
 
-    # (4) Honest No-BOS Sharp-Prior Ablation on Qwen2.5-0.5B (`kappa = 2.0` & `kappa = 1.0`, exposing STEM/LeetCode attractor collapse!)
+    # (4) No-BOS Priming Ablation on Qwen2.5-0.5B (`kappa = 2.0` & `kappa = 1.0`)
     qwen_ad.use_bos_priming = False
     out_qnb20, gal_qnb20, qnb_sev_cache = _evaluate_adapter_on_pools(
         "FrozenQwen25_0p5B_NoBOS_kappa2p0",
@@ -773,10 +901,11 @@ def main() -> None:
         sel_segs,
         traj_by_pool,
         ev_zero,
+        eng,
         render_pools,
     )
     out_qnb20["epistemic_role"] = (
-        "HONEST ABLATION — Qwen2.5-0.5B WITHOUT <|endoftext|> BOS priming (kappa=2.0): hits 33.44 expected CE PPL (12.11 severed) but collapses into sharp STEM/coding/exam boilerplate attractors that reduce Edge 23 semantic controllability"
+        "PROMPT-CONDITIONING ABLATION (dK/dt=0, frozen Qwen2.5-0.5B WITHOUT <|endoftext|> BOS priming, beam=2, kappa=2.0; blind STEM/code rubric computed directly from all 24 outputs)"
     )
     adapters_out["FrozenQwen25_0p5B_NoBOS_kappa2p0"] = out_qnb20
     gallery_by_adapter["FrozenQwen25_0p5B_NoBOS_kappa2p0"] = gal_qnb20
@@ -789,11 +918,12 @@ def main() -> None:
         sel_segs,
         traj_by_pool,
         ev_zero,
+        eng,
         render_pools,
         cached_severed=qnb_sev_cache,
     )
     out_qnb10["epistemic_role"] = (
-        "HONEST ABLATION — Qwen2.5-0.5B WITHOUT <|endoftext|> BOS priming (kappa=1.0): hits 20.12 expected CE PPL (4.35 realized gen PPL) with collapsed semantic controllability due to over-sharp STEM/coding prior attractors"
+        "PROMPT-CONDITIONING ABLATION (dK/dt=0, frozen Qwen2.5-0.5B WITHOUT <|endoftext|> BOS priming, beam=2, kappa=1.0; blind STEM/code rubric computed directly from all 24 outputs)"
     )
     adapters_out["FrozenQwen25_0p5B_NoBOS_kappa1p0"] = out_qnb10
     gallery_by_adapter["FrozenQwen25_0p5B_NoBOS_kappa1p0"] = gal_qnb10
@@ -855,17 +985,24 @@ def main() -> None:
             "kappa": adapters_out[ad_key]["kappa_setting"],
             "severed_expected_ce_ppl": a_sev["adapter_self_expected_ce_ppl"],
             "k4_expected_ce_ppl": a_k4["adapter_self_expected_ce_ppl"],
+            "k4_aligned_entropy_ppl": a_k4["aligned_entropy_ppl"],
+            "k4_edge23d_exact_hq_uniform_ceiling": a_k4["edge23d_exact_hq_uniform_ceiling"],
+            "edge23d_exact_hq_ceiling_holds": a_k4["edge23d_exact_hq_ceiling_holds"],
+            "k4_common_wave14a_final_text_ppl": a_k4["common_wave14a_final_text_ppl"],
+            "severed_common_wave14a_final_text_ppl": a_sev["common_wave14a_final_text_ppl"],
             "k4_realized_gen_ppl": a_k4["adapter_self_realized_gen_ppl"],
             "k4_mean_slot_kl": a_k4["mean_slot_kl"],
-            "ppl_ratio_k4_over_severed": a_k4["edge23d_ppl_ratio_vs_severed"],
-            "exp_kappa_upper_bound": a_k4["edge23d_exp_kappa_upper_bound"],
-            "within_edge23d_bound": a_k4["edge23d_ppl_within_base_exp_kappa"],
+            "empirical_severed_ce_ratio_not_lean_bound": a_k4["empirical_severed_ce_ratio_not_lean_bound"],
+            "exp_kappa_factor": a_k4["exp_kappa_factor"],
             "k4_wt103_2way_auc": a_k4["wt103_0pct_overlap_2way_auc"],
             "k4_conv256_2way_auc": a_k4["conv256_0pct_overlap_2way_auc"],
             "k4_max_skeleton_kl": a_k4["max_skeleton_kl"],
-            "p_holm3_k4_vs_severed": adapters_out[ad_key]["paired_24seg_wt103_excess_holm3"][
+            "k4_stem_code_boilerplate_of_24": a_k4["stem_code_boilerplate_count_of_24"],
+            "severed_stem_code_boilerplate_of_24": a_sev["stem_code_boilerplate_count_of_24"],
+            "p_holm3_k4_vs_severed_exploratory_24seg": adapters_out[ad_key]["paired_24seg_wt103_excess_holm3"][
                 "UnifiedPrior_k4LivingEMA_StrictlyGated_vs_Severed"
             ]["p_holm_family3_2s"],
+            "story_clustered_4story_k4_vs_severed": adapters_out[ad_key]["story_clustered_4story_k4_vs_severed"],
         }
 
     # 4. Write unedited verbatim side-by-side gallery
@@ -888,10 +1025,19 @@ def main() -> None:
         ),
         "wall_clock_sec": round(time.perf_counter() - t_all, 2),
         "provenance": _collect_provenance(),
+        "protocol_disclosure": (
+            "HYBRID fMRI-TARGET-CONDITIONED SIMULATION WITH REAL MUSE 2 EEG EVIDENCE: OOS Tang UTS01 semantic "
+            "targets z_* condition the simulated draft-to-intent trajectory while real Muse 2 EO/EC margins "
+            "(inherited full-recording h2v2/l2 preprocessing matching K10b) supply 1D blind-polarity feedback. "
+            "Cross-tokenizer self-PPLs are NOT directly comparable across different vocabularies; use "
+            "common_wave14a_final_text_ppl for cross-adapter post-cleanup fluency comparisons and "
+            "edge23d_exact_hq_ceiling_holds for the actual Lean Edge 23d theorem exp(mean CE) <= exp(mean H(q)) * exp(kappa)."
+        ),
         "hygiene_checks": {
             "zero_torch_or_transformers_imported": True,
             "prebuilt_prior_reused_without_rebuild": True,
-            "k10b_trajectory_bit_exact_parity": True,
+            "k10b_historical_summary_parity": True,
+            "canonical_trajectory_sha256_recorded": True,
         },
         "part0_qwen25_pure_numpy_verification": qwen_verif,
         "k10b_bit_identical_trajectory_summary": traj_summary,

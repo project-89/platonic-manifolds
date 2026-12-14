@@ -684,9 +684,9 @@
 
     <div>
       <div class="kv"><span>4-Modality Prior</span><code id="telPrior">103 KB · k=0</code></div>
-      <div class="kv"><span>Living CLR K / Lock</span><code id="telClr">0.40 / 2.10</code></div>
+      <div class="kv"><span>Living CLR K / Lock</span><code id="telClr">0.50 / 2.25</code></div>
       <div class="kv"><span>Coupling Gain κ</span><code id="telKappa">0.00</code></div>
-      <div class="kv"><span>Involuntary p (kill ≤ 0.55)</span><code id="telInv">PENDING</code></div>
+      <div class="kv"><span>Probe Agreement (kill ≤ 0.55)</span><code id="telInv">PENDING</code></div>
       <div class="kv"><span>Multi-Session Sittings</span><code id="telMulti">0</code></div>
       <div class="kv"><span>Pooled Prior p_bal (95% CI)</span><code id="telCI">—</code></div>
     </div>
@@ -880,8 +880,11 @@
     isStreaming = conn.status === "STREAMING";
     const isConnecting = conn.status === "CONNECTING";
 
+    const stabLeft = (s.prior && s.prior.stabilizing_ticks_left) || 0;
     $("topStatus").textContent = isStreaming
-      ? (src === "white_noise" ? "White Noise" : (src === "replay_muse" ? "Demo" : `${Math.round(conn.actual_fs)} Hz`))
+      ? (s.write && s.write.active && stabLeft > 0
+          ? `Stabilizing (${stabLeft})`
+          : (src === "white_noise" ? "White Noise" : (src === "replay_muse" ? "Demo" : `${Math.round(conn.actual_fs)} Hz`)))
       : isConnecting ? "Scanning…" : "Idle";
 
     // Update sensor contact dots (top bar + centered Connect orbs)
@@ -931,7 +934,7 @@
       $("connCaption").textContent = label;
       $("connSub").textContent = src === "replay_muse"
         ? "Replaying your recorded 4-channel Muse 2 waves · Ready to calibrate or write."
-        : (cleanCount >= 3 ? "Signal steady · Ready for 80-second story alignment or direct writing." : "Adjust headband gently until all four dots illuminate.");
+        : (cleanCount === 4 ? "All 4 sensors steady · Ready for 80-second story alignment or direct writing." : "Adjust headband gently until all four dots illuminate.");
     } else if (isConnecting) {
       $("connCaption").textContent = "Listening for Muse 2…";
       $("connSub").textContent = conn.message || "Turn headband on nearby (flashing white LEDs).";
@@ -983,7 +986,7 @@
       $("btnCalToggle").textContent = "Stop";
       $("btnCalToWrite").classList.add("hidden");
     } else if (isStory) {
-      const hasStory = (stStats.n_sittings || 0) > 0;
+      const hasStory = Boolean(s.prior && s.prior.story_aligned) && (stStats.n_sittings || 0) > 0;
       $("cueWord").textContent = hasStory ? "Manifold Aligned" : "Story-Beat Alignment";
       $("cueSub").textContent = hasStory
         ? stStats.status_text
@@ -1057,7 +1060,10 @@
     $("telClr").textContent = `${w.clr_K.toFixed(2)} / ${w.clr_K_lock.toFixed(2)} (w=${w.word_pos}, t=${w.clause_tick})`;
     $("telKappa").textContent = w.clr_kappa_eff.toFixed(3);
     const inv = w.involuntary_probe;
-    $("telInv").textContent = inv.causal_p != null ? `${inv.causal_p.toFixed(3)} · ${inv.kill_status}` : inv.kill_status;
+    const invAcc = inv.agreement_acc ?? inv.causal_p;
+    $("telInv").textContent = invAcc != null
+      ? `${invAcc.toFixed(3)} · ${inv.kill_status}${inv.is_replay_diagnostic ? " (demo)" : ""}`
+      : inv.kill_status;
     $("telMulti").textContent = `${s.multisession.n_sittings} (${s.multisession.n_total_windows} win)`;
     const ci = s.multisession.pooled_prior_k4_p_bal_ci95;
     $("telCI").textContent = ci ? `${s.multisession.pooled_prior_k4_p_bal.toFixed(3)} [${ci[0].toFixed(2)}, ${ci[1].toFixed(2)}]` : "—";

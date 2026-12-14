@@ -539,7 +539,9 @@ class FrozenQwen25ManifoldAdapter:
         h_final = self._rms_norm(x, self.norm_w)
         return (h_final @ self.lm_head_weight.T).astype(np.float64)
 
-    def compute_text_ppl(self, text: str, *, prepend_bos: bool = False) -> Dict[str, float]:
+    def compute_text_ppl(
+        self, text: str, *, prepend_bos: bool = False, skip_first_bos_target: bool = False
+    ) -> Dict[str, float]:
         """Compute exact unconditional next-token NLL and PPL on clean English prose."""
         ids = self.encode_text(text)
         if prepend_bos:
@@ -550,6 +552,9 @@ class FrozenQwen25ManifoldAdapter:
         lmax = np.max(logits, axis=1, keepdims=True)
         lse = lmax[:, 0] + np.log(np.sum(np.exp(logits - lmax), axis=1))
         nlls = lse - logits[np.arange(len(targets)), targets]
+        if prepend_bos and skip_first_bos_target and len(nlls) > 1:
+            nlls = nlls[1:]
+            targets = targets[1:]
         mean_nll = float(np.mean(nlls))
         return {
             "n_predicted_tokens": int(len(targets)),
@@ -608,7 +613,9 @@ class FrozenQwen25ManifoldAdapter:
             ),
         ]
         ppl_no_bos = [self.compute_text_ppl(t, prepend_bos=False) for t in texts]
-        ppl_with_bos = [self.compute_text_ppl(t, prepend_bos=True) for t in texts]
+        ppl_with_bos = [
+            self.compute_text_ppl(t, prepend_bos=True, skip_first_bos_target=True) for t in texts
+        ]
         mean_nll_nb = float(np.mean([x["mean_nll"] for x in ppl_no_bos]))
         mean_nll_wb = float(np.mean([x["mean_nll"] for x in ppl_with_bos]))
         base_ppl_nb = float(math.exp(mean_nll_nb))
@@ -683,8 +690,10 @@ class FrozenQwen25ManifoldAdapter:
         win_max_skel = 0.0
         win_kl: List[float] = []
         win_ce: List[float] = []
+        win_hq: List[float] = []
         seg_win_ce: List[List[float]] = [[] for _ in range(B)]
         seg_win_kl: List[List[float]] = [[] for _ in range(B)]
+        seg_win_hq: List[List[float]] = [[] for _ in range(B)]
         seg_win_skel: List[float] = [0.0 for _ in range(B)]
         seg_win_marg: List[float] = [0.0 for _ in range(B)]
 
@@ -882,12 +891,15 @@ class FrozenQwen25ManifoldAdapter:
                 nll_sums[b] += best_bm["nll_sum"]
                 n_tok_cnt[b] += best_bm["n_tok"]
                 for m_e, sk_e, kl_e, ce_e in best_bm["path_tel"]:
+                    hq_e = max(0.0, ce_e - kl_e)
                     win_max_marg = max(win_max_marg, m_e)
                     win_max_skel = max(win_max_skel, sk_e)
                     win_kl.append(kl_e)
                     win_ce.append(ce_e)
+                    win_hq.append(hq_e)
                     seg_win_ce[b].append(ce_e)
                     seg_win_kl[b].append(kl_e)
+                    seg_win_hq[b].append(hq_e)
                     seg_win_skel[b] = max(seg_win_skel[b], sk_e)
                     seg_win_marg[b] = max(seg_win_marg[b], m_e)
 
@@ -896,6 +908,7 @@ class FrozenQwen25ManifoldAdapter:
             txt = self.decode_ids(out_ids_all[b]).strip()
             txt = re.sub(r"\s+", " ", txt)
             gen_nll_b = round(float(nll_sums[b] / max(int(n_tok_cnt[b]), 1)), 4)
+            n_sl = len(seg_win_ce[b])
             records.append(
                 {
                     "story": seg_meta[b]["story"],
@@ -904,21 +917,39 @@ class FrozenQwen25ManifoldAdapter:
                     "hyp_text": txt,
                     "w14a_gen_nll": gen_nll_b,
                     "adapter_self_gen_nll": gen_nll_b,
-                    "seg_mean_ce": float(np.mean(seg_win_ce[b])) if seg_win_ce[b] else 0.0,
-                    "seg_mean_kl": float(np.mean(seg_win_kl[b])) if seg_win_kl[b] else 0.0,
+                    "seg_n_slots": int(n_sl),
+                    "seg_sum_ce": float(np.sum(seg_win_ce[b])) if n_sl else 0.0,
+                    "seg_sum_hq": float(np.sum(seg_win_hq[b])) if n_sl else 0.0,
+                    "seg_sum_kl": float(np.sum(seg_win_kl[b])) if n_sl else 0.0,
+                    "seg_mean_ce": float(np.mean(seg_win_ce[b])) if n_sl else 0.0,
+                    "seg_mean_hq": float(np.mean(seg_win_hq[b])) if n_sl else 0.0,
+                    "seg_mean_kl": float(np.mean(seg_win_kl[b])) if n_sl else 0.0,
                     "seg_max_skel": float(seg_win_skel[b]),
                     "seg_max_marg": float(seg_win_marg[b]),
                 }
             )
         mean_ce = float(np.mean(win_ce)) if win_ce else 0.0
+        mean_hq = float(np.mean(win_hq)) if win_hq else 0.0
+        mean_kl = float(np.mean(win_kl)) if win_kl else 0.0
+        kap_eff = float(kappa) if use_brain else 0.0
+        exp_ce_ppl = float(math.exp(min(mean_ce, 20.0)))
+        aligned_hq_ppl = float(math.exp(min(mean_hq, 20.0)))
+        exact_unif_ceil = float(math.exp(min(mean_hq + kap_eff, 20.0)))
         tel = {
-            "expected_ce_ppl": round(float(math.exp(min(mean_ce, 20.0))), 2),
-            "kappa_budget": float(kappa) if use_brain else 0.0,
-            "mean_slot_kl": round(float(np.mean(win_kl)) if win_kl else 0.0, 4),
+            "expected_ce_ppl": round(exp_ce_ppl, 2),
+            "aligned_entropy_ppl": round(aligned_hq_ppl, 2),
+            "edge23d_exact_hq_uniform_ceiling": round(exact_unif_ceil, 2),
+            "edge23d_exact_hq_ceiling_holds": bool(
+                (mean_ce <= mean_hq + kap_eff + 1e-6)
+                and ((max(win_kl) if win_kl else 0.0) <= kap_eff + 1e-6)
+            ),
+            "kappa_budget": kap_eff,
+            "mean_slot_kl": round(mean_kl, 4),
+            "n_winning_slots": int(len(win_ce)),
             "max_skeleton_kl": float(f"{win_max_skel:.3e}"),
             "max_fiber_marginal_err": float(f"{win_max_marg:.3e}"),
             "edge23d_uniform_ceiling_holds": bool(
-                (max(win_kl) if win_kl else 0.0) <= (float(kappa) if use_brain else 0.0) + 1e-6
+                (max(win_kl) if win_kl else 0.0) <= kap_eff + 1e-6
             ),
         }
         return records, tel
