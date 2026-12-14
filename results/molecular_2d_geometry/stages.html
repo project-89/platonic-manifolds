@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2D-02 · Molecular geometry by stage</title>
+<style>
+:root{color-scheme:light dark;--fg:var(--foreground,CanvasText);--sub:var(--muted-foreground,light-dark(#546276,#bcc2ce));--tone:light-dark(#087b70,#50d7c6);--axis:var(--border,light-dark(#d3dbe5,#465062));--base:light-dark(#5559b2,#a9afff)}
+body{margin:0;font:14px/1.4 var(--font-sans,system-ui,sans-serif);color:var(--fg);font-variant-numeric:tabular-nums}
+main{max-width:780px;margin:auto}
+small,footer,.legend,.top{color:var(--sub);font-size:12px}
+header,nav,.legend{display:flex;gap:6px 12px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+h2{font-size:17px;font-weight:620;letter-spacing:-.3px;margin:0}
+nav{margin:14px 0;justify-content:flex-start}
+select,button{background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--axis);border-radius:6px}
+option{color:CanvasText;background:Canvas}
+button[aria-pressed=true]{color:var(--tone);border-color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent)}
+.row,.top{display:grid;align-items:center;gap:10px;grid-template-columns:128px 1fr 58px 72px 58px}
+.row{height:34px;font-size:13px}
+.top{padding-bottom:6px;border-bottom:1px solid var(--axis)}
+.row>span:not(:first-child),.top>span:not(:first-child){text-align:right}
+.bar{height:12px;background:color-mix(in srgb,var(--axis) 35%,transparent);border-radius:3px;position:relative}
+.fill{display:block;background:var(--tone);height:100%;border-radius:3px}
+.mark{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--base)}
+#rows .row:first-child .fill{background:var(--base)}
+#rows .row:last-child{font-weight:640}
+.legend{margin-top:10px;border-top:1px solid var(--axis);padding-top:9px;justify-content:flex-start}
+footer{margin-top:6px}
+@media(max-width:510px){.row,.top{grid-template-columns:83px 1fr 41px 40px 38px;gap:5px;font-size:11px}
+.top,small,footer,.legend{font-size:11px}nav{gap:4px}select,button{font-size:11px;padding:5px}h2{font-size:15px}}
+</style>
+<main>
+<header><h2>Which step changes the vote?</h2><small>2D molecules · Exploratory</small></header>
+<small>1,011 molecules · 27 classes · 768 structures per training graph · 128 dimensions</small>
+<nav aria-label="Comparison settings">
+<select id="input" aria-label="Molecular representation"></select>
+<button data-n="128">128 labels</button><button data-n="768">768 labels</button></nav>
+<div class="top"><span>Step</span><span></span><span>Recall</span><span>Δ pp</span><span>Kept</span></div>
+<div id="rows" aria-live="polite"></div>
+<div class="legend">The vertical line marks direct recall. Δ is the change from the previous step in percentage points.</div>
+<footer>Recall weights each class equally. Kept shows the share of the original ten neighbors that still vote. The same queries appear at every step. All 90 fits reached the iteration cap.</footer>
+</main>
+<script>
+const data={"E7c mixture":{"128":[[12.5647701,100.0],[10.5738476,57.3030003],[11.0568046,56.7622816],[11.3320807,57.1513353],[11.1506491,56.0402242],[12.4973958,58.3151995],[12.4122304,58.4965381]],"768":[[24.7349661,100.0],[19.9313585,40.9825256],[19.1310478,45.275305],[20.3692237,46.132542],[19.629937,47.7250247],[23.7507427,54.9884603],[23.5027385,54.5268711]]},"ECFP4":{"128":[[10.1732623,100.0],[8.55479,44.2367293],[10.0172207,51.4309265],[10.7018274,52.0375865],[10.3741314,51.5001649],[11.1933956,54.0817672],[11.0662396,53.8509726]],"768":[[23.416503,100.0],[17.1490713,30.7616222],[17.3665622,41.909001],[19.5036155,43.419057],[18.8607805,45.4995054],[22.8471001,53.1025387],[22.0529378,52.713485]]},"MACCS":{"128":[[9.9910857,100.0],[7.8299104,66.6963403],[9.5650849,61.1177052],[9.8938687,60.6000659],[9.1427441,60.6693043],[10.2210008,60.1384768],[10.1321953,60.4319156]],"768":[[18.9216588,100.0],[13.6156642,56.8447082],[14.3372178,48.6679855],[15.1322478,49.2317837],[14.5997957,52.0474777],[17.6301716,57.3260798],[17.2768582,57.1150676]]},"Atom pairs":{"128":[[11.9251512,100.0],[10.8208508,59.2218925],[12.1177918,60.6099571],[12.1044123,61.005605],[12.5087622,59.2581602],[12.855849,59.8252555],[13.2295051,60.0857237]],"768":[[21.4641289,100.0],[18.1644526,44.0092318],[19.0474034,47.6920541],[19.2717242,48.2690406],[19.4498423,49.7856907],[21.0832503,55.2687108],[21.1627964,54.8005275]]},"Bond heat":{"128":[[4.5944023,100.0],[3.8367186,77.9788988],[3.9458875,83.8575668],[4.0673364,83.316848],[4.1181214,83.7059017],[4.1038919,73.7817343],[4.2390778,76.8941642]],"768":[[5.483098,100.0],[4.688257,66.9963732],[4.1843232,75.7171118],[4.7151695,75.4665348],[4.3435122,72.410155],[5.0090551,76.9502143],[4.7356441,76.5941312]]},"Equal mixture":{"128":[[11.159289,100.0],[8.3517746,61.8991098],[10.0463373,61.556215],[10.8145284,61.6452357],[9.6893419,61.3979558],[11.3227306,61.3452028],[11.0775234,61.7375536]],"768":[[23.3512124,100.0],[14.9518768,42.2321134],[16.7576357,47.0095615],[17.8775152,47.7481042],[16.7344795,48.8625124],[20.7935592,55.5522585],[20.8576382,55.126937]]}};
+const labels=['Direct 2D','Dense profile','Top 25','Degree scaled','Projection','Settled','Live CLR']
+const input=document.getElementById('input')
+for(const key of Object.keys(data))input.add(new Option(key,key))
+let n='128'
+function draw(){
+ const vals=data[input.value][n], scale=n==='128'?14:26
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n))
+ document.getElementById('rows').innerHTML=vals.map(([score,kept],i)=>{
+ const delta=i?score-vals[i-1][0]:0
+ const change=i?(delta>0?'+':'')+delta.toFixed(2):'—'
+ return '<div class="row"><span>'+labels[i]+'</span><div class="bar">'+
+ '<i class="fill" style="width:'+100*score/scale+'%"></i>'+
+ '<i class="mark" style="left:'+100*vals[0][0]/scale+'%"></i></div>'+
+ '<span>'+score.toFixed(2)+'%</span><span>'+change+'</span><span>'+kept.toFixed(0)+'%</span></div>'
+ }).join('')
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{n=b.dataset.n;draw()})
+input.onchange=draw
+draw()
+</script></html>

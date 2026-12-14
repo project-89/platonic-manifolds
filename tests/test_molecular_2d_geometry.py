@@ -67,3 +67,31 @@ def test_heat_trace_atom_order_and_bond_order():
     mol = chem.MolFromSmiles("CC=CO")
     np.testing.assert_allclose(rep.heat(mol), rep.heat(chem.RenumberAtoms(mol, [1, 3, 2, 0])))
     assert not np.allclose(rep.heat(mol), rep.heat(chem.MolFromSmiles("CCCO")))
+
+
+def test_locked_outcomes_and_rendered_report():
+    import json
+    from experiments.molecular_2d_geometry.analyze import summarize
+    from experiments.molecular_2d_geometry.report import RESULTS, render
+    original = json.loads((RESULTS / "summary.json").read_bytes())
+    rebuilt = summarize(RESULTS / "raw")
+    assert rebuilt["parent_prediction_mismatches"] == 0
+    assert rebuilt["fits"] == len(rep.METHODS) * rep.source.DRAWS * rep.source.FOLDS
+    for k, v in rebuilt["contrasts"].items():
+        assert v["delta"] == pytest.approx(original["contrasts"][k]["delta"], abs=1e-12)
+        np.testing.assert_allclose(v["interval"], original["contrasts"][k]["interval"], atol=1e-12)
+    assert render() + "\n" == (RESULTS / "stages.html").read_text()
+
+
+def test_spectral_certificate_on_all_archived_training_graphs():
+    import json
+    data = json.loads((rep.BASE / "spectrum.json").read_bytes())
+    for row in data["rows"]:
+        v = np.maximum(np.array(row["eigenvalues"])[::-1], 0.)
+        mass = np.cumsum(v ** 2)
+        pr = v.sum() ** 2 / mass[-1]
+        bound = min(len(v), int(np.ceil(5 * pr)))
+        crossing = int(np.searchsorted(mass, .95 * mass[-1])) + 1
+        assert crossing <= bound
+        residual = mass[-1] - mass
+        assert np.all(4 * np.arange(1, len(v) + 1) * residual <= v.sum() ** 2 + 1e-10)

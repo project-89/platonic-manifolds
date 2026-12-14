@@ -41,6 +41,10 @@ molecular geometry across unseen scaffolds*
   0.6253. Retain the unprojected similarities. [Paper 02](../papers/02_3d_molecular_resonance/README.md)
   asks a distinct question about adding 3D fields. Keep this paper strictly 2D.
 
+See the [Program 4B roadmap](MOLECULAR_2D_ROADMAP.md), including
+[the second 2D experiment](../experiments/molecular_2d_geometry/README.md)
+and the [proof cross-check](../experiments/molecular_2d_geometry/lean/README.md).
+
 ### First scaling results · PRELIMINARY / EXPLORATORY
 
 [The 2D sweep](../experiments/molecular_2d_scaling/README.md) held the

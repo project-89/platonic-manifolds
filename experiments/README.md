@@ -6,6 +6,13 @@ This directory houses the complete, standalone experiment codebase for **`projec
 
 ---
 
+## Molecular geometry
+
+[Program 4B](../docs/MOLECULAR_2D_ROADMAP.md) includes the
+[M2D-01 scaling study](molecular_2d_scaling/README.md),
+[M2D-02 representation study](molecular_2d_geometry/README.md) and
+[molecular Lean companion](molecular_2d_geometry/lean/README.md).
+
 ## Suite Index (`16` Suites)
 
 | Suite Directory | Program Stage / Paper | Core Focus | Scripts / Preregs | Canonical Findings & Audits |

@@ -20,6 +20,14 @@ preserved as a historical snapshot.
   the other 640 labels added 9.00 points. Raw similarity led on average.
   The [3D handoff](experiments/molecular_2d_scaling/R3D_HANDOFF.md)
   specifies the ten elements and the matched comparison.
+- **PRELIMINARY / EXPLORATORY** · [M2D-02](experiments/molecular_2d_geometry/README.md)
+  identified a drop when E7c direct similarities were replaced with profile
+  cosine, before projection. No consistent gain from live query CLR.
+  [The roadmap](docs/MOLECULAR_2D_ROADMAP.md) takes both radius and
+  direction into M2D-03 and keeps the six inputs as development cases.
+- **PROVEN (Lean 4)** · [Companion proofs](experiments/molecular_2d_geometry/lean/README.md)
+  establish spectral coverage bounds, fixed neighbor support under the
+  current query law, component split guarantees and readout limits.
 - **HYPOTHESIS** · The molecular follow-up needs new scaffold blocks and a
   name-controlled endpoint. The EEG follow-up needs blinded live versus replay
   trials across reseated sittings. [Paper 09](papers/09_zero_nn_closed_loop_eeg_language_diffusion/README.md)

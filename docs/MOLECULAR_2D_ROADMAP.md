@@ -1,0 +1,204 @@
+# Program 4B · 2D molecular geometry
+
+**Research roadmap · 14 December 2026 · Platonic Manifolds**
+
+## Story Emerging from the Data
+
+**PRELIMINARY / EXPLORATORY** · [M2D-01](../experiments/molecular_2d_scaling/README.md)
+found that extra dimensions helped more on larger molecular graphs. Most
+of the improvement came from access to more labels. Direct similarity
+still won on average, and a drug's spelling gave the strongest within-class
+name assignment. The paper's central question is **which information about
+a molecule survives projection and transfers to an unseen structural family?**
+
+**PROVEN (Lean 4)** · [The new molecular results](../experiments/molecular_2d_geometry/lean/README.md)
+give two reasons to inspect each stage. A direction-only readout can erase
+a distinction carried by length. The current CLR query update cannot
+restore an edge lost when the graph was built. Any gain from a new edge
+requires a separate mechanism for changing the neighborhood. Report that
+mechanism and its cost explicitly.
+
+[Paper brief](PLATONIC_FOLLOW_UPS.md) · [M2D-02 study](../experiments/molecular_2d_geometry/README.md) ·
+[Formal sources](../experiments/molecular_2d_geometry/lean/) ·
+[3D handoff](../experiments/molecular_2d_scaling/R3D_HANDOFF.md)
+
+## Experiments and decisions
+
+The first two studies use previously inspected data. M2D-03 through 07
+are **HYPOTHESIS**. These briefs identify the comparisons to lock, with
+no confirmation data opened or implied. The owner of each experiment is
+the 2D molecular track in Platonic Manifolds. The research desk coordinates
+registration. Foundation and Core own their respective source proofs.
+
+### M2D-01 · Size and width · PRELIMINARY / EXPLORATORY
+
+Complete. [Review and receipts](../experiments/molecular_2d_scaling/REVIEW_POST.md)
+cover 375 fits and 60 longer fits, five group-disjoint folds and three
+training draws. Graph size and label count must remain separate axes.
+The positive-spectrum diagnostic was added afterwards. In the widest
+768-structure corner no run met tolerance, even with the longer cap.
+Retain fixed-budget results and measure convergence separately.
+
+### M2D-02 · Representation and loss · PRELIMINARY / EXPLORATORY
+
+Complete. [Readout study](../experiments/molecular_2d_geometry/README.md)
+and [independent review](../experiments/molecular_2d_geometry/REVIEW_POST.md).
+The largest E7c drop with 128 labels preceded projection, when direct
+scores became profile cosine (−1.99 points). Settling recovered 1.35
+points relative to the initial pull. Live query adaptation gave no
+consistent advantage. All 90 fits hit their 400-step cap.
+
+[Protocol](../experiments/molecular_2d_geometry/PROTOCOL.md) locked at
+`cfb1675`. Compare the E7c mixture, ECFP4, MACCS, topological atom pairs,
+bond-weighted heat traces and an equal mixture. Fix the 768 training rows
+and 128D chart per draw. Follow direct, profile, sparsification, degree
+weighting, pull, settled reference and live query scores, plus neighbor
+retention and cutoff ties. A tie-heavy representation requires a
+tie-sensitivity check before selecting it. The scalar control and
+directional readouts should stay side by side in the next study.
+
+### M2D-03 · Which solver preserves molecular neighborhoods?
+
+**Next · HYPOTHESIS.** Carry E7c and atom pairs forward as predeclared
+development inputs. The atom-pair result changed with label coverage.
+Test sensitivity to top-25 and tenth-neighbor ties under reindexing
+before drawing a solver comparison. Preserve identical seeds across
+methods and retain every row when label coverage is sparse.
+
+On the same development splits cross both inputs with Capital p = ½ and 1, fixed and trace-matched
+Lohe, diffusion Nyström, regularized whitening, a resolvent and Burg.
+Include direct similarity. Retain per-molecule radius alongside direction
+as a diagnostic and compare angular, radial and joint readouts with
+equal selection budgets. Use identical leave-self-out references,
+extension and neighbor-vote rules. Repeat the historical similarity-weighted
+vote as a separate readout. Log numerical rank, actual gradients, stop
+reasons, wall time and memory. Test two step caps on identical initial
+states before attributing a difference to the objective.
+
+**Decision.** Freeze solver and controls on inner scaffold folds. Keep
+the raw baseline as the preferred classifier if held-out gains are
+unresolved. A larger participation ratio alone earns no performance claim.
+
+### M2D-04 · Can a training spectrum choose width without labels?
+
+For every training graph compute the smallest d retaining 95% of squared
+positive eigenvalue mass. Compare that width with half and double it,
+the original fixed grid and a cost-matched width chosen on development
+folds only. Include the leading stationary mode for the primary rule.
+Report dropping it separately. Record exact clipping, ridge, mode floor
+and truncation conventions. A disconnected graph can have several
+stationary modes. No query data enter any spectral decision.
+
+**Decision.** Before a new family is exposed, set a maximum tolerable
+loss against the development-selected width and a minimum compute saving.
+Report paired accuracy, rank, cost and convergence. Reject a predictive
+width rule that fails either gate. The [proved upper bound](../experiments/molecular_2d_geometry/lean/Width.lean)
+provides a check on spectral accounting. It cannot supply those margins.
+
+### M2D-05 · Can adaptation recover lost information?
+
+Compare immutable controls, query-only CLR, anchor-edge CLR and a distinct
+arm that can propose new neighbors from training data alone. Fork from
+the same bath before each independent evaluation. For a stream, preserve
+causality and record the query order separately. Compare fresh against
+stale insertions after any anchor move. Include fixed supercritical,
+norm-matched and shuffled updates, equal-cost quiet settling and a
+support-changing control with the same candidate budget. Log actual
+accepted steps, edges, probe calls and timing. Check common rotations and
+reflections, site permutations, equivalent atom indexings and alternate
+SMILES traversals. Separate near-ties from changes in exact geometry.
+
+**Decision.** Withhold a plasticity claim unless it survives these matched
+controls on new families. A change that depends on arbitrary ordering
+fails the 2D invariance test. The directional history field is admissible
+only in a separately defined time-dependent experiment.
+
+### M2D-06 · Scale structures, labels and anchor selection independently
+
+Plan for 5k, 10k, 50k and 100k eligible structures, conditional on source
+coverage and measured resource budgets. Fix a nested set of label budgets
+including 128 and 768. Keep query groups identical and separately vary
+the distribution of supplemental molecules. Deduplicate parent structures
+and screen all previously exposed scaffolds before confirmation. Measure
+coverage and leakage before computing any outcome. At smaller sizes,
+compare sparse graph construction with exact neighbors, dense solver
+output and readout parity. Budget the largest sizes from those runs.
+
+Compare uniform, farthest-point, k-means++ and log-determinant selection
+in the downstream chart, with equal label and compute budgets. Any chart
+requiring paired labels must charge those labels to the selection arm.
+Report coverage per class, effective rank, search recall, cost and
+structure-cluster uncertainty with refitting.
+
+**Decision.** If a gain disappears at fixed supervision or after matching
+the chemical mix, report the dependence. A graph enlarged only by
+near-duplicates cannot establish broader chemical transfer.
+
+### M2D-07 · The paper test on new families
+
+Lock a previously unseen cohort and a second independent target task.
+Preserve the [original eligibility and power plan](PLATONIC_FOLLOW_UPS.md#decisive-study--hypothesis).
+Test disjoint same-class pairs after matching lexical features and
+tokenization, with no previously seen generic scaffold or connectivity
+block. Compare out-of-fold name/class residuals, a feature-sharing random
+projection, raw 2D, each selected geometric arm and frozen controls. Refit
+the entire chart under within-class permutations. Verify exchangeability
+of the chosen units. If unavailable, limit the inference accordingly.
+Track abstentions and retain every failed assignment.
+
+**Decision.** Lock power, smallest useful paired effect, recipient family
+and multiplicity correction before accessing confirmation outcomes.
+No transfer claim beyond names without a positive adjusted held-out gain
+over spelling and class. No claim that a language score verifies biological
+function. A negative report remains publishable. Only then compare 3D
+atomic fields against the same 2D rows and readout budgets.
+
+## Findings that changed this roadmap
+
+These are transfers of methods and controls. Only the molecular receipts
+give evidence about molecules. Other branches are pinned for reproducibility.
+No experimental branch was merged into the molecular checkout.
+
+| Source · PRELIMINARY / EXPLORATORY | What survived the test | Consequence |
+|---|---|---|
+| [A2 novelty and D-optimal selection](../results/FINDINGS_LIVING_MANIFOLD_ENGINE_2026-11-29.md) | Raw novelty led projected surprise on all four molecular superclass folds. In a separate text task, selecting anchors in the downstream chart helped more than selection in the ambient chart. | M2D-02 tracks the neighborhood before and after each transformation. M2D-06 compares selection in the actual readout chart. |
+| [Cohort B](../results/FINDINGS_COHERENCE_CAPITAL_LOHE_2026-11-29.md) and [eight-solver comparison](../results/FINDINGS_SPECTRAL_LOHE_NYSTROM_DUALITY.md) | At D=192 on 597 compounds, p=1 scored 41.32% and p=½ scored 37.98%. The p=1 contrast against direct similarity was inconclusive. The text-selected exponent differed from the strongest molecular result. | M2D-03 locks both exponents. Reconcile voting and out-of-sample extension rules before comparing studies. |
+| [Nyström](../zero_nn/nystrom.py), [Burg and regularized extensions](../zero_nn/burg_resolvent.py), [spectrum](../experiments/molecular_2d_scaling/spectrum.py) | The three code paths can treat the stationary mode and nonpositive eigenvalues differently. | M2D-04 reports retained rank and leading-mode convention with each method. A solver name or diffusion time is insufficient. |
+| [50M corpus controls](../results/results_corpus_scramble_ablation_50m.json) and [CLR denoising](../results/results_mode_l2_clifford_clr_denoising.json) | Shared random features retained language retrieval signal. Applying CLR to the 256D text readout did not improve static Top-1. | M2D-05 adds within-support shuffled updates. M2D-07 distinguishes random projection of shared molecular features from shuffled correspondence. |
+| Living ZeroNN v15 · 5 of 8 tests passed | Isolated transplants and readout controls passed. The full order, matched relational donor and held-out prose gates failed. | Clone before reading. Change one state component at a time, and compare per-site measurements with pooled measurements on the identical trajectory. |
+| Active geometric reader v16 · 3 of 6 passed | Noise robustness, frame and causality safeguards passed. The joint superiority, per-site efficiency and noisy matched-order gates failed. | A signed probe bank costs 2D+3 clone steps per read. Use it only for displacement-limited observation. Direct coordinates are available here. Keep proper and improper rotations and crossed-frame tests. |
+| Core D2 · 32 worlds | Extra quiet recovered 109 of 128 familiar actions and active probes recovered 97. The active-superiority test failed. Both missed a novel order. | Measure quiet computation separately and measure false familiarity separately from correct ranking. M2D-02 matches the iteration cap only. M2D-05 needs a measured cost match. |
+
+### Reproducible cross-branch references
+
+The two Living ZeroNN receipts are on `research/living-zeronn`, at
+`b0cb065472df746459bf1c963d114af1ad53f1fa` when inspected. Their branch
+point `f0a7a51` predates the M2D-01 locks. Use the following branch-relative
+references with `git show REV:PATH` in Platonic Manifolds.
+
+- v15 lock `1e7fa11`, receipt `fa3172d:experiments/living_zeronn_perturbation/receipts/living_zeronn_confirmatory_20261214T064654Z_3057453bf8b5.json`.
+  SHA-256 `a83dea9359c9bce9544859981548736a6b61cd177cf2f778ce26866e62510bfd`.
+  The clone and perturbation interfaces are in `zero_nn/living_perturbation_sensor.py`.
+- v16 lock `f83d804`, receipt `b0cb065:experiments/active_geometric_reader_v16/receipts/active_geometric_reader_v16_confirmatory_20261214T085144Z_9d5d127eeb91.json`.
+  SHA-256 `4cb128beddb1758bd251f2c81b484993ed7ca6085804da7614445ece48633ad6`.
+  See `zero_nn/active_geometric_reader.py`. The clean directional-field
+  advantage occurred on one matched-unigram order task. A directed
+  temporal bond is different from molecular stereochemistry.
+- Core D2 is in `coherence-core` at `fe6cf40cce1350e2a32bbe45a7728be5f73e0b25`,
+  `reflection/d2/README.md` and `reflection/d2/verification.json`.
+  [Lean dependencies and limitations](../experiments/molecular_2d_geometry/lean/README.md)
+  record both Foundation pins. An inverse requiring positively illuminated
+  anchors and a nonzero tangent response applies only when those premises
+  hold. A scaling trajectory or an accuracy claim is not a kernel theorem.
+
+## Run and release policy
+
+Lock each new protocol, family of contrasts, symmetric tuning budgets,
+split hashes, executable revision and clean evaluation set before
+measurement. Use a fresh independent pre-run scientific review and post-run
+recomputation. Preserve failed runs and row-level decisions. Every
+previously inspected molecule stays in development. A parameter chosen in
+one task remains a hypothesis on another. The next paper requires new
+structural families and independent statistical units. The 3D branch
+takes its matched comparisons from the 2D results and awaits the validated
+atomic-density export described in the handoff.
