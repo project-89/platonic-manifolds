@@ -103,3 +103,29 @@ The 67 molecular regressions passed on the lock with
 `python -m pytest -q --import-mode=importlib tests/test_molecular*.py tests/test_e7c_molecules.py experiments/molecular_2d_alignment/test_alignment.py`.
 The results commit also supports default pytest collection via absolute
 test imports.
+
+## Full target follow-up
+
+**PRELIMINARY / EXPLORATORY** · Post hoc [fixed-target scorer](common_target.py)
+and [scope review](REVIEW_R2.md). Use a separate clean local copy at
+`328cca1bc10a1278558c04fd35d57e55337d189b` with the same environment.
+The original summary and lock remain unchanged. Refit only the original
+768-pair, D=256 geometry and verify the width-matched cosine, rank and
+swap outcomes before evaluating the additional targets.
+
+```sh
+git clone --quiet --local --no-hardlinks . "$tmp/full"
+git -C "$tmp/full" switch --detach 328cca1bc10a1278558c04fd35d57e55337d189b
+(cd "$tmp/full" && python -m "$study.common_target" "$tmp/rescore")
+diff -rq "$tmp/rescore" "$results/full"
+python -m "$study.common_target" --summarize "$results/full" | cmp - "$results/full.json"
+(cd "$results" && shasum -a 256 -c full.sha256 && shasum -a 256 -c replay.sha256)
+```
+
+Full-space targets retain the same mean fitted on M=768 training rows.
+For a predicted unit row p in R dimensions, PCA axes V and centered model
+row y, the lifted cosine equals p · (Vᵀy/‖y‖). Equivalently, multiply
+the original projected cosine by ‖Vᵀy‖/‖y‖ for each candidate. This
+penalizes information lost by restricting the target. The script computes
+the first expression without forming a full hidden prediction. It does
+not invert information lost by the molecular projection.

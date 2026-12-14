@@ -36,6 +36,23 @@ class TestAlignment(unittest.TestCase):
             self.assertEqual(result["swaps"], "2"*66)
         self.assertEqual(len(data.records["live/80/10/80/10/mech"]["swaps"]), 35)
 
+    def test_full_target_cosine(self):
+        # Compare scoring in the chart with lifting every prediction first.
+        rng = np.random.default_rng(15)
+        x = rng.normal(size=(52, 30))
+        y = rng.normal(size=(52, 63))
+        fit = project(y[:40], y[40:])
+        mu = y[:40].mean(0)
+        _, _, vt = np.linalg.svd(y[:40] - mu, full_matrices=False)
+        norm = np.linalg.norm(y[40:] - mu, axis=1, keepdims=True)
+        for r in (8, 16, 24):
+            a, b = frame(project(x[:40], x[40:]), r)
+            c, _ = frame(fit, r)
+            pred = b @ rotate(a, c)
+            compact = pred @ (fit[1][:, :r] / norm).T
+            lifted = (pred @ vt[:r]) @ ((y[40:] - mu) / norm).T
+            np.testing.assert_allclose(compact, lifted, atol=1e-13)
+
     def test_ties_and_swap_order(self):
         x = np.eye(3)
         ij = np.triu_indices(3, 1)
