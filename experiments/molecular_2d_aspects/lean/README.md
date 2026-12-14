@@ -45,3 +45,27 @@ in the [receipt](receipt.json) to override the default path. The
 [checker](check.py) verifies the pin, rechecks the source in Lean,
 restricts transitive axiom dependencies to `propext`, `Classical.choice`
 and `Quot.sound`, and compares the receipt including the source digest.
+
+## One direction across four subspaces
+
+**PROVEN (Lean 4)** · For any single unit vector $x$ and four subspaces
+$V_i$ with orthogonal projections in the same real inner product space,
+write $q=\tfrac14\sum_i\lVert P_{V_i}x\rVert^2$.
+[Localization.lean](Localization.lean) gives three consequences.
+
+* `meanRetention_frames` expresses $q$ as $\lVert W^\top x\rVert^2/4$
+  for the four concatenated orthonormal frames of equal width. Different
+  frames can overlap.
+* `meanRetention_deficit` gives
+  $\sum_i\lVert P_{V_i^\perp}x\rVert^2=4(1-q)$.
+* `meanRetention_each` guarantees $\lVert P_{V_i}x\rVert^2\ge 4q-3$
+  for every $i$. A mean of 0.95 therefore guarantees at least 0.80
+  in every subspace. At $q\le 0.75$ this bound adds nothing to
+  nonnegativity.
+
+The same direction must be used in all four terms. These identities
+apply to any unit vector, including the direction selected in the
+[post hoc analysis](../POSTHOC.md). They leave the SVD optimization,
+numerical measurements, significance and chemical interpretation
+outside the proof. Recheck the independent [receipt](localization.json)
+with `python3 -B experiments/molecular_2d_aspects/lean/check.py --localization`.
