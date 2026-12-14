@@ -18,5 +18,5 @@ between panels confound selection, chemistry and sample size.
 
 Report unprojected and matched effects, their count controls and
 description pairing gaps for all three sets. Save the planned reference
-draws for audit but withhold inferential claims on every panel. The
-two strict sets remain the only tests of distant-scaffold transfer.
+draws for audit but withhold inferential claims on every panel. Both strict sets are
+fingerprint-distant. Only the primary set guarantees new multi-ring scaffolds.
