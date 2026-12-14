@@ -2,7 +2,7 @@
 
 **Author:** Michael Sharpe (Project 89 / Coherence Lattice)  
 **Date:** December 13, 2026  
-**Status:** Working Draft (`v0.2.1` · R2 Cold-Audited `PASS WITH MINOR NOTES` (`0 P0 · 0 P1`) · Pre-Figure Polish — no generated figures yet; held from public portal pending owner review & figures)  
+**Status:** Preprint Draft (`v0.3.0` · R2 Cold-Audited `PASS WITH MINOR NOTES` (`0 P0 · 0 P1`) · 4 Receipt-Driven Publication Figures Embedded; held from public portal pending owner release)  
 **Repository:** `project-89/platonic-manifolds` (`experiments/zero_nn_eeg_manifold/`, `Pilots A–L2` and `K6–K10c`)  
 **Lean 4 Formal Spine:** `project-89/Foundation` (`9` Rung-0 BCI/Brain-Language modules covering **`Edges 1–27`**: **`103` named `theorem` declarations** / **`170` total public `theorem`/`lemma` declarations**, `0 sorry`, `0` custom axioms, `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` independently verified across all `170` public declarations)  
 **Audit Trail:** `40` completed independent Cold Adversarial Audit reports across `44` `.md` files preserved in `experiments/zero_nn_eeg_manifold/audits/` (excluding `3` prompt briefs and `1` self-declared incomplete early log; including R1 & R2 audits of Paper 09 by Claude Opus 5.5 [`R2: PASS WITH MINOR NOTES, 0 P0 / 0 P1`] and R1 & R2 audits of Pilot K10c + Muse Studio by Codex GPT-6.3 Astra [`R2: K10c REVISE / Studio HOLD`, with reachable `K2/M2/M4/M5/M8/M9/M10` code defects patched post-R2], also archived in [`audits/`](audits/))  
@@ -117,6 +117,9 @@ Across `20` PhysioNet EEGMMIDB humans [schalk2004bci2000; goldberger2000physione
 
 *(Honest note: `EO/EC` for `parity_split` vs. `L2` is `0.9675` vs. `0.9636`, $p_{\mathrm{Holm}} = 0.963$, not a significant gain; `even_chiral_only` scores `0.4511` [`6/20` above chance], systematically below chance rather than strictly `0.50`; and `Fists/Feet` drops from `0.5598` to `0.5108` under `parity_split`.)*
 
+![Figure 1 — Pillar I: Zero-NN Neural-to-Language Alignment Across Kunz T12 Inner Speech, Tang 3-Human fMRI, and PhysioNet 20-Human Edge 22 Scalp EEG](figures/fig1_foundation_inner_speech_fmri_eeg.png)
+*Figure 1. Receipt-driven summary of Pillar I (`Pilots I2, F4c, J1, K3, K6`): (A) Kunz T12 causal online WER and 4-way QA alongside paired tests vs. `I2` and unpublished 7B neural references; (B) Tang `ds003020` zero-label cross-human sync vs. time-shifted calibration null; (C) PhysioNet `20`-human `4ch` LOSO showing `Edge 22` proper $P_{LR} \in SO(4)$ parity-split recovering `Left/Right MI` lost by `L2` ($p_{\mathrm{Holm}} = 0.0172$ vs. `L2`, $1.0$ vs. no-gauge) alongside the `Fists/Feet` drop (`0.5598 → 0.5108`). Generated directly from pinned receipts via [`generate_figures.py`](generate_figures.py).*
+
 ---
 
 ## 3. Pillar II: Vertical-Gauge Fluent Brain-to-Voice Generation (`Pilots K6 & K7`, `Edge 23`) [`MEASURED (Audited)`]
@@ -153,6 +156,9 @@ Evaluating bit-identical `Wave 14A` pure-physics generation across all `3` Tang 
 **Verified findings and honest caveats:**
 - Within the **`34.14–54.77`** external perplexity band (`κ = 1.0–2.0`, a **19×–30×** drop from `1041.64`), `128`-fiber vertical gauge retains **`69.06%–70.51%` 3-human mean 2-way (`71.66%–73.24%` pooled)** vs. `50.38%` shifted control (`max_skeleton_kl = 2.78e-16`, `max_fiber_marg_err = 4.44e-16`). Pushing to `κ = 3.5` reaches `72.45%` mean (`76.55%` pooled) at `ext_mkn4_ppl = 100.86`.
 - **Important ablations and negative checks:** (i) The simpler **`2`-fiber ablation** (`Fiber 0` frozen skeleton + single open-class fiber: `ext_mkn4_ppl = 52.32`, `WT-103 2w = 0.7130`; `33.28` vs. `34.14` at `κ = 1.0`) matches `128`-fiber fluency and semantics (no significant advantage for 128 over 2 fibers), showing that the dominant fluency gain comes from **freezing `Fiber 0`**; (ii) deterministic syntax-glitch reduction vs. baseline is not statistically significant (`p_Holm = 1.0`, only `3/66` segments differ); (iii) lexical overlap `stem5_f1` for steered arms (`0.0477–0.0519`) lies **below** the unsteered severed floor (`0.0683`), confirming semantic gist recovery rather than verbatim transcription; and (iv) `K7`'s severed internal `expected_ce_ppl` is `196.37` (vs. `253.89` in `K9/K10c`'s greedy/different horizon).
+
+![Figure 2 — Pillar II: Edge 23 Multi-Fiber Vertical-Gauge Fluency–Fidelity Pareto Frontier (Pilot K7) and Exact Edge 23d Bound vs. Counterexample](figures/fig2_edge23_vertical_gauge_pareto.png)
+*Figure 2. Pillar II (`Pilot K7`, `N = 198` sealed segments across 3 humans): (A) 19×–30× external perplexity reduction (`1041.6 → 34.1–54.8`) under frozen `Fiber 0` (`max_skeleton_kl = 2.78e-16`), showing both `128`-fiber and `2`-fiber ablations alongside shifted-brain and severed controls; (B) Exact Lean `Edge 23d` trajectory bound $\exp(H(q_\beta))\,e^{D_{\mathrm{KL}}}$ versus the falsified naive misstatement $\mathrm{PPL}(p)\,e^{D_{\mathrm{KL}}}$ on the sharp prior $p = (0.99, 0.01)$ ($\beta = \ln 99$: `10.05 > 5.31`).*
 
 ---
 
@@ -253,6 +259,9 @@ Pairing real OOS Tang `UTS01` semantic targets (`24` unseen segments across all 
 - **`UnifiedPrior_Edge16c_LivingCausalEMA_k4` (`8s/class`):** `24/24` (`100.0%`) locked, `9.25` ticks (`-2.13` ticks vs. baseline, 95% CI `[+1.04, +3.17]`, simulator-conditional $p_{\mathrm{Holm2}} = 0.0040$), `cos@5 = 0.8203`, `cos@lock = 0.9650`.
 - *Fixed-Threshold Static Control (`k = 4`):* `9/24` (`37.5%`) locked (`12.42` capped ticks, `cos@5 = 0.5457`).
 
+![Figure 3 — Pillars III & IV: 150-Degree Drift Sync (K9), Portable 102.8 KB Prior Transfer, and Hybrid Closed-Loop Phase-Space Diffusion (K10b)](figures/fig3_drift_sync_and_closed_loop_diffusion.png)
+*Figure 3. Pillars III & IV (`Pilots K9, K10b`): (A) `20`-human `56 s` dwell + `150°` full-$SO(D)$ drift recovery showing `PureAnchorCentroid_k2` outperforming `AnchorGated CLR k2` while `k = 4` reaches `0.9616` (`64ch`) / `0.8451` (`4ch`); (B) `[HYBRID / MC SIMULATION, N=1 pools]` `102.8 KB` prior transfer and blind-polarity `CLR` latch vs. fixed-threshold static control (rank AUC `0.9584`, `26.5%` commits) and white noise (`3.17%` `r=4` / `0.0%` `r=8`); (C) `[HYBRID / MC SIMULATION]` `24`-segment unseen Tang trajectory speedup (`9/24 → 18/24 → 22/24 → 24/24`, simulator-conditional $p_{\mathrm{Holm2}} = 0.0040$).*
+
 ### 5.3 Exploratory Static Verbalizer Swap & The Sharp-Prior Attractor Wall (`Pilot K10c`) `[PRELIMINARY / EXPLORATORY · HYBRID / MC SIMULATION, N=1 pools]`
 
 *(Audited R1 & R2 by Codex GPT-6.3 Astra: verdict `REVISE` [`0 P0 · 5 P1 · 2 P2` in R2]; code fixes for exact `Edge 23d` $H(q_t)$ checks, matched common external fluency scoring, bit-exact per-segment starter indexing [`K2`], and blind boilerplate rubrics have been committed in `run_pilot_k10c_larger_verbalizer_swap.py`, while the immutable frozen receipt `results_pilot_k10c_larger_verbalizer_swap.json` reported below awaits re-execution once local Hugging Face caches are restored.)*
@@ -304,6 +313,9 @@ Preserving negative results and scope limits is mandatory for scientific integri
 5. **Finite-Sample, Chronological Dwell & Blink-Outlier Scope Limits (`K10, K10b`):** The Muse 2 cohort is `N = 1` human (`46–60` windows), leaving wide error bars against the `48 s` baseline until multi-sitting reseated Phase 4 data are collected. On contiguous un-alternated chronological blocks (`EO→EC`), ungated living EMA shows `Edge 25a` dwell degradation (`p_bal = 0.589–0.739`), and `K10 Part C` showed linear FoldCore whitening degrades broadband RMS under unrejected blink outliers (`0.710 → 0.592`), confirming blink gating must precede whitening.
 6. **Semantic Gist vs. Verbatim Dictation (`K3–K7, K10c`):** At 3T fMRI resolution (`2 s` TR), zero-NN brain-to-voice recovers semantic trajectories (`69.1%–72.5%` 3-human mean / `71.7%–76.6%` pooled 2-way across $\kappa = 1.0–3.5$) rather than verbatim words (`stem5_f1 ≤ 0.061` across all beam arms, still below the severed `0.0683` floor). Low verbatim WER (`0.4619`) currently requires intracortical microelectrode resolution (`Kunz T12`).
 
+![Figure 4 — Exploratory Verbalizer Swap (Pilot K10c, n=24) and Equal-Footing Honest Null Landscape Across Passive Scalp EEG](figures/fig4_k10c_verbalizer_swap_and_honest_nulls.png)
+*Figure 4. Exploratory verbalizer swap and equal-footing honest negatives: (A) `[EXPLORATORY · HYBRID / MC, n = 24]` `WT-103 2-way` progression across bit-identical `K10b` trajectories — only 100% Zero-NN `Wave 14A` clears Holm-3 against its severed control (`0.6504`, $p_{\mathrm{Holm3}} = 0.0060$), while frozen `GPT-2` and `Qwen2.5-0.5B` show null steering ($p_{\mathrm{Holm3}} = 0.48–0.65$) and `Qwen2.5` emits Python boilerplate even under BOS (`BOS vs. no-BOS` $p_{\mathrm{Holm4}} = 1.0$); (B) Equal-footing summary of passive scalp-EEG semantic nulls (`Broderick 128ch`, `Muse 2` single-word & 5-sentence, `K7` shifted fMRI, `K10` shuffled, and `Muse Studio` post-R2 Gaussian calibration LOO).*
+
 ---
 
 ## 7. Next Experimental Gates (Phase 4 Live Human Protocol) [`HYPOTHESIS`]
@@ -320,7 +332,7 @@ Three concrete falsifiable experimental gates remain before preparing a peer-rev
 Running `python3 papers/09_zero_nn_closed_loop_eeg_language_diffusion/reproduce.py` executes in `< 0.1 s` on CPU with zero external downloads and verifies:
 1. **Live algebraic self-checks (`Edges 22–27`):** Exact proper bilateral swap $P_{LR} \in SO(4)$ ($\det = +1$, preserving $E_L, E_R, \chi$ and flipping odd currents) vs. improper single-pair swap $R_{12}$ ($\det = -1$); `Edge 23a–23d` frozen skeleton conservation (`< 1e-15`), Pythagorean KL (`< 1e-14`), exact Lean `Edge 23d` $H(q_t)$ bound, and the `p = (0.99, 0.01)` counterexample refuting the naive $\mathrm{PPL}(p)$ misstatement; `Edge 24c` reafferent-cut stability; `Edge 25a/25b` dwell decay & isotropic frame conditioning; `Edge 26` spherical $S^3$ U-statistic unbiasedness; and `Edge 27a/27b` polarity bias annihilation & precision fusion dominance.
 2. **Exact 64-character SHA-256 & byte size (`105,300` bytes)**, `zero_muse2_data_baked_in = True`, and `V4` orthonormality (`1.33e-15`) of `experiments/zero_nn_eeg_manifold/prebuilt_manifolds/unified_zero_nn_brain_prior_v1.npz`.
-3. **Exact 64-character SHA-256 digests AND headline metric assertions across all `15` pinned JSON receipts** (`I2, F4c, J1, K3, H2 v3, H2b, L1, L2, K6, K7, K8, K9, K10, K10b, K10c`), matching [`paper.json`](paper.json).
+3. **Exact 64-character SHA-256 digests AND headline metric assertions across all `15` pinned JSON receipts** (`I2, F4c, J1, K3, H2 v3, H2b, L1, L2, K6, K7, K8, K9, K10, K10b, K10c`), matching [`paper.json`](paper.json), plus presence of all `4` receipt-driven publication figures generated by [`generate_figures.py`](generate_figures.py) (`python3 papers/09_zero_nn_closed_loop_eeg_language_diffusion/generate_figures.py`).
 
 ---
 

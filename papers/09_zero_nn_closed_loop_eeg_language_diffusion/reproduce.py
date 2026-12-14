@@ -356,15 +356,32 @@ def verify_pinned_receipts() -> Dict[str, str]:
     return digests
 
 
+def verify_figures() -> Dict[str, int]:
+    figs = [
+        "fig1_foundation_inner_speech_fmri_eeg.png",
+        "fig2_edge23_vertical_gauge_pareto.png",
+        "fig3_drift_sync_and_closed_loop_diffusion.png",
+        "fig4_k10c_verbalizer_swap_and_honest_nulls.png",
+    ]
+    sizes: Dict[str, int] = {}
+    for fn in figs:
+        fp = PAPER_DIR / "figures" / fn
+        _check(fp.is_file() and fp.stat().st_size > 50_000, f"Missing or empty figure: {fp}")
+        sizes[fn] = fp.stat().st_size
+    return sizes
+
+
 def main() -> None:
     t0 = time.perf_counter()
     lean_checks = verify_live_lean_edges_22_to_27()
     prior_info = verify_prebuilt_prior()
     digests = verify_pinned_receipts()
+    fig_sizes = verify_figures()
     dt = time.perf_counter() - t0
     print(f"Paper 09 CPU verification PASS ({dt:.3f} s)")
     print("Live Lean Edges 22-27 algebraic self-checks:", json.dumps(lean_checks, indent=2))
     print("Prebuilt 4-modality zero-NN brain prior:", json.dumps(prior_info, indent=2))
+    print(f"Verified {len(fig_sizes)}/4 publication figures in figures/: {list(fig_sizes.keys())}")
     print(f"Verified {len(digests)}/{len(digests)} pinned JSON receipts (exact 64-char SHA-256):")
     for fn, h in digests.items():
         print(f"  {h}  {fn}")
