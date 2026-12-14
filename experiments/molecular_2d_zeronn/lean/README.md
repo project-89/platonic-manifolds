@@ -28,3 +28,19 @@ From the Platonic Manifolds root run
 `python3 -B experiments/molecular_2d_zeronn/lean/check.py`. The
 [checker](check.py) uses the M2D-02 kernel and axiom checks and accepts
 `--foundation` for a prebuilt checkout at the [receipt](receipt.json) pin.
+
+## Decomposition of the similarity score
+
+**PROVEN (Lean 4)** · [Projection.lean](Projection.lean) and the
+[second receipt](projection.json) concern the [post hoc diagnostic](../RESIDUAL.md).
+Represent centered Gram matrices as vectors with the Frobenius inner product.
+
+- `similarity_partition` assumes orthogonality between each class component
+  and the other view's class residual, and a unit overlap direction. It
+  splits the original inner product into the class term, the product
+  of projections onto that direction and the remaining inner product.
+- `overlap_residual_zero` says that a text residual lying entirely on
+  that line contributes zero once this projection is removed.
+
+These statements concern real inner products. The scientific adequacy of
+the token control and conformance of the numerical code are empirical questions.

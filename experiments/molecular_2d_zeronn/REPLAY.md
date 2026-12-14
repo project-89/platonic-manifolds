@@ -101,3 +101,22 @@ same-class decisions for the 1B 768D spectral view also matched the
 at `256/direct/1b_768`. The independent [post-run audit](REVIEW_POST.md)
 recomputed the main aggregates. Its scope ends before the post hoc
 diagnostic below.
+
+## Post hoc decomposition
+
+Use the same variables, keep the working directory on the results
+commit and leave the cloned checkout clean. The diagnostic recomputes
+molecular queries only, then checks its class term and total against
+the original raw scores for every fold, draw, task and matched codebook.
+
+```sh
+git -C "$tmp/pm" switch --detach 6be4e8f7e97e297f27c73f93f21be0c29ece32c5
+(
+  cd "$tmp/pm" || exit 1
+  shasum -a 256 -c "$here/inputs.sha256"
+  (cd "$results" && shasum -a 256 -c receipts.sha256)
+  python -m "$experiment.residual" "$tmp/residual.json" --workers 4
+)
+cmp "$results/residual.json" "$tmp/residual.json"
+(cd "$results" && shasum -a 256 -c replay.sha256 && shasum -a 256 -c residual.sha256)
+```
