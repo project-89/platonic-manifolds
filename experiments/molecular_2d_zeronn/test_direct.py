@@ -25,6 +25,20 @@ class TestDirect(unittest.TestCase):
         self.assertAlmostEqual(stats["same_class"], np.mean(vals))
         self.assertAlmostEqual(association(x, x, cls)["cka"], 1.)
 
+    def test_partition_control(self):
+        from .residual import blocks, decompose
+        rng = np.random.default_rng(57)
+        labels = np.array([0, 0, 0, 1, 1, 2])
+        x, l = [centered_gram(rng.normal(size=(6, 7))) for _ in range(2)]
+        c = blocks(x, labels)
+        np.testing.assert_allclose(blocks(c, labels), c, atol=1e-14)
+        self.assertAlmostEqual(np.vdot(x - c, c), 0.)
+        for y in (l, x):
+            d = decompose(x, y, l, labels)
+            self.assertAlmostEqual(d["cka"], d["same_class"] + d["shared"] + d["residual"])
+            self.assertAlmostEqual(d["same_class"], np.vdot(c, y))
+        self.assertAlmostEqual(decompose(x, l, l, labels)["residual"], 0.)
+
     def test_shuffles_and_text_filter(self):
         cls = np.array([0, 1, 0, 1, 0, 0, 2])
         np.testing.assert_array_equal(cls[permute(cls, 2, True)], cls)

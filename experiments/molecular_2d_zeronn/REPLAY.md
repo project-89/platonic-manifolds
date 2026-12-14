@@ -39,3 +39,65 @@ and [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) apply
 to chemical data and mechanism derivatives. [M2D-L1](../molecular_2d_alignment/REPLAY.md)
 documents the frozen GPT-2 token IDs, mechanism masking, parent-record
 join, eligibility and phrase aggregation.
+
+## Direct experiment from frozen rows
+
+Use the same environment variables and shell variables as above. The
+clone can start directly from this lock without the count archive.
+The working directory stays at the results commit. The post hoc
+query-group sensitivity calculation is included in that commit.
+
+```sh
+git -C "$tmp/pm" switch --detach 41f9711cfb45d2c912d52a28e18911a0b8543d56
+(
+  cd "$tmp/pm" || exit 1
+  shasum -a 256 -c "$here/inputs.sha256"
+  python -m unittest "$experiment.test_direct"
+  python -O -m unittest "$experiment.test_direct"
+  python -m "$experiment.study" "$tmp/direct" --workers 4
+)
+diff -rq "$results/raw" "$tmp/direct"
+(cd "$results" && shasum -a 256 -c receipts.sha256)
+python -m "$experiment.analyze" "$results/raw" | cmp - "$results/summary.json"
+python -m "$experiment.contrast" "$results/summary.json" | cmp - "$results/contrast.json"
+python -m "$experiment.sensitivity" "$results/raw" | cmp - "$results/sensitivity.json"
+```
+
+**Interpretation.** The full trial keys are task/target/control.
+`spec768` and `capital512` are the historical 1B views. `u2` and
+`w2` are 1,024D PMI factors at lag two, `u1` and `w1` are 2,048D
+at lag one. `prefix768` and `prefix1024` are from the partial 9.2B
+archive. For `tokens0`…`tokens4` use independent random codebooks.
+`noise` randomizes the molecule, `shuffle` refits across the entire
+training sample and `within` refits inside class. Aggregate by averaging
+the five seeds for each randomized control. No fitted charts or pair
+identities are pooled between folds.
+
+`ahead` and `tied` are the counts ahead of and tied with the matching
+item. The matching item is in the tied count. Retain cosine at seven
+decimals but calculate all outcomes before rounding. Swaps use 2 for
+a correct assignment, 0 for a swapped one and 1 for a tie. Use upper
+triangle order with the protocol filters. `cka` is measured in the
+original unaligned coordinates, `same_class` is its exact conditional
+permutation mean. Both are per held-out fold and include same-group rows.
+
+`sensitivity.json` reports post hoc Top-10 conditional bands. Average
+paired differences within molecule across draws and control seeds. Resample
+469 groups 4,000 times with seed 20261214 and divide each replicate by
+its resampled query count. Report 2.5th and 97.5th percentiles. These
+exclude refitting uncertainty and correction for multiple comparisons.
+Changing language targets can also change their inherent difficulty.
+
+## Verification record
+
+**PRELIMINARY / EXPLORATORY** · Two independent processes ran the
+entire molecular sweep from the same clean scoring lock and the same
+frozen vocabulary slice. All 17 raw files, the summary and the
+control contrasts matched byte for byte. See [timings](../../results/molecular_2d_zeronn/logs/)
+and [replay checksums](../../results/molecular_2d_zeronn/replay.sha256).
+The large atlas preparation ran once. All 15 sets of ranks, ties and
+same-class decisions for the 1B 768D spectral view also matched the
+[previous direct arm](../../results/molecular_2d_alignment/full/)
+at `256/direct/1b_768`. The independent [post-run audit](REVIEW_POST.md)
+recomputed the main aggregates. Its scope ends before the post hoc
+diagnostic below.
