@@ -1,0 +1,5 @@
+**Story Emerging from the Data · PRELIMINARY / EXPLORATORY**
+
+**Independent post-run check PASS.** Across the same 45 molecules, same-topic text agreement exceeded crossed agreement by 0.0756. Weighted counts produced a larger gap of 0.1084. Unprojected live molecular geometry aligned more with structure than function in both sources, but this ordering reversed for NCIt after matching. Four fitted directions showed no consistent topic advantage. Switching from off-topic to on-topic axes changed structural agreement by +0.0006 and −0.0241 in opposite source directions, and functional agreement by −0.0354 and +0.0363.
+
+Independent Gram calculations and a QR/SVD refit reproduced the direct scores, rank-four transfers, subspace overlaps, all 199 joint training shuffles and reference quantiles within \(1.6\times10^{-13}\). Overlap exceeded the shuffled 95th percentile for all six subspace pairs, including crossed topics. This supports shared covariance without establishing topic-specific axes. The 15-pair primary comparison remains descriptive.

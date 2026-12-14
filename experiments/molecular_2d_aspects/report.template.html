@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2D molecules and two kinds of language</title>
+<style>
+/* standalone */
+:root{color-scheme:light dark;--foreground:light-dark(#182a34,#f0f4fa);--muted-foreground:light-dark(#55626e,#b0bac6);--border:light-dark(#d9dfe4,#424954);--ring:light-dark(#146264,#81d9e3);--secondary:light-dark(#eef5f6,#203d40);--chart-2:light-dark(#009885,#3edac7);--chart-3:light-dark(#de9341,#fdb224);--font-sans:system-ui,sans-serif}
+html{padding:2vw;max-width:820px;margin:auto}
+/* inline */
+body{margin:0;font:14px/1.45 var(--font-sans);color:var(--foreground);font-variant-numeric:tabular-nums}
+h3{font-size:16px;font-weight:630;margin:0 0 2px;letter-spacing:-.02em}
+small,p,footer{font-size:12px;color:var(--muted-foreground);margin:3px 0 8px}
+aside,nav{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+aside{justify-content:space-between;margin-bottom:6px}
+button,select{font:inherit;font-size:12px;background:transparent;color:var(--foreground);border:1px solid var(--border);border-radius:6px;padding:5px 8px;cursor:pointer}
+option{background:var(--background);color:var(--foreground)}
+button{min-width:34px}
+button[aria-pressed=true]{background:var(--secondary);border-color:var(--ring);font-weight:650}
+nav{gap:5px;margin:9px 0}
+section{border-top:1px solid var(--border);margin-top:13px;padding-top:12px}
+label{font-size:12px}
+.chart{display:grid;grid-template-columns:90px auto 50px;gap:6px 10px;font-size:13px;align-items:center}
+.track{height:12px;background:color-mix(in srgb,var(--foreground) 5%,transparent);border-radius:3px}
+.bar{display:block;height:100%;border-radius:3px}
+.s{background:var(--chart-2)}
+.f{background:var(--chart-3)}
+.num{text-align:right}
+#cross{margin-top:10px;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 0;text-align:right}
+th{color:var(--muted-foreground);font-size:12px;font-weight:500}
+th:first-child,td:first-child{text-align:left}
+td{border-top:1px solid var(--border)}
+td:last-child{font-weight:650}
+i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:2px}
+footer{margin-top:9px}
+@media(max-width:460px){table{font-size:12px}th{font-size:11px}.chart{grid-template-columns:76px auto 42px;gap:6px}nav{gap:4px}}
+</style></head><body>
+<aside><small>PRELIMINARY / EXPLORATORY · 45 held-out molecules</small>
+<select id="method" aria-label="Comparison"><option value="atlas">Live 2D × ZeroNN</option><option value="counts">Live 2D × weighted counts</option><option value="fixed">Fixed edges × ZeroNN</option><option value="fp">ECFP4 bits × ZeroNN</option></select></aside>
+<h3>Which descriptions track 2D molecular similarity?</h3>
+<p>Neighborhood agreement (CKA) on a 0 to 0.20 scale. Higher values mean more similar patterns across molecule pairs.</p>
+<div class="chart" id="bars" aria-live="polite"></div>
+<div id="cross"></div>
+<section>
+<h3>Does choosing directions by topic help?</h3>
+<p>Change in agreement when the fitted directions match the target topic. Positive values favor the match. Each arrow goes from the source used for fitting to the source used for evaluation.</p>
+<nav aria-label="Number of directions"><small style="margin:0 3px 0 0">Directions</small></nav>
+<table><thead><tr><th>Target</th><th>ChEBI → NCI</th><th>NCI → ChEBI</th><th>Mean</th></tr></thead><tbody id="rows" aria-live="polite"></tbody></table>
+<footer id="note"></footer>
+</section>
+<script>
+const data=__DATA__, $=x=>document.getElementById(x);
+let rank=4;
+const mark=i=>'<i class="'+(i?'f':'s')+'"></i>'+['Structure','Function'][i];
+const signed=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(4);
+const mean=([a,b])=>(a+b)/2;
+const fmt=x=>x.toFixed(3);
+function draw(){
+ const d=data[$('method').value];
+ $('bars').innerHTML=d.bars.map((r,i)=>'<span>'+mark(i)+'</span><div class="track"><span class="bar '+(i?'f':'s')+'" style="width:'+mean(r)*500+'%"></span></div><b class="num">'+fmt(mean(r))+'</b>').join('');
+ const v=d.bars;
+ $('cross').innerHTML='Each bar averages ChEBI ('+fmt(v[0][0])+' and '+fmt(v[1][0])+') and NCI Thesaurus ('+fmt(v[0][1])+' and '+fmt(v[1][1])+').<p>Between the two text sources, same-topic agreement averages <b>'+fmt(mean(d.text))+'</b> versus <b>'+fmt(mean(d.text.slice(2)))+'</b> across topics.</p>';
+ $('rows').innerHTML=d.gains[rank].map((a,i)=>'<tr><td>'+mark(i)+'</td>'+a.map(x=>'<td>'+signed(x)+'</td>').join('')+'</tr>').join('');
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===rank));
+ $('note').textContent=(rank===4?'Four directions were selected before scoring.':'Exploratory rank. Four was the primary comparison.')+' All fits use 138 earlier molecules. Transfer always uses ZeroNN targets.'+($('method').value==='counts'?' Counts replace ZeroNN at fitting only in this table.':'')+' Only 15 matched pairs were available.';
+}
+[1,2,4,8,16,32].forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{rank=k;draw()};document.querySelector('nav').append(b)});
+$('method').onchange=draw;draw();
+</script></body></html>

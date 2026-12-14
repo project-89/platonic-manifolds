@@ -102,8 +102,22 @@ gave higher cosine for the same compound than for a matched neighbor
 (0.519 versus 0.477). Their CKA was 0.085. The [joint agreement bound](../experiments/molecular_2d_multiview/lean/README.md)
 limits the mean CKA of any one molecular profile with these two text
 profiles to 0.737. The primary set was too small for statistical claims.
-This limits the proposed test on these encodings. Separate variation
-in subject matter from variation in wording in the next design.
+This limits the proposed test on these encodings.
+
+**PRELIMINARY / EXPLORATORY** · [M2D-L3C](../experiments/molecular_2d_aspects/README.md)
+held molecule identity constant while changing the subject of the text.
+On 45 held-out molecules, same-topic agreement exceeded crossed agreement
+by .076, compared with .108 for weighted counts. The graph aligned
+more with structural descriptions. Four fitted directions failed the
+test of topic preference across sources. The strongest shared direction
+tracked heteroatom count and was almost parallel to the first molecular
+principal component. This motivates composition matching in M2D-L3D.
+Keep the 15-pair limitation and the fixed-edge control in the paper.
+
+**PROVEN (Lean 4)** · The [subspace results](../experiments/molecular_2d_aspects/lean/README.md)
+explain the meaning of projection overlap, including its independence
+from rotations within each fitted space. They establish no biological
+prediction or language-model steering.
 
 ### Decisive study · HYPOTHESIS
 

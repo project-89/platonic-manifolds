@@ -4,6 +4,21 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L3C](../experiments/molecular_2d_aspects/README.md)
+separated structural and functional statements for the same molecules.
+The live graph agreed more with structure (.170) than function (.075)
+across 45 unseen identities. Matching reversed that ordering for NCIt.
+Selecting four topic-specific directions on 138 prior compounds gave
+inconsistent gains across sources. One direction was strongly represented
+in all four spaces and tracked heteroatom count. Weighted counts produced
+even stronger shared projection. [Inspect transfer by rank](../results/molecular_2d_aspects/aspects.html).
+
+**PROVEN (Lean 4)** · [Overlap and four-way retention](../experiments/molecular_2d_aspects/lean/README.md)
+are invariant to the choice of orthonormal bases in fixed subspaces.
+A mean squared retention q for one unit direction puts a lower bound of
+4q − 3 on every one of the four retentions. These results concern the
+score and leave its empirical interpretation open.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-L3B](../experiments/molecular_2d_multiview/README.md)
 compared 2D structure, systematic names, ChEBI, NCI Thesaurus and
 computed properties for 310 distinct compounds across three panels.
@@ -224,13 +239,26 @@ scaffolds out of future confirmation. Hold the corpus-specific claim.
 [Replay](../experiments/molecular_2d_multiview/REPLAY.md). Both claims
 remain on hold. The coverage set allows close neighbors in earlier studies.
 
-**M2D-L3C · HYPOTHESIS** · Compare independently authored descriptions
-that address the same aspect of a molecule. Separate structural from
-functional statements using a rule fixed before scoring. First measure
-the text-to-text ceiling on each fresh set. Compare structure to both
-views using an adequate number of new matched pairs. Require gains over
-weighted counts and direct fingerprints before attributing a benefit to
-the language or molecular representation.
+**M2D-L3C · PRELIMINARY / EXPLORATORY** · Complete for 138 fit and
+45 paired test identities, with separate structural (87) and functional
+(35) checks. [Protocol](../experiments/molecular_2d_aspects/PROTOCOL.md) ·
+[Review](../experiments/molecular_2d_aspects/REVIEW_POST.md) ·
+[Replay](../experiments/molecular_2d_aspects/REPLAY.md). Topic agreement
+beat crossed agreement but also appeared with weighted counts. Hold
+the topic-specific claim. Only 15 common matched pairs. Reserve all
+305 identities and their scaffolds against future confirmation.
+
+**M2D-L3D · HYPOTHESIS** · Test the exploratory two-direction result
+on new scaffold groups. Fix rank two before any evaluation. Acquire
+paired, separately credited statements about both aspects with enough
+length and composition overlap to form at least 16 disjoint matches
+per replication. Plan sample size from held-out uncertainty before
+acquisition. Match heteroatom count, size, aromaticity and polarity.
+Compare raw results with results after removing the first molecular
+principal component estimated on fit rows. Require a positive on-topic
+gain in both source directions for both targets across two disjoint
+panels and an advantage over weighted counts, shuffled fits, ECFP4 and
+fixed query controls. Hold the interpretation if any comparison fails.
 
 Lock independent descriptions and fresh structural groups before scoring.
 Separate the no-rotation comparison from prediction. Exclude within-group
