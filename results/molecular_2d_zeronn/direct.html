@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2D structure and ZeroNN language · M2D-L2</title><style>
+:root {color-scheme:light dark;--font-sans:system-ui,sans-serif;--foreground:light-dark(#192132,#e6edf4);--muted-foreground:light-dark(#566071,#bdd0da);--border:light-dark(#d3d9e1,#37485d);--ring:light-dark(#005f70,#86e3cf);--secondary:light-dark(#eef5f6,#213e46);--chart-1:light-dark(#265bc0,#669dfa);--chart-2:light-dark(#008576,#2fceba);--chart-4:light-dark(#8454cc,#b99bff)}
+html{max-width:820px;margin:3vw auto;padding:0 14px}
+
+body{margin:0;color:var(--foreground);font:14px/1.42 var(--font-sans);font-variant-numeric:tabular-nums} strong{font-size:16px;letter-spacing:-.025em}p{font-size:12px;color:var(--muted-foreground);margin:5px 0 10px}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}button{font:inherit;font-size:13px;padding:5px 9px;background:transparent;color:var(--muted-foreground);border:1px solid var(--border);border-radius:6px;cursor:pointer}button[aria-pressed=true]{color:var(--foreground);background:var(--secondary);border-color:var(--ring)}
+.row{display:grid;align-items:center;grid-template-columns:minmax(92px,1fr) minmax(125px,1.23fr) minmax(95px,2.4fr) 56px;gap:8px;padding:8px 0}
+.row:first-child {font-size:12px;color:var(--muted-foreground);padding-top:2px;border-bottom:1px solid var(--border)}
+.row:nth-child(6){border-top:1px solid var(--border);margin-top:5px;padding-top:12px}.row:nth-child(2){font-weight:600}
+.row>*:last-child {text-align:right} .track{position:relative;height:10px;background:color-mix(in srgb,var(--foreground) 7%,transparent);border-radius:2px}
+.track div{height:100%;background:var(--chart-1);border-radius:2px}.row:nth-child(even) .track div{background:var(--chart-2)}
+.row:nth-child(n+6) .track div{background:var(--chart-4)}.track i{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1px dashed var(--foreground)}
+#desc{border-top:1px solid var(--border);padding-top:10px}
+@media(max-width:530px){.row{font-size:12px;grid-template-columns:74px 88px auto 52px;gap:5px}button{font-size:11px;padding:5px 4px}strong{font-size:15px}}
+</style></head><body>
+<strong>How closely does 2D structure match language?</strong>
+<p>PRELIMINARY / EXPLORATORY · 1,024D language targets · 9.2B tokens · No LLM</p>
+<nav><button aria-pressed="true">Names</button><button aria-pressed="false">Within class</button><button aria-pressed="false">Mechanism</button><button aria-pressed="false">Unrotated</button></nav>
+<section aria-live="polite" id="rows"></section><p id="desc"></p>
+<script>
+const rows=[["Real 2D","9.2B ZeroNN",[0.21562809099901084,0.7351437838979652,0.6847932048663328]],["Random rows","9.2B ZeroNN",[0.05255522584899441,0.514498275452113,0.5233445576449848]],["Real 2D","Random tokens",[0.2198483349818661,0.7244349321131075,0.7145703788621011]],["Random rows","Random tokens",[0.049917573359709845,0.5271445539368108,0.5033786175293841]],["Real 2D","Shuffled pairs",[0.051895812726673256,0.5078438657722881,0.5055460623446794]],["Real 2D","Within-class shuffle",[0.12172766238048137,0.5734134692168862,0.5702465307795398]]];
+const buttons=document.querySelectorAll("button");
+function update(j){
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===j)));
+if(j===3){
+const m={"mech/prefix1024":{"cka":0.39803498216238975,"residual":0.006668923337109225,"same_class":0.2713188931183417,"shared":0.12004716570694153},"mech/tokens":{"cka":0.4516761151238761,"residual":0.00014322207653788018,"same_class":0.3021150073077689,"shared":0.14941788573956888},"name/prefix1024":{"cka":0.24682311209754187,"residual":0.02705641767083151,"same_class":0.11520959637549083,"shared":0.1045570980512196},"name/tokens":{"cka":0.33549834621314406,"residual":-0.0005350887345028567,"same_class":0.1515158068000529,"shared":0.18451762814759398}};
+let h='<div class="row"><span>Text</span><span>Geometry</span><span>Residual</span><span>Score</span></div>';
+for(const k of ['name/prefix1024','name/tokens','mech/prefix1024','mech/tokens']){
+const y=m[k].residual;
+h+='<div class="row"><span>'+(k.startsWith('name')?'Name':'Mechanism')+'</span><span>'+(k.endsWith('tokens')?'Random tokens':'9.2B ZeroNN')+'</span><div class="track"><div style="position:absolute;left:'+(10+Math.min(y,0)*3000)+'%;width:'+Math.abs(y)*3000+'%"></div><i style="left:10%"></i></div><span>'+y.toFixed(4)+'</span></div>';
+}
+document.getElementById("rows").innerHTML=h;
+document.getElementById("desc").textContent="Post hoc · Compare pairwise similarities before fitting a rotation. Subtract drug-class averages and the component explained by weighted word-piece overlap. Scores are in centered kernel alignment units. The dashed line marks zero. Other naming patterns may remain.";
+return;
+}
+const high=j?1:Math.max(.25,...rows.map(r=>r[2][0]))*1.03, chance=j ? .5 : 50/1011;
+let h='<div class="row"><span>Structure</span><span>Language / fit</span><span>'+(j?'Correct pair':'Top-10')+'</span><span>Score</span></div>';
+for(const [a,b,vals] of rows){const y=vals[j];h+='<div class="row"><span>'+a+'</span><span>'+b+'</span><div class="track"><div style="width:'+100*y/high+'%"></div><i style="left:'+100*chance/high+'%"></i></div><span>'+(100*y).toFixed(2)+'%</span></div>'}
+document.getElementById("rows").innerHTML=h;
+document.getElementById("desc").textContent=['Find the correct drug name among 202 or 203 candidates.','Match two same-class structures to the right two names.','Match two same-class structures to distinct sets of name-masked mechanism phrases.'][j]+' The dashed line marks '+(j?'50%':'4.95%')+' chance. Random tokens preserve repeated word pieces. Both shuffles refit the map after reassigning training pairs.';
+}
+buttons.forEach((b,i)=>b.onclick=()=>update(i));update(0);
+</script></body></html>

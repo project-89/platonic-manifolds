@@ -68,6 +68,15 @@ assignment with atlas vectors and 73.66% with random token vectors.
 Repeated target terms survive name masking. Require independent
 descriptions and a common retrieval target for the next comparison.
 
+[M2D-L2](../experiments/molecular_2d_zeronn/README.md) measured direct
+2D-to-ZeroNN correspondence with no language model. A 1,024D spectral
+view of 9.2B tokens gave 21.56% Top-10, falling to 5.26% for random
+molecular rows. Randomized word pieces retained 21.98% with real
+structures. With no fitted rotation, the post hoc name similarity left
+after class and weighted token overlap was 0.0271 CKA for the atlas
+and −0.0005 for random token vectors. Separate this lead from the
+earlier causal class steering result. See the [replication plan](MOLECULAR_2D_ROADMAP.md#m2d-l3--does-the-remaining-similarity-generalize--hypothesis).
+
 ### Decisive study · HYPOTHESIS
 
 **Question.** Does a 2D graph improve prediction of a frozen recipient's

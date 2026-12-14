@@ -4,6 +4,16 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L2](../experiments/molecular_2d_zeronn/README.md)
+removed LLMs entirely. A 2D query found its correct name in the first
+ten candidates 21.56% of the time on a 1,024D ZeroNN atlas built from
+9.2B tokens. Random molecular rows gave 5.26%. Random word-piece vectors
+retained 21.98% with real structures. A second comparison used no fitted
+rotation. After subtracting class-pair means and weighted token overlap,
+the atlas retained a small positive association for names in every fold.
+This [post hoc result](../experiments/molecular_2d_zeronn/RESIDUAL.md)
+needs a new cohort and stronger spelling controls.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-L1](../experiments/molecular_2d_alignment/README.md)
 held the 256D molecular geometry and 768 training pairs fixed. Widening the
 alignment from 16 to 256 raised Qwen layer 14 Top-10 from 15.13% to 31.06%.
@@ -44,7 +54,7 @@ mechanism and its cost explicitly.
 
 ## Experiments and decisions
 
-The first three studies and M2D-L1 use previously inspected data. M2D-04 through 07
+The first three studies and M2D-L1 through L2 use previously inspected data. M2D-04 through 07
 are **HYPOTHESIS**. These briefs identify the comparisons to lock, with
 no confirmation data opened or implied. The owner of each experiment is
 the 2D molecular track in Platonic Manifolds. The research desk coordinates
@@ -140,6 +150,35 @@ the same ZeroNN text frame on both legs of a composed alignment.
 [Kernel checks](../experiments/molecular_2d_alignment/lean/README.md) give
 sufficient conditions on the two errors. The frozen text and model
 measurements do not enter molecular graph construction.
+
+### M2D-L2 · What does molecular geometry share with language alone? · PRELIMINARY / EXPLORATORY
+
+Complete. [Direct study](../experiments/molecular_2d_zeronn/README.md) ·
+[Interactive controls](../results/molecular_2d_zeronn/direct.html) ·
+[Independent audit](../experiments/molecular_2d_zeronn/REVIEW_POST.md) ·
+[Lean results](../experiments/molecular_2d_zeronn/lean/README.md).
+On the same partial 9.2B corpus, widening the language view from 768D to
+1,024D raised Top-10 by 2.18 points. Widening the rotation from 64D to
+256D at 1,024D raised it by 4.78. At 768D the 1B and 9.2B corpora were
+close. The two 1B 1,024D lag-two views scored 22.88% and 23.41%.
+Do not infer a corpus scaling law from different domain mixes.
+
+### M2D-L3 · Does the remaining similarity generalize? · HYPOTHESIS
+
+Lock independent descriptions and fresh structural groups before scoring.
+Separate the no-rotation comparison from prediction. Exclude within-group
+pairs from the former and control class, drug-name stems, character
+n-grams and repeated target families. Compare a family of random token
+codes and an explicit weighted token-count baseline to the atlas.
+For prediction use a common independent target across routes. Require
+replication and an advantage over these controls before attributing
+retrieval to corpus context. Hold the claim if either fails.
+
+Keep [E7c](../experiments/zero_nn_e7_frontier/README.md) as a separate
+intervention. An extension should swap real and randomized molecular
+donors during patching, hold the prompt and map budget fixed and test
+same-class donors on molecule-specific responses. Retrieval alone
+cannot resolve that causal question.
 
 ### M2D-04 · Can a training spectrum choose width without labels?
 
