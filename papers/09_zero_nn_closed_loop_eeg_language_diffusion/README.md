@@ -4,7 +4,7 @@
 **Author:** Michael Sharpe (Project 89 / Coherence Lattice)  
 **Date:** December 13, 2026  
 **Lean 4 Formal Spine:** `project-89/Foundation` (`9` dedicated Rung-0 BCI/Brain-Language modules covering **`Edges 1–27`**: **`103` named `theorem` declarations** / **`170` total public `theorem`/`lemma` declarations**, `0 sorry`, `0` custom axioms, `#print axioms` $\subseteq$ `[propext, Classical.choice, Quot.sound]` independently verified across all `170` public declarations)  
-**Retained Experiment & Audit Archive:** [`../../experiments/zero_nn_eeg_manifold/`](../../experiments/zero_nn_eeg_manifold/) (`Pilots A–L2` + `K6–K10c`, `39` completed independent Cold Adversarial Audit reports across `43` `.md` files [excluding `3` briefs and `1` self-declared incomplete early log], including R1 & R2 audits of Paper 09 and R1 audit of Pilot K10c + Muse Studio; `102.8 KB` zero-Muse-leak prior `prebuilt_manifolds/unified_zero_nn_brain_prior_v1.npz`; and hardened Phase 4 exploratory `muse_studio/`)
+**Retained Experiment & Audit Archive:** [`../../experiments/zero_nn_eeg_manifold/`](../../experiments/zero_nn_eeg_manifold/) (`Pilots A–L2` + `K6–K10c`, `40` completed independent Cold Adversarial Audit reports across `44` `.md` files [excluding `3` briefs and `1` self-declared incomplete early log], including R1 & R2 audits of Paper 09 by Opus 5.5 and R1 & R2 audits of Pilot K10c + Muse Studio by Codex GPT-6.3 Astra; `102.8 KB` zero-Muse-leak prior `prebuilt_manifolds/unified_zero_nn_brain_prior_v1.npz`; and hardened Phase 4 exploratory `muse_studio/`)
 
 ---
 

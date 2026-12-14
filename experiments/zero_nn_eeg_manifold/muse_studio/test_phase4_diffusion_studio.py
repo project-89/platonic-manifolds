@@ -247,7 +247,7 @@ def test_4_real_muse2_word_cursor_undo_probe_and_edge23() -> None:
                 )
         words_locked = [c["text"] for c in eng.crystallized_clauses]
 
-        # M10: Lossless reversible undo test (exact slot + prefix + completed_sentences round-trip!)
+        # M10: Lossless reversible undo test (exact slot + prefix + completed_sentences + persisted JSON log!)
         eng.reset_writing()
         with eng._lock:
             eng._stabilize_remaining = 0
@@ -259,6 +259,13 @@ def test_4_real_muse2_word_cursor_undo_probe_and_edge23() -> None:
             _check(
                 eng.current_words == ["Silver"] and eng.current_slot == "NOUN_SG",
                 f"M10 REGRESSION: Undo corrupted grammar slot: words={eng.current_words}, slot={eng.current_slot}",
+            )
+            log_fp = p4.SESSIONS_DIR / f"phase4_demo_write_{eng._write_session_id}.json"
+            _check(log_fp.exists(), "Persisted write log missing")
+            saved_after_undo = json.loads(log_fp.read_text(encoding="utf-8"))
+            _check(
+                saved_after_undo["current_words"] == ["Silver"] and len(saved_after_undo["crystallized_words"]) == 1,
+                f"M10 REGRESSION: Persisted write log contradicted undo: {saved_after_undo}",
             )
             # Also verify sentence-boundary undo restores completed sentence cleanly!
             eng._commit_word_locked("water", "VERB_SG", locked_by_clr=False)
@@ -286,6 +293,14 @@ def test_4_real_muse2_word_cursor_undo_probe_and_edge23() -> None:
             inv1["n_trials"] == 1 and inv1["agreement_acc"] is not None and inv1["is_replay_diagnostic"] is True,
             f"M6 REGRESSION: Synchronized involuntary probe stats wrong: {inv1}",
         )
+        # M5 R2 regression: source transition via connect() MUST wipe replay probe trials & write state!
+        eng.connect(mode="white_noise")
+        inv_after = eng.get_snapshot()["write"]["involuntary_probe"]
+        _check(
+            inv_after["n_trials"] == 0 and inv_after["kill_status"] == "PENDING" and len(eng.crystallized_clauses) == 0,
+            f"M5 R2 REGRESSION: Replay probe trials survived connect() transition: {inv_after}",
+        )
+        eng.disconnect()
 
         # M7: Verify exact kappa_eff=0 zero-steering transparency (no hidden +0.8 boost!)
         z_a = p4._unit_vec(np.ones(16, dtype=np.float64))
@@ -428,7 +443,7 @@ def test_6_freshness_flatline_and_async_race_guards() -> None:
 
     eng = p4.Phase4DiffusionEngine()
     try:
-        # 6a. M4a: Frozen/stale buffer MUST NOT advance ticks or lock words!
+        # 6a. M4a: Frozen/stale buffer AND repeated source timestamps MUST NOT advance ticks or lock words!
         with eng._lock:
             eng.source_mode = "live_lsl"
             eng.conn_status = "STREAMING"
@@ -436,8 +451,12 @@ def test_6_freshness_flatline_and_async_race_guards() -> None:
             eng._last_tick_t = time.time() + 999.0
             eng.write_active = True
             eng._stabilize_remaining = 0
+            eng._last_ingested_src_ts = None
             eng._begin_new_word_locked(keep_trajectory=False)
-            eng._append_samples_locked(ec[512 : 512 + 1024])
+            ts_chunk = [100.0 + i / 256.0 for i in range(1024)]
+            acc1 = eng._append_samples_locked(ec[512 : 512 + 1024], timestamps=ts_chunk)
+            acc2 = eng._append_samples_locked(ec[512 : 512 + 1024], timestamps=ts_chunk)  # duplicate timestamps!
+        _check(acc1 == 1024 and acc2 == 0, f"M4 R2 REGRESSION: Repeated timestamps accepted: acc1={acc1}, acc2={acc2}")
         # First tick consumes the fresh window; next 15 ticks have 0 new samples!
         eng._step_write_diffusion_tick()
         ticks_after_first = eng.word_tick
@@ -463,7 +482,7 @@ def test_6_freshness_flatline_and_async_race_guards() -> None:
             f"M4 REGRESSION: Poor contact did not wipe word evidence: tick={eng.word_tick}, U={eng._U_sum}",
         )
 
-        # 6c. M8: Deterministic renderer-barrier pause/reset race test!
+        # 6c. M8a: Deterministic renderer-barrier pause/reset race test!
         entered = threading.Event()
         release = threading.Event()
         orig_propose = eng.renderer.propose_next_word
@@ -485,9 +504,8 @@ def test_6_freshness_flatline_and_async_race_guards() -> None:
         worker = threading.Thread(target=eng._step_write_diffusion_tick, daemon=True)
         worker.start()
         _check(entered.wait(timeout=2.0), "Renderer barrier never entered")
-        # Pause & reset while renderer is blocked mid-tick!
         eng.pause_writing()
-        eng.renderer.propose_next_word = orig_propose  # restore before reset calls propose_next_word
+        eng.renderer.propose_next_word = orig_propose
         eng.reset_writing()
         release.set()
         worker.join(timeout=2.0)
@@ -495,7 +513,37 @@ def test_6_freshness_flatline_and_async_race_guards() -> None:
             len(eng.crystallized_clauses) == 0 and len(eng.current_words) == 0,
             f"M8 REGRESSION: Stale worker committed after pause/reset: cryst={eng.crystallized_clauses}",
         )
-        print("  [PASS 6] M4 stale-buffer & flatline-TP9 rejected | M8 deterministic renderer-barrier race blocked")
+
+        # 6d. M8b R2 regression: Manual Enter (`force_next_clause`) during renderer barrier must NOT double-commit!
+        entered2 = threading.Event()
+        release2 = threading.Event()
+
+        def _blocking_propose2(*args, **kwargs):
+            entered2.set()
+            release2.wait(timeout=3.0)
+            return orig_propose(*args, **kwargs)
+
+        eng.renderer.propose_next_word = _blocking_propose2
+        with eng._lock:
+            eng.write_active = True
+            eng._stabilize_remaining = 0
+            eng.word_tick = p4.CLR_T_MIN_START
+            eng.clr_K = p4.CLR_K_LOCK_START + 0.5
+            eng._U_sum = np.array([5.0, 0.0, 0.0, 0.0], dtype=np.float64)
+            eng._append_samples_locked(ec[2560 : 2560 + 512])
+
+        worker2 = threading.Thread(target=eng._step_write_diffusion_tick, daemon=True)
+        worker2.start()
+        _check(entered2.wait(timeout=2.0), "Manual-lock renderer barrier never entered")
+        eng.renderer.propose_next_word = orig_propose
+        eng.force_next_clause()
+        release2.set()
+        worker2.join(timeout=2.0)
+        _check(
+            len(eng.crystallized_clauses) == 1,
+            f"M8 R2 REGRESSION: Manual Enter raced renderer and double-committed: {eng.crystallized_clauses}",
+        )
+        print("  [PASS 6] M4 stale/duplicate-ts & flatline-TP9 rejected | M8 pause/reset & manual-lock races blocked")
     finally:
         eng.shutdown()
 
@@ -525,16 +573,33 @@ def test_7_http_api_and_zero_cdn_html() -> None:
             _check(st["prior"]["loaded"] is True and st["studio_mode"] == "connect", f"Bad /api/state: {st}")
             fast_entry = [a for a in st["write"]["available_adapters"] if a["id"] == "fast_manifold"][0]
             _check(fast_entry["available"] is True, "fast_manifold adapter must always be available")
-            # M9: Verify HF adapter availability accurately reflects real cached weights + tokenizer
+            # M9: Verify HF adapter availability accurately reflects complete same-snapshot cache assets
             qwen_entry = [a for a in st["write"]["available_adapters"] if a["id"] == "qwen25_0p5b"][0]
             expected_qwen = (
-                p4._hf_snapshot_exists("models--gpt2", "tokenizer.json")
-                and p4._hf_snapshot_exists("models--Qwen--Qwen2.5-0.5B", "model.safetensors")
+                p4._hf_snapshot_has_all("models--gpt2", ("tokenizer.json",))
+                and p4._hf_snapshot_has_all("models--Qwen--Qwen2.5-0.5B", ("config.json", "tokenizer.json", "model.safetensors"))
             )
             _check(
                 qwen_entry["available"] == expected_qwen,
                 f"M9 REGRESSION: qwen25_0p5b availability ({qwen_entry['available']}) != real cache check ({expected_qwen})",
             )
+            # M9 R2 partial-cache fixture: snapshot with only weights (missing config.json) MUST return False!
+            with tempfile.TemporaryDirectory() as td_hf:
+                snap = Path(td_hf) / "models--Qwen--Qwen2.5-0.5B" / "snapshots" / "rev1"
+                snap.mkdir(parents=True, exist_ok=True)
+                (snap / "model.safetensors").write_bytes(b"0")
+                old_env = os.environ.get("HF_HUB_CACHE")
+                os.environ["HF_HUB_CACHE"] = td_hf
+                try:
+                    _check(
+                        p4._hf_snapshot_has_all("models--Qwen--Qwen2.5-0.5B", ("config.json", "tokenizer.json", "model.safetensors")) is False,
+                        "M9 R2 REGRESSION: Partial Qwen snapshot without config/tokenizer marked available!",
+                    )
+                finally:
+                    if old_env is None:
+                        os.environ.pop("HF_HUB_CACHE", None)
+                    else:
+                        os.environ["HF_HUB_CACHE"] = old_env
 
         def _post(ep: str, payload: dict) -> dict:
             req = urllib.request.Request(
@@ -571,14 +636,20 @@ def test_7_http_api_and_zero_cdn_html() -> None:
 
 
 def main() -> None:
-    print("=== Phase 4 Minimalist Muse Studio Verification Suite (Post-R1 Hardened) ===")
-    test_1_prior_gain_dc_and_actual_fs_60hz_notch()
-    test_2_living_ema_strict_causality()
-    test_3_full_pipeline_white_and_pink_noise_false_lock_benchmark()
-    test_4_real_muse2_word_cursor_undo_probe_and_edge23()
-    test_5_story_beat_leak_free_loo_perm_null_and_demo_isolation()
-    test_6_freshness_flatline_and_async_race_guards()
-    test_7_http_api_and_zero_cdn_html()
+    print("=== Phase 4 Minimalist Muse Studio Verification Suite (Post-R2 Hardened) ===")
+    orig_dir = p4.SESSIONS_DIR
+    with tempfile.TemporaryDirectory() as td_all:
+        p4.SESSIONS_DIR = Path(td_all)
+        try:
+            test_1_prior_gain_dc_and_actual_fs_60hz_notch()
+            test_2_living_ema_strict_causality()
+            test_3_full_pipeline_white_and_pink_noise_false_lock_benchmark()
+            test_4_real_muse2_word_cursor_undo_probe_and_edge23()
+            test_5_story_beat_leak_free_loo_perm_null_and_demo_isolation()
+            test_6_freshness_flatline_and_async_race_guards()
+            test_7_http_api_and_zero_cdn_html()
+        finally:
+            p4.SESSIONS_DIR = orig_dir
     print("=== ALL 7 PHASE 4 MUSE STUDIO TESTS PASSED ===")
 
 

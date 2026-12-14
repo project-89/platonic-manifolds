@@ -518,38 +518,41 @@ def _evaluate_adapter_on_pools(
             mg_g = max(float(r["seg_max_marg"]) for r in recs_g)
         else:
             if unlocked_idx:
-                _, tel_lk_only = ad_obj.generate_segments_batched(
-                    [sel_segs[b] for b in locked_idx],
-                    [tr["z_lock"][b][None, :] for b in locked_idx],
-                    fiber_mode="fiber128",
-                    kappa=float(kappa_val),
-                    beam_width=2,
-                    use_brain=True,
-                    seed_base=10950,
-                )
-                _, tel_unlk_only = ad_obj.generate_segments_batched(
-                    [sel_segs[b] for b in unlocked_idx],
-                    None,
-                    fiber_mode="fiber128",
-                    kappa=0.0,
-                    beam_width=2,
-                    use_brain=False,
-                    seed_base=10950,
-                )
-                ce_lk = math.log(max(float(tel_lk_only["expected_ce_ppl"]), 1.0))
-                ce_un = math.log(max(float(tel_unlk_only["expected_ce_ppl"]), 1.0))
-                kl_lk = float(tel_lk_only["mean_slot_kl"])
-                kl_un = float(tel_unlk_only["mean_slot_kl"])
-                mean_ce_g = flk * ce_lk + (1.0 - flk) * ce_un
-                kl_g = flk * kl_lk + (1.0 - flk) * kl_un
-                sk_g = max(float(tel_lk_only["max_skeleton_kl"]), float(tel_unlk_only["max_skeleton_kl"]))
-                mg_g = max(float(tel_lk_only["max_fiber_marginal_err"]), float(tel_unlk_only["max_fiber_marginal_err"]))
+                # Aggregate exact per-segment telemetry using original global index `b` (`seed_base = 10950 + b * 7`)
+                # so starter selection `(seed_base + b * 7 + 3 * s) % 8` matches `recs_g[b]` bit-identically (`K2` fix!).
+                seg_ce_l, seg_kl_l, seg_hq_l = [], [], []
+                sk_g, mg_g = 0.0, 0.0
+                for b in range(n_sel):
+                    is_lk = bool(tr["did_lock"][b])
+                    rec_b, tel_b = ad_obj.generate_segments_batched(
+                        [sel_segs[b]],
+                        [tr["z_lock"][b][None, :]] if is_lk else None,
+                        fiber_mode="fiber128",
+                        kappa=float(kappa_val) if is_lk else 0.0,
+                        beam_width=2,
+                        use_brain=is_lk,
+                        seed_base=10950 + b * 7,
+                    )
+                    _check(
+                        rec_b[0]["hyp_text"] == recs_g[b]["hyp_text"],
+                        f"K2 parity guard: single-segment starter/text mismatch on b={b} ({ad_key}/{pname})",
+                    )
+                    ce_b = math.log(max(float(tel_b["expected_ce_ppl"]), 1.0))
+                    kl_b = float(tel_b["mean_slot_kl"])
+                    seg_ce_l.append(ce_b)
+                    seg_kl_l.append(kl_b)
+                    seg_hq_l.append(max(0.0, ce_b - kl_b))
+                    sk_g = max(sk_g, float(tel_b["max_skeleton_kl"]))
+                    mg_g = max(mg_g, float(tel_b["max_fiber_marginal_err"]))
+                mean_ce_g = float(np.mean(seg_ce_l))
+                kl_g = float(np.mean(seg_kl_l))
+                mean_hq_g = float(np.mean(seg_hq_l))
             else:
                 mean_ce_g = math.log(max(float(tel_h["expected_ce_ppl"]), 1.0))
                 kl_g = float(tel_h["mean_slot_kl"])
                 sk_g = float(tel_h["max_skeleton_kl"])
                 mg_g = float(tel_h["max_fiber_marginal_err"])
-            mean_hq_g = max(0.0, mean_ce_g - kl_g)
+                mean_hq_g = max(0.0, mean_ce_g - kl_g)
             ppl_g = round(float(math.exp(min(mean_ce_g, 20.0))), 2)
 
         kap_eff_g = round(float(kappa_val) * flk, 4)

@@ -262,47 +262,25 @@ def _evaluate_story_beats_loo_and_perm_null(
             fold_x_te.append(x_te_std)
             fold_tr_global_idx.append(np.asarray(parts_idx, dtype=int))
 
-    # Fast exact Ridge-plus-Edge16c-QR fold evaluator using SVD-precomputed fold subspaces
-    # Check exactness: Ridge on `(X_tr[nz], y[nz])` depends on `nz`, which changes per permutation,
-    # so we call `_fit_edge16c_4axis_projector_pure` directly (takes ~3 ms/fold -> fast for n<=48,
-    # and uses exact fold-centered fixed-lambda Ridge surrogate inside permutations only if n_tot > 48).
-    def _run_loo_for_labels(A_mat: np.ndarray, *, fast_perm: bool = False) -> float:
+    # Exact same deployed GCV + Edge 16c projector in EVERY observed AND permuted fold (`M2` R2 fix:
+    # never substitute a fixed-lambda surrogate on pooled multi-sitting permutations!).
+    def _run_loo_for_labels(A_mat: np.ndarray) -> float:
         A_pred = np.zeros((n_tot, 4), dtype=np.float64)
         for i in range(n_tot):
             Xtr = fold_X_tr[i]
             xte = fold_x_te[i]
             Atr = A_mat[fold_tr_global_idx[i]]
-            if not fast_perm:
-                M_f, _, _ = _fit_edge16c_4axis_projector_pure(Xtr, Atr, M_prior_4)
-            else:
-                # Exact same axis-specific nonzero-row Ridge + Edge 16c prior blend + QR (fast dual solve!)
-                n_obs = len(Xtr)
-                alpha_k = 4.0 / (4.0 + float(max(1, n_obs // 4)))
-                cols = []
-                for j in range(4):
-                    yj = Atr[:, j]
-                    nz = np.where(np.abs(yj) > 1e-6)[0]
-                    if len(nz) >= 4:
-                        Xn = Xtr[nz]
-                        K_d = Xn @ Xn.T
-                        lam = 60.0
-                        w_sub = Xn.T @ np.linalg.solve(K_d + lam * np.eye(len(nz)), yj[nz])
-                        w_blend = _unit_vec((1.0 - alpha_k) * _unit_vec(w_sub) + alpha_k * M_prior_4[:, j])
-                    else:
-                        w_blend = M_prior_4[:, j].copy()
-                    cols.append(w_blend)
-                M_f = _orthonormalize_cols(np.column_stack(cols))
+            M_f, _, _ = _fit_edge16c_4axis_projector_pure(Xtr, Atr, M_prior_4)
             A_pred[i] = (xte @ M_f).reshape(4)
         return _two_way_semantic_auc(A_pred @ V4, A_mat @ V4)
 
-    obs_auc = _run_loo_for_labels(A_all, fast_perm=False)
-    # Full-pipeline permutation null: permute strictly within each sitting AND refit inside every fold!
+    obs_auc = _run_loo_for_labels(A_all)
+    # Full-pipeline permutation null: permute strictly within each sitting AND refit the EXACT GCV projector!
     rng = np.random.default_rng(seed)
     nulls = []
-    use_fast = bool(n_tot > 30)
     for _ in range(n_perms):
         A_perm_parts = [a[rng.permutation(len(a))] for a in A_sittings]
-        nulls.append(_run_loo_for_labels(np.vstack(A_perm_parts), fast_perm=use_fast))
+        nulls.append(_run_loo_for_labels(np.vstack(A_perm_parts)))
     null_arr = np.asarray(nulls, dtype=np.float64)
     p_mc = float((1 + int(np.sum(null_arr >= obs_auc - 1e-12))) / (n_perms + 1))
 
@@ -713,15 +691,24 @@ def _is_clean_single_word_token(raw_s: str, *, need_leading_space: bool) -> bool
     return True
 
 
-def _hf_snapshot_exists(repo_dir_name: str, required_file: str) -> bool:
+def _hf_snapshot_has_all(repo_dir_name: str, required_files: Sequence[str]) -> bool:
+    """Verify all required files exist together inside the SAME local HF snapshot directory (`M9` R2 fix!)."""
     try:
         hub = Path(os.environ.get("HF_HUB_CACHE", str(Path.home() / ".cache" / "huggingface" / "hub")))
         snaps = hub / repo_dir_name / "snapshots"
         if not snaps.exists():
             return False
-        return any((p / required_file).is_file() for p in snaps.iterdir() if p.is_dir())
+        return any(
+            all((p / req).is_file() for req in required_files)
+            for p in snaps.iterdir()
+            if p.is_dir()
+        )
     except OSError:
         return False
+
+
+def _hf_snapshot_exists(repo_dir_name: str, required_file: str) -> bool:
+    return _hf_snapshot_has_all(repo_dir_name, (required_file,))
 
 
 class SwappableWordCursorRenderer:
@@ -750,12 +737,14 @@ class SwappableWordCursorRenderer:
             self._slot_vecs[slot] = np.stack(vecs, axis=0)
 
     def available_adapters(self) -> List[Dict[str, Any]]:
-        has_gpt2_tok = _hf_snapshot_exists("models--gpt2", "tokenizer.json")
-        has_gpt2_wt = _hf_snapshot_exists("models--gpt2", "model.safetensors")
-        has_qwen_wt = _hf_snapshot_exists("models--Qwen--Qwen2.5-0.5B", "model.safetensors")
+        has_gpt2_tok = _hf_snapshot_has_all("models--gpt2", ("tokenizer.json",))
+        has_gpt2_full = _hf_snapshot_has_all("models--gpt2", ("tokenizer.json", "model.safetensors"))
+        has_qwen_full = _hf_snapshot_has_all(
+            "models--Qwen--Qwen2.5-0.5B", ("config.json", "tokenizer.json", "model.safetensors")
+        )
         w14_ready = (_EXP_DIR / "run_pilot_k7_fiber_gauge_fluent_brain_voice.py").exists() and has_gpt2_tok
-        gpt2_ready = (_EXP_DIR / "run_pilot_k10_phase_space_closed_loop_diffusion.py").exists() and has_gpt2_tok and has_gpt2_wt
-        qwen_ready = (_EXP_DIR / "qwen25_numpy_adapter.py").exists() and has_gpt2_tok and has_qwen_wt
+        gpt2_ready = (_EXP_DIR / "run_pilot_k10_phase_space_closed_loop_diffusion.py").exists() and has_gpt2_full
+        qwen_ready = (_EXP_DIR / "qwen25_numpy_adapter.py").exists() and has_gpt2_tok and has_qwen_full
         with self._lock:
             loaded_keys = set(self._loaded.keys())
         return [
@@ -1207,6 +1196,7 @@ class Phase4DiffusionEngine:
         self._ring: Deque[List[float]] = deque(maxlen=int(MUSE_FS * 20))
         self._ring_ts: Deque[float] = deque(maxlen=int(MUSE_FS * 20))
         self._samples_ingested: int = 0
+        self._last_ingested_src_ts: Optional[float] = None
         self._last_sample_wall_t: float = 0.0
         self._last_scored_sample_idx: int = 0
         self._replay_eo: Optional[np.ndarray] = None
@@ -1318,20 +1308,35 @@ class Phase4DiffusionEngine:
         k_lock = max(CLR_K_LOCK_CLARIFIED, CLR_K_LOCK_START - 0.10 * min(k_w, 3))
         return int(t_min), round(float(k_lock), 3)
 
-    def _append_samples_locked(self, rows: Sequence[Sequence[float]], timestamps: Optional[Sequence[float]] = None) -> None:
-        """Centralized monotonic sample ingestion helper (`M4` freshness guarantee)."""
+    def _append_samples_locked(self, rows: Sequence[Sequence[float]], timestamps: Optional[Sequence[float]] = None) -> int:
+        """
+        Centralized monotonic sample ingestion helper (`M4` R2 fix: enforces strictly increasing
+        source timestamps when provided, rejecting duplicate/replayed LSL timestamp chunks!).
+        """
         now = time.time()
         n = len(rows)
         if n == 0:
-            return
+            return 0
         fs_est = self._effective_fs_locked()
+        accepted = 0
         for idx, row in enumerate(rows):
             vals = [float(row[0]), float(row[1]), float(row[2]), float(row[3])] if len(row) >= 4 else [0.0] * 4
-            ts = float(timestamps[idx]) if (timestamps is not None and idx < len(timestamps)) else (now - (n - 1 - idx) / fs_est)
+            if timestamps is not None and idx < len(timestamps):
+                ts = float(timestamps[idx])
+                if not math.isfinite(ts):
+                    continue
+                if self._last_ingested_src_ts is not None and ts <= self._last_ingested_src_ts + 1e-9:
+                    continue  # Reject duplicate or non-monotonic source timestamp!
+                self._last_ingested_src_ts = ts
+            else:
+                ts = now - (n - 1 - idx) / fs_est
             self._ring.append(vals)
             self._ring_ts.append(ts)
-        self._samples_ingested += n
-        self._last_sample_wall_t = now
+            accepted += 1
+        if accepted > 0:
+            self._samples_ingested += accepted
+            self._last_sample_wall_t = now
+        return accepted
 
     # -------------------------------------------------------------------------
     # Hardware & Replay Connection
@@ -1383,8 +1388,24 @@ class Phase4DiffusionEngine:
             self._ring.clear()
             self._ring_ts.clear()
             self._samples_ingested = 0
+            self._last_ingested_src_ts = None
             self._last_sample_wall_t = 0.0
             self._last_scored_sample_idx = 0
+            # Strictly partition write/probe state on every source transition (`M5` R2 fix:
+            # demo/replay probe trials and commits NEVER carry over into a live_lsl session!)
+            self.completed_sentences = []
+            self.current_words = []
+            self.current_slot = "START"
+            self.crystallized_clauses = []
+            self._undo_stack = []
+            self.word_idx = 0
+            self.clause_idx = 0
+            self._inv_probe_correct = []
+            self._inv_probe_total = 0
+            self._active_probe_is_match = None
+            self._active_probe_scored = True
+            self._write_log = []
+            self._write_session_id = time.strftime("%Y%m%d_%H%M%S")
             self._reset_causal_ema_locked()
             self.conn_status = "CONNECTING"
 
@@ -1904,7 +1925,7 @@ class Phase4DiffusionEngine:
             return {"ok": True}
 
     def undo_last_word(self) -> Dict[str, Any]:
-        """Lossless reversible undo restoring exact prefix, sentences, slot, trajectory & history (`M10` fix!)."""
+        """Lossless reversible undo restoring exact prefix, sentences, slot, trajectory & persisted log (`M10` R2 fix!)."""
         with self._lock:
             self._write_gen += 1
             if self._undo_stack:
@@ -1917,11 +1938,14 @@ class Phase4DiffusionEngine:
                 self.word_idx = int(snap["word_idx"])
                 self.clause_idx = self.word_idx
                 self.crystallized_clauses = self.crystallized_clauses[: int(snap["cryst_len"])]
+                self._write_log = self._write_log[: int(snap.get("write_log_len", len(self._write_log)))]
+                self._save_write_log_locked()
             self._begin_new_word_locked(keep_trajectory=True)
             return {"ok": True}
 
     def force_next_clause(self) -> Dict[str, Any]:
         with self._lock:
+            self._write_gen += 1  # Invalidate any in-flight async renderer tick (`M8` R2 fix!)
             if self.candidate_word and not self.candidate_word.startswith("Connect"):
                 self._commit_word_locked(self.candidate_word, self._candidate_next_slot, locked_by_clr=False)
             return {"ok": True}
@@ -1955,7 +1979,8 @@ class Phase4DiffusionEngine:
         w_clean = word.strip()
         if not w_clean:
             return
-        # Push exact reversible snapshot BEFORE modifying state (`M10` fix!)
+        self._write_gen += 1  # Monotonically invalidate any concurrent renderer tick on every commit (`M8` R2 fix!)
+        # Push exact reversible snapshot BEFORE modifying state (`M10` R2 fix: includes write_log_len!)
         self._undo_stack.append({
             "completed_sentences": list(self.completed_sentences),
             "current_words": list(self.current_words),
@@ -1964,6 +1989,7 @@ class Phase4DiffusionEngine:
             "z_vel": self.z_vel.copy(),
             "word_idx": self.word_idx,
             "cryst_len": len(self.crystallized_clauses),
+            "write_log_len": max(0, len(self._write_log) - (1 if locked_by_clr else 0)),
         })
         if len(self._undo_stack) > 64:
             self._undo_stack.pop(0)
