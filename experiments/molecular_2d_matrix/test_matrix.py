@@ -57,3 +57,58 @@ class TestMatrix(unittest.TestCase):
         self.assertTrue(np.all(mu+spectrum.min()>0))
         np.testing.assert_allclose(delta, mu[:,None]*q,atol=2e-6)
         np.testing.assert_allclose(np.linalg.norm(q,axis=1),1,atol=1e-6)
+
+    def test_live_query_scope(self):
+        from experiments.molecular_2d_matrix.insertion import diagonalize, settle
+        rng = np.random.default_rng(12)
+        z = rng.standard_normal((120,160),dtype="f")
+        z /= np.linalg.norm(z,axis=1,keepdims=True)
+        anchors,e = diagonalize(z,5.)
+        self.assertEqual(anchors.shape, (120,120))
+        j = np.stack([rng.choice(120,25,replace=False) for _ in range(11)])
+        w = rng.random((11,25))*.08
+        q,f,motion = settle(anchors,j,w,e,self.ops)
+        single,sfix,_ = settle(anchors,j[:1],w[:1],e,self.ops)
+        np.testing.assert_array_equal(q[:1],single)
+        np.testing.assert_array_equal(f[:1],sfix)
+        self.assertGreater(motion,0)
+        self.assertGreater(np.linalg.norm(q-f),0)
+
+    def test_rank_and_rotation(self):
+        from experiments.molecular_2d_matrix.views import chart, rotate, score, unit
+        rng = np.random.default_rng(47)
+        for n,d in [(76,12),(32,40)]:
+            data = rng.standard_normal((n+5,d))
+            train, q, norms, rank = chart(data[:n],data[n:],32)
+            self.assertEqual(rank, min(n-1,d))
+            a = unit(train[:,:10])
+            x = unit(q[:,:10])
+            rot,_ = rotate(a,a)
+            np.testing.assert_allclose(rot,np.eye(10),atol=2e-6)
+            ahead,tied,cos = score(x,x)
+            self.assertTrue(np.all(ahead==0) and np.all(tied==1))
+            np.testing.assert_allclose(cos,1,atol=2e-6)
+            self.assertTrue(np.all(np.linalg.norm(q/norms,axis=1)<1.00001))
+
+    def test_unrotated_control(self):
+        from experiments.molecular_2d_matrix.views import geometry, unit
+        rng = np.random.default_rng(81)
+        x = unit(rng.normal(size=(64,31)))
+        a = unit(rng.normal(size=(64,11)))
+        g = geometry(x,x,(x@x.T,a@a.T))
+        self.assertAlmostEqual(g["cka"],1.)
+        self.assertAlmostEqual(g["gap"],0.)
+        self.assertAlmostEqual(g["residual"],0.)
+
+    def test_synthetic_evaluation(self):
+        from experiments.molecular_2d_matrix.study import evaluate
+        from experiments.molecular_2d_matrix.views import unit
+        rng = np.random.default_rng(21)
+        x = unit(rng.standard_normal((250,128),dtype="f"))
+        t = unit(rng.standard_normal((250,128),dtype="f"))
+        texts = dict(fake=dict(real=(x[:200],x[200:]), tokens=(t[:200],t[200:]),
+                               nuisance=(t[200:]@t[200:].T,np.ones((50,50))+x[200:]@x[200:].T)))
+        metrics, raw = evaluate("fake",(x[:200],x[200:],x[200:],1.),texts,200,128,{})
+        self.assertTrue(np.all(raw["200/128/live"][0]==0))
+        self.assertTrue(np.mean(raw["200/128/shuffle"][0])>5)
+        self.assertEqual(metrics['test'],50)
