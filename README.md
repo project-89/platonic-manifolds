@@ -2,6 +2,19 @@
 
 **Zero-neural-network spectral-nematic representation geometry, rigid Platonic alignment, and $E(3)$-invariant physical domain manifolds.**
 
+## After The Platonic Manifold
+
+Our next two studies ask which details survive a change of representation.
+The [paper briefs and Lean references](docs/PLATONIC_FOLLOW_UPS.md) lay out the
+controls and the results that would rule out each claim.
+
+- **2D molecules** · Start with the [E7c archive and CPU replay](experiments/zero_nn_e7_frontier/README.md).
+  The [same-class name probe](experiments/zero_nn_e7_frontier/NAME_ALIGNMENT_DEV.md)
+  tests a naming confound using the current Coherence Capital solver.
+- **Scalp EEG** · Start with [Paper 08](papers/08_zero_nn_neural_language_manifold/README.md)
+  and the [Paper 09 draft](papers/09_zero_nn_closed_loop_eeg_language_diffusion/README.md).
+  The next question is whether a live choice survives headset reseating and a blinded replay control.
+
 > **Core Ethos:** *No hype, all physics, math, and geometry.* Pretrained neural models trained by backpropagation converge onto a shared relational subspace (up to orthogonal rotation) because gradient descent approximates a pre-existing convex spherical equilibrium of the underlying coupling operator. Here we provide the reusable pure-math **`zero_nn`** library, plug-in physical domain encoders (starting with fail-closed world graphs and $E(3)$-invariant 3D molecular electron density), reproducible benchmarks, focused preprints, and verbatim independent Claude Opus adversarial audits.
 
 > **Program Status & Roadmap (`2026-12-02`):** See [`STATUS_AND_NEXT.md`](STATUS_AND_NEXT.md) for the complete standalone workspace status, pure geometric intelligence transfer assessment, and ordered roadmap (**`EXP-NEXT-21` `9/9` Holm-3 PASS [`20/20` wins on all `37/37` subtests, `zero_nn v0.16.0` pure-NumPy 15-step Inner Monologue + Zero-`argmax` Voluntary Mouth Gate + Direct `FoldCoreArchive v0.2.2` 4-Day Sleep Consolidation & Zero-Oracle Cross-Day Reawakening, `0.0` `I_outer` drift, `0.000e+00` Pi-A -> Pi-B $O(64)$ Vault rotation loss]** Cold Pre-Run R2 + Cold Post-Run R1 `PASS: 0 P0 / 0 P1 / 0 P2`, **`EXP-NEXT-20` `9/9` Holm-3 PASS [`20/20` wins on all `29/29` subtests, `M = 10,240` oscillators, `131,200` live `LivingMindS4Body` calls, `1,524×` live CSC sparse NPD compression]** Cold Pre-Run R2 + Cold Post-Run R2 `PASS: 0 P0 / 0 P1 / 0 P2`, **`EXP-NEXT-19` `9/9` Holm-3 PASS [`20/20` wins on all 27 subtests]** Cold Pre-Run R2 + Cold Post-Run R2 `PASS: 0 P0 / 0 P1 / 0 P2`, **`EXP-NEXT-18` `8/9` Holm-3 PASS + `1` candid honest null `H2a`** Cold Pre-Run R2 + Cold Post-Run R2 `PASS`, **`LIVING_MIND_V01_INTEGRATION_CONTRACT.md`** complete, **Paper 6 `v1.2.0`** Opus 5.5 R3 `PASS`, **`EXP-NEXT-17` `8/9` Holm-3 PASS** Fable R3 + Opus R2 `PASS`, next: `LIVING_MIND_V01_INTEGRATION_CONTRACT.md v0.1.0-rc2` + Stage S7 `d438` Sync -> Standalone Rust + Lean-Pinned `project-89/living-mind`). All `16` experiment suites (`102` scripts, `22` pre-registrations) are unified under [`experiments/`](experiments/README.md).
@@ -265,7 +278,7 @@ platonic-manifolds/
 │   ├── r3d_v1_molecular_resonance/         # Paper 2: R3D v1 / v1.1
 │   ├── r3d_v2_pharmacophore_field/         # Paper 2: R3D v2
 │   ├── r3d_v3_kabsch_bioisostere/          # Paper 2: R3D v3 + v3.2
-│   ├── zero_nn_e7_frontier/                # Papers 1, 3, 4: E7, Living Manifold, 50K Atlas, Organ 4, Fiber-Bundle LM, Wave 14
+│   ├── zero_nn_e7_frontier/                # E7c 2D molecules, Living Manifold, 50K Atlas, Organ 4, Fiber-Bundle LM, Wave 14
 │   ├── geometric_intelligence_transfer/    # Paper 5: EXP-NEXT-12, EXP-NEXT-13, EXP-NEXT-14
 │   ├── exp_next_15_multimodel_harvesting/  # Paper 6 (CONV-021 / EXP-NEXT-15): 3-Company Cross-Model Harvesting (R3 PASS)
 │   ├── stage_s3_living_mind_transplant/    # Paper 6 (Stage S3 Pilot): Exploratory Living Mind Organ Transplant (read-only d433)

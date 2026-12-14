@@ -1,5 +1,10 @@
 # Zero-NN Neural-to-Language Manifold, Brain-Field Reconstruction & 4D Chiral Gauge EEG (`Pilots A–L2`)
 
+The [EEG follow-up brief](../../docs/PLATONIC_FOLLOW_UPS.md#2-eeg-across-independent-sittings)
+connects this archive to the [Paper 09 draft](../../papers/09_zero_nn_closed_loop_eeg_language_diffusion/README.md),
+the [Phase 4 replay tests](muse_studio/test_phase4_diffusion_studio.py) and the proposed
+live experiment across independent sittings.
+
 > **Core Philosophy:** *No AI · No Neural Networks · All Physics, Math & Geometry.*  
 > Every neural decoder, cross-human alignment map, cortical brain-field reconstructor, 4D chiral gauge curvature invariant, and continuous-time brain-to-voice oscillator bridge in this suite uses **zero neural networks, zero backpropagation, zero SGD, and zero LLM prompting**. All results frame neural decoding and cross-brain alignment as discovering pre-existing natural geometry analytically on coupled-oscillator and Lie-group manifolds.
 

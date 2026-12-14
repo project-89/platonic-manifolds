@@ -8,6 +8,10 @@ centroid did even better. This leaves a specific question for the follow-up.
 Can we distinguish two different molecules in the **same** class after controlling
 for their names?
 
+Follow the [validation-only name probe](NAME_ALIGNMENT_DEV.md) and
+[molecular paper brief](../../docs/PLATONIC_FOLLOW_UPS.md#1-molecular-geometry-beyond-drug-names)
+for the current work.
+
 E7c is the original **2D** experiment. Its inputs were SMILES connectivity,
 fingerprints and two-dimensional RDKit descriptors. No 3D conformers or electron
 densities enter this track. The later [R3D v0 study](../../papers/02_3d_molecular_resonance/FINDINGS_R3D_v0.md)

@@ -1,4 +1,23 @@
-# Platonic Manifolds — Program Status, Geometric Intelligence Transfer & Roadmap (`2026-12-07`)
+# Platonic Manifolds — Program Status, Geometric Intelligence Transfer & Roadmap
+
+## Research priorities after the flagship · 14 December 2026
+
+**Story Emerging from the Data** · Both studies need to separate coarse
+category information from the detail a user or a molecule contributes.
+See the [two paper briefs](docs/PLATONIC_FOLLOW_UPS.md) for proposed endpoints,
+Lean premises, controls and stop conditions. The December 7 roadmap below is
+preserved as a historical snapshot.
+
+- **MEASURED (Audited)** · The [E7c archive](experiments/zero_nn_e7_frontier/README.md)
+  supports class steering. The drug-name and novel-scaffold comparisons remain
+  inconclusive.
+- **PRELIMINARY / EXPLORATORY** · [Within-class assignment](experiments/zero_nn_e7_frontier/NAME_ALIGNMENT_DEV.md)
+  recovered information about name morphology. Live query edges showed no
+  clear advantage over fixed edges.
+- **HYPOTHESIS** · The molecular follow-up needs new scaffold blocks and a
+  name-controlled endpoint. The EEG follow-up needs blinded live versus replay
+  trials across reseated sittings. [Paper 09](papers/09_zero_nn_closed_loop_eeg_language_diffusion/README.md)
+  remains a draft under release hold.
 
 > **Core Philosophy:** *No AI, No Neural Networks, All Physics, Math, and Geometry.* Pretrained neural models approximate pre-existing analytical geometric equilibria (the Platonic manifold and non-Abelian gauge transport operators). This repository extracts, formalizes, and executes that natural geometry directly via pure linear algebra and coherence physics.
 
