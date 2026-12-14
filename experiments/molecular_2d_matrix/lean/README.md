@@ -31,3 +31,21 @@ Platonic Manifolds root with the pinned Foundation checkout and prebuilt
 Mathlib. Use `--foundation` for a different checkout at the same pin.
 The [checker](check.py) verifies the source hash and transitive axioms
 against the [receipt](receipt.json).
+
+## What can the local sphere solve certify?
+
+**PROVEN (Lean 4)** · [Secular.lean](Secular.lean) considers a single
+row in a fixed orthonormal eigenbasis, with fixed spectrum e and field b.
+The energy is the sum of `−bᵢ zᵢ + eᵢ zᵢ² / 2`. If q and x have unit
+norm and `(eᵢ + μ) qᵢ = bᵢ` for every i, `secular_energy_gap` gives
+
+`E(x) − E(q) = Σᵢ (eᵢ + μ) (xᵢ − qᵢ)² / 2`.
+
+With every shifted eigenvalue nonnegative, `secular_energy_minimum`
+certifies that q minimizes this energy globally on the unit sphere.
+Zero shifted eigenvalues are allowed. The result assumes exact equations
+and gives no guarantee about floating-point stationarity, the joint
+manifold optimization, or performance on held-out molecules.
+
+Verify the [separate receipt](secular.json) from the repository root with
+`python3 -B experiments/molecular_2d_matrix/lean/check.py --secular`.
