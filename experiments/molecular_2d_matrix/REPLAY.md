@@ -23,6 +23,13 @@ src=$PWD
 (cd "$w" && shasum -a 256 -c receipts.sha256)
 python -m "$x.analyze" "$w" "$work/analysis"
 diff -rq "$w/analysis" "$work/analysis"
+mkdir "$work/plot"
+for stage in reference analysis more; do
+  ln -s "$src/$w/$stage" "$work/plot/$stage"
+done
+python -m "$x.report" "$work/plot"
+cmp "$w/grid.csv" "$work/plot/grid.csv"
+cmp "$w/matrix.html" "$work/plot/matrix.html"
 python -m unittest "$x.test_matrix"
 python -O -m unittest "$x.test_matrix"
 python -B "$h/lean/check.py"
@@ -53,8 +60,8 @@ feasible tested map in each task.
 
 ## Recreate the large intermediate files
 
-The workstation's frozen working set is under
-`~/.cache/platonic-manifolds/m2d_matrix.7YpUddXO`. Exact reference
+The original run directory is named `m2d_matrix.7YpUddXO` in the
+local Platonic Manifolds cache. Exact reference
 coordinates and third-party source records stay outside Git. The
 [preparation code](prepare.py) checks SHA-256 for each binary and
 the historical [ChEMBL inputs](../molecular_2d_scaling/REPLAY.md).

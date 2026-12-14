@@ -9,6 +9,9 @@ The [paper briefs and Lean references](docs/PLATONIC_FOLLOW_UPS.md) lay out the
 controls and the results that would rule out each claim.
 
 - **2D molecules** · [Program 4B roadmap](docs/MOLECULAR_2D_ROADMAP.md),
+  [100,000 structures × up to 2,048 dimensions](experiments/molecular_2d_matrix/README.md)
+  (**PRELIMINARY / EXPLORATORY**),
+  [interactive scaling matrix](results/molecular_2d_matrix/matrix.html),
   [2D structure → ZeroNN language without an LLM](experiments/molecular_2d_zeronn/README.md),
   [interactive molecule and token controls](results/molecular_2d_zeronn/direct.html),
   [structure → ZeroNN language → frozen model alignment](experiments/molecular_2d_alignment/README.md),

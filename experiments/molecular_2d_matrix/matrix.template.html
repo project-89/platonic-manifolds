@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Molecular size, width and text</title><style>
+/* standalone */
+:root{color-scheme:light dark;--foreground:light-dark(#182a34,#f0f4fa);--muted-foreground:light-dark(#55626e,#b0bac6);--border:light-dark(#d9dfe4,#424954);--ring:light-dark(#146264,#81d9e3);--secondary:light-dark(#eef5f6,#203d40);--chart-2:light-dark(#009885,#3edac7);--chart-3:light-dark(#de9341,#fdb224);--font-sans:system-ui,sans-serif}
+html{padding:2vw;max-width:830px;margin:auto}
+/* inline */
+body{margin:0;color:var(--foreground);font:14px/1.42 var(--font-sans);font-variant-numeric:tabular-nums}
+h3{font-size:16px;letter-spacing:-.02em;margin:0 0 3px}
+p{font-size:12px;color:var(--muted-foreground);margin:5px 0 10px}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}nav button,select{font:inherit;font-size:12px;padding:6px 8px;border:1px solid var(--border);background:transparent;color:var(--foreground);border-radius:6px;cursor:pointer}
+nav button[aria-pressed=true]{border-color:var(--ring);background:var(--secondary)}
+section{display:flex;gap:8px;margin:8px 0}label{font-size:12px;color:var(--muted-foreground);display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+#grid{display:grid;grid-template-columns:78px repeat(5,1fr);gap:4px;align-items:stretch;margin:12px 0 10px}
+.key{display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted-foreground);padding:4px 0}
+.n{justify-content:flex-start;color:var(--foreground)}
+.cell{font:inherit;font-size:13px;cursor:pointer;border:0;border-radius:4px;padding:10px 0;color:var(--foreground)}
+.cell[aria-pressed=true]{outline:2px solid var(--ring);outline-offset:-2px;font-weight:650}
+#detail{border-top:1px solid var(--border);padding:10px 0 0}
+#detail strong{font-weight:600;font-size:13px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:4px 0 8px}
+#stats div{font-size:12px;color:var(--muted-foreground)}
+#stats b{display:block;color:var(--foreground);font-size:15px;font-weight:550}
+@media(max-width:530px){#grid{grid-template-columns:55px repeat(5,1fr);gap:3px}nav button{padding:6px;font-size:11px}select{padding:5px 2px;font-size:11px}.cell,.key{font-size:11px}#stats{grid-template-columns:repeat(2,1fr)} h3{font-size:15px}section{gap:4px}label{font-size:11px}}
+</style></head><body>
+<h3>2D structure → ZeroNN language</h3><p>PRELIMINARY / EXPLORATORY · 1,024D language atlas · 12 solver steps · No LLM</p>
+<nav><button data-id="iupac">Systematic names</button><button data-id="prose">Descriptions</button><button data-id="drug">Drug names</button></nav>
+<section>
+<label>Measurement<select id="metric"><option value="hit">Top-10</option><option value="one">Top-1</option><option value="cka">Unrotated CKA</option><option value="residual">Residual CKA</option><option value="gap">Max cosine gap</option><option value="pr">Effective width</option></select></label>
+<label>Training pairs<select id="pairs"><option value="all">All available</option><option value="small">768 pairs</option></select></label>
+<label>Map width<select id="width"><option value="wide">Widest tested</option><option value="equal">128D</option></select></label></section>
+<div id="grid"></div><p id="note"></p>
+<div id="detail" aria-live="polite"></div>
+<script>
+const data=__NUMBERS__;
+let task='iupac',chosen='n100000d512';
+const by=k=>document.getElementById(k),buttons=document.querySelectorAll('nav button'),metric=by('metric'),pairs=by('pairs'),width=by('width');
+const fmt=n=>n.toLocaleString('en-US'),pct=x=>(100*x).toFixed(2)+'%',dims=[128,256,512,1024,2048],sizes=[1280,5000,10000,50000,100000];
+function draw(){
+ const key=metric.value,paired=key==='hit'||key==='one', idx=key==='hit'?0:1, mode=pairs.value+width.value;
+ const val=o=>paired?o[mode].live[idx]:o[key];
+ const show=y=>paired?(y*100).toFixed(1)+'%':key==='pr'?fmt(Math.round(y)):y.toFixed(3);
+ const arr=Object.values(data).map(row=>val(row[task])), max=Math.max(...arr),min=Math.min(...arr);
+ pairs.disabled=width.disabled=!paired;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===task)));
+ const grid=by('grid');
+ grid.innerHTML='<span class="key n">Molecules</span>'+dims.map(x=>'<span class="key">'+fmt(x)+'D</span>').join('');
+ for(const n of sizes){
+  grid.insertAdjacentHTML('beforeend','<span class="key n">'+fmt(n)+'</span>');
+  for(const d of dims){
+   const id='n'+n+'d'+d, o=data[id][task], y=val(o), b=document.createElement('button');
+   b.className='cell';b.textContent=show(y);
+   b.setAttribute('aria-pressed',String(chosen===id));
+   b.title=fmt(n)+' molecules · '+fmt(d)+'D'+(paired?' · '+fmt(o[mode].m)+' pairs · '+o[mode].r+'D map':'');
+   b.setAttribute('aria-label',b.title+' · '+show(y));
+   const intensity=5+40*(y-min)/(max-min||1);
+   b.style.background='color-mix(in srgb,var(--chart-'+(key==='gap'?3:2)+') '+intensity+'%,transparent)';
+   b.onclick=()=>{chosen=id;draw()};grid.appendChild(b);
+  }
+ }
+ const candidates={iupac:512,prose:256,drug:203}[task], row=data[chosen][task], a=row[mode], nums=chosen.slice(1).split('d').map(Number);
+ const explain={cka:'Similarity between held-out neighborhoods before fitting any map.',residual:'CKA after projecting out weighted token and character trigram overlap.',gap:'Largest absolute change of pairwise cosine. Smaller values are closer to an isometry.',pr:'Participation ratio of the molecular coordinates. It measures how many directions contribute.'};
+ const note=paired?candidates+' candidates. Chance '+pct((idx===0?10:1)/candidates)+'. '+(width.value==='wide'?'Map width varies with the available rank. ':'')+(task==='iupac'&&pairs.value==='all'?'Pair count grows with graph size. ':''):explain[key]+' ';
+ by('note').textContent=note+'Darker shading means a larger value in this grid. Select any cell for details.';
+ if(task==='iupac' && mode==='allwide' && key==='hit'){
+  by('note').textContent+=' The 100,000 × 2,048 cell recovered to __LONG__ after 24 steps in a post hoc run.';
+ }
+ const stats=paired?[['Live query',pct(a.live[idx])],['Frozen query',pct(a.fixed[idx])],['Shuffled pairs',pct(a.shuffle[idx])],['Neighbor vote',pct(a.vote[idx])]]:[['Effective width',row.pr.toFixed(1)],['CKA',row.cka.toFixed(4)],['Residual CKA',row.residual.toFixed(4)],['Max cosine gap',row.gap.toFixed(4)]];
+ by('detail').innerHTML='<strong>'+fmt(nums[0])+' structures · '+fmt(nums[1])+'D'+(paired?' · '+fmt(a.m)+' pairs · '+a.r+'D map':'')+'</strong><div id="stats">'+stats.map(([x,y])=>'<div>'+x+'<b>'+y+'</b></div>').join('')+'</div><p>'+(paired?'Random word pieces scored '+pct(a.tokens[idx])+' on their own targets and '+pct(a.via_tokens[idx])+' after mapping back to the real atlas. The direct neighbor vote was added post hoc.':'No rotation fitted. The maximum cosine gap gives a lower bound of '+(row.gap/2).toFixed(3)+' on the worst unit-vector error under a shared linear isometry.')+'</p>';
+}
+buttons.forEach(b=>b.onclick=()=>{task=b.dataset.id;draw()});
+for(const el of [metric,pairs,width])el.onchange=draw;
+draw();
+</script></body></html>

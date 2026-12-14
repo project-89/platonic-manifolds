@@ -77,6 +77,16 @@ after class and weighted token overlap was 0.0271 CKA for the atlas
 and −0.0005 for random token vectors. Separate this lead from the
 earlier causal class steering result. See the [replication plan](MOLECULAR_2D_ROADMAP.md#m2d-l3--does-the-remaining-similarity-generalize--hypothesis).
 
+**PRELIMINARY / EXPLORATORY** · [M2D-06A](../experiments/molecular_2d_matrix/README.md)
+scaled the 2D graph to 100,000 structures. The best systematic-name
+Top-10 was 92.19% against a direct chemical vote of 91.41% and a
+random-token bridge of 91.60% on the same targets. English descriptions
+peaked at 21.88% on their separate panel. Treat systematic naming as a
+positive control for structure retrieval. The [isometry bound](../experiments/molecular_2d_matrix/lean/README.md)
+also rules out exact alignment of the original unit vectors at the best
+name setting. Reserve independent, vocabulary-controlled descriptions
+for testing corpus-specific information and shared subspaces.
+
 ### Decisive study · HYPOTHESIS
 
 **Question.** Does a 2D graph improve prediction of a frozen recipient's

@@ -4,6 +4,23 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY** · [M2D-06A](../experiments/molecular_2d_matrix/README.md)
+tested 25 molecular manifolds against a fixed 1,024D ZeroNN language
+atlas, without an LLM. At a fixed 768 pairs and 128D map, growing the
+256D graph from 1,280 to 100,000 structures cost 6.84 percentage points
+of systematic-name Top-10. Increasing the pair count on the larger
+graph then added 19.73 points. The highest observed result was 472/512
+at 512D with a 512D map and all pairs. A direct neighbor vote got 468.
+At 2,048D a longer fit recovered 199 hits. The [matrix](../results/molecular_2d_matrix/matrix.html)
+leaves both a universal width ceiling and a language-specific benefit open.
+
+**PROVEN (Lean 4)** · [Isometry and insertion](../experiments/molecular_2d_matrix/lean/README.md)
+give a worst-row error bound from paired angles, a perfect-retrieval
+counterexample and the fixed-field minimum under exact premises.
+**PRELIMINARY / EXPLORATORY** · The strongest retrieval setting still
+has a worst-row error of at least 0.574 for any single linear isometry
+of the original unit vectors. Test shared subspaces separately.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-L2](../experiments/molecular_2d_zeronn/README.md)
 removed LLMs entirely. A 2D query found its correct name in the first
 ten candidates 21.56% of the time on a 1,024D ZeroNN atlas built from
@@ -54,8 +71,9 @@ mechanism and its cost explicitly.
 
 ## Experiments and decisions
 
-The first three studies and M2D-L1 through L2 use previously inspected data. M2D-04 through 07
-are **HYPOTHESIS**. These briefs identify the comparisons to lock, with
+The first three studies and M2D-L1 through L2 use previously inspected data.
+M2D-06A adds two new development panels. The remaining parts of M2D-04
+through 07 and M2D-L3 are **HYPOTHESIS**. These briefs identify the comparisons to lock, with
 no confirmation data opened or implied. The owner of each experiment is
 the 2D molecular track in Platonic Manifolds. The research desk coordinates
 registration. Foundation and Core own their respective source proofs.
@@ -247,7 +265,16 @@ only in a separately defined time-dependent experiment.
 
 ### M2D-06 · Scale structures, labels and anchor selection independently
 
-For language alignment first reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
+**M2D-06A · PRELIMINARY / EXPLORATORY** · Complete for one nested draw
+at 1,280, 5k, 10k, 50k and 100k structures and a fixed language atlas.
+[Replay](../experiments/molecular_2d_matrix/REPLAY.md) ·
+[Independent review](../experiments/molecular_2d_matrix/REVIEW_POST.md) ·
+[2,048D follow-up](../experiments/molecular_2d_matrix/REVIEW_DIAGNOSTIC.md).
+No primary fit reached its stopping tolerance. Replicate 512D and 2,048D
+with matched tolerances and new draws. Define any rule for removing weak
+directions on training data and test it on unseen panels.
+
+**HYPOTHESIS** · Reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
 on the same molecular vocabulary. Use nested prefixes with a fixed domain
 mix, fixed tokenizer and fixed random-token comparison. Vary text width
 independently from molecular width. Extract matched frozen targets from the
@@ -258,8 +285,8 @@ paired examples at fixed structure count and chart width. Evaluate direct
 and composed rotations on the same held-out rows. Keep them distinct from
 subsequent causal steering tests.
 
-Plan for 5k, 10k, 50k and 100k eligible structures, conditional on source
-coverage and measured resource budgets. Fix a nested set of label budgets
+Reuse the five graph sizes for selection and distribution controls.
+Fix a nested set of label budgets
 including 128 and 768. Keep query groups identical and separately vary
 the distribution of supplemental molecules. Deduplicate parent structures
 and screen all previously exposed scaffolds before confirmation. Measure
