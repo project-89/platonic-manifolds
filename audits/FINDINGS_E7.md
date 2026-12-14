@@ -18,14 +18,14 @@ related_docs:
 # Experiment E7 v1.1.1 Confirmatory Report: Multi-Attribute Composition (`E7a`), Symmetry-Breaking Anchor Threshold (`E7b`), and Cross-Modal 2D Molecular Graph → Live 5-LLM Steering (`E7c`)
 
 > **Opus Post-Run Audit Status (`CONDITIONAL PASS → ALL 11 P1s & P2s CLOSED IN v1.1.0`):**
-> Independent adversarial verification ([OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md](file://experiments/zero_nn_e7_frontier/OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md)) confirmed `0 P0` blockers, verified every confirmatory number, CI, exact McNemar `p`, and Holm-adjusted `p` directly against the raw JSON and raw per-recipient `0/1` records, and verified that the `v1.1.1` smoke-test `P1-9` check was strictly diagnostic. All 11 required P1 edits (`P1-1..P1-11`) and all P2 precision/transparency notes are incorporated below, and [PREREGISTRATION_E7.md](file://experiments/zero_nn_e7_frontier/PREREGISTRATION_E7.md) has been bumped to `v1.1.1` with a dated amendment log.
+> Independent adversarial verification ([OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md](OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md)) confirmed `0 P0` blockers, verified every confirmatory number, CI, exact McNemar `p`, and Holm-adjusted `p` directly against the raw JSON and raw per-recipient `0/1` records, and verified that the `v1.1.1` smoke-test `P1-9` check was strictly diagnostic. All 11 required P1 edits (`P1-1..P1-11`) and all P2 precision/transparency notes are incorporated below, and [PREREGISTRATION_E7.md](../experiments/zero_nn_e7_frontier/PREREGISTRATION_E7.md) has been bumped to `v1.1.1` with a dated amendment log.
 >
 > **Mandatory Zero-NN & Alignment Scope Disclosure (`P1-2`):**
 > *"Zero-NN" applies to $Z$ construction only. Each of the 5 maps $R_m : Z \to H_m$ is fit in closed form on recipient $m$'s own hidden states for `203` (`E7c`), `216` (`E7a`), or `N_anc` (`E7b`) name-bearing train prompts. The alignment therefore uses LLM representations of train names as supervision.*
 >
 > **Execution & Provenance Integrity:** Executed across all **5 flagship 7B–9B LLMs** (`llama3_8b` L7, `qwen25_7b` L8, `gemma2_9b` L12, `mistral_7b` L9, `falcon3_7b` L6) on a Colab L4 (`--batch-size 24`, `total_elapsed_s = 6,937.8 s` = `115.6 min` compute / `116.0 min` wall-clock including setup, `exit code 0`, `e7-gpu` terminated immediately after local download & verification). All 6 frozen artifact SHA-256 locks matched `PREREGISTRATION_E7.md` (`harness_sha256 = 407f9ace2ff0...` v1.1.1; note the raw results JSON retained its internal `"version": "1.1.0"` field while logging the exact v1.1.1 harness SHA-256). Every recipient passed `verify_hook_mechanics` (`id_diff = 0.00e+00`, `readback = 0.00e+00`), direct `_hook` self-injection (`5/5` on all 5 LLMs), `P1-9` prefix invariance (`cos_bs1 = 1.000000` on all 5 LLMs; `cos_batched ∈ [0.999703, 0.999931]`), and startup regex collision/negation unit tests. All bootstrap `p = 0.0002` values denote the `B = 10,000` two-sided bootstrap floor (`p ≤ 0.0002`, i.e., `2 / (B + 1)`).
 >
-> **Data Attribution:** Molecular structures and WHO ATC annotations in Track `E7c`: *Data from the ChEMBL Database — https://chembl.gitbook.io/chembl-interface-documentation/about* ([chembl_database_LICENSE.txt](file://.licenses/chembl_database_LICENSE.txt)).
+> **Data Attribution:** Molecular structures and WHO ATC annotations in Track `E7c`: *Data from the ChEMBL Database — https://chembl.gitbook.io/chembl-interface-documentation/about* ([chembl_database_LICENSE.txt](../.licenses/chembl_database_LICENSE.txt)).
 
 ---
 
@@ -152,9 +152,9 @@ related_docs:
 
 ## 5. Saved Artifacts (All Verified Locally; `e7-gpu` Terminated)
 
-- Master Results JSON: [e7_frontier_gpu_results.json](file://experiments/zero_nn_e7_frontier/v1_1_results/e7_frontier_gpu_results.json) (`47 KB`)
-- Full Run Log: [e7_full.log](file://experiments/zero_nn_e7_frontier/v1_1_results/e7_full.log) (`84 KB`)
+- Master Results JSON: [e7_frontier_gpu_results.json](../experiments/zero_nn_e7_frontier/v1_1_results/e7_frontier_gpu_results.json) (`47 KB`)
+- Full Run Log: [e7_full.log](../experiments/zero_nn_e7_frontier/v1_1_results/e7_full.log) (`84 KB`)
 - Per-Recipient Full Decoded Generation Logs (`167–194 KB` each): `v1_1_results/e7_eval_{llama3_8b,qwen25_7b,gemma2_9b,mistral_7b,falcon3_7b}.json`
 - Passing Smoke-Test & Step 7 Scoring Audit Logs: `v1_1_results/{e7_smoke.log,smoke_e7_eval_llama3_8b.json,smoke_e7_frontier_gpu_results.json}`
-- Locked Pre-Registration (v1.1.1): [PREREGISTRATION_E7.md](file://experiments/zero_nn_e7_frontier/PREREGISTRATION_E7.md)
-- Opus Pre-Run Audit & Post-Run Verification: [OPUS_PRERUN_AUDIT_E7_2026-11-27.md](file://experiments/zero_nn_e7_frontier/OPUS_PRERUN_AUDIT_E7_2026-11-27.md), [OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md](file://experiments/zero_nn_e7_frontier/OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md)
+- Locked Pre-Registration (v1.1.1): [PREREGISTRATION_E7.md](../experiments/zero_nn_e7_frontier/PREREGISTRATION_E7.md)
+- Opus Pre-Run Audit & Post-Run Verification: [OPUS_PRERUN_AUDIT_E7_2026-11-27.md](OPUS_PRERUN_AUDIT_E7_2026-11-27.md), [OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md](OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md)

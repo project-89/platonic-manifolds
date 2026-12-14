@@ -1,0 +1,229 @@
+{
+  "v4_dataset_sha256": "409ad1223c8b87cb2b2fc7be76f15f8ad1d74f48f9d7ed1a3c038eebcf43da9e",
+  "v4_manifolds_npz_sha256": "ee0a543f4fea76aeec8d16d0573b1a68790dddb79d41ea12e0e24a0e19eb8030",
+  "counts": {
+    "n_train": 900,
+    "n_val": 241,
+    "n_legacy_test": 388,
+    "n_fresh_test": 1775,
+    "N": 3304
+  },
+  "graph_stats": {
+    "fc_wd": {
+      "V_train": 1158,
+      "iso_train": 104,
+      "iso_nontrain": 255,
+      "deg_tr_mean": 10.788
+    },
+    "fc_wk": {
+      "V_train": 16131,
+      "iso_train": 7,
+      "iso_nontrain": 20,
+      "deg_tr_mean": 4.219
+    },
+    "name": {
+      "V_train": 5338,
+      "iso_train": 1,
+      "iso_nontrain": 17,
+      "deg_tr_mean": 3.678
+    }
+  },
+  "non_circular_leak_fresh": {
+    "n": 1775,
+    "wiki_target_word_hits": 159,
+    "wiki_hit_rate": 0.0896,
+    "wd_target_label_hits": 0,
+    "wd_hit_rate": 0.0,
+    "wd_entities_with_unlabeled_qid": 0
+  },
+  "leak_meter_fresh_no_llm": {
+    "L0_unredacted_fused": {
+      "V_train": 24955,
+      "dom_maj_acc": 0.1651,
+      "knn10_acc": 0.3594,
+      "knn10_indom_acc": 0.4794,
+      "ridge_acc": 0.4175,
+      "by_domain": {
+        "D2_countries": {
+          "n": 821,
+          "maj": 0.091,
+          "knn10": 0.367,
+          "ridge": 0.485
+        },
+        "D3_cities": {
+          "n": 364,
+          "maj": 0.071,
+          "knn10": 0.08,
+          "ridge": 0.071
+        },
+        "D4_languages": {
+          "n": 376,
+          "maj": 0.511,
+          "knn10": 0.819,
+          "ridge": 0.843
+        },
+        "D6_professions": {
+          "n": 214,
+          "maj": 0.0,
+          "knn10": 0.0,
+          "ridge": 0.0
+        }
+      }
+    },
+    "L3_failclosed_fused": {
+      "V_train": 17289,
+      "dom_maj_acc": 0.1651,
+      "knn10_acc": 0.2287,
+      "knn10_indom_acc": 0.2783,
+      "ridge_acc": 0.2366,
+      "by_domain": {
+        "D2_countries": {
+          "n": 821,
+          "maj": 0.091,
+          "knn10": 0.163,
+          "ridge": 0.173
+        },
+        "D3_cities": {
+          "n": 364,
+          "maj": 0.071,
+          "knn10": 0.014,
+          "ridge": 0.025
+        },
+        "D4_languages": {
+          "n": 376,
+          "maj": 0.511,
+          "knn10": 0.71,
+          "ridge": 0.715
+        },
+        "D6_professions": {
+          "n": 214,
+          "maj": 0.0,
+          "knn10": 0.0,
+          "ridge": 0.0
+        }
+      }
+    },
+    "L4_failclosed_wd_only": {
+      "V_train": 1158,
+      "dom_maj_acc": 0.1651,
+      "knn10_acc": 0.1645,
+      "knn10_indom_acc": 0.1977,
+      "ridge_acc": 0.1628,
+      "by_domain": {
+        "D2_countries": {
+          "n": 821,
+          "maj": 0.091,
+          "knn10": 0.054,
+          "ridge": 0.052
+        },
+        "D3_cities": {
+          "n": 364,
+          "maj": 0.071,
+          "knn10": 0.014,
+          "ridge": 0.011
+        },
+        "D4_languages": {
+          "n": 376,
+          "maj": 0.511,
+          "knn10": 0.646,
+          "ridge": 0.644
+        },
+        "D6_professions": {
+          "n": 214,
+          "maj": 0.0,
+          "knn10": 0.0,
+          "ridge": 0.0
+        }
+      }
+    },
+    "L5_name_only": {
+      "V_train": 5338,
+      "dom_maj_acc": 0.1651,
+      "knn10_acc": 0.1701,
+      "knn10_indom_acc": 0.2141,
+      "ridge_acc": 0.1769,
+      "by_domain": {
+        "D2_countries": {
+          "n": 821,
+          "maj": 0.091,
+          "knn10": 0.08,
+          "ridge": 0.089
+        },
+        "D3_cities": {
+          "n": 364,
+          "maj": 0.071,
+          "knn10": 0.011,
+          "ridge": 0.011
+        },
+        "D4_languages": {
+          "n": 376,
+          "maj": 0.511,
+          "knn10": 0.617,
+          "ridge": 0.63
+        },
+        "D6_professions": {
+          "n": 214,
+          "maj": 0.0,
+          "knn10": 0.0,
+          "ridge": 0.0
+        }
+      }
+    }
+  },
+  "solver_meta": {
+    "g4": {
+      "gamma_nem": 4.0,
+      "PR_train": 15.91,
+      "train_steps": 350,
+      "train_max_step": 0.000574,
+      "query_steps": 200,
+      "query_max_step": 0.002229,
+      "n_isolated_zeroed": 26
+    },
+    "g10": {
+      "gamma_nem": 10.0,
+      "PR_train": 38.25,
+      "train_steps": 350,
+      "train_max_step": 0.000414,
+      "query_steps": 200,
+      "query_max_step": 0.001944,
+      "n_isolated_zeroed": 26
+    },
+    "g20": {
+      "gamma_nem": 20.0,
+      "PR_train": 75.03,
+      "train_steps": 350,
+      "train_max_step": 0.000304,
+      "query_steps": 200,
+      "query_max_step": 0.00209,
+      "n_isolated_zeroed": 26
+    },
+    "unred_g10": {
+      "gamma_nem": 10.0,
+      "PR_train": 32.72,
+      "train_steps": 350,
+      "train_max_step": 0.000407,
+      "query_steps": 200,
+      "query_max_step": 0.002016,
+      "n_isolated_zeroed": 26
+    },
+    "wd_g10": {
+      "gamma_nem": 10.0,
+      "PR_train": 38.76,
+      "train_steps": 350,
+      "train_max_step": 0.000543,
+      "query_steps": 200,
+      "query_max_step": 0.002148,
+      "n_isolated_zeroed": 359
+    },
+    "name_g10": {
+      "gamma_nem": 10.0,
+      "PR_train": 70.08,
+      "train_steps": 350,
+      "train_max_step": 0.000301,
+      "query_steps": 200,
+      "query_max_step": 0.001019,
+      "n_isolated_zeroed": 18
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Preserve byte-exact E7 inputs, GPU logs (including carriage returns) and locks.
+experiments/zero_nn_platonic_plm/cache/* -text
+experiments/zero_nn_e7_frontier/cache/* -text
+experiments/zero_nn_e7_frontier/v1_1_results/* -text
+experiments/zero_nn_e7_frontier/v1_1_results/*.log -diff
+experiments/zero_nn_platonic_plm/cache/chembl_drugs_p[01].json -diff
+experiments/zero_nn_e7_frontier/*e7*.py text eol=lf
+experiments/platonic_centroid_causal/run_platonic_centroid_causal.py text eol=lf
+.licenses/chembl_database_LICENSE.txt -text

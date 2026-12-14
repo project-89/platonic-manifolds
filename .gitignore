@@ -16,6 +16,21 @@ atlases/**/*.pt
 atlases/**/*.zst
 cache/per_mol/
 experiments/*/cache/
+# The original E7 GPU harness locks six inputs across two suites. Keep the
+# two provenance records and the ChEMBL pages for rebuilding E7c alongside them.
+!experiments/zero_nn_platonic_plm/cache/
+experiments/zero_nn_platonic_plm/cache/*
+!experiments/zero_nn_platonic_plm/cache/chembl_drugs_p[01].json
+!experiments/zero_nn_platonic_plm/cache/v4_frozen_provenance.json
+!experiments/zero_nn_platonic_plm/cache/v4_unified_dataset.json
+!experiments/zero_nn_platonic_plm/cache/zero_nn_manifolds_v4_frozen.npz
+!experiments/zero_nn_e7_frontier/cache/
+experiments/zero_nn_e7_frontier/cache/*
+!experiments/zero_nn_e7_frontier/cache/e7_frozen_provenance.json
+!experiments/zero_nn_e7_frontier/cache/e7a_multi_attr_dataset.json
+!experiments/zero_nn_e7_frontier/cache/e7a_single_attr_quantizers.npz
+!experiments/zero_nn_e7_frontier/cache/e7c_molecules_dataset.json
+!experiments/zero_nn_e7_frontier/cache/e7c_molecules_manifolds_frozen.npz
 experiments/zero_nn_eeg_manifold/muse_studio/sessions/*.json
 experiments/zero_nn_eeg_manifold/audits/*.stderr.log
 papers/**/*.aux

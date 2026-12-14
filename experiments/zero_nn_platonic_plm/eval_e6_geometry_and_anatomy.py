@@ -33,7 +33,6 @@ from scipy.stats import spearmanr
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(REPO_ROOT))
-from coherence_lattice.plm import torus_angles_from_pca3, winding_numbers  # noqa: E402
 
 
 def row_l2_normalize(X: np.ndarray, eps: float = 1e-12) -> np.ndarray:
@@ -214,6 +213,9 @@ def analyze_platonic_hub_anatomy(
     inter_et = float(cos_mat[diff_et].mean())
 
     # 5. Torus fit on leading 3 modes (ordered by angle around principal circle)
+    # Only this legacy E6 diagnostic needs the external torus helpers.
+    from coherence_lattice.plm import torus_angles_from_pca3, winding_numbers
+
     phi, theta, R_hat, r_hat = torus_angles_from_pca3(Cn)
     # Sort by phi to check smooth circular/toroidal structure
     ord_phi = np.argsort(phi)
