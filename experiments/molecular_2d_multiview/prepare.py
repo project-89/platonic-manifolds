@@ -133,7 +133,7 @@ def history(base,recent):
     return keys,scafs,texts,fps
 
 
-def candidates(src,base,recent):
+def candidates(src,base,recent,coverage=False):
     props,chebi,nci=records(src)
     keys,scaffolds,prior,fps=history(base,recent)
     seen=Counter()
@@ -167,9 +167,9 @@ def candidates(src,base,recent):
         if key in keys or history_texts&prior or (scaffold and scaffold in scaffolds):
             continue
         seen["fresh"]+=1
-        if max(DS.BulkTanimotoSimilarity(fp,fps))>=.40:
+        if not coverage and max(DS.BulkTanimotoSimilarity(fp,fps))>=.40:
             continue
-        seen["past_chembl"]+=1
+        seen["coverage_pool" if coverage else "past_chembl"]+=1
         row=dict(cid=cid,key=key,scaffold=scaffold,smiles=sm,name=name,
                  chebi=prose[0],ncit=prose[1],a_source=aid,b_source=bid,
                  properties=[float(p[k]) for k in PROPERTIES],
@@ -178,14 +178,14 @@ def candidates(src,base,recent):
     return rows,seen
 
 
-def main(src,base,recent,out):
+def main(src,base,recent,out,exclude=None):
     stamp=clean()
     out.mkdir()
     save(out/"lock.json",dict(commit=stamp,tier=TIER,seed=SEED,
          export=digest(src/"sources.json"),chebi=digest(src/"chebi_3_stars.sdf.gz"),
          matrix=digest(base/"input/manifest.json"),
          previous=digest(recent/"manifest.json")))
-    candidates_all,seen=candidates(src,base,recent)
+    candidates_all,seen=candidates(src,base,recent,exclude is not None)
     print("Screen",seen,flush=True)
     with np.load(recent/"queries.npz") as prev:
         bits=np.vstack((np.load(base/"input/bits.npy"),prev["bits"]))
@@ -201,13 +201,24 @@ def main(src,base,recent,out):
                     "-pthread",str(ROOT/"experiments/molecular_2d_subspace/query.cpp"),"-o",str(lib)],check=True)
     j,w,peak=external(lib,np.vstack((bits,qbits)),np.vstack((desc,qdesc)),len(bits),N)
     keys,scaffolds,texts,fps=set(),set(),set(),[]
+    if exclude is not None:
+        verify(exclude)
+        if digest(exclude/"manifest.json")!=digest(HERE/"panel/manifest.json"):
+            raise ValueError("Lost original panel")
+        for line in (exclude/"panel.jsonl").read_text().splitlines():
+            r=json.loads(line)
+            keys.add(r["key"])
+            scaffolds.add(r["scaffold"])
+            texts.update(norm(r[k]) for k in ("name","chebi","ncit"))
+            fps.append(components(Chem.MolFromSmiles(r["smiles"]))[2])
+        save(out/"exclusions.json",dict(panel=digest(exclude/"manifest.json"),coverage_only=True))
     chosen,rows,other=[],[],[]
     # Give strict multi-ring scaffolds priority over exploratory simple molecules.
     for i in sorted(range(count),key=lambda idx:not candidates_all[idx][0]["scaffold"]):
         r,fp=candidates_all[i]
-        if peak[i]>=.40:
+        if exclude is None and peak[i]>=.40:
             continue
-        seen["past_all"]+=1
+        seen["before_new_exclusions" if exclude is not None else "past_all"]+=1
         canon={norm(r[k]) for k in ("name","chebi","ncit")}
         if len(canon)!=3 or canon&texts or r["key"] in keys or (r["scaffold"] and r["scaffold"] in scaffolds):
             continue
@@ -242,5 +253,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser()
     for arg in ("src","base","recent","out"):
         p.add_argument(arg,type=Path)
+    p.add_argument("--exclude",type=Path)
     a=p.parse_args()
-    main(a.src,a.base,a.recent,a.out)
+    main(a.src,a.base,a.recent,a.out,a.exclude)
