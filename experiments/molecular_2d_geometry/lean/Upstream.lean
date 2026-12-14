@@ -1,0 +1,54 @@
+import Foundation.Rung0_Substrate.PlatonicProcrustes
+import Foundation.Rung0_Substrate.ZeroNNFrontierTheorems
+import Foundation.Rung0_Substrate.CoherenceCapitalPlatonicLohe
+import Foundation.Rung2_Matter_3D.UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds
+import Foundation.Rung0_Substrate.ZeroNNBCISpeechAndCouplingLaws
+import Foundation.Rung0_Substrate.ZeroNNAnchorGatedRealtimeSyncLaws
+import Foundation.Rung0_Substrate.ZeroNNUnifiedBrainPriorAndPolarityRandomizationLaws
+import Foundation.Rung0_Substrate.SpectralLoheNystromDuality
+import Foundation.Rung0_Substrate.SpectralRankAndDirectedLatentGeometry
+import Foundation.Rung0_Substrate.PlatonicSubspaceGeometry
+import Foundation.Rung0_Substrate.CausalBurgShermanMorrison
+import Foundation.Rung0_Substrate.ExchangeableSlotCollapseLaws
+import Foundation.Rung2_Matter_3D.MolecularFieldGeometry
+import Foundation.Rung0_Substrate.PermutationTest
+
+/-! Dependency checks only. The seven cited statements in PLATONIC_FOLLOW_UPS
+    have different hypotheses and scopes. Core uses a separate Foundation pin. -/
+
+#print axioms Foundation.Rung0.PlatonicProcrustes.orthogonal_procrustes_optimal
+#print axioms Foundation.Rung0.ZeroNNFrontier.cross_modal_procrustes_transfer_bound
+#print axioms Foundation.Rung0.CoherenceCapitalLohe.coherenceCapital_PR_nystrom_selfTuning_fixedPoint
+#print axioms Foundation.Rung2.UnifiedAlignmentCliffordCLRLivingSlabAndKirchhoffThresholds.unified_alignment_clifford_clr_survival_and_monotonicity
+#print axioms Foundation.Rung0.ZeroNNBCISpeechAndCouplingLaws.dual_gram_orthogonal_sensor_invariance
+#print axioms Foundation.Rung0.ZeroNNAnchorGatedRealtimeSyncLaws.anchor_gated_dual_timescale_sync_vs_dwell_erasure
+#print axioms Foundation.Rung0.ZeroNNUnifiedBrainPriorAndPolarityRandomizationLaws.blind_probe_polarity_randomization_bias_annihilation_and_balanced_signal
+
+-- Trace relaxation, spectral width and truncation
+#print axioms Foundation.Rung0.SpectralLoheNystrom.participationRatio_gram_eq_nematicCov
+#print axioms Foundation.Rung0.SpectralLoheNystrom.unit_sphere_participationRatio_bounds
+#print axioms Foundation.Rung0.SpectralLoheNystrom.nematicLohe_eq_diffusionNystrom_half_at_trace_gamma
+#print axioms Foundation.Rung0.SpectralLoheNystrom.waterfilling_mode_activation_iff
+#print axioms Foundation.Rung0.SpectralLoheNystrom.nematicLohe_rank_saturation_ceiling
+#print axioms Foundation.Rung0.SpectralRankDirected.nematic_rank_saturation_and_ambient_invariance
+#print axioms Foundation.Rung0.PlatonicSubspace.starProjection_truncation_improves_iff
+
+-- Frozen anchors, query sensitivity, transfer and identifiability
+#print axioms Foundation.Rung0.ZeroNNFrontier.frozen_bath_zero_anchor_drift
+#print axioms Foundation.Rung0.ZeroNNFrontier.frozen_bath_retracted_query_persistence
+#print axioms Foundation.Rung0.ZeroNNFrontier.nystrom_operator_lipschitz
+#print axioms Foundation.Rung0.ZeroNNAnchorGatedRealtimeSyncLaws.sentence_anchor_procrustes_identifiability_and_a_optimal_snr_law
+#print axioms Foundation.Rung0.PlatonicProcrustes.exists_orthogonal_procrustes_minimizer
+#print axioms Foundation.Rung0.ZeroNNFrontier.one_anchor_per_domain_breaks_swap_symmetry
+
+-- Fixed-coordinate precision and ordered updates
+#print axioms Foundation.Rung0.CausalBurgSM.shermanMorrison_loewner_contraction
+#print axioms Foundation.Rung0.CausalBurgSM.causal_burg_logDet_telescoping_info_gain
+#print axioms Foundation.Rung0.CausalBurgSM.causal_shermanMorrison_strict_causality
+#print axioms Foundation.Rung0.SpectralLoheNystrom.burgLogDetLohe_eq_laplacianResolvent_full_rank
+
+-- Similarity, indistinguishable rows and inference under exchangeability
+#print axioms Foundation.Rung2.tanimoto_bounds
+#print axioms Foundation.Rung0.ExchangeableSlotCollapse.twin_row_linear_embedding_and_eigenvec_collapse
+#print axioms Foundation.Rung0.PermutationTest.perm_pvalue_le_alpha
+#print axioms Foundation.Rung0.PermutationTest.perm_pvalue_ge_floor
