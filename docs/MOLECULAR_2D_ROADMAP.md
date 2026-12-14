@@ -4,6 +4,18 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L3D](../experiments/molecular_2d_replication/README.md)
+failed the two-direction preference test on 688 unseen multi-ring
+scaffolds. The one structural advantage repeated before wording control
+and reversed in panel B afterward. Removing the top molecular component
+and refitting did not rescue it. The two directions used separate sets
+of test compounds. Zero eligible new scaffolds had all four passages.
+[Compare both panels](../results/molecular_2d_replication/replication.html).
+
+**PROVEN (Lean 4)** · [Component removal](../experiments/molecular_2d_replication/lean/README.md)
+has a rank-one effect on ordinary and matched Grams. A readout already
+orthogonal to that direction is unchanged by removing it on test rows.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-L3C](../experiments/molecular_2d_aspects/README.md)
 separated structural and functional statements for the same molecules.
 The live graph agreed more with structure (.170) than function (.075)
@@ -248,17 +260,22 @@ beat crossed agreement but also appeared with weighted counts. Hold
 the topic-specific claim. Only 15 common matched pairs. Reserve all
 305 identities and their scaffolds against future confirmation.
 
-**M2D-L3D · HYPOTHESIS** · Test the exploratory two-direction result
-on new scaffold groups. Fix rank two before any evaluation. Acquire
-paired, separately credited statements about both aspects with enough
-length and composition overlap to form at least 16 disjoint matches
-per replication. Plan sample size from held-out uncertainty before
-acquisition. Match heteroatom count, size, aromaticity and polarity.
-Compare raw results with results after removing the first molecular
-principal component estimated on fit rows. Require a positive on-topic
-gain in both source directions for both targets across two disjoint
-panels and an advantage over weighted counts, shuffled fits, ECFP4 and
-fixed query controls. Hold the interpretation if any comparison fails.
+**M2D-L3D · PRELIMINARY / EXPLORATORY** · Complete for separate
+source cohorts, with 26 NCIt and 146 ChEBI pairs in each panel.
+[Protocol](../experiments/molecular_2d_replication/PROTOCOL.md) ·
+[Independent checks](../experiments/molecular_2d_replication/REVIEW_POST.md) ·
+[Replay](../experiments/molecular_2d_replication/REPLAY.md). Hold
+topic-specific transfer and advantages over lexical, fingerprint and
+fixed-edge controls. Reserve all 688 identities and their multi-ring
+scaffolds from future confirmation. Keep same-molecule replication open.
+
+**M2D-L3E · HYPOTHESIS** · First establish feasibility of a genuinely
+paired, similarly worded evaluation on new analog families. Require
+two independently credited structural and functional passages on each
+molecule, matched lengths and no target-family reuse across partitions.
+Predefine the minimum useful effect and budget precision before scoring.
+If the panel is unavailable, report the coverage gap and leave the
+same-molecule question open. Keep the current rank fixed for replication.
 
 Lock independent descriptions and fresh structural groups before scoring.
 Separate the no-rotation comparison from prediction. Exclude within-group

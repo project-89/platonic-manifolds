@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two molecular directions on unseen scaffolds</title>
+<style>
+/* standalone */
+:root{color-scheme:light dark;--foreground:light-dark(#182a34,#f0f4fa);--muted-foreground:light-dark(#50606a,#bcbdce);--border:light-dark(#d9dfe4,#424954);--ring:light-dark(#146264,#81d9e3);--secondary:light-dark(#eef5f6,#203d40);--chart-2:light-dark(#00887b,#3edac7);--chart-3:light-dark(#de9341,#fdb224);--font-sans:system-ui,sans-serif}
+html{padding:2vw;max-width:820px;margin:auto}
+/* inline */
+body{margin:0;color:var(--foreground);font:14px/1.45 var(--font-sans);font-variant-numeric:tabular-nums}
+h3{font-size:16px;letter-spacing:-.02em;margin:4px 0}
+p,footer,small{font-size:12px;margin:4px 0;color:var(--muted-foreground)}
+nav,header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:9px 0}
+nav{justify-content:space-between}
+select,button{font:inherit;font-size:12px;padding:5px 8px;background:transparent;color:var(--foreground);border:1px solid var(--border);border-radius:5px;cursor:pointer}
+option{background:var(--background);color:var(--foreground)}
+button[aria-pressed=true]{background:var(--secondary);border-color:var(--ring);font-weight:650}
+label{font-size:12px;display:flex;gap:4px;align-items:center}
+section{margin-top:10px}
+.row{display:grid;grid-template-columns:minmax(66px,.64fr) repeat(2,minmax(95px,1fr));gap:10px;align-items:center;padding:5px 0;font-size:13px}
+.name{margin:5px 0 1px;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center;font-size:13px}
+.name small{margin-left:auto}
+.cap{padding:0;text-align:center;font-size:12px;color:var(--muted-foreground)}
+.read{display:grid;grid-template-columns:1fr 51px;gap:6px;align-items:center;text-align:right}
+.plot{position:relative;background:color-mix(in srgb,var(--foreground) 6%,transparent);height:13px}
+.plot:after{content:'';position:absolute;left:50%;width:1px;top:-2px;height:17px;background:var(--muted-foreground)}
+i{position:absolute;display:block;height:100%;top:0}
+.pos{background:var(--chart-2)}.neg{background:var(--chart-3)}
+em{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 4px}
+#note{font-size:12px;margin:12px 0 5px}
+details{font-size:12px;margin:8px 0;color:var(--muted-foreground)}
+summary{cursor:pointer}table{width:100%;font-size:12px;text-align:right}th:first-child,td:first-child{text-align:left}
+@media(max-width:480px){.row{font-size:12px;gap:5px}.read{display:flex;flex-direction:column;gap:3px}.plot{width:100%;height:9px}.plot:after{height:13px}.name small{margin-left:0}button{padding:5px 6px}}
+</style></head><body>
+<small>PRELIMINARY / EXPLORATORY · 688 fresh scaffolds · 138 molecules for fitting</small>
+<h3>Do the two directions favor the topic they were chosen for?</h3>
+<p>Each bar shows the change in neighborhood agreement (CKA) when choosing directions from the <em class="pos"></em>same topic instead of the <em class="neg"></em>other topic. A positive value favors the match.</p>
+<nav><div><button data-k="raw">Raw</button> <button data-k="matched">Matched</button> <button data-k="adjusted">Wording adjusted</button></div>
+<select id="arm" aria-label="Model comparison"><option>Live 2D × ZeroNN</option><option>Fixed query edges</option><option>Weighted-count fit</option><option>ECFP4 fingerprint fit</option></select></nav>
+<label><input type="checkbox" id="pc">Remove the leading molecular component and refit</label>
+<section id="display" aria-live="polite"></section>
+<div id="note"></div>
+<footer id="foot"></footer><details><summary>Uncertainty and shuffle references for live 2D × ZeroNN</summary><div id="unc"></div>
+<p>SE is the jackknife standard error from dropping one whole pair at a time. P95 is the 95th percentile over 199 shuffled fits. These are descriptive references.</p></details>
+<script>
+const data={"originalrawnAs":[-0.0519909,-0.0511679,-0.0818425,-0.0112821,0.0622121,0.110078],"originalmatchednAs":[-0.0946053,-0.1000051,-0.0643636,-0.0701429,0.091866,0.150571],"originaladjustednAs":[-0.0735647,-0.0869142,-0.0498308,-0.0668719,0.1140028,0.1162231],"originalrawnAf":[0.0211501,0.0155885,0.0083377,0.0192467,0.0795703,0.0719695],"originalmatchednAf":[-0.0066283,-0.0141697,-0.1494319,0.0206234,0.0804945,0.1136443],"originaladjustednAf":[-0.0776257,-0.0792449,-0.1162998,0.0685604,0.0978362,0.1282961],"originalrawnBs":[0.0070387,0.0061445,-0.0166271,0.0216789,0.0192683,0.0640162],"originalmatchednBs":[-0.009169,-0.0103477,-0.0172134,0.03497,0.0173797,0.0972462],"originaladjustednBs":[-0.0167365,-0.0182503,-0.0155759,0.0548786,0.0252092,0.1024892],"originalrawnBf":[-0.0123863,-0.0107631,-0.0063634,-0.025151,0.0251226,0.0826585],"originalmatchednBf":[0.0224367,0.0255041,0.0027372,-0.0879913,0.0192714,0.101519],"originaladjustednBf":[0.0365141,0.0389927,-0.0031586,-0.0008826,0.0254516,0.1267636],"originalrawcAs":[0.0385899,0.0337699,0.010919,0.0882961,0.0224357,0.0398447],"originalmatchedcAs":[0.019249,0.0187996,0.0055045,-0.0064063,0.0212198,0.0333718],"originaladjustedcAs":[0.0329433,0.0330477,0.0008159,-0.0105591,0.0197215,0.0271077],"originalrawcAf":[-0.0156792,-0.013521,-0.0028958,-0.0827286,0.0160169,0.0340417],"originalmatchedcAf":[0.0083405,0.008787,0.0021253,0.016526,0.0189764,0.0258208],"originaladjustedcAf":[0.0194628,0.0207997,0.0009894,0.0027164,0.0202173,0.0265368],"originalrawcBs":[0.0219387,0.0140693,0.0050475,0.043484,0.0146616,0.0454242],"originalmatchedcBs":[0.0126255,0.0134425,-0.0007834,-0.0313844,0.0211018,0.0240279],"originaladjustedcBs":[-0.012753,-0.011642,-0.0057883,-0.0380503,0.0195367,0.0289179],"originalrawcBf":[-0.0329775,-0.0245369,-0.0031915,-0.0845738,0.0190552,0.0454553],"originalmatchedcBf":[-0.0198873,-0.0200843,-0.0013293,0.0054991,0.0246272,0.0249857],"originaladjustedcBf":[-0.0283981,-0.0281168,-0.0038754,0.0123534,0.0271281,0.0238537],"deflatedrawnAs":[-0.0744181,-0.0748108,0.058587,-0.0062322,0.0724003,0.1053824],"deflatedmatchednAs":[-0.0279017,-0.0470374,0.1109612,-0.0154513,0.0913054,0.135356],"deflatedadjustednAs":[-0.0783524,-0.0932836,0.1679064,-0.0843989,0.09518,0.1295692],"deflatedrawnAf":[0.0471428,0.0437692,-0.0372794,-0.0214065,0.0663336,0.068513],"deflatedmatchednAf":[-0.0262922,-0.0297933,-0.182561,0.0102425,0.1034377,0.0948559],"deflatedadjustednAf":[-0.0344807,-0.0365301,-0.163747,-0.0018441,0.132843,0.1239077],"deflatedrawnBs":[0.0142504,0.0136169,0.0906664,0.0276644,0.1036549,0.0755213],"deflatedmatchednBs":[-0.0122456,-0.0105037,-0.0119292,0.0386889,0.0801711,0.1007653],"deflatedadjustednBs":[-0.0650387,-0.0664869,-0.0076559,0.0115899,0.0646067,0.0998974],"deflatedrawnBf":[-0.0090562,-0.006058,-0.0567344,0.0011706,0.0575884,0.0596232],"deflatedmatchednBf":[-0.0459349,-0.0328236,0.0242074,-0.0389355,0.0728673,0.1095593],"deflatedadjustednBf":[-0.0245715,-0.0142881,0.0344551,0.0124018,0.0922966,0.1217268],"deflatedrawcAs":[0.0411748,0.0368881,0.0164526,0.0073065,0.0193365,0.0487499],"deflatedmatchedcAs":[0.0107766,0.0094384,0.0082464,-0.0046321,0.021319,0.0324679],"deflatedadjustedcAs":[0.0229255,0.0223788,0.0073584,0.0150965,0.0181911,0.0312975],"deflatedrawcAf":[-0.0001687,0.0025005,0.0031273,-0.0205038,0.0146019,0.0319738],"deflatedmatchedcAf":[0.0077561,0.0063479,-0.004515,0.00686,0.0208824,0.0249843],"deflatedadjustedcAf":[0.0104185,0.0106189,-0.0036509,-0.0025808,0.0210091,0.0272449],"deflatedrawcBs":[0.0309201,0.0245564,0.0154229,-0.0019096,0.0140909,0.048354],"deflatedmatchedcBs":[0.0055054,0.0059783,0.0110082,-0.0181535,0.0178596,0.0222392],"deflatedadjustedcBs":[-0.0160925,-0.0154564,0.0066788,-0.0294361,0.0176323,0.0301124],"deflatedrawcBf":[-0.0262899,-0.0211336,-0.0003502,-0.0227918,0.0165493,0.0487362],"deflatedmatchedcBf":[-0.0135063,-0.0146722,0.0048255,0.0048079,0.0199115,0.026094],"deflatedadjustedcBf":[-0.0263223,-0.0270298,-0.0013456,-0.0039703,0.0207188,0.0231271]},get=k=>document.getElementById(k),buttons=[...document.querySelectorAll('button')];
+let mode='raw';
+const signed=x=>(x<0?'−':'+')+Math.abs(x).toFixed(4);
+function draw(){
+ const arm=get('arm').selectedIndex, prefix=(get('pc').checked?'deflated':'original')+mode;
+ const lim=arm===2?.20:.11;
+ let s='<div class="row cap"><span></span><span>Panel A</span><span>Panel B</span></div>',both=0;
+ let tab='<table><thead><tr><th>Target</th><th>SE A</th><th>SE B</th><th>P95 A</th><th>P95 B</th></tr></thead><tbody>';
+ for(const [key,label,n] of [['c','NCIt → ChEBI',146],['n','ChEBI → NCIt',26]]){
+ s+='<div class="name"><b>'+label+'</b><small>'+n+' matched pairs per panel</small></div>';
+ for(const [a,t] of [['s','Structure'],['f','Function']]){
+ const vals=['A','B'].map(id=>data[prefix+key+id+a]);
+ tab+='<tr><td>'+(key==='c'?'ChEBI':'NCIt')+' '+t.toLowerCase()+'</td>'+[4,5].map(j=>vals.map(v=>'<td>'+v[j].toFixed(3)+'</td>').join('')).join('')+'</tr>';
+ if(vals.every(v=>v[arm]>0))both++;
+ s+='<div class="row"><span>'+t+'</span>';
+ for(const v of vals){
+ const x=v[arm],len=Math.abs(x)*50/lim;
+ s+='<div class="read"><div class="plot"><i class="'+(x>0?'pos':'neg')+'" style="width:'+len+'%;left:'+(x>0?50:50-len)+'%"></i></div><span>'+signed(x)+'</span></div>';
+ } s+='</div>';
+ }}
+ get('display').innerHTML=s;get('unc').innerHTML=tab+'</tbody></table>';
+ get('note').innerHTML='<b>'+both+' of 4</b> source and topic combinations favor the match in both panels. Each scale runs from −'+lim.toFixed(2)+' to +'+lim.toFixed(2)+'.';
+ get('foot').textContent=({raw:'Raw scores compare the full similarity patterns.',matched:'Matched scores compare differences within pairs of chemically similar molecules.',adjusted:'Adjusted scores also remove six measures of shared wording from the matched comparisons.'})[mode]+' Each arrow runs from the fitting source to the evaluation source. The two sources cover different test compounds.';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===mode))
+}
+buttons.forEach(b=>b.onclick=()=>{mode=b.dataset.k;draw()});get('arm').onchange=draw;get('pc').onchange=draw;draw();
+</script></body></html>

@@ -9,6 +9,9 @@ The [paper briefs and Lean references](docs/PLATONIC_FOLLOW_UPS.md) lay out the
 controls and the results that would rule out each claim.
 
 - **2D molecules** · [Program 4B roadmap](docs/MOLECULAR_2D_ROADMAP.md),
+  [rank two on 688 unseen scaffolds](experiments/molecular_2d_replication/README.md)
+  (**PRELIMINARY / EXPLORATORY**),
+  [compare the two panels](results/molecular_2d_replication/replication.html),
   [structure and function in two language sources](experiments/molecular_2d_aspects/README.md)
   (**PRELIMINARY / EXPLORATORY**),
   [compare molecular directions](results/molecular_2d_aspects/aspects.html),

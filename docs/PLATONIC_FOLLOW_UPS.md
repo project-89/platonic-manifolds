@@ -111,8 +111,22 @@ by .076, compared with .108 for weighted counts. The graph aligned
 more with structural descriptions. Four fitted directions failed the
 test of topic preference across sources. The strongest shared direction
 tracked heteroatom count and was almost parallel to the first molecular
-principal component. This motivates composition matching in M2D-L3D.
-Keep the 15-pair limitation and the fixed-edge control in the paper.
+principal component. Keep the 15-pair limitation
+and the fixed-edge control in the paper.
+
+**PRELIMINARY / EXPLORATORY** · [M2D-L3D](../experiments/molecular_2d_replication/README.md)
+tested the exploratory rank-two result on 688 unseen scaffolds. The
+sources used disjoint molecules because the full paired inventory was
+exhausted. Before wording adjustment, NCIt structural axes beat
+functional axes on both ChEBI panels for structural text. They did the
+same on functional text. Adjustment reversed the structural preference
+on panel B. No comparison beat all controls. Report the shared chemical
+variation and failed topic-specific screen together. The separate
+molecular donor intervention remains open.
+
+**PROVEN (Lean 4)** · [Deflation](../experiments/molecular_2d_replication/lean/README.md)
+explains why the principal-component control refits on centered residual
+training rows.
 
 **PROVEN (Lean 4)** · The [subspace results](../experiments/molecular_2d_aspects/lean/README.md)
 explain the meaning of projection overlap, including its independence
