@@ -94,8 +94,16 @@ test against zero. The 32D projected spaces also failed the angle
 test even when a rotation saw all answers. The [panel proof](../experiments/molecular_2d_subspace/lean/README.md)
 explains why rotation cannot repair a discrepancy between Grams.
 Report the name correspondence and the failed approximation together.
-For the next study, measure how well two independent descriptions of
-one molecule agree with each other before comparing either to structure.
+
+**PRELIMINARY / EXPLORATORY** · [M2D-L3B](../experiments/molecular_2d_multiview/README.md)
+measured that language-side agreement on separately credited ChEBI and
+NCI Thesaurus descriptions. On new multi-ring scaffolds the two sources
+gave higher cosine for the same compound than for a matched neighbor
+(0.519 versus 0.477). Their CKA was 0.085. The [joint agreement bound](../experiments/molecular_2d_multiview/lean/README.md)
+limits the mean CKA of any one molecular profile with these two text
+profiles to 0.737. The primary set was too small for statistical claims.
+This limits the proposed test on these encodings. Separate variation
+in subject matter from variation in wording in the next design.
 
 ### Decisive study · HYPOTHESIS
 

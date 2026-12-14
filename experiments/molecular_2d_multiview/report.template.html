@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Five views of molecular geometry</title><style>
+/* standalone */
+:root{color-scheme:light dark;--foreground:light-dark(#182a34,#f0f4fa);--muted-foreground:light-dark(#55626e,#b0bac6);--border:light-dark(#d9dfe4,#424954);--ring:light-dark(#146264,#81d9e3);--secondary:light-dark(#eef5f6,#203d40);--chart-2:light-dark(#009885,#3edac7);--chart-3:light-dark(#de9341,#fdb224);--font-sans:system-ui,sans-serif}
+html{padding:2vw;max-width:830px;margin:auto}
+/* inline */
+body{margin:0;color:var(--foreground);font:14px/1.45 var(--font-sans);font-variant-numeric:tabular-nums}
+h3{margin:0;font-size:17px;letter-spacing:-.025em}
+p,label,footer{font-size:12px;color:var(--muted-foreground);margin:4px 0 8px}
+nav,section{display:flex;gap:6px;flex-wrap:wrap}
+button,select{color:var(--foreground);font:inherit;font-size:12px;cursor:pointer;background:transparent;border:1px solid var(--border);border-radius:6px;padding:6px 9px}
+nav button[aria-pressed=true]{background:var(--secondary);border-color:var(--ring)}
+label{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0;margin:9px 0 4px}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;align-items:center;margin-top:8px}
+#grid span{font-size:12px;text-align:center;color:var(--muted-foreground);padding:6px 0}
+#grid span.side{color:var(--foreground);text-align:left}
+#grid button{padding:10px 0;font-size:14px;border-color:transparent;border-radius:4px}
+#grid button[aria-pressed=true]{border-color:var(--ring);font-weight:650}
+#detail{border-top:1px solid var(--border);padding-top:10px;margin:10px 0 0;font-size:13px}
+#detail b{font-weight:600}
+footer{margin-top:8px}
+@media(max-width:480px){#grid{gap:3px}#grid span,button,select,label{font-size:10px}button,select{padding:6px 5px}#grid button{font-size:11px}#grid span.side{font-size:10px}nav{gap:4px}}
+</style></head><body>
+<h3>Five views of the same molecules</h3>
+<p>PRELIMINARY / EXPLORATORY · 310 distinct molecules · No fitted rotation or LLM</p>
+<nav><button data-set="primary">Multi-ring · 32</button><button data-set="simple">Simple · 34</button><button data-set="coverage">Coverage · 244</button></nav>
+<section>
+<label>Comparison<select id="stat"><option value="0">All neighborhoods</option><option value="1">Matched differences</option></select></label>
+<label>Representation<select id="arm"><option value="atlas">Live 2D + ZeroNN</option><option value="counts">Weighted token counts</option><option value="gaussian">Random token vectors</option><option value="permute">Reassigned atlas</option><option value="fixed">Frozen query edges</option><option value="fingerprint">ECFP4 fingerprints</option></select></label>
+</section>
+<div id="grid"></div>
+<p id="note"></p>
+<div aria-live="polite" id="detail"></div>
+<footer>Names are systematic. Properties are calculated from structure. ChEBI release 258 and NCI Thesaurus (NCIt) supply the two descriptions. Each panel is descriptive.</footer>
+<script>
+const data=__DATA__,by=id=>document.getElementById(id),buttons=document.querySelectorAll('nav button');
+const views=['structure','name','chebi','ncit','properties'],labels=['2D','Name','ChEBI','NCIt','Props'],long=['2D structure','Systematic name','ChEBI','NCI Thesaurus','Properties'];
+let group='primary',focusKey='chebi-ncit';
+function fmt(x){return x.toFixed(3).replace('-','−')}
+function draw(){
+ const panel=data[group],id=by('arm').value,i=Number(by('stat').value),cells=panel.views[id],g=by('grid');
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(group===b.dataset.set)));
+ g.innerHTML='<span></span>'+labels.map(t=>'<span>'+t+'</span>').join('');
+ for(let r=0;r<views.length;++r){
+  g.insertAdjacentHTML('beforeend','<span class="side">'+labels[r]+'</span>');
+  for(let c=0;c<views.length;++c){
+   if(r===c){g.insertAdjacentHTML('beforeend','<span>—</span>');continue}
+   const key=views[Math.min(r,c)]+'-'+views[Math.max(r,c)],x=cells[key][i],el=document.createElement('button');
+   el.textContent=fmt(x);el.setAttribute('aria-label',long[r]+' and '+long[c]+' '+fmt(x));el.setAttribute('aria-pressed',String(focusKey===key));
+   el.style.background='color-mix(in srgb,var(--chart-'+(x<0?3:2)+') '+(4+Math.min(49,90*Math.abs(x)))+'%,transparent)';
+   el.onclick=()=>{focusKey=key;draw()};g.appendChild(el);
+  }
+ }
+ by('note').textContent=(i?'Agreement between differences inside '+panel.pairs+' matched pairs.':'Centered kernel alignment (CKA) across '+panel.size+' molecules.')+' Stronger color means larger magnitude. Warm cells are negative.';
+ const name=focusKey.split('-').map(k=>long[views.indexOf(k)]).join(' × ');
+ const val=arm=>fmt(panel.views[arm][focusKey][i]);
+ const note={primary:'These scaffolds were unseen. The 12 matched pairs fall below the required 16.',simple:'Zero or one ring. Only fingerprint distance and new connectivity were required for structural novelty.',coverage:'Separate set. Close fingerprint neighbors in earlier studies were allowed.'};
+ by('detail').innerHTML='<b>'+name+'</b> · '+val(id)+'<p>Live + atlas '+val('atlas')+' &nbsp;·&nbsp; Token counts '+val('counts')+' &nbsp;·&nbsp; Random codes '+val('gaussian')+'</p><p>'+note[group]+'</p>';
+}
+buttons.forEach(b=>b.onclick=()=>{group=b.dataset.set;draw()});by('stat').onchange=by('arm').onchange=draw;draw();
+</script></body></html>

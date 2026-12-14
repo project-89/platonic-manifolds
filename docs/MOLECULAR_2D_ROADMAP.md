@@ -4,6 +4,21 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L3B](../experiments/molecular_2d_multiview/README.md)
+compared 2D structure, systematic names, ChEBI, NCI Thesaurus and
+computed properties for 310 distinct compounds across three panels.
+Descriptions agreed more for the same molecule than matched alternatives.
+Their neighborhood agreement reached just 0.085 in the 32-molecule
+primary panel. Weighted counts led the atlas on all three primary
+structure and prose links. Twelve matched pairs fell short of the 16
+required for statistical interpretation. [Compare all ten links](../results/molecular_2d_multiview/multiview.html).
+
+**PROVEN (Lean 4)** · The [joint bound](../experiments/molecular_2d_multiview/lean/README.md)
+requires agreement of at least 0.62 between two unit profiles if a
+third profile reaches 0.90 with each. **PRELIMINARY / EXPLORATORY** ·
+The primary language profiles cap the mean at 0.737. Changing only
+the molecular side leaves this ceiling in place.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-L3A](../experiments/molecular_2d_subspace/README.md)
 tested 1,536 new scaffolds. Neither English half retained a reliable
 association after six wording controls. In 32D the most favorable
@@ -85,7 +100,8 @@ mechanism and its cost explicitly.
 
 The first three studies and M2D-L1 through L2 use previously inspected data.
 M2D-06A adds two new development panels. M2D-L3A uses six new query
-sets drawn from the same sources. The remaining parts of M2D-04
+sets drawn from the same sources. M2D-L3B adds two credited sources
+of prose for each compound. The remaining parts of M2D-04
 through 07 and M2D-L3 are **HYPOTHESIS**. These briefs identify the comparisons to lock, with
 no confirmation data opened or implied. The owner of each experiment is
 the 2D molecular track in Platonic Manifolds. The research desk coordinates
@@ -202,13 +218,19 @@ graph and atlas. [Results](../experiments/molecular_2d_subspace/README.md) ·
 [Replay](../experiments/molecular_2d_subspace/REPLAY.md). Keep these
 scaffolds out of future confirmation. Hold the corpus-specific claim.
 
-**M2D-L3B · HYPOTHESIS** · Collect two independently worded descriptions
-of each new molecule. First measure agreement between the two text views.
-Then test whether the correct molecular identity beats wrong molecules
-matched on class and size for both phrasings. Hold the common-subspace
-claim if either phrasing fails the predeclared tolerance or a weighted
-count representation performs as well. Keep the same candidate text
-space for comparisons of predictive accuracy.
+**M2D-L3B · PRELIMINARY / EXPLORATORY** · Complete for 32 primary,
+34 simple and 244 separate coverage molecules. [Study](../experiments/molecular_2d_multiview/README.md) ·
+[Review](../experiments/molecular_2d_multiview/REVIEW_POST.md) ·
+[Replay](../experiments/molecular_2d_multiview/REPLAY.md). Both claims
+remain on hold. The coverage set allows close neighbors in earlier studies.
+
+**M2D-L3C · HYPOTHESIS** · Compare independently authored descriptions
+that address the same aspect of a molecule. Separate structural from
+functional statements using a rule fixed before scoring. First measure
+the text-to-text ceiling on each fresh set. Compare structure to both
+views using an adequate number of new matched pairs. Require gains over
+weighted counts and direct fingerprints before attributing a benefit to
+the language or molecular representation.
 
 Lock independent descriptions and fresh structural groups before scoring.
 Separate the no-rotation comparison from prediction. Exclude within-group
