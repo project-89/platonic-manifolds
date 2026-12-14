@@ -10,7 +10,8 @@ This directory houses the complete, standalone experiment codebase for **`projec
 
 [Program 4B](../docs/MOLECULAR_2D_ROADMAP.md) includes the
 [M2D-01 scaling study](molecular_2d_scaling/README.md),
-[M2D-02 representation study](molecular_2d_geometry/README.md) and
+[M2D-02 representation study](molecular_2d_geometry/README.md),
+[M2D-03 solver and readout study](molecular_2d_solvers/README.md) and
 [molecular Lean companion](molecular_2d_geometry/lean/README.md).
 
 ## Suite Index (`16` Suites)

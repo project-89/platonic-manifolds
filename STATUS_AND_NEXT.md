@@ -23,8 +23,11 @@ preserved as a historical snapshot.
 - **PRELIMINARY / EXPLORATORY** · [M2D-02](experiments/molecular_2d_geometry/README.md)
   identified a drop when E7c direct similarities were replaced with profile
   cosine, before projection. No consistent gain from live query CLR.
-  [The roadmap](docs/MOLECULAR_2D_ROADMAP.md) takes both radius and
-  direction into M2D-03 and keeps the six inputs as development cases.
+- **PRELIMINARY / EXPLORATORY** · [M2D-03](experiments/molecular_2d_solvers/README.md)
+  reached stationarity much more often with preconditioned L-BFGS. Only
+  5 of 3,033 primary E7c decisions changed. The primary joint radius and
+  direction comparison was inconclusive. [M2D-04](docs/MOLECULAR_2D_ROADMAP.md)
+  will test width selection from training spectra.
 - **PROVEN (Lean 4)** · [Companion proofs](experiments/molecular_2d_geometry/lean/README.md)
   establish spectral coverage bounds, fixed neighbor support under the
   current query law, component split guarantees and readout limits.

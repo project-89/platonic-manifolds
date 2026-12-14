@@ -9,8 +9,9 @@ The [paper briefs and Lean references](docs/PLATONIC_FOLLOW_UPS.md) lay out the
 controls and the results that would rule out each claim.
 
 - **2D molecules** · [Program 4B roadmap](docs/MOLECULAR_2D_ROADMAP.md),
-  [new molecular Lean proofs](experiments/molecular_2d_geometry/lean/README.md)
-  and [M2D-02 representation results](experiments/molecular_2d_geometry/README.md).
+  [molecular Lean proofs](experiments/molecular_2d_geometry/lean/README.md),
+  [M2D-03 solver and voting results](experiments/molecular_2d_solvers/README.md)
+  and [M2D-02 representations](experiments/molecular_2d_geometry/README.md).
   The [M2D-01 scaling results](experiments/molecular_2d_scaling/README.md)
   (**PRELIMINARY / EXPLORATORY**) separate adding more structures from
   adding labels across five manifold widths. See also the

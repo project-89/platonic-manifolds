@@ -11,6 +11,12 @@ still won on average, and a drug's spelling gave the strongest within-class
 name assignment. The paper's central question is **which information about
 a molecule survives projection and transfers to an unseen structural family?**
 
+**PRELIMINARY / EXPLORATORY** · [M2D-03](../experiments/molecular_2d_solvers/README.md)
+separated numerical convergence from retrieval. Preconditioned L-BFGS
+met tolerance in 104 of 120 fits. Gradient ascent met it in none. Yet
+only five of 3,033 primary decisions changed. Measure the effect of
+width on voting separately from its effect on the objective.
+
 **PROVEN (Lean 4)** · [The new molecular results](../experiments/molecular_2d_geometry/lean/README.md)
 give two reasons to inspect each stage. A direction-only readout can erase
 a distinction carried by length. The current CLR query update cannot
@@ -25,7 +31,7 @@ mechanism and its cost explicitly.
 
 ## Experiments and decisions
 
-The first two studies use previously inspected data. M2D-03 through 07
+The first three studies use previously inspected data. M2D-04 through 07
 are **HYPOTHESIS**. These briefs identify the comparisons to lock, with
 no confirmation data opened or implied. The owner of each experiment is
 the 2D molecular track in Platonic Manifolds. The research desk coordinates
@@ -58,9 +64,17 @@ retention and cutoff ties. A tie-heavy representation requires a
 tie-sensitivity check before selecting it. The scalar control and
 directional readouts should stay side by side in the next study.
 
-### M2D-03 · Which solver preserves molecular neighborhoods?
+### M2D-03 · Which solver preserves molecular neighborhoods? · PRELIMINARY / EXPLORATORY
 
-**Next · HYPOTHESIS.** Carry E7c and atom pairs forward as predeclared
+Complete development comparison. [Direct term](../experiments/molecular_2d_solvers/PROFILE_PROTOCOL.md)
+and [solver matrix](../experiments/molecular_2d_solvers/SOLVER_PROTOCOL.md).
+The primary recall and radius tests were null. At higher label coverage,
+radius helped the E7c angular comparison but still trailed direct similarity.
+The atom-pair resolvent at 128 labels is a secondary lead, vulnerable to
+multiple comparisons and graph ties. Keep direct voting and freeze any
+future selection on inner scaffold folds. No model was promoted.
+
+**Original design.** Carry E7c and atom pairs forward as predeclared
 development inputs. The atom-pair result changed with label coverage.
 Test sensitivity to top-25 and tenth-neighbor ties under reindexing
 before drawing a solver comparison. Preserve identical seeds across
@@ -102,6 +116,11 @@ the raw baseline as the preferred classifier if held-out gains are
 unresolved. A larger participation ratio alone earns no performance claim.
 
 ### M2D-04 · Can a training spectrum choose width without labels?
+
+**Next · HYPOTHESIS.** Keep both label budgets and graph tie controls.
+Use the relative force to check iterative convergence at each width.
+Compare spectral controls on the same extension and record cases where
+neighbor retention improves while class recall falls.
 
 For every training graph compute the smallest d retaining 95% of squared
 positive eigenvalue mass. Compare that width with half and double it,
