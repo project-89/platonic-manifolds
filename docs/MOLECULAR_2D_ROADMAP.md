@@ -20,6 +20,7 @@ mechanism and its cost explicitly.
 
 [Paper brief](PLATONIC_FOLLOW_UPS.md) · [M2D-02 study](../experiments/molecular_2d_geometry/README.md) ·
 [Formal sources](../experiments/molecular_2d_geometry/lean/) ·
+[Foundation and Core survey](../experiments/molecular_2d_geometry/lean/survey/README.md) ·
 [3D handoff](../experiments/molecular_2d_scaling/R3D_HANDOFF.md)
 
 ## Experiments and decisions
@@ -65,6 +66,15 @@ Test sensitivity to top-25 and tenth-neighbor ties under reindexing
 before drawing a solver comparison. Preserve identical seeds across
 methods and retain every row when label coverage is sparse.
 
+**First test.** Separate direct matching from similarity to a neighborhood
+before changing the solver. A training row's zero diagonal lets a stronger
+direct match help a competitor in the profile ranking. Compare direct,
+profile, profile plus a direct term set from training rows, and a permuted
+direct term. Keep the graph untouched. The [ranking proofs and controls](../experiments/molecular_2d_geometry/lean/survey/README.md#the-first-test-in-m2d-03)
+give the exact flip threshold. Measure how often it matters independently
+of the downstream chart. Use Core's bounded linear recovery test to
+distinguish inaccessible score vectors from a poor choice of vote.
+
 On the same development splits cross both inputs with Capital p = ½ and 1, fixed and trace-matched
 Lohe, diffusion Nyström, regularized whitening, a resolvent and Burg.
 Include direct similarity. Retain per-molecule radius alongside direction
@@ -74,6 +84,18 @@ extension and neighbor-vote rules. Repeat the historical similarity-weighted
 vote as a separate readout. Log numerical rank, actual gradients, stop
 reasons, wall time and memory. Test two step caps on identical initial
 states before attributing a difference to the objective.
+
+Check Capital and self-tuned Lohe forces at the identical state with
+the additional mean penalty disabled. Count continuous Tanimoto and
+Hodgkin–Richards on the same dot products as one unweighted ranking.
+Their weights may affect a weighted vote differently.
+
+Include a preconditioned Riemannian L-BFGS comparison on the same
+objective if the gradient check passes. Adapt the Rung 2.4 solver idea
+to the product of unit spheres with row retraction and tangent transport.
+The Stiefel constraint would change the feasible set. Report cost per
+gradient evaluation and equal-time results. A step cap alone gives no
+diagnosis of stiffness.
 
 **Decision.** Freeze solver and controls on inner scaffold folds. Keep
 the raw baseline as the preferred classifier if held-out gains are
@@ -88,6 +110,11 @@ folds only. Include the leading stationary mode for the primary rule.
 Report dropping it separately. Record exact clipping, ridge, mode floor
 and truncation conventions. A disconnected graph can have several
 stationary modes. No query data enter any spectral decision.
+
+The Rung 2.4 [orthonormal frame bound](../experiments/molecular_2d_geometry/lean/survey/Rank.lean)
+also covers frames that mix eigenmodes. For Lohe report the energy gap
+to the full trace relaxation alongside gradient residuals. Enforcing
+unit rows and finite rank can leave a gap even at a stationary point.
 
 **Decision.** Before a new family is exposed, set a maximum tolerable
 loss against the development-selected width and a minimum compute saving.
@@ -108,6 +135,22 @@ accepted steps, edges, probe calls and timing. Check common rotations and
 reflections, site permutations, equivalent atom indexings and alternate
 SMILES traversals. Separate near-ties from changes in exact geometry.
 
+Keep the final multiplier shuffle and add an alignment permutation at
+each step within the active edges of each query. Record the covariance of
+alignment with the edge response separately from nonlinear averaging.
+The [Core and Foundation controls](../experiments/molecular_2d_geometry/lean/survey/README.md#other-tests-from-the-proof-inventory)
+distinguish these mechanisms.
+
+Cross the eight-step baseline and longer horizons with the original
+top-25 graph, broader neighborhoods and a union of E7c, atom-pair and
+ECFP4 neighbors. Match edge counts within each support comparison.
+Vary support separately from the coordination parameter in the CLR law.
+Test both clean inputs and controlled distractors. Track false accepts
+at fixed coverage as well as recall. Finite-step attenuation preserves
+positive edges under the proved law. Any explicit deletion or addition
+must have its own control. The measured dense-profile drop occurs before
+sparsification, so it cannot be assigned to the top-25 cutoff.
+
 **Decision.** Withhold a plasticity claim unless it survives these matched
 controls on new families. A change that depends on arbitrary ordering
 fails the 2D invariance test. The directional history field is admissible
@@ -123,6 +166,11 @@ and screen all previously exposed scaffolds before confirmation. Measure
 coverage and leakage before computing any outcome. At smaller sizes,
 compare sparse graph construction with exact neighbors, dense solver
 output and readout parity. Budget the largest sizes from those runs.
+
+Test Core's coarse-to-fine approach where score intervals cover every
+candidate. Keep all candidates whose upper bounds reach the kth largest
+lower bound. Recompute exact scores and compare the ordered top ten,
+including cutoff ties. Measure the total cost against exhaustive search.
 
 Compare uniform, farthest-point, k-means++ and log-determinant selection
 in the downstream chart, with equal label and compute budgets. Any chart

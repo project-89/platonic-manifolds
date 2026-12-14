@@ -19,6 +19,10 @@ These are companion modules in Platonic Manifolds. They do not change the
 Foundation registry. [Local kernel receipt](local.json) ·
 [upstream dependency receipt](upstream.json) · [campaign](../../../docs/MOLECULAR_2D_ROADMAP.md)
 
+[Extended Foundation and Core survey](survey/README.md) adds seven
+ranking and spectral results against the Rung 2.4 checkout. The original
+25 proofs and their pinned replay below remain unchanged.
+
 ## New results in namespace `Molecular2D`
 
 | Module | PROVEN (Lean 4) under the indicated premises | How to use it |
