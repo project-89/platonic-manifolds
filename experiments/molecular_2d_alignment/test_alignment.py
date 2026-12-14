@@ -4,8 +4,8 @@ import unittest
 import numpy as np
 
 from zero_nn.procrustes import fit_rigid_procrustes
-from .align import Alignment, BRIDGE, LLM, PRIMARY, frame, project, rotate, score
-from .study import schedule
+from experiments.molecular_2d_alignment.align import Alignment, BRIDGE, LLM, PRIMARY, frame, project, rotate, score
+from experiments.molecular_2d_alignment.study import schedule
 
 
 class TestAlignment(unittest.TestCase):
