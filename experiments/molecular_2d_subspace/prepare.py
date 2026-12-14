@@ -75,12 +75,18 @@ def select(base, out, lib):
     old = [json.loads(s) for s in (inp/"cohort.jsonl").read_text().splitlines()]
     keys, scaffolds, texts = ({r[3] for r in old}, {r[4] for r in old}, {norm(r[2]) for r in old})
     extra = []
-    for item in json.loads(cohort.sources()[0].read_bytes())["items"]:
-        if item["ik14"] not in keys:
-            key,scaf,fp = components(Chem.MolFromSmiles(item["smiles"]))
-            keys.add(key)
-            scaffolds.add(scaf)
-            extra.append(fp)
+    source, _, _, *pages = cohort.sources()
+    items = json.loads(source.read_bytes())["items"]
+    main = [components(Chem.MolFromSmiles(r["smiles"])) for r in items]
+    other = cohort.supplementary(pages, items, [x[2] for x in main])
+    expected = json.loads((ROOT/"results/molecular_2d_scaling/raw/cohort.json").read_bytes())
+    if [r["chembl_id"] for r in other]!=expected["extra_ids"]:
+        raise ValueError("Historical supplementary pool changed")
+    supplement = [components(Chem.MolFromSmiles(r["smiles"])) for r in other]
+    for key,scaf,fp in main+supplement:
+        keys.add(key)
+        scaffolds.add(scaf)
+        extra.append(fp)
     rows, fresh, closest, secondary = [], [], [], []
     with ProcessPoolExecutor(6) as pool:
         for task in TASKS:
