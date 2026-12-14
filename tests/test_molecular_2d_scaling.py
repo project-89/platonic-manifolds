@@ -115,3 +115,15 @@ def test_long_budget_comparison_uses_only_endpoint_cells():
     assert np.all(delta["fixed_labels_size"] == .5)
     assert np.all(delta["fixed_labels_width"] == .5)
     assert np.all(delta["fixed_labels_interaction"] == 1)
+
+
+def test_positive_spectrum_width_and_scale():
+    from experiments.molecular_2d_scaling.spectrum import reference
+    eig = np.array([-10., 0., 1., 2., 3.])
+    ref = reference(eig)
+    assert ref["d95"] == 3
+    assert ref["relaxed_pr"] == pytest.approx(36 / 14)
+    assert reference(eig * 4) == ref
+    row = reference(np.ones(32))
+    assert row["retained"][:2] == [.5, 1.]
+    assert row["d95"] == 31
