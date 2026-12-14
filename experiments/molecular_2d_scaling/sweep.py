@@ -91,11 +91,11 @@ def readouts(z, queries, tr, te, y, ij, targets, raw=None):
     return out
 
 
-def capital(kt, cross, dim, seed):
+def capital(kt, cross, dim, seed, steps=400):
     n = len(kt)
     # Nested Gaussian coordinates, renormalized to each sphere by the solver.
     init = np.random.default_rng(seed).standard_normal((n, max(DIMS)))[:, :dim]
-    _, bath = solve_coherence_capital_lohe(kt, dim=dim, p=0.5, steps=400, seed=seed,
+    _, bath = solve_coherence_capital_lohe(kt, dim=dim, p=0.5, steps=steps, seed=seed,
                                            Z_init=init)
     initial = cross[n:]
     live = query_edges(initial, bath, 8)
@@ -138,14 +138,14 @@ def run(task):
     spell = readouts(names[np.ix_(refs, refs)], {"spelling": names[np.ix_(te, refs)]},
                      refs, te, y, ij, targets)["spelling"]
     receipt["spelling"] = {key: spell[key] for key in targets}
-    for n in ALL_SIZES:
+    for n in meta["sizes"]:
         tr = order[:n]
         kt, cross, raw = graph(kernel, desc, tr, te)
         profile = cross / np.linalg.norm(cross, axis=1, keepdims=True)
         base = readouts(profile[:n], {"profile": profile[n:]}, tr, te, y, ij, targets, raw)
         fits = {}
-        for d in DIMS:
-            z, q, diagnostics = capital(kt, cross, d, seed)
+        for d in meta["dims"]:
+            z, q, diagnostics = capital(kt, cross, d, seed, steps=meta.get("step_cap", 400))
             fits[d] = dict(diagnostics=diagnostics, arms=readouts(z, q, tr, te, y, ij, targets))
         receipt["sizes"][n] = dict(base=base, fits=fits)
         print(f"fold {fold} draw {draw} N={n} complete", flush=True)
@@ -156,6 +156,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--long-corners", action="store_true",
+                    help="Re-run the four main grid corners with 1,600 solver steps")
     args = ap.parse_args()
 
     def git(*cmd):
@@ -174,6 +176,8 @@ def main():
     meta.update(tier=TIER, python=platform.python_version(), numpy=np.__version__,
                 scipy=scipy.__version__, fixed_k=FIXED_K, dims=DIMS, sizes=ALL_SIZES,
                 pre_run_bundle_sha256=sha256((args.out / "lock.json").read_bytes()).hexdigest())
+    if args.long_corners:
+        meta.update(sizes=(SIZES[0], SIZES[-1]), dims=(DIMS[0], DIMS[-1]), step_cap=1600)
     write(args.out / "cohort.json", meta)
     tasks = [(f, r, args.out) for f in range(FOLDS) for r in range(DRAWS)]
     with ProcessPoolExecutor(args.workers, initializer=initialize, initargs=(meta, features)) as pool:

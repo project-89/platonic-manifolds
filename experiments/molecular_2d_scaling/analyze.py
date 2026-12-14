@@ -40,17 +40,24 @@ def sensitivity(groups, w, contrasts):
 
 def contrasts(hits):
     """Marginal size and width contrasts on the main grid, plus the context extension."""
-    live = hits[:, :, ARMS.index("live")]
+    if hits.shape[:2] == (2, 2):
+        # No context extension in the numerical sensitivity run.
+        main = hits
+    else:
+        main = hits[:-1]
+    live = main[:, :, ARMS.index("live")]
     out = {}
     for j, pool in enumerate(POOLS):
         x = live[:, :, j]
-        out[pool + "_size"] = (x[-2] - x[0]).mean(0)
-        out[pool + "_width"] = (x[:-1, -1] - x[:-1, 0]).mean(0)
-        out[pool + "_extension"] = (x[-1] - x[-2]).mean(0)
-        out[pool + "_interaction"] = (x[-2, -1] - x[0, -1]) - (x[-2, 0] - x[0, 0])
+        out[pool + "_size"] = (x[-1] - x[0]).mean(0)
+        out[pool + "_width"] = (x[:, -1] - x[:, 0]).mean(0)
+        if len(hits) > len(main):
+            extra = hits[-1, :, ARMS.index("live"), j]
+            out[pool + "_extension"] = (extra - x[-1]).mean(0)
+        out[pool + "_interaction"] = (x[-1, -1] - x[0, -1]) - (x[-1, 0] - x[0, 0])
         for i, arm in enumerate(ARMS[:-1]):
-            out[pool + "_vs_" + arm] = (x[:-1] - hits[:-1, :, i, j]).mean((0, 1))
-    out["more_labels_at_768"] = (live[-2, :, 1] - live[-2, :, 0]).mean(0)
+            out[pool + "_vs_" + arm] = (x - main[:, :, i, j]).mean((0, 1))
+    out["more_labels_at_768"] = (live[-1, :, 1] - live[-1, :, 0]).mean(0)
     return out
 
 
@@ -78,13 +85,18 @@ def analyze(path):
     if not np.array_equal(folds, grouped_folds(groups)):
         raise ValueError("Group split mismatch")
     full = np.ones_like(strict)
-    grid = (len(ALL_SIZES), len(DIMS))
+    sizes, dims = ALL_SIZES, DIMS
+    if meta.get("step_cap") == 1600:
+        sizes, dims = (SIZES[0], SIZES[-1]), (DIMS[0], DIMS[-1])
+    if meta["sizes"] != list(sizes) or meta["dims"] != list(dims):
+        raise ValueError("Unexpected grid")
+    grid = (len(sizes), len(dims))
     hits = np.full((*grid, len(ARMS), len(POOLS), DRAWS, len(y)), np.nan)
     wins = np.zeros((*grid, len(LANG), len(TARGETS), len(meta["classes"])))
     counts = np.zeros(len(meta["classes"]), dtype=int)
     rank = np.empty((*grid, FOLDS, DRAWS))
     diagnostics, ids, coverage = [], [], []
-    by_cell = {(n, d): [] for n in ALL_SIZES for d in DIMS}
+    by_cell = {(n, d): [] for n in sizes for d in dims}
     for f in range(FOLDS):
         te = np.flatnonzero(folds == f)
         a, b = pairs(y[te], groups[te])
@@ -100,9 +112,9 @@ def analyze(path):
                     or np.intersect1d(order, te).size):
                 raise ValueError("Split, seed or pair mismatch")
             coverage.append(len(np.unique(y[order[:SIZES[0]]])))
-            for i, n in enumerate(ALL_SIZES):
+            for i, n in enumerate(sizes):
                 cell = rec["sizes"][str(n)]
-                for j, d in enumerate(DIMS):
+                for j, d in enumerate(dims):
                     fit = cell["fits"][str(d)]
                     info = fit["diagnostics"]
                     rank[i, j, f, r] = info["pr"]
@@ -127,8 +139,8 @@ def analyze(path):
     mean_hits = hits.mean(-2)
     metrics = {"macro": mean_hits @ weights(y, full), "strict": mean_hits @ weights(y, strict)}
     cells = []
-    for i, n in enumerate(ALL_SIZES):
-        for j, d in enumerate(DIMS):
+    for i, n in enumerate(sizes):
+        for j, d in enumerate(dims):
             runs = by_cell[n, d]
             cell = dict(n=n, d=d, pr=rank[i, j].mean(), arms={},
                         converged=sum(x["converged"] for x in runs),

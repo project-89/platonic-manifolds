@@ -105,3 +105,13 @@ def test_class_weights_and_marginal_contrasts():
     assert np.all(delta["more_labels_at_768"] == 1)
     result = report.sensitivity(y, np.full(5, .2), delta)
     np.testing.assert_allclose(result["available_size"]["interval"], [1., 1.])
+
+
+def test_long_budget_comparison_uses_only_endpoint_cells():
+    hits = np.zeros((2, 2, len(sweep.ARMS), 2, 5))
+    hits[1, 1, -1, 0] = 1.
+    delta = report.contrasts(hits)
+    assert "fixed_labels_extension" not in delta
+    assert np.all(delta["fixed_labels_size"] == .5)
+    assert np.all(delta["fixed_labels_width"] == .5)
+    assert np.all(delta["fixed_labels_interaction"] == 1)
