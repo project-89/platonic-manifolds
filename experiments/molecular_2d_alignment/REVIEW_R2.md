@@ -1,0 +1,1 @@
+**R2 PASS · PRELIMINARY / EXPLORATORY.** At N=M=768 and D=256, `common_target.py` holds each candidate’s training-centered full-space norm fixed across R. The resulting dot product equals the cosine of the lifted prediction against the same full target. Width still changes the fitted predictor. This addresses the R1 caveat for R comparisons only. Read-only review, no runs.
