@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Molecular and language geometry on new scaffolds</title><style>
+/* standalone */
+:root{color-scheme:light dark;--foreground:light-dark(#182a34,#f0f4fa);--muted-foreground:light-dark(#55626e,#b0bac6);--border:light-dark(#d9dfe4,#424954);--ring:light-dark(#146264,#81d9e3);--secondary:light-dark(#eef5f6,#203d40);--chart-2:light-dark(#009885,#3edac7);--chart-3:light-dark(#de9341,#fdb224);--font-sans:system-ui,sans-serif}
+html{padding:2vw;max-width:830px;margin:auto}
+/* inline */
+body{margin:0;color:var(--foreground);font:14px/1.45 var(--font-sans);font-variant-numeric:tabular-nums}
+h3{font-size:17px;margin:0;letter-spacing:-.025em}
+p,footer{margin:4px 0 10px;font-size:12px;color:var(--muted-foreground)}
+nav{display:flex;gap:6px;margin:13px 0 8px}
+button,select{color:var(--foreground);background:transparent;border:1px solid var(--border);border-radius:6px;padding:6px 9px;font:inherit;font-size:12px;cursor:pointer}
+button[aria-pressed=true]{border-color:var(--ring);background:var(--secondary)}
+select{max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px}
+tr>*{font-weight:400;text-align:right;padding:7px 1px}
+tr>*:first-child{text-align:left;white-space:nowrap;width:16%}
+tr:nth-child(even) td{padding-bottom:11px;border-bottom:1px solid var(--border)}
+tr:nth-child(even) td:first-child{border-bottom:1px solid var(--border)}
+th{color:var(--muted-foreground);font-size:12px;vertical-align:bottom}
+th.plot{width:40%}
+.scale{position:relative;display:flex;justify-content:space-between;color:var(--muted-foreground);font-size:11px}
+.track{position:relative;height:15px;background:color-mix(in srgb,var(--border) 27%,transparent);border-radius:2px}
+.track i,.track b{height:100%;position:absolute;left:0;top:0;border-radius:2px}
+.track b{background:var(--chart-2)}
+.track i{background:color-mix(in srgb,var(--chart-2) 34%,transparent)}
+.track em{position:absolute;height:21px;top:-3px;left:90%;border-left:1px dashed var(--foreground)}
+footer{margin-top:10px}
+strong{font-size:inherit}
+@media(max-width:480px){td{font-size:11px}th{font-size:10px}th.plot{width:32%}button,select{font-size:11px;padding:6px}nav{gap:4px}tr>*:first-child{width:19%}}
+</style></head><body>
+<h3>Do molecules and words share a geometry?</h3>
+<p>PRELIMINARY / EXPLORATORY · 1,536 unseen scaffolds · 256 per row · No LLM</p>
+<nav><button id="plane">Shared subspace</button><button id="native">Before projection</button><button id="pair">Right vs wrong</button></nav>
+<select aria-label="Projection width" id="rank"><option value="32">32 dimensions · primary</option><option value="8">8 dimensions</option><option value="16">16 dimensions</option><option value="64">64 dimensions</option><option value="128">128 dimensions</option><option value="256">256 dimensions</option></select>
+<select aria-label="Wording controls" id="controls" hidden><option value="extended">Six wording controls · primary</option><option value="original">Token counts and trigrams</option><option value="cka">No wording controls</option></select>
+<div aria-live="polite"><p id="desc"></p><table><thead id="head"></thead><tbody id="rows"></tbody></table><footer id="note"></footer></div>
+<footer>English excludes natural-product descriptions. Source uses the repeated origin template. Name uses systematic chemical names. A and B are separate query sets with the same references.</footer>
+<script>
+const records=__DATA__, by=id=>document.getElementById(id);
+let projection=true,matching=false;
+const pair=by('pair'),plane=by('plane'),native=by('native'),rank=by('rank'),controls=by('controls');
+const fmt=(v,d=3)=>Math.abs(v)<.5*Math.pow(10,-d)?(0).toFixed(d):v.toFixed(d).replace('-','−');
+function draw(){
+ plane.setAttribute('aria-pressed',projection);native.setAttribute('aria-pressed',!projection&&!matching);pair.setAttribute('aria-pressed',matching);
+ rank.hidden=!projection;controls.hidden=projection||matching;
+ if(matching){
+  by('head').innerHTML='<tr><th>Panel</th><th>Correct</th><th>Wrong</th><th>Atlas<br>difference</th><th>Counts<br>difference</th></tr>';
+  by('desc').textContent='32D mean cosine with the correct text versus the other 255 texts, holding the projection fixed. Post hoc comparison.';
+  by('rows').innerHTML=records.map(r=>'<tr><td>'+r.label+'</td>'+r.pairs.map((v,i)=>'<td>'+(i===2?'<strong>'+fmt(v)+'</strong>':fmt(v))+'</td>').join('')+'</tr>').join('');
+  by('note').textContent='The last two columns subtract the wrong-text mean from the correct-text mean in each representation. Counts use their own fitted subspaces. The pairings stay the same.';
+  return;
+ }
+ const main=rank.value==='32', plot='<div class="scale"><span>0</span><span>0.5</span><span>1</span></div>';
+ const titles=projection?['Panel',plot,'Fitted',main?'Best<br>possible':'Shuffled<br>fit','Angle<br>CKA','D']:['Panel','Atlas','Token<br>counts','Random<br>codes','Reassigned<br>atlas'];
+ by('head').innerHTML='<tr>'+titles.map((t,i)=>'<th class="'+(projection&&i===1?'plot':'')+'">'+t+'</th>').join('')+'</tr>';
+ by('desc').textContent=projection?(main?'Mean paired cosine. Dark bars use the training fit. Pale extensions give the best rotation with every answer revealed. Dashed line at 0.90.':'Mean paired cosine after fitting on reference molecules. These widths are exploratory.'):'Neighborhood agreement (CKA) on the original unit directions, with no fitted rotation.';
+ by('rows').innerHTML=records.map(r=>{
+  const [v,c,d,base,shuf]=r.widths[rank.value];
+  const bar='<div class="track">'+(main?'<i style="width:'+100*r.ceiling+'%"></i>':'')+'<b style="width:'+100*Math.max(0,v)+'%"></b>'+(main?'<em></em>':'')+'</div>';
+  const cols=projection?[bar,'<strong>'+fmt(v)+'</strong>',fmt(main?r.ceiling:shuf),fmt(c),fmt(d)]:r[controls.value].map((x,i)=>i?fmt(x,4):'<strong>'+fmt(x,4)+'</strong>');
+  return '<tr><td>'+r.label+'</td>'+cols.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+ }).join('');
+ by('note').textContent=projection?'Angle CKA measures agreement of pairwise similarities. Higher is closer. D measures relative distortion. Zero is ideal, and the primary tolerance is 0.35.':'Each random control averages eight dictionaries. The reassigned atlas swaps tokens within frequency groups. After residualization, token counts are zero by construction. Values are on the original CKA scale.';
+}
+plane.onclick=()=>{projection=true;matching=false;draw()};native.onclick=()=>{projection=false;matching=false;draw()};pair.onclick=()=>{projection=false;matching=true;draw()};controls.onchange=rank.onchange=draw;draw();
+</script></body></html>

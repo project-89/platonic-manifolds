@@ -87,6 +87,16 @@ also rules out exact alignment of the original unit vectors at the best
 name setting. Reserve independent, vocabulary-controlled descriptions
 for testing corpus-specific information and shared subspaces.
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L3A](../experiments/molecular_2d_subspace/README.md)
+tested fresh scaffolds. The unfitted English residual after wording
+controls was −0.0005 and 0.0069 in the two halves. Neither passed the
+test against zero. The 32D projected spaces also failed the angle
+test even when a rotation saw all answers. The [panel proof](../experiments/molecular_2d_subspace/lean/README.md)
+explains why rotation cannot repair a discrepancy between Grams.
+Report the name correspondence and the failed approximation together.
+For the next study, measure how well two independent descriptions of
+one molecule agree with each other before comparing either to structure.
+
 ### Decisive study · HYPOTHESIS
 
 **Question.** Does a 2D graph improve prediction of a frozen recipient's

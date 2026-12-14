@@ -4,6 +4,18 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L3A](../experiments/molecular_2d_subspace/README.md)
+tested 1,536 new scaffolds. Neither English half retained a reliable
+association after six wording controls. In 32D the most favorable
+rotation, even given every answer, reached mean cosines of 0.529 and
+0.520. The fixed spaces failed the approximate isometry test. Correct
+systematic names still had a large advantage over mismatched names.
+See the [panel comparisons](../results/molecular_2d_subspace/subspaces.html).
+
+**PROVEN (Lean 4)** · The [panel bound](../experiments/molecular_2d_subspace/lean/README.md)
+extends the single-pair obstruction to mean squared errors across a
+whole panel, with an optional symmetric weighting of pairs.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-06A](../experiments/molecular_2d_matrix/README.md)
 tested 25 molecular manifolds against a fixed 1,024D ZeroNN language
 atlas, without an LLM. At a fixed 768 pairs and 128D map, growing the
@@ -72,7 +84,8 @@ mechanism and its cost explicitly.
 ## Experiments and decisions
 
 The first three studies and M2D-L1 through L2 use previously inspected data.
-M2D-06A adds two new development panels. The remaining parts of M2D-04
+M2D-06A adds two new development panels. M2D-L3A uses six new query
+sets drawn from the same sources. The remaining parts of M2D-04
 through 07 and M2D-L3 are **HYPOTHESIS**. These briefs identify the comparisons to lock, with
 no confirmation data opened or implied. The owner of each experiment is
 the 2D molecular track in Platonic Manifolds. The research desk coordinates
@@ -182,6 +195,20 @@ close. The two 1B 1,024D lag-two views scored 22.88% and 23.41%.
 Do not infer a corpus scaling law from different domain mixes.
 
 ### M2D-L3 · Does the remaining similarity generalize? · HYPOTHESIS
+
+**M2D-L3A · PRELIMINARY / EXPLORATORY** · Complete for the fixed
+graph and atlas. [Results](../experiments/molecular_2d_subspace/README.md) ·
+[Independent review](../experiments/molecular_2d_subspace/REVIEW_POST.md) ·
+[Replay](../experiments/molecular_2d_subspace/REPLAY.md). Keep these
+scaffolds out of future confirmation. Hold the corpus-specific claim.
+
+**M2D-L3B · HYPOTHESIS** · Collect two independently worded descriptions
+of each new molecule. First measure agreement between the two text views.
+Then test whether the correct molecular identity beats wrong molecules
+matched on class and size for both phrasings. Hold the common-subspace
+claim if either phrasing fails the predeclared tolerance or a weighted
+count representation performs as well. Keep the same candidate text
+space for comparisons of predictive accuracy.
 
 Lock independent descriptions and fresh structural groups before scoring.
 Separate the no-rotation comparison from prediction. Exclude within-group

@@ -9,6 +9,9 @@ The [paper briefs and Lean references](docs/PLATONIC_FOLLOW_UPS.md) lay out the
 controls and the results that would rule out each claim.
 
 - **2D molecules** · [Program 4B roadmap](docs/MOLECULAR_2D_ROADMAP.md),
+  [shared subspaces on 1,536 new scaffolds](experiments/molecular_2d_subspace/README.md)
+  (**PRELIMINARY / EXPLORATORY**),
+  [angle and wording controls](results/molecular_2d_subspace/subspaces.html),
   [100,000 structures × up to 2,048 dimensions](experiments/molecular_2d_matrix/README.md)
   (**PRELIMINARY / EXPLORATORY**),
   [interactive scaling matrix](results/molecular_2d_matrix/matrix.html),
