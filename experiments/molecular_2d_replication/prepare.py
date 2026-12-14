@@ -6,8 +6,7 @@ import subprocess
 import sys
 
 import numpy as np
-from scipy.optimize import Bounds, LinearConstraint, milp
-from scipy.sparse import csc_matrix
+import networkx as nx
 
 from experiments.molecular_2d_aspects.prepare import curate
 from experiments.molecular_2d_matrix.prepare import ROOT, clean, features, digest, save
@@ -35,16 +34,12 @@ def matching(x):
     diff=np.abs(x[i]-x[j])/LIMITS
     ok=np.all(diff<=1+1e-12,axis=1)&((x[i,2]>0)==(x[j,2]>0))
     i,j=i[ok],j[ok]
-    edges=np.arange(len(i))
-    incidence=csc_matrix((np.ones(2*len(i)),(np.r_[i,j],np.r_[edges,edges])),shape=(n,len(i)))
-    loss=(diff[ok]**2).sum(1)
-    objective=loss-(6*n+1)
-    sol=milp(objective,integrality=1,bounds=Bounds(0,1),constraints=LinearConstraint(incidence,0,1),
-             options=dict(mip_rel_gap=0.0))
-    if not sol.success:
-        raise RuntimeError(sol.message)
-    chosen=sol.x>.5
-    pairs=np.column_stack([i[chosen],j[chosen]])
+    # Integer edge weights make ties deterministic at 1e-9 resolution.
+    loss=np.rint(1e9*(diff[ok]**2).sum(1)).astype(np.int64)
+    graph=nx.Graph()
+    graph.add_weighted_edges_from(zip(i.tolist(),j.tolist(),(-loss).tolist()))
+    chosen=nx.max_weight_matching(graph,maxcardinality=True)
+    pairs=np.asarray(sorted(tuple(sorted(edge)) for edge in chosen),dtype=int).reshape(-1,2)
     if len(np.unique(pairs))!=pairs.size:
         raise ValueError("Repeated molecule")
     return pairs
