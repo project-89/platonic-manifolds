@@ -1,0 +1,5 @@
+Story Emerging from the Data — PRELIMINARY / EXPLORATORY
+
+**PASS.** At 768 pairs and map width 128, growing the graph from 1,280 to 100,000 structures at D=256 changed Top-10 hits by −35 systematic names, −9 prose and +2 drugs. Widening the largest graph from 128 to 2,048 dimensions cost 255 of 512 name hits. At the largest fully paired name setting, live updates gained 82 hits over frozen queries, yet the random-token bridge reached 245 versus 240 live and the post hoc direct vote reached 468. This supports a setting-specific update benefit and leaves corpus specificity unestablished.
+
+At `96296b0`, I independently reproduced all 3,017 Top-1, Top-10 and mean cosine summaries from 1,102,510 archived query decisions, plus all 54 contrasts and conditional bootstrap bands. Input, graph and retrieval manifests matched. Recorded connectivity and multiring scaffold splits were disjoint, with graph query fingerprint maxima below 0.40. Geometry arithmetic checked out. The worst-row error floors of 0.418–0.840 concern original unit directions. I did not rerun the solver or regenerate Grams.
