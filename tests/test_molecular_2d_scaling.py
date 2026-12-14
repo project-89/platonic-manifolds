@@ -127,3 +127,21 @@ def test_positive_spectrum_width_and_scale():
     row = reference(np.ones(32))
     assert row["retained"][:2] == [.5, 1.]
     assert row["d95"] == 31
+
+
+def test_retained_summaries_and_width_table():
+    from experiments.molecular_2d_scaling.spectrum import RESULTS, summarize
+    for directory, filename in (("raw", "summary.json"), ("long", "long_summary.json")):
+        saved = json.loads((RESULTS / filename).read_bytes())
+        computed = report.analyze(RESULTS / directory)
+        assert computed["fits"] == saved["fits"]
+        assert computed["strict_disjoint_greedy"] == saved["strict_disjoint_greedy"]
+        for key, effect in computed["contrasts"].items():
+            expected = saved["contrasts"][key]
+            assert effect["delta"] == pytest.approx(expected["delta"], abs=1e-12)
+            np.testing.assert_allclose(effect["interval"], expected["interval"], atol=1e-12)
+    spectrum = json.loads((RESULTS / "spectrum.json").read_bytes())
+    for actual, expected in zip(summarize(spectrum["rows"]), spectrum["summary"], strict=True):
+        assert actual["d95"] == expected["d95"]
+        assert actual["relaxed_pr"] == pytest.approx(expected["relaxed_pr"])
+        np.testing.assert_allclose(actual["retained"], expected["retained"])

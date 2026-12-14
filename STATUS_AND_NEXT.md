@@ -14,6 +14,12 @@ preserved as a historical snapshot.
 - **PRELIMINARY / EXPLORATORY** · [Within-class assignment](experiments/zero_nn_e7_frontier/NAME_ALIGNMENT_DEV.md)
   recovered information about name morphology. Live query edges showed no
   clear advantage over fixed edges.
+- **PRELIMINARY / EXPLORATORY** · [M2D-01](experiments/molecular_2d_scaling/README.md)
+  found a larger benefit from width as the 2D graph grew. With 128 labels,
+  128 → 768 structures added 1.63 points of class-balanced recall. Using
+  the other 640 labels added 9.00 points. Raw similarity led on average.
+  The [3D handoff](experiments/molecular_2d_scaling/R3D_HANDOFF.md)
+  specifies the ten elements and the matched comparison.
 - **HYPOTHESIS** · The molecular follow-up needs new scaffold blocks and a
   name-controlled endpoint. The EEG follow-up needs blinded live versus replay
   trials across reseated sittings. [Paper 09](papers/09_zero_nn_closed_loop_eeg_language_diffusion/README.md)

@@ -41,6 +41,17 @@ molecular geometry across unseen scaffolds*
   0.6253. Retain the unprojected similarities. [Paper 02](../papers/02_3d_molecular_resonance/README.md)
   asks a distinct question about adding 3D fields. Keep this paper strictly 2D.
 
+### First scaling results · PRELIMINARY / EXPLORATORY
+
+[The 2D sweep](../experiments/molecular_2d_scaling/README.md) held the
+same 128 labeled references fixed within each fold and draw. Widening from
+16 to 256 dimensions changed macro recall by −0.07 points at 128 structures
+and +2.31 at 768. Additional labels contributed most of the total improvement.
+The [interactive grid](../results/molecular_2d_scaling/scaling.html)
+compares both label budgets with the measured effective dimension. The live
+arm did not beat fixed Capital on average. Spelling alone still led on the
+within-class name task. All of these molecules remain development cases.
+
 ### Decisive study · HYPOTHESIS
 
 **Question.** Does a 2D graph improve prediction of a frozen recipient's
@@ -87,8 +98,11 @@ activity or clinical utility.
    Any subsequent injection experiment needs a distinct causal endpoint that
    changes under a same-class swap.
 
-**First deliverable** · A split and power report showing how many independent
-stem-free, scaffold-novel pairs survive each filter before any GPU work.
+**Feasibility so far** · In the development cohort, 152 strict same-class
+pairs reduce to 39 under greedy sampling without group reuse. See the
+[split and power calculation](../experiments/molecular_2d_scaling/README.md#can-the-geometry-identify-a-molecule-inside-its-class).
+Repeat the count on a fresh cohort and power the paired comparison with
+spelling before committing GPU time.
 The planned main figure follows one pair through both assignments and shows
 how much of the measured signal survives each control.
 

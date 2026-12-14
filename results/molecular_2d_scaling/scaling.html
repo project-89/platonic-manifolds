@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D molecular geometry · Scaling study</title>
+<style>
+:root {
+  color-scheme:light dark;
+  --ink:var(--foreground,CanvasText);
+  --quiet:var(--muted-foreground,light-dark(#576171,#b7c2d6));
+  --line:var(--border,light-dark(#d8dfe6,#414855));
+  --teal:light-dark(#007e76,#3dd8bf);
+  --blue:light-dark(#4253bb,#97a7ff);
+  --gray:light-dark(#687484,#b0bcc9);
+}
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:850px;margin:auto}
+header,small,footer,.hint{font-size:12px;color:var(--quiet)}
+header{display:flex;gap:6px 12px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+h2{margin:0 0 4px;font-size:16px;font-weight:620;letter-spacing:-.25px}
+.bar{display:grid;grid-template-columns:165px 1fr 57px;align-items:center;gap:10px;font-size:13px;margin:10px 0}
+.track{display:flex;overflow:hidden;height:13px;background:color-mix(in srgb,var(--gray) 9%,transparent);border-radius:3px}
+.bar b{text-align:right;font-weight:570}
+hr{border:none;margin:18px 0;border-top:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:4px;margin-top:10px}
+.legend span{display:flex;align-items:center;gap:6px;color:var(--quiet);font-size:12px}
+.legend i{width:9px;height:9px;border-radius:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0}
+button{font:inherit;font-size:12px;line-height:20px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);color:var(--ink);background:transparent;cursor:pointer}
+button[aria-pressed=true]{color:var(--teal);background:color-mix(in srgb,var(--teal) 10%,transparent);font-weight:600;border-color:var(--teal)}
+button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px;margin:4px -4px;font-size:13px}
+th{font-size:12px;color:var(--quiet);font-weight:500}
+td,th{height:29px;text-align:center;padding:0}
+th:first-child{width:86px;text-align:left}
+td{border-radius:4px}
+tbody tr:last-child td,tbody tr:last-child th{border-top:2px dashed var(--line)}
+.hint{margin-top:6px;min-height:20px}
+footer{margin-top:5px}
+@media(max-width:500px){
+.bar{grid-template-columns:128px minmax(45px,1fr) 47px;font-size:11px;gap:6px}
+table{font-size:11px;border-spacing:2px}
+th,small,header,footer,.hint,.legend span{font-size:11px}
+th:first-child{width:59px}
+button{font-size:11px;padding:3px 6px}
+h2{font-size:15px}
+.legend{column-gap:10px}
+}
+</style>
+<main>
+<header><span>2D molecules · Exploratory</span><span>1,011 molecules · 27 classes · 5 grouped folds</span></header>
+<h2>More structures helped. More labels helped most.</h2>
+<small>Class-balanced recall, averaged over five widths</small>
+<div id="bars"></div>
+<div class="legend">
+<span><i style="background:var(--blue)"></i>Starting recall</span>
+<span><i style="background:var(--teal)"></i><span id="structure"></span></span>
+<span><i style="background:var(--chart-3,#d58a29)"></i><span id="labels"></span></span>
+</div>
+<hr>
+<h2>What changes as the manifold gets wider?</h2>
+<nav aria-label="Choose a measurement"></nav>
+<div id="caption" class="hint" aria-live="polite"></div>
+<table aria-label="Molecule count by manifold dimension">
+<thead><tr><th>Structures</th><th>16D</th><th>32D</th><th>64D</th><th>128D</th><th>256D</th></tr></thead>
+<tbody></tbody>
+</table>
+<div id="note" class="hint"></div>
+<footer>* Separate extension with 512 additional unlabeled structures. The mix of molecules changes.</footer>
+</main>
+<script type="application/json" id="measurements">[{"fixed":10.2501686,"all":10.2501686,"raw":12.6217494,"rank":11.3898164,"match":59.6204703,"spelling":67.9144934,"spectrum":95.4228095},{"fixed":10.2405972,"all":10.2405972,"raw":12.6217494,"rank":16.8499194,"match":57.0501119,"spelling":67.9144934,"spectrum":99.7043138},{"fixed":10.1799829,"all":10.1799829,"raw":12.6217494,"rank":18.5788866,"match":59.1454308,"spelling":67.9144934,"spectrum":100.0},{"fixed":10.1799829,"all":10.1799829,"raw":12.6217494,"rank":18.5796626,"match":59.147755,"spelling":67.9144934,"spectrum":100.0},{"fixed":10.1799829,"all":10.1799829,"raw":12.6217494,"rank":18.5796034,"match":59.1471368,"spelling":67.9144934,"spectrum":100.0},{"fixed":10.4490677,"all":12.4222174,"raw":16.6859432,"rank":13.9377621,"match":58.3601045,"spelling":67.9144934,"spectrum":82.6825439},{"fixed":10.9619123,"all":13.7932329,"raw":16.6859432,"rank":23.6218204,"match":57.0478273,"spelling":67.9144934,"spectrum":94.3423909},{"fixed":11.3704524,"all":14.2337032,"raw":16.6859432,"rank":35.5400356,"match":57.8684674,"spelling":67.9144934,"spectrum":99.5819641},{"fixed":10.9373474,"all":13.9625208,"raw":16.6859432,"rank":39.6834574,"match":56.7022484,"spelling":67.9144934,"spectrum":100.0},{"fixed":10.9030539,"all":13.9541223,"raw":16.6859432,"rank":39.6856106,"match":56.7040299,"spelling":67.9144934,"spectrum":100.0},{"fixed":10.7330241,"all":14.5050654,"raw":21.6882926,"rank":15.1243658,"match":57.8763517,"spelling":67.9144934,"spectrum":64.8049787},{"fixed":11.277364,"all":16.451962,"raw":21.6882926,"rank":27.8089001,"match":56.9847019,"spelling":67.9144934,"spectrum":81.55438},{"fixed":12.3701826,"all":18.1353461,"raw":21.6882926,"rank":47.4346883,"match":57.4046219,"spelling":67.9144934,"spectrum":93.8883828},{"fixed":12.7669068,"all":19.1496246,"raw":21.6882926,"rank":72.1863496,"match":58.2761517,"spelling":67.9144934,"spectrum":99.5781282},{"fixed":12.3431346,"all":19.2980692,"raw":21.6882926,"rank":81.1522099,"match":59.4144881,"spelling":67.9144934,"spectrum":100.0},{"fixed":10.5874711,"all":15.7669734,"raw":24.7349661,"rank":15.462432,"match":58.3163481,"spelling":67.9144934,"spectrum":53.2291745},{"fixed":11.1821141,"all":18.5340555,"raw":24.7349661,"rank":29.5898876,"match":57.6731583,"spelling":67.9144934,"spectrum":71.7962149},{"fixed":12.1169566,"all":22.1191745,"raw":24.7349661,"rank":52.8264272,"match":57.7586068,"spelling":67.9144934,"spectrum":87.0304992},{"fixed":12.4122304,"all":23.5027385,"raw":24.7349661,"rank":86.8817619,"match":56.2729773,"spelling":67.9144934,"spectrum":97.1069454},{"fixed":12.9011408,"all":24.2626477,"raw":24.7349661,"rank":120.3619742,"match":58.3722127,"spelling":67.9144934,"spectrum":99.9923322},{"fixed":10.5763663,"all":17.2579954,"raw":24.7982197,"rank":15.6009711,"match":55.3046385,"spelling":67.9144934,"spectrum":36.5640558},{"fixed":10.7782555,"all":19.2516116,"raw":24.7982197,"rank":30.6210829,"match":54.8669078,"spelling":67.9144934,"spectrum":54.2184663},{"fixed":12.1128296,"all":22.5990862,"raw":24.7982197,"rank":58.6509767,"match":54.3469334,"spelling":67.9144934,"spectrum":72.0681692},{"fixed":11.9318629,"all":24.9171743,"raw":24.7982197,"rank":105.3773992,"match":56.3436865,"spelling":67.9144934,"spectrum":87.6586414},{"fixed":11.5537069,"all":25.4652309,"raw":24.7982197,"rank":173.9209042,"match":53.4088598,"spelling":67.9144934,"spectrum":97.7659742}]</script>
+<script>
+const get=id=>document.getElementById(id)
+const data=JSON.parse(get('measurements').textContent)
+const means=(i,k)=>data.slice(i*5,i*5+5).reduce((a,c)=>a+c[k],0)/5
+const base=means(0,'fixed'), fixed=means(3,'fixed'), all=means(3,'all'), raw=means(3,'raw')
+const seq=[base,fixed-base,all-fixed]
+const colors=['var(--blue)','var(--teal)','var(--chart-3,#d58a29)','var(--gray)']
+const labels=['128 graphs · 128 labels','768 graphs · 128 labels','768 graphs · 768 labels','Raw 2D · 768 labels']
+get('bars').innerHTML=[base,fixed,all,raw].map((v,i)=>{
+ const parts=i===3?[0,0,0,raw]:seq.slice(0,i+1)
+ return '<div class="bar"><span>'+labels[i]+'</span><div class="track">'+parts.map((n,j)=>'<i style="background:'+colors[j]+';width:'+n/26*100+'%"></i>').join('')+'</div><b>'+v.toFixed(2)+'%</b></div>'
+}).join('')
+get('structure').textContent='Structures +'+seq[1].toFixed(2)+' pp'
+get('labels').textContent='Labels +'+seq[2].toFixed(2)+' pp'
+const modes={
+ fixed:['128 labels','Class-balanced recall (%) with 128 labeled references at every size.','At 128 structures, width had little effect. At 768, going from 16D to 256D gained '+(data[19].fixed-data[15].fixed).toFixed(2)+' points.'],
+ all:['All labels','Class-balanced recall (%) with every available label, up to 768.','The query molecules stay the same. Wider manifolds help most with larger reference sets.'],
+ rank:['Effective dimension','Participation ratio of the fitted anchors. Higher values mean more dimensions in use.','At 256D, the effective dimension rose from '+data[4].rank.toFixed(1)+' to '+data[19].rank.toFixed(1)+' as the graph grew from 128 to 768 structures.'],
+ spectrum:['Spectrum','Positive spectral weight retained at each width (% of squared eigenvalues, post hoc).','Median widths for 95% retention were 16, 34, 71 and 106 in the main study. The separate extension reached 200.'],
+ match:['Name matching','Correct within-class assignments (%) to frozen name vectors, with ties worth half.','These pairs overlap. A spelling-only control scored '+data[0].spelling.toFixed(2)+'%. More structures did not reliably improve matching.']
+}
+const nav=document.querySelector('nav')
+function show(key){
+ for(const b of nav.children)b.setAttribute('aria-pressed',b.dataset.key===key)
+ get('caption').textContent=modes[key][1]
+ get('note').textContent=modes[key][2]
+ const vals=data.map(c=>c[key]), lo=Math.min(...vals), hi=Math.max(...vals)
+ document.querySelector('tbody').innerHTML=['128','256','512','768','1,280*'].map((label,i)=>
+ '<tr><th scope="row">'+label+'</th>'+vals.slice(i*5,i*5+5).map(v=>{
+ const shade=5+40*(v-lo)/(hi-lo)
+ return '<td style="background:color-mix(in srgb,var(--teal) '+shade+'%,transparent)">'+v.toFixed(key==='rank'?1:2)+'</td>'
+ }).join('')+'</tr>').join('')
+}
+for(const [key,m] of Object.entries(modes)){
+ const b=document.createElement('button')
+ b.textContent=m[0]; b.dataset.key=key
+ b.onclick=()=>show(key); nav.append(b)
+}
+show('fixed')
+</script>
+</html>

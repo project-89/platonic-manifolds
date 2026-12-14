@@ -8,7 +8,10 @@ Our next two studies ask which details survive a change of representation.
 The [paper briefs and Lean references](docs/PLATONIC_FOLLOW_UPS.md) lay out the
 controls and the results that would rule out each claim.
 
-- **2D molecules** · Start with the [E7c archive and CPU replay](experiments/zero_nn_e7_frontier/README.md).
+- **2D molecules** · [Scaling study and interactive results](experiments/molecular_2d_scaling/README.md)
+  (**PRELIMINARY / EXPLORATORY**) separate adding more structures from
+  adding labels across five manifold widths. See also the
+  [E7c archive and CPU replay](experiments/zero_nn_e7_frontier/README.md).
   The [same-class name probe](experiments/zero_nn_e7_frontier/NAME_ALIGNMENT_DEV.md)
   tests a naming confound using the current Coherence Capital solver.
 - **Scalp EEG** · Start with [Paper 08](papers/08_zero_nn_neural_language_manifold/README.md)
