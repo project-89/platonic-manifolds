@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import pathlib
+import re
+
 import numpy as np
 from scipy.spatial.transform import Rotation
 
@@ -269,19 +271,34 @@ def test_adiabatic_burg_step_gauge_continuity_and_zero_inter_query_drift():
     assert float(np.max(np.abs(zq_ref[1:] - zq_pert[1:]))) == 0.0
 
 
+# Audit transcripts and the Muse test quote the bare scan prefixes. Require
+# a home-directory component, and check both macOS and Linux workstations.
+HOME_PATH = re.compile(r"""/(?:Users|home)/[^\s/`"'|]""")
+
+
+def test_home_path_pattern():
+    for prefix in ("/" + "Users/", "/" + "home/"):
+        assert HOME_PATH.search(prefix + "someone/work")
+        assert HOME_PATH.search(prefix + ".local/data")
+        assert not HOME_PATH.search(f'`{prefix}` "{prefix}" {prefix}|')
+
+
 def test_public_repo_zero_local_path_leaks():
     repo = pathlib.Path(__file__).resolve().parents[1]
-    needle = "/" + "Users/"
     skip_dirs = {".git", ".venv", "__pycache__", ".pytest_cache", "cache", "build", "dist"}
+    manifest = repo / "experiments/zero_nn_e7_frontier/E7c.sha256"
+    frozen = {repo / line.split("  ", 1)[1] for line in manifest.read_text().splitlines()}
     bad = []
     for p in repo.rglob("*"):
-        if (
-            p.is_file()
-            and not (skip_dirs & set(p.parts))
-            and not any(part.endswith(".egg-info") for part in p.parts)
+        parts = p.relative_to(repo).parts
+        if p in frozen and p.suffix == ".npz":
+            continue
+        if p in frozen or (
+            p.is_file() and not (skip_dirs & set(parts))
+            and not any(part.endswith(".egg-info") for part in parts)
             and p.suffix in {".py", ".md", ".toml", ".cff", ".yaml", ".yml", ".json"}
         ):
             txt = p.read_text(errors="ignore")
-            if needle in txt:
+            if HOME_PATH.search(txt):
                 bad.append(str(p.relative_to(repo)))
     assert not bad, f"Local machine path leaked in public repo files: {bad}"
