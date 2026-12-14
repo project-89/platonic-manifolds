@@ -9,6 +9,8 @@ The [paper briefs and Lean references](docs/PLATONIC_FOLLOW_UPS.md) lay out the
 controls and the results that would rule out each claim.
 
 - **2D molecules** · [Program 4B roadmap](docs/MOLECULAR_2D_ROADMAP.md),
+  [structure → ZeroNN language → frozen model alignment](experiments/molecular_2d_alignment/README.md),
+  [interactive alignment results](results/molecular_2d_alignment/alignment.html),
   [molecular Lean proofs](experiments/molecular_2d_geometry/lean/README.md),
   [M2D-03 solver and voting results](experiments/molecular_2d_solvers/README.md)
   and [M2D-02 representations](experiments/molecular_2d_geometry/README.md).

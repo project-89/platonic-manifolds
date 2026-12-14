@@ -56,6 +56,18 @@ compares both label budgets with the measured effective dimension. The live
 arm did not beat fixed Capital on average. Spelling alone still led on the
 within-class name task. All of these molecules remain development cases.
 
+### Direct and composed alignment · PRELIMINARY / EXPLORATORY
+
+[M2D-L1](../experiments/molecular_2d_alignment/README.md) tested the
+original scaling question directly. On the same 768 paired molecules
+and 256D geometry, Qwen layer 14 Top-10 rose from 15.13% to 31.06%
+when the alignment widened from 16D to 256D. The two-step rotation
+through ZeroNN language reached 28.72%. Incorporate word-piece controls
+into the paper. Even masked descriptions gave 68.97% same-class
+assignment with atlas vectors and 73.66% with random token vectors.
+Repeated target terms survive name masking. Require independent
+descriptions and a common retrieval target for the next comparison.
+
 ### Decisive study · HYPOTHESIS
 
 **Question.** Does a 2D graph improve prediction of a frozen recipient's

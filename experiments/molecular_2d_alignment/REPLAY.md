@@ -129,3 +129,8 @@ the original projected cosine by ‖Vᵀy‖/‖y‖ for each candidate. This
 penalizes information lost by restricting the target. The script computes
 the first expression without forming a full hidden prediction. It does
 not invert information lost by the molecular projection.
+
+The full-space results at `af40095` reproduced byte-for-byte across two
+runs (71.96 and 70.06 seconds). The 68 molecular regression tests include
+an explicit comparison with lifted full-space predictions. Independent
+recomputation is recorded in the [post-run review](REVIEW_POST.md).

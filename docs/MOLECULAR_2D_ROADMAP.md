@@ -4,8 +4,21 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L1](../experiments/molecular_2d_alignment/README.md)
+held the 256D molecular geometry and 768 training pairs fixed. Widening the
+alignment from 16 to 256 raised Qwen layer 14 Top-10 from 15.13% to 31.06%.
+Going through the ZeroNN text atlas reached 28.72%. Adding unpaired
+structures alone gave no reliable benefit. Random codes for the same word
+pieces remained competitive. The paper needs to distinguish recoverable
+structure–text correspondence from a benefit specific to language context.
+The [post hoc full-space check](../results/molecular_2d_alignment/full.json)
+kept all candidate vectors fixed. Qwen 14 Top-10 still rose from 15.33%
+to 31.26% while mean cosine fell. The real ZeroNN and random token
+intermediates gave 864 and 863 hits respectively over 3,033 repeated
+decisions. Measure retrieval and angular error separately.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-01](../experiments/molecular_2d_scaling/README.md)
-found that extra dimensions helped more on larger molecular graphs. Most
+found that extra dimensions helped class recall more on larger molecular graphs. Most
 of the improvement came from access to more labels. Direct similarity
 still won on average, and a drug's spelling gave the strongest within-class
 name assignment. The paper's central question is **which information about
@@ -31,7 +44,7 @@ mechanism and its cost explicitly.
 
 ## Experiments and decisions
 
-The first three studies use previously inspected data. M2D-04 through 07
+The first three studies and M2D-L1 use previously inspected data. M2D-04 through 07
 are **HYPOTHESIS**. These briefs identify the comparisons to lock, with
 no confirmation data opened or implied. The owner of each experiment is
 the 2D molecular track in Platonic Manifolds. The research desk coordinates
@@ -115,9 +128,27 @@ diagnosis of stiffness.
 the raw baseline as the preferred classifier if held-out gains are
 unresolved. A larger participation ratio alone earns no performance claim.
 
+### M2D-L1 · Does scaling transfer to language? · PRELIMINARY / EXPLORATORY
+
+The first three studies used 27-class retrieval to diagnose the molecular
+graph. Only M2D-01 tested a language target, through a fixed 16D alignment
+to BioMedBERT with 128 paired rows. [M2D-L1](../experiments/molecular_2d_alignment/README.md)
+places **held-out language retrieval** first. Separate molecular graph size,
+molecular width, paired correspondence count, orthogonal map width, language
+corpus and text width. Preserve the actual Qwen layer and prompt. Reuse
+the same ZeroNN text frame on both legs of a composed alignment.
+[Kernel checks](../experiments/molecular_2d_alignment/lean/README.md) give
+sufficient conditions on the two errors. The frozen text and model
+measurements do not enter molecular graph construction.
+
 ### M2D-04 · Can a training spectrum choose width without labels?
 
-**Next · HYPOTHESIS.** Keep both label budgets and graph tie controls.
+**Next · HYPOTHESIS.** Test the spectrum rule on language retrieval, with class
+recall as a diagnostic. Keep both label budgets and graph tie controls.
+Score against one common target space as well as the width-matched PCA
+task. Map predictions back to the original centered target coordinates
+before computing retrieval, retaining projection loss. A wider map also
+changes target separability in the width-matched task.
 Use the relative force to check iterative convergence at each width.
 Compare spectral controls on the same extension and record cases where
 neighbor retention improves while class recall falls.
@@ -176,6 +207,17 @@ fails the 2D invariance test. The directional history field is admissible
 only in a separately defined time-dependent experiment.
 
 ### M2D-06 · Scale structures, labels and anchor selection independently
+
+For language alignment first reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
+on the same molecular vocabulary. Use nested prefixes with a fixed domain
+mix, fixed tokenizer and fixed random-token comparison. Vary text width
+independently from molecular width. Extract matched frozen targets from the
+original five recipient families on identical IDs and layers. Separate name
+input from a curated, name-masked description task. Estimate the effect of
+more unpaired structures at fixed paired anchors, then the effect of more
+paired examples at fixed structure count and chart width. Evaluate direct
+and composed rotations on the same held-out rows. Keep them distinct from
+subsequent causal steering tests.
 
 Plan for 5k, 10k, 50k and 100k eligible structures, conditional on source
 coverage and measured resource budgets. Fix a nested set of label budgets
