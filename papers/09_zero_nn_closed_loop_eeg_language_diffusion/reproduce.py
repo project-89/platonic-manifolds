@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Fast (< 2 s CPU) Self-Contained Verification Script for Paper 09:
-  "Zero-NN Brain-to-Language Manifold Geometry: Vertical-Gauge Fluent Generation,
-   4-Modality EEG Prior Transfer, and Closed-Loop Phase-Space Text Diffusion"
+Fast (< 2 s CPU) Self-Contained Verification Script for Paper 09 (v0.4.0):
+  "Brain-to-Language Decoding Without Neural Networks: What Closed-Form
+   Geometry Recovers, and Where It Stops"
 
 Audits (remediated post-R1 Opus 5.5 audit):
   1. Live algebraic identities for Lean 4 Edges 22–27 (zero external downloads):
@@ -358,10 +358,11 @@ def verify_pinned_receipts() -> Dict[str, str]:
 
 def verify_figures() -> Dict[str, int]:
     figs = [
-        "fig1_foundation_inner_speech_fmri_eeg.png",
-        "fig2_edge23_vertical_gauge_pareto.png",
-        "fig3_drift_sync_and_closed_loop_diffusion.png",
-        "fig4_k10c_verbalizer_swap_and_honest_nulls.png",
+        "fig1_signal_ladder_and_hybrid_architecture.png",
+        "fig2_rich_signal_decoding_and_alignment.png",
+        "fig3_syntax_preserving_steering_pareto.png",
+        "fig4_scalp_eeg_limits_and_drift_sync.png",
+        "fig5_confirm_to_commit_and_llm_swap.png",
     ]
     sizes: Dict[str, int] = {}
     for fn in figs:
@@ -381,7 +382,7 @@ def main() -> None:
     print(f"Paper 09 CPU verification PASS ({dt:.3f} s)")
     print("Live Lean Edges 22-27 algebraic self-checks:", json.dumps(lean_checks, indent=2))
     print("Prebuilt 4-modality zero-NN brain prior:", json.dumps(prior_info, indent=2))
-    print(f"Verified {len(fig_sizes)}/4 publication figures in figures/: {list(fig_sizes.keys())}")
+    print(f"Verified {len(fig_sizes)}/5 publication figures in figures/: {list(fig_sizes.keys())}")
     print(f"Verified {len(digests)}/{len(digests)} pinned JSON receipts (exact 64-char SHA-256):")
     for fn, h in digests.items():
         print(f"  {h}  {fn}")
