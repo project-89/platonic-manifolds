@@ -1,8 +1,17 @@
 # Program 4B · 2D molecular geometry
 
-**Research roadmap · 14 December 2026 · Platonic Manifolds**
+**Research roadmap · 15 December 2026 · Platonic Manifolds**
 
 ## Story Emerging from the Data
+
+**PRELIMINARY / EXPLORATORY · [I5A anchor halving](../experiments/molecular_2d_anchors/README.md)** ·
+Holding the 100,000 molecular nodes fixed, the 7B state match fell from
+44.65% with 768 named pairs to 39.64% at 384, 37.48% at 96 and 33.63%
+at three (33.33% chance). ZeroNN also approached chance. At 96 the two
+decoder draws averaged 35.34% against 35.16% at 768. This does not establish
+equivalence. [Explore](../results/molecular_2d_anchors/comparison.html).
+**PROVEN (Lean 4)** · [Anchor ambiguity](../experiments/molecular_2d_anchors/lean/README.md)
+bounds disagreement off the observed span independently of accuracy.
 
 **PRELIMINARY / EXPLORATORY · [I5 fresh replication](../experiments/molecular_2d_replication_gpu/README.md)** ·
 The 7B signal transferred to new molecules. Across 822 drugs matched

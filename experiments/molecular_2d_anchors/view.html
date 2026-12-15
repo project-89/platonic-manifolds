@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paired molecular references and three-way accuracy</title>
+<style>
+:root{color-scheme:light dark;--q:light-dark(#00695f,#53dfc8);--z:light-dark(#ae4907,#ffad65);--dec:light-dark(#6647a3,#c3a9ff);--ink:var(--foreground,light-dark(#193145,#edf2f6));--soft:light-dark(#526877,#afbfce);--rule:var(--border,light-dark(#d2dee4,#425460))}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:960px;margin:auto}button,select{border:1px solid var(--rule);border-radius:6px;color:inherit;background:transparent;padding:5px 8px;font:inherit;cursor:pointer}
+select{font-size:12px;max-width:100%}.controls,.legend{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}.controls{justify-content:space-between}
+.legend{font-size:12px;margin-top:11px;font-weight:600}.legend span:before{content:'';display:inline-block;border-top:3px solid;width:16px;vertical-align:middle;margin-right:5px}
+#chart{display:block;width:100%;height:248px;cursor:crosshair;touch-action:pan-y;outline-offset:-2px}
+.q{color:var(--q)}.z{color:var(--z)}.dec{color:var(--dec)}
+.axis{fill:var(--soft);font:11px var(--font-sans,system-ui,sans-serif)}
+small,.note{color:var(--soft);font-size:12px}small{display:block}
+.info{display:flex;align-items:baseline;justify-content:space-between;gap:2px 14px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:13px}tr{border-bottom:1px solid var(--rule)}
+td,th{padding:5px 2px}th{font-weight:500;color:var(--soft);font-size:11px}td:first-child,th:first-child{text-align:left}
+td:nth-child(2){font-weight:650}p{margin:9px 0 3px}.foot{margin:9px 0 0}
+@media(max-width:490px){.legend{gap:6px 10px;font-size:11px} .controls{gap:5px}select{font-size:11px;padding:4px}td{font-size:12px}.axis{font-size:10px}}
+</style>
+<main>
+<div class="controls"><select id="cohort" aria-label="Matched cohort"><option value="stem">822 drugs · matched stem</option><option value="atc">81 drugs · matched class</option></select>
+<select id="mode" aria-label="Alignment design"><option value="live">Vary paired references</option><option value="refit">Refit both coordinate systems</option><option value="control">Compare simpler controls</option></select></div>
+<div id="legend" class="legend"></div>
+<svg role="slider" aria-label="Reference count. Use the arrow keys to inspect each step." tabindex="0" aria-valuemin="0" aria-valuemax="10" id="chart"></svg>
+<div class="info"><strong id="count"></strong><small id="coverage"></small></div>
+<table><thead><tr><th>Three-way accuracy</th><th>Matched</th><th>Shuffled</th><th>vs chance</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note" id="spread"></p><p class="note" id="detail"></p>
+<small class="foot">PRELIMINARY / EXPLORATORY · Fixed 100,000-molecule graph. Each step halves the paired count down to three, then tests two and one. Select a point for details.</small>
+</main>
+<script>
+const data=/*ANCHORS*/null;
+const $=id=>document.getElementById(id), chart=$('chart'), mode=$('mode'), cohort=$('cohort');
+const fmt=v=>v==null?'—':(100*v).toFixed(2)+'%';
+const diff=v=>v==null?'—':(v>=1/3?'+':'')+(100*v-100/3).toFixed(2)+' pp';
+let at=3, n=11, x0, dx;
+function draw(){
+ const g=data.strata[cohort.value], ref=mode.value==='refit', controls=mode.value==='control';
+ const sizes=data.sizes.slice(0,ref?-1:undefined);
+ n=sizes.length; at=Math.min(n-1,Math.max(0,at));
+ const key=ref?'refit':'live', specs=controls?
+ [['state','live','7B state','q'],['state','fixed','Fixed edges','z'],['state','fp','Fingerprint','dec']]:
+ [['state',key,'7B state','q'],['atlas',key,'ZeroNN','z'],...ref?[]:[['decoder','live','Name choice','dec']]];
+ const series=specs.map(([k,f,title,color])=>({k,f,title,color,v:sizes.map(s=>g[k][s][f])}));
+ $('legend').innerHTML=series.map(a=>'<span class="'+a.color+'">'+a.title+'</span>').join('');
+ const width=chart.clientWidth,h=248, compact=width<470;
+ x0=compact?32:38;dx=(width-x0-16)/(n-1);
+ const x=i=>x0+dx*i;
+ const all=series.flatMap(a=>a.v), step=cohort.value==='stem'?5:10;
+ const lo=Math.floor(Math.min(31,...all.map(v=>100*v-1))/step)*step,hi=Math.ceil(Math.max(45,...all.map(v=>100*v+1))/step)*step;
+ const y=v=>193-169*(100*v-lo)/(hi-lo);
+ const line=(a,b,c,d,color,dash='')=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+color+'" stroke-dasharray="'+dash+'"/>';
+ const text=(a,b,t,align='middle')=>'<text class="axis" x="'+a+'" y="'+b+'" text-anchor="'+align+'">'+t+'</text>';
+ let s='';
+ for(let i=lo;i<=hi;i+=step){s+=line(x0,y(i/100),width-10,y(i/100),'var(--rule)')+text(x0-6,y(i/100)+4,i+'%','end')}
+ s+=line(x0,y(1/3),width-10,y(1/3),'var(--soft)','4 4');
+ s+=text(width-10,12,'Dashed line = chance (33.33%)','end');
+ s+=line(x(at),20,x(at),197,'var(--soft)','2 3');
+ sizes.forEach((v,i)=>s+=text(x(i),211,v));
+ s+=text((width+x0)/2,232,'Paired reference molecules');
+ for(const a of series){
+  s+='<polyline points="'+a.v.map((v,i)=>[x(i),y(v)].join(',')).join(' ')+'" fill="none" stroke="var(--'+a.color+')" stroke-width="2.2" stroke-linejoin="round"/>';
+  s+=a.v.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="'+(i===at?4.5:2.7)+'" fill="var(--'+a.color+')"/>').join('');
+ }
+ chart.setAttribute('viewBox','0 0 '+width+' '+h);chart.innerHTML=s;
+ chart.setAttribute('aria-valuenow',at);chart.setAttribute('aria-valuemax',n-1);
+ chart.setAttribute('aria-valuetext',sizes[at]+' pairs, '+series.map(a=>a.title+' '+fmt(a.v[at])).join(', '));
+ const z=g.state[sizes[at]];
+ $('count').textContent=sizes[at]+(sizes[at]===1?' paired reference':' paired references');
+ $('coverage').textContent=ref?'Map rank '+[...new Set(z.refit_rank_range)].join('–'):'7B map retains '+fmt(z.retained)+' of squared query length';
+ $('rows').innerHTML=series.map(a=>{const row=g[a.k][sizes[at]],v=a.v[at];
+ return '<tr><td class="'+a.color+'">'+a.title+'</td><td>'+fmt(v)+'</td><td>'+fmt(a.f==='live'?row.shuffle:a.f==='refit'?row.refit_shuffle:null)+'</td><td>'+diff(v)+'</td></tr>'}).join('');
+ const a=g.atlas[sizes[at]];
+ const spread=r=>r.range.map(fmt).join('–');
+ $('spread').textContent=ref?'':sizes[at]===768?'One full fit per route. The new shuffled column uses one permutation.':'Across 24 draws · 7B state '+spread(z)+' · ZeroNN '+spread(a);
+ $('detail').textContent=ref?'PCA and alignment use only the retained examples. One centered pair gives no direction.':controls?'All three routes target Qwen2.5-7B states. Only the adaptive molecular fit has a shuffled control.':'Random token codes score '+fmt(a.gaussian)+' in their own space. Molecular state and atlas results average 24 nested draws below 768. Name choice uses two draws below 768. The shuffle uses the first draw only. One pair cannot be shuffled.';
+}
+function select(e){const i=Math.round((e.clientX-chart.getBoundingClientRect().left-x0)/dx);if(i!==at){at=i;draw()}}
+chart.onpointermove=select;chart.onpointerdown=select;
+chart.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();at+=e.key==='ArrowRight'?1:-1;draw()}};
+cohort.onchange=mode.onchange=draw;new ResizeObserver(draw).observe(chart);draw();
+</script></html>
