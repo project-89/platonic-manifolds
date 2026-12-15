@@ -102,5 +102,5 @@ if __name__=="__main__":
     save(dest/"lock.json",dict(tier=TIER,commit=stamp,panel=digest(dest/"panel.json"),
                                texts=digest(dest/"texts.json")))
     for key,rows in p["panels"].items():
-        print(key,len(rows)//2,Counter(np.sign((a["logp"]-b["logp"])*(a["dg"]-b["dg"]))
+        print(key,len(rows)//2,Counter(np.sign((np.round(a["logp"],6)-np.round(b["logp"],6))*(a["dg"]-b["dg"]))
                                     for a,b in zip(rows[::2],rows[1::2])))
