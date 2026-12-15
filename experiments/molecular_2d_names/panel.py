@@ -13,7 +13,7 @@ from rdkit import Chem, DataStructs
 from rdkit.Chem.Scaffolds import MurckoScaffold
 
 from experiments.molecular_2d_alignment.mechanisms import PAGES, read_locked
-from experiments.molecular_2d_scaling.cohort import sources
+from experiments.molecular_2d_scaling.cohort import sources, supplementary
 from experiments.molecular_2d_matrix.prepare import components
 from experiments.molecular_2d_sites.panel import (
     ORDER, RESULTS as I2, ROOT, TIER, WIDTH, clean, completion, digest,
@@ -69,6 +69,11 @@ def pool(base, cache, encoders):
     rings = {s for k,s,fp in past if s}
     oldfps = [fp for k,s,fp in past]
     extras = set(read_locked(EXTRA, "242cdac12380337bbd7d551fe96168e08105ad8bf35de948a987b7c77a7af6c8")["extra_ids"])
+    # A salt and a parent can have different IDs despite shared connectivity.
+    historic = supplementary(sources()[3:], prior[:1011], oldfps[:1011])
+    if {r["chembl_id"] for r in historic} != extras:
+        raise ValueError("M2D-01 supplementary pool changed")
+    extra_keys = {r["ik14"]:r["chembl_id"] for r in historic}
     phrases = defaultdict(set)
     for name, pin in PAGES.items():
         for item in read_locked(cache/name, pin)["mechanisms"]:
@@ -112,7 +117,8 @@ def pool(base, cache, encoders):
         stem = sorted({s for s in vocab["INN_STEMS_V3"] if s in name.casefold()})
         rows.append(dict(chembl_id=cid, subject=name, smiles=sm, ik14=key, atc=atc,
                          label=atc[0][:3], scaffold=scaf, generic=Chem.MolToSmiles(generic),
-                         prior_peak=sim, stems=stem, mechanism=desc, supplementary=cid in extras,
+                         prior_peak=sim, stems=stem, mechanism=desc, supplementary_id=cid in extras,
+                         supplementary=key in extra_keys, prior_id=extra_keys.get(key),
                          closest_spelling=max(overlap(grams(name),g) for g in refgrams)))
         fps.append(fp)
         log[cid] = "candidate"
