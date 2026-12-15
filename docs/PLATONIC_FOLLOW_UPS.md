@@ -183,6 +183,12 @@ shuffled fits. Its lead over matched Gaussian codes was three decisions
 with an interval crossing zero. Replicate on fresh triples before making
 a language-geometry or model-scaling claim. The assay used forced choice.
 
+**PRELIMINARY / EXPLORATORY** · The [fresh 7B study](../experiments/molecular_2d_replication_gpu/README.md)
+replicated state matching on 274 stem-matched triples. Accuracy fell
+from 44.65% to 30.41% when the target was the state left after spelling
+prediction. The 14B name claim remains open. Test the incremental
+information from structure after a cross-fitted spelling baseline.
+
 **PROVEN (Lean 4)** · [Rival contrasts](../experiments/molecular_2d_triples/lean/README.md)
 separate the fixed patch, changing rival patches and normalization terms.
 

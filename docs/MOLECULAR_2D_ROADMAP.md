@@ -4,6 +4,21 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5 fresh replication](../experiments/molecular_2d_replication_gpu/README.md)** ·
+The 7B signal transferred to new molecules. Across 822 drugs matched
+by exact USAN stem field and Qwen length, live structure matched 44.65%
+of named states against 33.97% for shuffled fits. Both randomized
+comparisons cleared correction. The spelling residual scored 30.41%.
+Raw names improved by 15 choices. Fixed and ECFP4 comparisons remain
+inconclusive. A separate 81-drug ATC check favors fingerprints.
+The 14B ZeroNN replication remains pending.
+[Inspect 7B](../results/molecular_2d_replication_gpu/seven/comparison.html) ·
+[Without an LLM](../results/molecular_2d_replication_gpu/bridge/comparison.html).
+
+**PROVEN (Lean 4)** · [Both wrong-donor swaps](../experiments/molecular_2d_replication_gpu/lean/README.md)
+average to (1 − accuracy)/2 when all three roles share one credit
+matrix. The swaps and the chance test supply one piece of evidence.
+
 **PRELIMINARY / EXPLORATORY · HOLD** · [I4 CUDA size sweep](../experiments/molecular_2d_gpu/CUDA_RESULTS.md)
 completed all five Qwen2.5 checkpoints through 14B. At 7B and 14B
 the correct 2D donor improved hidden-state matching over two randomized
@@ -409,30 +424,31 @@ The raw 14B ZeroNN advantage over Gaussian codes was +4.76 points
 [−3.17, +12.70]. No confirmed size law or separation from the Gaussian
 bridge. This used I4 development data and did not test 32B.
 
-### M2D-I5 · Can structure identify all members of a matched set? · HYPOTHESIS
+### M2D-I5 · Can structure identify all members of a matched set?
 
-Prioritize replication of 7B state matching and 14B ZeroNN name choice
-on a fresh inventory. Repeat matched Gaussian dictionaries and donor
-permutations. Test whether the named-state signal survives spelling
-controls before interpreting decoder behavior.
+**PRELIMINARY / EXPLORATORY · 7B complete, 14B pending** · The
+[locked cohort and tests](../experiments/molecular_2d_replication_gpu/PROTOCOL.md)
+preserve 301 fresh triples, including 274 stem and 27 ATC sets.
+The original 7B state prediction replicated against both randomized
+controls. Spelling adjustment, adaptive superiority and a unique
+advantage of the intermediate ZeroNN chart remain unsupported.
+Complete the six 14B comparisons on the same input archive when
+a large Colab GPU is available. Preserve the 7B archive and apply
+the full adjustment once both models exist. Defer 32B.
 
-Preselect structurally disjoint same-class sets and give each member
-equal time as donor. Determine support for a fresh cohort before fitting.
-Use held-out three-way identity with prespecified tie rules. Keep state
-identification, gain relative to the unpatched prompt, raw winner and
-actual winner switches separate. Pair shuffled fits with within-class
-wrong donors and include ECFP4, fixed edges, live 2D, ZeroNN and the
-Gaussian bridge. Use a training-only spelling predictor as a privileged
-diagnostic. Check whether predictions can identify the part of the target
-state left after subtracting that spelling prediction. Keep test names
-out of the molecular predictor. A residual can still contain spelling.
+### M2D-I6 · What can structure add when spelling is known?
 
-Choose sample size from a minimum useful gain before opening new scores.
-Resample entire sets and lock multiplicity across routes and endpoints.
-Require a corrected gain over both randomized controls for transfer, and
-over ECFP4 and fixed edges for a special living-geometry claim. Hold the
-language-steering claim if correct identity is only visible in states.
-Keep any reuse of the I2–I4 inventory exploratory.
+**HYPOTHESIS** · Compare a training-only spelling predictor with
+a joint predictor that adds molecular coordinates to its residual.
+Cross-fit calibration on references so target subtraction cannot be
+tuned on the test cases. Give the fixed, fingerprint, Gaussian and
+shuffled controls the same spelling information and fitting budget.
+Use a fresh split by whole stem and scaffold. Score conditional
+improvement in identity and actual raw winner changes separately.
+Hold a chemistry-beyond-spelling claim if no corrected gain survives
+both shuffled fits and the spelling baseline. Use direct and bridged
+versions of the same molecular control to isolate the bridge. This is
+a proposal and has no allocated GPU run.
 
 ### M2D-04 · Can a training spectrum choose width without labels?
 

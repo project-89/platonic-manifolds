@@ -52,7 +52,7 @@ def score(d,panel):
     return results,changes
 
 
-def evaluate(root):
+def evaluate(root, sizes=SIZES):
     path = root/"panel/panel.json"
     panel = json.loads(path.read_bytes())
     with ZipFile(root/"i5.zip") as z:
@@ -67,7 +67,7 @@ def evaluate(root):
         with np.load(BytesIO(z.read("inputs.npz"))) as data:
             ids,lengths = data["ids"],data["lengths"]
     models,changes,rows = {},{},{}
-    for size in SIZES:
+    for size in sizes:
         spec = specs[size]
         with ZipFile(root/f"qwen-{size}.zip") as z:
             meta = json.loads(z.read("run.json"))
@@ -88,15 +88,26 @@ def evaluate(root):
             for arm,v in arms.items():
                 rows[f"{size}_{task}_{arm}"] = v
     for size,task,arm,ctl in CONTRASTS:
+        if size not in sizes:
+            continue
         rows[f"delta_{size}_{task}_{arm}_{ctl}"] = models[size][task][arm]-models[size][task][ctl]
     report = summarize(panel,models)
     report.update(switches=changes,bundle_sha256=pin)
+    if sizes==("7",):
+        report.update(available=["7"],unmeasured=["14"],holm_family=12,
+                      correction="Conservative Holm upper bounds for six 7B tests. Six missing 14B tests retained as p=1 solely for adjustment.")
     return report,rows
 
 
 if __name__=="__main__":
     root = Path(sys.argv[1])
-    result,rows = evaluate(root)
+    if "--seven" in sys.argv:
+        result,rows = evaluate(root,("7",))
+        root = root/"seven"
+        if "--write" in sys.argv:
+            root.mkdir()
+    else:
+        result,rows = evaluate(root)
     if "--write" in sys.argv:
         with (root/"triples.npz").open("xb") as f:
             np.savez_compressed(f,**rows)

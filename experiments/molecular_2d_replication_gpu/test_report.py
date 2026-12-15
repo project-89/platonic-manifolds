@@ -29,3 +29,12 @@ class ScoringTests(unittest.TestCase):
         np.testing.assert_allclose(results["raw_name"]["zeronn"],1)
         np.testing.assert_allclose(results["raw_name"]["zeronn_wrong"],0)
         np.testing.assert_allclose(results["gain"]["zeronn"],7/9)
+
+    def test_partial_retains_all_twelve(self):
+        from .stats import decisions
+        first = [dict(endpoint="state",control=str(i),p=(i+1)*.001) for i in range(6)]
+        decisions(first)
+        ref = [v["p_holm"] for v in first]
+        self.assertAlmostEqual(ref[0],.012)
+        decisions(first+[dict(endpoint="raw_name",control=str(i),p=1.) for i in range(6)])
+        self.assertEqual(ref,[v["p_holm"] for v in first])

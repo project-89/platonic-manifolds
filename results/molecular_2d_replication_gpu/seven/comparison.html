@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D molecular identity · Qwen2.5 replication</title>
+<style>
+/* offline */
+:root {color-scheme:light dark;--foreground:light-dark(#142833,#e5eef6);--background:light-dark(#fff,#101b23);--muted-foreground:light-dark(#546775,#b7c7d2);--secondary:light-dark(#edf3f8,#253a47);--border:light-dark(#cfdde5,#3d505f);--chart-1:light-dark(#10669f,#79c5ff);--chart-2:light-dark(#08705c,#65dbbb);--radius:9px;--font-sans:system-ui,sans-serif}
+body{max-width:780px;margin:22px auto;background:var(--background);color:var(--foreground)}
+/* shared */
+*{box-sizing:border-box}
+main{font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground);font-variant-numeric:tabular-nums}
+header,nav,.question,.top{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+header,.question,.top{justify-content:space-between}
+nav{gap:3px;border-radius:var(--radius);background:var(--secondary);padding:3px}
+button{font:inherit;font-size:12px;padding:5px 9px;cursor:pointer;border:0;border-radius:calc(var(--radius) - 2px);background:transparent;color:inherit}
+button[aria-pressed=true]{background:var(--background);font-weight:650;box-shadow:0 1px 3px #0002}
+small,p,.axis,.label{color:var(--muted-foreground);font-size:12px}
+small{letter-spacing:.025em;font-weight:600}
+p{margin:6px 0 0}
+section{border-top:1px solid var(--border);margin-top:14px;padding-top:12px}
+.question{font-size:14px;font-weight:600}
+.question strong{font-size:18px;color:var(--ink)}
+.track{height:16px;position:relative;background:linear-gradient(90deg,transparent 49.7%,var(--muted-foreground) 49.7%,var(--muted-foreground) 50.3%,transparent 50.3%)}
+.track i{position:absolute;height:3px;border-radius:4px;background:var(--ink);top:7px;opacity:.7}
+.track b{width:9px;height:9px;margin-left:-4.5px;top:4px;position:absolute;border-radius:50%;background:var(--ink);outline:1px solid var(--background)}
+.row{display:grid;grid-template-columns:128px 50px minmax(50px,1fr) 55px 60px;gap:12px;align-items:center;font-size:13px;min-height:26px}
+.num{text-align:right}
+.effect{color:var(--ink);font-weight:600}
+.axis{font-size:11px;line-height:1.25;margin-top:5px}
+.axis div:nth-child(3){display:flex;justify-content:space-between}
+.row:focus-visible{outline:1px solid var(--ink)}
+@media(max-width:490px){.row{grid-template-columns:90px 39px minmax(46px,1fr) 40px 40px;gap:5px;font-size:11px}.axis{font-size:10px}.axis .mid{display:none}.question{font-size:13px}.question strong{font-size:16px}.label,p,small{font-size:11px}}
+</style></head>
+<body><main>
+<header><small>PRELIMINARY / EXPLORATORY</small>
+<nav aria-label="Choose a matching rule"><button id="stem" aria-pressed="true">Name stem</button><button id="atc" aria-pressed="false">Therapeutic class</button></nav></header>
+<p id="context"></p>
+<div id="chart" aria-live="polite"></div>
+<p id="note"></p>
+</main>
+<script>
+const data = {"atc":{"rows":[{"test":"state","control":"live_wrong","delta":0.24074074074074073,"lo":0.09259259259259259,"hi":0.3888888888888889,"p":null,"correct":0.4938271604938272,"other":0.2530864197530864},{"test":"state","control":"live_shuffle","delta":0.19135802469135804,"lo":0.07716049382716052,"hi":0.31172839506172845,"p":null,"correct":0.4938271604938272,"other":0.3024691358024691},{"test":"state","control":"fixed","delta":0.037037037037037035,"lo":-0.012345679012345678,"hi":0.08641975308641976,"p":null,"correct":0.4938271604938272,"other":0.45679012345679015},{"test":"state","control":"fp","delta":-0.1111111111111111,"lo":-0.2222222222222222,"hi":6.1679056923619804e-18,"p":null,"correct":0.4938271604938272,"other":0.6049382716049382},{"test":"residual","control":"live_wrong","delta":-0.2222222222222222,"lo":-0.3333333333333333,"hi":-0.1111111111111111,"p":null,"correct":0.18518518518518515,"other":0.4074074074074074},{"test":"residual","control":"live_shuffle","delta":-0.18518518518518517,"lo":-0.26543209876543206,"hi":-0.10185185185185187,"p":null,"correct":0.18518518518518515,"other":0.37037037037037046}],"n":27,"groups":16,"changes":{"changed":26,"constant_triples":12,"fully_correct_triples":0,"harmed":7,"improved":14,"transition_ties":0,"triples_with_ties":0,"wrong_to_wrong":5},"full":false},"stem":{"rows":[{"test":"state","control":"live_wrong","delta":0.16970802919708028,"lo":0.12043795620437957,"hi":0.21897810218978103,"p":2.775876851072627e-07,"correct":0.4464720194647202,"other":0.27676399026763987},{"test":"state","control":"live_shuffle","delta":0.10675182481751824,"lo":0.07055200729927008,"hi":0.1429440389294404,"p":1.8065295618744457e-05,"correct":0.4464720194647202,"other":0.33972019464720193},{"test":"state","control":"fixed","delta":0.021897810218978103,"lo":0.003649635036496352,"hi":0.040145985401459854,"p":0.16772355772845854,"correct":0.4464720194647202,"other":0.4245742092457421},{"test":"state","control":"fp","delta":0.037712895377128956,"lo":-0.0012165450121654506,"hi":0.07785888077858881,"p":0.4213576502783337,"correct":0.4464720194647202,"other":0.40875912408759124},{"test":"residual","control":"live_wrong","delta":-0.043795620437956206,"lo":-0.09306569343065693,"hi":0.0072992700729927005,"p":1.0,"correct":0.3041362530413625,"other":0.3479318734793187},{"test":"residual","control":"live_shuffle","delta":-0.03619221411192213,"lo":-0.07147201946472018,"hi":-0.0006082725060827245,"p":1.0,"correct":0.3041362530413625,"other":0.3403284671532847}],"n":274,"groups":100,"changes":{"changed":150,"constant_triples":189,"fully_correct_triples":0,"harmed":42,"improved":57,"transition_ties":0,"triples_with_ties":0,"wrong_to_wrong":51},"full":false}};
+const labels={live_wrong:"Swapped donor",zeronn_wrong:"Swapped donor",live_shuffle:"Shuffled fit",zeronn_shuffle:"Shuffled fit",fixed:"Fixed edges",fp:"ECFP4",live:"Direct live 2D",gaussian:"Gaussian × 8"};
+const topics=[
+ ["state","7B · Match the hidden state","Live 2D"],
+ ["residual","7B · After spelling adjustment","Live 2D"],
+ ["raw_name","14B · Choose the drug name","2D → ZeroNN"]
+];
+const pct=x=>(100*x).toFixed(1)+"%";
+const diff=x=>(x<-.000005?"−":x>.000005?"+":"")+(Math.abs(100*x)).toFixed(1);
+const prob=p=>p==null?"—":p<.001?"<.001":p.toFixed(3).replace(/^0/,"");
+function draw(kind){
+ const {n,rows,changes:c,groups,full}=data[kind];
+ for(const k of Object.keys(data))document.getElementById(k).setAttribute("aria-pressed",k===kind);
+ const primary=kind==="stem";
+ document.getElementById("context").textContent=(primary?"Primary":"Supporting")+" · "+(3*n)+" drugs in "+n+" triples across "+groups+(primary?" stem labels":" ATC prefixes")+". Chance is 33.3%.";
+ const m=Math.ceil(Math.max(.10,...rows.flatMap(v=>[Math.abs(v.lo),Math.abs(v.hi)]))*20)*5;
+ const x=v=>50+5000*v/m;
+ let html="";
+ for(const [test,title,arm] of topics){
+  const part=rows.filter(v=>v.test===test);
+  if(!part.length)continue;
+  html+='<section style="--ink:var(--chart-'+(test==="raw_name"?2:1)+')"><div class="question"><span>'+title+'</span><span>'+arm+' &nbsp;<strong>'+pct(part[0].correct)+'</strong></span></div>';
+  html+='<div class="row axis"><div>Control</div><div class="num">Score</div><div><span>−'+m+'</span><span class="mid">0</span><span>+'+m+'</span></div><div class="num">Δ pp</div><div class="num">Holm p</div></div>';
+  for(const v of part){
+   let tip=labels[v.control]+" · "+diff(v.delta)+" pp, 95% interval ["+diff(v.lo)+", "+diff(v.hi)+"]";
+   html+='<div class="row" tabindex="0" title="'+tip+'" aria-label="'+tip+'"><div>'+labels[v.control]+'</div><div class="num">'+pct(v.other)+'</div><div class="track"><i style="left:'+x(v.lo)+'%;width:'+(x(v.hi)-x(v.lo))+'%"></i><b style="left:'+x(v.delta)+'%"></b></div><div class="num effect">'+diff(v.delta)+'</div><div class="num">'+prob(v.p)+'</div></div>';
+  }
+  html+='</section>';
+ }
+ document.getElementById("chart").innerHTML=html;
+ document.getElementById("note").textContent=(full?"At 14B, ZeroNN corrected ":"At 7B, live 2D corrected ")+c.improved+" choices and spoiled "+c.harmed+" relative to the unpatched prompt. Dots show the advantage over each control in percentage points. Lines show descriptive 95% intervals from resampling triples. "+(primary?(full?"Holm p values use a separate test clustered by stem across 12 comparisons.":"Holm p values are conservative upper bounds for 7B, accounting for six unmeasured 14B tests in the family of 12."):"Therapeutic-class results are descriptive.");
+}
+for(const k of Object.keys(data))document.getElementById(k).onclick=()=>draw(k);
+draw("stem");
+</script></body></html>

@@ -1,9 +1,9 @@
-"""Independent CPU check of M2D-I5 raw scores. Run with the receipt directory."""
+"""Independent CPU check of M2D-I5 raw scores. Use --seven for the partial report."""
+import argparse
 from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
-import sys
 from zipfile import ZipFile
 
 import numpy as np
@@ -48,22 +48,23 @@ def switches(before, after):
     return out
 
 
-def check(root):
+def check(root, seven=False):
     errors = []
 
     def compare(actual, expected, label):
         np.testing.assert_allclose(actual, expected, atol=1e-13, rtol=0, equal_nan=False, err_msg=label)
         errors.append(float(np.max(np.abs(np.subtract(actual, expected)))))
 
-    report = json.loads((root / "report.json").read_bytes())
+    folder = root / "seven" if seven else root
+    report = json.loads((folder / "report.json").read_bytes())
     panel = (root / "panel/panel.json").read_bytes()
     triples = json.loads(panel)["triples"]
     with ZipFile(root / "i5.zip") as z, np.load(BytesIO(z.read("inputs.npz"))) as inputs:
         lock, ids = z.read("bundle.json"), inputs["ids"]
     np.testing.assert_equal(sha256(panel).hexdigest(), json.loads(lock)["panel"])
     np.testing.assert_equal(sha256(lock).hexdigest(), report["bundle_sha256"])
-    values = {}
-    for size in ("7", "14"):
+    values, choices = {}, {}
+    for size in (("7",) if seven else ("7", "14")):
         with ZipFile(root / f"qwen-{size}.zip") as z:
             meta, data = json.loads(z.read("run.json")), z.read("scores.npz")
         np.testing.assert_equal(meta["scores_sha256"], sha256(data).hexdigest())
@@ -77,20 +78,22 @@ def check(root):
             values[size, "residual"] = credits(arms[:-2], d["residual"], 1e-10)
             values[size, "raw_name"] = credits(arms, raw, 1e-6)
             values[size, "gain"] = credits(arms, raw - host, 1e-6)
-            if size == "14":
-                host14, patch14 = host, raw[arms.index("zeronn")]
+            arm = "live" if size == "7" else "zeronn"
+            choices[size, arm] = host, raw[arms.index(arm)]
     rows = {f"{s}_{e}_{a}": v for (s, e), block in values.items() for a, v in block.items()}
-    tests = [(s, e, a, c) for s, e, a, controls in FAMILY for c in controls]
+    tests = [(s, e, a, c) for s, e, a, controls in FAMILY if (s, e) in values for c in controls]
+    m = len(tests)
     for s, e, a, c in tests:
         rows[f"delta_{s}_{e}_{a}_{c}"] = values[s, e][a] - values[s, e][c]
-    with np.load(root / "triples.npz") as saved:
+    with np.load(folder / "triples.npz") as saved:
         for key, v in rows.items():
             compare(v / 144, saved[key], key)
 
     for kind in ("stem", "atc"):
         part = report["strata"][kind]
         idx = [i for i, r in enumerate(triples) if r["kind"] == kind]
-        np.testing.assert_equal(switches(host14[idx], patch14[idx]), report["switches"]["14"][kind]["zeronn"])
+        for (size, arm), (host, patch) in choices.items():
+            np.testing.assert_equal(switches(host[idx], patch[idx]), report["switches"][size][kind][arm])
         records = {(r["size"], r["endpoint"], r["arm"], r["control"]): r for r in part["contrasts"]}
         summary = [part["models"][s][e][a] for (s, e), block in values.items() for a in block]
         summary.extend(records[t] for t in tests)
@@ -105,29 +108,36 @@ def check(root):
             continue
         # Sum integer residuals before dividing to retain exact zero variance.
         labels = np.array([triples[i]["label"] for i in idx])
-        delta = x[:, -12:]
+        delta = x[:, -m:]
         centered = n * delta - delta.sum(0)
         totals = np.array([centered[labels == k].sum(0) for k in np.unique(labels)])
         g = len(totals)
         se = np.linalg.norm(totals, axis=0) * np.sqrt(g / (g - 1)) / (144 * n**2)
-        p = np.ones(12)
+        p = np.ones(m)
         nz = se > 0
         p[nz] = stdtr(g - 1, -delta[:, nz].mean(0) / (144 * se[nz]))
         order = p.argsort()
         holm = np.empty_like(p)
-        holm[order] = np.minimum(1, np.maximum.accumulate(p[order] * np.arange(12, 0, -1)))
+        # Missing tests rank last at p=1 for adjustment only.
+        holm[order] = np.minimum(1, np.maximum.accumulate(p[order] * (12 - np.arange(m))))
         for k, v in (("df", g - 1), ("se", se), ("p", p), ("p_holm", holm)):
             compare(v, [records[t][k] for t in tests], k)
         passed = holm <= .05
         np.testing.assert_array_equal(passed, [records[t]["reject"] for t in tests])
-        state, fixed, residual, name, direct, atlas = passed.reshape(6, 2).all(1).tolist()
-        np.testing.assert_equal(report["decisions"], dict(
-            state_7=state, living_state_7=state and fixed, residual_7=state and residual,
-            raw_name_14=name, combined_beats_direct_baselines_14=name and direct,
-            zeronn_name_14=name and atlas))
+        state, fixed, residual, *other = passed.reshape(-1, 2).all(1).tolist()
+        decisions = dict(state_7=state, living_state_7=state and fixed, residual_7=state and residual)
+        if not seven:
+            name, direct, atlas = other
+            decisions.update(raw_name_14=name, combined_beats_direct_baselines_14=name and direct,
+                             zeronn_name_14=name and atlas)
+        np.testing.assert_equal(report["decisions"], decisions)
     return dict(tier=report["tier"], triple_series=len(rows), contrasts_per_stratum=len(tests),
                 max_abs_error=max(errors), decisions=report["decisions"])
 
 
 if __name__ == "__main__":
-    print(json.dumps(check(Path(sys.argv[1])), indent=2))
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("root", type=Path)
+    cli.add_argument("--seven", action="store_true")
+    args = cli.parse_args()
+    print(json.dumps(check(args.root, args.seven), indent=2))

@@ -32,8 +32,10 @@ def clustered(delta, groups):
 def decisions(rows):
     """Adjust once across all stem tests and require each specified control."""
     adjusted = 0.
+    # Retain all 12 slots even if only the first recipient could run. This
+    # gives the upper bound attained by assigning absent tests p = 1.
     for rank, row in enumerate(sorted(rows, key=lambda r: r["p"])):
-        adjusted = min(1., max(adjusted, (len(rows) - rank) * row["p"]))
+        adjusted = min(1., max(adjusted, (len(CONTRASTS) - rank) * row["p"]))
         row.update(p_holm=adjusted, reject=adjusted <= ALPHA)
     passed = {(r["endpoint"], r["control"]) for r in rows if r["reject"]}
 
@@ -70,6 +72,8 @@ def summarize(panel, models):
                 }
         contrasts = []
         for size, endpoint, arm, control in CONTRASTS:
+            if size not in models:
+                continue
             arms = values[size, endpoint]
             delta = arms[arm] - arms[control]
             row = dict(size=size, endpoint=endpoint, arm=arm, control=control,
@@ -78,7 +82,10 @@ def summarize(panel, models):
                 row.update(clustered(delta, groups))
             contrasts.append(row)
         strata[kind] = dict(n=n, groups=len(labels), models=means, contrasts=contrasts)
+    gates = decisions(strata["stem"]["contrasts"])
+    if set(models)=={"7"}:
+        gates = {k:v for k,v in gates.items() if k.endswith("_7")}
     return dict(tier="PRELIMINARY / EXPLORATORY", seed=SEED, draws=DRAWS, alpha=ALPHA,
                 scope="Descriptive 95% triple percentile intervals. One-sided stem-clustered "
                       "t tests with Holm correction on the 12 stem contrasts only.",
-                strata=strata, decisions=decisions(strata["stem"]["contrasts"]))
+                strata=strata, decisions=gates)
