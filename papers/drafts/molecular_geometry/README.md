@@ -14,6 +14,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5B](../../../experiments/molecular_2d_coverage/README.md) selects 96 references using molecular geometry. Coverage improved on the primary panel without a clear gain in Qwen or ZeroNN name-state retrieval. A smaller class-matched panel warrants replication. These results remain outside the locked draft.
 
+**PRELIMINARY / EXPLORATORY** · [I5C](../../../experiments/molecular_2d_contrasts/README.md) found a smaller, uncertain gain on 55 new class-matched triples. A controlled spelling comparison gave mixed results. The original exclusions left no unused triples, so this cohort allowed historical structural neighbors. **PROVEN (Lean 4)** · The [margin counterexample](../../../experiments/molecular_2d_contrasts/lean/README.md) establishes a limit of coverage as an objective. These follow-ups remain separate from the manuscript evidence.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

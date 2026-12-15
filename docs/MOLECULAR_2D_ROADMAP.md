@@ -4,6 +4,19 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5C fresh contrasts](../experiments/molecular_2d_contrasts/README.md)** ·
+For 165 fresh drugs matched on class and both token lengths, the locked
+96 anchors raised Qwen name-state retrieval from 49.47% to 52.73% and
+ZeroNN from 43.36% to 47.27%. Both intervals include zero. Direct ECFP4
+reached 57.58% on Qwen. Of 165 donors, 124 had historical structural
+neighbors. Among 123 donors facing different alternatives, greater spelling
+distance produced opposite changes in the two spaces within class.
+**PROVEN (Lean 4)** · [Name margins](../experiments/molecular_2d_contrasts/lean/README.md)
+explain how higher coverage can reverse a correct ranking even under
+perfect full alignment. [Explore the example](../results/molecular_2d_contrasts/comparison.html).
+**HYPOTHESIS** · On an untouched cohort compare selection for molecular
+differences against coverage of individual molecules at equal pairing cost.
+
 **PRELIMINARY / EXPLORATORY · [I5B selected anchors](../experiments/molecular_2d_coverage/README.md)** ·
 At 96 paired references, choosing structures for coverage raised held-out squared
 projection from 41.16% to 43.92% on 822 stem-matched drugs. Qwen state retrieval
