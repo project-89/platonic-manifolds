@@ -48,3 +48,7 @@ cmp "$work/qwen.npz" "$r/qwen.npz"
 ## Array conventions
 
 The first 96 panel rows are paired references. The remaining rows are 48 disjoint groups of four in liquid, liquid, solid, solid order. In each score archive the axes are fit, group, molecular query and candidate text. The diagonal is correct. Row zero is the real pairing. The next 999 rows are uniform shuffles, then 999 constrained shuffles. Controls use the first 199 of each bank. The setup archive holds the exact reference permutations, state labels and class-only baselines. The four-query score identity uses both directions of each comparison.
+
+## Run history
+
+**PRELIMINARY / EXPLORATORY** · Selection used bc5c9bb. Feature preparation and Qwen extraction ran from b11217b. The protocol was locked at 3f13fb8 and the scoring implementation at c63741d. Panel preparation, molecular and language extraction, all raw score files and the reported summary were reproduced byte for byte in the recorded environment. The small post hoc check used 2106a73. Run `python -B -m experiments.molecular_2d_properties.forms` to verify it. Pair indices there start at zero in the test set, with the liquid pair first in each block. The partition uses the same LIQUID and SOLID vocabulary as the panel script. It reuses the original within-state shuffles.

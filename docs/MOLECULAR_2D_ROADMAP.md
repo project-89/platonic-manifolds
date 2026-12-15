@@ -4,6 +4,21 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5F anonymous physical descriptions](../experiments/molecular_2d_properties/README.md)** ·
+A 2D query identified the correct Qwen appearance description on 114/192
+same-state choices with 96 paired references. The primary mean margin
+improved by 0.04936 [0.01816, 0.08257] over shuffles preserving the
+liquid–solid distinction. Accuracy was 59.38% versus 49.80%. ZeroNN
+improved its margin yet reached 50.52% accuracy. Fixed edges and direct
+fingerprints each reached 57.81% with Qwen. Descriptors alone at 12D
+reached 60.42%. A post hoc restriction to identical form words reduced
+Qwen accuracy to 54.72% on 53 pairs. [Inspect the queries](../results/molecular_2d_properties/comparison.html).
+**PROVEN (Lean 4)** · [Four-query margins](../experiments/molecular_2d_properties/lean/README.md)
+separate the group-mean contrast from within-state discrimination.
+**HYPOTHESIS** · Replicate on independently measured properties with
+matched molecular size, fixed physical form and two independent phrasings.
+Require a positive matched-minus-shuffled margin under both phrasings.
+
 **PRELIMINARY / EXPLORATORY · [I5E fixed-span orientation](../experiments/molecular_2d_orientation/README.md)** ·
 The 195 same-stem pairs gave an inconclusive primary Qwen margin difference
 of +0.00163 [−0.00238, +0.00573] after full spelling subtraction.
@@ -16,10 +31,8 @@ than the original full subtraction. [Explore the controls](../results/molecular_
 **PROVEN (Lean 4)** · [Orientation invariance](../experiments/molecular_2d_orientation/lean/README.md)
 explains how a change of pairing can alter signed margins while preserving
 the projected geometry.
-**HYPOTHESIS** · Test independently sourced chemical property descriptions
-with drug names and stems removed. Preserve the reference budget and
-measure held-out signed margins against shuffled maps, direct fingerprints
-and fixed edges. A nonpositive matched-minus-shuffled margin misses the prediction.
+**HYPOTHESIS** · The anonymous property prediction was tested on
+[reported physical appearance in I5F](../experiments/molecular_2d_properties/README.md).
 
 **PRELIMINARY / EXPLORATORY · [I5D local differences](../experiments/molecular_2d_differences/README.md)** ·
 With 96 paired references, selecting for nearby molecular differences raised

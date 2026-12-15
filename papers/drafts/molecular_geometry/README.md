@@ -20,6 +20,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5E](../../../experiments/molecular_2d_orientation/README.md) held 96 reference molecules and names fixed and changed only their pairings. After spelling adjustment the primary result on 195 same-stem pairs was inconclusive. In a post hoc check using 376 fixed queries, other-stem rivals were easier to distinguish in both raw spaces. The spelling adjustment chosen on reference folds was smaller than the adjustment used in the manuscript. **PROVEN (Lean 4)** · [Fixed-span identities](../../../experiments/molecular_2d_orientation/lean/README.md) specify the geometric invariants of this comparison. These results remain separate from the locked manuscript.
 
+**PRELIMINARY / EXPLORATORY** · [I5F](../../../experiments/molecular_2d_properties/README.md) removed molecular names from both sides. With 96 labeled references, Qwen chose the correct anonymous appearance phrase in 114/192 comparisons within the same physical state. The primary margin cleared the state-preserving shuffle control. Direct descriptors were competitive, and an exploratory restriction to identical form words reduced the advantage. ZeroNN's mean margin improved but accuracy stayed close to chance. **PROVEN (Lean 4)** · [The paired identity](../../../experiments/molecular_2d_properties/lean/README.md) separates between-group and within-group margins. These results remain outside the locked draft.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
