@@ -4,6 +4,22 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5G measured hydration and wording](../experiments/molecular_2d_hydration/README.md)** ·
+A supervised map fitted on 48 size-matched pairs assigned a second
+wording of FreeSolv energy bands correctly to 89 of 121 new pairs
+in Qwen. The reverse direction scored 75/121. Both cleared the
+locked margin criterion. With both energies negative the scores were
+58/83 and 43/83. Standalone ZeroNN reached 71/121 and 77/121,
+falling to 42/83 and 45/83 on the restricted subset. A simple
+calculated logP ordering scored 104/121. Frozen edges matched or
+exceeded adaptive accuracy. [Explore the controls](../results/molecular_2d_hydration/comparison.html).
+**PROVEN (Lean 4)** · [Wording and span](../experiments/molecular_2d_hydration/lean/README.md)
+explain how arbitrary labels can work within a scale and tie after
+switching to an orthogonal one.
+**HYPOTHESIS** · Repeat with new favorable transfers matched on
+logP as well as size. Test new phrasings in both directions and
+compare with an explicit shared ordering of bands.
+
 **PRELIMINARY / EXPLORATORY · [I5F anonymous physical descriptions](../experiments/molecular_2d_properties/README.md)** ·
 A 2D query identified the correct Qwen appearance description on 114/192
 same-state choices with 96 paired references. The primary mean margin
@@ -15,9 +31,9 @@ reached 60.42%. A post hoc restriction to identical form words reduced
 Qwen accuracy to 54.72% on 53 pairs. [Inspect the queries](../results/molecular_2d_properties/comparison.html).
 **PROVEN (Lean 4)** · [Four-query margins](../experiments/molecular_2d_properties/lean/README.md)
 separate the group-mean contrast from within-state discrimination.
-**HYPOTHESIS** · Replicate on independently measured properties with
-matched molecular size, fixed physical form and two independent phrasings.
-Require a positive matched-minus-shuffled margin under both phrasings.
+**PRELIMINARY / EXPLORATORY** · [I5G](../experiments/molecular_2d_hydration/README.md)
+tested this prediction with two verbal scales of experimental free
+energy for a common physical process, gas-to-water transfer.
 
 **PRELIMINARY / EXPLORATORY · [I5E fixed-span orientation](../experiments/molecular_2d_orientation/README.md)** ·
 The 195 same-stem pairs gave an inconclusive primary Qwen margin difference

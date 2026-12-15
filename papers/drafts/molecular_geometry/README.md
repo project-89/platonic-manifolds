@@ -22,6 +22,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5F](../../../experiments/molecular_2d_properties/README.md) removed molecular names from both sides. With 96 labeled references, Qwen chose the correct anonymous appearance phrase in 114/192 comparisons within the same physical state. The primary margin cleared the state-preserving shuffle control. Direct descriptors were competitive, and an exploratory restriction to identical form words reduced the advantage. ZeroNN's mean margin improved but accuracy stayed close to chance. **PROVEN (Lean 4)** · [The paired identity](../../../experiments/molecular_2d_properties/lean/README.md) separates between-group and within-group margins. These results remain outside the locked draft.
 
+**PRELIMINARY / EXPLORATORY** · [I5G](../../../experiments/molecular_2d_hydration/README.md) used 96 paired references to fit a map from 2D structures to one way of describing experimental hydration energy. With a second wording, Qwen assigned the descriptions correctly on 89/121 new pairs and 75/121 in reverse. With two favorable transfers the scores were 58/83 and 43/83. Calculated logP alone ordered 104/121 correctly. These are supervised assignments of five authored bands. The experiment provides no generation or steering evidence.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
