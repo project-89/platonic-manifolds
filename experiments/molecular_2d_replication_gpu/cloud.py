@@ -44,7 +44,7 @@ def setup(count,pin):
             + INSTALL + RUN)
 
 
-def launch(bundle, out, gpu="A100"):
+def launch(bundle, out, gpu="A100", checkpoint=None):
     high_mem = gpu.endswith("-high")
     gpu = gpu.removesuffix("-high")
     if gpu not in ("A100","G4","H100","L4"):
@@ -53,6 +53,11 @@ def launch(bundle, out, gpu="A100"):
     pin = digest(bundle)
     if pin!=bundle.with_suffix(".sha256").read_text().split()[0]:
         raise ValueError("Unpinned upload")
+    sizes = ("7",) if gpu=="L4" else ("7","14")
+    if checkpoint is not None:
+        if checkpoint not in sizes:
+            raise ValueError("Checkpoint unavailable for requested GPU")
+        sizes = (checkpoint,)
     out.mkdir()
     session = "m2d-i5-"+secrets.token_hex(5)
     cli = ["colab","--auth=adc"]
@@ -94,7 +99,6 @@ def launch(bundle, out, gpu="A100"):
             call("upload",chunk,"/content/"+chunk.name)
         execute("setup",init)
         # L4 fits the 7B checkpoint only. Never lower the precision for 14B.
-        sizes = ("7",) if gpu=="L4" else ("7","14")
         for size in sizes:
             execute("run-"+size,"if 'evaluate' not in globals():\n    exec("+repr(init)+")\n"
                     +f"evaluate({size!r})\n")

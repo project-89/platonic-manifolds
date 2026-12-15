@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2D molecular structure and name matching</title>
+<style>
+/* offline */
+:root{color-scheme:light dark;--foreground:light-dark(#142833,#e5eef6);--background:light-dark(#fff,#101b23);--muted-foreground:light-dark(#546775,#b7c7d2);--secondary:light-dark(#edf3f8,#253a47);--border:light-dark(#cfdde5,#3d505f);--chart-1:light-dark(#10669f,#79c5ff);--chart-2:light-dark(#08705c,#65dbbb);--radius:9px;--font-sans:system-ui,sans-serif}
+body{max-width:740px;margin:22px auto;background:var(--background);color:var(--foreground)}
+/* shared */
+main{font:13px/1.45 var(--font-sans,system-ui);font-variant-numeric:tabular-nums;color:var(--foreground)}
+section{border-top:1px solid var(--border);margin:12px 0;padding-top:10px}
+header,nav,.axis,.heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+nav{padding:3px;background:var(--secondary);border-radius:var(--radius)}
+button{color:inherit;font:inherit;font-size:12px;background:none;border-radius:calc(var(--radius) - 2px);border:0;cursor:pointer;padding:5px 10px}
+button[aria-pressed=true]{background:var(--background);box-shadow:0 1px 3px #0002;font-weight:600}
+small,p,.axis,.ci{font-size:12px;color:var(--muted-foreground)}
+p{margin:5px 0 0}
+.heading{font-weight:600;font-size:14px}
+.row{display:grid;grid-template-columns:100px 1fr 51px 94px;align-items:center;gap:12px;min-height:27px}
+.track{position:relative;height:14px}
+.track:before{content:"";position:absolute;left:var(--ref);top:-6px;height:27px;border-left:1px dashed var(--muted-foreground)}
+.track i,.track b{position:absolute;background:var(--ink)}
+.track i{height:3px;top:6px;opacity:.68;border-radius:4px}
+.track b{height:9px;width:9px;border-radius:50%;top:3px;margin-left:-4.5px;outline:1px solid var(--background)}
+strong,.ci{text-align:right}
+strong{color:var(--ink)}
+.axis{font-size:11px}
+@media(max-width:480px){.row{grid-template-columns:82px 1fr 42px 73px;gap:5px;font-size:11px}.ci,.axis{font-size:10px}.heading{font-size:13px}.axis span:nth-child(even){display:none}}
+</style></head><body><main>
+<header><small>PRELIMINARY / EXPLORATORY · NO LLM</small><nav aria-label="Measure"><button id="absolute" aria-pressed="true">Accuracy</button><button id="paired" aria-pressed="false">Live advantage</button></nav></header>
+<p id="context"></p><div id="plot" aria-live="polite"></div>
+<p>Dots show estimates. Lines show descriptive 95% intervals from resampling entire triples. Gaussian dictionaries preserve token sharing. Shuffling breaks the training pairs.</p>
+</main>
+<script>
+const items=/* DATA */;
+const abs=document.getElementById("absolute"),diff=document.getElementById("paired");
+function draw(delta){
+ abs.setAttribute("aria-pressed",!delta);diff.setAttribute("aria-pressed",delta);
+ const fmt=x=>(delta?(x<0?"−":"+"):"")+Math.abs(x).toFixed(1);
+ const x=y=>delta?(y+30)*100/60:(y-20)*100/40;
+ const ticks=delta?["−30","−15","0","+15","+30"]:["20%","30%","40%","50%","60%"];
+ document.getElementById("context").textContent=delta?"Live 2D → ZeroNN minus each control, in percentage points. The dashed line marks no difference.":"Each molecule faces three names. The dashed line marks chance at 33.3%.";
+ let html="";
+ for(const [title,rows] of items){
+  html+='<section style="--ref:'+x(delta?0:100/3)+'%"><div class="heading">'+title+'</div><div class="row axis"><div>'+(delta?"Control":"Route")+'</div><div class="axis">'+ticks.map(t=>'<span>'+t+'</span>').join("")+'</div><strong>'+(delta?"Δ pp":"Score")+'</strong><div class="ci">95% interval</div></div>';
+  for(const [name,acc,d] of rows){
+   if(delta&&name==="Live 2D")continue;
+   const [v,l,h]=delta?d:acc;
+   const color=name==="Live 2D"||delta?"var(--chart-2)":"var(--chart-1)";
+   html+='<div class="row" style="--ink:'+color+'"><div>'+name+'</div><div class="track"><i style="left:'+x(l)+'%;width:'+(x(h)-x(l))+'%"></i><b style="left:'+x(v)+'%"></b></div><strong>'+fmt(v)+(delta?"":"%")+'</strong><div class="ci">'+fmt(l)+' to '+fmt(h)+'</div></div>';
+  }
+  html+='</section>';
+ }
+ document.getElementById("plot").innerHTML=html;
+}
+abs.onclick=()=>draw(false);diff.onclick=()=>draw(true);draw(false);
+</script></body></html>
