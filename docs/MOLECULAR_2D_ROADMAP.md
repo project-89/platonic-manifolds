@@ -4,6 +4,17 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · HONEST NULL** · [M2D-I4](../experiments/molecular_2d_triples/README.md)
+compared the same molecular patch against two spelling rivals. None of
+four direct or ZeroNN changes cleared Holm. The live paired name effect
+of +0.431 nats per token included +0.364 from changing the rival rows.
+The fixed donor contributed +0.068 [−0.102, +0.245]. The earlier state
+advantage for distant names did not repeat. [Inspect the 21 triples](../results/molecular_2d_triples/triples.html).
+
+**PROVEN (Lean 4)** · [Seven rival-margin results](../experiments/molecular_2d_triples/lean/README.md)
+show why changing rivals cancels the donor's own score and what a
+chemical-distance tolerance can bound under a sensitivity assumption.
+
 **PRELIMINARY / EXPLORATORY · HOLD** · [M2D-I3](../experiments/molecular_2d_names/README.md)
 did not reproduce the I2 name-state bias on 18 spelling-matched pairs.
 Live state assignment reached 44.44%, mean direction cosine −0.00013.
@@ -360,18 +371,43 @@ preference was 57.41% with seven correct and six reverse flips. The wider
 was 68.75% on the other 16 pairs, but only four ATC groups occur in both
 sets. Keep these results separate from a fresh-sample test.
 
-### M2D-I4 · Does the same donor survive a closer name match? · HYPOTHESIS
+### M2D-I4 · Does the same donor survive a closer name match?
 
-Check the inventory for disjoint sets of three before scoring. For each
-held-out donor select two alternatives from its ATC subgroup, one with
-a shared spelling fragment and one without. Match the alternatives on
-token counts, stem hits, chemical distance to the donor, similarity to
-training names and coverage of distinct mechanism phrases. Keep the
-trained maps and I2 site fixed. Estimate the change in assignment margin
-for each donor, resampling whole sets together. Compare matched
-randomizations and a spelling-only predictor. If coverage is too thin,
-expand the input inventory before inference. A change tracking chemical
-rather than lexical distance would weaken a spelling explanation.
+**PRELIMINARY / EXPLORATORY · HOLD** · [Protocol](../experiments/molecular_2d_triples/PROTOCOL.md)
+and [results](../experiments/molecular_2d_triples/README.md). The
+three-model assay on 21 triples had no corrected primary effects
+(minimum adjusted p = 0.97562). Keeping the focal patch fixed gave
+changes of +0.00378 in centered state cosine margin and +0.06763 in
+name gain for live 2D. Five mechanism sets remain descriptive. The
+phase-4-only subset gave no large shift in the live point estimates.
+Only two triples were wholly new to I3.
+
+**PRELIMINARY / EXPLORATORY · Post hoc** · Rotating all three drugs
+through the donor role reduced live state identification from 50.79%
+for designated donors to 38.10% overall. ECFP4 reached 45.50%. The
+actual-name spelling-only map reached 98.41%. Live raw name choice
+was 37.04% against 36.51% for unrelated donors. Use these figures
+for design only.
+
+### M2D-I5 · Can structure identify all members of a matched set? · HYPOTHESIS
+
+Preselect structurally disjoint same-class sets and give each member
+equal time as donor. Determine support for a fresh cohort before fitting.
+Use held-out three-way identity with prespecified tie rules. Keep state
+identification, gain relative to the unpatched prompt, raw winner and
+actual winner switches separate. Pair shuffled fits with within-class
+wrong donors and include ECFP4, fixed edges, live 2D, ZeroNN and the
+Gaussian bridge. Use a training-only spelling predictor as a privileged
+diagnostic. Check whether predictions can identify the part of the target
+state left after subtracting that spelling prediction. Keep test names
+out of the molecular predictor. A residual can still contain spelling.
+
+Choose sample size from a minimum useful gain before opening new scores.
+Resample entire sets and lock multiplicity across routes and endpoints.
+Require a corrected gain over both randomized controls for transfer, and
+over ECFP4 and fixed edges for a special living-geometry claim. Hold the
+language-steering claim if correct identity is only visible in states.
+Keep any reuse of the I2–I4 inventory exploratory.
 
 ### M2D-04 · Can a training spectrum choose width without labels?
 

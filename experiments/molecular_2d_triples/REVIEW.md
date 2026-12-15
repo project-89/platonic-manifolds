@@ -1,0 +1,13 @@
+# M2D-I4 · Independent scientific checks
+
+## R1 · Matching and formal scope
+
+**Story Emerging from the Data · PRELIMINARY / EXPLORATORY · R1 PASS** — The outcome-blind draft holds the donor fixed across two spelling contrasts, with no reachable P0/P1 matching or split defect found. All 21 triples span 63 distinct structural groups, share a three-character ATC prefix within each triple, match the rivals on token counts and stems, and satisfy the spelling and chemical calipers (maximum absolute Tanimoto gap 0.04286). No donor–rival comparison repeats I3, although 13 rival pairs recur and only two triples are entirely new to I3. In one of five mechanism-eligible triples, olodaterol and indacaterol share the same mechanism text, so their fixed-row mechanism contrast is necessarily zero and should remain in the denominator. **PROVEN (Lean 4)** — The seven source lemmas support donor-score cancellation for a fixed row and a conditional Lipschitz bound on unthresholded margins, with separate terms for changing rows and pair-dependent scaling.
+
+## R1 · Scoring and statistics
+
+**Story Emerging from the Data · R1 ACCEPT · PRELIMINARY / EXPLORATORY.** The fixed donor contrast measures how strongly the two rivals compete, with the donor’s own answer canceling exactly. Synthetic runs of 5 and 21 triples reproduced every token score across all nine cells and four arms, including partial batches and unequal answer lengths. The training shuffle, whole-triple donor exclusion, host subtraction, paired bootstrap, and four-test Holm screen match the protocol, and explicit enumeration of all 2²¹ signs confirmed the inclusive two-sided tail. I found no reachable P0/P1 defect and accessed neither real recipients nor prior outcomes.
+
+## Independent recomputation from raw scores
+
+**Story Emerging from the Data · PRELIMINARY / EXPLORATORY · HONEST NULL.** The paired direct-live decoding advantage of +0.43136 [0.03428, 0.84974] shrank to +0.06763 [−0.10213, 0.24454] when the donor stayed fixed, so the paired result alone cannot isolate spelling competition. At `d475bc9`, I independently recomputed the 21-triple results from all three recipients’ state scores and token log probabilities without importing the analysis code. In direct-live then ZeroNN order, state changes were +0.00378 and +0.01048, with conditional p = 0.69795 and 0.24391, and name changes were +0.06763 and +0.05728, with p = 0.46175 and 0.49529. Holm values were 1, 0.97562, 1 and 1, all primary intervals crossed zero, and no route cleared both control bounds. The summary matched my recomputation, including the 10,000 paired bootstrap draws and all 2²¹ sign patterns.

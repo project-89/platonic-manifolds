@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M2D-I4 · One molecular donor and two rivals</title>
+<style>
+/* standalone */
+:root{color-scheme:light dark;--background:light-dark(#fff,#11202b);--foreground:light-dark(#152833,#f0f4f8);--muted-foreground:light-dark(#526574,#b6c6d5);--chart-1:light-dark(#1268b3,#84bcfc);--chart-2:light-dark(#087567,#6dddc0);--secondary:light-dark(#eef3f6,#223947);--border:light-dark(#c6d4df,#385062);--radius:8px}
+body{font:16px system-ui;background:var(--background);color:var(--foreground);margin:2rem auto;max-width:820px;padding:0 14px}
+a{color:var(--chart-1)}
+/* inline */
+*{box-sizing:border-box}
+body{font-variant-numeric:tabular-nums}
+h2{font-size:1.06rem;margin:0 0 .3rem}h3{font-size:.94rem;margin:0 0 .5rem}
+p,.note{color:var(--muted-foreground);font-size:.81rem;line-height:1.48;margin:5px 0}
+nav{display:flex;gap:.45rem;flex-wrap:wrap;margin:12px 0}
+select{border:1px solid var(--border);border-radius:var(--radius);background:var(--background);color:var(--foreground);padding:5px;font-size:.82rem;font-family:inherit;max-width:100%}
+.r{display:grid;grid-template-columns:1.6fr .74fr .74fr 2.2fr .8fr;gap:.65rem;align-items:center;min-height:31px;font-size:.81rem}
+.r span{text-align:right}
+.r .label{text-align:left}
+.r.head{font-size:.74rem;color:var(--muted-foreground);border-bottom:1px solid var(--border)}
+.track{position:relative;width:100%;height:6px;border-radius:3px;background:var(--secondary)}
+.track:before{content:"";position:absolute;left:50%;top:-8px;width:1px;height:22px;background:var(--muted-foreground);opacity:.6}
+.interval{position:absolute;height:3px;top:1.5px;border-radius:3px;background:var(--chart-1)}
+.dot{position:absolute;top:-2px;margin-left:-5px;width:10px;height:10px;background:var(--chart-1);border-radius:50%;border:1px solid var(--background)}
+.priv .dot,.priv .interval{background:var(--chart-2)}
+.axis{display:flex;justify-content:space-between;gap:2px}
+strong{font-weight:610}
+hr{border:none;border-top:1px solid var(--border);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{font-weight:500;color:var(--muted-foreground)}
+td,th{text-align:right;padding:5px 0}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere;width:40%}
+@media(max-width:500px){.r{grid-template-columns:1.52fr .78fr .78fr 1.3fr .86fr;gap:.25rem;font-size:.72rem}.r.head{font-size:.65rem}.axis span:nth-child(2){display:none}p,.note,select,table{font-size:.74rem}}
+</style></head><body>
+<h2>One molecule, two competing names</h2>
+<p>PRELIMINARY / EXPLORATORY · SmolLM2, Qwen2.5 and Gemma 2 · <span id="n"></span></p>
+<nav><select id="task" aria-label="Score">
+<option value="state">Hidden states</option><option value="name">Name preference</option><option value="mechanism">Mechanisms · descriptive</option></select>
+<select id="mode" aria-label="Contrast"><option value="focal">Same donor patch</option><option value="paired">I3 paired swap</option></select></nav>
+<p id="explain"></p>
+<div id="graph" aria-live="polite"></div>
+<p>Lines show 95% intervals from resampling whole triples. The vertical reference is zero. The last three controls have access to the true name.</p>
+<hr>
+<h3>Inspect a donor</h3>
+<nav><select id="donor" aria-label="Fixed donor"></select><select id="route" aria-label="Route"></select></nav>
+<div id="detail" aria-live="polite"></div>
+<script>
+const data=__DATA__;
+const routes={live:'Live 2D',fixed:'Fixed edges',fp:'ECFP4',zeronn:'2D → ZeroNN',random:'2D → random',live_shuffle:'Shuffled fit',live_donor:'Other donor',spelling:'Spelling only',name:'Name → ZeroNN',native:'Native state'};
+const el=id=>document.getElementById(id),val=id=>el(id).value;
+const signed=x=>Math.abs(x)<.00005?'0':(x>0?'+':'−')+Math.abs(x).toFixed(4);
+const short=x=>x.toFixed(3).replace('-','−');
+function options(id,values){el(id).replaceChildren(...Object.entries(values).map(([k,v])=>new Option(v,k)))}
+options('route',routes);
+function inspect(){
+ const task=val('task'),idx=Number(val('donor')),route=val('route'),mode=val('mode');
+ const row=data[task].rows[idx], m=data[task].arms[route][mode].by_triple[idx];
+ const body=[1,2].map((j,i)=>'<tr><td>'+row.names[j]+'</td><td>'+(i?'None':row.common.join(', '))+'</td><td>'+short([row.tc,row.tf][i])+'</td><td>'+signed(m[i])+'</td></tr>').join('');
+ el('detail').innerHTML='<table><thead><tr><th>Rival</th><th>Shared text</th><th>ECFP4</th><th>Margin</th></tr></thead><tbody>'+body+'</tbody></table>'+
+ '<p>ECFP4 is Tanimoto similarity to '+row.names[0]+'. Both rivals share its ATC subgroup '+row.label+'.</p>'+
+ (row.answers?'<p>'+row.names.map((v,i)=>v+' · '+row.answers[i]).join('<br>')+'</p>':'');
+}
+function draw(reset){
+ const task=val('task'),mode=val('mode'),d=data[task],state=task==='state',fixed=mode==='focal';
+ el('n').textContent=d.rows.length+' matched triples';
+ el('explain').textContent='Close rivals share at least three consecutive letters with the donor. Far rivals share none. Positive change means a larger margin against the far rival. '+(state?(fixed?'Margins use centered cosine similarity.':'Scores use the cosine between two state differences.'):(fixed?'Margins use gains over the unpatched prompt in nats per token.':'Scores use the two-patch contrast in nats per token.'));
+ const vals=Object.values(d.arms).map(a=>a[mode].delta);
+ const bound=Math.max(...vals.flatMap(t=>[Math.abs(t.low),Math.abs(t.high)]));
+ const scale=Math.ceil(bound*100)/100,pos=v=>50+50*v/scale;
+ let h='<div class="r head"><span class="label">Route</span><span>Close</span><span>Far</span><div class="axis"><span>−'+scale+'</span><span>0</span><span>+'+scale+'</span></div><span>Change</span></div>';
+ for (const [k,label] of Object.entries(routes)){
+ const x=d.arms[k][mode],z=x.delta,tip='95% interval ['+signed(z.low)+', '+signed(z.high)+']';
+ h+='<div class="r '+(['name','native','spelling'].includes(k)?'priv':'')+'"><span class="label">'+(k==='live'?'<strong>'+label+'</strong>':label)+'</span><span>'+short(x.mean[0])+'</span><span>'+short(x.mean[1])+'</span><div class="track" role="img" aria-label="'+tip+'" title="'+tip+'"><i class="interval" style="left:'+pos(z.low)+'%;width:'+(pos(z.high)-pos(z.low))+'%"></i><i class="dot" style="left:'+pos(z.mean)+'%"></i></div><span>'+signed(z.mean)+'</span></div>';
+ }
+ el('graph').innerHTML=h;
+ if(reset)options('donor',d.rows.map(r=>r.names[0]));
+ inspect();
+}
+el('task').onchange=()=>draw(true);el('mode').onchange=()=>draw(false);
+el('donor').onchange=inspect;el('route').onchange=inspect;
+draw(true);
+</script></body></html>

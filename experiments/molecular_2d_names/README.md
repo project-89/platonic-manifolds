@@ -25,6 +25,10 @@ whether any method can reliably steer mechanism preference.
 · [Independent checks](REVIEW.md) · [Lean](lean/README.md)
 · [Reproduction](REPLAY.md) · [SHA-256](../../results/molecular_2d_names/receipts.sha256)
 
+**PRELIMINARY / EXPLORATORY · Follow-up** · [I4](../molecular_2d_triples/README.md)
+kept one donor fixed against two spelling rivals. The apparent advantage
+for distant names in I3 state assignment did not repeat.
+
 ## Where the comparison is informative
 
 **PRELIMINARY / EXPLORATORY** · The 18 primary pairs cover 11 ATC

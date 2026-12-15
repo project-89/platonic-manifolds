@@ -168,6 +168,17 @@ an isolated causal interpretation. All 68 structures had appeared as
 unlabeled supplements. Count historical exposure by connectivity, retain
 the name-through-atlas control, and reserve a new inventory for confirmation.
 
+**PRELIMINARY / EXPLORATORY · HONEST NULL** · [I4](../experiments/molecular_2d_triples/README.md)
+found no corrected spelling effect with a fixed molecular donor on 21
+triples. Separate the two contributions to the paired score. A
+post hoc all-role comparison reached 38.10% live state identification
+and 37.04% raw name choice against 36.51% raw name choice under unrelated
+donors. A future paper should test balanced identification against ECFP4
+and report actual decoder winners alongside state and preference scores.
+
+**PROVEN (Lean 4)** · [Rival contrasts](../experiments/molecular_2d_triples/lean/README.md)
+separate the fixed patch, changing rival patches and normalization terms.
+
 **PROVEN (Lean 4)** · [Matching](../experiments/molecular_2d_names/lean/README.md)
 separates exact feature cancellation from approximate lexical balance.
 
