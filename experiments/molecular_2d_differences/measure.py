@@ -5,10 +5,11 @@ from pathlib import Path
 import sys
 
 import numpy as np
+from scipy.linalg import svd
 
 from experiments.molecular_2d_anchors.bundle import I5, TIER, clean, original
 from experiments.molecular_2d_anchors.measure import MANIFEST, panel, qwen_data
-from experiments.molecular_2d_anchors.projection import polar
+from experiments.molecular_2d_anchors.projection import polar as original_polar
 from experiments.molecular_2d_contrasts import measure as i5c
 from experiments.molecular_2d_contrasts.measure import directed, targets
 from experiments.molecular_2d_coverage.run import PRIOR, pins, shuffles
@@ -17,6 +18,21 @@ from experiments.molecular_2d_matrix.prepare import digest, save
 from experiments.molecular_2d_matrix.views import unit
 from .prepare import PANEL, SELECTION, design
 from .selection import EPS, neighbors
+
+
+def polar(x, y, q):
+    """Retain the I5A map and rank cutoff if divide-and-conquer SVD fails."""
+    try:
+        return original_polar(x, y, q)
+    except np.linalg.LinAlgError:
+        print("Retrying the same partial polar factor with gesvd")
+        u, s, vt = svd(x.T @ y, full_matrices=False, lapack_driver="gesvd")
+        rank = int((s > 1e-10*s[0]).sum())
+        a = q @ u[:, :rank]
+        length = np.linalg.norm(a, axis=1)
+        z = (a @ vt[:rank]) if rank < x.shape[1] else q @ (u @ vt)
+        pred = np.divide(z, length[:, None], out=np.zeros_like(z), where=length[:, None] > 1e-12)
+        return pred, length, rank
 
 
 def edges(n,m):

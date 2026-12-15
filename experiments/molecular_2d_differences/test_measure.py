@@ -1,15 +1,25 @@
 import unittest
+from unittest.mock import patch
 import numpy as np
 
 from experiments.molecular_2d_anchors.report import credited
 from experiments.molecular_2d_contrasts.measure import directed
 from experiments.molecular_2d_matrix.views import unit
-from .measure import edges, geometry
+from .measure import edges, geometry, polar
 from .prepare import design
 from .report import decisions
 
 
 class Tests(unittest.TestCase):
+    def test_svd_retry(self):
+        x,y,q = np.random.default_rng(12).normal(size=(3,8,21))
+        expected = polar(x,y,q)
+        with patch(__package__+".measure.original_polar",side_effect=np.linalg.LinAlgError):
+            actual = polar(x,y,q)
+        for a,b in zip(actual,expected):
+            np.testing.assert_allclose(a,b,atol=1e-12,rtol=1e-12)
+        self.assertEqual(actual[-1],8)
+
     def test_mixed_widths(self):
         ij = edges(3,2)
         a,b = np.random.default_rng(891721).normal(size=(2,13,7))
