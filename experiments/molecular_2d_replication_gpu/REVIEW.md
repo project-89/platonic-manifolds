@@ -23,3 +23,10 @@ Preview SHA-256 `4c0cfaa0027d72d908a0c0d6582245199d01dc3e7822672863583543de3a50d
 ## R2 assay fix
 
 **Story Emerging from the Data — M2D-I5 R2 PASS, 0 P0 / 0 P1.** The revised protocol limits living-specific attribution to 7B. At 14B, `combined_beats_direct_baselines_14` accurately describes what the comparison measures. The code and tests agree, and all three focused tests passed. The sole R1 finding is closed.
+
+## Independent first-leg recomputation
+
+**Story Emerging from the Data · PRELIMINARY / EXPLORATORY**
+Correct reference pairing helped molecules identify names in the intermediate chart. Across 274 stem triples, live accuracy was 37.96% versus 32.51% for shuffled fits, a gain of 5.44 percentage points (descriptive paired 95% interval 2.01 to 8.97). Across 27 ATC triples, the gain was 16.67 points (5.25 to 28.40). Both strata’s intervals against fixed edges, ECFP4 and mean Gaussian accuracy included zero, so this diagnostic establishes no specific advantage for living couplings or ZeroNN and makes no prediction about Qwen performance.
+
+**Independent offline check passed.** Verified the ZIP, internal hashes, panel and feature-manifest digests, and all four seeded derangements. Refit all 15 projections from the archived charts using an independent SVD calculation against saved targets. Maximum cosine error was 2.84 × 10⁻¹⁵ or less, with identical winners and zero top ties. All 204 reported values matched within 1.67 × 10⁻¹⁶ using 10,000 shared whole-triple resamples per stratum, seed 891685. The ZeroNN targets matched `name_q` exactly. Gaussian target generation from the original dictionaries was outside this check.

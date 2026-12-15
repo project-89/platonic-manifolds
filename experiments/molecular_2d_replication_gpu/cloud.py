@@ -47,7 +47,7 @@ def setup(count,pin):
 def launch(bundle, out, gpu="A100"):
     high_mem = gpu.endswith("-high")
     gpu = gpu.removesuffix("-high")
-    if gpu not in ("A100","G4","H100"):
+    if gpu not in ("A100","G4","H100","L4"):
         raise ValueError("Use a large BF16 GPU")
     clean()
     pin = digest(bundle)
@@ -93,7 +93,9 @@ def launch(bundle, out, gpu="A100"):
         for chunk in chunks:
             call("upload",chunk,"/content/"+chunk.name)
         execute("setup",init)
-        for size in ("7","14"):
+        # L4 fits the 7B checkpoint only. Never lower the precision for 14B.
+        sizes = ("7",) if gpu=="L4" else ("7","14")
+        for size in sizes:
             execute("run-"+size,"if 'evaluate' not in globals():\n    exec("+repr(init)+")\n"
                     +f"evaluate({size!r})\n")
             n,expected = get(size+".txt").read_text().split()
