@@ -93,7 +93,10 @@ within a stratum. Preserve every per-triple contrast and individual
 control result. Significance requires both randomized comparisons.
 Require both residual comparisons before claiming persistence after
 the spelling adjustment. Require both fixed and ECFP4 comparisons in
-addition for living-specific superiority. Require both direct and
+addition for living-specific superiority at 7B. At 14B the same
+comparisons measure the combined route against direct baselines. They
+cannot isolate living dynamics because the controls skip the bridge.
+Require both direct and
 Gaussian comparisons in addition for a ZeroNN-specific name advantage.
 
 Other checkpoint/route combinations, gain, switch counts, unrelated
