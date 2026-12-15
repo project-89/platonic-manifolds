@@ -21,3 +21,15 @@ The first feature build at f2f0fe1 completed molecular insertion and stopped in 
 > **Story Emerging from the Data · PRELIMINARY / EXPLORATORY · R2**
 >
 > The revised design separates identity transfer from stricter structural generalization. I verified zero I5 identity overlap, 55 disjoint primary triples across 23 classes, all 123 crossed sets’ tokenizer and matching constraints, and 15 strict pairs covering 29 drugs. The broader panel includes historical neighbors for 124/165 primary donors, so the strict comparison remains essential. Reference selection is frozen. Partial polar fits use only selected correspondences, native Qwen target norms are preserved, and the fully supervised orientation is isolated as a diagnostic. Shared distractors limit inference on crossed comparisons. No blocking issue found. No outcomes inspected.
+
+## Independent check after measurement
+
+> **Story Emerging from the Data · PRELIMINARY / EXPLORATORY**
+>
+> The selected anchors improved average retrieval, but both descriptive intervals included zero. Independent reconstruction across 55 triples gave Qwen 52.73% versus 49.47% random (+3.26 points, 95% interval −1.44 to 8.54) and ZeroNN 47.27% versus 43.36% (+3.91, −1.25 to 8.39).
+>
+> Among 123 focal donors, the selection advantage for farther versus closer spellings was +1.69 points within class and −1.42 outside class for Qwen. ZeroNN showed the opposite pattern (−4.51 and +4.67). Reused alternatives limit inference.
+>
+> Of 4,206 pairwise comparisons where coverage increased, Qwen lost 638 previously correct rankings and gained 873. ZeroNN lost 769 and gained 993. Independent QR-based reconstruction of all 25 fits in both spaces matched raw margins within 10⁻¹³. No blocking issue found.
+
+This check covered the locked primary and secondary fits. The comparison with earlier panels holding orientation fixed was added afterward and is explicitly exploratory.
