@@ -11,3 +11,11 @@ Verbatim review before selection and measurement.
 > Primary comparison should be Qwen three-way accuracy against the frozen I5B set at 96 pairs, with paired stem-group intervals. Average the 24 random fits before secondary comparisons. Retain ZeroNN and fingerprint controls. Earlier panels are exploratory.
 
 **Disposition · PRELIMINARY / EXPLORATORY** · The panel builder reserves triples with no historical fingerprint or scaffold neighbor before allocating the remaining triples. This gave 259 triples in the locked assignment, including 14 reserved triples. It also sets aside disjoint neighboring pairs from the remaining rows. The selector excludes zero-length edges before sorting. The original I5B individual set and the 24 draws are matched exactly.
+
+## Pre-scoring verification
+
+> **Story Emerging from the Data · PRELIMINARY / EXPLORATORY · R2**
+>
+> The local selector now optimizes normalized neighbor differences while retaining individual molecules as anchors. Zero-length differences are excluded before neighbor selection. The exchange calculation uses the same objective as the greedy pass. All 30 sets have 96 distinct indices.
+>
+> I verified 1,037 unique names, connectivity keys and ChEMBL IDs across 259 triples and 130 separate pairs, exact stem and both token-length matches, and 14 reserved triples. The screen excludes all I5 and I5C identities before allocation. All donor roles enter scoring, including zero-distance comparisons. Earlier panels are separate. No blocking issue found. No outcomes inspected.
