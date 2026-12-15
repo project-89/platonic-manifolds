@@ -4,6 +4,20 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5H size and logP matching](../experiments/molecular_2d_hydration_matched/README.md)** ·
+Both joint tests were inconclusive. Qwen assigned 14/19 and 15/19 new
+Henry-derived hydration pairs correctly with the original wordings.
+The corresponding reference-swap tails were 0.055 and 0.023. Fresh
+wordings gave 12/19 and 8/19. Fixed edges equaled or exceeded adaptive
+accuracy. Six logP ties came from one family. The three new FreeSolv
+pairs and 33 rematched earlier pairs remain separate. [Compare the wordings](../results/molecular_2d_hydration_matched/comparison.html).
+**PROVEN (Lean 4)** · [Balanced order](../experiments/molecular_2d_hydration_matched/lean/README.md)
+forces half credit for exact monotone scalar ranking when the two
+strict directions have equal weight. Continuous margins remain open.
+**HYPOTHESIS** · For a larger replication, match measurement sources
+within pairs, cap scaffold families and average across prespecified
+phrasings. Require gains on reversed logP orderings.
+
 **PRELIMINARY / EXPLORATORY · [I5G measured hydration and wording](../experiments/molecular_2d_hydration/README.md)** ·
 A supervised map fitted on 48 size-matched pairs assigned a second
 wording of FreeSolv energy bands correctly to 89 of 121 new pairs
@@ -16,9 +30,9 @@ exceeded adaptive accuracy. [Explore the controls](../results/molecular_2d_hydra
 **PROVEN (Lean 4)** · [Wording and span](../experiments/molecular_2d_hydration/lean/README.md)
 explain how arbitrary labels can work within a scale and tie after
 switching to an orthogonal one.
-**HYPOTHESIS** · Repeat with new favorable transfers matched on
-logP as well as size. Test new phrasings in both directions and
-compare with an explicit shared ordering of bands.
+**PRELIMINARY / EXPLORATORY** · [I5H](../experiments/molecular_2d_hydration_matched/README.md)
+tested this prediction with matched logP, favorable transfers,
+additional wordings and a shared ordinal comparator.
 
 **PRELIMINARY / EXPLORATORY · [I5F anonymous physical descriptions](../experiments/molecular_2d_properties/README.md)** ·
 A 2D query identified the correct Qwen appearance description on 114/192

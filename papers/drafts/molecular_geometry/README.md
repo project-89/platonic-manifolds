@@ -24,6 +24,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5G](../../../experiments/molecular_2d_hydration/README.md) used 96 paired references to fit a map from 2D structures to one way of describing experimental hydration energy. With a second wording, Qwen assigned the descriptions correctly on 89/121 new pairs and 75/121 in reverse. With two favorable transfers the scores were 58/83 and 43/83. Calculated logP alone ordered 104/121 correctly. These are supervised assignments of five authored bands. The experiment provides no generation or steering evidence.
 
+**PRELIMINARY / EXPLORATORY** · [I5H](../../../experiments/molecular_2d_hydration_matched/README.md) matched on size and calculated logP in 19 new pairs with favorable transfer energies derived from measured Henry solubilities. Qwen assigned 14 and 15 pairs correctly using the original wordings, then 12 and 8 with two new wordings. Neither joint test cleared the locked criteria. Keep this result as a limit on generalization across language, separate from steering.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
