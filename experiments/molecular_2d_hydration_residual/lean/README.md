@@ -24,3 +24,16 @@
 ## Replay
 
 From the Platonic Manifolds root run `python3 -B experiments/molecular_2d_hydration_residual/lean/check.py`. The [checker](check.py) verifies the [receipt](receipt.json) against the pinned Foundation revision, prebuilt mathlib and the transitive axiom dependencies of all six theorems. Use `--foundation` for another local checkout of that revision.
+
+## Removing the entire fitted span
+
+**PROVEN (Lean 4)** · [FeatureProjection.lean](FeatureProjection.lean) covers a different subtraction in [the perpendicular control](../measure.py). Here x is one 512D molecule row centered using the reference mean. P is the fixed orthogonal projection in feature space onto the retained span of the descriptor slope vectors. The intercept is handled by centering. Each residual is x − Px, even for a molecule whose descriptors would give a large extrapolated prediction.
+
+- `feature_residual_shift` proves that adding Pu for any u leaves this residual unchanged. Only P² = P is needed for this statement.
+- `feature_residual_partition` adds symmetry of P and proves ‖x‖² = ‖Px‖² + ‖x − Px‖².
+- `feature_residual_norm_sq_le` bounds the squared length of every residual by that of its centered input.
+- `feature_residual_dist_sq_le` applies the bound to differences. The squared distance between any two rows cannot grow.
+
+**Scope** · The projector and reference mean must be fixed when comparing inputs. The distance bound applies before nonlinear normalization. Removing an entire span may discard other information in those directions. The bound gives no guarantee about descriptor dependence in other directions or improved assignment accuracy.
+
+Replay these four theorems separately with `python3 -B experiments/molecular_2d_hydration_residual/lean/check_feature.py`. The [feature receipt](feature_receipt.json) uses the same Foundation pin and axiom checks.
