@@ -8,12 +8,16 @@ ROOT = Path(__file__).resolve().parents[2]/"results/molecular_2d_orientation"
 
 def page():
     report = json.loads((ROOT/"report.json").read_bytes())
+    post = json.loads((ROOT/"alternatives/summary.json").read_bytes())["results"]
     panels = {}
-    for panel in ("same","different"):
+    for panel in ("same","different","post_same","post_different"):
         panels[panel] = []
         for space in ("state","atlas"):
             for mode in ("raw","calibrated","full"):
-                result = report[panel][space][mode]
+                if panel.startswith("post_"):
+                    result = {k:v[panel[5:]] for k,v in post[space+"_"+mode].items()}
+                else:
+                    result = report[panel][space][mode]
                 scale = report["calibration"][space]["scale"]
                 title = {"raw":"No subtraction","calibrated":f"Calibrated · {scale:.2f}×",
                          "full":"Full · 1.00×"}[mode]
@@ -55,7 +59,9 @@ h3{font-size:13px;margin:10px 0 1px}
 </style></head><body>
 <header><b>96 fixed molecular anchors</b><select aria-label="Panel" id="panel">
 <option value="same">195 same-stem pairs</option>
-<option value="different">386 different-stem pairs</option></select>
+<option value="different">386 different-stem pairs</option>
+<option value="post_same">376 fixed · Same stem</option>
+<option value="post_different">376 fixed · Other stems</option></select>
 <div class="switch"><button data-key="margin" aria-pressed="true">Margin</button>
 <button data-key="accuracy" aria-pressed="false">Accuracy</button></div></header>
 <p id="guide"></p>
@@ -71,10 +77,12 @@ const el=id=>document.getElementById(id);
 let key='margin';
 function draw(){
  const same=el('panel').value==='same',rows=panels[el('panel').value],acc=key==='accuracy';
+ const fixed=el('panel').value.startsWith('post_');
  const f=acc?100:1, digits=acc?2:4;
  const fmt=v=>(f*v).toFixed(digits).replace('-','−');
- const span=Math.max(...rows.flatMap(r=>r[key].slice(2).map(Math.abs)));
- const unit=acc?.01:.001;
+ const shared=fixed?[...panels.post_same,...panels.post_different]:rows;
+ const span=Math.max(...shared.flatMap(r=>r[key].slice(2).map(Math.abs)));
+ const unit=acc ? .01 : .001;
  const limit=Math.max(unit,Math.ceil(span*1.06/unit)*unit);
  const x=v=>50+50*v/limit;
  const txt=v=>fmt(v)+(acc?'%':'');
@@ -97,6 +105,7 @@ function draw(){
  el('chart').innerHTML=html;
  el('axis').innerHTML='<span>−'+(f*limit).toFixed(acc?0:3)+'</span><span>0</span><span>+'+(f*limit).toFixed(acc?0:3)+'</span>';
  el('note').textContent=same?'Bars give paired 95% bootstrap intervals across 149 naming stems.':
+ fixed?'Post hoc · The same 376 queries face one same-stem rival or two different-stem rivals separately. Each round uses the same name pool.':
  'This separate panel matches both token counts. Differences are descriptive and have no interval.';
 }
 document.querySelectorAll('button').forEach(b=>b.onclick=()=>{key=b.dataset.key;draw()});

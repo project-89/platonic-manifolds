@@ -18,6 +18,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5D](../../../experiments/molecular_2d_differences/README.md) chose 96 anchors to retain local molecular differences. The geometric gain carried over to unseen drugs. Name retrieval showed no clear improvement in either Qwen or ZeroNN. **PROVEN (Lean 4)** · [A two-choice example](../../../experiments/molecular_2d_differences/lean/ROTATION.md) shows why greater separation can accompany two wrong choices. These subsequent results remain outside the locked manuscript.
 
+**PRELIMINARY / EXPLORATORY** · [I5E](../../../experiments/molecular_2d_orientation/README.md) held 96 reference molecules and names fixed and changed only their pairings. After spelling adjustment the primary result on 195 same-stem pairs was inconclusive. In a post hoc check using 376 fixed queries, other-stem rivals were easier to distinguish in both raw spaces. The spelling adjustment chosen on reference folds was smaller than the adjustment used in the manuscript. **PROVEN (Lean 4)** · [Fixed-span identities](../../../experiments/molecular_2d_orientation/lean/README.md) specify the geometric invariants of this comparison. These results remain separate from the locked manuscript.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

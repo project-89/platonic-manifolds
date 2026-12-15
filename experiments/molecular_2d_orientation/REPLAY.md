@@ -47,3 +47,16 @@ The panel was fixed at 0c37630, the inputs at dfe7e5b and the protocol at ec6493
 **PRELIMINARY / EXPLORATORY** · In each score file, columns are in panel order with both directions of each pair adjacent. The first 390 columns are same-stem queries. The next 772 are different-stem queries. Each directed margin is the correct dot product minus its alternative. The matched map is row zero. The main files contain 999 uniform permutations followed by 199 blocked permutations. Controls use only the first 199 uniform draws. In setup.npz, index holds the two 96-row selectors in local and individual order, permutations acts on positions within a selector, lengths gives Qwen subject lengths for the local selector, and the calibration rows give fold, inner product and squared offset per reference.
 
 The stored distance is between the two normalized source projections. The target length is the norm of the candidate difference in the 256D chart. The projected length is its norm in the 96D target span. Divide the sum of the two role margins by distance times the appropriate target length for each cosine. The primary margin is the mean of the two role margins. Only the two signed role scores determine accuracy. The corresponding [Lean identity](lean/README.md) applies to the projected target length.
+
+## Same queries with new alternatives
+
+**PRELIMINARY / EXPLORATORY** · Qwen extraction and the prespecified scoring used 1cfd1bb. After inspecting the independent panels, we froze a further comparison at cede290. Pair the primary pairs into disjoint groups of four. Each group has two stems and equal token counts. Require every cross-stem comparison to pass the same ECFP4 and scaffold cutoffs. Use unweighted maximum-cardinality matching with sorted inputs at NetworkX 3.4.2. For each group compare all three possible partitions into pairs. Each molecule occurs once as query and once as candidate per round. The original round must reproduce the stored margins. The two new rounds have equal weight. No reselection or refitting of the anchor identities occurs.
+
+```sh
+python -B -m "$m.alternatives"
+python -B -m "$m.alternatives" --create "$work/post"
+cmp "$work/post/margins.npz" "$r/alternatives/margins.npz"
+cmp "$work/post/summary.json" "$r/alternatives/summary.json"
+```
+
+The post hoc arrays have axes fit, round, group, query. Within each group of four rows the three orders are (0,1,2,3), (0,2,1,3) and (0,3,1,2), with adjacent entries competing. For per-molecule comparisons reverse the corresponding permutation first. The reported mean uses all four queries within each block, so changing within-block order leaves it unchanged.

@@ -4,6 +4,23 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5E fixed-span orientation](../experiments/molecular_2d_orientation/README.md)** ·
+The 195 same-stem pairs gave an inconclusive primary Qwen margin difference
+of +0.00163 [−0.00238, +0.00573] after full spelling subtraction.
+In a separate post hoc comparison, the same 376 molecular predictions
+identified their names more often against rivals from a different naming
+family. Raw Qwen accuracy rose from 45.48% to 59.97% and ZeroNN from
+51.33% to 59.84%. Fixed edges and Gaussian token vectors also showed gains.
+Reference-only calibration favored much smaller spelling adjustments
+than the original full subtraction. [Explore the controls](../results/molecular_2d_orientation/comparison.html).
+**PROVEN (Lean 4)** · [Orientation invariance](../experiments/molecular_2d_orientation/lean/README.md)
+explains how a change of pairing can alter signed margins while preserving
+the projected geometry.
+**HYPOTHESIS** · Test independently sourced chemical property descriptions
+with drug names and stems removed. Preserve the reference budget and
+measure held-out signed margins against shuffled maps, direct fingerprints
+and fixed edges. A nonpositive matched-minus-shuffled margin misses the prediction.
+
 **PRELIMINARY / EXPLORATORY · [I5D local differences](../experiments/molecular_2d_differences/README.md)** ·
 With 96 paired references, selecting for nearby molecular differences raised
 held-out five-neighbor retention from 41.46% to 45.82% on 1,037 drugs.
@@ -16,9 +33,8 @@ retained more molecular separation and only 239 improved Qwen's summed margin.
 explains why the selector uses normalized local differences. The
 [margin identity and counterexample](../experiments/molecular_2d_differences/lean/ROTATION.md)
 show why two more widely separated predictions can both become wrong.
-**HYPOTHESIS** · Hold the molecular span fixed on a new panel. Test whether
-the real orientation improves signed margins over permuted correspondences
-after controlling for spelling. Keep the number of paired names fixed.
+**HYPOTHESIS** · The fixed-span orientation test was run in
+[I5E](../experiments/molecular_2d_orientation/README.md).
 
 **PRELIMINARY / EXPLORATORY · [I5C fresh contrasts](../experiments/molecular_2d_contrasts/README.md)** ·
 For 165 fresh drugs matched on class and both token lengths, the locked
