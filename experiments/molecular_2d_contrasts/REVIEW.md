@@ -15,3 +15,9 @@ Verbatim independent R1 feasibility assessment. The reviewer had no new language
 ### Preparation note
 
 The first feature build at f2f0fe1 completed molecular insertion and stopped in I5's unused donor permutation helper. It expected a partition into named strata and received lists of indices. The external partial output was retained. I5C now constructs the marginal charts directly and checks every reference chart against the original. No scoring or change to the panel.
+
+## R2 · Verification before scoring
+
+> **Story Emerging from the Data · PRELIMINARY / EXPLORATORY · R2**
+>
+> The revised design separates identity transfer from stricter structural generalization. I verified zero I5 identity overlap, 55 disjoint primary triples across 23 classes, all 123 crossed sets’ tokenizer and matching constraints, and 15 strict pairs covering 29 drugs. The broader panel includes historical neighbors for 124/165 primary donors, so the strict comparison remains essential. Reference selection is frozen. Partial polar fits use only selected correspondences, native Qwen target norms are preserved, and the fully supervised orientation is isolated as a diagnostic. Shared distractors limit inference on crossed comparisons. No blocking issue found. No outcomes inspected.
