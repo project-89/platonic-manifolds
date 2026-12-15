@@ -121,8 +121,21 @@ exhausted. Before wording adjustment, NCIt structural axes beat
 functional axes on both ChEBI panels for structural text. They did the
 same on functional text. Adjustment reversed the structural preference
 on panel B. No comparison beat all controls. Report the shared chemical
-variation and failed topic-specific screen together. The separate
-molecular donor intervention remains open.
+variation and failed topic-specific screen together. See the separate
+molecular donor intervention below.
+
+**PRELIMINARY / EXPLORATORY** · [M2D-I1](../experiments/molecular_2d_intervention/README.md)
+tested 119 same-class pairs in three frozen decoders. The 2D donor patch
+scored 49.16% on mechanism assignment. The model's actual named state
+reached 57.70%, while reading the complete named prompt reached 80.11%.
+A single midpoint state carried limited evidence of identity. Calibrate
+where to insert information before using this endpoint on fresh scaffolds.
+Keep the [two-way flips](../results/molecular_2d_intervention/intervention.html)
+visible alongside relative preference. No evidence here promotes the
+historical drug-class result to molecule-specific steering.
+
+**PROVEN (Lean 4)** · [Swap identities](../experiments/molecular_2d_intervention/lean/README.md)
+explain why a common class patch must tie under deterministic scoring.
 
 **PROVEN (Lean 4)** · [Deflation](../experiments/molecular_2d_replication/lean/README.md)
 explains why the principal-component control refits on centered residual

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same-class donor swaps · M2D-I1</title>
+<style>
+/* standalone */
+:root{color-scheme:light dark;--foreground:light-dark(#18282c,#e2f1f0);--muted-foreground:light-dark(#4f6266,#adc2c6);--background:light-dark(#fff,#132024);--border:light-dark(#d1dcdb,#3a4b51);--chart-1:light-dark(#007e72,#66d6bc);--chart-2:light-dark(#5467b2,#acbafa);--secondary:light-dark(#eff4f4,#243338);--radius:9px;--font-mono:monospace}
+body{font:16px system-ui;color:var(--foreground);background:var(--background);max-width:800px;margin:2rem auto;padding:0 15px}
+/* inline */
+*{box-sizing:border-box}h2{font-size:1.09rem;line-height:1.35;margin:0 0 6px}p{margin:5px 0 12px;font-size:.88rem;line-height:1.46}
+.small{font-size:.78rem;color:var(--muted-foreground)}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+select{font:inherit;font-size:.86rem;border:1px solid var(--border);border-radius:var(--radius);color:var(--foreground);background:var(--background);padding:6px;max-width:100%}
+.row{display:grid;grid-template-columns: minmax(111px,1.35fr) minmax(65px,2.3fr) 49px minmax(68px,.8fr);gap:7px;align-items:center;font-size:.83rem;min-height:31px}
+.row span:nth-child(n+3){text-align:right;font-variant-numeric:tabular-nums}
+.axis{color:var(--muted-foreground);font-size:.74rem;border-bottom:1px solid var(--border);margin-bottom:3px}
+.track{height:9px;background:var(--secondary);position:relative;border-radius:2px}
+.track:after{content:"";position:absolute;left:50%;top:-4px;height:17px;border-left:1px dashed var(--foreground)}
+.bar{height:100%;background:var(--chart-2);border-radius:2px}
+.main{font-weight:650}.main .bar{background:var(--chart-1)}
+.ticks{display:flex;justify-content:space-between}.row+.break{border-top:1px solid var(--border);margin-top:3px;padding-top:4px}
+table{width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:5px}td:first-child,th:first-child{text-align:left}
+article{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
+@media(max-width:420px){.row{font-size:.76rem;gap:4px;grid-template-columns:110px minmax(48px,1fr) 43px 61px}.axis{font-size:.68rem}select{font-size:.79rem}.small{font-size:.74rem}}
+</style></head><body>
+<h2>Can a donor swap change which answer wins?</h2>
+<p class="small">PRELIMINARY / EXPLORATORY · 119 same-class pairs · One hidden state replaced halfway through each frozen model</p>
+<div class="controls">
+<select id="task" aria-label="Answer type"><option value="mechanism">Mechanism phrases</option><option value="name">Drug names</option></select>
+<select id="model" aria-label="Decoder"><option value="all">Three-model mean</option><option value="smol">SmolLM2 360M</option><option value="qwen">Qwen2.5 1.5B</option><option value="gemma">Gemma 2 2B</option></select>
+</div>
+<div class="row axis"><span>Donor or control</span><div class="ticks"><span>0</span><span>50%</span><span>100</span></div><span>Score</span><span>Flips + / −</span></div>
+<div id="bars" aria-live="polite"></div>
+<p id="help" class="small"></p>
+<p class="small">The score counts shifts toward the correct pairing, with half credit for ties. A positive flip means both donors make their own answer win. A negative flip means both make the other answer win. Each model scores two supplied answers.</p>
+<script>
+const report=__REPORT__;
+const labels={live:'Live 2D',fixed:'Fixed edges',fp:'ECFP4',zeronn:'2D → ZeroNN',random:'2D → random code',shuffle:'Shuffled training',random_donor:'Unrelated donor',centroid:'Class prototype',unpatched:'No patch',name:'Name → ZeroNN',native:'Named state',named:'Full named prompt'};
+const el=id=>document.getElementById(id),pct=x=>(100*x).toFixed(1)+'%';
+function draw(){
+ const key=el('model').value,t=report[el('task').value],all=key==='all';
+ el('bars').innerHTML=Object.entries(labels).map(([id,label])=>{
+ const d=t.arms[id],r=all?d:d.models[key];
+ return '<div class="row '+(id==='live'?'main':'')+(['zeronn','shuffle','name'].includes(id)?' break':'')+'"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+pct(r.mean)+'"></div></div><span>'+pct(r.mean)+'</span><span>'+r.correct+' / '+r.reverse+'</span></div>';
+ }).join('');
+ el('help').textContent=(all?'Flip counts cover 357 model–pair comparisons. The live 2D score has a descriptive 95% pair interval of '+pct(t.arms.live.low)+' to '+pct(t.arms.live.high)+'.':'Flip counts cover 119 pairs.')+' The last three controls use the actual name.';
+}
+['model','task'].forEach(id=>el(id).addEventListener('change',draw));draw();
+</script>
+<!-- reader -->
+<article><h2>Inspect a pair</h2>
+<p class="small">PRELIMINARY / EXPLORATORY · Choose a pair and route below. Use the answer selector above to switch tasks. Values are mean log probabilities per token in nats. Higher is better. The phrases are archived candidate labels.</p>
+<div class="controls"><select aria-label="Molecules" id="pair"></select><select aria-label="Route" id="route"></select></div>
+<p id="A"></p><p id="B"></p>
+<div style="overflow-x:auto"><table><thead><tr><th>Model</th><th>AA</th><th>AB</th><th>BA</th><th>BB</th><th>Shift</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="small">AB scores answer B with donor A. Shift = (AA − AB) − (BA − BB). A positive value favors the correct assignment. The model may still prefer the same response either way.</p>
+<p><a href="../../experiments/molecular_2d_intervention/README.md">Study notes</a> · <a href="summary.json">Results</a> · <a href="receipts.sha256">Digests</a></p></article>
+<script>
+const pairs=__PAIRS__,scores=__SCORES__;
+pairs.forEach(([a,b],i)=>el('pair').add(new Option((i+1)+' · '+a[0]+' / '+b[0],i)));
+for(const [k,v] of Object.entries(labels))el('route').add(new Option(v,k));
+function inspectPair(){
+ const i=el('pair').value,k=el('route').value,t=el('task').value;
+ ['A','B'].forEach((id,x)=>{const a=pairs[i][x];el(id).textContent=id+' · '+a[0]+(t==='name'?'':' → '+a[1])});
+ el('scores').innerHTML=['smol','qwen','gemma'].filter(j=>el('model').value==='all'||el('model').value===j).map(j=>{
+ const [a,b,c,d]=scores[j][t][k][i];return '<tr><td>'+({smol:'SmolLM2',qwen:'Qwen2.5',gemma:'Gemma 2'})[j]+'</td>'+[a,b,c,d,(a-b)-(c-d)].map(x=>'<td>'+x.toFixed(5)+'</td>').join('')+'</tr>'
+ }).join('');
+}
+['pair','route','task','model'].forEach(id=>el(id).addEventListener('change',inspectPair));inspectPair();
+</script>
+</body></html>

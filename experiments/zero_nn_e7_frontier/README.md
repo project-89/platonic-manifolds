@@ -8,6 +8,12 @@ centroid did even better. This leaves a specific question for the follow-up.
 Can we distinguish two different molecules in the **same** class after controlling
 for their names?
 
+**PRELIMINARY / EXPLORATORY** · [M2D-I1](../molecular_2d_intervention/README.md)
+tested a different endpoint. Swapping two 2D donors in the same class
+scored 49.16% on relative mechanism preference with a fixed host and a
+single midpoint patch. The original class-generation results below remain
+separate.
+
 Follow the [validation-only name probe](NAME_ALIGNMENT_DEV.md) and
 [molecular paper brief](../../docs/PLATONIC_FOLLOW_UPS.md#1-molecular-geometry-beyond-drug-names)
 for the current work.

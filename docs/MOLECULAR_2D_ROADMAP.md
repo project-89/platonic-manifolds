@@ -4,6 +4,18 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY** · [M2D-I1](../experiments/molecular_2d_intervention/README.md)
+returned to frozen language models. Holding broad class fixed, the live
+2D patch scored 49.16% on 119 mechanism assignments across three models.
+Its ZeroNN bridge reached 49.58% and a matched random code reached 51.96%.
+Even the actual named prompt's colon state scored just 57.70% against
+80.11% with the full name in context. Preserve the class-steering result
+separately. [Inspect each swap](../results/molecular_2d_intervention/intervention.html).
+
+**PROVEN (Lean 4)** · [Donor contrasts](../experiments/molecular_2d_intervention/lean/README.md)
+cancel additive answer and donor effects. A shared class patch ties
+on this endpoint under deterministic scoring.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-L3D](../experiments/molecular_2d_replication/README.md)
 failed the two-direction preference test on 688 unseen multi-ring
 scaffolds. The one structural advantage repeated before wording control
@@ -286,11 +298,29 @@ For prediction use a common independent target across routes. Require
 replication and an advantage over these controls before attributing
 retrieval to corpus context. Hold the claim if either fails.
 
-Keep [E7c](../experiments/zero_nn_e7_frontier/README.md) as a separate
-intervention. An extension should swap real and randomized molecular
-donors during patching, hold the prompt and map budget fixed and test
-same-class donors on molecule-specific responses. Retrieval alone
-cannot resolve that causal question.
+### M2D-I1 · Does a donor swap move the response within class?
+
+**PRELIMINARY / EXPLORATORY · HOLD** · [Protocol](../experiments/molecular_2d_intervention/PROTOCOL.md)
+and [results](../experiments/molecular_2d_intervention/README.md).
+The [E7c](../experiments/zero_nn_e7_frontier/README.md) class effect
+motivated a new intervention with two different mechanism phrases per
+same-class pair. At the single midpoint site, the real molecular patch
+failed to beat randomized donors and shuffled training correspondences.
+No incremental CLR or atlas effect cleared the screen. This development
+panel cannot stand in for the proposed fresh-scaffold comparison.
+
+### M2D-I2 · Where can identity enter the recipient? · HYPOTHESIS
+
+Compare replacement at the subject position, at the final colon and over
+a matched span. Preserve token count and positions within pair, using
+neutral placeholders. Start with native states and a shared-state null.
+Measure both assignment and genuine two-way preference changes. Freeze
+the site and layer on a separate calibration split before testing any
+molecular projection. If native patches fail to recover a useful fraction
+of the full prompt effect on a disjoint validation split, stop there.
+Otherwise compare structure-only, fixed, fingerprint, atlas, randomized
+and class controls under the same budget. Keep E7c-style generated text
+separate from forced-choice scores.
 
 ### M2D-04 · Can a training spectrum choose width without labels?
 
