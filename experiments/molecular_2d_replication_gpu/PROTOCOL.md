@@ -103,3 +103,17 @@ Other checkpoint/route combinations, gain, switch counts, unrelated
 donors and the smaller ATC check are descriptive. No pooling, free
 generation, scaling law, mechanism, clinical or isomorphism claim.
 Retain failures. No model or prompt search and no escalation to 32B.
+
+## Optional first-leg diagnostic
+
+**PRELIMINARY / EXPLORATORY** · Added after the primary lock, during
+allocation attempts and before opening fresh scores. Stop at the
+intermediate 256D language chart. Compare each projected molecule by
+cosine to its three true name candidates in that chart. Project fixed
+and fingerprint inputs to the same target. Derange the one fit four
+times. Use all eight independent Gaussian languages, matching each
+prediction against names pooled in its own dictionary. Average accuracy
+over dictionaries. This question differs from comparing routes to the
+same Qwen target. Keep both strata separate, use the same split ties
+and paired descriptive intervals. No p values, decisions or changes to
+the Qwen assay follow from this diagnostic.
