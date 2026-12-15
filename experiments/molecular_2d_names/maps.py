@@ -13,10 +13,10 @@ SEED = 891483
 I2_MANIFEST = "cdee6297e979103b493ab45e405dc39512196f07e6b14ba6422b95a58587cf05"
 
 
-def controls(n):
+def controls(n, width=2):
     """One training derangement and one held-out permutation shared by all arms."""
     if n < 2:
-        raise ValueError("An unrelated donor requires at least two pairs")
+        raise ValueError("An unrelated donor requires at least two groups")
     rng = np.random.default_rng(SEED)
     while True:
         shuffle = rng.permutation(768)
@@ -24,10 +24,10 @@ def controls(n):
             break
     rng = np.random.default_rng(SEED + 10)
     while True:
-        donor = rng.permutation(2*n)
-        if np.all(donor//2 != np.arange(2*n)//2):
+        donor = rng.permutation(width*n)
+        if np.all(donor//width != np.arange(width*n)//width):
             break
-    return dict(shuffle=shuffle, donor=donor.reshape(n, 2))
+    return dict(shuffle=shuffle, donor=donor.reshape(n, width))
 
 
 def _reference(tag, train):
@@ -51,22 +51,22 @@ def _reference(tag, train):
         return data["values"][:768]
 
 
-def project(tag, panel, features, states):
-    """Return float32 patches [pair, donor, slot, hidden] in new-panel order."""
+def project(tag, panel, features, states, *, width=2):
+    """Return float32 patches [group, donor, slot, hidden] in new-panel order."""
     tr = np.asarray(panel["train"])
     reference = _reference(tag, tr)
     states = np.asarray(states, dtype=np.float32)
     size = len(panel["rows"])
-    if size % 2 or states.shape != (size, WIDTH, reference.shape[-1]):
-        raise ValueError("Expected complete pairs of aligned six-token states")
-    n = size // 2
-    ctrl = controls(n)
+    if size % width or states.shape != (size, WIDTH, reference.shape[-1]):
+        raise ValueError("Expected complete groups of aligned six-token states")
+    n = size // width
+    ctrl = controls(n, width)
     physical, words = _sources()
     target = reference.reshape(len(tr), -1)
     y, mu, basis = _chart(target)
     shuffled = y[ctrl["shuffle"]]
     radius = np.linalg.norm(target - mu, axis=1).mean()
-    shape = (n, 2, *states.shape[1:])
+    shape = (n, width, *states.shape[1:])
     out = {}
 
     def decode(prediction):
@@ -95,7 +95,7 @@ def project(tag, panel, features, states):
 
     out["native"] = states.reshape(shape)
     out["oracle"] = decode(unit((states.reshape(size, -1) - mu) @ basis))
-    out["shared"] = np.repeat(out["native"].mean(1, keepdims=True), 2, axis=1)
+    out["shared"] = np.repeat(out["native"].mean(1, keepdims=True), width, axis=1)
     if not all(np.isfinite(a).all() for a in out.values()):
         raise ValueError("Nonfinite residual patch")
     return out
