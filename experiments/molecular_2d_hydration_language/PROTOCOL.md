@@ -1,0 +1,33 @@
+# I5K · Does language help beyond the ordering of the bands?
+
+**HYPOTHESIS** · With molecular descriptors held fixed, natural phrases should assign hydration bands better than an ordered scale, arbitrary shared IDs or token controls. The primary recipient is Qwen2.5-7B block seven. Apply the identical rule to standalone ZeroNN (1,024D spectral atlas, 9.2B tokens) as a secondary comparison. Separately, measure neighborhood resemblance with no cross-modal fit.
+
+**PRELIMINARY / EXPLORATORY** · All molecular panels and outcomes for earlier wordings are known from [I5J](../molecular_2d_hydration_residual/README.md). Only the evaluation phrasings are new. We wrote them and verified both tokenizers before extracting any new language vectors. No I5K assignment or geometry results were inspected when setting these rules. No molecule names, test text or neural training enter the 2D coordinates. The experiment measures readout and similarity. It does not intervene on an LLM.
+
+## Frozen paired comparison
+
+**PRELIMINARY / EXPLORATORY** · Use the exact archived descriptor pair chart from I5J, rebuilt independently for comparison. It uses all 15 standardized descriptors, 14 independent principal directions and the 96 FreeSolv reference molecules. Fit partial polar factors to unit contrasts in each of the four existing [A and B](../../results/molecular_2d_hydration/panel/texts.json) and [C and D](../../results/molecular_2d_hydration_matched/texts.json) wording families. Do not refit on [E through H](../../results/molecular_2d_hydration_language/texts.json). All four new families have equal token lengths between favorable bands under both tokenizers. Tokens that change across these bands never occupied changing positions in A–D. This still permits shared words, morphology and unequal token frequency. Texts include five bands, but only the four favorable bands occur in evaluation. F describes the reverse process with the corresponding increase in free energy.
+
+**PRELIMINARY / EXPLORATORY** · Compare the two possible assignments of each molecule pair and the two given phrases, averaging signed margins over 4 × 4 routes before taking the sign. Give half credit within ±1e−10. Preserve the prior order and all I5J panel weights. Primary set = the 39 indirect pairs from I5J (16 Sander V, 23 UFZ type 2). Give each source half the weight and split each half equally between the two strict logP orders. Three Sander reversals carry one quarter of the weight. Report raw credits and the original 43 indirect I5I pairs separately. Never pool the seven and five direct pairs with the indirect sets. Recompute I5J's twelve original crossed routes as a replay check for Qwen and ZeroNN.
+
+## What changes on the language side
+
+- **PRELIMINARY / EXPLORATORY** · Ordinal uses one shared scalar from 0 to 4. Unit differences carry order alone. Shared ID uses one orthonormal vector per band reused across scales. Distinct ID uses one per phrase and must tie on transfer. The first two controls give the correct cross-wording correspondence explicitly.
+- **PRELIMINARY / EXPLORATORY** · Weighted token counts use the same tokenization and frequency weights as ZeroNN. Gaussian uses eight fixed full-vocabulary dictionaries of random unit codes. Permuted uses eight independent permutations of atlas codes within blocks of 256 tokens sorted by corpus frequency. Score every dictionary separately and average its accuracy with its siblings after taking signs. The three token controls match the atlas pipeline. Qwen uses its own tokenizer and contextual pooling.
+- **PRELIMINARY / EXPLORATORY** · With references fixed, apply each of the 24 permutations of the four favorable meanings consistently to E–H. Rank the intended mapping by weighted mean signed margin and separately by accuracy, counting all ties within 1e−10 against it. These are descriptive ranks. [Lean](lean/README.md) implies a 50% average over all permutations even for an uninformative antisymmetric score.
+
+## Decision
+
+**HYPOTHESIS** · Use the I5J real reference assignment and 999 seeded within-pair swaps shared by all arms. Gain is the real statistic minus the mean across swaps. A tail is the fraction of all 1,000 statistics at least as high as the real one (1e−12 tolerance for paired accuracy contrasts). A recipient must meet every condition on the primary set.
+
+1. Weighted accuracy above 50% by more than 1e−10, positive signed-margin gain, signed-margin tail ≤0.05 and positive margin gain after dropping any one new wording.
+2. The intended assignment uniquely maximizes the signed margin among all 24.
+3. Against each of ordinal, shared ID, counts, mean Gaussian and mean frequency-matched permutations, the paired weighted accuracy difference exceeds 1e−10, has positive gain over the swapped difference and has upper tail ≤0.05. Compare accuracies across spaces to avoid conflating their different margin scales.
+
+**PRELIMINARY / EXPLORATORY** · These gates define a demanding descriptive screen. Reference swaps break useful structure in the baseline too. They do not give a conditional test of language semantics. Other panels, separate routes, individual dictionary seeds and unmatched raw totals are diagnostics. No familywise discovery claim.
+
+## Separate question · Do the unfitted molecular and text neighborhoods agree?
+
+**PRELIMINARY / EXPLORATORY** · Within each indirect panel use every molecule once, unweighted. Compare 512D adaptive queries, frozen-edge controls and standardized descriptors against E–H for the correct bands. The adaptive queries previously evolved on 25 couplings over eight steps on the fixed 100k bath. Compute a hollow U-centered linear Gram matrix per view and divide by its Frobenius norm. Take inner products (linear CKA) and average the four evaluation wordings. Keep ordinal level scalars unnormalized. As a diagnostic subtract the product of each view's inner products with the unit same-band kernel. This removes the equality component on the original scale, without renormalization. A single band supplies the same phrase to multiple molecules. The result can reflect category membership without any unique linguistic geometry.
+
+**PRELIMINARY / EXPLORATORY** · Compare against 999 within-test-pair molecule swaps (seed 891746), sharing each swap across all views and wordings. Report the real value, swapped mean and descriptive upper tail. The same swaps are used for the equality adjustment. No fitted rotation, assignment score, pair weighting or swapped references enter CKA. These labels use only four energy bands and cannot establish an isometry of the full spaces. The diagnostic does not enter the decision above.
