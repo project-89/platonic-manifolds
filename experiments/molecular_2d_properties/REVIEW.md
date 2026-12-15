@@ -23,3 +23,15 @@
 > The charts use reference rows alone. The descriptor control has a matched 12D adaptive comparison. Every fit checks numerical rank, and each projected row must have nonzero length. Secondary comparisons and shuffle ranks remain descriptive.
 >
 > No blocking issue found. No experimental outcomes inspected.
+
+## Independent replay after scoring
+
+> **Story Emerging from the Data · PRELIMINARY / EXPLORATORY**
+>
+> Qwen distinguished anonymous descriptions within the same physical state. Across 192 queries, real pairing scored 59.38% versus 49.80% for state-preserving shuffles. The mean margin difference was +0.04936, with a paired 95% block interval of [0.01816, 0.08257] and descriptive upper-tail fraction 0.002.
+>
+> ZeroNN’s margin improved, yet accuracy was 50.52% versus 49.82%. Direct fingerprints and fixed edges each scored 57.81% in Qwen. The 12D descriptor control reached 60.42%. These controls leave any adaptive advantage unestablished.
+>
+> I independently verified all 999 restricted shuffles preserved state and reproduced the margins, accuracy and paired intervals from raw scores. Six Qwen maps reconstructed from archived features and states using separate Gram eigendecompositions agreed within 1.8 × 10⁻¹⁴.
+
+This review addresses the prespecified comparison. The subsequent partition by form words is exploratory.
