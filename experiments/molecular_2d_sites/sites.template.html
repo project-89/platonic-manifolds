@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M2D-I2 · Moving drug identity between prompts</title>
+<style>
+/* standalone */
+:root{color-scheme:light dark;--background:light-dark(#fff,#111b24);--foreground:light-dark(#162a3a,#eff6fb);--muted-foreground:light-dark(#455f72,#b4c7db);--chart-1:light-dark(#1166ab,#7abffc);--chart-2:light-dark(#258978,#5cd4af);--border:light-dark(#d4dfe7,#385063);--secondary:light-dark(#eaf0f6,#22384a);--radius:8px}
+body{font:16px system-ui;color:var(--foreground);background:var(--background);max-width:780px;margin:2rem auto;padding:0 15px}
+a{color:var(--chart-1)}
+/* inline */
+*{box-sizing:border-box}h2{font-size:1.08rem;line-height:1.32;margin:0 0 6px}h3{font-size:.95rem;line-height:1.4;margin:16px 0 6px}
+p{font-size:.82rem;line-height:1.45;margin:6px 0;color:var(--muted-foreground)}
+select{font:inherit;font-size:.85rem;color:var(--foreground);background:var(--background);border:1px solid var(--border);border-radius:var(--radius);padding:5px;max-width:100%}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+table{width:100%;border-spacing:4px;font-size:.84rem;font-variant-numeric:tabular-nums}
+th{font-weight:500}th:first-child{text-align:left;width:33%}td{text-align:center;border-radius:4px;padding:6px 1px}
+.winner{box-shadow:inset 0 0 0 2px var(--chart-1);font-weight:650}
+.row{display:grid;align-items:center;grid-template-columns:minmax(116px,1.5fr) minmax(52px,2fr) 46px minmax(60px,.75fr);gap:7px;min-height:28px;font-size:.82rem;font-variant-numeric:tabular-nums}
+.row span:nth-child(n+3){text-align:right}
+.highlight{font-weight:650}.track{height:9px;background:var(--secondary);position:relative;border-radius:2px}
+.bar{height:100%;background:var(--chart-2);border-radius:2px}.highlight .bar{background:var(--chart-1)}
+.track:after{content:"";position:absolute;border-left:1px dashed var(--foreground);top:-3px;height:15px;left:50%}
+.ticks{display:flex;justify-content:space-between}.axis{color:var(--muted-foreground);font-size:.74rem;border-bottom:1px solid var(--border);padding-bottom:3px}
+@media(max-width:415px){.row{gap:4px;grid-template-columns:115px minmax(48px,1fr) 42px 58px}.row,table,select{font-size:.76rem}.axis{font-size:.69rem}p{font-size:.78rem}}
+</style></head><body>
+<h2>Where does the model carry drug identity?</h2>
+<p>PRELIMINARY / EXPLORATORY · Same-class pairs · Frozen models</p>
+<div class="flex"><select id="model" aria-label="Model"><option value="all">Three-model mean</option><option value="smol">SmolLM2 360M</option><option value="qwen">Qwen2.5 1.5B</option><option value="gemma">Gemma 2 2B</option></select></div>
+<h3>Mechanism pairing · 59 calibration pairs</h3>
+<table aria-label="Calibration scores by patch position and model depth"><thead><tr><th>Replacement</th><th>¼ depth</th><th>½ depth</th><th>¾ depth</th></tr></thead><tbody id="heat"></tbody></table>
+<p>The outline marks the site chosen across all three models. <span id="validation"></span></p>
+<div class="flex"><select id="stage" aria-label="Stage"><option value="validation">Validation · 60 pairs</option><option value="transfer">Transfer · 27 pairs</option></select>
+<select id="task" aria-label="Answer"><option value="mechanism">Mechanism phrases</option><option value="name">Drug names</option></select></div>
+<div class="row axis"><span>Donor or control</span><div class="ticks"><span>0</span><span>50%</span><span>100</span></div><span>Score</span><span>Flips + / −</span></div>
+<div id="plot" aria-live="polite"></div>
+<p id="note"></p>
+<p id="post"></p>
+<p>Score measures whether swapping donors shifts the relative preference toward the matched answer. Ties count half. Flips count cases where each donor makes its own answer win (+) or both favor the other answer (−).</p>
+<script>
+const data=__DATA__,cal=data.calibration.mechanism,byId=id=>document.getElementById(id);
+const locations={subject:'Last name token',colon:'Final colon',span:'Full name span'},depth={early:'¼',middle:'½',late:'¾'};
+const labels={live:'Live 2D',fixed:'Fixed edges',fp:'ECFP4',zeronn:'2D → ZeroNN',random:'2D → random code',shuffle:'Shuffled training',random_donor:'Unrelated donor',centroid:'Class mean',name:'Name → ZeroNN',oracle:'Rebuilt native',native:'Native state',named:'Intact prompt',unpatched:'No patch',shared:'Shared patch'};
+const pct=x=>(x*100).toFixed(1)+'%';
+function draw(){
+ const tag=byId('model').value,stage=byId('stage').value,t=byId('task').value;
+ const vals=d=>tag==='all'?d:d.models[tag];
+ byId('heat').innerHTML=Object.entries(locations).map(([s,label])=>'<tr><th>'+label+'</th>'+Object.keys(depth).map(d=>{
+  const id=s+'_'+d,score=vals(cal.arms[id]).mean;
+  return '<td class="'+(cal.winner===id?'winner':'')+'" style="background:color-mix(in srgb,var(--chart-1) '+Math.max(4,Math.min(42,5+100*(score-.45)))+'%,transparent)">'+pct(score)+'</td>';
+ }).join('')+'</tr>').join('');
+ const held=data.validation.mechanism.arms;
+ byId('validation').textContent='On 60 separate validation pairs, the selected patch scored '+pct(vals(held[cal.winner]).mean)+' for mechanisms and the intact prompt scored '+pct(vals(held.named).mean)+'.';
+ const r=data[stage][t],keys=stage==='transfer'?Object.keys(labels):[...Object.keys(locations).map(k=>cal.sites[k]),'shared','unpatched','named'];
+ const focus=stage==='transfer'?'live':cal.winner;
+ byId('plot').innerHTML=keys.map(k=>{
+  const [site,d]=k.split('_'),label=labels[k]||locations[site]+' · '+depth[d],x=vals(r.arms[k]);
+  return '<div class="row '+(k===focus?'highlight':'')+'"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+pct(x.mean)+'"></div></div><span>'+pct(x.mean)+'</span><span>'+x.correct+' / '+x.reverse+'</span></div>';
+ }).join('');
+ const x=r.arms[focus];
+ const dir=data.directions;
+ byId('post').textContent=(stage==='transfer' && dir)?'Post hoc · Before decoding, the live patch matched the correct native name-state pairing in '+pct(vals(dir.live).mean)+' of comparisons. ECFP4 scored '+pct(vals(dir.fp).mean)+'.'+(tag==='all'?' The mean live direction cosine was only '+dir.live.cosine.toFixed(3)+'.':''):'';
+ byId('note').textContent=(tag==='all'?'Descriptive 95% pair interval for the highlighted score is '+pct(x.low)+' to '+pct(x.high)+'. ':'')+'Flip counts cover '+r.pairs*(tag==='all'?3:1)+' comparisons.'+(stage==='transfer'?' Rebuilt native passes the actual state through the same 256D target space and common radius.':'')+(t==='name'?' The intact name prompt allows copying.':'');
+}
+if(data.transfer)byId('stage').value='transfer';else byId('stage').options[1].remove();
+['model','stage','task'].forEach(id=>byId(id).addEventListener('change',draw));draw();
+</script>
+<!-- local -->
+<p><a href="../../experiments/molecular_2d_sites/README.md">Study notes</a> · <a href="raw/calibration/scores.json">Calibration</a> · <a href="raw/validation/scores.json">Validation</a> · <a href="raw/transfer/scores.json">Transfer</a> · <a href="directions.json">Post hoc directions</a> · <a href="receipts.sha256">Digests</a></p>
+</body></html>

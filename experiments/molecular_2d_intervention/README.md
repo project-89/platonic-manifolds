@@ -118,13 +118,18 @@ two correct flips. The intact prompt exposes the answer for copying and
 reached 100% assignment. See the [full comparison](../../results/molecular_2d_intervention/summary.json)
 for every recipient and subset.
 
-## Next intervention
+## Follow-up intervention
 
-**HYPOTHESIS** · Calibrate subject-token, final-colon and matched-span
+**PRELIMINARY / EXPLORATORY** · [M2D-I2](../molecular_2d_sites/README.md)
+validated the early name span on 60 separate pairs, then tested the
+molecular maps on 27 other pairs. Native states worked at that site.
+The live 2D mechanism assignment remained near chance.
+
+**Original hypothesis · HYPOTHESIS** · Calibrate subject-token, final-colon and matched-span
 replacement with actual states on a separate split. Only carry a site
 forward if it preserves useful information with the same token positions
 and the same anonymous host. Then freeze it and test the molecular
-projections on untouched pairs. [M2D-I2](../../docs/MOLECULAR_2D_ROADMAP.md#m2d-i2--where-can-identity-enter-the-recipient--hypothesis)
+projections on untouched pairs. [M2D-I2](../../docs/MOLECULAR_2D_ROADMAP.md#m2d-i2--where-can-identity-enter-the-recipient)
 keeps this separate from the fresh-cohort representation study.
 
 **PRELIMINARY / EXPLORATORY** · Local locks are `ff26cfa` for preparation

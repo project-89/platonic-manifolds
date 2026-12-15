@@ -146,6 +146,19 @@ explain the meaning of projection overlap, including its independence
 from rotations within each fitted space. They establish no biological
 prediction or language-model steering.
 
+**PRELIMINARY / EXPLORATORY** · [M2D-I2](../experiments/molecular_2d_sites/README.md)
+calibrated the intervention. Moving the entire early name span gave
+79.44% on held-out mechanism assignments. On another 27 pairs the native
+control reached 76.54% and direct molecular transfer 45.68%. Before
+decoding, a post hoc measurement gave 71.60% correct live-to-native
+state assignment at a mean direction cosine of 0.03954. Fingerprints
+scored 77.78%. Report the weak bias toward the right name state alongside
+the failure to reliably steer mechanism preference. Match name morphology
+and retain the native and compressed-native controls on new scaffolds.
+
+**PROVEN (Lean 4)** · [I2 identities](../experiments/molecular_2d_sites/lean/README.md)
+specify the algebra of residual substitution and the validation margin.
+
 ### Decisive study · HYPOTHESIS
 
 **Question.** Does a 2D graph improve prediction of a frozen recipient's

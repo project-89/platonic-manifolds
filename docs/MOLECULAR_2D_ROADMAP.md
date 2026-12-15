@@ -4,6 +4,17 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY** · [M2D-I2](../experiments/molecular_2d_sites/README.md)
+found a usable intervention site. The early full name span scored 79.44%
+on 60 validation pairs. On 27 other pairs a real native patch scored 76.54%
+on mechanisms and its reconstruction through 256D scored 65.43%. Direct
+live molecular transfer scored 45.68% and the ZeroNN bridge scored 56.79%.
+Neither cleared its controls. [Compare positions and transfers](../results/molecular_2d_sites/sites.html).
+
+**PROVEN (Lean 4)** · [Nine I2 declarations](../experiments/molecular_2d_sites/lean/README.md)
+cover patch masks, nested substitution and the retained-lift calculation.
+They do not imply that overwriting more positions improves the outcome.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-I1](../experiments/molecular_2d_intervention/README.md)
 returned to frozen language models. Holding broad class fixed, the live
 2D patch scored 49.16% on 119 mechanism assignments across three models.
@@ -309,18 +320,33 @@ failed to beat randomized donors and shuffled training correspondences.
 No incremental CLR or atlas effect cleared the screen. This development
 panel cannot stand in for the proposed fresh-scaffold comparison.
 
-### M2D-I2 · Where can identity enter the recipient? · HYPOTHESIS
+### M2D-I2 · Where can identity enter the recipient?
 
-Compare replacement at the subject position, at the final colon and over
-a matched span. Preserve token count and positions within pair, using
-neutral placeholders. Start with native states and a shared-state null.
-Measure both assignment and genuine two-way preference changes. Freeze
-the site and layer on a separate calibration split before testing any
-molecular projection. If native patches fail to recover a useful fraction
-of the full prompt effect on a disjoint validation split, stop there.
-Otherwise compare structure-only, fixed, fingerprint, atlas, randomized
-and class controls under the same budget. Keep E7c-style generated text
-separate from forced-choice scores.
+**PRELIMINARY / EXPLORATORY · Native pass, molecular hold** ·
+[Protocol](../experiments/molecular_2d_sites/PROTOCOL.md) and
+[results](../experiments/molecular_2d_sites/README.md). Calibration
+selected the full name span after one quarter of the blocks. This site
+retained at least half the intact prompt's gain above chance on
+phrase-disjoint validation. The last name token performed similarly.
+Retain the selected span for continuity. Do not claim a unique optimum.
+A post hoc check paired live projections to the actual named residuals
+in 58/81 comparisons at a mean direction cosine of only 0.03954.
+Fingerprints reached 63/81. Keep the geometry check distinct from
+preference for names or mechanisms and from E7c's generated classes.
+
+### M2D-I3 · What survives name matching? · HYPOTHESIS
+
+Use fresh structure groups. Check feasibility first for equal token
+length, shared fragments and stem families within broad class across
+all three tokenizers. Four I2 transfer pairs had equal lengths in every
+recipient. Freeze the I2 site and separate three outcomes before looking
+at scores. Measure assignment to actual named states, preference for
+the corresponding names and preference for the mechanism descriptions.
+Give fingerprints, fixed dynamics and both token bridges their own
+matched randomizations, and test the target chart with genuine states.
+Hold a claim of molecule-specific semantics if the signal disappears
+with wording controls or cannot transfer beyond the name to mechanism.
+Keep generated text as a distinct experiment.
 
 ### M2D-04 · Can a training spectrum choose width without labels?
 
