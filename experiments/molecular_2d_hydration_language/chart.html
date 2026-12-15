@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Molecular geometry and ZeroNN language</title>
+<style>
+body{font:14px/1.4 var(--font-sans,system-ui);margin:0;color:var(--foreground,inherit);font-variant-numeric:tabular-nums}
+small,p,.head{font-size:12px;color:var(--muted-foreground,GrayText)}
+p{margin:4px 0 9px}h2{font-size:16px;font-weight:620;margin:0}
+nav{display:flex;align-items:center;gap:5px;margin:0 0 14px;flex-wrap:wrap}
+small{margin-right:auto}
+button{padding:5px 9px;border:1px solid var(--border,#8885);background:transparent;color:inherit;border-radius:var(--radius,5px);font:inherit;font-size:12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--foreground,CanvasText);color:var(--background,Canvas)}
+.row{display:grid;grid-template-columns:146px 1fr 61px 65px;gap:9px;align-items:center;font-size:13px;min-height:28px;text-align:right}
+.row span:first-child{text-align:left}.head{font-size:12px}
+.track{position:relative;height:11px;border-radius:2px;background:var(--secondary,#8080801c)}
+.track:after{position:absolute;content:"";top:-3px;bottom:-3px;left:50%;border-left:1px dashed var(--foreground,CanvasText);opacity:.65}
+.cka .track:after{left:10%;border-left-style:solid}
+.fill{position:absolute;height:100%;border-radius:2px;background:var(--chart-2,teal)}
+.bar:first-child .fill,.cka .fill{background:var(--chart-1,royalblue)}
+.bar:first-child{font-weight:650}
+.axis{text-align:center}.cka .axis{text-align:left;padding-left:9%}
+hr{border:none;border-top:1px solid var(--border,#8885);margin:15px 0}
+@media(max-width:510px){.row{grid-template-columns:100px 1fr 52px 44px;gap:6px;font-size:11px;min-height:29px}.head{font-size:10px}small{width:100%;font-size:11px}p{font-size:11px}h2{font-size:14px}nav{margin-bottom:10px}}
+</style>
+<main>
+<nav><small>I5K · PRELIMINARY / EXPLORATORY</small><button>39 pairs</button><button>43 earlier pairs</button></nav>
+<div aria-live="polite">
+<h2>Do 2D molecular neighborhoods resemble ZeroNN language?</h2>
+<p>No fitted map. Higher CKA means more similar neighborhoods. Four energy bands supply the text.</p>
+<div class="cka">
+<div class="row head"><span>Comparison</span><div class="axis">0</div><span>CKA</span><span>Tail</span></div>
+<div id="geometry"></div>
+</div>
+<p>The last row also removes numerical order. This follow-up was exploratory. Tails use 999 within-pair swaps.</p>
+<hr>
+<h2>Which descriptions can ordinary descriptors predict?</h2>
+<p>Supervised assignment with 96 reference molecules and four new phrasings. Accuracy balances source and logP order.</p>
+<div class="row head"><span>Target</span><div class="axis">50% chance</div><span>Weighted</span><span>Raw</span></div>
+<div id="scores"></div>
+<p id="live"></p>
+</div>
+</main>
+<script>
+const data=/*DATA*/;
+const buttons=document.querySelectorAll('button');
+function row(label,start,width,left,right,style){
+ return '<div class="row '+style+'"><span>'+label+'</span><div class="track"><div class="fill" style="left:'+start+'%;width:'+width+'%"></div></div><span>'+left+'</span><span>'+right+'</span></div>';
+}
+function show(i){
+ buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+ const p=data[i];
+ document.querySelector('#geometry').innerHTML=p.cka.map((r,n)=>row(['Raw alignment','Remove same band','Remove both'][n],10+Math.min(0,r.value)*1000,Math.abs(r.value)*1000,r.value.toFixed(4),r.tail.toFixed(3),'')).join('');
+ document.querySelector('#scores').innerHTML=p.bars.map(([label,acc,count])=>row(label,0,acc,acc.toFixed(1)+'%',count,'bar')).join('');
+ document.querySelector('#live').textContent='Switching from descriptors to the adaptive manifold gave ZeroNN '+p.live+' correct in a separate follow-up. Ties count as half.';
+}
+buttons.forEach((b,n)=>b.onclick=()=>show(n));show(0);
+</script>
+</html>

@@ -30,6 +30,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5J](../../../experiments/molecular_2d_hydration_residual/README.md) found that a map fitted on ordinary descriptors alone assigned paired descriptions correctly in 32 of 39 new indirect comparisons with Qwen. Removing fitted descriptor predictions from adaptive coordinates left 21/39. Removing their entire slope span left 24/39. Adding these residuals to descriptors gave 32/39 and 31/39. Standalone ZeroNN showed no incremental benefit either. The five direct pairs remain separate. The finding supports a supervised structure-to-description association. The tested adaptive coordinates have no demonstrated advantage over ordinary descriptors. Keep this exploratory follow-up outside the frozen intervention replay.
 
+**PRELIMINARY / EXPLORATORY** · [I5K](../../../experiments/molecular_2d_hydration_language/README.md) held the I5J molecular descriptors fixed and changed the evaluation wording. Standalone ZeroNN and Qwen each assigned 32/39 pairs correctly. Order alone gave 31/39. The adaptive molecular chart gave ZeroNN 23/39 in a separate follow-up. Unfitted adaptive-to-ZeroNN neighborhood alignment was positive on both indirect panels. After removing shared energy bands, the remaining agreement varied between panels. Present this as a limit on the interpretation of supervised transfer. No new causal intervention or full-space rotation is established. Keep this follow-up separate from the frozen manuscript replay.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

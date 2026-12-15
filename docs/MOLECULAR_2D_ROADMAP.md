@@ -4,6 +4,22 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5K fixed molecular input, new language](../experiments/molecular_2d_hydration_language/README.md)** ·
+With new wordings on the 39 I5J indirect pairs, the supervised descriptor
+map gave both ZeroNN and Qwen 32/39. Order alone gave 31/39. Both beat
+random token dictionaries, but neither cleared the comparison with order
+or weighted counts. The adaptive chart gave ZeroNN 23/39 in a follow-up.
+Without any fitted alignment, adaptive molecular and ZeroNN neighborhood
+CKA was 0.05362 here and 0.08062 on I5I. Removing same-band agreement
+left 0.00604 and 0.01143, with swap tails 0.306 and 0.006.
+[Compare the two questions](../results/molecular_2d_hydration_language/comparison.html).
+**PROVEN (Lean 4)** · [Language controls](../experiments/molecular_2d_hydration_language/lean/README.md)
+explain why all 24 permutations average to half credit and why a
+normalized scalar difference encodes only order.
+**HYPOTHESIS** · Hold one property band constant and vary a second
+measured property. Require a gain beyond ordinal and shared-ID controls
+with fresh molecular families and unseen phrasings.
+
 **PRELIMINARY / EXPLORATORY · [I5J descriptor subtraction](../experiments/molecular_2d_hydration_residual/README.md)** ·
 On 39 fresh indirect pairs, ordinary descriptors matched Qwen descriptions
 on 32/39, including 15/16 reversals of logP order. Adding the residual
@@ -15,9 +31,8 @@ separate. Matching allowed one heavy atom of difference.
 **PROVEN (Lean 4)** · [Descriptor projections](../experiments/molecular_2d_hydration_residual/lean/README.md)
 separate reference orthogonality from generalization. Removing a fixed
 slope span cannot expand distances before normalization.
-**HYPOTHESIS** · Hold the descriptor input fixed and test whether natural
-language improves over ordinal labels, shuffled meanings and random token
-dictionaries on unseen wordings.
+**PRELIMINARY / EXPLORATORY** · I5K tested this same descriptor input
+under new phrasings, ordinal labels, shuffled meanings and random codes.
 
 **PRELIMINARY / EXPLORATORY · [I5I four-wording replication](../experiments/molecular_2d_hydration_families/README.md)** ·
 The supervised Qwen map matched 29/43 new indirect hydration pairs
