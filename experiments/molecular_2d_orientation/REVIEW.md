@@ -21,3 +21,15 @@
 > The inherited spelling adjustment is checked against I5D. Calibration refits vocabulary, charts and mapping within each reference fold. Both donor roles are averaged before paired stem resampling. Permutation ranks remain descriptive.
 >
 > No blocking issue found. No outcomes inspected.
+
+## Independent post-run replay
+
+> **Story Emerging from the Data · PRELIMINARY / EXPLORATORY**
+>
+> The primary same-stem test remains inconclusive. After full spelling subtraction, Qwen’s matched-minus-shuffled margin was +0.001631 across 195 pairs, with a 95% stem-bootstrap interval of [−0.002378, +0.005733] and descriptive upper-tail fraction 0.242. Accuracy was 50.77% versus 49.96%.
+>
+> Across 386 different-stem pairs, Qwen’s accuracy advantage fell from +15.34 percentage points raw to +8.09 with reference-calibrated subtraction, then reversed to −11.87 with full subtraction. These distinct panels cannot isolate a causal stem effect.
+>
+> I independently reproduced the main Qwen and ZeroNN contrasts, permutation ranks and paired intervals from raw margins. Four full 256D Qwen fits, including matched, uniform and length-blocked assignments, agreed with archived primary margins within 3.1 × 10⁻¹².
+
+This review covers the locked analysis. The subsequent same-query comparison is post hoc.
