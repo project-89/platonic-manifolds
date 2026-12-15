@@ -1,0 +1,7 @@
+# I5J · Where does the pair-level sensitivity get its margin?
+
+**PRELIMINARY / EXPLORATORY · Post hoc** · The main joint tests have already failed. We saw 26/39 correct with Qwen under the additional pair-level subtraction, with reference-swap tail 0.015. The new pair vectors range up to 5.27 in length after this step. That observation motivated this separate check. It cannot rescue the primary result.
+
+**ALGEBRAIC IDENTITY** · On the sensitivity arm the map is fitted to pair directions R − DB. R is the unit pair contrast after molecular subtraction, D the descriptor pair contrast and B the reference-only least-squares fit of R on D. Once the polar map is fixed, the margin is linear in the test pair contrast. Split each held-out decision into the transported R and −DB contributions with the same map. The second term alone uses only descriptors of the held-out pair. The fitted coefficients and polar map still depend on the reference geometry.
+
+**PRELIMINARY / EXPLORATORY** · Keep all 1,000 actual and swapped maps fixed on the reference side. Replace only test contrasts, reconstruct their sum against the locked margins and report both contributions separately. Compare each gain with the paired arm's total on the fresh, earlier and distant indirect sets, in both recipients. Reported signs and accuracies need not add. This decomposition cannot identify an independent causal effect.
