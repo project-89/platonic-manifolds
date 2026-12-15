@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do residuals add predictive value?</title>
+<style>
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,inherit)}
+p{margin:0}strong{font-size:16px;font-weight:620}
+.small,#note,.ticks,header,footer{font-size:12px;color:var(--muted-foreground,GrayText)}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin:13px 0 18px}
+button{font:inherit;font-size:12px;color:inherit;background:transparent;padding:5px 7px;border-radius:var(--radius,6px);border:1px solid var(--border,#8886);cursor:pointer}
+button[aria-pressed=true]{background:var(--foreground,CanvasText);color:var(--background,Canvas);border-color:transparent}
+button:focus-visible{outline:2px solid var(--ring,Highlight)}
+header,.row{display:grid;grid-template-columns:145px 1fr 58px 59px;align-items:center;gap:8px;text-align:right}
+label,header span:first-child{text-align:left}
+.ticks{display:flex;justify-content:space-between;position:relative}
+.ticks i{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.row{min-height:35px;font-size:13px;font-variant-numeric:tabular-nums}
+.row.first{font-weight:650}
+.track{height:13px;position:relative;background:var(--secondary,#80808020);border-radius:2px}
+.track:after{content:"";position:absolute;inset:-4px auto -4px 50%;border-left:1px dashed var(--foreground,CanvasText);opacity:.75}
+.fill{height:100%;border-radius:2px;background:var(--chart-2,teal)}
+.first .fill{background:var(--chart-1,royalblue)}
+.row:nth-child(5){margin-top:6px;padding-top:6px;border-top:1px solid var(--border,#8885)}
+select{font:inherit;background:var(--secondary,Canvas);color:inherit;border:1px solid var(--border,#8886);border-radius:var(--radius,5px);padding:4px} .top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0 6px}#note{margin-top:9px}.row:nth-child(3),.row:nth-child(4){color:var(--foreground,inherit)}.row:nth-child(3) .fill,.row:nth-child(4) .fill{background:var(--chart-3,slategray)}
+footer{margin-top:5px}
+@media(max-width:510px){.row,header{grid-template-columns:111px 1fr 49px 43px;gap:4px;font-size:11px}button{padding:5px;font-size:11px}nav{margin:10px 0}.ticks span{visibility:hidden}.ticks{font-size:10px}.row{min-height:32px}strong{font-size:15px}}
+</style>
+<main>
+<p class="small">I5J · PRELIMINARY / EXPLORATORY</p>
+<div class="top"><strong>Do residuals improve the match?</strong>
+<select aria-label="Language recipient" id="model"><option value="qwen">Qwen 7B</option><option value="atlas">ZeroNN</option></select></div>
+<p class="small">A subtracts predicted coordinates. B removes the 14 fitted directions.</p>
+<nav aria-label="Choose a panel"></nav>
+<header><span>Molecular input</span><div class="ticks"><span>0</span><i>50% chance</i><span>100</span></div><span>Weighted</span><span>Raw</span></header>
+<section aria-live="polite"></section>
+<p id="note"></p>
+<footer>Weights balance source and logP order in the primary analysis. Ties get half credit.</footer>
+</main>
+<script>
+const panels=[{"title":"39 indirect","qwen":[["Descriptors",84.23076923076923,"32/39"],["2D manifold",62.371794871794876,"27/39"],["After subtraction",56.08974358974359,"21/39"],["After projection",63.589743589743584,"24/39"],["Descriptors + A",84.23076923076923,"32/39"],["Descriptors + B",75.8974358974359,"31/39"]],"atlas":[["Descriptors",64.35897435897435,"25/39"],["2D manifold",49.743589743589745,"18/39"],["After subtraction",52.94871794871794,"23/39"],["After projection",53.525641025641015,"23/39"],["Descriptors + A",61.089743589743584,"23/39"],["Descriptors + B",56.6025641025641,"24/39"]]},{"title":"16 reversals","qwen":[["Descriptors",96.15384615384613,"15/16"],["2D manifold",51.28205128205128,"10/16"],["After subtraction",52.564102564102555,"7/16"],["After projection",64.1025641025641,"10/16"],["Descriptors + A",96.15384615384613,"15/16"],["Descriptors + B",79.48717948717949,"14/16"]],"atlas":[["Descriptors",75.64102564102562,"13/16"],["2D manifold",60.256410256410255,"9/16"],["After subtraction",47.43589743589743,"9/16"],["After projection",43.58974358974359,"8/16"],["Descriptors + A",60.256410256410255,"9/16"],["Descriptors + B",47.43589743589743,"9/16"]]},{"title":"38 screened","qwen":[["Descriptors",84.23076923076923,"31/38"],["2D manifold",66.53846153846153,"27/38"],["After subtraction",64.42307692307692,"21/38"],["After projection",71.92307692307692,"24/38"],["Descriptors + A",84.23076923076923,"31/38"],["Descriptors + B",84.23076923076923,"31/38"]],"atlas":[["Descriptors",60.19230769230768,"24/38"],["2D manifold",45.57692307692307,"17/38"],["After subtraction",44.61538461538461,"22/38"],["After projection",45.19230769230769,"22/38"],["Descriptors + A",56.92307692307692,"22/38"],["Descriptors + B",48.26923076923077,"23/38"]]},{"title":"14 distant","qwen":[["Descriptors",70.0,"10/14"],["2D manifold",51.66666666666666,"7/14"],["After subtraction",38.33333333333333,"5/14"],["After projection",48.333333333333336,"7/14"],["Descriptors + A",70.0,"10/14"],["Descriptors + B",61.66666666666667,"9/14"]],"atlas":[["Descriptors",61.66666666666667,"9/14"],["2D manifold",61.66666666666667,"9/14"],["After subtraction",40.0,"6/14"],["After projection",43.333333333333336,"6/14"],["Descriptors + A",61.66666666666667,"9/14"],["Descriptors + B",53.333333333333336,"8/14"]]},{"title":"5 direct","qwen":[["Descriptors",75.0,"4/5"],["2D manifold",100.0,"5/5"],["After subtraction",66.66666666666666,"3/5"],["After projection",66.66666666666666,"3/5"],["Descriptors + A",83.33333333333333,"4/5"],["Descriptors + B",75.0,"4/5"]],"atlas":[["Descriptors",75.0,"4/5"],["2D manifold",66.66666666666666,"3/5"],["After subtraction",66.66666666666666,"3/5"],["After projection",83.33333333333333,"4/5"],["Descriptors + A",66.66666666666666,"3/5"],["Descriptors + B",58.33333333333333,"3/5"]]},{"title":"43 earlier","qwen":[["Descriptors",79.58152958152957,"34.5/43"],["2D manifold",68.79910213243545,"29/43"],["After subtraction",44.84928651595318,"19/43"],["After projection",52.747715247715234,"23/43"],["Descriptors + A",68.4904601571268,"30/43"],["Descriptors + B",76.80375180375178,"34/43"]],"atlas":[["Descriptors",69.28611511944844,"30.5/43"],["2D manifold",50.09620009620009,"21/43"],["After subtraction",67.24987974987974,"28/43"],["After projection",52.85994869328202,"23/43"],["Descriptors + A",56.140772807439475,"25/43"],["Descriptors + B",55.9443642776976,"25/43"]]}];
+const nav=document.querySelector('nav'),rows=document.querySelector('section'),model=document.querySelector('#model');
+let panel=0;
+const notes=[
+  'The five directly measured pairs are separate. The 39 primary pairs use indirect estimates.',
+  'Higher calculated logP points to the wrong molecule in each of these pairs.',
+  'Excludes one Sander pair with conflicting measurements.',
+  'No structure is a close fingerprint match to an earlier hydration molecule.',
+  'Only five direct measurements of pairs met the screen. One decision can change the result substantially.',
+  'Retrospective check on the earlier indirect panel. These pairs are absent from the new test.'
+];
+function show(p){
+ panel=p;
+ Array.from(nav.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===p)));
+ rows.replaceChildren();
+ for(const [i,[label,value,credit]] of panels[p][model.value].entries()){
+  const line=document.createElement('div');
+  line.className=i===0?'row first':'row';
+  const prefix=i===2?'A · ':i===3?'B · ':'';
+  line.innerHTML='<label>'+prefix+label+'</label><div class="track"><div class="fill" style="width:'+value+'%"></div></div><span>'+value.toFixed(1)+'%</span><span>'+credit+'</span>';
+  rows.append(line);
+ }
+ document.getElementById('note').textContent=notes[p];
+}
+panels.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.title;b.onclick=()=>show(i);nav.append(b)});
+model.onchange=()=>show(panel);
+show(0);
+</script>
+</html>

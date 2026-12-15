@@ -4,6 +4,21 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5J descriptor subtraction](../experiments/molecular_2d_hydration_residual/README.md)** ·
+On 39 fresh indirect pairs, ordinary descriptors matched Qwen descriptions
+on 32/39, including 15/16 reversals of logP order. Adding the residual
+left all choices unchanged or lost one disputed pair, depending on removal
+method. Standalone ZeroNN went from 25/39 to 23/39 or 24/39. Fixed and
+adaptive joint maps made the same choices. Five direct comparisons remain
+separate. Matching allowed one heavy atom of difference.
+[Inspect the comparisons](../results/molecular_2d_hydration_residual/comparison.html).
+**PROVEN (Lean 4)** · [Descriptor projections](../experiments/molecular_2d_hydration_residual/lean/README.md)
+separate reference orthogonality from generalization. Removing a fixed
+slope span cannot expand distances before normalization.
+**HYPOTHESIS** · Hold the descriptor input fixed and test whether natural
+language improves over ordinal labels, shuffled meanings and random token
+dictionaries on unseen wordings.
+
 **PRELIMINARY / EXPLORATORY · [I5I four-wording replication](../experiments/molecular_2d_hydration_families/README.md)** ·
 The supervised Qwen map matched 29/43 new indirect hydration pairs
 (68.80% weighted, swap tail 0.043), including 15/20 reversals of
@@ -16,10 +31,8 @@ standalone ZeroNN. Ordinary descriptors reached 79.58% with Qwen and
 **PROVEN (Lean 4)** · [Deleting one wording](../experiments/molecular_2d_hydration_families/lean/README.md)
 isolates its contribution to the signed mean. A positive full mean can
 arise from three of twelve routes.
-**HYPOTHESIS** · Test whether the adaptive coordinates add held-out
-information after removing what the 15 descriptors explain on references.
-Require improvement over descriptors alone and a matched fixed-edge
-comparison. Preserve separate direct and indirect outcomes.
+**PRELIMINARY / EXPLORATORY** · I5J tested the incremental contribution
+with two reference-only removal methods and matched fixed edges.
 
 **PRELIMINARY / EXPLORATORY · [I5H size and logP matching](../experiments/molecular_2d_hydration_matched/README.md)** ·
 Both joint tests were inconclusive. Qwen assigned 14/19 and 15/19 new

@@ -28,6 +28,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5I](../../../experiments/molecular_2d_hydration_families/README.md) averaged twelve changes of wording before deciding each pair. The supervised Qwen map matched 29/43 new indirect estimates (68.80% weighted, reference-swap tail 0.043), including 15/20 reversals of logP order. Separate direct measurements gave 4/7. Ordinary descriptors reached 79.58% with Qwen and 69.29% with ZeroNN. Adaptive coordinates reached 50.10% with ZeroNN. The result concerns assignment of anonymous physical descriptions. Keep it separate from the intervention evidence and from the manuscript replay.
 
+**PRELIMINARY / EXPLORATORY** · [I5J](../../../experiments/molecular_2d_hydration_residual/README.md) found that a map fitted on ordinary descriptors alone assigned paired descriptions correctly in 32 of 39 new indirect comparisons with Qwen. Removing fitted descriptor predictions from adaptive coordinates left 21/39. Removing their entire slope span left 24/39. Adding these residuals to descriptors gave 32/39 and 31/39. Standalone ZeroNN showed no incremental benefit either. The five direct pairs remain separate. The finding supports a supervised structure-to-description association. The tested adaptive coordinates have no demonstrated advantage over ordinary descriptors. Keep this exploratory follow-up outside the frozen intervention replay.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
