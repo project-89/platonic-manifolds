@@ -16,6 +16,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5C](../../../experiments/molecular_2d_contrasts/README.md) found a smaller, uncertain gain on 55 new class-matched triples. A controlled spelling comparison gave mixed results. The original exclusions left no unused triples, so this cohort allowed historical structural neighbors. **PROVEN (Lean 4)** · The [margin counterexample](../../../experiments/molecular_2d_contrasts/lean/README.md) establishes a limit of coverage as an objective. These follow-ups remain separate from the manuscript evidence.
 
+**PRELIMINARY / EXPLORATORY** · [I5D](../../../experiments/molecular_2d_differences/README.md) chose 96 anchors to retain local molecular differences. The geometric gain carried over to unseen drugs. Name retrieval showed no clear improvement in either Qwen or ZeroNN. **PROVEN (Lean 4)** · [A two-choice example](../../../experiments/molecular_2d_differences/lean/ROTATION.md) shows why greater separation can accompany two wrong choices. These subsequent results remain outside the locked manuscript.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

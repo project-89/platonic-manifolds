@@ -4,6 +4,22 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5D local differences](../experiments/molecular_2d_differences/README.md)** ·
+With 96 paired references, selecting for nearby molecular differences raised
+held-out five-neighbor retention from 41.46% to 45.82% on 1,037 drugs.
+On the 777 three-way queries, Qwen changed from 36.29% to 35.65% and
+ZeroNN from 35.14% to 33.85%. Both paired intervals include zero.
+The primary prediction missed. In a post hoc check, 470 within-triple pairs
+retained more molecular separation and only 239 improved Qwen's summed margin.
+[Explore both panels](../results/molecular_2d_differences/comparison.html).
+**PROVEN (Lean 4)** · [Pair scatter](../experiments/molecular_2d_differences/lean/README.md)
+explains why the selector uses normalized local differences. The
+[margin identity and counterexample](../experiments/molecular_2d_differences/lean/ROTATION.md)
+show why two more widely separated predictions can both become wrong.
+**HYPOTHESIS** · Hold the molecular span fixed on a new panel. Test whether
+the real orientation improves signed margins over permuted correspondences
+after controlling for spelling. Keep the number of paired names fixed.
+
 **PRELIMINARY / EXPLORATORY · [I5C fresh contrasts](../experiments/molecular_2d_contrasts/README.md)** ·
 For 165 fresh drugs matched on class and both token lengths, the locked
 96 anchors raised Qwen name-state retrieval from 49.47% to 52.73% and
@@ -14,8 +30,8 @@ distance produced opposite changes in the two spaces within class.
 **PROVEN (Lean 4)** · [Name margins](../experiments/molecular_2d_contrasts/lean/README.md)
 explain how higher coverage can reverse a correct ranking even under
 perfect full alignment. [Explore the example](../results/molecular_2d_contrasts/comparison.html).
-**HYPOTHESIS** · On an untouched cohort compare selection for molecular
-differences against coverage of individual molecules at equal pairing cost.
+**HYPOTHESIS** · The equal-cost comparison of local differences and individual
+coverage was tested in [I5D](../experiments/molecular_2d_differences/README.md).
 
 **PRELIMINARY / EXPLORATORY · [I5B selected anchors](../experiments/molecular_2d_coverage/README.md)** ·
 At 96 paired references, choosing structures for coverage raised held-out squared

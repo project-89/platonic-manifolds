@@ -19,3 +19,15 @@ Verbatim review before selection and measurement.
 > The local selector now optimizes normalized neighbor differences while retaining individual molecules as anchors. Zero-length differences are excluded before neighbor selection. The exchange calculation uses the same objective as the greedy pass. All 30 sets have 96 distinct indices.
 >
 > I verified 1,037 unique names, connectivity keys and ChEMBL IDs across 259 triples and 130 separate pairs, exact stem and both token-length matches, and 14 reserved triples. The screen excludes all I5 and I5C identities before allocation. All donor roles enter scoring, including zero-distance comparisons. Earlier panels are separate. No blocking issue found. No outcomes inspected.
+
+## Independent reconstruction after scoring
+
+> **Story Emerging from the Data · PRELIMINARY / EXPLORATORY**
+>
+> Selecting for local differences preserved more of the geometry separating nearby molecules, yet produced no clear retrieval gain. Across 1,037 held-out molecules, five-neighbor retention rose from 41.46% to 45.82% while individual retention fell from 55.38% to 50.46%.
+>
+> On 777 three-way queries, local versus individual selection gave Qwen 277 versus 282 hits and ZeroNN 263 versus 273. Paired 95% bootstrap intervals across 106 stems were −4.52 to +2.93 and −5.36 to +2.72 percentage points, respectively. On 260 close-pair queries, Qwen scored 127 versus 131 and ZeroNN 131 versus 132.
+>
+> I independently reconstructed both maps from the archived charts and states. Margins agreed within 1.1 × 10⁻¹⁴. Geometric retention and paired intervals against individual selection and 24 random fits reproduced. The primary prediction missed. The data leave modest gains and losses plausible.
+
+**PRELIMINARY / EXPLORATORY** · This check covers the prespecified comparisons. The later [pair-direction analysis](../../results/molecular_2d_differences/direction/summary.json) is a separate post hoc calculation.
