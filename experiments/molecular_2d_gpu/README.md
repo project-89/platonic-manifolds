@@ -2,6 +2,14 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · CUDA pilot complete** · [Full results](CUDA_RESULTS.md)
+and [interactive control comparison](../../results/molecular_2d_gpu/cuda/sizes.html).
+On one A100, the direct 2D route matched 34/63 states at 7B and 30/63 at
+14B. The 14B ZeroNN bridge ranked 30/63 names first against 22/63 with
+unrelated donors and 27/63 through a Gaussian code bridge. The comparison
+with Gaussian codes and the direct route's control-adjusted scaling
+intervals include zero. [Replay all five archives](CUDA_REPLAY.md).
+
 **PRELIMINARY / EXPLORATORY** · The original I4 comparison changed model
 family along with size. This pilot changes the size of a frozen Qwen2.5
 base checkpoint while keeping the molecules, tokenizer, intervention rule,

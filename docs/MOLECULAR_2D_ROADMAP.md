@@ -4,6 +4,14 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · HOLD** · [I4 CUDA size sweep](../experiments/molecular_2d_gpu/CUDA_RESULTS.md)
+completed all five Qwen2.5 checkpoints through 14B. At 7B and 14B
+the correct 2D donor improved hidden-state matching over two randomized
+controls. Fingerprints matched one more state at each size. The 14B
+ZeroNN route picked 30/63 names against 22/63 for each randomized
+control and 27/63 for the Gaussian bridge. The pilot leaves a specific
+benefit of ZeroNN unresolved. [Compare the five models](../results/molecular_2d_gpu/cuda/sizes.html).
+
 **PRELIMINARY / EXPLORATORY · HONEST NULL** · [M2D-I4](../experiments/molecular_2d_triples/README.md)
 compared the same molecular patch against two spelling rivals. None of
 four direct or ZeroNN changes cleared Holm. The live paired name effect
@@ -391,20 +399,22 @@ for design only.
 
 ### M2D-I4 scale pilot · Can a larger frozen recipient use the same patch?
 
-**PRELIMINARY / EXPLORATORY · Local verification** · [Portable assay](../experiments/molecular_2d_gpu/README.md)
-and [Colab notebook](../notebooks/molecular_2d_qwen_colab.ipynb). Qwen2.5
-1.5B on PyTorch MPS reproduced all 63 live nearest-state and raw-name
-winners from I4. Three gain rankings changed. Use one backend across
-all checkpoints. A local replay does not test the scaling hypothesis.
-
-**HYPOTHESIS** · Compare 0.5B, 1.5B, 3B and 7B Qwen2.5 base models with
-the same 768 references, 256D readout and six-slot depth rule. Keep 14B
-and 32B as optional extensions with separate memory requirements.
-Report the change relative to wrong donors, shuffled maps, fixed edges and
-fingerprints. No model-size effect alone isolates training quality.
-These are reused I4 triples. Keep the fresh-cohort I5 test separate.
+**PRELIMINARY / EXPLORATORY · Complete** · [Portable assay](../experiments/molecular_2d_gpu/README.md)
+and [Colab notebook](../notebooks/molecular_2d_qwen_colab.ipynb). One
+A100 ran 0.5B, 1.5B, 3B, 7B and the 14B extension. The change in the
+live advantage over unrelated donors between 0.5B and 14B was +11.11
+percentage points for states [−6.35, +28.57] and +1.59 for raw names
+[−6.35, +9.52]. The largest improvement in state matching came at 7B.
+The raw 14B ZeroNN advantage over Gaussian codes was +4.76 points
+[−3.17, +12.70]. No confirmed size law or separation from the Gaussian
+bridge. This used I4 development data and did not test 32B.
 
 ### M2D-I5 · Can structure identify all members of a matched set? · HYPOTHESIS
+
+Prioritize replication of 7B state matching and 14B ZeroNN name choice
+on a fresh inventory. Repeat matched Gaussian dictionaries and donor
+permutations. Test whether the named-state signal survives spelling
+controls before interpreting decoder behavior.
 
 Preselect structurally disjoint same-class sets and give each member
 equal time as donor. Determine support for a fresh cohort before fitting.

@@ -176,6 +176,13 @@ and 37.04% raw name choice against 36.51% raw name choice under unrelated
 donors. A future paper should test balanced identification against ECFP4
 and report actual decoder winners alongside state and preference scores.
 
+**PRELIMINARY / EXPLORATORY** · The [Qwen2.5 CUDA sweep](../experiments/molecular_2d_gpu/CUDA_RESULTS.md)
+localized a state-matching signal at 7B and 14B. At 14B the ZeroNN
+route chose 30/63 names against 22/63 for both unrelated donors and
+shuffled fits. Its lead over matched Gaussian codes was three decisions
+with an interval crossing zero. Replicate on fresh triples before making
+a language-geometry or model-scaling claim. The assay used forced choice.
+
 **PROVEN (Lean 4)** · [Rival contrasts](../experiments/molecular_2d_triples/lean/README.md)
 separate the fixed patch, changing rival patches and normalization terms.
 
