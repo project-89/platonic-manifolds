@@ -11,3 +11,15 @@
 > Average both donor roles, then pairs within each four-molecule block. Resample whole blocks after subtracting each block’s mean shuffled margin. Report accuracy separately. The unrestricted comparison and phase-only centroid help identify a coarse-state shortcut.
 >
 > No blocking design issue found. No outcomes inspected.
+
+## Verification before running
+
+> **Story Emerging from the Data · PRELIMINARY / EXPLORATORY · R2**
+>
+> The implementation separates coarse physical state from finer description matching. The primary shuffle preserves the liquid–solid association. Each block contributes equally after averaging both donor roles, and the bootstrap resamples whole blocks.
+>
+> I independently verified 288 unique connectivity keys and descriptions, 56 distinct nonempty multi-ring scaffolds, maximum pairwise ECFP4 similarity 0.6923, and 48 reference molecules per state. All 48 test blocks have two molecules per state and equal lengths under both tokenizers. The observed vocabulary contains no drug names.
+>
+> The charts use reference rows alone. The descriptor control has a matched 12D adaptive comparison. Every fit checks numerical rank, and each projected row must have nonzero length. Secondary comparisons and shuffle ranks remain descriptive.
+>
+> No blocking issue found. No experimental outcomes inspected.
