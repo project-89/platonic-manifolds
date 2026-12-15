@@ -45,6 +45,8 @@ def setup(count,pin):
 
 
 def launch(bundle, out, gpu="A100"):
+    high_mem = gpu.endswith("-high")
+    gpu = gpu.removesuffix("-high")
     if gpu not in ("A100","G4","H100"):
         raise ValueError("Use a large BF16 GPU")
     clean()
@@ -87,7 +89,7 @@ def launch(bundle, out, gpu="A100"):
     compile(init,"setup","exec")
     print("Starting",session,pin,flush=True)
     try:
-        call("new","--gpu",gpu)
+        call("new","--gpu",gpu,*(["--high-mem"] if high_mem else []))
         for chunk in chunks:
             call("upload",chunk,"/content/"+chunk.name)
         execute("setup",init)
