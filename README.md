@@ -9,6 +9,8 @@ The [paper briefs and Lean references](docs/PLATONIC_FOLLOW_UPS.md) lay out the
 controls and the results that would rule out each claim.
 
 - **2D molecules** · [Program 4B roadmap](docs/MOLECULAR_2D_ROADMAP.md),
+  [Qwen GPU pilot](experiments/molecular_2d_gpu/README.md)
+  ([Colab notebook](notebooks/molecular_2d_qwen_colab.ipynb), **PRELIMINARY / EXPLORATORY**),
   [one donor and two competing names](experiments/molecular_2d_triples/README.md)
   (**PRELIMINARY / EXPLORATORY · HOLD**),
   [inspect the three-way comparisons](results/molecular_2d_triples/triples.html),

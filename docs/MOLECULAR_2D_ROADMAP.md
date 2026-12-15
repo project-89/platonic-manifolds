@@ -389,6 +389,21 @@ actual-name spelling-only map reached 98.41%. Live raw name choice
 was 37.04% against 36.51% for unrelated donors. Use these figures
 for design only.
 
+### M2D-I4 scale pilot · Can a larger frozen recipient use the same patch?
+
+**PRELIMINARY / EXPLORATORY · Local verification** · [Portable assay](../experiments/molecular_2d_gpu/README.md)
+and [Colab notebook](../notebooks/molecular_2d_qwen_colab.ipynb). Qwen2.5
+1.5B on PyTorch MPS reproduced all 63 live nearest-state and raw-name
+winners from I4. Three gain rankings changed. Use one backend across
+all checkpoints. A local replay does not test the scaling hypothesis.
+
+**HYPOTHESIS** · Compare 0.5B, 1.5B, 3B and 7B Qwen2.5 base models with
+the same 768 references, 256D readout and six-slot depth rule. Keep 14B
+and 32B as optional extensions with separate memory requirements.
+Report the change relative to wrong donors, shuffled maps, fixed edges and
+fingerprints. No model-size effect alone isolates training quality.
+These are reused I4 triples. Keep the fresh-cohort I5 test separate.
+
 ### M2D-I5 · Can structure identify all members of a matched set? · HYPOTHESIS
 
 Preselect structurally disjoint same-class sets and give each member
