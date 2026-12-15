@@ -4,6 +4,19 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5B selected anchors](../experiments/molecular_2d_coverage/README.md)** ·
+At 96 paired references, choosing structures for coverage raised held-out squared
+projection from 41.16% to 43.92% on 822 stem-matched drugs. Qwen state retrieval
+moved from 37.48% to 36.86% and ZeroNN from 35.91% to 36.01%. On the separate
+81 class-matched drugs, Qwen rose from 43.31% to 51.85% and ZeroNN from 40.38%
+to 50.62%. Direct ECFP4 reached 54.32% on Qwen with those same references.
+[Explore both groups](../results/molecular_2d_coverage/comparison.html).
+**PROVEN (Lean 4)** · [Greedy coverage](../experiments/molecular_2d_coverage/lean/README.md)
+orders one-step reductions in ambiguity for a fixed source chart.
+**HYPOTHESIS** · Test whether the class-panel lead survives matching on spelling
+in a new cohort. Fix [the 96 references](../results/molecular_2d_coverage/anchors_96.csv)
+and compare the same donors against different distractor sets.
+
 **PRELIMINARY / EXPLORATORY · [I5A anchor halving](../experiments/molecular_2d_anchors/README.md)** ·
 Holding the 100,000 molecular nodes fixed, the 7B state match fell from
 44.65% with 768 named pairs to 39.64% at 384, 37.48% at 96 and 33.63%

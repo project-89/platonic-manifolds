@@ -8,9 +8,11 @@
 
 **PRELIMINARY / EXPLORATORY** · A projection from the bond graph also picked out individual name states on a fresh panel. Much less reached the answer. Once we removed a spelling-based prediction from the targets, the molecular advantage disappeared. **HYPOTHESIS** · Would the same relationships survive a different vocabulary? That question connects this follow-up to [The Platonic Manifold](../../the_platonic_manifold/main.tex).
 
-## Subsequent experiment
+## Subsequent experiments
 
 **PRELIMINARY / EXPLORATORY** · The [I5A reference sweep](../../../experiments/molecular_2d_anchors/README.md) halves the 768 pairs while holding the 100,000-node graph and all 903 test drugs fixed. This follow-up reuses the I5 panel. It is separate from the current manuscript and its locked evidence.
+
+**PRELIMINARY / EXPLORATORY** · [I5B](../../../experiments/molecular_2d_coverage/README.md) selects 96 references using molecular geometry. Coverage improved on the primary panel without a clear gain in Qwen or ZeroNN name-state retrieval. A smaller class-matched panel warrants replication. These results remain outside the locked draft.
 
 ## Replay without a GPU
 

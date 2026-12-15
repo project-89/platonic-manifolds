@@ -13,3 +13,15 @@ Verbatim independent R1 design review, before selection. No confirmatory status.
 > - Verify 768 matches I5A. No decoder or causal steering claim follows from state retrieval.
 
 **Disposition · PRELIMINARY / EXPLORATORY** · Incorporated in the protocol. Added a chemistry-only Tanimoto selector alongside the three paths that use the live chart. The primary 96-set receives a separate exchange pass. All other budgets retain their nested ordering.
+
+## Independent post-run check
+
+Verbatim read-only reanalysis of the locked raw records, before the deletion diagnostic.
+
+> **Story Emerging from the Data · PRELIMINARY / EXPLORATORY**
+>
+> Selecting 96 references improved coverage of unseen molecular directions without a clear improvement in language retrieval. Direct QR projection verified all 24 exchanges and found no further single swap improving pool coverage above tolerance. Selection used reference structures alone. The test and reference structures were disjoint, and both 768-pair fits reproduced I5A exactly.
+>
+> I independently recomputed scores and paired 95% descriptive intervals across 100 stem groups. Against 24 random fits, held-out squared projection rose from 41.16% to 43.92% (+2.76 points, 1.17 to 4.53). Qwen fell from 37.48% to 36.86% (−0.62, −2.81 to 1.60). ZeroNN moved from 35.91% to 36.01% (+0.10, −2.42 to 2.95). Direct fingerprint mapping reached 38.93% on Qwen with the same references.
+>
+> Across 24 overlapping eligibility pools, coverage improved 23 times, Qwen seven times and ZeroNN eight times with one tie. Independent reconstruction matched both primary score matrices within 1.2 × 10⁻¹⁴. No blocking issue found.
