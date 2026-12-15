@@ -1,4 +1,4 @@
-"""One bounded A100 session. Transfer the I5 ZIP and return verified raw archives."""
+"""One bounded large-GPU session. Transfer the I5 ZIP and return verified raw archives."""
 from hashlib import sha256
 from pathlib import Path
 import secrets
@@ -44,7 +44,9 @@ def setup(count,pin):
             + INSTALL + RUN)
 
 
-def launch(bundle, out):
+def launch(bundle, out, gpu="A100"):
+    if gpu not in ("A100","G4","H100"):
+        raise ValueError("Use a large BF16 GPU")
     clean()
     pin = digest(bundle)
     if pin!=bundle.with_suffix(".sha256").read_text().split()[0]:
@@ -85,7 +87,7 @@ def launch(bundle, out):
     compile(init,"setup","exec")
     print("Starting",session,pin,flush=True)
     try:
-        call("new","--gpu","A100")
+        call("new","--gpu",gpu)
         for chunk in chunks:
             call("upload",chunk,"/content/"+chunk.name)
         execute("setup",init)
@@ -107,4 +109,4 @@ def launch(bundle, out):
 
 
 if __name__=="__main__":
-    launch(*map(Path,sys.argv[1:]))
+    launch(Path(sys.argv[1]),Path(sys.argv[2]),*sys.argv[3:])
