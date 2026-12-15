@@ -1,0 +1,341 @@
+"""Typeset the working manuscript. ReportLab draws all plots as vectors in the PDF."""
+from pathlib import Path
+from io import BytesIO
+import json
+import re
+import subprocess
+import tempfile
+from xml.sax.saxutils import escape
+
+from reportlab.lib.colors import HexColor
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.pdfbase import pdfmetrics as fm
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import Paragraph
+
+BASE = Path(__file__).resolve().parent
+DATA = json.loads((BASE / "evidence.json").read_bytes())
+PAGES = (BASE / "MANUSCRIPT.md").read_text().strip().split("\n---\n")
+TITLE = PAGES[0].splitlines()[0][2:]
+WIDTH, HEIGHT, MARGIN = 612, 848, 60
+W = WIDTH - 2 * MARGIN
+INK, DARK, MUTED = "#192B39", "#183950", "#435E6D"
+TEAL, RUST, RULE, LIGHT = "#006B63", "#A24322", "#BDD0D3", "#E1F1EE"
+STEM = DATA["i5"]["strata"]["stem"]
+
+
+def fonts():
+    mac = Path("/System/Library/Fonts/Supplemental")
+    linux = Path("/usr/share/fonts/truetype/dejavu")
+    for name, apple, dejavu in [
+        ("Book", "Georgia", "DejaVuSerif"), ("Em", "Georgia Italic", "DejaVuSerif-Italic"),
+        ("Strong", "Georgia Bold", "DejaVuSerif-Bold"),
+        ("Sans", "Arial", "DejaVuSans"), ("Label", "Arial Bold", "DejaVuSans-Bold")
+    ]:
+        path = mac / (apple + ".ttf") if mac.exists() else linux / (dejavu + ".ttf")
+        fm.registerFont(TTFont(name, str(path)))
+    fm.registerFontFamily("Book", normal="Book", italic="Em", bold="Strong", boldItalic="Strong")
+    fm.registerFontFamily("Sans", normal="Sans", italic="Sans", bold="Label", boldItalic="Label")
+
+
+def label(c, x, y, text, size=10, font="Sans", color=INK, align="left"):
+    c.setFillColor(HexColor(color))
+    c.setFont(font, size)
+    {"left": c.drawString, "center": c.drawCentredString, "right": c.drawRightString}[align](x, y, text)
+
+
+def line(c, x, y, x2, y2, color=RULE, size=.65):
+    c.setStrokeColor(HexColor(color))
+    c.setLineWidth(size)
+    c.line(x, y, x2, y2)
+
+
+def bar(c, x, y, w, h, color):
+    c.setFillColor(HexColor(color))
+    c.rect(x, y, w, h, fill=1, stroke=0)
+
+
+def transfer(c):
+    # Vertical link marks the one learned transformation shared by all queries.
+    for x, title, first, second, color in [
+        (0, "01    REFERENCE PAIRS", "Molecular coordinates", "Model states for known names", DARK),
+        (193, "02    FIT ONCE", "Orthogonal map", "from the paired rows", RUST),
+        (353, "03    TEST", "Projected vector", "in the frozen model", TEAL),
+    ]:
+        label(c, x, 124, title, 9, "Label", color)
+        line(c, x, 116, x+139, 116, color, 1.4)
+        label(c, x, 96, first, 10, "Label", color)
+        label(c, x, 81, second, 9.6)
+    def arrow(x, end, y):
+        line(c, x, y, end, y, MUTED, 1)
+        for dy in (-3, 3):
+            line(c, end-5, y+dy, end, y, MUTED, 1)
+    arrow(152, 182, 91)
+    arrow(300, 343, 91)
+    line(c, 257, 73, 257, 51, RUST, 1)
+    for dx in (-3, 3):
+        line(c, 257+dx, 56, 257, 51, RUST, 1)
+    label(c, 0, 36, "Held-out bond graph", 10.5, "Label", TEAL)
+    label(c, 0, 19, "No query name or label", 10)
+    arrow(123, 183, 36)
+    label(c, 193, 35, "Apply the same map", 10.5, "Label", RUST)
+    label(c, 193, 19, "No new fit", 10)
+    arrow(304, 343, 36)
+    label(c, 353, 35, "Match or intervene", 10.5, "Label", TEAL)
+    label(c, 353, 19, "Score against text", 10)
+    line(c, 417, 51, 417, 72, TEAL)
+    for dx in (-3, 3):
+        line(c, 417+dx, 56, 417, 51, TEAL, 1)
+    line(c, 0, 6, W, 6)
+
+
+def classes(c):
+    a = DATA["e7c"]
+    b = a["controls"]
+    rows = [("Wrong-class donor", b["wrong_class"]["mean_b"], MUTED),
+            ("Molecular graph", a["mean_a"], TEAL),
+            ("Name features only", b["name_only"]["mean_b"], MUTED),
+            ("Nearest class center", b["class_centroid"]["mean_b"], RUST)]
+    label(c, 0, 130, "SOURCE OF THE PATCH", 9, "Label", MUTED)
+    label(c, W, 130, "DONOR CLASS GENERATED", 9, "Label", MUTED, "right")
+    for j in range(6):
+        x = 142 + j*59
+        line(c, x, 22, x, 119)
+        label(c, x, 7, f"{10*j}%", 9, "Sans", MUTED, "center")
+    for i, (name, ratio, color) in enumerate(rows):
+        y = 105 - i*24
+        label(c, 0, y-3, name, 10.5, "Label" if i == 1 else "Sans", color)
+        bar(c, 142, y-6, ratio*590, 12, color)
+        label(c, W, y-3, f"{ratio:.2%}", 10.5, "Label", color, "right")
+
+
+def triple(c):
+    case = DATA["example"]
+    for i, (name, cid) in enumerate(zip(case["names"], case["ids"])):
+        x = (i+.5)*W/3
+        c.drawImage(str(BASE / "figures" / (cid+".png")), x-76, 146, 152, 76)
+        label(c, x, 134, name, 11, "Label", INK, "center")
+        label(c, x, 121, cid, 8.3, "Sans", MUTED, "center")
+    for x, title, matrix in [(0, "A    Named-state cosine", case["state"]),
+                             (254, "B    Log probability per token", case["patched"])]:
+        line(c, x, 111, x+238, 111, DARK, 1)
+        label(c, x, 95, title, 10, "Label", DARK)
+        label(c, x, 78, "Source", 9, "Sans", MUTED)
+        for i, name in enumerate(case["names"]):
+            label(c, x+88+i*59, 78, name, 9, "Label", MUTED, "center")
+            y = 58 - i*21
+            label(c, x, y, name, 9.7)
+            line(c, x, y-6, x+238, y-6)
+            row = matrix[i]
+            for j, value in enumerate(row):
+                winner = value == max(row)
+                mid = x+88+j*59
+                if winner:
+                    bar(c, mid-28, y-5, 56, 19, LIGHT)
+                label(c, mid, y, f"{value:.3f}", 10, "Label" if winner else "Sans",
+                      TEAL if winner else INK, "center")
+
+
+def states(c):
+    rows = [("state", "live", "Molecular graph", TEAL),
+            ("state", "fixed", "Fixed edges", MUTED),
+            ("state", "fp", "Fingerprint", MUTED),
+            ("state", "live_shuffle", "Shuffled pairs", DARK),
+            ("residual", "live", "Molecular graph", RUST),
+            ("residual", "live_shuffle", "Shuffled pairs", DARK)]
+    label(c, 0, 181, "A    ORIGINAL TARGET", 9.3, "Label", DARK)
+    label(c, 0, 79, "B    AFTER SPELLING ADJUSTMENT", 9.3, "Label", DARK)
+    def pos(f):
+        return 144 + (f-.2)*943
+    for i in range(20, 51, 5):
+        x = pos(i/100)
+        label(c, x, 6, f"{i}%", 9, "Sans", MUTED, "center")
+        for a, b in [(90, 173), (18, 71)]:
+            line(c, x, a, x, b)
+    for a, b in [(90, 173), (18, 71)]:
+        c.setDash([2, 2])
+        line(c, pos(1/3), a, pos(1/3), b, RUST, .95)
+        c.setDash()
+    label(c, pos(1/3), 181, "Chance 33.33%", 9, "Label", RUST, "center")
+    for (target, key, title, color), y in zip(rows, [161, 141, 121, 101, 57, 34]):
+        a = STEM[target][key]
+        label(c, 0, y-3, title, 10.6, "Label" if key == "live" else "Sans", color)
+        line(c, pos(a["low"]), y, pos(a["high"]), y, color, 1.7)
+        c.setFillColor(HexColor(color))
+        c.circle(pos(a["mean"]), y, 4, fill=1, stroke=0)
+        label(c, W, y-3, f"{a['mean']:.2%}", 10.5, "Label", color, "right")
+
+
+def choices(c):
+    a = STEM["switches"]["live"]
+    total = 822
+    items = [(total - a["changed"], "Unchanged", "#526B79"),
+             (a["improved"], "Became correct", TEAL),
+             (a["harmed"], "Became wrong", RUST),
+             (a["wrong_to_wrong"], "Wrong to wrong", "#665A87")]
+    x = 0
+    for i, (n, name, color) in enumerate(items):
+        width = n/total*W
+        bar(c, x, 72, width-1, 20, color)
+        x += width
+        col = i*126
+        bar(c, col, 48, 9, 9, color)
+        label(c, col+15, 48, name, 10, "Label", color)
+        label(c, col+15, 23, str(n), 18, "Strong", color)
+    line(c, 0, 9, W, 9)
+
+
+PLOTS = {"transfer": (transfer, 138), "classes": (classes, 143), "triple": (triple, 226),
+         "states": (states, 193), "choices": (choices, 99)}
+
+
+def export_plots():
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, (paint, h) in PLOTS.items():
+            path = Path(tmp) / (name + ".pdf")
+            c = Canvas(str(path), (W+8, h+8), invariant=1)
+            c.translate(4, 4)
+            paint(c)
+            c.save()
+            subprocess.run(["pdftoppm", "-singlefile", "-png", "-r", "215", str(path),
+                            str(BASE / "figures" / name)], check=True)
+
+
+def markup(s):
+    s = escape(s)
+    s = re.sub(r"^\*\*((?:PRELIMINARY|PROVEN|MEASURED|HYPOTHESIS).*?)\*\*",
+               r'<font name="Label" size="9.2" color="#006B63">\1</font>', s)
+    s = re.sub(r'\[([^\]]+)\]\((https://[^)]+)\)', r'<a color="#006B63" href="\2"><u>\1</u></a>', s)
+    s = re.sub(r'\*\*(.*?)\*\*', r'<b>\1</b>', s)
+    s = re.sub(r'\*(.*?)\*', r'<i>\1</i>', s)
+    for token, rep in [("ᵀ", "<super>T</super>"), ("ⱼ", "<sub>j</sub>")]:
+        s = s.replace(token, rep)
+    s = re.sub(r'⁻([⁰¹²³⁴⁵⁶⁷⁸⁹]+)', lambda m: "<super>−" +
+               m[1].translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")) + "</super>", s)
+    return s
+
+
+def paragraph(s, width, size, leading, font="Book", color=INK, align=0):
+    style = ParagraphStyle("text", fontName=font, fontSize=size, leading=leading,
+                           textColor=HexColor(color), alignment=align, splitLongWords=False,
+                           allowWidows=False, allowOrphans=False)
+    p = Paragraph(markup(s), style)
+    _, h = p.wrap(width, HEIGHT)
+    return p, h
+
+
+def table(c, text, y, scale):
+    rows = [[s.strip() for s in row.strip("|").split("|")] for row in text.splitlines()]
+    align = [2 if t.endswith(":") else 0 for t in rows.pop(1)]
+    fractions = {2: [.42, .58], 3: [.47, .26, .27]}[len(align)]
+    if "Molecular anchors" in rows[0]:
+        fractions = [.30, .31, .39]
+    line(c, MARGIN, y, WIDTH-MARGIN, y, DARK, 1)
+    for i, row in enumerate(rows):
+        parts = [paragraph(t, W*f-12, (9.7 if not i else 10.3)*scale, 12.6*scale,
+                           "Label" if i == 0 else "Sans", DARK if not i else INK, a)
+                 for t, f, a in zip(row, fractions, align)]
+        high = max(h for p, h in parts)
+        x = MARGIN
+        for (p, h), f in zip(parts, fractions):
+            p.drawOn(c, x+5, y-(high+h)/2-4)
+            x += W*f
+        y -= high+8
+        line(c, MARGIN, y, WIDTH-MARGIN, y, TEAL if i == 0 else RULE)
+    return y-7
+
+
+def layout(c, page, num, scale=1):
+    y = HEIGHT-66
+    first = num == 1
+    last = num == len(PAGES)
+    if not first:
+        label(c, MARGIN, HEIGHT-38, TITLE, 9.6, "Em", MUTED)
+    else:
+        label(c, MARGIN, HEIGHT-38, "PROJECT 89     /     PLATONIC MANIFOLDS", 9.1, "Label", TEAL)
+    label(c, WIDTH-MARGIN, HEIGHT-38, "RESEARCH ARTICLE     /     WORKING DRAFT", 8.4, "Label", MUTED, "right")
+    line(c, MARGIN, HEIGHT-47, WIDTH-MARGIN, HEIGHT-47)
+    line(c, MARGIN, 44, WIDTH-MARGIN, 44)
+    label(c, MARGIN, 28, "Michael Sharpe     ·     Project 89     /     Green Loom Association", 8.7, "Sans", MUTED)
+    label(c, WIDTH-MARGIN, 28, f"{num:02d}    /    {len(PAGES):02d}", 9, "Label", DARK, "right")
+    for k, s in enumerate(page.strip().split("\n\n")):
+        gap, before = 9.4, 0
+        size, leading, font, color = 11.15, 15.95, "Book", INK
+        if s.startswith("!["):
+            name = re.search(r"figures/(.*)\.png", s)[1]
+            paint, h = PLOTS[name]
+            y -= h+2
+            c.saveState()
+            c.translate(MARGIN, y)
+            paint(c)
+            c.restoreState()
+            y -= 4
+            continue
+        if s.startswith("|"):
+            y = table(c, s, y-2, scale)
+            continue
+        if s.startswith("# "):
+            s = s[2:]
+            size, leading, font, color, gap = 30, 36, "Strong", DARK, 6
+        elif first and k == 1:
+            s = s.strip("*")
+            size, leading, font, color, gap = 13.0, 17, "Em", TEAL, 16
+        elif first and k in (2, 3):
+            size, leading, font, color, gap = 10.6, 14, ("Label" if k == 2 else "Sans"), MUTED, (2 if k == 2 else 12)
+        elif s.startswith("## "):
+            s = s[3:]
+            size, leading, font, color, gap = 19.5, 24, "Strong", DARK, 15
+            if first:
+                size, leading, before, gap = 16, 20, 7, 8
+                if s == "Abstract":
+                    line(c, MARGIN, y, WIDTH-MARGIN, y, TEAL, 1)
+                    size, leading, font, color, before = 11.6, 15, "Label", TEAL, 12
+                    s = s.upper()
+        elif s.startswith("### "):
+            s = s[4:]
+            size, leading, font, color, before, gap = 13.6, 17, "Strong", TEAL, 5, 7
+        elif s.startswith(("*Figure", "*Table")):
+            s = s.strip("*")
+            size, leading, font, color, gap = 9.55, 12.4, "Sans", MUTED, 12
+            s = re.sub(r"^((?:Figure|Table) \d+\.)", r"**\1**", s)
+        elif last and s.startswith("["):
+            size, leading, gap = 10.65, 14.15, 9.2
+        elif first and s.startswith("**Evidence"):
+            size, leading, font, color = 9.8, 13.2, "Sans", MUTED
+            line(c, MARGIN, y, WIDTH-MARGIN, y)
+            before = 9
+        y -= before*scale
+        p, h = paragraph(s, W, size*scale, leading*scale, font, color)
+        p.drawOn(c, MARGIN, y-h)
+        y -= h + gap*scale
+    return y
+
+
+def main():
+    fonts()
+    export_plots()
+    c = Canvas(str(BASE / "main.pdf"), (WIDTH, HEIGHT), invariant=1, pageCompression=1)
+    c.setTitle(TITLE)
+    c.setAuthor("Michael Sharpe")
+    c.setSubject("A 2D molecular query, a named-reference map and a frozen recipient")
+    c.setCreator("Project 89")
+    for num, page in enumerate(PAGES, 1):
+        heading = page.strip().splitlines()[0].lstrip("# ")
+        c.bookmarkPage(str(num))
+        c.addOutlineEntry(heading, str(num))
+        for factor in range(101, 89, -1):
+            scale = factor/100
+            probe = Canvas(BytesIO(), (WIDTH, HEIGHT))
+            if layout(probe, page, num, scale) >= 54:
+                break
+        bottom = layout(c, page, num, scale)
+        print(f"{num:2d}  {scale:4.2f}  bottom {bottom:3.0f}  {heading}")
+        if bottom < 50:
+            raise ValueError("Text encroaches on footer")
+        c.showPage()
+    c.save()
+
+
+if __name__ == "__main__":
+    main()

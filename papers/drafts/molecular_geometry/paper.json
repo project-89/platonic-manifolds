@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "slug": "a-molecule-without-its-name",
+  "title": "A Molecule Without Its Name",
+  "version": "0.1.0",
+  "date": "2026-12-14",
+  "status": "draft",
+  "evidence_tiers": [
+    "PROVEN (Lean 4)",
+    "MEASURED (Audited)",
+    "HYPOTHESIS",
+    "PRELIMINARY / EXPLORATORY"
+  ],
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/drafts/molecular_geometry",
+  "license": "CC-BY-4.0",
+  "plain_hook": "Can a two-dimensional molecular graph steer a language model?",
+  "abstract": "Can a language model recognize a drug from a vector built without words? We construct the vector from a two-dimensional bond graph, withholding the drug's name, description and class. We fit a map into a frozen language model using other molecules paired with their names. Across five models, injecting this vector elicited the donor drug's class in 34.68% of trials, against 2.03% for a wrong-class donor. The graph had no clear advantage over name features alone (30.89%). Class prototypes did better (41.01%). Could the vector distinguish individual drugs? In three-way tests on 822 held-out drugs, it matched the correct Qwen2.5-7B name state 44.65% of the time (chance 33.33%, shuffled pairs 33.97%). It showed no reliable advantage over a fingerprint baseline at 40.88%. Subtracting a spelling-based prediction from the target erased the advantage over shuffling. At the output, the intervention yielded a net gain of 15 correct choices in 822 trials. Molecular structure can steer a language model through a map learned from named examples. How much transfers beyond naming conventions remains open.",
+  "authors": [
+    {
+      "name": "Michael Sharpe",
+      "github": "project-89",
+      "roles": [
+        "author"
+      ]
+    }
+  ],
+  "contributors": [],
+  "lean_theorems": [
+    "Molecular2D.pair_similarity_bound",
+    "Molecular2D.pair_similarity_obstruction",
+    "Molecular2D.perfect_retrieval_without_isometry",
+    "Molecular2D.tripleWrong_eq",
+    "Molecular2D.tripleAdvantage_pos_iff",
+    "Molecular2D.tripleAccuracy_constant"
+  ],
+  "reproducer": "papers/drafts/molecular_geometry/reproduce.py",
+  "receipts": [
+    {
+      "path": "papers/drafts/molecular_geometry/evidence.json",
+      "sha256": "b79f0affb569e2d4952b99183d2ca9d02557ce403925b22f6a024f9e254e0b9e"
+    },
+    {
+      "path": "results/molecular_2d_matrix/receipts.sha256",
+      "sha256": "d5d8ea43ec243e3115f8e1015c328618c88ab1c7487ca0dbaa3c06bb8a91bb76"
+    },
+    {
+      "path": "experiments/molecular_2d_matrix/lean/receipt.json",
+      "sha256": "618c174a439c772beec5f41ac0dd94c510d45f2861a19772f979f8ffb568078f"
+    },
+    {
+      "path": "experiments/zero_nn_e7_frontier/E7c.sha256",
+      "sha256": "2724c3f192e73467168a26571c89ffc5331e9837bb1c83a34ca85b0111f96c79"
+    },
+    {
+      "path": "results/molecular_2d_replication_gpu/receipts.sha256",
+      "sha256": "a5b69359105fac6c3c516cf5d47d836ea0435ef8bc15d10fb10736c44395ca6b"
+    },
+    {
+      "path": "experiments/molecular_2d_replication_gpu/lean/receipt.json",
+      "sha256": "e88f7b3c4e186b7e46a4f1c4d0998449617c6b08b9cc74c35be95d332cb22585"
+    }
+  ],
+  "audits": [
+    {
+      "round": "R1",
+      "reviewer": "Gemini 4 Neon",
+      "verdict": "Scoped evidence review with limitations",
+      "path": "audits/neon.md"
+    },
+    {
+      "round": "R1",
+      "reviewer": "Claude Fable 5.2",
+      "verdict": "Manuscript revisions recommended",
+      "path": "audits/fable.md"
+    }
+  ],
+  "pdf": "main.pdf",
+  "honest_negatives": [
+    "Class centers outperformed the molecular representation in E7c. The comparison with name features was inconclusive.",
+    "The 7B state advantage disappeared after spelling adjustment. The patch added only 15 net correct choices across 822 trials.",
+    "The adaptive source failed to establish an advantage over fixed edges or direct fingerprints. The language atlas showed no clear advantage over random token codes.",
+    "The raw matched views violate exact isometry. The 25 primary scaling fits missed the solver tolerance.",
+    "The fresh 14B test remains unmeasured."
+  ]
+}

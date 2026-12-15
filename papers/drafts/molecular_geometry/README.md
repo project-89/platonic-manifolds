@@ -1,0 +1,71 @@
+# A Molecule Without Its Name
+
+[Read the 12-page draft](main.pdf) · [Edit the manuscript](MANUSCRIPT.md) · [Inspect the numbers](evidence.json) · [Review responses](audits/response.md)
+
+## Story Emerging from the Data
+
+**MEASURED (Audited)** · Molecular relationships can steer a frozen language model toward a drug class after calibration with other named drugs. A coarse class representation worked even better.
+
+**PRELIMINARY / EXPLORATORY** · A projection from the bond graph also picked out individual name states on a fresh panel. Much less reached the answer. Once we removed a spelling-based prediction from the targets, the molecular advantage disappeared. **HYPOTHESIS** · Would the same relationships survive a different vocabulary? That question connects this follow-up to [The Platonic Manifold](../../the_platonic_manifold/main.tex).
+
+## Replay without a GPU
+
+Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
+
+```sh
+paper=papers/drafts/molecular_geometry
+uv run --no-project --python 3.11 --with numpy==2.4.6 --with scipy==1.17.1 --with rdkit==2025.9.1 \
+  python -B "$paper/reproduce.py"
+```
+
+The default checks [evidence.json](evidence.json) byte for byte, including the pinned source digests. With `--json` it writes the recomputed document to standard output. Keep single-thread BLAS for exact numerical comparison. The manuscript is an authored interpretation, with plots drawn from the JSON. The replay checks data, not prose.
+
+| Section | Record and scope |
+| --- | --- |
+| 3 · MEASURED (Audited) | [E7c](../../../experiments/zero_nn_e7_frontier/README.md) and [conditional original review](../../../audits/OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md). Validation selection, full-pair hit rates, McNemar tests and paired bootstrap replay from archived hits. Missing IDs prevent independent rescoring and reconstruction of the two subset tests in [the original report](../../../audits/FINDINGS_E7.md). |
+| 4–6 · PRELIMINARY / EXPLORATORY | [I5 protocol](../../../experiments/molecular_2d_replication_gpu/PROTOCOL.md), [reviews](../../../experiments/molecular_2d_replication_gpu/REVIEW.md) and [archive](../../../results/molecular_2d_replication_gpu/receipts.sha256). Replay from per-trial scores, including the first stem triple, switches, Holm family, paired intervals and the separate atlas comparison. No new inference. |
+| 7 · PRELIMINARY / EXPLORATORY | [Scaling grid](../../../experiments/molecular_2d_matrix/README.md). Recompute Table 2, the 512-dimensional comparison and the neighbor vote from rank rows. Compute the obstruction from stored cosines. The solver discussion uses the source report. |
+| 8 · PRELIMINARY / EXPLORATORY | [English descriptions](../../../experiments/molecular_2d_subspace/README.md) and [fresh functional comparison](../../../experiments/molecular_2d_replication/README.md). Context from earlier studies outside the draft replay. |
+| Appendix C · PRELIMINARY / EXPLORATORY | Development history from [I1](../../../experiments/molecular_2d_intervention/README.md), [I2](../../../experiments/molecular_2d_sites/README.md), [I3](../../../experiments/molecular_2d_names/README.md), [I4](../../../experiments/molecular_2d_triples/README.md) and [the size pilot](../../../experiments/molecular_2d_gpu/README.md). The 14B fresh test is absent. No pilot serves as a replacement. |
+
+### Per-model class results
+
+**MEASURED (Audited)** · Successful completions out of the same 79 donor–base pairs per row. The paired bootstrap resamples pairs with their five recipients together. The table gives raw counts from the selected arms in `e7c.per_model`.
+
+| Recipient | Graph | Wrong class | Name features | Nearest class center |
+| --- | ---: | ---: | ---: | ---: |
+| Falcon3-7B | 44 | 0 | 43 | 43 |
+| Gemma-2-9B | 42 | 2 | 39 | 46 |
+| Llama-3-8B | 28 | 4 | 23 | 33 |
+| Mistral-7B | 16 | 2 | 12 | 23 |
+| Qwen2.5-7B | 7 | 0 | 5 | 17 |
+| Total over 395 completions | 137 | 8 | 122 | 162 |
+
+### Formal scope
+
+**PROVEN (Lean 4)** · [Isometry.lean](../../../experiments/molecular_2d_matrix/lean/Isometry.lean) bounds simultaneous fit error and gives a perfect-retrieval counterexample. [AllRoles.lean](../../../experiments/molecular_2d_replication_gpu/lean/AllRoles.lean) proves the cyclic control identity and the constant-choice case. Their premises and limits are documented [here](../../../experiments/molecular_2d_matrix/lean/README.md) and [here](../../../experiments/molecular_2d_replication_gpu/lean/README.md). The CPU replay checks source hashes. The kernel checks are separate. Supply a Foundation checkout with prebuilt Mathlib at `6c11e65e3b7e018e47bd25559e6f657146140a76`.
+
+```sh
+python3 -B experiments/molecular_2d_matrix/lean/check.py --foundation "$FOUNDATION"
+python3 -B experiments/molecular_2d_replication_gpu/lean/check.py --foundation "$FOUNDATION"
+```
+
+Neither theorem establishes an empirical model result.
+
+## Rebuild the figures and paper
+
+The Markdown is the source. Horizontal rules separate pages. The plot functions in [build.py](build.py) write the five inline PNGs and draw the same graphics directly into the PDF. Figure 3 starts with three [ChEMBL 37](https://chembl.gitbook.io/chembl-interface-documentation/about) records, including each structure's ID. The source subset and derived drawings retain [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+```sh
+paper=papers/drafts/molecular_geometry
+uv run --no-project --python 3.11 --with rdkit==2025.9.1 \
+  python -B "$paper/molecules.py"
+uv run --no-project --python 3.12 --with reportlab==4.4.10 \
+  python -B "$paper/build.py"
+```
+
+The first command is optional if the three drawings are already present. The second needs Poppler's `pdftoppm` and Georgia with Arial on macOS or DejaVu Serif and Sans on Linux. Font metrics change line breaks. This draft was rendered and inspected on macOS.
+
+## Release boundary
+
+This directory holds a local working draft for review after the flagship. [paper.json](paper.json) stages the v1 fields with an intentionally unreleased status. The portal accepts owner-reviewed releases only. Keep the draft nested outside discovery. Before release confirm byline and licensing, refresh evidence and publication metadata, and arrange registration of the leaf Lean declarations for portal verification. The two editorial reviews are scoped critiques, independent of publication approval. The [program brief](../../../docs/PLATONIC_FOLLOW_UPS.md) tracks this manuscript separately from EEG and 3D.

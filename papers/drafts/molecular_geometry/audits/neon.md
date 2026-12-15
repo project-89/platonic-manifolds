@@ -1,0 +1,15 @@
+# Editorial Memo: 2D Molecular Geometry → Language Models
+
+**Story Emerging from the Data.** A 2D chemical-similarity manifold built without donor text, aligned via supervised Procrustes on named reference drugs, produces real yet narrow shifts in frozen LLMs. It steers class generation in E7c (`34.68%` vs `2.03%`, `MEASURED (Audited)`) and biases early states on 822 fresh stem-matched drugs in I5 Qwen2.5-7B (`44.65%` vs `33.97%` shuffled, `p_holm=1.81e-5`, `PRELIMINARY / EXPLORATORY`). Matched controls block stronger claims: living CLR superiority, ZeroNN privilege, spelling-independent identity, and decoder name recovery remain unestablished.
+
+**Pipeline Distinctions.**
+- *2D source:* No donor text, labels, or neural nets enter coordinates, yet `experiments/zero_nn_e7_frontier/build_e7_frozen_artifacts.py` and `experiments/molecular_2d_matrix/prepare.py` combine `ECFP4/6` with human-designed `MACCS` keys (`20%`) and empirical descriptors (`10%`, including drug-fitted `QED.qed` and `MolLogP`). In I5 (`results/molecular_2d_replication_gpu/features/setup.json`), `536/903` drugs have `ECFP4≥0.40` to unlabeled 100k PubChem anchors (`165` share scaffolds).
+- *Alignment & references:* Supervised PCA+Procrustes on `203` (E7c) or `768` (I5) named references paired with recipient states (`experiments/molecular_2d_replication_gpu/projection.py`).
+- *Prompts, eligibility, generation, scoring, tokens:* E7c (`experiments/zero_nn_e7_frontier/eval_e7_frontier_gpu.py`) gates donors on `≥4/5`-LLM baseline recall (`79` pairs), tunes `γ/D*` on validation, and scores free 8-token generation. I5 (`experiments/molecular_2d_gpu/ladder.py`, `experiments/molecular_2d_sites/panel.py`) patches six padded subject slots in `"Drug: unknown\nDrug name:"`—no free generation—ranking three length-matched names by state cosine or teacher-forced log-prob (`raw_name`: `35.16%`, `+15` net switches, `0/274` all-correct triples).
+
+**Reviewer Risks & Gaps.**
+1. *Orthography:* Spelling-only hits `93.92%`; subtracting it drops live 2D to `30.41%` (`p_holm=1.0`, `results/molecular_2d_replication_gpu/seven/report.json`). Stem matching leaves non-stem subwords correlated with structure.
+2. *Controls:* Live 2D fails to clear fixed edges (`42.46%`) or `ECFP4` (`40.88%`; `ECFP4` leads ATC `60.49%` vs `49.38%`). Gaussian token bridges rival ZeroNN (`38.98%` vs `37.96%`, `results/molecular_2d_replication_gpu/bridge/report.json`; M2D-06A `93.75%` vs `92.19%`).
+3. *Missing facts:* I5 14B is unmeasured (`6/12` Holm slots open), Qwen pretraining overlap is unknown, E7c class centroids (`41.01%`) beat live 2D (`H-E7c.2` inconclusive), and E7c replay omits pair IDs.
+
+**Strongest Claim & Progression.** Claim supervised structure-to-state transfer without donor text as a boundary study: E7c class steering/centroid ceiling → M2D-06A scaling, Lean isometry bound (`≥0.574`), random-token parity → I1–I4 nulls/site calibration → I5 7B replication, spelling-residual collapse, weak decoder shift, pending 14B. Disclose `QED`/`MACCS` alongside `ECFP4`.

@@ -21,8 +21,18 @@ time-matched replay. Each study must make the simpler explanation competitive.
 
 ## 1. Molecular geometry beyond drug names
 
-**Working title** · *What survives the loss of a drug name? Two-dimensional
-molecular geometry across unseen scaffolds*
+**Working draft · [A Molecule Without Its Name](../papers/drafts/molecular_geometry/main.pdf)**
+· [Editable manuscript](../papers/drafts/molecular_geometry/MANUSCRIPT.md)
+· [Evidence, replay and editorial reviews](../papers/drafts/molecular_geometry/README.md)
+
+**MEASURED (Audited)** · A molecular vector can change a generated class.
+**PRELIMINARY / EXPLORATORY** · On held-out drugs the fitted map also
+predicts some of the variation between name states. The advantage disappears
+when a spelling prediction is removed, and few extra names win at the output.
+**HYPOTHESIS** · Do any shared relations survive a change of vocabulary?
+The draft separates this question from successful supervised transfer.
+Fresh 14B results remain outstanding. The earlier planning notes below are
+retained as development history.
 
 ### What readers should see first
 
