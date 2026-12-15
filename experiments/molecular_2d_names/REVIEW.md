@@ -15,3 +15,9 @@ One history correction is essential. ChEMBL IDs flag 61 donors as previous unlab
 ## Runner and inference · R1
 
 **Story Emerging from the Data · PRELIMINARY / EXPLORATORY.** R1 found no blocking defect in patch placement, pair order, controls or scoring. Independent checks reproduced 4,208 synthetic token scores, including the noncontiguous mechanism subset. Exhaustive enumeration matched 60 synthetic swap tests with ties, and 100 ten-test families matched an independent Holm calculation. The swap test assumes conditional exchangeability within matched pairs. Its exact arithmetic cannot rule out residual spelling effects. Only strict state and name comparisons enter the ten-test screen. No decoder outcomes were inspected.
+
+## Independent post-run recomputation
+
+**Story Emerging from the Data · PRELIMINARY / EXPLORATORY.** No route cleared the matched screen. On 18 strict pairs, live 2D scored 44.44% for state assignment and 57.41% for name preference, with seven correct and six reverse flips. All ten Holm-adjusted probabilities were at least 0.273. The five strict mechanism pairs remain descriptive.
+
+Independent recomputation from archived state cosines and per-token probabilities matched the full summary across all recipients and both panels, including contrasts, ties, flips, class means, paired intervals, exact swap tails, Holm adjustments and decisions. Exhaustive enumeration independently confirmed the strict swap tails. No author analysis code was imported.

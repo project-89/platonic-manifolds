@@ -159,6 +159,18 @@ and retain the native and compressed-native controls on new scaffolds.
 **PROVEN (Lean 4)** · [I2 identities](../experiments/molecular_2d_sites/lean/README.md)
 specify the algebra of residual substitution and the validation margin.
 
+**PRELIMINARY / EXPLORATORY** · [I3](../experiments/molecular_2d_names/README.md)
+tested the early subject span on a new set of matched donors. Direct
+molecular assignment reached 44.44% for hidden states and 57.41% for
+names across 18 pairs. No molecular route cleared the ten-test screen.
+The ATC groups and compounds changed from I2, so spelling does not have
+an isolated causal interpretation. All 68 structures had appeared as
+unlabeled supplements. Count historical exposure by connectivity, retain
+the name-through-atlas control, and reserve a new inventory for confirmation.
+
+**PROVEN (Lean 4)** · [Matching](../experiments/molecular_2d_names/lean/README.md)
+separates exact feature cancellation from approximate lexical balance.
+
 ### Decisive study · HYPOTHESIS
 
 **Question.** Does a 2D graph improve prediction of a frozen recipient's

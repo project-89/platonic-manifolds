@@ -4,6 +4,19 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · HOLD** · [M2D-I3](../experiments/molecular_2d_names/README.md)
+did not reproduce the I2 name-state bias on 18 spelling-matched pairs.
+Live state assignment reached 44.44%, mean direction cosine −0.00013.
+The actual-name ZeroNN control paired all 54 model–pair observations
+correctly. No molecular route passed the corrected screen. All 68 donors
+were new to paired interventions and previously used as unlabeled
+structures. Only five primary pairs had distinct mechanism phrases.
+[Inspect the matching](../results/molecular_2d_names/names.html).
+
+**PROVEN (Lean 4)** · [Five matching identities](../experiments/molecular_2d_names/lean/README.md)
+explain why exact feature matches cancel their additive contribution,
+and why approximate spelling overlap requires extra sensitivity bounds.
+
 **PRELIMINARY / EXPLORATORY** · [M2D-I2](../experiments/molecular_2d_sites/README.md)
 found a usable intervention site. The early full name span scored 79.44%
 on 60 validation pairs. On 27 other pairs a real native patch scored 76.54%
@@ -334,19 +347,31 @@ in 58/81 comparisons at a mean direction cosine of only 0.03954.
 Fingerprints reached 63/81. Keep the geometry check distinct from
 preference for names or mechanisms and from E7c's generated classes.
 
-### M2D-I3 · What survives name matching? · HYPOTHESIS
+### M2D-I3 · What survives name matching?
 
-Use fresh structure groups. Check feasibility first for equal token
-length, shared fragments and stem families within broad class across
-all three tokenizers. Four I2 transfer pairs had equal lengths in every
-recipient. Freeze the I2 site and separate three outcomes before looking
-at scores. Measure assignment to actual named states, preference for
-the corresponding names and preference for the mechanism descriptions.
-Give fingerprints, fixed dynamics and both token bridges their own
-matched randomizations, and test the target chart with genuine states.
-Hold a claim of molecule-specific semantics if the signal disappears
-with wording controls or cannot transfer beyond the name to mechanism.
-Keep generated text as a distinct experiment.
+**PRELIMINARY / EXPLORATORY · HOLD** · [Protocol](../experiments/molecular_2d_names/PROTOCOL.md)
+and [results](../experiments/molecular_2d_names/README.md).
+The original 27-label inventory gave no usable outside matched mechanism
+pairs. Match unambiguous three-character ATC groups, all three token
+lengths, V3 stem sets, character length and overlap with reference names.
+The 18 primary pairs additionally shared a letter trigram. Their live name
+preference was 57.41% with seven correct and six reverse flips. The wider
+34-pair set includes those 18. In a post hoc split, live state assignment
+was 68.75% on the other 16 pairs, but only four ATC groups occur in both
+sets. Keep these results separate from a fresh-sample test.
+
+### M2D-I4 · Does the same donor survive a closer name match? · HYPOTHESIS
+
+Check the inventory for disjoint sets of three before scoring. For each
+held-out donor select two alternatives from its ATC subgroup, one with
+a shared spelling fragment and one without. Match the alternatives on
+token counts, stem hits, chemical distance to the donor, similarity to
+training names and coverage of distinct mechanism phrases. Keep the
+trained maps and I2 site fixed. Estimate the change in assignment margin
+for each donor, resampling whole sets together. Compare matched
+randomizations and a spelling-only predictor. If coverage is too thin,
+expand the input inventory before inference. A change tracking chemical
+rather than lexical distance would weaken a spelling explanation.
 
 ### M2D-04 · Can a training spectrum choose width without labels?
 

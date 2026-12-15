@@ -170,3 +170,8 @@ confirmation or claim of chemical activity follows.
 Preparation `12ebd70` and scoring `c737be7` were locked locally. The
 [review](REVIEW.md) separates pre-run checks, independent primary
 recomputation and the later direction check.
+
+**PRELIMINARY / EXPLORATORY · Follow-up** · [I3](../molecular_2d_names/README.md)
+held the I2 site and map references fixed. The earlier direction bias
+did not repeat on 18 pairs matched for token counts, stem hits and shared
+fragments. The new donor inventory differs in class and chemical coverage.
