@@ -53,7 +53,7 @@ def reference():
     return train, rows + early
 
 
-def pool(base, cache, encoders):
+def pool(base, cache, encoders, *, extra_molecules=()):
     from experiments.molecular_2d_subspace.prepare import OLD, N
     path = base/"input/cohort.jsonl"
     if digest(path) != json.loads((OLD/"input/manifest.json").read_text())[path.name]:
@@ -81,6 +81,7 @@ def pool(base, cache, encoders):
             if text and text.casefold() != "unknown":
                 phrases[item["parent_molecule_chembl_id"]].add(text)
     molecules = [m for p in sources()[3:] for m in json.loads(p.read_bytes())["molecules"]]
+    molecules.extend(extra_molecules)
     valid_names = {m["pref_name"].casefold() for m in molecules if
                    re.fullmatch("[a-zA-Z]{4,22}",m["pref_name"] or "")}
     mask = re.compile("|".join(sorted(seen | valid_names)), re.I)
