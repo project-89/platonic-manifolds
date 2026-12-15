@@ -26,6 +26,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5H](../../../experiments/molecular_2d_hydration_matched/README.md) matched on size and calculated logP in 19 new pairs with favorable transfer energies derived from measured Henry solubilities. Qwen assigned 14 and 15 pairs correctly using the original wordings, then 12 and 8 with two new wordings. Neither joint test cleared the locked criteria. Keep this result as a limit on generalization across language, separate from steering.
 
+**PRELIMINARY / EXPLORATORY** · [I5I](../../../experiments/molecular_2d_hydration_families/README.md) averaged twelve changes of wording before deciding each pair. The supervised Qwen map matched 29/43 new indirect estimates (68.80% weighted, reference-swap tail 0.043), including 15/20 reversals of logP order. Separate direct measurements gave 4/7. Ordinary descriptors reached 79.58% with Qwen and 69.29% with ZeroNN. Adaptive coordinates reached 50.10% with ZeroNN. The result concerns assignment of anonymous physical descriptions. Keep it separate from the intervention evidence and from the manuscript replay.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

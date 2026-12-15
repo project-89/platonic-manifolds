@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching hydration descriptions to molecular structures</title>
+<style>
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,inherit)}
+p{margin:0}strong{font-size:16px;font-weight:620}
+.small,#note,.ticks,header,footer{font-size:12px;color:var(--muted-foreground,GrayText)}
+nav{display:flex;gap:5px;flex-wrap:wrap;margin:13px 0 18px}
+button{font:inherit;font-size:12px;color:inherit;background:transparent;padding:5px 7px;border-radius:var(--radius,6px);border:1px solid var(--border,#8886);cursor:pointer}
+button[aria-pressed=true]{background:var(--foreground,CanvasText);color:var(--background,Canvas);border-color:transparent}
+button:focus-visible{outline:2px solid var(--ring,Highlight)}
+header,.row{display:grid;grid-template-columns:156px 1fr 58px 59px;align-items:center;gap:8px;text-align:right}
+label,header span:first-child{text-align:left}
+.ticks{display:flex;justify-content:space-between;position:relative}
+.ticks i{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.row{min-height:35px;font-size:13px;font-variant-numeric:tabular-nums}
+.row.first{font-weight:650}
+.track{height:13px;position:relative;background:var(--secondary,#80808020);border-radius:2px}
+.track:after{content:"";position:absolute;inset:-4px auto -4px 50%;border-left:1px dashed var(--foreground,CanvasText);opacity:.75}
+.fill{height:100%;border-radius:2px;background:var(--chart-2,teal)}
+.first .fill{background:var(--chart-1,royalblue)}
+.row:nth-child(5){margin-top:6px;padding-top:6px;border-top:1px solid var(--border,#8885)}
+#note{min-height:2.9em;margin-top:10px}
+footer{margin-top:5px}
+@media(max-width:510px){.row,header{grid-template-columns:119px 1fr 49px 43px;gap:4px;font-size:11px}button{padding:5px;font-size:11px}nav{margin:10px 0}.ticks span{visibility:hidden}.ticks{font-size:10px}.row{min-height:32px}strong{font-size:15px}}
+</style>
+<main>
+<p class="small">I5I · PRELIMINARY / EXPLORATORY</p>
+<strong>Which structure gets the right description?</strong>
+<p class="small">Source and logP weights · Raw counts give half credit for ties.</p>
+<nav aria-label="Choose a panel"></nav>
+<header><span>Input → language</span><div class="ticks"><span>0</span><i>50% chance</i><span>100</span></div><span>Weighted</span><span>Raw</span></header>
+<section aria-live="polite"></section>
+<p id="note"></p>
+<footer>Each choice averages 12 changes of wording. The seven direct pairs are separate.</footer>
+</main>
+<script>
+const panels=[{"title":"43 indirect","note":"Both collections carry equal weight. The Qwen map gets 15 of 20 right when logP points the wrong way.","bars":[["Adaptive \u2192 Qwen",68.7991,"29/43"],["Fixed \u2192 Qwen",67.0354,"28/43"],["ECFP4 \u2192 Qwen",71.4867,"31/43"],["Descriptors \u2192 Qwen",79.5815,"34.5/43"],["Adaptive \u2192 ZeroNN",50.0962,"21/43"],["Descriptors \u2192 ZeroNN",69.2861,"30.5/43"]]},{"title":"20 reversals","note":"Here the molecule with higher logP has the more favorable transfer. Each pair is part of the 43 indirect comparisons.","bars":[["Adaptive \u2192 Qwen",75.104,"15/20"],["Fixed \u2192 Qwen",64.6465,"13/20"],["ECFP4 \u2192 Qwen",70.2911,"14/20"],["Descriptors \u2192 Qwen",90.3743,"18/20"],["Adaptive \u2192 ZeroNN",50.6239,"10/20"],["Descriptors \u2192 ZeroNN",79.9168,"16/20"]]},{"title":"18 Sander","note":"Both molecules in each pair share a citation. Fifteen pairs come from one compilation.","bars":[["Adaptive \u2192 Qwen",72.6631,"13/18"],["Fixed \u2192 Qwen",69.1358,"12/18"],["ECFP4 \u2192 Qwen",71.8695,"13/18"],["Descriptors \u2192 Qwen",78.9683,"14.5/18"],["Adaptive \u2192 ZeroNN",60.582,"11/18"],["Descriptors \u2192 ZeroNN",61.9489,"11.5/18"]]},{"title":"25 UFZ","note":"These estimates use vapor pressure and solubility. Each pair shares a source category.","bars":[["Adaptive \u2192 Qwen",64.9351,"16/25"],["Fixed \u2192 Qwen",64.9351,"16/25"],["ECFP4 \u2192 Qwen",71.1039,"18/25"],["Descriptors \u2192 Qwen",80.1948,"20/25"],["Adaptive \u2192 ZeroNN",39.6104,"10/25"],["Descriptors \u2192 ZeroNN",76.6234,"19/25"]]},{"title":"7 direct","note":"Direct measurements only. Balancing changes 4 of 7 to 70% because only two pairs agree with logP.","bars":[["Adaptive \u2192 Qwen",70.0,"4/7"],["Fixed \u2192 Qwen",70.0,"4/7"],["ECFP4 \u2192 Qwen",65.0,"5/7"],["Descriptors \u2192 Qwen",90.0,"6/7"],["Adaptive \u2192 ZeroNN",70.0,"4/7"],["Descriptors \u2192 ZeroNN",80.0,"5/7"]]},{"title":"22 distant","note":"Neither structure is a close fingerprint match to any earlier hydration molecule.","bars":[["Adaptive \u2192 Qwen",60.1923,"13/22"],["Fixed \u2192 Qwen",64.4231,"14/22"],["ECFP4 \u2192 Qwen",63.3333,"15/22"],["Descriptors \u2192 Qwen",73.2692,"16.5/22"],["Adaptive \u2192 ZeroNN",42.4359,"11/22"],["Descriptors \u2192 ZeroNN",56.7949,"12.5/22"]]},{"title":"40 screened","note":"This excludes two conflicting estimates and one reactive anhydride.","bars":[["Adaptive \u2192 Qwen",69.4531,"27/40"],["Fixed \u2192 Qwen",69.8717,"27/40"],["ECFP4 \u2192 Qwen",74.5871,"30/40"],["Descriptors \u2192 Qwen",81.3839,"32.5/40"],["Adaptive \u2192 ZeroNN",49.1853,"19/40"],["Descriptors \u2192 ZeroNN",67.0424,"27.5/40"]]}];
+const nav=document.querySelector('nav'), rows=document.querySelector('section');
+function show(p){
+ Array.from(nav.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===p)));
+ rows.replaceChildren();
+ for(const [i,[label,value,credit]] of panels[p].bars.entries()){
+  const line=document.createElement('div');
+  line.className=i===0?'row first':'row';
+  line.innerHTML='<label>'+label+'</label><div class="track"><div class="fill" style="width:'+value+'%"></div></div><span>'+value.toFixed(1)+'%</span><span>'+credit+'</span>';
+  rows.append(line);
+ }
+ document.getElementById('note').textContent=panels[p].note;
+}
+panels.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.title;b.onclick=()=>show(i);nav.append(b)});
+show(0);
+</script>
+</html>

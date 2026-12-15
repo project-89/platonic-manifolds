@@ -23,3 +23,13 @@
 > I verified the 43 indirect pairs split into 21 agreements, 20 reversals and two ties. Each collection receives half the weight. Both sensitivity panels retain both strict directions, with 22 distant and 40 screened pairs. The seven direct pairs remain separate. No outcomes were scored or inspected.
 >
 > One interpretation caveat concerns the reversal subset. Renormalizing retained weights gives Sander 47.06% and UFZ 52.94% because only Sander has ties. This follows the protocol. No change is needed.
+
+## Independent post-run reconstruction
+
+> **Story Emerging from the Data · PRELIMINARY / EXPLORATORY**
+>
+> Qwen cleared the locked joint test on 43 indirect pairs. It assigned 29 correctly, with 68.80% balanced accuracy, +0.01952 margin gain and a 0.043 reference-swap tail. It got 15/20 logP reversals right, although that subset’s tail was 0.113. Every wording omission retained positive gain (+0.01519 to +0.02597). Three omission tails exceeded 0.05.
+>
+> The distant subset gave 13/22 (60.19%, tail 0.063), the source-quality screen 27/40 (69.45%, 0.036) and the separate direct panel 4/7. Standalone ZeroNN missed at 50.10%. Frozen edges scored 67.04%, fingerprints 71.49% and descriptors 79.58%. These comparisons leave the adaptive mechanism’s advantage unestablished.
+>
+> I independently reproduced the weights, swaps, six panels, arm summaries, omission and reversal results, and permutation ranks. Full-space fits for Qwen, ZeroNN and the three molecular controls matched the archived real-fit margins within 2.2 × 10⁻¹⁵, treating a descriptor difference of 1.6 × 10⁻¹⁶ as a tie. No blocking discrepancy emerged.

@@ -4,6 +4,23 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5I four-wording replication](../experiments/molecular_2d_hydration_families/README.md)** ·
+The supervised Qwen map matched 29/43 new indirect hydration pairs
+(68.80% weighted, swap tail 0.043), including 15/20 reversals of
+calculated logP order. All four wording omissions retained positive
+gain. The distant subset gave 13/22 (tail 0.063) and direct measurements
+gave 4/7 separately. Only the Sander pairs shared a citation by design.
+UFZ paired source categories. The adaptive inputs gave 50.10% on
+standalone ZeroNN. Ordinary descriptors reached 79.58% with Qwen and
+69.29% with ZeroNN. [Compare the controls](../results/molecular_2d_hydration_families/comparison.html).
+**PROVEN (Lean 4)** · [Deleting one wording](../experiments/molecular_2d_hydration_families/lean/README.md)
+isolates its contribution to the signed mean. A positive full mean can
+arise from three of twelve routes.
+**HYPOTHESIS** · Test whether the adaptive coordinates add held-out
+information after removing what the 15 descriptors explain on references.
+Require improvement over descriptors alone and a matched fixed-edge
+comparison. Preserve separate direct and indirect outcomes.
+
 **PRELIMINARY / EXPLORATORY · [I5H size and logP matching](../experiments/molecular_2d_hydration_matched/README.md)** ·
 Both joint tests were inconclusive. Qwen assigned 14/19 and 15/19 new
 Henry-derived hydration pairs correctly with the original wordings.
@@ -14,9 +31,8 @@ pairs and 33 rematched earlier pairs remain separate. [Compare the wordings](../
 **PROVEN (Lean 4)** · [Balanced order](../experiments/molecular_2d_hydration_matched/lean/README.md)
 forces half credit for exact monotone scalar ranking when the two
 strict directions have equal weight. Continuous margins remain open.
-**HYPOTHESIS** · For a larger replication, match measurement sources
-within pairs, cap scaffold families and average across prespecified
-phrasings. Require gains on reversed logP orderings.
+**PRELIMINARY / EXPLORATORY** · I5I tested the follow-up with source
+matching, a limit on repeated scaffolds and a fixed wording average.
 
 **PRELIMINARY / EXPLORATORY · [I5G measured hydration and wording](../experiments/molecular_2d_hydration/README.md)** ·
 A supervised map fitted on 48 size-matched pairs assigned a second
