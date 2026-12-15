@@ -102,7 +102,8 @@ def historical(sets):
             d,refs,truth = data,y,t
             groups = [a for a,b in zip(triples,p["triples"]) if b["kind"]==tag]
         ij = np.array([(i,j) for group in groups for i in group for j in group if i!=j])
-        for name,b,c in (("state",refs,truth),("atlas",d["zeronn_x"],d["name_q"])):
+        atlas_truth = d["zeronn_q"] if tag=="i5c" else d["name_q"]
+        for name,b,c in (("state",refs,truth),("atlas",d["zeronn_x"],atlas_truth)):
             out[tag+"_"+name] = np.array([directed(polar(d["live_x"][ix],b[ix],d["live_q"])[0],c,ij)
                                             for ix in sets])
     return out

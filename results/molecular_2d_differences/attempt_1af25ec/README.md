@@ -1,0 +1,1 @@
+**PRELIMINARY / EXPLORATORY** · Scoring at 1af25ec stopped while loading the previously viewed I5C panel with `KeyError: 'name_q'`. The I5 archive uses that key for the atlas candidates. The I5C archive uses `zeronn_q`. The [pre-run record](pre.json) was the only file written before the exception. The next run reads the respective keys used by the original studies.
