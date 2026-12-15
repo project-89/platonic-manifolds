@@ -11,7 +11,12 @@ from experiments.molecular_2d_anchors.measure import checked, panel
 from experiments.molecular_2d_anchors.projection import PATHS, select
 from experiments.molecular_2d_matrix.prepare import digest, save
 from experiments.molecular_2d_names.features import main as features
-from experiments.molecular_2d_replication_gpu.prepare import source_arrays
+from experiments.molecular_2d_intervention.maps import _chart
+from experiments.molecular_2d_matrix.views import unit
+from experiments.molecular_2d_sites.maps import _sources
+from experiments.molecular_2d_sites.panel import inputs
+from experiments.molecular_2d_subspace.study import count_table, dictionaries, pool
+from experiments.molecular_2d_triples.maps import spelling
 from experiments.molecular_2d_sites.panel import layout, tokenizer
 from .lock import PANEL
 
@@ -29,6 +34,33 @@ def reference_sets():
     return ix
 
 
+def charts(base, fresh, z):
+    """Match I5 marginal charts without requiring a three-role partition of the new rows."""
+    tr = np.asarray(fresh["train"])
+    old = [r["subject"] for r in inputs()[0]]
+    new = [r["subject"] for r in fresh["rows"]]
+    names = [old[i] for i in tr] + new
+    phys, _ = _sources()
+    data = {}
+    def add(key, train, test):
+        data[key+"_x"], center, axes = _chart(train)
+        data[key+"_q"] = unit((test-center) @ axes)
+    for key in ("live","fixed","fp"):
+        add(key,phys[key][tr],z[key])
+    codes = spelling(names,len(tr))
+    add("spelling",codes[:len(tr)],codes[len(tr):])
+    counts,lens,vocab,p,vectors = count_table(base,old+new)
+    np.testing.assert_array_equal(lens[len(old):],[v["atlas_length"] for v in fresh["rows"]])
+    for code,dictionary in dictionaries(vocab,p,vectors):
+        if code == "atlas" or code.startswith("gaussian"):
+            key = "zeronn" if code == "atlas" else code
+            table = pool(counts[-len(old)-len(new):],dictionary)
+            add(key, table[tr], table[len(old):])
+            if code == "atlas":
+                np.testing.assert_array_equal(table[len(old):],z["atlas"])
+    return data,names
+
+
 def prepare(base, tok, dest):
     commit = clean()
     panel_path = ROOT/"results/molecular_2d_contrasts/panel/panel.json"
@@ -39,10 +71,7 @@ def prepare(base, tok, dest):
     save(dest/"lock.json",dict(tier=TIER,commit=commit,selection=SELECTION,panel=PANEL,indices=sets.tolist()))
     features(base,panel_path,dest/"features")
     with np.load(dest/"features/features.npz") as z:
-        data,names = source_arrays(base,fresh,z)
-    # Keep only the unaligned inputs. The I5 helper's cached full fits are excluded.
-    data = {k:v for k,v in data.items() if k.endswith("_x") or
-            k in ("live_q","fp_q","fixed_q","spelling_q","name_q")}
+        data,names = charts(base,fresh,z)
     enc = tokenizer(tok,"qwen")
     _,seq,lengths,start = layout(enc,names,"name")
     np.testing.assert_array_equal(lengths[768:],[r["length"] for r in fresh["rows"]])
