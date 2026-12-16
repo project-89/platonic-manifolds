@@ -26,3 +26,15 @@ class PositionTests(unittest.TestCase):
         self.assertEqual(s["mae_floor"],.6)
         self.assertEqual(s["worst_floor"],1.)
         self.assertEqual(limits([0,1])["ambiguous"],0)
+
+    def test_permutation_intervention(self):
+        from .order import variants,gram
+        x = np.zeros((2,4,3))
+        x[0,:3] = np.eye(3)
+        x[1,:3] = np.eye(3)[::-1]
+        pooled,ordered,*controls = variants(x,[3,3])
+        np.testing.assert_allclose(gram(pooled),1.)
+        self.assertAlmostEqual(gram(ordered)[0,1],1/3)
+        for a in controls:
+            np.testing.assert_array_equal(a.sum(1),x.sum(1))
+            np.testing.assert_array_equal(a[:,3],0.)

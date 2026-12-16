@@ -37,3 +37,19 @@ The reviewers agreed that the arithmetic symmetry limits which distances a map c
 > ## Technical Details & Receipts
 >
 > PRELIMINARY / EXPLORATORY · R1 read-only review found no blocker. Independent structural enumeration checked all 56,034 cases with no double crossing. Equal-length English retains 96 strata at gaps 20, 22, 23, 24, 25, 26 only (496 inside, 240 near-crossing). Gap 10 has no such match. Bag grouping respects multiplicity. The uniform identification ceiling, median absolute-error floor and half-range worst-case floor are sound. The Lean result assumes exact commutative pooling and deterministic readout of that sum alone. No scoring, kernel rerun or edits.
+
+**PRELIMINARY / EXPLORATORY** · Independent post hoc place-value replay, verbatim.
+
+> The word reader loses place value when the same pieces trade places. Matching phrase length still leaves a clear drop when the nearer choice crosses a hundred, although that comparison covers only a narrow selection of gaps. The next test should preserve position while holding the dictionary fixed.
+>
+> ## Technical Details & Receipts
+>
+> PRELIMINARY / EXPLORATORY · Independent read-only check at 0d0e278. Verified pinned atlas and tokenizer digests, rebuilt all 22,381 token IDs from the archived strings, matched all stored dictionary rows and recomputed multiplicity classes and uniform bounds for all 8 renderings. Reconstructed all 56,034 cases and 448,272 margins via squared distances (maximum absolute difference 5.22e−15). Per-gap, pooled, and length-matched means agreed. English had 576 bags, 648 ambiguous values, a 64% identification ceiling and a 118.8 absolute-error floor. Matched inside vs crossing was 49.22% vs 20.21% over 96 English strata at gaps 20 and 22–26, and 61.01% vs 45.14% over 533 plain-digit strata. No production functions, no edits, no independent corpus rebuild.
+
+**PRELIMINARY / EXPLORATORY** · Position-preserving control, pre-run review, verbatim.
+
+> The control cleanly separates telling phrases apart from judging which amount is closer. Shuffling occupied positions keeps the same words and room while disrupting consistent order. A successful distinction check only shows that the representations differ. It does not demonstrate learned place value.
+>
+> ## Technical Details & Receipts
+>
+> PRELIMINARY / EXPLORATORY · R1 static review of ORDER.md, order.py and upstream setup, pooling and scoring functions found no blocking defect. Token indexing, inverse-frequency weights, joint reversal, per-phrase permutations, normalized squared distances, tie handling, matched strata and all four magnitude criteria agree with the design. Absolute left-aligned token position is the intervention. No scoring or edits.
