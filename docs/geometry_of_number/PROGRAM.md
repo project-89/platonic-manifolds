@@ -6,11 +6,11 @@ We want to build a world in which every symbol starts without a name or a place.
 
 The last comparison test showed that the clues carried useful information. Giving them to the reader after the connections had settled left the original, direct reading ahead. Letting the clues arrive during settling remains a fair next test. Alongside it we can use the clock problem to ask a more basic question. If the rules are equally happy with a crowd and a single point, what makes a meaningful distinction survive?
 
-These tracks meet when we ask what the observer can do with a distinction that it learned to keep.
+In the first clock experiment, touching the hands revealed relationships invisible at rest. Fixed connections given the same total pull made the same choices. Now we want to know whether changing particular connections can change which distinctions survive.
 
 ## Technical Details & Receipts
 
-**HYPOTHESIS · Design register.** These are proposals. No new runs, allocations, thresholds or confirmations are implied. R-F retains its place as the next test of clue timing. R-G1 is the entry point for the more fundamental arithmetic lattice. Its symmetry checks come before interpreting a free settlement. [Notebook](README.md) · [The geometry of response](RESPONSE.md) · [Proof obligations](LEAN.md) · [Earlier protocols and decisions](../GEOMETRY_OF_NUMBER.md).
+**HYPOTHESIS · Design register.** The first R-G1 symmetry checks, free-start diagnostic and R-H1 anonymous response test are complete. The original proposals below remain for comparison with the [locked scope](../../experiments/geometry_of_number/living/PROTOCOL.md). R-F remains the next comparison test. The extra cue, selective intervention and history studies remain proposals. [Notebook](README.md) · [The geometry of response](RESPONSE.md) · [Proof obligations](LEAN.md) · [Earlier protocols and decisions](../GEOMETRY_OF_NUMBER.md).
 
 ### What we can already rule out
 
@@ -51,6 +51,10 @@ The chain rule gives dF/dt = ‖θ̇‖² + Σₑ η R(Kₑ)(cos δₑ − U′(
 
 **HYPOTHESIS · A demanding null.** In a cyclic group of prime order p there are p complex characters, including the trivial one. If initial states have a character-invariant law, the entire dynamics commute with those shifts and convergence to an exact character is conditioned on an invariant event, then all p outcomes are equally probable. Under those assumptions (p−1)/p outcomes are nontrivial even without a preference for differentiation. Evaluate that baseline only after its assumptions are established. A high frequency of triangles alone cannot show selection by plasticity.
 
+**PRELIMINARY / EXPLORATORY · First run.** The [numerical study](../../experiments/geometry_of_number/living/README.md) passed symmetry checks. Free starts gave 94 full cycles, 30 shorter cycles, 51 collapsed and 17 unresolved endpoints. The single-square omission is solvable by counting, so this diagnostic cannot establish selection. Post hoc, all 17 unresolved cases had a weakest bond below 0.050, while all 175 resolved cases stayed above 2.02 at the final checkpoint.
+
+**HYPOTHESIS · Weak connections.** Choose a row using only an early measurement on fresh starts. Clone the state and support that row, support a different row for matched work, or wait. Preserve all starts. Track capital, agreement and the number of distinguishable outcomes separately, including after a longer wait. A general speedup or equally successful control would defeat the case for targeting the weak connection.
+
 ### R-G2 · Can a hypersphere retain useful differences?
 
 **HYPOTHESIS** · Assign unit vectors to the symbols. An arbitrary sphere has no canonical multiplication of its points. Specify the action, the orientation convention and the allowed changes of coordinates. Keep simple circular and commuting block rotations as controls. Hold the relation budget, elapsed time and readout capacity fixed. Move the couplings, retaining a frozen comparison.
@@ -84,6 +88,8 @@ A path claim needs a task with a measurable consequence, such as predicting the 
 - **Instrument checks.** Include one product, a square followed by a cube, a complete finite group and its masked version. Test the supplied valuation turn separately as an oracle. A strength-only change at exact agreement should yield no phase response. A finite preferred-angle change is a distinct drive. Test several shrinking amplitudes at fixed delays before varying the delay. Record solver error and departures from the common phase branch.
 - **Prediction.** On fresh anonymous worlds using the [R-A split logic](../../experiments/geometry_of_number/anonymous/PROTOCOL.md), record the phase response matrix P(t) at prespecified times. Hide complete operand pairs, including reversals, before building B. For (a,b) score each result c by the norm of Pₐ + Pᵦ − P_c using rows. Record nearest-candidate accuracy at finite delays, counting ties as misses. Separately require exactly one candidate with zero residual for a forced answer in the ideal limit. In numerical replay report tolerance-dependent matches and abstentions, checked against the direct solver. A unique minimum can have a positive residual. Record coverage, endpoint error against the direct projector and held-out accuracy by world. Never infer a prime basis from the orientation of an arbitrary nullspace solver.
 - **Controls and stopping rule.** Compare direct algebra, role counts, shuffled outputs and frozen bonds. For matched initial strengths and identical update parameters also match accumulated coupling, interpolating the frozen comparison in time. Check simultaneous physical time separately. Compare signed measurements against cosine-only readings. A discrepancy from the exact limiting forced relations under the theorem's conditions is an instrument fault. A match validates the instrument. It cannot earn a discovery claim or a living advantage.
+
+**PRELIMINARY / EXPLORATORY · First run.** The [response measurement](RESPONSE.md) passed both dense boxes. Every live decision agreed with the matched fixed and direct linear controls. The next history test must change where strength resides, since a uniform change of pace already accounts for these responses.
 
 ### R-H2 · What survives in the timing?
 

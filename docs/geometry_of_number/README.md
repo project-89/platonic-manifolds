@@ -14,7 +14,7 @@ The map followed the clues. It also picked up clues we never wrote down. The dec
 
 Then we asked what would happen if the numbers themselves were oscillators. Could each one find its place by trying to satisfy its relationships with the others? We found a case in which a pile of coincident points and a beautifully spaced triangle satisfy exactly the same rules. Even before the hands settle, a coordinated change in their positions can leave every signal to the connections unchanged. But ask each arrangement to pick a missing answer. The triangle can reject the mistakes. The pile accepts them all.
 
-**A relationship can be perfectly preserved while a distinction we care about disappears.** Our next question is which additional relationship makes that distinction necessary. We want to see whether a system can preserve a detectable change without anyone drawing the desired shape for it.
+**A relationship can be perfectly preserved while a distinction we care about disappears.** We tried touching the hands separately while they all pointed the same way. With enough connections, the way the clocks moved gave away every missing product. Fixed connections did just as well when we gave them enough time. Our next question is which relationships can change what the hands tell us about the past. We want to see whether a system can preserve a detectable change without anyone drawing the desired shape for it.
 
 ## Technical Details & Receipts
 
@@ -141,6 +141,8 @@ Then we asked what would happen if the numbers themselves were oscillators. Coul
 
 > What can the system tell apart, who supplied the distinction, and what can it do tomorrow because it kept that distinction today?
 
-**HYPOTHESIS** · [The geometry of response](RESPONSE.md) asks a question the still picture leaves out. If every hand coincides, can the way the clocks answer a nudge reveal the products that couple them? If two minds fall quiet, can the same word reveal which history each has lived?
+**PRELIMINARY / EXPLORATORY** · [The geometry of response](RESPONSE.md) now includes the [first living lattice study](../../experiments/geometry_of_number/living/README.md). With the same starting pose, the response recovered 336/336 withheld products from the denser masks and 87/336 from the sparser ones. All dense answers followed from the supplied equations. Fixed connections given the same accumulated pull made the same choices everywhere.
+
+**HYPOTHESIS** · If two minds fall quiet, can the same word reveal which history each has lived? The arithmetic experiment establishes a way of reading structure. Testing memory requires histories that can actually change that structure.
 
 [Open the research plan](PROGRAM.md) · [Trace a proof or choose an open lemma](LEAN.md)

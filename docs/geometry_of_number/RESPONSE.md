@@ -12,6 +12,8 @@ We had a version of that question in arithmetic. We gave each number a clock. Ev
 
 There is a catch. The relationships were already present in the wiring. Even fixed connections can reveal them. And on a closed cycle the same kind of lasting response can vanish altogether. A system might reveal its structure as it moves, then hide it again when it settles.
 
+We have now tried this on tables with the names removed and some answers held back. With enough facts left in the wiring, the movements revealed every hidden answer. Giving fixed connections the same total pull reproduced every choice.
+
 This gives us a precise question for language. Let different histories change the connections. Clear the recent activity and whisper the same word. If the replies differ, move the learned connections between the listeners and ask again. **Does the reply travel with the connections?** That part remains open.
 
 ## Technical Details & Receipts
@@ -51,7 +53,7 @@ z(s) = z exp(i m s)       z′(0) = i m z       −i conjugate(z) z′(0) = m
 
 **PROVEN (Lean 4)** · [Impulse.lean](../../experiments/geometry_of_number/response/Impulse.lean) checks an example with distinct sites. Give A a unit of infinitesimal displacement. The product rule subtracts the same correction y from each input and adds it to the output. The response has the form (1−y, −y, y). If it restores the relation, 1−2y = y. The final slopes are **(2, −1, 1)/3**. The second factor turns backward. Moving A and C together by design would give (1, 0, 1) and no correction.
 
-**ALGEBRAIC IDENTITY** · For the [proposed living law](PROGRAM.md), write b = (1,1,−1)ᵀ and τ(t) = ∫₀ᵗ K(s) ds along the unperturbed aligned trajectory. The linear response to an initial vector x is u = x − b(bᵀx)(1 − exp(−3τ))/3. The error bᵀu decays at rate 3K. A change of K alone at agreement supplies no angular force because sin δ = 0. It can change the time course of a *later* kick. Changing the preferred angle inside the sine supplies a different intervention.
+**ALGEBRAIC IDENTITY** · For the [living law](PROGRAM.md), write b = (1,1,−1)ᵀ and τ(t) = ∫₀ᵗ K(s) ds along the unperturbed aligned trajectory. The linear response to an initial vector x is u = x − b(bᵀx)(1 − exp(−3τ))/3. The error bᵀu decays at rate 3K. A change of K alone at agreement supplies no angular force because sin δ = 0. It can change the time course of a *later* kick. Changing the preferred angle inside the sine supplies a different intervention.
 
 [Compare a local nudge, a supplied turn and a change of bond strength](../../experiments/geometry_of_number/notebook/response.html)
 
@@ -97,6 +99,14 @@ The derivative of K multiplies a zero sine. The phase contribution to the first 
 A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unchanged. If bonds fade, the bound may say too little. This calculation concerns the linearization first and its long-time limit second. It does not exchange those limits, prove a discrete integrator converges or guarantee that arbitrary finite displacements stay on the same angle branch.
 
 **ALGEBRAIC IDENTITY** · When all edges have identical K(t), u(t) = exp(−τ(t) BᵀB)x. A fixed-bond control at matched accumulated coupling traces exactly the same linear response. At finite τ the matrix exponential is invertible, so no nonzero candidate row vanishes exactly. Finite-time rankings and limiting identities are separate tests. Unequal histories can affect the intermediate motion even when the endpoint is identical. This is why [R-H1 and R-H2](PROGRAM.md) measure both the response while it unfolds and the response after agreement returns.
+
+### Reading a hidden product
+
+**PRELIMINARY / EXPLORATORY · R-H1.** Start identical clocks at zero. Withhold a pair and its reverse before connecting them. Repeat from the same start, nudging each clock separately in both directions, measuring every signed turn. Now every symbol has a row of responses to those nudges. Add the rows for the operands and find the nearest result row. This external reader knows how composition works. The [experiment](../../experiments/geometry_of_number/living/README.md) asks whether the motions carry enough information for it to succeed.
+
+**PRELIMINARY / EXPLORATORY** · In the dense masks, living responses recovered 0, 55, 322 and 336 of 336 products after delays of 0, 0.5, 2 and 6. Every dense answer was already forced under the additive rule. Sparse masks gave 87/336 at the last delay. Fixed unit bonds at the same delay got 54, then matched all 87 when we let them pull for the same accumulated strength. The [comparison](../../results/geometry_of_number/living/comparison.html) shows both budgets. [Protocol](../../experiments/geometry_of_number/living/PROTOCOL.md) · [Independent rescoring](../../experiments/geometry_of_number/living/POST_RUN_REVIEW.md) · [Replay](../../experiments/geometry_of_number/living/REPLAY.md).
+
+**PRELIMINARY / EXPLORATORY** · The symmetry goes deeper than a tie in the final score. At every measured delay, even the wrong answers and ties agreed with fixed connections after the time adjustment. This gives us a simple explanation to rule out in a memory experiment. A listener that replies sooner may just be responding faster to everything.
 
 ### When the same word has a different effect
 

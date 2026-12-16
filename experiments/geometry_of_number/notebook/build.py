@@ -19,6 +19,7 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "living/comparison.html": ("living", "Measurement · Read a missing product", 590, 724),
     HERE / "response.html": ("impulse", "Response · What survives a nudge?", 565, 736),
     HERE / "settling.html": ("settle", "Settlement · Nudge a product and follow the factors", 455, 795),
     HERE / "plane.html": ("plane", "Bivector · Turn an arrow", 284, 498),
@@ -106,7 +107,8 @@ def chapter(source, references):
                      ("Giving each number a clock", "hands"),
                      ("Giving each number a clock", "settle"),
                      ("When does a difference count?", "choice")],
-        "response": [("Touch just one clock", "impulse")],
+        "response": [("Touch just one clock", "impulse"),
+                     ("Reading a hidden product", "living")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -129,7 +131,8 @@ def figure(label):
 def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
-    sources.update((DATA / "receipts.sha256", DATA / "order_clues/receipts.sha256",
+    sources.update((DATA / "living/SHA256SUMS", TRACK / "living/REVIEW.md", TRACK / "living/FREE.md",
+                    DATA / "receipts.sha256", DATA / "order_clues/receipts.sha256",
                     TRACK / "order_clues/PROTOCOL.md", TRACK / "order_clues/REVIEW.md"))
     story = "".join(chapter(path, sources) for path in CHAPTERS)
     records = []

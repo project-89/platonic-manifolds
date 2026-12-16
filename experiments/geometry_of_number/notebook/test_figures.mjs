@@ -6,9 +6,14 @@ import assert from 'node:assert/strict';
 function figure(name) {
     const html = readFileSync(new URL(name + '.html', import.meta.url), 'utf8');
     const elements = {};
-    const document = {getElementById(id) {
+    const element = () => ({
+        children: [],
+        append(child) { this.children.push(child); },
+        setAttribute(key, value) { this[key] = value; }
+    });
+    const document = {createElement: element, getElementById(id) {
         assert(html.includes('id="' + id + '"'), id);
-        return elements[id] ??= {setAttribute(key, value) {this[key] = value;}};
+        return elements[id] ??= element();
     }};
     const context = vm.createContext({document, requestAnimationFrame() {}, cancelAnimationFrame() {}});
     const run = source => vm.runInContext(source, context);
@@ -84,3 +89,24 @@ for (const id of ['a', 'b', 'c', 'pair', 'bond']) {
     if (id === 'a') assert.match(ui.hands.innerHTML, /\+2\/3.*−1\/3.*\+1\/3/);
 }
 console.log('PASS site impulses, supplied turn and pure bond change');
+
+const archive = '../../../results/geometry_of_number/living/';
+const panel = figure(archive + 'comparison').elements;
+const {groups} = JSON.parse(readFileSync(new URL(archive + 'run/report.json', import.meta.url), 'utf8'));
+assert.equal(panel.box.children.length, Object.keys(groups).length);
+for (const [key, group] of Object.entries(groups)) {
+    panel.box.value = key;
+    panel.box.onchange();
+    assert.equal(panel.times.children.length, group.times.length);
+    for (const [i, t] of group.times.entries()) {
+        const selected = panel.times.children[i];
+        selected.onclick();
+        assert.equal(selected['aria-pressed'], 'true');
+        assert.equal(selected.textContent, t.t);
+        const rows = [t.live, t.fixed, t.matched, t.strong, t.direct, t.shuffled, t.cosine, group.roles, group.forced];
+        const labels = [...panel.plot.innerHTML.matchAll(/<b>([\d.]+)%<\/b>/g)].map(match => match[1]);
+        assert.deepEqual(labels, rows.map(row => (row.accuracy * 100).toFixed(1)));
+        assert(panel.count.textContent.includes(t.live.correct + ' of ' + t.live.n + ' correct'));
+    }
+}
+console.log('PASS all hidden-product comparisons and delays against the trial report');

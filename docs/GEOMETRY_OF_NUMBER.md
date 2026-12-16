@@ -8,7 +8,9 @@ Multiplication lets us recognize primes by their role. Yet we can trade the name
 
 This matters for our work on language and physics. We hid the names of numbers and supplied a rule for combining their coordinates. Enough multiplication facts then forced the missing answers. In a separate test the language map distinguished many written amounts, yet often preferred a more distant amount with a familiar spelling. Preserving word order fixed mistaken identities while leaving errors in numerical distance.
 
-**The scale followed the clues.** We changed which quantities counted as larger without changing the multiplication facts. A reader could follow the new ordering even on comparisons it had never seen. Leaving large products out of the table also gave away much of the order. Moving connections did not improve on reading the original relationships directly. Our next test will give the observer clues while those connections are changing.
+**The scale followed the clues.** We changed which quantities counted as larger without changing the multiplication facts. A reader could follow the new ordering even on comparisons it had never seen. Leaving large products out of the table also gave away much of the order. Moving connections did not improve on reading the original relationships directly. We still want to give the observer clues while those connections are changing.
+
+**A still picture hid the answers.** We started every clock pointing the same way and touched each in turn. With enough multiplication facts connecting them, their movements revealed every missing answer we asked for. Fixed connections given the same total pull did just as well. We can now ask what changes when different histories strengthen different connections.
 
 **Start with the [Riemann notebook](geometry_of_number/README.md)** for the story of how we reached this question. The [illustrated edition](../results/geometry_of_number/notebook.html) includes a plane you can turn and clocks you can question.
 
@@ -57,11 +59,13 @@ At 256 clues, 96.36% of unseen reversal comparisons were forced conditional on p
 
 **PROVEN (Lean 4)** · [Checking and choosing](../experiments/geometry_of_number/choice/README.md) give different conclusions. In a common frame the triangle has a margin of 3/2 against every wrong answer. The coincident arrangement ties them all. Both agree perfectly on true products. [Operations](../experiments/geometry_of_number/operations/README.md) shows why a given successor step supplies a ruler, why a shared group law for both arithmetic operations forces collapse, and when exact linear multiplier actions have to commute.
 
-**PROVEN (Lean 4)** · [The geometry of response](geometry_of_number/RESPONSE.md) distinguishes a supplied phase change from a local impulse. A prime count can be read from a prescribed turn even as every true product check stays fixed. Under explicit endpoint conditions, the [response to anonymous site impulses](../experiments/geometry_of_number/response/README.md) tests exactly the real additive consequences of the visible products. Whether living bonds reach that endpoint or carry useful history in the transient remains open.
+**PROVEN (Lean 4)** · [The geometry of response](geometry_of_number/RESPONSE.md) distinguishes a supplied phase change from a local impulse. A prime count can be read from a prescribed turn even as every true product check stays fixed. Under explicit endpoint conditions, the [response to anonymous site impulses](../experiments/geometry_of_number/response/README.md) tests exactly the real additive consequences of the visible products. The endpoint theorem assumes exact conditions. A finite experiment can test choices well before that limit.
 
-**HYPOTHESIS** · The [research plan](geometry_of_number/PROGRAM.md) preserves R-F, the R-G1 through R-G6 lattice questions, the R-H1 through R-H3 response tests and the controlled comparison of worlds, observation and readers. The [Lean map](geometry_of_number/LEAN.md) separates checked results from the next proof obligations. The first lattice question is whether a detectable action survives without an externally drawn geometry. Its symmetry control comes first.
+**PRELIMINARY / EXPLORATORY** · [R-G1 and R-H1](../experiments/geometry_of_number/living/README.md) passed the symmetry and response checks. Dense hidden products scored 336/336, sparse 87/336. Fixed bonds matched every choice at equal accumulated pull, including at earlier delays. [Interactive measurements](../results/geometry_of_number/living/comparison.html) · [Replay](../experiments/geometry_of_number/living/REPLAY.md).
 
-### Next experiment · Can the changing bonds combine clues?
+**HYPOTHESIS** · The [research plan](geometry_of_number/PROGRAM.md) preserves R-F, the R-G1 through R-G6 lattice questions, the R-H1 through R-H3 response tests and the controlled comparison of worlds, observation and readers. The [Lean map](geometry_of_number/LEAN.md) separates checked results from the next proof obligations. The first lattice question is whether a detectable action survives without an externally drawn geometry. The symmetry control passed. A selective benefit from history remains open.
+
+### Next comparison experiment · Can the changing bonds combine clues?
 
 **HYPOTHESIS · R-F** · Proposed design only. In R-E plasticity saw products and the reader saw comparisons later. Post hoc, 36.33% of transfer reversals at 256 clues required multiple clues under the additive rule. Test for a benefit precisely where clues must be combined.
 
