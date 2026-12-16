@@ -47,6 +47,12 @@ At 256 clues, 96.36% of unseen reversal comparisons were forced conditional on p
 
 **PROVEN (Lean 4)** · [Paired scoring and scale nonuniqueness](../experiments/geometry_of_number/order_clues/lean/README.md). [Cutoff bias under a single exchange](../experiments/geometry_of_number/order_clues/sampling/README.md) and [a counterexample to arbitrary permutations](../experiments/geometry_of_number/order_clues/sampling/general/README.md). The count theorem needs the complete symmetric domain. Missing facts can defeat the ordering guarantee.
 
+### Which distinctions can the coupling law detect?
+
+**PROVEN (Lean 4)** · [Arithmetic cycles and the Clifford bond](../experiments/geometry_of_number/clifford_cycle/README.md). A product encoded by phase composition gives the same score as the existing complex triad and a Clifford bond with one operand occupying the link slot. Multiplicative unit rephasings preserve local free contributions and instantaneous alignment-driven coupling updates at matched parameters, even away from exact solutions. Modulo 7, the cycle 1 → 2 → 4 → 1 permits both coincidence and a triangle in common coordinates. A nonidentity step closing after a prime number of iterations must visit distinct positions before returning. Its selection remains open.
+
+**HYPOTHESIS** · Before attributing numerical differentiation to coupling adaptation alone, specify how the observer recognizes a nontrivial step and which coordinate changes are physically observable. Score discrimination on unseen actions separately from agreement, maintenance and common-frame spread.
+
 ### Next experiment · Can the changing bonds combine clues?
 
 **HYPOTHESIS · R-F** · Proposed design only. In R-E plasticity saw products and the reader saw comparisons later. Post hoc, 36.33% of transfer reversals at 256 clues required multiple clues under the additive rule. Test for a benefit precisely where clues must be combined.
