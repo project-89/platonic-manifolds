@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does molecular similarity carry hydration information?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,#263449);font-variant-numeric:tabular-nums}
+p{margin:6px 0 12px}small,.note,.key{font-size:12px;color:var(--muted-foreground,#617180)}
+h2{font-size:15px;margin:0 0 5px}h3{font-size:14px;margin:16px 0 4px}
+nav,main{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}
+button{background:transparent;color:inherit;font:inherit;font-size:12px;border:1px solid var(--border,#bbc3cb);
+border-radius:var(--radius,7px);padding:5px 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--secondary,#edf2f7);border-color:currentColor;font-weight:650}
+main{gap:12px}article{flex:1 1 287px;min-width:0;padding:16px;border:1px solid var(--border,#d3dce5);border-radius:var(--radius,10px)}
+.row{display:grid;grid-template-columns:92px 1fr 46px 37px;align-items:center;gap:5px;font-size:12px;margin:11px 0}
+.row span:nth-last-child(-n+2){text-align:right}.key{font-size:11px;margin:15px 0 7px}
+.track{height:12px;background:var(--secondary,#ecf2f7);position:relative;border-radius:3px}
+.track:after{content:"";position:absolute;left:var(--zero);top:-2px;bottom:-2px;width:1px;background:currentColor;opacity:.55}
+.fill{position:absolute;top:0;height:100%;background:var(--chart-2,#158579);border-radius:3px}
+.first{font-weight:650}.first .fill{background:var(--chart-1,#316cd9)}
+.foot{border-top:1px solid var(--border,#cfd6df);padding-top:9px;margin-top:14px}
+</style>
+<h2>Can molecular structure tell us how a compound behaves in water?</h2>
+<p>Similar structures tended to have similar hydration measurements. The words gave a weaker guide to which compound had the higher value. A local comparison with known molecules could help test why.</p>
+<h3>Technical Details &amp; Receipts</h3>
+<small>PRELIMINARY / EXPLORATORY &nbsp; · &nbsp; I5P &nbsp; · &nbsp; Direct hydration data</small>
+<nav aria-label="Choose a sample"></nav>
+<section aria-live="polite"><div id="sample" class="note"></div><main></main></section>
+<p class="note">Each tail compares the observed score with 999 within-group shuffles. A small tail means few shuffles matched the score. Only the strict test was primary. The panels overlap.</p>
+<p class="note">Fixed holds molecular connections constant. Fingerprints (FP) encode local structure, and logP estimates how a compound partitions between oil and water. All wording comparisons use the same reference pairs. The clearer gaps exclude measurements less than 0.5 kcal/mol apart after accounting for their ranges.</p>
+<script>
+const data={"strict":{"n":68,"total":73,"pairs":245,"groups":9,"geometry":[["Adaptive",0.1191647278956845,0.008],["Fixed",0.12023205756001315,0.008],["Fingerprint",0.08960920772593926,0.01],["Descriptors",0.026432206951549214,0.309],["LogP",-0.034917922514260465,0.6],["Mass",-7.070563349030438e-05,0.364]],"order":[["ZeroNN",0.5416599861044306,0.215],["Order only",0.5691464913687135,0.104],["Token counts",0.4781144781144781,0.648],["Fixed + words",0.5350756239645128,0.249],["FP + words",0.6084175084175084,0.027],["LogP",0.633750200416867,0.006],["Mass",0.6139383250494361,0.018]],"reference":0.283,"gap":0.4886689699189699},"coarse":{"n":71,"total":73,"pairs":307,"groups":8,"geometry":[["Adaptive",0.08848531765933866,0.027],["Fixed",0.08889196960494339,0.026],["Fingerprint",0.07504448343090506,0.019],["Descriptors",0.10828624913869084,0.059],["LogP",-0.07004701638255573,0.908],["Mass",0.09091339623675382,0.047]],"order":[["ZeroNN",0.5718293280793281,0.079],["Order only",0.5880156880156879,0.049],["Token counts",0.49238886113886116,0.533],["Fixed + words",0.5695959133459133,0.077],["FP + words",0.5594544344544345,0.121],["LogP",0.5989885114885115,0.035],["Mass",0.5473503348503349,0.191]],"reference":0.095,"gap":0.5344594193303174},"broad":{"n":231,"total":234,"pairs":4198,"groups":11,"geometry":[["Adaptive",0.0635717408321216,0.002],["Fixed",0.06397837612599122,0.002],["Fingerprint",0.0477712873950952,0.001],["Descriptors",0.018238303577031316,0.214],["LogP",0.0015558568288108476,0.396],["Mass",0.012687650865579976,0.209]],"order":[["ZeroNN",0.5775259489758906,0.01],["Order only",0.558388803676005,0.042],["Token counts",0.5235225202950337,0.242],["Fixed + words",0.5816222252749658,0.006],["FP + words",0.5564118843966889,0.039],["LogP",0.5446934449467644,0.088],["Mass",0.49409392158649174,0.591]],"reference":0.027,"gap":0.5777625399800586},"source":{"n":73,"total":73,"pairs":862,"groups":3,"geometry":[["Adaptive",0.15987656006476678,0.001],["Fixed",0.16485920642795632,0.001],["Fingerprint",0.17028674432641475,0.001],["Descriptors",0.17686106026901838,0.001],["LogP",0.15404913513486326,0.001],["Mass",0.13865598339870305,0.006]],"order":[["ZeroNN",0.5977089849199008,0.01],["Order only",0.5828406971792726,0.024],["Token counts",0.4850491167789965,0.627],["Fixed + words",0.5999889872692833,0.01],["FP + words",0.5869869902941134,0.026],["LogP",0.6514481740892472,0.001],["Mass",0.540825661130934,0.179]],"reference":0.035,"gap":0.6030749902031224}},nav=document.querySelector('nav');
+const samples={strict:['Strict','Close structural relatives excluded · four hydration bands'],
+coarse:['Wider bands','Same structural screen · three hydration bands'],
+broad:['Broader sample','Close structural relatives allowed · four hydration bands'],
+source:['Source only','Same structural screen · no hydration bands']};
+const pct=x=>(100*x).toFixed(1)+'%';
+function row(label,x,t,order,i){
+ const lo=order ? .4 : -.1,hi=order ? .7 : .2,z=order ? .5 : 0;
+ const pos=v=>100*(v-lo)/(hi-lo),width=Math.abs(pos(x)-pos(z));
+ return '<div class="row '+(i?'':'first')+'"><span>'+label+'</span><div class="track" style="--zero:'+pos(z)+'%"><div class="fill" style="left:'+Math.min(pos(x),pos(z))+'%;width:'+width+'%"></div></div><span>'+(order?pct(x):Math.abs(x)<.0005?'≈0':x.toFixed(3))+'</span><span>'+t.toFixed(3)+'</span></div>';
+}
+function chart(d,order){
+ const items=order?d.order:d.geometry;
+ const heading=order?'Which value is higher?':'Do the distances agree?';
+ const scale=order?'Accuracy from 40% to 70% · tick at 50%':'Alignment from −0.1 to 0.2 · tick at zero';
+ let html='<article><h2>'+heading+'</h2><div class="note">'+scale+'</div><div class="row key"><span>Method</span><span></span><span>'+(order?'Correct':'CKA')+'</span><span>Tail</span></div>';
+ items.forEach(([label,x,t],i)=>html+=row(label,x,t,order,i));
+ const note=order?'ZeroNN reached '+pct(d.gap)+' for clearer gaps. Its reference-swap tail across all gaps was '+d.reference.toFixed(3)+'.':
+ 'Adaptive and fixed use the same molecular inputs. These scores compare distances before any language mapping.';
+ return html+'<div class="note foot">'+note+'</div></article>';
+}
+function draw(id){
+ for(const b of nav.children)b.setAttribute('aria-pressed',b.value===id);
+ const d=data[id];
+ document.querySelector('#sample').textContent=samples[id][1]+'. '+d.n+' of '+d.total+' molecules in '+d.groups+' groups by source, with '+d.pairs.toLocaleString('en-US')+' overlapping comparisons.';
+ document.querySelector('main').innerHTML=chart(d,false)+chart(d,true);
+}
+for(const [id,[label]] of Object.entries(samples)){
+ const b=document.createElement('button');b.textContent=label;b.value=id;b.onclick=()=>draw(id);nav.append(b);
+}
+draw('strict');
+</script></html>

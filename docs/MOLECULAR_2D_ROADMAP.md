@@ -4,6 +4,27 @@
 
 ## Story Emerging from the Data
 
+The structural map carried hydration information on previously unscored
+molecules. Similarity alone does not say which measurement is higher.
+The language rule combined many wordings into a single direction and
+struggled to order similar cases. Test a prediction based on nearby known
+molecules against the same rule and simple chemistry controls.
+
+## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [I5P direct hydration](../experiments/molecular_2d_hydration_external/README.md)** ·
+On 68 eligible strict structures, within-source and within-band alignment
+was 0.1192 (tail 0.008), with fixed edges at 0.1202. No single group or pair
+of omissions erased the sign. ZeroNN ranked 54.17% (tail 0.215) versus
+56.91% for rank alone. Both endpoints passed on the overlapping broader
+panel of 231, with no demonstrated advantage over rank. The queries supplied
+structure alone. The comparison no longer conditions on melting point.
+[Compare the panels](../results/molecular_2d_hydration_external/comparison.html).
+**PROVEN (Lean 4)** · [Fixed word contrasts](../experiments/molecular_2d_hydration_external/lean/README.md)
+reduce to one direction in the processed chart.
+**HYPOTHESIS** · Test local reference-based predictions against a single
+global direction with the same reference labels and held-out chemical families.
+
 **PRELIMINARY / EXPLORATORY · [I5O continuous properties](../experiments/molecular_2d_hydration_continuous/README.md)** ·
 Within the same two property bands, 2D geometry tracked hydration chiefly
 in one group of 12. Standalone ZeroNN tracked printed melting points.
@@ -11,7 +32,7 @@ Neither property linked structure, measurement and language across all
 three comparisons. Removing property words and units left 71.2% correct
 temperature choices versus 71.5% with full sentences in a post hoc check.
 This reanalysis used 47 direct molecules. A separate 12 previously unscored
-candidates gave no complete result. A larger fresh direct test remains open.
+candidates gave no complete result. I5P tests direct hydration alone.
 [Inspect the comparisons](../results/molecular_2d_hydration_continuous/comparison.html).
 **PROVEN (Lean 4)** · [Linear interpolation](../experiments/molecular_2d_hydration_continuous/lean/README.md)
 would guarantee proportional squared gaps for arbitrary distinct endpoints.

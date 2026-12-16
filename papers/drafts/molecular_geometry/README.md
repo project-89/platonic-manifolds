@@ -40,6 +40,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5O](../../../experiments/molecular_2d_hydration_continuous/README.md) compared distances within matched property bands without a fitted map or LLM. Of 47 reused direct molecules, one group of 12 accounted for nearly all the structure–hydration alignment. ZeroNN identified the nearer printed temperature 71.5% of the time. Keeping only the numbers gave 71.2% in a post hoc check. Neither property showed all three links between molecular structure, measurement and description. Keep these explicit-value comparisons separate from molecular queries that supply no donor text.
 
+**PRELIMINARY / EXPLORATORY** · [I5P](../../../experiments/molecular_2d_hydration_external/README.md) found structure–hydration agreement among previously unscored molecules. It predicted relative hydration weakly through a fixed verbal contrast. The strict panel gave CKA 0.1192 (tail 0.008) and ordering accuracy 54.17% versus 56.91% for rank alone. Fixed molecular edges gave similar alignment. The broader sample passed both association screens without demonstrating a ZeroNN advantage. The study uses reference supervision and no LLM. It supplies no new evidence for causal steering or unique cross-domain geometry.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
