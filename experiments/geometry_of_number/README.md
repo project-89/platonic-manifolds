@@ -8,11 +8,11 @@ We asked whether a map built from relationships alone can tell us what numbers m
 
 **Recognizing an amount and knowing its size came apart.** The language map often preferred a number that sounded similar over one that was closer. Initially the reader even confused phrases made from the same words in different orders. Giving every word a separate place fixed these collisions. It did little to help the reader judge distance. Its connections also grew more aligned without uncovering a reliable preference for shared factors.
 
-The next test will deliberately change what the observer knows about ordinary order. If the recovered scale follows those clues, we can identify the source of the geometry. That question must be answered before interpreting a similarity between different systems as a shared physical law.
+**Clues about order changed the recovered scale.** We could even guide the reader toward an unfamiliar ordering while leaving every multiplication fact intact. The choice of which products to show also gave away information about size. We now want to test whether changing connections can help combine clues when the clues arrive during settling.
 
 ## Technical Details & Receipts
 
-[Research charter and next experiment](../../docs/GEOMETRY_OF_NUMBER.md) · [Explore results](../../results/geometry_of_number/comparison.html) · [Formal results](lean/README.md) · [Arithmetic review](anonymous/REVIEW.md) · [Language and proof reviews](REVIEW.md) · [Replay](REPLAY.md) · [Checksums](../../results/geometry_of_number/receipts.sha256)
+[Order experiment](order_clues/README.md) · [Research charter and next experiment](../../docs/GEOMETRY_OF_NUMBER.md) · [Explore results](../../results/geometry_of_number/comparison.html) · [Formal results](lean/README.md) · [Arithmetic review](anonymous/REVIEW.md) · [Language and proof reviews](REVIEW.md) · [Replay](REPLAY.md) · [Checksums](../../results/geometry_of_number/receipts.sha256)
 
 ### What the relationships determine
 

@@ -8,7 +8,7 @@ Multiplication lets us recognize primes by their role. Yet we can trade the name
 
 This matters for our work on language and physics. We hid the names of numbers and supplied a rule for combining their coordinates. Enough multiplication facts then forced the missing answers. In a separate test the language map distinguished many written amounts, yet often preferred a more distant amount with a familiar spelling. Preserving word order fixed mistaken identities while leaving errors in numerical distance.
 
-**Our next question is which relationships give a space its distances.** We will add information about order in controlled amounts and test whether changing the couplings helps the system recover relationships we withheld. A map can be useful long before we know what determines its geometry.
+**The scale followed the clues.** We changed which quantities counted as larger without changing the multiplication facts. A reader could follow the new ordering even on comparisons it had never seen. Leaving large products out of the table also gave away much of the order. Moving connections did not improve on reading the original relationships directly. Our next test will give the observer clues while those connections are changing.
 
 ## Technical Details & Receipts
 
@@ -39,15 +39,21 @@ This matters for our work on language and physics. We hid the names of numbers a
 | R-C · [Place value](../experiments/geometry_of_number/POSITION.md) | PRELIMINARY / EXPLORATORY | Post hoc bounds on confusion from discarding word order. Length matching leaves a narrower sensitivity check. |
 | R-D · [Position intervention](../experiments/geometry_of_number/ORDER.md) | PRELIMINARY / EXPLORATORY | Post hoc PASS for separability. HONEST NULL for magnitude repair. |
 
-### Next experiment · What breaks the symmetry?
+### What broke the symmetry?
 
-**HYPOTHESIS · R-E** · Separate the information available in a relation from the capability of an adaptive system to use it. This is a design for the next lock. No R-E observations have been made.
+**PRELIMINARY / EXPLORATORY · R-E** · [Study and results](../experiments/geometry_of_number/order_clues/README.md) · [Protocol](../experiments/geometry_of_number/order_clues/PROTOCOL.md) · [Interactive comparison](../results/geometry_of_number/order_clues/comparison.html) · [Replay](../experiments/geometry_of_number/order_clues/REPLAY.md).
 
-1. **Blind the labels.** Generate fresh, axis-symmetric exponent boxes at several widths and depths. Randomize names before observation. Keep reference products, probes and hidden axes in separate files. Supply only triple roles and IDs to the test arm. The earlier additive solver remains the information control. Give no additive constraint to the candidate discovery arm.
-2. **Change one source of information.** Compare no order, sparse true comparisons, equally many consistent comparisons after a hidden permutation of prime weights, and a magnitude cutoff. Score predictions in the matching world and in the original world. If pure multiplication favors the ordinary prime names under full exchange symmetry, audit leakage from sampling, ID ordering, initialization and boundary effects first. A preference that follows the swapped weights locates the source of scale.
-3. **Measure adaptation.** Start with the existing coupled-oscillator law and document how ordered triple roles drive the state. Track per-bond motion, free capital, external work and settling error. Fork identical states before a probe. Compare adaptive, frozen, mean-matched, reassigned and restored couplings with direct algebraic and frequency baselines. Report every seed, failure and abstention. Require a paired improvement on held-out products or inequalities after domain and degree controls. Retire an adaptive advantage claim if that test fails.
-4. **Identify the surviving geometry.** Test product completion, ranking and pairwise distances separately. Compare orthogonal, similarity and unrestricted invertible maps on the same disjoint anchor and test identities. If a shear helps where a rotation fails, report the weaker correspondence. A logarithm recovered under exact order and additive constraints checks the instrument. A prediction made with one law withheld would be new evidence.
-5. **Stress the limit.** Track prime separation as support grows at fixed dimension and as dimension grows at fixed support. Compare average distortion and worst-case distortion separately. The infinite-set theorem assumes a uniform bound. It gives no finite rate or dimension threshold.
+At 256 clues, 96.36% of unseen reversal comparisons were forced conditional on positive product-additive scores. One representative scored 99.29%, with 2.49% relative error on all normalized log distances. The living reader scored 76.14% versus 76.74% frozen, 81.07% direct and 50.00% degree. **FALSIFIED / RETIRED** · The specified benefit from moving bonds failed. In a separate diagnostic, selecting the smaller half of the products exposed order at 84.41% accuracy by counts alone. Product-preserving shears also showed why a global rotation test needs held-out distances.
+
+**PROVEN (Lean 4)** · [Paired scoring and scale nonuniqueness](../experiments/geometry_of_number/order_clues/lean/README.md). [Cutoff bias under a single exchange](../experiments/geometry_of_number/order_clues/sampling/README.md) and [a counterexample to arbitrary permutations](../experiments/geometry_of_number/order_clues/sampling/general/README.md). The count theorem needs the complete symmetric domain. Missing facts can defeat the ordering guarantee.
+
+### Next experiment · Can the changing bonds combine clues?
+
+**HYPOTHESIS · R-F** · Proposed design only. In R-E plasticity saw products and the reader saw comparisons later. Post hoc, 36.33% of transfer reversals at 256 clues required multiple clues under the additive rule. Test for a benefit precisely where clues must be combined.
+
+1. Use fresh symmetric tables, ordinary and exchanged weights, equal product masks, reserved comparison IDs and no magnitude selection. Require the target to be forced in both worlds and impossible to settle with any single clue in either. Compute eligibility with a sealed evaluation key after predictions. Retain all reversals and the single-clue stratum as controls. Set minimum viable counts before launch.
+2. Drive the observer with the same ordered comparisons during settling in paired moving and frozen arms. Keep its product rows, support, initial state, number of updates and external input identical. Account for external work separately from capital. Include reassigned bonds, restored bonds, a direct role reader, the late reader and the static information control.
+3. Predeclare accuracy on joint implications and paired differences from every matched control. Check clue-order sensitivity and matched permutations. Require the advantage to persist across box shapes. Retire this mechanism if fixed connections or direct relationships perform as well. Do not credit a capital increase alone.
 
 **HYPOTHESIS · Cross-program gate** · Only after the within-arithmetic controls succeed should we compare independently obtained geometry with language, molecules or EEG. Keep event order, units, sampling, supervised alignment and held-out identities explicit. If simple magnitude, vocabulary, degree or label permutations tie, retain that null. The [molecular temperature observation](../experiments/molecular_2d_hydration_continuous/README.md) motivated this track and supplies no independent confirmation.
 
