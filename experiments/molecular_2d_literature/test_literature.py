@@ -46,3 +46,42 @@ def test_journal_filter():
     assert not acquire.CHEM.search("Biochemistry.")
     assert acquire.ADJACENT.search("Biochemistry.")
     assert not acquire.CHEM.search("PLoS One.")
+
+
+def test_contrasts_average_draws_before_bootstrap():
+    from experiments.molecular_2d_literature.analyze import compare
+    # Draw A is always a hit, draw B always misses. Control ties across cutoff.
+    x = np.zeros((2,2,256,5))
+    x[...,1] = 1
+    x[1,...,0] = 10
+    y = x[:1].copy()
+    y[...,0],y[...,1] = 9,2
+    result = compare(x,y)
+    assert result["interval"]==[0.,0.] and result["same"]==512
+    assert result["by_draw_panel"]==[[.5,.5],[-.5,-.5]]
+    assert not result["both_draws"]
+
+
+def test_positive_average_cannot_rescue_one_panel():
+    from experiments.molecular_2d_literature.analyze import compare
+    x = np.zeros((2,2,256,5))
+    x[...,1] = 1
+    y = x.copy()
+    y[...,0] = 10
+    x[0,0,...,0] = 10
+    result = compare(x,y)
+    assert result["gain"]==.75 and result["interval"]==[.75,.75]
+    assert result["both_draws"] and not result["all_cells"]
+
+
+def test_other_panel_cannot_affect_rotation():
+    from experiments.molecular_2d_domain.score import physical_chart, project
+    rng = np.random.default_rng(190)
+    x = physical_chart(rng.normal(size=(72,16)),rng.normal(size=(24,16)),rng.normal(size=(24,16)),8)
+    t = rng.normal(size=(72,18))
+    y = rng.normal(size=(24,18))
+    preds,targets = project(x,t,y,8)
+    y[12:] *= -20
+    other,changed = project(x,t,y,8)
+    np.testing.assert_array_equal(other,preds)
+    np.testing.assert_array_equal(changed[:12],targets[:12])
