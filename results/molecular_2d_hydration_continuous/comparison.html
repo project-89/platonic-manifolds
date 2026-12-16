@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I5O · Continuous properties inside matched groups</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#202838);font:14px/1.42 var(--font-sans,system-ui);
+font-variant-numeric:tabular-nums}
+small,p,.meta{font-size:12px;color:var(--muted-foreground,#607080)}
+p{margin:9px 0}nav,header,section,.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header,.line{justify-content:space-between}header{margin:10px 0 6px}
+button{padding:5px 9px;background:transparent;color:inherit;border:1px solid var(--border,#cad1d8);
+font:inherit;font-size:12px;cursor:pointer;border-radius:var(--radius,7px)}
+button[aria-pressed=true]{background:var(--secondary,#ecf2f7);font-weight:650;border-color:currentColor}
+label{font-size:12px}input{vertical-align:middle;accent-color:var(--chart-1,#1574b1)}
+section{align-items:stretch;gap:12px}article{min-width:0;flex:1 1 290px;border:1px solid var(--border,#d4dce4);
+border-radius:var(--radius,9px);padding:16px}
+h2{font-size:16px;line-height:1.3;margin:0 0 12px}h3{font-size:13px;margin:0}
+.line{font-size:12px;margin-top:10px;gap:2px}.meta{font-size:11px}
+.track{position:relative;border-radius:3px;background:var(--secondary,#ecf2f7);height:11px;margin-top:4px}
+.track::after{content:"";position:absolute;left:var(--zero);width:1px;background:currentColor;
+top:-2px;bottom:-2px;opacity:.55}
+.fill{position:absolute;top:0;height:100%;border-radius:2px;background:var(--chart-1,#1574b1)}
+.alt{background:var(--chart-3,#8598ad)}.control{background:var(--chart-2,#188778)}
+hr{margin:17px 0 13px;border:0;border-top:1px solid var(--border,#d4dce4)}
+.choice{display:grid;grid-template-columns:110px 1fr 47px;align-items:center;gap:6px;font-size:12px;margin-top:9px}
+.choice .track{margin:0}.score{text-align:right}strong{font-weight:650}
+</style>
+<small>I5O &nbsp; · &nbsp; PRELIMINARY / EXPLORATORY &nbsp; · &nbsp; No fitted map or LLM</small>
+<header><nav aria-label="Measurement source"></nav>
+<label><input type="checkbox" id="adj"> Adjust for size, rank and tokens</label></header>
+<p id="cohort"></p>
+<section aria-live="polite"></section>
+<p id="method"></p>
+<p>Each choice compares two neighbors of one molecule. The tick marks 50% credit for tied bands.
+Sentences include the value. The post hoc control keeps just the number. Both use ZeroNN and average
+digits and words in two units.</p>
+<script>
+const data={"direct":{"eligible":47,"total":50,"sizes":[5,7,12,7,5,6,5],"mp":{"raw":[{"actual":0.12134378897807367,"swapped":0.003677176845843776,"gain":0.1176666121322299,"tail":0.119,"passed":false},{"actual":0.3270718943631781,"swapped":-0.004525894035010095,"gain":0.33159778839818815,"tail":0.001,"passed":true},{"actual":0.05082840235974798,"swapped":0.0006171197542628601,"gain":0.05021128260548512,"tail":0.209,"passed":false}],"adjusted":[{"actual":-0.014305481296406825,"swapped":-0.0005734708957542126,"gain":-0.013732010400652611,"tail":0.734,"passed":false},{"actual":0.012208071297877795,"swapped":0.00018198536964269656,"gain":0.012026085928235099,"tail":0.229,"passed":false},{"actual":0.07832002860804879,"swapped":-0.00027859315290863404,"gain":0.07859862176095743,"tail":0.04,"passed":true}],"choices":[0.4691709393837053,0.5700827934870488,0.5231558236877385,0.7119930306100519,0.7152346668304116]},"dg":{"raw":[{"actual":0.2721086511392154,"swapped":0.001202888999987866,"gain":0.2709057621392275,"tail":0.024,"passed":true},{"actual":0.07445385363832353,"swapped":0.00043000353672696814,"gain":0.07402385010159657,"tail":0.103,"passed":false},{"actual":-0.008694057329736882,"swapped":0.002832322628882427,"gain":-0.011526379958619309,"tail":0.55,"passed":false}],"adjusted":[{"actual":-0.005572239335859566,"swapped":0.000513526584078697,"gain":-0.0060857659199382635,"tail":0.606,"passed":false},{"actual":-0.017015521690261628,"swapped":0.00027322894116669187,"gain":-0.01728875063142832,"tail":0.869,"passed":false},{"actual":-0.020634248006299805,"swapped":0.0018761437385438752,"gain":-0.02251039174484368,"tail":0.661,"passed":false}],"choices":[0.5548678272082527,0.5570599613152805,0.519987105093488,0.5381044487427465,0.5400225660863959]}},"unused":{"eligible":12,"total":18,"sizes":[8,4],"mp":{"raw":[{"actual":0.1375697091380053,"swapped":-2.4801836852976583e-05,"gain":0.13759451097485828,"tail":0.23,"passed":false},{"actual":0.4172808747088974,"swapped":0.00733045757811478,"gain":0.4099504171307826,"tail":0.004,"passed":true},{"actual":0.23523255181501945,"swapped":0.008385837571833626,"gain":0.22684671424318584,"tail":0.077,"passed":false}],"adjusted":[{"actual":0.04033412114239563,"swapped":-0.001748414743794625,"gain":0.04208253588619026,"tail":0.077,"passed":false},{"actual":-0.0007556033136981105,"swapped":0.0006311751255990914,"gain":-0.0013867784392972019,"tail":0.551,"passed":false},{"actual":0.15280510337133238,"swapped":0.005795527333218516,"gain":0.14700957603811388,"tail":0.116,"passed":false}],"choices":[0.5317460317460317,0.6428571428571429,0.4861111111111111,0.7123015873015873,0.6746031746031745]},"dg":{"raw":[{"actual":0.015936883877339297,"swapped":-0.02312968817037638,"gain":0.03906657204771567,"tail":0.34,"passed":false},{"actual":0.37258211222306037,"swapped":-0.004241801123400959,"gain":0.3768239133464613,"tail":0.035,"passed":true},{"actual":-0.02355018198545861,"swapped":-0.015824238195739655,"gain":-0.007725943789718956,"tail":0.459,"passed":false}],"adjusted":[{"actual":0.04124237945919468,"swapped":0.0015026726725153536,"gain":0.039739706786679325,"tail":0.251,"passed":false},{"actual":-0.03922956771981446,"swapped":-0.0005591449652075953,"gain":-0.038670422754606866,"tail":0.834,"passed":false},{"actual":0.032169238043662535,"swapped":-0.012126677725083395,"gain":0.04429591576874593,"tail":0.308,"passed":false}],"choices":[0.4365079365079365,0.49206349206349204,0.5882936507936508,0.6388888888888888,0.6299603174603174]}},"indirect":{"eligible":160,"total":160,"sizes":[5,22,49,9,11,20,18,12,14],"mp":{"raw":[{"actual":0.03787110203183705,"swapped":0.00021623476841587915,"gain":0.03765486726342117,"tail":0.055,"passed":false},{"actual":0.33403906079645024,"swapped":0.000995580232510545,"gain":0.3330434805639397,"tail":0.001,"passed":true},{"actual":0.032574926602689666,"swapped":-0.00037736771852772726,"gain":0.03295229432121739,"tail":0.034,"passed":true}],"adjusted":[{"actual":0.007118320350257722,"swapped":0.000394361067209814,"gain":0.006723959283047908,"tail":0.139,"passed":false},{"actual":-0.009173115525718284,"swapped":0.00020448175698593613,"gain":-0.00937759728270422,"tail":0.975,"passed":false},{"actual":0.0045582163731269255,"swapped":-0.0001227324066329026,"gain":0.004680948779759828,"tail":0.344,"passed":false}],"choices":[0.513987145988412,0.5215731021374281,0.5454677136127273,0.6825130590791584,0.6859815905265805]},"dg":{"raw":[{"actual":0.04458797179481051,"swapped":-0.00014754576106120495,"gain":0.04473551755587172,"tail":0.031,"passed":true},{"actual":0.05855622732457842,"swapped":-0.0003015825322077604,"gain":0.05885780985678618,"tail":0.003,"passed":true},{"actual":0.021084480490482605,"swapped":2.524467929528264e-05,"gain":0.02105923581118732,"tail":0.091,"passed":false}],"adjusted":[{"actual":0.010383243151711774,"swapped":0.0004462511369140333,"gain":0.00993699201479774,"tail":0.093,"passed":false},{"actual":-0.008060095798062513,"swapped":7.087593154523284e-05,"gain":-0.008130971729607746,"tail":0.971,"passed":false},{"actual":0.011571015197824271,"swapped":3.877675885599391e-05,"gain":0.011532238438968277,"tail":0.18,"passed":false}],"choices":[0.5224124279167004,0.5196318629123452,0.5404301698988949,0.5478375536124688,0.5492687254777218]}}},nav=document.querySelector('nav'),adj=document.querySelector('#adj');
+let panel='direct';
+for(const [id,label] of Object.entries({direct:'Direct',unused:'Additional direct',indirect:'Indirect'})){
+ const b=document.createElement('button'); b.textContent=label;b.value=id;
+ b.onclick=()=>{panel=id;show()}; nav.append(b);
+}
+function track(x,min,max,origin,cls=''){
+ const pos=v=>100*(v-min)/(max-min),start=pos(min<0?Math.min(x,0):0);
+ const width=100*Math.abs(x)/(max-min);
+ return '<div class="track" style="--zero:'+pos(origin)+'%"><div class="fill '+cls+
+ '" style="left:'+start+'%;width:'+width+'%"></div></div>';
+}
+function chart(title,v){
+ const metrics=adj.checked?v.adjusted:v.raw;
+ const labels=['2D ↔ value','ZeroNN ↔ value','2D ↔ ZeroNN'];
+ const names=['2D structure','Molecular mass','Token counts','Number alone','Full sentence'];
+ let html='<article><h2>'+title+'</h2><h3>Geometry agreement</h3><div class="meta">'+
+ (adj.checked?'Residual score':'Centered kernel alignment')+' · −0.1 to 0.5</div>';
+ metrics.forEach((m,i)=>{
+  html+='<div class="line"><span>'+labels[i]+'</span><span><strong>'+m.actual.toFixed(3)+
+  '</strong> &nbsp; tail '+m.tail.toFixed(3)+'</span></div>'+track(m.actual,-.1,.5,0);
+ });
+ html+='<hr><h3>Which value is closer?</h3><div class="meta">Unadjusted neighbor choices · 0 to 100%</div>';
+ v.choices.forEach((x,i)=>{
+  html+='<div class="choice"><span>'+names[i]+'</span>'+track(x,0,1,.5,i===4?'':i===3?'control':'alt')+
+  '<span class="score">'+(100*x).toFixed(1)+'%</span></div>';
+ });
+ return html+'</article>';
+}
+function show(){
+ for(const b of nav.children)b.setAttribute('aria-pressed',b.value===panel);
+ const d=data[panel];
+ document.querySelector('#cohort').textContent=d.eligible+' of '+d.total+' molecules in '+d.sizes.length+
+ ' groups matched on both property bands. '+({direct:'Primary reanalysis.',unused:'Screened earlier and previously unscored.',indirect:'Hydration estimated from solubility and vapor pressure.'})[panel];
+ document.querySelector('section').innerHTML=chart('Melting point',d.mp)+chart('Hydration free energy',d.dg);
+ document.querySelector('#method').textContent=(adj.checked?
+ 'The residual scores remove size from structure, rank from values and token overlap from language. The scale is unchanged. ':
+ 'Positive scores indicate similar patterns of distances. The tick marks zero. ')+
+ 'Tails compare each score with 999 within-group shuffles. The primary test required all six direct comparisons to pass.';
+}
+adj.onchange=show;show();
+</script></html>

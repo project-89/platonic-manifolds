@@ -38,6 +38,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5N](../../../experiments/molecular_2d_hydration_split/README.md) reused I5M to compare a shared alignment with separate property maps. The reference fits improved. Direct hydration rose from 8/18 to 11/18 and melting stayed 7/16. Neither paired gain passed the locked screen. Do not count these tests as new molecules or infer that the properties interfere in a shared language space.
 
+**PRELIMINARY / EXPLORATORY** · [I5O](../../../experiments/molecular_2d_hydration_continuous/README.md) compared distances within matched property bands without a fitted map or LLM. Of 47 reused direct molecules, one group of 12 accounted for nearly all the structure–hydration alignment. ZeroNN identified the nearer printed temperature 71.5% of the time. Keeping only the numbers gave 71.2% in a post hoc check. Neither property showed all three links between molecular structure, measurement and description. Keep these explicit-value comparisons separate from molecular queries that supply no donor text.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

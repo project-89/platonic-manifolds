@@ -4,6 +4,20 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5O continuous properties](../experiments/molecular_2d_hydration_continuous/README.md)** ·
+Within the same two property bands, 2D geometry tracked hydration chiefly
+in one group of 12. Standalone ZeroNN tracked printed melting points.
+Neither property linked structure, measurement and language across all
+three comparisons. Removing property words and units left 71.2% correct
+temperature choices versus 71.5% with full sentences in a post hoc check.
+This reanalysis used 47 direct molecules. A separate 12 previously unscored
+candidates gave no complete result. A larger fresh direct test remains open.
+[Inspect the comparisons](../results/molecular_2d_hydration_continuous/comparison.html).
+**PROVEN (Lean 4)** · [Linear interpolation](../experiments/molecular_2d_hydration_continuous/lean/README.md)
+would guarantee proportional squared gaps for arbitrary distinct endpoints.
+**HYPOTHESIS** · Hold physical gaps constant and vary digit boundaries,
+offsets and notation on unseen ranges to isolate how ZeroNN represents numbers.
+
 **PRELIMINARY / EXPLORATORY · [I5N shared and separate rotations](../experiments/molecular_2d_hydration_split/README.md)** ·
 On the same I5M direct pairs, separating the maps left melting at 7/16
 and moved hydration from 8/18 to 11/18. The paired swap tails were 0.640
@@ -13,8 +27,8 @@ The stricter hydration match repeated three of the same corrections.
 [Compare decisions](../results/molecular_2d_hydration_split/comparison.html).
 **PROVEN (Lean 4)** · [Separate optima](../experiments/molecular_2d_hydration_split/lean/README.md)
 can fit better while predicting worse.
-**HYPOTHESIS** · Compare continuous property differences with three-level
-descriptions and numerical controls on previously unused direct data.
+**HYPOTHESIS** · Finer differences could be hidden by three-level wording.
+I5O tests this within bands, with limited additional direct data.
 
 **PRELIMINARY / EXPLORATORY · [I5M balanced mass and calibrated wording](../experiments/molecular_2d_hydration_balance/README.md)** ·
 Of 233 distinct test molecules across three sources, 50 belonged to the

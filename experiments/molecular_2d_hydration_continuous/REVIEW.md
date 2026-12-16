@@ -15,3 +15,13 @@
 > One nonblocking R1 correction to my note. In measure.py evaluate(), link 1 live uses xdraw @ Y, while fixed, descriptors, mass use yd @ control. Those three controls therefore use inverse reassignments relative to live, despite the protocol specifying same-side draws. Marginal null laws are identical and report.py never takes a paired difference there, so no gate is affected. For literal protocol consistency use reordered(control, groups, orders) @ Y for those three controls, or specify the orientation in the protocol. The tested language contrasts already are synchronized.
 
 **PRELIMINARY / EXPLORATORY** · This addendum arrived during the first run. Before inspecting any scores, we synchronized those three controls with the molecular permutation and added a draw-by-draw test using identical adaptive and fixed inputs. The protocol and every decision rule stayed fixed. The original run at f844066 remains archived separately.
+
+## Post-run checks
+
+**PRELIMINARY / EXPLORATORY** · The original and corrected runs each replayed byte for byte at their respective locks. Every primary draw and all language and adjusted draws agreed across the correction. Only the three numeric controls needed different shuffle draws. All seven observed numeric scores agreed within 1e−13. The final primary scores and report also replayed from a later clean checkout, allowing for the new commit field and dependent digests.
+
+Independent numerical reconstruction of the locked analysis, verbatim —
+
+> Story Emerging from the Data · PRELIMINARY / EXPLORATORY. Independent numerical reconstruction found no material defect. From I5M rows/features, I5O token counts, dictionaries and archived molecule permutations, I formed squared distances and removed additive endpoint effects by QR projection. All 954,000 within-cell score entries across the six panel/property pairs match within 1.11e−11 (numeric ≤1.85e−13, raw language ≤1.73e−13). All 186 tails and decisions checked agree exactly, including the paired dictionary contrasts. All 24 live/mass/atlas/count neighbor means agree within 1e−12. The two partial positives stay on different properties and neither direct chain passes. I checked row identity, bands, values, disjointness and permutation validity but did not regenerate original measurements, tokenization, dictionaries or random draws. No production scoring code used.
+
+**PRELIMINARY / EXPLORATORY** · The bare-number sensitivity was added after readout and lies outside that independent check. Two clean builds matched byte for byte. Stripping the fixed prefixes and unit suffixes directly from the 1,824 archived sentences, retokenizing those spans and counting their weighted tokens reproduced the control inputs within 3.34e−16.

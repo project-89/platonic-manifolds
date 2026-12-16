@@ -65,6 +65,15 @@ class Continuous(unittest.TestCase):
         self.assertAlmostEqual(report["choices"]["atlas"],1.)
         self.assertAlmostEqual(report["links"]["language_value"]["adjusted"]["actual"],0.)
 
+    def test_number_control(self):
+        from .bare import numbers
+        row = {"dg":{"texts":phrases("dg",-1.25),"value":-1.25}}
+        self.assertEqual(numbers(row,"dg"),["-1.25","-5.23000",
+            "minus one point two five","minus five point two three zero zero zero"])
+        row["dg"]["texts"][1] = "The free energy of hydration is 5.23000 kilojoules per mole."
+        with self.assertRaises(ValueError):
+            numbers(row,"dg")
+
     def test_panel(self):
         rows,_ = m.inputs()
         self.assertEqual(len(set(r["ik14"] for r in rows)),228)
