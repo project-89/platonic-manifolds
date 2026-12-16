@@ -145,7 +145,9 @@ Then we asked what would happen if the numbers themselves were oscillators. Coul
 
 **PRELIMINARY / EXPLORATORY** · [History in arithmetic](../../experiments/geometry_of_number/trace/README.md) supplied the same disturbances in different orders. A single site probed at wait 8 let us read a scripted binary distinction in 64/64 pairs. The timing matters. Wait 96 gave ties on every pair. The direct event rule also solves the task. The earlier anonymous multiplication study and this temporary trace answer different questions.
 
-**PRELIMINARY / EXPLORATORY** · [Matched mathematical worlds](../../experiments/geometry_of_number/universes/README.md) put that trace to a new use. The clocks answered a composition question whose inputs arrived at different times. A revealing set of mistakes answered the inverse question instead. We need examples where the forward and reverse answers differ to establish what the response is telling us.
+**PRELIMINARY / EXPLORATORY** · [Matched mathematical worlds](../../experiments/geometry_of_number/universes/README.md) put that trace to a new use. The clocks answered a composition question whose inputs arrived at different times. A revealing set of mistakes answered the inverse question instead. We then constructed examples where the two answers disagree.
+
+**PRELIMINARY / EXPLORATORY** · [Three ways of reading a trace](../../experiments/geometry_of_number/inversion/README.md) predicted the errors and ties in advance. The memory test found interference from the first writer. In a separate rotation study, mirror histories left an imbalance visible to perpendicular pulses after an exact reset. The [response chapter](RESPONSE.md) explains why averaging connections with their reverses silences it.
 
 **HYPOTHESIS** · If two minds fall quiet, can the same word reveal which history each has lived? Transfer to language remains untested here.
 

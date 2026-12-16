@@ -165,3 +165,42 @@ for (const [mode, panelKey, reader] of [
     }
 }
 console.log('PASS all matched-table charts against both parallel reports');
+
+const responsePath = '../../../results/geometry_of_number/response/';
+const demo = figure(responsePath + 'comparison');
+const ui = demo.elements;
+const readPanel = name => JSON.parse(readFileSync(
+    new URL(responsePath+name+'/report.json',import.meta.url),'utf8'));
+const history = readPanel("capacity");
+for (const [load, {live}] of Object.entries(history.loads)) {
+    assert(ui.loads.innerHTML.includes('<b>'+live.correct+'/'+live.questions+'</b>'));
+    assert(ui.loads.innerHTML.includes('title="'+live.ordered+' of '+live.questions+' correct in order"'));
+}
+for (const [gap, panel] of Object.entries(readPanel('dimensions').gaps)) {
+    ui.gap.value = gap;
+    for (const [arm, metric] of Object.entries(panel.metrics)) {
+        ui.arm.value = arm;
+        ui.arm.onchange();
+        assert(ui.verdict.textContent.includes(metric.correct+' / 12 trials. '+metric.ties+' abstentions.'));
+        assert(!ui.turn.innerHTML.includes('NaN'));
+        const pair = Array.from(demo.run('d.gaps[el("gap").value][el("arm").value].values'));
+        if (arm==='live') {
+            assert(pair[0]>0 && pair[1]<0 && Math.abs(pair[0]+pair[1])<1e-12);
+            assert(Math.abs(pair[0]-metric.min_margin)<1e-12);
+        }
+        if (arm==='symmetric_k') assert(pair.every(x=>Math.abs(x)<1e-12));
+    }
+}
+const inverse = readPanel('inversion').panels;
+for (const mode of ['reset','forecast','edited','natural']) {
+    ui.rule.value = mode;
+    ui.rule.onchange();
+    const counts = Array.from(ui.outcomes.innerHTML.matchAll(/<b>([\d ·]+)<\/b>/g), m => m[1]);
+    assert.deepEqual(counts, ['mixed','circle','left','right'].map(key => {
+        const {observed,forecast} = inverse[key];
+        const a = observed[mode];
+        return (a ? [a.products,a.selected_inverse_only,a.ties] :
+                    [forecast.both+forecast.forward,forecast.inverse,forecast.tie]).join(' · ');
+    }));
+}
+console.log('PASS orientation, memory and inversion figures against the three independent reports');

@@ -6,7 +6,7 @@ We want to build a world in which every symbol starts without a name or a place.
 
 The last comparison test showed that the clues carried useful information. Giving them to the reader after the connections had settled left the original, direct reading ahead. Letting the clues arrive during settling remains a fair next test. Alongside it we can use the clock problem to ask a more basic question. If the rules are equally happy with a crowd and a single point, what makes a meaningful distinction survive?
 
-In the first clock experiment, touching the hands revealed relationships invisible at rest. Fixed connections given the same total pull made the same choices. Helping a weak connection then changed whether some starts settled. In a separate experiment, a difference in connections preserved a readable history after the hands fell quiet. That record faded. How many histories can it distinguish when they overlap?
+In the first clock experiment, touching the hands revealed relationships invisible at rest. Fixed connections given the same total pull made the same choices. Helping a weak connection then changed whether some starts settled. In a separate experiment, a difference in connections preserved a readable history after the hands fell quiet. That record faded. When writes overlapped, the earliest writer sometimes displaced an answer. In a separate test, a directional imbalance survived a reset. A pair of perpendicular touches revealed it. Now we can ask whether the signal can survive a second history and ordinary measurement error.
 
 ## Technical Details & Receipts
 
@@ -121,7 +121,17 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **PRELIMINARY / EXPLORATORY.** In the two new 16-symbol cases simultaneous scores tied the fixed controls at 105/105. A delayed read after a living write gave 202/210 and 210/210. All 8 errors selected the missing input for the reversed question. These tests address access to a complete table. [Locked scope](../../experiments/geometry_of_number/universes/PROTOCOL.md) · [Replay](../../experiments/geometry_of_number/universes/REPLAY.md).
 
-**HYPOTHESIS · Before scaling.** Test the inverse-question explanation on unseen tables. Lock predictions for errors when a⋆c=b and b⋆c=a disagree, with c=a⋆b. Separate a failure of the minimum-response decoder from missing information by comparing readers of the same response. Keep role counts, local balance, pulse strength and time fixed. R-U3 capacity and dimensionality require independent changes in the number of simultaneous records and the representation dimension. Increasing table size alone changes both observations and available connections.
+### R-U3 through R-U5 · Which measurement reveals the history?
+
+**PRELIMINARY / EXPLORATORY.** [Results](../../experiments/geometry_of_number/inversion/README.md) · [Replay](../../experiments/geometry_of_number/inversion/REPLAY.md). The inverse forecast passed across 1,770 questions, including ties. The reader lost exact chronology at load 3 and missed complete sets starting at load 4. The earliest writer appeared in every wrong set. Adding the separate responses reproduced every selection. A perpendicular quaternion probe recovered a mirror sign on one triangle despite agreement in all linear readings. The broad question of higher-dimensional capacity remains open.
+
+**PROVEN (Lean 4).** [Weighted readings and orientation](LEAN.md) give the linear sensitivity, a conditional inverse-choice rule, and the mixed observation of directional imbalance. The quaternion evolution and creation of that imbalance remain outside the proof.
+
+### R-U6 · Can we still read a turn after another history?
+
+**HYPOTHESIS.** Write independent signs on two closed triangles. Compare disjoint sites, a shared site and a shared ordered relation where the table permits it. On XOR, two different closed triples sharing a pair must share the third site, so use a repeated triangle as the full-overlap control. Cross the two independent signs and reverse the write order. Match each sign's age and work accounting against an isolated write. Measure circulation, first-sign and second-sign recall after an identical reset. Use fixed and pair-averaged controls, an explicit sum of isolated responses and the same register baseline. Vary spacing and independently fixed measurement noise. Failure on disjoint triangles at margins that pass in isolation would refute clean composition for that regime. Matching the sum leaves simple addition sufficient.
+
+**HYPOTHESIS · Separate scalar test.** Vary writer age and isolate the first site's own sensitivity from the product signal. Predict which answer it will displace before a fresh run. Any reader allowed additional probes must disclose the extra information and compare against the same budget. Keep the set of eligible cues fixed across loads when testing a capacity limit.
 
 ### Crossed worlds · Where did the shape enter?
 

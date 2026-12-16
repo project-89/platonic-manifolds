@@ -16,6 +16,10 @@ We have now tried this on tables with the names removed and some answers held ba
 
 We also changed the order of events that the clocks experienced. After their hands came together, the connections still carried a trace. We could read it by tapping a shared hand. Swapping the connections exchanged the answers. Eventually the trace grew too faint to read.
 
+Then we tried mirror images. Imagine pushing a system to the right, then forward, then up. In its mirror the last push goes down. Afterward we set every moving part to the same starting position. The response to an infinitesimal touch anywhere was the same in both systems. Yet a pair of touches in perpendicular directions made their shared partner move opposite ways.
+
+Why? As the earlier movements overlapped, the strength of the connections around a triangle changed more in one direction than in the other. The ordinary reading adds opposite directions together. The paired touch measures their difference. Averaging each connection with its reverse made the distinction disappear.
+
 This gives us a precise question for language. Let different histories change the connections. Clear the recent activity and whisper the same word. If the replies differ, move the learned connections between the listeners and ask again. **Does the reply travel with the connections?** That part remains open.
 
 ## Technical Details & Receipts
@@ -129,6 +133,16 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 **PRELIMINARY / EXPLORATORY.** We [tried both questions](../../experiments/geometry_of_number/universes/README.md) with the products already wired in. Simultaneous retrieval gave 105/105 on each new 16-symbol structure, even with frozen strengths. We then nudged the first input and waited. After a reset, the reader saw only the second input and the signed response. Mean-only strengths gave ties, while the retained strengths yielded 202/210 and 210/210. [See the controls](../../results/geometry_of_number/universes/comparison.html).
 
 **PRELIMINARY / EXPLORATORY · Post hoc.** Every miss in the first new structure picked x such that a⋆x=b when the question asked for a⋆b. For example, 2⋆1=7 there. The reader picked 3, for which 2⋆3=1. In the other new structure the same operation applied twice always undoes itself. Multiplication and this reverse question agree, even though changing brackets can change a product. These are custom operations on anonymous labels.
+
+### When a mirror leaves a trace
+
+**PRELIMINARY / EXPLORATORY.** The [three experiments](../../experiments/geometry_of_number/inversion/README.md) separate two questions. Did a history leave a distinction in the strengths? Does this particular probe reveal it? Try the [interactive comparison](../../results/geometry_of_number/response/comparison.html) and switch between living strengths, averaging opposite directions and swapping histories.
+
+**PROVEN (Lean 4).** On a closed commutative triangle the [paired quaternion observation](../../experiments/geometry_of_number/orientation_proof/README.md) reads the excess strength around the triangle in one direction over the other, scaled by the squared sine of the pulse angle. Reversing the ordered weights negates that signal and fixes the linear incidence measurement. This theorem concerns a snapshot.
+
+**PRELIMINARY / EXPLORATORY.** One XOR triangle experienced a sequence of orthogonal pushes ending with opposite signs. After a reset the joint probe recovered the sign and site on 12/12 primary presentations. These were relabelings. A control averaging each strength with its reverse gave 12 ties. The widest spacing during writing left the normalized signal at 1.42 × 10⁻⁷, close to the threshold of 10⁻⁷. We supplied the orientation frame, the ordered inputs and the product table.
+
+**PRELIMINARY / EXPLORATORY.** In the scalar study we predicted every choice, including 96 inverse answers and 762 ties. Only 912 of 1,770 were products. The [conditional formula](../../experiments/geometry_of_number/inversion/lean/README.md) explains why the two candidates can tie. Repeated writes also interfered. Every wrong set included the first writer itself in place of a missing answer. Adding age-matched isolated traces reproduced the selections. [Protocols, limitations and replay](../../experiments/geometry_of_number/inversion/REPLAY.md).
 
 ### When the same word has a different effect
 

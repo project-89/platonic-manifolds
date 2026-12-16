@@ -19,6 +19,7 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "response/comparison.html": ("mirrors", "History · Inverse choices, memory and direction", 734, 1020),
     DATA / "universes/comparison.html": ("universes", "Product tables · Simultaneous and delayed touches", 576, 716),
     DATA / "trace/comparison.html": ("trace", "Experiment · When can a quiet listener remember?", 635, 785),
     DATA / "living/comparison.html": ("living", "Measurement · Read a missing product", 590, 724),
@@ -64,7 +65,8 @@ def checked_proofs():
             declarations.update(item["dependencies"])
         records.append(receipt)
     # Each later domain corollary imports the prebuilt Riemann Foundation delivery.
-    for prefix in ("trace/lean", "universes/lean", "universes/interaction"):
+    for prefix in ("trace/lean", "universes/lean", "universes/interaction",
+                   "inversion/lean", "orientation_proof"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
         item = json.loads(receipt.read_bytes())
@@ -123,7 +125,8 @@ def chapter(source, references):
         "response": [("Touch just one clock", "impulse"),
                      ("Reading a hidden product", "living"),
                      ("A memory with a deadline", "trace"),
-                     ("When grouping changes the answer", "universes")],
+                     ("When grouping changes the answer", "universes"),
+                     ("When a mirror leaves a trace", "mirrors")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -146,7 +149,10 @@ def figure(label):
 def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
-    sources.update((DATA / "universes/SHA256SUMS", TRACK / "universes/REVIEW.md",
+    sources.update((DATA / "response/SHA256SUMS", TRACK / "inversion/REVIEW.md",
+                    TRACK / "inversion/POST_RUN_REVIEW.md", TRACK / "inversion/PROTOCOL.md",
+                    TRACK / "capacity/PROTOCOL.md", TRACK / "dimensions/PROTOCOL.md",
+                    DATA / "universes/SHA256SUMS", TRACK / "universes/REVIEW.md",
                     TRACK / "universes/TABLES.md", TRACK / "universes/POST_RUN_REVIEW.md",
                     DATA / "trace/SHA256SUMS", TRACK / "trace/REVIEW.md",
                     DATA / "living/SHA256SUMS", TRACK / "living/REVIEW.md", TRACK / "living/FREE.md",

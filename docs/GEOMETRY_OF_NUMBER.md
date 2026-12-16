@@ -69,6 +69,8 @@ At 256 clues, 96.36% of unseen reversal comparisons were forced conditional on p
 
 **PROVEN (Lean 4)** · [Paired products](geometry_of_number/LEAN.md) separate the information lost by BᵀB from the immediate interaction of two equal pulses. **PRELIMINARY / EXPLORATORY** · [R-U1 and R-U2](../experiments/geometry_of_number/universes/README.md) tested finite retrieval with simultaneous and delayed operands. The fresh tables both scored 105/105 together. Delayed scores were 202/210 and 210/210. All eight misses answered a division question. These were wired relations. [Comparison](../results/geometry_of_number/universes/comparison.html).
 
+**PRELIMINARY / EXPLORATORY** · [R-U3, R-U4 and R-U5](../experiments/geometry_of_number/inversion/README.md) predicted product and inverse choices including every tie, found interference from the earliest written site and read a mirror sign in a quaternion triangle after reset. [Explore the comparisons](../results/geometry_of_number/response/comparison.html). [Read the proof boundaries and research plan](geometry_of_number/PROGRAM.md).
+
 ### Next comparison experiment · Can the changing bonds combine clues?
 
 **HYPOTHESIS · R-F** · Proposed design only. In R-E plasticity saw products and the reader saw comparisons later. Post hoc, 36.33% of transfer reversals at 256 clues required multiple clues under the additive rule. Test for a benefit precisely where clues must be combined.

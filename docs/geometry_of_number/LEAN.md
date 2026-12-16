@@ -23,6 +23,10 @@ Our proofs have established those limits. They also give us a constructive resul
 | 5 · initial output velocity on a product fan | [Fan pulse](../../experiments/geometry_of_number/trace/lean/README.md) | [Kernel record](../../experiments/geometry_of_number/trace/lean/receipt.json) |
 | 6 · Latin incidence and equal pairwise summaries | [Latin Gram](../../experiments/geometry_of_number/universes/lean/README.md) | [Kernel record](../../experiments/geometry_of_number/universes/lean/receipt.json) |
 | 6 · simultaneous pulse interaction | [Interaction](../../experiments/geometry_of_number/universes/interaction/README.md) | [Kernel record](../../experiments/geometry_of_number/universes/interaction/receipt.json) |
+| 10 · weighted slope, inverse answer and twin symmetry | [Inversion](../../experiments/geometry_of_number/inversion/lean/README.md) | [Kernel record](../../experiments/geometry_of_number/inversion/lean/receipt.json) |
+| 7 · linear reversal and signed quaternion circulation | [Orientation](../../experiments/geometry_of_number/orientation_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/orientation_proof/receipt.json) |
+
+**PROVEN (Lean 4)** · [Inversion.lean](../../experiments/geometry_of_number/inversion/lean/Inversion.lean) evaluates the derivative of the zero-phase velocity and, under a role-dependent weight assumption, identifies the term separating a product from its inverse answer. [Orientation.lean](../../experiments/geometry_of_number/orientation_proof/Orientation.lean) proves the linear incidence measurement is blind to reversing ordered weights. Its quaternion identity shows how a perpendicular probe reads their signed imbalance around a closed triangle. Neither proof establishes that a living history reaches the assumed weights.
 
 **PROVEN (Lean 4)** · [LatinGram.lean](../../experiments/geometry_of_number/universes/lean/LatinGram.lean) shows that a common function of BᵀB gives identical answers for full ordered Latin tables of the same size. [Interaction.lean](../../experiments/geometry_of_number/universes/interaction/Interaction.lean) isolates the output using two simultaneous equal pulses minus their individual effects. The second theorem concerns initial velocity with unit strengths. It needs both queried input orders to agree, yet requires neither a Latin nor an associative rule.
 
@@ -50,7 +54,7 @@ Our proofs have established those limits. They also give us a constructive resul
 
 ### The arithmetic bridge into Foundation
 
-**PROVEN (Lean 4) · Local Foundation delivery.** The original 73 statements are mapped one to one in Foundation revision `e8c700f5854039655f18c672d0daee133d08f711`, based on Steward revision `fb86ad59d75fda51f38f0cddfd2f5b42963b94b6`. That delivery adds 23 public statements, bringing the Foundation group to 96, of which 18 meet the strict spine criterion. The fan, Latin and pulse corollaries add 5 + 6 + 6 statements to the notebook only, separately checked against this delivery. The delivery revision identifies a branch snapshot, with independent integration pending at handoff.
+**PROVEN (Lean 4) · Local Foundation delivery.** The original 73 statements are mapped one to one in Foundation revision `e8c700f5854039655f18c672d0daee133d08f711`, based on Steward revision `fb86ad59d75fda51f38f0cddfd2f5b42963b94b6`. That delivery adds 23 public statements, bringing the Foundation group to 96, of which 18 meet the strict spine criterion. The fan, Latin, pulse, inversion and orientation corollaries add 5 + 6 + 6 + 10 + 7 statements to the notebook only, separately checked against this delivery. The delivery revision identifies a branch snapshot, with independent integration pending at handoff.
 
 In that Foundation revision, import `Foundation` and open `Foundation.GeometryOfNumber`. See `docs/geometry_of_number/README.md` for replay, `theorems.tsv` there for the source map and `Dependencies.lean` for the proof dependencies. The pinned Platonic Manifolds source revision is `75febf39fda682137d836db662630be3caa73ea7`.
 
@@ -91,6 +95,6 @@ for group in lean order_clues/lean order_clues/sampling order_clues/sampling/gen
 done
 ```
 
-The [fan](../../experiments/geometry_of_number/trace/lean/README.md), [Latin](../../experiments/geometry_of_number/universes/lean/README.md) and [interaction](../../experiments/geometry_of_number/universes/interaction/README.md) replays require the prebuilt Riemann Foundation delivery specified above.
+The [fan](../../experiments/geometry_of_number/trace/lean/README.md), [Latin](../../experiments/geometry_of_number/universes/lean/README.md), [interaction](../../experiments/geometry_of_number/universes/interaction/README.md), [inversion](../../experiments/geometry_of_number/inversion/lean/README.md) and [orientation](../../experiments/geometry_of_number/orientation_proof/README.md) replays require the prebuilt Riemann Foundation delivery specified above.
 
 The checkers verify local source digests and theorem dependencies under the pinned toolchain and mathlib. They allow only propext, Classical.choice and Quot.sound. They use existing compiled dependencies. Software behavior and experimental outcomes have separate [early](../../experiments/geometry_of_number/REPLAY.md) and [order](../../experiments/geometry_of_number/order_clues/REPLAY.md) replays.

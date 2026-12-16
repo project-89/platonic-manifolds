@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What the connections remember</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#15323a);font:14px/1.45 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+main{--a:var(--chart-2,#087c74);--b:var(--chart-1,#4260b1);--c:var(--chart-4,#c75c29);--m:var(--muted-foreground,#50646a);--line:var(--border,#c9d3d4);--track:color-mix(in srgb,var(--line) 55%,transparent);max-width:840px;margin:auto}
+p{margin:0 0 4px;text-wrap:pretty}small,.note{font-size:12px;color:var(--m)}section{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 8px}
+strong{font-size:14px;margin-right:auto}select{background:transparent;color:inherit;font:inherit;font-size:12px;padding:4px 6px;border-radius:var(--radius,5px);border:1px solid var(--line)}option{background:var(--background,#fff);color:var(--foreground,#15323a)}
+.row{display:grid;grid-template-columns:104px 1fr 115px;gap:8px;align-items:center;min-height:26px;font-size:13px}
+.row>b{text-align:right;font-size:13px;font-weight:550}.bar{display:flex;background:var(--track);height:12px;border-radius:2px;overflow:hidden}
+.a{background:var(--a)}.b{background:var(--b)}.c{background:var(--c)}
+.mirror{display:flex;border-radius:2px;gap:1px;background:var(--m)}.half{width:50%;height:13px;background:var(--background,#f4f6f5);display:flex}.half:first-child{justify-content:flex-end}
+.key{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 4px 0 8px}.key:first-child{margin-left:0}
+#loads{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;text-align:center;font-size:12px;margin:9px 0}
+#loads b{display:block;font-weight:550}.rail{width:100%;height:58px;display:flex;justify-content:center;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);margin:3px 0}.rail i{width:34%;max-width:22px}
+@media(max-width:500px){.row{grid-template-columns:77px 1fr 90px;gap:4px}.row,.row>b{font-size:12px}#loads{gap:2px;font-size:10px}strong{flex-basis:100%}nav{gap:5px}small,.note{font-size:11.5px}.key{margin-left:4px}body{font-size:13px}}
+</style></head>
+<body><main>
+<p>Mirror histories leave the clocks in the same position. Touch two sites in perpendicular directions and the response turns opposite ways. Try averaging the connections to erase this difference.</p>
+<small>Technical Details &amp; Receipts · PRELIMINARY / EXPLORATORY</small>
+<section>
+<nav><strong>Direction after a reset</strong>
+<select id="arm" aria-label="Connection treatment"><option value="live">Living</option><option value="symmetric_k">Average opposite pairs</option><option value="symmetric_product">Remove cross product</option><option value="interrupted">Reset before last write</option><option value="donor">Swap histories</option><option value="shuffle">Shuffle connections</option><option value="frozen">Fixed</option></select>
+<select id="gap" aria-label="Spacing between writes"><option value="0.125">Short gap · 0.125</option><option value="0.5">Medium · 0.5</option><option value="2.0">Wide · 2</option></select></nav>
+<div id="turn"></div>
+<div id="verdict" class="note" aria-live="polite"></div>
+<small>Bar length shows orders of magnitude above the 10⁻⁷ cutoff. Values are normalized sideways velocities for the first pair. The 6 cue orders repeat one triangle.</small>
+</section>
+<section>
+<nav><strong>Answers recovered after successive writes</strong><span class="note"><i class="key a"></i>Complete set<i class="key b"></i>In order</span></nav>
+<div id="loads"></div>
+<small>Bars show the share correct, scaled from 0 to 100%. Counts above each pair give complete sets. The eligible cues change with load. At 8 writes, every question has at least one answer that is itself a written site.</small>
+</section>
+<section>
+<nav><strong>When a product competes with its inverse</strong><select id="rule" aria-label="Prediction or measurement"><option value="reset">Measured · reset</option><option value="forecast">Predicted before running</option><option value="natural">Measured · settled</option><option value="edited">Remove output contrast</option></select></nav>
+<div class="note"><i class="key a"></i>Product<i class="key c"></i>Inverse only<i class="key b"></i>Tied</div>
+<div id="outcomes"></div>
+<small>Counts in legend order. Inverse only means the missing input won even though it differed from the product. A tie counts as a miss.</small>
+</section>
+</main>
+<script>
+const d={"gaps": {"0.125": {"donor": {"correct": 0, "ties": 0, "values": [-0.01451197278255936, 0.01451197278255936]}, "double": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "fine": {"correct": 12, "ties": 0, "values": [0.01451188447676259, -0.01451188447676259]}, "frozen": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "interrupted": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "live": {"correct": 12, "ties": 0, "values": [0.01451197278255936, -0.01451197278255936]}, "mean": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "rotated": {"correct": 12, "ties": 0, "values": [0.01451197278255936, -0.01451197278255936]}, "shuffle": {"correct": 6, "ties": 0, "values": [0.010655546118305223, 0.005818373296815956]}, "symmetric_k": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "symmetric_product": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}}, "0.5": {"donor": {"correct": 0, "ties": 0, "values": [-0.0009765662892421204, 0.0009765662892421204]}, "double": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "fine": {"correct": 12, "ties": 0, "values": [0.0009765546907373742, -0.0009765546907373742]}, "frozen": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "interrupted": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "live": {"correct": 12, "ties": 0, "values": [0.0009765662892421204, -0.0009765662892421204]}, "mean": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "rotated": {"correct": 12, "ties": 0, "values": [0.0009765662892421204, -0.0009765662892421204]}, "shuffle": {"correct": 6, "ties": 0, "values": [0.009083813708561437, 0.008758293038587701]}, "symmetric_k": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "symmetric_product": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}}, "2.0": {"donor": {"correct": 0, "ties": 0, "values": [-1.4180368952123708e-07, 1.4180368952123708e-07]}, "double": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "fine": {"correct": 12, "ties": 0, "values": [1.4180021616291117e-07, -1.4180021616291117e-07]}, "frozen": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "interrupted": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "live": {"correct": 12, "ties": 0, "values": [1.4180368952123708e-07, -1.4180368952123708e-07]}, "mean": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "rotated": {"correct": 12, "ties": 0, "values": [1.418036891696292e-07, -1.418036891696292e-07]}, "shuffle": {"correct": 6, "ties": 0, "values": [0.008757664659758788, 0.008757617391473871]}, "symmetric_k": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}, "symmetric_product": {"correct": 0, "ties": 12, "values": [0.0, 0.0]}}}, "inversion": {"circle": {"edited": [42, 0, 378], "forecast": [42, 0, 378], "natural": [42, 0, 378], "reset": [42, 0, 378]}, "left": {"edited": [114, 0, 96], "forecast": [114, 0, 96], "natural": [114, 0, 96], "reset": [114, 0, 96]}, "mixed": {"edited": [546, 0, 384], "forecast": [642, 96, 192], "natural": [642, 96, 192], "reset": [642, 96, 192]}, "right": {"edited": [114, 0, 96], "forecast": [114, 0, 96], "natural": [114, 0, 96], "reset": [114, 0, 96]}}, "loads": [[1, 56, 56, 56], [2, 52, 52, 52], [3, 48, 42, 48], [4, 18, 3, 44], [5, 19, 1, 40], [6, 20, 0, 36], [7, 21, 0, 32], [8, 22, 0, 28]]}, el=id=>document.getElementById(id);
+function turn(){
+ const arm=el("arm").value, g=d.gaps[el("gap").value][arm];
+ el("turn").innerHTML=g.values.map((v,i)=>{
+   const width=v===0?0:Math.max(0,Math.log10(Math.abs(v)*1e7)/6*100);
+   const bar='<i class="'+(v>0?'a':'b')+'" style="width:'+width+'%"></i>';
+   return '<div class="row"><span>'+(i?'Mirror':'Original')+'</span><div class="mirror"><span class="half">'+(v<0?bar:'')+'</span><span class="half">'+(v>0?bar:'')+'</span></div><b>'+(v>0?'+':'')+(v===0?'0':v.toPrecision(4))+'</b></div>';
+ }).join('');
+ el('verdict').textContent='Original sign and site recovered in '+g.correct+' / 12 trials. '+g.ties+' abstentions. Gap shown in units of 1/8.';
+}
+function inverse(){
+ const keys={mixed:'Mixed',circle:'Circle',left:'Twin A',right:'Twin B'};
+ el("outcomes").innerHTML=Object.entries(keys).map(([k,name])=>{
+  const z=d.inversion[k][el('rule').value], total=z.reduce((x,y)=>x+y,0);
+  return '<div class="row"><span>'+name+'</span><div class="bar">'+z.map((x,i)=>'<i class="'+'acb'[i]+'" style="width:'+(x/total*100)+'%"></i>').join('')+'</div><b>'+z.join(' · ')+'</b></div>';
+ }).join('');
+}
+el('loads').innerHTML=d.loads.map(([k,s,o,n])=>'<div title="'+o+' of '+n+' correct in order"><b>'+s+'/'+n+'</b><div class="rail"><i class="a" style="height:'+100*s/n+'%"></i><i class="b" style="height:'+100*o/n+'%"></i></div>'+k+(k===1?' write':' writes')+'</div>').join('');
+el('arm').onchange=el('gap').onchange=turn;
+el('rule').onchange=inverse;
+turn();inverse();
+</script></body></html>
