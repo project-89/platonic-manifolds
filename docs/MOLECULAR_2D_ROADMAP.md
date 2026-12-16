@@ -4,6 +4,21 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5M balanced mass and calibrated wording](../experiments/molecular_2d_hydration_balance/README.md)** ·
+Of 233 distinct test molecules across three sources, 50 belonged to the
+primary direct panel. With equal mass agreements and reversals in every
+held band, text-calibrated ZeroNN got 7/16 melting and 8/18 hydration
+pairs right. The original wording got 8/16 and 13/18. Two ranks got
+12/16 and 10/18. Neither direct unfitted comparison passed. The larger
+indirect panels showed neighborhood agreement, which disappeared after
+removing band equality and order. [Compare sources and gap checks](../results/molecular_2d_hydration_balance/comparison.html).
+**PROVEN (Lean 4)** · [Mass order controls](../experiments/molecular_2d_hydration_balance/lean/README.md)
+force strictly monotone mass rankings to 50% within balanced strata.
+Nonlinear mass rankings can escape the bound.
+**HYPOTHESIS** · Compare shared and separate property maps on a fresh
+direct sample while keeping molecular inputs and target wording fixed.
+Require gains over numerical ranks and on mass reversals.
+
 **PRELIMINARY / EXPLORATORY · [I5L hydration and melting](../experiments/molecular_2d_hydration_multi/README.md)** ·
 Holding one band fixed, unfitted adaptive 2D and ZeroNN had neighborhood
 agreement on melting (0.27085) and hydration (0.32041). Random codes
@@ -15,9 +30,8 @@ Two numerical ranks gave 16/20 and 12/13. Higher mass alone ordered
 **PROVEN (Lean 4)** · [One specified band alone](../experiments/molecular_2d_hydration_multi/lean/README.md)
 imposes a 75% ceiling on equally weighted reciprocal tests. One scalar
 encoding both bands escapes the premise and reached 79.81% empirically.
-**HYPOTHESIS** · Expand measured pairs with balanced mass reversals
-and freeze wording on separate text-only calibration data. Require
-transfer in both mass directions beyond size and numerical controls.
+**PRELIMINARY / EXPLORATORY** · I5M tested the proposed mass balance
+and text-only scale calibration on separate molecular panels.
 
 **PRELIMINARY / EXPLORATORY · [I5K fixed molecular input, new language](../experiments/molecular_2d_hydration_language/README.md)** ·
 With new wordings on the 39 I5J indirect pairs, the supervised descriptor

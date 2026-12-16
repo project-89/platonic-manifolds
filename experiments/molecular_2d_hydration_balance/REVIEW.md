@@ -15,3 +15,9 @@
 > R1 · PRELIMINARY / EXPLORATORY. No blocking leakage, matching or control-math errors found. Clarify protocol item 1 before lock. The code tests signed margin once across the whole task, then requires accuracy above 50% in each mass direction separately. The current sentence could imply two separate margin screens too. State the implemented interpretation explicitly. Gap matching enforces zero net sign in each held band × 25 Da bin, and geometry flips preserve the intended balance.
 
 **PRELIMINARY / EXPLORATORY** · Clarified item 1 before locking. The implementation did not change.
+
+### Independent post-run reconstruction
+
+> Story Emerging from the Data · PRELIMINARY / EXPLORATORY. Independent replay confirms the primary result. Calibrated ZeroNN got 7/16 melting and 8/18 hydration pairs versus 12/16 and 10/18 for two ranks. I rebuilt molecular PCA by dual eigendecomposition and used QR on whole phrase tables. All 1,000 assignments for calibrated, lower-ranked, legacy and ordinal targets matched within 1.0e−14, including credits. Regressing unordered kernel edges on their two node effects reproduced all direct and indirect raw and adjusted CKA draws within 1e−11 and all four sets of tails. Every draw preserved mass balance within held bands. Direct raw tails were .225/.182 and adjusted .851/.813. Both indirect raw tails were .001 but adjusted tails were .153/.931. No numerical defects found.
+
+**PRELIMINARY / EXPLORATORY** · The reviewer also reproduced all 18 text-calibration rankings. This reconstruction checks the main calculations. It does not validate individual laboratory observations or provide new data.

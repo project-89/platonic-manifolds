@@ -34,6 +34,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5L](../../../experiments/molecular_2d_hydration_multi/README.md) tests a second physical property. Unfitted neighborhoods agree on both tasks, but random tokens reproduce the coarse agreement. The supervised adaptive map to ZeroNN matches 13/13 hydration pairs and just 7/20 melting pairs. Two numerical ranks give 12/13 and 16/20. Mass alone orders 19/20 melting pairs. Use this as a boundary on the interpretation of a shared geometry. The two tests share 17 molecules and provide no additional evidence of causal steering.
 
+**PRELIMINARY / EXPLORATORY** · [I5M](../../../experiments/molecular_2d_hydration_balance/README.md) found a limit to the I5L interpretation. On 50 directly measured molecules with mass order balanced, ZeroNN wording chosen by text-only calibration gave 7/16 melting and 8/18 hydration assignments. The original wording on these same pairs gave 8/16 and 13/18. Neither direct neighborhood comparison passed. A larger, separate indirect panel showed coarse similarity that did not survive adjustment for band equality and order. These checks concern assignment and geometry, without a new intervention.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
