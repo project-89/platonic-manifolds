@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does chemistry writing help identify a molecule?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:760px;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,inherit);font-variant-numeric:tabular-nums}
+:root{color-scheme:light dark;--chem:var(--chart-2,#13856d);--general:var(--chart-1,#4176b8);--base:var(--chart-4,#986dab);--track:color-mix(in srgb,currentColor 8%,transparent);--rule:color-mix(in srgb,currentColor 19%,transparent)}
+h2{font-size:17px;letter-spacing:-.02em;line-height:1.2;margin:.3em 0 .5em}
+small,p,label{font-size:12px}p{margin:6px 0;opacity:.84}small{font-weight:650;letter-spacing:.045em;opacity:.78}
+.controls{display:flex;gap:6px 10px;flex-wrap:wrap;margin:12px 0}label{display:grid;gap:3px;flex:auto;color:inherit}
+select{appearance:auto;min-width:0;max-width:100%;font:inherit;font-weight:530;color:inherit;background:var(--track);padding:6px 3px;border:1px solid var(--rule);border-radius:6px}option{background:var(--background,Canvas);color:var(--foreground,CanvasText)}
+.item{display:grid;grid-template-columns:136px 1fr 67px;gap:10px;align-items:center;margin:9px 0;font-size:13px}
+.track{position:relative;height:14px;background:var(--track);border-radius:3px}
+.fill{position:absolute;height:100%;border-radius:3px;background:var(--general)}
+.line{position:absolute;top:-3px;bottom:-3px;border-left:1px dashed currentColor;opacity:.8}
+.num{text-align:right;font-feature-settings:"tnum";font-weight:590}
+.details{padding-top:4px;border-top:1px solid var(--rule);margin-top:11px}
+.control{border-top:1px solid var(--rule);margin-top:14px;padding-top:4px}
+#caption{font-size:13px}#summary{margin:9px 0;line-height:1.45}
+@media(max-width:500px){.item{grid-template-columns:107px 1fr 53px;gap:7px;font-size:12px}h2{font-size:16px}.controls{display:grid;grid-template-columns:repeat(2,1fr)}label{min-width:0}.controls label:first-child{grid-column:span 2}}
+</style></head><body>
+<small>PRELIMINARY / EXPLORATORY</small>
+<h2>Can a molecular structure find its description?</h2>
+<div class="controls">
+<label>Target<select id="task"><option value="english">English description</option><option value="name">Systematic name</option><option value="origin">Source organism</option><option value="to">Change of source</option><option value="text_to">Text to text</option></select></label>
+<label>Measure<select id="measure"><option>Shortlist</option><option>First place</option><option>Pairwise wins</option><option>Local first</option><option>Raw alignment</option><option>Adjusted alignment</option><option>Token coverage</option><option>True cosine</option></select></label>
+<label>Tokens<select id="size"><option>1</option><option selected>10</option><option>20</option></select></label>
+<label>Dimensions<select id="width"><option>256</option><option>512</option><option selected>1024</option><option>2048</option></select></label>
+<label>Vocabulary<select id="support"><option value="common">Shared at size</option><option value="native">Per atlas</option><option value="ladder">Shared at all sizes</option></select></label>
+</div>
+<div id="caption"></div>
+<label id="slider" style="display:flex;align-items:center;gap:12px">Shortlist length<input style="flex:1;min-width:48px" id="limit" type="range" min="1" max="50" value="10"><output id="current">10</output></label>
+<div id="chart" aria-live="polite"></div>
+<div id="summary"></div>
+<div class="details"><p id="notes"></p><p>Each group gets the same token budget. The general collection splits it equally across cooking, history, movies and travel. The mixed collection splits it equally between chemistry and physics.</p></div>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const domains={general:"General",physics:"Physics",combined:"Mixed science",chemistry:"Chemistry",organic:"Organic only",counts:"Token counts",gaussian:"Random vectors",reassigned:"Reassigned"};
+const labels=["Shortlist accuracy","First-place accuracy","Fraction of alternatives beaten","First among six similar cases","alignment before fitting a map","alignment left after wording controls","of token occurrences represented","mean cosine to the correct candidate"];
+let size=el("size");
+for(let o of size.options){o.value=o.text;o.text+="M"}
+function draw(){
+ let task=el("task").value, m=el("measure"), support=el("support").value, w=el("width");
+ if(support==="ladder")w.value="1024";
+ w.disabled=support==="ladder";
+ for(let i=0;i<8;i++)m.options[i].disabled=(task==="text_to"&&i>=3&&i<=6)||(task==="to"&&i===3);
+ if(m.selectedOptions[0].disabled)m.selectedIndex=0;
+ let i=m.selectedIndex, n=task.endsWith("to")?45:256;
+ let set=data[[task,size.value,w.value,support].join("/")];
+ let slide=task==="english"&&size.value==="10"&&w.value==="1024"&&support==="common"&&i===0;
+ el("slider").style.display=slide?"flex":"none";
+ let k=slide?Number(el("limit").value):10;
+ el("current").textContent=k;
+ if(slide){
+  set=Object.fromEntries(Object.entries(set).map(([d,a])=>[d,[data.curves[d][k-1],...a.slice(1)]]));
+ }
+ labels[0]="Correct text in the first "+k;
+ let names=Object.keys(domains).filter(k=>k in set&&set[k][i]!=null);
+ let z=names.map(k=>set[k][i]);
+ let pct=[0,1,2,3,6].includes(i), ref=[k/n,1/n,.5,1/6,0,0,null,null][i];
+ let lo=Math.min(...z,0),hi=Math.max(...z,ref||0,1e-6);
+ let fmt=x=>pct?(100*x).toFixed(2)+"%":x.toFixed(4);
+ let pos=x=>100*(x-lo)/(hi-lo);
+ let node=el("chart");node.innerHTML="";
+ let split=true;
+ names.forEach(k=>{
+   let a=document.createElement("div"),v=set[k][i],ctl=["counts","gaussian","reassigned"].includes(k);
+   a.className="item";if(ctl&&split){a.classList.add("control");split=false}
+   let shade=ctl?"base":(["chemistry","organic"].includes(k)?"chem":"general");
+   a.innerHTML="<span>"+domains[k]+"</span><div class='track'><div class='fill' style='background:var(--"+shade+");left:"+pos(Math.min(0,v))+"%;width:"+Math.abs(pos(v)-pos(0))+"%'></div>"+(ref===null?"":"<span class='line' style='left:"+pos(ref)+"%'></span>")+"</div><span class='num'>"+fmt(v)+"</span>";
+   node.append(a);
+ });
+ let diff=set.chemistry[i]-set.general[i];
+ el("summary").textContent="Chemistry minus general  "+(diff>0?"+":"")+(pct?(100*diff).toFixed(2)+" percentage points":diff.toFixed(4));
+ el("caption").textContent=labels[i][0].toUpperCase()+labels[i].slice(1)+(ref===null?"":ref===0?" · Dashed line marks zero":" · Chance "+fmt(ref)+" (dashed)");
+ const note=task==="text_to"?"ChEBI and NCIt descriptions ranked by direct text similarity, averaged over both directions. No structure input.":task==="to"?"Structure ranked 45 descriptions from the other source, averaged over both directions.":"Each of two panels has 256 candidates. Both use a map fitted on 4,096 other structures.";
+ el("notes").textContent=(slide?(k===10?"Planned cutoff. ":"Exploratory cutoff. "):"")+(i===4||i===5?"Unfitted agreement of similarity patterns. ":i===6?"Coverage uses token occurrences in the test descriptions. ":note+" ")+(size.value==="20"?"Both draws pooled.":"Mean over two disjoint text draws.")+(names.includes("reassigned")?" Controls use the same tokens. Reassignment scrambles chemistry vectors within frequency groups.":"");
+}
+el("limit").oninput=draw;document.querySelectorAll("select").forEach(x=>x.onchange=draw);draw();
+</script></body></html>
