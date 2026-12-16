@@ -85,3 +85,12 @@ def test_other_panel_cannot_affect_rotation():
     other,changed = project(x,t,y,8)
     np.testing.assert_array_equal(other,preds)
     np.testing.assert_array_equal(changed[:12],targets[:12])
+
+
+def test_test_only_bound_with_reflection_and_padding():
+    from experiments.molecular_2d_literature.oracle import optimum
+    x = np.eye(4)
+    y = np.pad(x*[-1,1,1,1],((0,0),(0,3)))
+    assert optimum(x,y,directions=True)[0]=={"best":1.,"min_rms":0.}
+    assert optimum(x,y/2,directions=False)[0]=={"best":.5}
+    assert optimum(x,np.tile(y[0],(4,1)),directions=True)[0]["best"]==.5
