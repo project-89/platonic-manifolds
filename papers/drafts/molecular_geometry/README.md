@@ -42,6 +42,16 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5P](../../../experiments/molecular_2d_hydration_external/README.md) found structure–hydration agreement among previously unscored molecules. It predicted relative hydration weakly through a fixed verbal contrast. The strict panel gave CKA 0.1192 (tail 0.008) and ordering accuracy 54.17% versus 56.91% for rank alone. Fixed molecular edges gave similar alignment. The broader sample passed both association screens without demonstrating a ZeroNN advantage. The study uses reference supervision and no LLM. It supplies no new evidence for causal steering or unique cross-domain geometry.
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L4](../../../experiments/molecular_2d_domain/README.md)
+changed the domain of ZeroNN text while holding the molecular queries,
+token vocabulary and reference pairs fixed. Chemistry improved English
+Top-10 from 15.31% to 17.97% at 10M tokens and 1,024D. The paired
+advantage over weighted counts was uncertain. First place, the overall
+ranking and transfer to a second editorial source showed no advantage
+over general writing. This is an exploratory shortlist result on
+previously studied panels. It used no LLM and sits outside the locked
+manuscript evidence. [Inspect the cutoff](../../../results/molecular_2d_domain/comparison.html).
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

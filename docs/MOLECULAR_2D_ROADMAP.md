@@ -1,16 +1,28 @@
 # Program 4B · 2D molecular geometry
 
-**Research roadmap · 15 December 2026 · Platonic Manifolds**
+**Research roadmap · 16 December 2026 · Platonic Manifolds**
 
 ## Story Emerging from the Data
 
-The structural map carried hydration information on previously unscored
-molecules. Similarity alone does not say which measurement is higher.
-The language rule combined many wordings into a single direction and
-struggled to order similar cases. Test a prediction based on nearby known
-molecules against the same rule and simple chemistry controls.
+Writing about chemistry helped the molecular map put the correct description
+on a shortlist. That improvement survived a shared vocabulary and a change
+of discussion threads. It disappeared for first place and for a change
+of editorial source. The next question is whether independently written
+descriptions of the same chemical facts can reproduce the improvement
+on new families of molecules.
 
 ## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [M2D-L4 subject and scale](../experiments/molecular_2d_domain/README.md)** ·
+At 10M tokens and 1,024D, structure-only queries after reference calibration
+found the right English description in the Top-10 of 256 at 17.97% for
+chemistry versus 15.31% for general discussions. The paired gain was +2.66
+points (conditional 95% interval +0.71 to +4.61). Weighted counts reached
+16.21% and the gain over counts remains uncertain. Direct similarity
+alignment was weak and nearly unchanged. The cross-source and systematic
+name comparisons did not favor chemistry. No LLM entered this test.
+[Compare targets and widths](../results/molecular_2d_domain/comparison.html) ·
+[Decision](../results/molecular_2d_domain/analysis/decision.json).
 
 **PRELIMINARY / EXPLORATORY · [I5P direct hydration](../experiments/molecular_2d_hydration_external/README.md)** ·
 On 68 eligible strict structures, within-source and within-band alignment
@@ -753,6 +765,22 @@ at 1,280, 5k, 10k, 50k and 100k structures and a fixed language atlas.
 No primary fit reached its stopping tolerance. Replicate 512D and 2,048D
 with matched tolerances and new draws. Define any rule for removing weak
 directions on training data and test it on unseen panels.
+
+**M2D-L4 · PRELIMINARY / EXPLORATORY** · [Topic and width](../experiments/molecular_2d_domain/README.md)
+crossed 1M, 10M and pooled 20M tokens with 256–2,048D language atlases
+at fixed molecular geometry. The locked common-vocabulary English
+shortlist comparison passed on two text draws and two previously
+studied panels. Increasing tokens alone gave mixed results. Keep
+the 100M and 1B chemistry studies open until sufficient independent
+text can be screened without repeating documents.
+
+**M2D-L5 · HYPOTHESIS** · On fresh families collect independently
+worded, subject-masked descriptions covering the same facts. Match
+per-token exposures between language corpora and add within-document
+context shuffles preserving counts. Retain both Top-10 and first place.
+Require replication against weighted counts and transfer across sources
+before interpreting this as a general advantage of chemistry context.
+This complements the data acquisition work in L3E.
 
 **HYPOTHESIS** · Reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
 on the same molecular vocabulary. Use nested prefixes with a fixed domain
