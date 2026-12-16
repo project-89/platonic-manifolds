@@ -29,3 +29,11 @@ The reviewers agreed that the arithmetic symmetry limits which distances a map c
 > ## Technical Details & Receipts
 >
 > PRELIMINARY / EXPLORATORY · Independent read-only replay at 0495859 used archived token rows, ring selection and neighbors. I checked all nearest similarities, recomputed the adaptive updates in the original vector space, restored the shuffled codebooks by seed and refit the nuisance model by pivoted QR. All 640 ring sign screens and both overall verdicts matched. Maximum absolute errors were 8.89e−16 for edges and margins, 2.45e−15 for final couplings and 5.82e−13 for nuisance predictions. English word choices were 0/160 vs 160/160, plain digits 71/160 vs 107/160. Near–anchor lengths differed in 160/160 source crossings and 0/160 translations. No independent retokenization or corpus rebuild, no production functions or edits.
+
+**PRELIMINARY / EXPLORATORY** · Review of the post hoc study before its run. We also record supported gaps following the review.
+
+> The comparison is sound. Matching phrase length narrows the word test to a small subset of gaps. It cannot by itself explain the original reversal. Keep the restricted result alongside the broader sweep and report which gaps survived.
+>
+> ## Technical Details & Receipts
+>
+> PRELIMINARY / EXPLORATORY · R1 read-only review found no blocker. Independent structural enumeration checked all 56,034 cases with no double crossing. Equal-length English retains 96 strata at gaps 20, 22, 23, 24, 25, 26 only (496 inside, 240 near-crossing). Gap 10 has no such match. Bag grouping respects multiplicity. The uniform identification ceiling, median absolute-error floor and half-range worst-case floor are sound. The Lean result assumes exact commutative pooling and deterministic readout of that sum alone. No scoring, kernel rerun or edits.

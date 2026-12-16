@@ -1,0 +1,13 @@
+# What information is lost when we pool number words?
+
+The striking reversal in the first written-word comparison prompted this follow-up. A number can use the same words as a different number, arranged in another order. We will count how often the readout necessarily confuses them and check how far the reversal extends when we vary the gaps.
+
+## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY** · Post hoc follow-up on the same frozen R-B inputs after inspecting its outcomes. Keep the 8 renderings, 900 source integers and direct atlas unchanged. No tuning, randomization, inference, fitted map or further adaptation. All cases below are reused descriptive probes. This tests a reader and a tokenizer, with no physical dynamics claim.
+
+**ALGEBRAIC IDENTITY** · Group exact token multisets within each rendering. A deterministic function of a bag can guess at most one identity in that bag. With a uniform prior, the number of bags divided by 900 bounds exact identification from above. The average absolute error is bounded below by the uniform mean absolute deviation from each bag's median. Worst-case absolute error is at least half the widest range in any bag. These bounds apply to the original integer values. The pooled vectors could create additional collisions. A deterministic position-aware method need not obey these bounds.
+
+**PRELIMINARY / EXPLORATORY** · Sweep every gap 1…33, every anchor 100…999 and both signs for which near = anchor + sign × gap and far = anchor − sign × 2 × gap remain in range. The span is at most 99, so at most one source hundred boundary is crossed. Group by neither candidate crossing, near crossing or far crossing. Retain every signed cosine margin. Give ties within 1e−12 half credit, average equally within gap and category, then average the 33 gap scores equally. Preserve case-weighted averages separately. The sweeps share values and words. Boundary labels always belong to the source integer, including when other units change the written digits. A penalty could also reflect the change in word length, tens, frequency or usage. This sweep describes sensitivity and cannot isolate the cause.
+
+**PRELIMINARY / EXPLORATORY** · The primary audit identified a length confound before this follow-up. Require identical token lengths for anchor and both candidates. Match inside and near-crossing cases by original gap, orientation, anchor hundred and token length. Include only strata with both conditions. Weight strata equally, report case totals, and leave empty comparisons undefined. Means are ordered inside then near-crossing. This controls length and specific aspects of magnitude. Word overlap and token identities remain free to change.
