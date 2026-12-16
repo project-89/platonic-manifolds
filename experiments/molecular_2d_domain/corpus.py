@@ -43,7 +43,7 @@ def molecular(base, sub, asp, out):
     texts = panels.validate(base, sub)
     with np.load(sub/"queries.npz") as q:
         ref,x,f,motion = panels.molecular(base,q,out)
-        d = q["desc"]
+        d = q["descriptors"]
     bounds = json.loads((base/"input/bounds.json").read_bytes())
     old = [json.loads(r)[2] for r in (base/"input/cohort.jsonl").read_text().splitlines()]
     refs = {t:old[bounds[t+"_train"][0]:bounds[t+"_train"][0]+4096] for t in ref}
