@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stretching and bending in a molecular atlas</title>
+<style>
+:root{--ink:var(--foreground,CanvasText);--quiet:color-mix(in srgb,var(--ink) 76%,transparent);
+--line:var(--border,#cacdd3);--a:var(--chart-1,#1176ba);--b:var(--chart-3,#c46221);--c:var(--chart-2,#007f67)}
+body{margin:0;color:var(--ink);font:14px/1.45 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-size:17px;letter-spacing:-.018em;margin:0 0 6px}h2,h3{margin-top:16px}
+h3{font-size:15px}p{margin:4px 0 9px}small,footer,label,.key{font-size:12px;color:var(--quiet)}
+.inputs,.key{display:flex;flex-wrap:wrap;gap:7px 15px;margin:12px 0 6px}
+label{flex:1}select{display:block;width:100%;padding:6px;margin-top:3px;font-size:14px;
+background:var(--popover,Canvas);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--ink);font-family:inherit;font-size:11px}
+#plot{height:220px}#probe{height:99px}.key b{padding-right:4px}.breakdown{display:flex;gap:6px}
+.breakdown div{flex:1;padding:7px 0;border-top:1px solid var(--line)}
+.breakdown b{font-size:17px;display:block}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:right;padding:5px 0;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{text-align:left}
+footer{margin:12px 0 0;overflow-wrap:anywhere}
+@media(max-width:440px){.breakdown b{font-size:15px}.breakdown small{font-size:11px}
+.key{gap:5px 10px}select{font-size:13px}th,td{font-size:12px}label{min-width:125px}}
+</style></head>
+<body>
+<h1>Story Emerging from the Data</h1>
+<p>We asked whether stretching a molecule helps predict how it bends. Extra stretch measurements
+did little for the average prediction. The map missed cases where compression encouraged a bend.
+Letting each molecule keep its own tension helped, even for simpler methods. That suggests testing
+the same correction on fresh molecules.</p>
+<h2>Technical Details &amp; Receipts</h2>
+<small>M3D-11 · PRELIMINARY / EXPLORATORY · Primary test returned an honest null</small>
+<div class="inputs">
+<label>Molecule<select id="species"><option value="CO2">CO₂</option><option value="N2O">N₂O</option>
+<option value="HCN" selected>HCN</option><option value="HNC">HNC</option><option value="FHF">FHF⁻</option></select></label>
+<label>Both bond lengths<select id="scale"><option value="92">8% shorter</option><option value="96">4% shorter</option>
+<option value="100">Design lengths</option><option value="104">4% longer</option><option value="108">8% longer</option></select></label>
+</div>
+<svg id="probe" role="img" aria-label="Input stretches and held-out sideways bend, with force direction"></svg>
+<small>Displacements exaggerated. The arrow shows the calculated force response to an upward nudge of the middle atom relative to the ends.</small>
+<h3>What determines the direction of the force?</h3>
+<div class="breakdown"><div><small>Existing tension</small><b id="t"></b></div>
+<div><small>Fixed-length bend</small><b id="bend"></b></div><div><small>Net stiffness</small><b id="net"></b></div></div>
+<p id="detail" aria-live="polite"></p>
+<small>Hartree/bohr². The fixed-length contribution is inferred by subtracting tension.
+Positive stiffness pushes back toward straight. Negative stiffness favors further bending along this displacement.</small>
+<h3>How closely did the neighbors predict the response?</h3>
+<div class="key"><span><b style="color:var(--a)">●</b>Calculated</span>
+<span><b style="color:var(--b)">■</b>Original map</span>
+<span><b style="color:var(--c)">▲</b>Local tension restored</span></div>
+<svg id="plot" role="img" aria-label="Stiffness and forecasts plotted against bond lengths"></svg>
+<p id="selected"></p>
+<p id="floor"></p>
+<small>Horizontal axis shows both bond lengths as a fraction of the design lengths. Line segments connect separate calculations.</small>
+<h3>Forecast error across all held-out groups</h3>
+<table><thead><tr><th>Neighborhood</th><th>Original</th><th>Restored</th></tr></thead><tbody id="scores"></tbody></table>
+<small>Lower is better. Equal-group root mean squared error in Hartree/bohr². Restoring tension was exploratory. All forecasts use the original 6-31G responses. No models were refit.</small>
+<footer>Restricted Hartree–Fock · 25 structures · 4 holdout groups · 7 of 12 atlas fits converged.
+<br>Primary receipt SHA-256 7f050ddca0122a1c35729bb5fe5c8f25657f5cce9daa3912fe7a40ffcaa7a38e</footer>
+<script>
+const data={"floor":0.0205,"rows":{"CO2-100":{"alt":0.21425965165257785,"electronic":9.162046800535286,"group":"CO2","k":0.1462803662886258,"nuclear":-9.015766434246661,"original_live":0.06936936265555055,"residual":0.1398039919324877,"restored_live":0.08554471601095283,"tension":0.0064763743561381155},"CO2-104":{"electronic":8.204580930571229,"group":"CO2","k":0.18959665029486103,"nuclear":-8.014984280276368,"original_live":0.09436605059082709,"residual":0.10692735933109761,"restored_live":0.1504007603839423,"tension":0.08266929096376342},"CO2-108":{"electronic":7.369384987520842,"group":"CO2","k":0.21237764877338958,"nuclear":-7.157007338747453,"original_live":0.10044539224976981,"residual":0.08162821411987595,"restored_live":0.1947021179101478,"tension":0.13074943465351363},"CO2-92":{"alt":0.02318531668485973,"electronic":11.535898063205757,"group":"CO2","k":-0.04224928976037167,"nuclear":-11.578147352966132,"original_live":0.01337982926477185,"residual":0.2350277922968439,"restored_live":-0.1776613864008459,"tension":-0.2772770820572156},"CO2-96":{"alt":0.1402412933467931,"electronic":10.263654967257565,"group":"CO2","k":0.07330950435910212,"nuclear":-10.190345462898463,"original_live":0.032857280482620294,"residual":0.1818650078332053,"restored_live":-0.015215759511909052,"tension":-0.10855550347410318},"FHF-100":{"alt":0.0842446374689852,"electronic":1.8786297539634627,"group":"FHF","k":0.06747082344969714,"nuclear":-1.8111589305137659,"original_live":0.0882622846865549,"residual":0.07069737212533302,"restored_live":0.09084524718690967,"tension":-0.003226548675635879},"FHF-104":{"electronic":1.686985462965728,"group":"FHF","k":0.07687161109288573,"nuclear":-1.6101138518728422,"original_live":0.0901603094277697,"residual":0.05922327196122777,"restored_live":0.11109380426393568,"tension":0.01764833913165796},"FHF-108":{"electronic":1.5202979862274146,"group":"FHF","k":0.08254136733899103,"nuclear":-1.4377566188884237,"original_live":0.09176665326488026,"residual":0.05063317122831926,"restored_live":0.12482042072223613,"tension":0.03190819611067178},"FHF-92":{"alt":0.05254258769725703,"electronic":2.357513794225491,"group":"FHF","k":0.03160341177569242,"nuclear":-2.325910382449799,"original_live":0.08336247488283421,"residual":0.10849503702249402,"restored_live":0.018804192144013007,"tension":-0.0768916252468016},"FHF-96":{"alt":0.07255122164863059,"electronic":2.1000985003433215,"group":"FHF","k":0.05298079458058183,"nuclear":-2.04711770576274,"original_live":0.08601414386676492,"residual":0.086414434955212,"restored_live":0.061387045391637036,"tension":-0.03343364037463018},"HCN-100":{"alt":0.10616542323210637,"electronic":4.835697496861478,"group":"HCN","k":0.09815930741834691,"nuclear":-4.73753818944313,"original_live":0.0752927297084029,"residual":0.07587393796956234,"restored_live":0.1261242720766221,"tension":0.022285369448784578},"HCN-104":{"electronic":4.355520799955593,"group":"HCN","k":0.14386619137412193,"nuclear":-4.211654608581471,"original_live":0.09829872465511738,"residual":0.06369844683713487,"restored_live":0.1672151382591771,"tension":0.08016774453698707},"HCN-108":{"electronic":3.9333085880632943,"group":"HCN","k":0.17249733943408924,"nuclear":-3.760811248629205,"original_live":0.11209321721010322,"residual":0.05328043066296148,"restored_live":0.20284213107801358,"tension":0.11921690877112776},"HCN-92":{"alt":-0.06212047110949317,"electronic":6.013629832381075,"group":"HCN","k":-0.07036925647615,"nuclear":-6.083999088857225,"original_live":0.034476395962742136,"residual":0.10827156062457882,"restored_live":-0.05030313243408582,"tension":-0.17864081710072882},"HCN-96":{"alt":0.038125818284034586,"electronic":5.38420284719004,"group":"HCN","k":0.029455588634530124,"nuclear":-5.354747258555509,"original_live":0.05940253760551067,"residual":0.09045525087586645,"restored_live":0.05306001646528599,"tension":-0.06099966224133632},"HNC-100":{"alt":0.04605548932719164,"electronic":4.997265518222045,"group":"HCN","k":0.05269576852954523,"nuclear":-4.9445697496925,"original_live":0.06853724499611705,"residual":0.04031598880976532,"restored_live":0.1189656087976723,"tension":0.012379779719779906},"HNC-104":{"electronic":4.492231816244505,"group":"HCN","k":0.09652687302975202,"nuclear":-4.395704943214753,"original_live":0.0810499502360273,"residual":0.02607824582304144,"restored_live":0.16774198807072432,"tension":0.07044862720671058},"HNC-108":{"electronic":4.049411690342187,"group":"HCN","k":0.12425206118789121,"nuclear":-3.9251596291542965,"original_live":0.10135715897426462,"residual":0.014538974487539907,"restored_live":0.1933472917672721,"tension":0.1097130867003513},"HNC-92":{"alt":-0.11521589392664647,"electronic":6.241404917632132,"group":"HCN","k":-0.10846635003783707,"nuclear":-6.349871267669968,"original_live":0.032103522937953904,"residual":0.08154288847630546,"restored_live":-0.061688832308331276,"tension":-0.19000923851414253},"HNC-96":{"alt":-0.019381327405977474,"electronic":5.575791112528887,"group":"HCN","k":-0.012959871849207858,"nuclear":-5.588750984378096,"original_live":0.053871304129903944,"residual":0.05835938821234485,"restored_live":0.04441456644895758,"tension":-0.0713192600615527},"N2O-100":{"alt":0.19777635399004287,"electronic":10.14461164018779,"group":"N2O","k":0.0915868819495025,"nuclear":-10.053024758238287,"original_live":0.09577556261626033,"residual":0.0825522601505142,"restored_live":0.1256492209018928,"tension":0.009034621798988295},"N2O-104":{"electronic":9.079911052094987,"group":"N2O","k":0.14280779904526186,"nuclear":-8.937103253049726,"original_live":0.12013397386055512,"residual":0.058876653869315246,"restored_live":0.18206828432874891,"tension":0.08393114517594662},"N2O-108":{"electronic":8.153206523128187,"group":"N2O","k":0.17278991610848446,"nuclear":-7.980416607019702,"original_live":0.12298040356310483,"residual":0.04297665340114476,"restored_live":0.21983414431039985,"tension":0.1298132627073397},"N2O-92":{"alt":0.022119624393877362,"electronic":12.80128967363525,"group":"N2O","k":-0.10891628830830218,"nuclear":-12.910205961943555,"original_live":0.04328883288454807,"residual":0.17191774989645908,"restored_live":-0.15094245030690595,"tension":-0.28083403820476127},"N2O-96":{"alt":0.13203994339077818,"electronic":11.374136756244718,"group":"N2O","k":0.011398401592665102,"nuclear":-11.362738354652054,"original_live":0.058407137671433726,"residual":0.11841430996631998,"restored_live":0.022333206455122212,"tension":-0.10701590837365488}},"scores":{"base/direct":[0.06165703309570508,0.05629156974541737],"base/fixed":[0.06702152020671058,0.05159058422811687],"base/live":[0.0659030446075899,0.05230643920651021],"base/shuffled":[0.09407095741807855,0.06068707112968246],"mean":[0.08835608868397592,0.06005809552149256],"response/direct":[0.06292693260135108,0.05114831806786285],"response/fixed":[0.06721787511956029,0.051367223560019014],"response/live":[0.06587343177046363,0.05182345945580366],"response/shuffled":[0.09310973102837083,0.06069952084045247],"static/direct":[0.0672277021951026,0.05561751072658776],"static/fixed":[0.06727614601804822,0.052045532429537036],"static/live":[0.06578530199714826,0.052466445854085386],"static/shuffled":[0.09396947412893507,0.059908241426481115],"stress":[0.1082897828826272,0.1082897828826272]}};
+const el=x=>document.getElementById(x), scales=[92,96,100,104,108];
+const names={CO2:['O','C','O'],N2O:['N','N','O'],HCN:['H','C','N'],HNC:['H','N','C'],FHF:['F','H','F']};
+const fmt=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(4);
+function line(a,b,c,d,style=''){return '<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="var(--line)" '+style+'/>'}
+function txt(x,y,v,a='middle'){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'">'+v+'</text>'}
+function probe(name,s,k){
+  const svg=el('probe'), w=svg.clientWidth, m=w/2, r=12, gap=Math.min(66,w*.146)*s/100;
+  let z=line(m,4,m,96);
+  for(let j=0;j<2;j++){
+    const c=m*(j+.5), y=49, center=j?35:y;
+    z+=line(c-gap,y,c,center,'stroke-width="2.5"')+line(c,center,c+gap,y,'stroke-width="2.5"');
+    names[name].forEach((a,i)=>{
+      const x=c+(i-1)*gap, yy=i===1?center:y;
+      z+='<circle cx="'+x+'" cy="'+yy+'" r="'+r+'" style="fill:var(--popover,Canvas);stroke:var(--ink)"/>'+txt(x,yy+4,a);
+    });
+    if(!j){z+=txt(c-gap,28,'↔')+txt(c+gap,28,'↔')+txt(c,89,'Visible · axial')}
+    else{
+      const dy=k<0?-1:1, from=center+dy*14, to=center+dy*31;
+      z+=line(c,from,c,to,'style="stroke:var(--a);stroke-width:2.5"')+
+      '<path d="M'+(c-4)+' '+(to-dy*5)+' L'+c+' '+to+' L'+(c+4)+' '+(to-dy*5)+'" style="stroke:var(--a);stroke-width:2;fill:none"/>'+txt(c,89,'Hidden · sideways');
+    }
+  }
+  svg.innerHTML=z;
+}
+function update(){
+  const name=el('species').value,s=Number(el('scale').value), a=scales.map(i=>data.rows[name+'-'+i]), j=scales.indexOf(s), r=a[j];
+  probe(name,s,r.k);
+  el('t').textContent=fmt(r.tension);el('bend').textContent=fmt(r.residual);el('net').textContent=fmt(r.k);
+  el('detail').textContent=(r.k<0?'The force encourages the bend. ':'The force resists the bend. ')+
+    (r.alt===undefined?'No larger-basis check at this length.':'The larger basis gives '+fmt(r.alt)+
+      (r.alt*r.k<0?', reversing the sign.':', with the same sign.'));
+  const g=el('plot'), w=g.clientWidth, x=i=>45+i*(w-68)/4, y=v=>9+(.25-v)*420;
+  let z='<rect x="'+(x(j)-14)+'" y="9" width="28" height="189" fill="var(--ink)" opacity=".055"/>';
+  for(const t of [-.20,-.10,0,.10,.20]){
+    z+=line(39,y(t),w-5,y(t),t===0?'style="stroke:var(--ink)"':'')+txt(32,y(t)+4,t.toFixed(2),'end');
+  }
+  const limited=name==='HCN'||name==='HNC';
+  if(limited) z+=line(39,y(data.floor),w-5,y(data.floor),'style="stroke:var(--b);stroke-dasharray:2 3"');
+  el('floor').textContent=limited?'The dotted line is a lower bound for the original vote on this group. Any weights satisfying its averaging rule give at least +0.0205, even with perfect neighbor selection. The tension correction changes what is averaged.':'';
+  scales.forEach((v,i)=>z+=txt(x(i),215,v+'%'));
+  ['original_live','restored_live','k'].forEach((key,l)=>{
+    const color=['var(--b)','var(--c)','var(--a)'][l];
+    z+='<polyline points="'+a.map((d,i)=>x(i)+','+y(d[key])).join(' ')+'" style="fill:none;stroke:'+color+';stroke-width:2" '+(l===0?'stroke-dasharray="5 4"':'')+'/>';
+    a.forEach((d,i)=>{z+='<g transform="translate('+x(i)+' '+y(d[key])+')" fill="'+color+'">'+
+     ['<rect x="-3.5" y="-3.5" width="7" height="7"/>','<path d="M0 -5L4.5 4H-4.5Z"/>','<circle r="4"/>'][l]+'</g>'});
+  });
+  g.innerHTML=z;
+  el('selected').textContent='At '+s+'% the map predicted '+fmt(r.original_live)+'. Restoring local tension gave '+fmt(r.restored_live)+' against '+fmt(r.k)+' calculated.';
+}
+for(const [label,m] of [['Stretch · adaptive','response/live'],['Snapshot · adaptive','static/live'],
+    ['Stretch · direct','response/direct'],['Stretch · fixed links','response/fixed'],['Shuffled links','response/shuffled'],['Reference mean','mean']]){
+  const row=el('scores').insertRow();
+  row.insertCell().textContent=label;data.scores[m].forEach(v=>row.insertCell().textContent=v.toFixed(5));
+}
+el('species').onchange=el('scale').onchange=update;window.addEventListener('resize',update);update();
+</script></body></html>
