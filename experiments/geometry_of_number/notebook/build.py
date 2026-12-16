@@ -19,6 +19,7 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "universes/comparison.html": ("universes", "Product tables · Simultaneous and delayed touches", 576, 716),
     DATA / "trace/comparison.html": ("trace", "Experiment · When can a quiet listener remember?", 635, 785),
     DATA / "living/comparison.html": ("living", "Measurement · Read a missing product", 590, 724),
     HERE / "response.html": ("impulse", "Response · What survives a nudge?", 565, 736),
@@ -62,16 +63,17 @@ def checked_proofs():
                 raise ValueError("Duplicate local declaration")
             declarations.update(item["dependencies"])
         records.append(receipt)
-    # The fan corollary imports the later Foundation delivery and has its own receipt.
-    folder = TRACK / "trace/lean"
-    receipt = folder / "receipt.json"
-    item = json.loads(receipt.read_bytes())
-    fan = folder / item["proof"]
-    if (sha256(fan.read_bytes()).hexdigest() != item["sha256"]
-            or declarations.intersection(item["dependencies"])):
-        raise ValueError("Changed fan proof or overlapping declarations")
-    declarations.update(item["dependencies"])
-    records.extend((fan, receipt))
+    # Each later domain corollary imports the prebuilt Riemann Foundation delivery.
+    for prefix in ("trace/lean", "universes/lean", "universes/interaction"):
+        folder = TRACK / prefix
+        receipt = folder / "receipt.json"
+        item = json.loads(receipt.read_bytes())
+        src = folder / item["proof"]
+        if (sha256(src.read_bytes()).hexdigest() != item["sha256"]
+                or declarations.intersection(item["dependencies"])):
+            raise ValueError(path_key(src))
+        declarations.update(item["dependencies"])
+        records.extend((src, receipt))
     return records, len(declarations)
 
 
@@ -120,7 +122,8 @@ def chapter(source, references):
                      ("When does a difference count?", "choice")],
         "response": [("Touch just one clock", "impulse"),
                      ("Reading a hidden product", "living"),
-                     ("A memory with a deadline", "trace")],
+                     ("A memory with a deadline", "trace"),
+                     ("When grouping changes the answer", "universes")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -143,7 +146,9 @@ def figure(label):
 def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
-    sources.update((DATA / "trace/SHA256SUMS", TRACK / "trace/REVIEW.md",
+    sources.update((DATA / "universes/SHA256SUMS", TRACK / "universes/REVIEW.md",
+                    TRACK / "universes/TABLES.md", TRACK / "universes/POST_RUN_REVIEW.md",
+                    DATA / "trace/SHA256SUMS", TRACK / "trace/REVIEW.md",
                     DATA / "living/SHA256SUMS", TRACK / "living/REVIEW.md", TRACK / "living/FREE.md",
                     DATA / "receipts.sha256", DATA / "order_clues/receipts.sha256",
                     TRACK / "order_clues/PROTOCOL.md", TRACK / "order_clues/REVIEW.md"))

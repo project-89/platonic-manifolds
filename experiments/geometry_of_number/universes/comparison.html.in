@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading the same products together and from memory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,#19363b);font-variant-numeric:tabular-nums}main{max-width:800px;margin:auto;--line:var(--border,#c3d0cf);--mut:var(--muted-foreground,#4a6268);--bar:var(--chart-2,#0b837c);--other:var(--chart-1,#3977a6)}
+p{margin:0 0 8px;text-wrap:pretty}small{color:var(--mut);font-size:12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 14px}
+select{border:1px solid var(--line);border-radius:var(--radius,5px);color:inherit;background:transparent;padding:5px;font:inherit;font-size:13px;cursor:pointer}option{background:var(--background,white);color:var(--foreground,#173439)}
+.row{display:grid;align-items:center;grid-template-columns:144px 1fr 80px;gap:10px;min-height:32px}
+.row b{text-align:right;font-weight:600}.scale{display:flex;justify-content:space-between}.ticks{min-height:24px;color:var(--mut);font-size:12px}
+.bar{display:flex;height:12px;overflow:hidden;border-radius:3px;background:color-mix(in srgb,var(--line) 48%,transparent)}
+.cut{margin:6px 0;border-top:1px dashed var(--line)}
+#info{display:block;margin-top:8px;border-top:1px solid var(--line);padding-top:10px}
+#rule{margin-top:9px}#scaleNote{flex:1;text-align:right}
+@media(max-width:510px){.row{grid-template-columns:111px 1fr 62px;gap:6px;font-size:12px}.ticks{font-size:11px}select{font-size:12px}#scaleNote{flex-basis:100%;text-align:left}}
+</style></head><body>
+<main>
+<p>Touch both inputs together, or touch one, wait until the clocks fall quiet and ask with the other. Can the motion tell us which symbol is their product?</p>
+<small>Technical Details &amp; Receipts · PRELIMINARY / EXPLORATORY</small>
+<nav><select id="mode" aria-label="How to probe">
+<option value="memory">Delayed · reset hands</option><option value="natural">Delayed · natural settling</option>
+<option value="joint">Together · living</option><option value="simultaneous_fixed">Together · fixed</option><option value="fixed">Delayed · fixed</option><option value="shuffled">Delayed · shuffled strengths</option>
+</select><select id="size" aria-label="Table size"><option value="16">16 symbols</option><option value="8">8 symbols</option></select>
+<small id="scaleNote"></small></nav>
+<div class="row ticks"><span>Product rule</span><span class="scale"><span>0%</span><span>50%</span><span>100%</span></span><b>Correct</b></div>
+<div id="plot"></div>
+<small id="info"></small>
+<p id="rule"></p>
+<small>All products are wired in. The identity and repeated inputs are excluded. Ties count as misses. The broken control keeps the total output counts but breaks row and column balance.</small>
+</main>
+<script>
+const data=DATA,el=id=>document.getElementById(id);
+const labels={two:'Two exchanges',closed:'Three exchanges',xor:'XOR',trade:'One exchange',cyclic:'Cyclic addition',broken:'Broken control'};
+function draw(){
+ const n=el('size').value, mode=el('mode').value, panel=data[n], delayed=mode!=='joint'&&mode!=='simultaneous_fixed';
+ el('scaleNote').textContent=delayed?'Ordered questions':'Unordered questions';
+ el('plot').innerHTML=Object.entries(labels).map(([key,label],i)=>{
+  const x=panel[key][mode], pct=x.correct/x.questions*100;
+  return (i===2?'<div class="cut"></div>':'')+'<div class="row"><span>'+label+'</span><div class="bar" role="img" aria-label="'+pct.toFixed(1)+' percent"><div style="width:'+pct+'%;background:var(--'+(i<2?'bar':'other')+')"></div></div><b>'+x.correct+' / '+x.questions+'</b></div>'
+ }).join('');
+ el('info').textContent=(n==='16'?'The first two rows are new structures. The others were used in development.':'Both top rows are renamed development tables. This size checks relabeling.')+' '+(delayed?'Only the second input is given to the reader.':'The reader subtracts the effects of touching each hand separately.');
+ el('rule').textContent='With three exchanges, grouping changes the answer on '+panel.closed.assoc+' of '+(n**3).toLocaleString('en-US')+' triples. Applying the same input twice still undoes its effect on every symbol.';
+}
+el('mode').onchange=el('size').onchange=draw;draw()
+</script></body></html>

@@ -115,6 +115,14 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **HYPOTHESIS · Decision rule across R-H.** Separate detection, attribution and held-out usefulness. Lock the independent unit, number of worlds or histories, probe amplitudes, common delays, readout, contrast, error floor, minimum useful effect and multiple-testing policy before a run. Use paired worlds or histories for inference. Sites, repeated amplitudes and time ticks within a world are repeated measurements. Retain every failure and compare live and control arms with the same tuning allowance.
 
+### R-U1 and R-U2 · Can two worlds share a measurement?
+
+**PROVEN (Lean 4).** [The matched-table experiment](../../experiments/geometry_of_number/universes/README.md) distinguishes two observations. For full Latin tables BᵀB forgets the product rule. The mixed instantaneous effect of equal pulses at distinct inputs can recover their product outside those inputs at unit strengths, given a complete table with the two orders agreeing.
+
+**PRELIMINARY / EXPLORATORY.** In the two new 16-symbol cases simultaneous scores tied the fixed controls at 105/105. A delayed read after a living write gave 202/210 and 210/210. All 8 errors selected the missing input for the reversed question. These tests address access to a complete table. [Locked scope](../../experiments/geometry_of_number/universes/PROTOCOL.md) · [Replay](../../experiments/geometry_of_number/universes/REPLAY.md).
+
+**HYPOTHESIS · Before scaling.** Test the inverse-question explanation on unseen tables. Lock predictions for errors when a⋆c=b and b⋆c=a disagree, with c=a⋆b. Separate a failure of the minimum-response decoder from missing information by comparing readers of the same response. Keep role counts, local balance, pulse strength and time fixed. R-U3 capacity and dimensionality require independent changes in the number of simultaneous records and the representation dimension. Increasing table size alone changes both observations and available connections.
+
 ### Crossed worlds · Where did the shape enter?
 
 **HYPOTHESIS · Companion to the lattice experiments.** Use synthetic worlds with an inspectable answer key. Keep a common reserved, uncensored set of probes in each world. Specify corresponding probes and units before cross-world comparisons.

@@ -16,6 +16,8 @@ The notebook preserves how a question about language became a question about the
 
 **PRELIMINARY / EXPLORATORY · Intervention and memory.** [A memory with a deadline](../../../results/geometry_of_number/trace/comparison.html) reads from the [two follow-ups](../trace/README.md). It separates recovery of full distinctions from resolution by collapse, and natural from forced quiet.
 
+**PRELIMINARY / EXPLORATORY · Balanced tables.** [Simultaneous and delayed products](../../../results/geometry_of_number/universes/comparison.html) compares [complete wired tables](../universes/README.md). It separates fresh larger structures from relabeling checks and shows all control scores including ties as misses.
+
 ### Offline edition
 
 From the repository root use Python 3.11 and markdown-it-py 4.3.0 for byte replay. The reader has no external runtime dependencies.
@@ -27,4 +29,4 @@ node experiments/geometry_of_number/notebook/test_figures.mjs
 (cd results/geometry_of_number && shasum -a 256 -c notebook.sha256)
 ```
 
-The build reads local source and hashes. It embeds the Markdown chapters, nine interactive figures and direct local references in [one HTML file](../../../results/geometry_of_number/notebook.html). Open the file locally with JavaScript enabled to use the figures. Chapter text, proof sources and receipts are also present without scripting. The source drawer presents the linked local files verbatim. Only deliberate visits to the external manuscript links require a network connection. Paths inside that source text are repository references. The full raw data, external dependencies and compiled proof objects remain in their respective repositories. Use the [proof replay](../../../docs/geometry_of_number/LEAN.md) to rerun Lean. The HTML builder only checks recorded source hashes, links and the deterministic edition.
+The build reads local source and hashes. It embeds the Markdown chapters, ten interactive figures and direct local references in [one HTML file](../../../results/geometry_of_number/notebook.html). Open the file locally with JavaScript enabled to use the figures. Chapter text, proof sources and receipts are also present without scripting. The source drawer presents the linked local files verbatim. Only deliberate visits to the external manuscript links require a network connection. Paths inside that source text are repository references. The full raw data, external dependencies and compiled proof objects remain in their respective repositories. Use the [proof replay](../../../docs/geometry_of_number/LEAN.md) to rerun Lean. The HTML builder only checks recorded source hashes, links and the deterministic edition.

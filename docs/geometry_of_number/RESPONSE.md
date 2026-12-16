@@ -122,6 +122,14 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PRELIMINARY / EXPLORATORY** · Waiting before asking and waiting after asking both mattered. The trace fell below threshold by wait 96. Even at wait 8 the responses tied if measured 4 time units after the probe. Read the [comparison](../../results/geometry_of_number/trace/comparison.html) alongside the [protocol](../../experiments/geometry_of_number/trace/PROTOCOL.md) and [replay](../../experiments/geometry_of_number/trace/REPLAY.md). This was a designed binary question. Generalization to richer histories is open.
 
+### When grouping changes the answer
+
+**PROVEN (Lean 4).** For a complete balanced table, adding up which symbols share each product in the signed pairwise summary loses the rule. [The underlying theorem](LEAN.md) concerns a specific summary. Give both operands equal pulses. Measure how each other hand starts moving. Subtract what each pulse did by itself. At unit strengths, when the queried orders agree and the product is a third site, the extra term picks out exactly that product.
+
+**PRELIMINARY / EXPLORATORY.** We [tried both questions](../../experiments/geometry_of_number/universes/README.md) with the products already wired in. Simultaneous retrieval gave 105/105 on each new 16-symbol structure, even with frozen strengths. We then nudged the first input and waited. After a reset, the reader saw only the second input and the signed response. Mean-only strengths gave ties, while the retained strengths yielded 202/210 and 210/210. [See the controls](../../results/geometry_of_number/universes/comparison.html).
+
+**PRELIMINARY / EXPLORATORY · Post hoc.** Every miss in the first new structure picked x such that a⋆x=b when the question asked for a⋆b. For example, 2⋆1=7 there. The reader picked 3, for which 2⋆3=1. In the other new structure the same operation applied twice always undoes itself. Multiplication and this reverse question agree, even though changing brackets can change a product. These are custom operations on anonymous labels.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.

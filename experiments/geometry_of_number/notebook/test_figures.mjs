@@ -145,3 +145,23 @@ for (const size of ['both','4','8']) for (const method of ['reset','natural']) {
     ]));
 }
 console.log('PASS intervention and memory comparisons for all menu settings');
+
+const latin = '../../../results/geometry_of_number/universes/';
+const tablesPanel = figure(latin + 'comparison').elements;
+for (const [mode, panelKey, reader] of [
+    ['memory','memory','reset'], ['natural','memory','natural'], ['fixed','memory','frozen'],
+    ['shuffled','memory','shuffle'], ['joint','joint','live'], ['simultaneous_fixed','joint','frozen']
+]) {
+    const cases = JSON.parse(readFileSync(new URL(latin+panelKey+'/report.json', import.meta.url),'utf8'));
+    for (const test of cases) {
+        tablesPanel.mode.value = mode;
+        tablesPanel.size.value = String(test.n);
+        tablesPanel.size.onchange();
+        assert.deepEqual(fractions(tablesPanel.plot),
+            ['two','closed','xor','trade','cyclic','broken'].map(key => {
+                const result = test.scores[key][reader];
+                return [result.correct,result.questions];
+            }));
+    }
+}
+console.log('PASS all matched-table charts against both parallel reports');

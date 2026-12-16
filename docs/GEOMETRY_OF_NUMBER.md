@@ -67,6 +67,8 @@ At 256 clues, 96.36% of unseen reversal comparisons were forced conditional on p
 
 **PRELIMINARY / EXPLORATORY** · [R-G1 intervention and R-H2](../experiments/geometry_of_number/trace/README.md) separated settlement from short-lived storage. Among 67 qualifying starts, 35 resolved after support versus 14 without support at t = 48. Fixed from birth resolved 67. On a separate scripted fan, paired history recall at wait 8 was 64/64, including after resetting phases. Recall followed transplanted strengths, survived frozen reading and fell below threshold at wait 96. A direct event rule also solved the task. [Measurements](../results/geometry_of_number/trace/comparison.html) · [Replay](../experiments/geometry_of_number/trace/REPLAY.md).
 
+**PROVEN (Lean 4)** · [Paired products](geometry_of_number/LEAN.md) separate the information lost by BᵀB from the immediate interaction of two equal pulses. **PRELIMINARY / EXPLORATORY** · [R-U1 and R-U2](../experiments/geometry_of_number/universes/README.md) tested finite retrieval with simultaneous and delayed operands. The fresh tables both scored 105/105 together. Delayed scores were 202/210 and 210/210. All eight misses answered a division question. These were wired relations. [Comparison](../results/geometry_of_number/universes/comparison.html).
+
 ### Next comparison experiment · Can the changing bonds combine clues?
 
 **HYPOTHESIS · R-F** · Proposed design only. In R-E plasticity saw products and the reader saw comparisons later. Post hoc, 36.33% of transfer reversals at 256 clues required multiple clues under the additive rule. Test for a benefit precisely where clues must be combined.
