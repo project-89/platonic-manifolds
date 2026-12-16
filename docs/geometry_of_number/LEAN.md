@@ -4,7 +4,7 @@
 
 A proof can save an experiment. If a proposed clock must erase every number, a larger clock will make the same mistake. If a path effect is impossible under shared exact transformations, we know where to look for an additional degree of freedom. If every product gives the same signal in two different arrangements, we need an independent way to observe the distinction.
 
-Our proofs have established those limits. They also give us a constructive result. A nontrivial action that closes after a prime number of steps must visit distinct positions before its return. What makes the action nontrivial remains a physical question. The next mathematical step is to connect the motion of every hand and bond to the quantity the system is supposed to increase.
+Our proofs have established those limits. They also give us a constructive result. A nontrivial action that closes after a prime number of steps must visit distinct positions before its return. What makes the action nontrivial remains a physical question. We can now account for the motion of every hand and bond in the same balance. What remains is to learn which arrangement the moving system reaches and whether it can use the distinctions it keeps.
 
 ## Technical Details & Receipts
 
@@ -41,6 +41,16 @@ Our proofs have established those limits. They also give us a constructive resul
 | `CliffordMotherPrimitive.lean` · `cliffordPlaquette_loop_spin_gauge_inv` and `PlaquetteCurvature.lean` · `plaquette_so3` | Invariant scalar loop evidence and an example of a bilinear Lie bracket | Bound the finite-loop error separately. A bracket identity alone supplies no exact multiplication algorithm at finite angles. |
 | `GaugeCoherenceCapitalAndMetriplecticDynamics.lean` · `frustrated_su2_holonomy_ceiling_and_pure_imaginary_witness` | Constraint on saturating all bonds around a quaternion triangle | A point with a free internal frame differs from exact transport of a full frame. Specify what returns. |
 
+### The arithmetic bridge into Foundation
+
+**PROVEN (Lean 4) · Local Foundation delivery.** The original 73 statements are mapped one to one in Foundation revision `e8c700f5854039655f18c672d0daee133d08f711`, based on Steward revision `fb86ad59d75fda51f38f0cddfd2f5b42963b94b6`. That delivery adds 23 public statements, bringing the Foundation group to 96, of which 18 meet the strict spine criterion. The notebook's local count still refers to the original proofs. The delivery revision identifies a branch snapshot, with independent integration pending at handoff.
+
+In that Foundation revision, import `Foundation` and open `Foundation.GeometryOfNumber`. See `docs/geometry_of_number/README.md` for replay, `theorems.tsv` there for the source map and `Dependencies.lean` for the proof dependencies. The pinned Platonic Manifolds source revision is `75febf39fda682137d836db662630be3caa73ea7`.
+
+- **PROVEN (Lean 4) · Energy.** In `Foundation/Rung0_Substrate/GeometryOfNumber/ProductEnergy.lean`, `matrix_product_table` and `clifford_product_table` express the same product agreement through the matrix and Clifford bonds. One operand acts as a rotation while remaining a moving site.
+- **PROVEN (Lean 4) · Motion.** In the same folder, `ProductFlow.lean` projects the triad force onto phase motion. A repeated input contributes twice. An input that is also the result cancels in those roles. The maintenance bill still counts each row once. `tableCapital_derivative` allows external work to be separated from the autonomous change.
+- **PROVEN (Lean 4) · Joint ascent.** In `Foundation/Rung2_Matter_3D/GeometryOfNumber/Ascent.lean`, `product_clr` identifies the alignment-dependent update. For the fixed finite table in [R-G1](PROGRAM.md), `product_ascent_nonneg` proves the instantaneous sign given positive strengths, positive r, nonnegative η and the specified phase and bond derivatives. This leaves solution existence, sustained positivity, finite-step accuracy, convergence and the selection of a useful arrangement open.
+
 ### Which capital?
 
 **PROVEN (Lean 4)** · The mother repository's `INTELLIGENCE_CONJECTURE.md` and `docs/CoherenceAscent.lean` distinguish free capital F = A − M from spectral capital Cₚ = A D in their matched pairwise setting. A is weighted agreement, M is maintenance and D is the participation ratio raised to p. Thus Cₚ = (F + M)D there. A positive slope for F alone leaves both M and D free to change. The historical alignment-times-composite-richness measure is retired as capital of record.
@@ -49,10 +59,10 @@ Our proofs have established those limits. They also give us a constructive resul
 
 ### Proof queue
 
-**HYPOTHESIS · Open formal work.** The following are target statements or proof strategies. None is counted in the receipts above. A counterexample narrowing a target is an acceptable closure.
+**HYPOTHESIS · Remaining formal work.** The first two entries record where the continuous proofs now end. The remaining targets and proof strategies are open. A counterexample narrowing a target is an acceptable closure.
 
-1. **Every role contributes.** For the signed incidence matrix B in R-G1 prove that the phase gradient of Σ K cos(Bθ) is −Bᵀ(K sin(Bθ)). Include a square, an identity role and a changing operation slot. Check the expression against the triad derivative. This is the first obligation before a solver can claim the intended forces.
-2. **An energy for moving triples.** Use the previous derivative and the positive-strength maintenance law to obtain the continuous joint balance in the [plan](PROGRAM.md). Separate external drive as an explicit work term. Prove a finite-step error bound or implement a step acceptance test. A continuous balance alone places no guarantee on a fixed-step trace.
+1. **Every role contributes · PROVEN (Lean 4).** The Foundation bridge above gives the phase gradient of Σ K cos(Bθ) as −Bᵀ(K sin(Bθ)) in R-G1. Check any solver against this expression, including squares and repeated sites.
+2. **An energy for moving triples · PROVEN (Lean 4) for the continuous balance.** The [plan](PROGRAM.md) records the conditions. **HYPOTHESIS · Open numerical work.** Prove a finite-step error bound or implement a step acceptance test. A continuous balance alone places no guarantee on a fixed-step trace.
 3. **What the motion can distinguish.** Show that a phase shift α with Bα in integer multiples of 2π leaves the full proposed vector field equivariant. Then, under an explicit uniqueness premise, relate trajectories starting at shifted initial states. Treat noise by a specified coupling of realizations. The [existing pointwise result](../../experiments/geometry_of_number/clifford_cycle/Triangle.lean) is an input to this proof.
 4. **Count equivalent outcomes.** For a uniform invariant initialization and an equivariant solution map, prove equality of the probabilities of individual exact character outcomes under an invariant conditioning event of positive probability. Address numerical neighborhoods, overlapping tolerances, unresolved outcomes and shorter periods separately. Without this step a preference can be mistaken for multiplicity.
 5. **Many labels on one plane.** For a unit complex u of odd prime order p and zⱼ = uʲ, prove that the real Gram matrix has participation ratio 2. A route is to sum Re(w)² = (1 + Re(w²))/2 over all pairs and use `closed_phase_sum_zero` at u². Handle the antipodal pair separately, which has two labels and rank one. This isolates identity count from effective dimension.

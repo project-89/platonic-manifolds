@@ -34,13 +34,13 @@ These tracks meet when we ask what the observer can do with a distinction that i
 
 **HYPOTHESIS · First arithmetic lattice test.** The input is an anonymous table of ordered roles a, b → c. No numeric label, target orientation, prime list or desired rank enters the state. The calibration rule itself supplies phase composition. A separately scored discovery arm must withhold this information if it claims to learn the rule.
 
-**ALGEBRAIC IDENTITY · Candidate dynamics.** Write one row of B per triple with +1 for each operand occurrence and −1 for the result, adding contributions for repeated symbols. With angles θ, define δ = Bθ and agreement c = cos δ. Let R(K) = I₁(K)/I₀(K) and U′(K) = 2K/(r R(K)) on positive K. With fixed support and no drive, consider
+**PROVEN (Lean 4) · Conditional continuous balance.** Write one row of B per triple with +1 for each operand occurrence and −1 for the result, adding contributions for repeated symbols. With angles θ, define δ = Bθ and agreement c = cos δ. Let R(K) = I₁(K)/I₀(K) and U′(K) = 2K/(r R(K)) on positive K. With fixed support and no drive, consider
 
 - F = Σₑ [Kₑ cos δₑ − U(Kₑ)].
 - θ̇ = −Bᵀ(K sin δ), with elementwise multiplication inside.
 - K̇ₑ = η [R(Kₑ) cos δₑ − 2Kₑ/r].
 
-The chain rule gives dF/dt = ‖θ̇‖² + Σₑ η R(Kₑ)(cos δₑ − U′(Kₑ))² along smooth trajectories obeying those equations. The coupling weights move. The fixed arm is a control. A separate drive adds its own work term. Check the [Lean obligations](LEAN.md) before crediting a simulator. This derivation assumes positive strengths, positive r and nonnegative η. It does not show convergence or useful learning. A finite step can violate the continuous balance.
+The chain rule gives dF/dt = ‖θ̇‖² + Σₑ η R(Kₑ)(cos δₑ − U′(Kₑ))² along smooth trajectories obeying those equations. The coupling weights move. The fixed arm is a control. A separate drive adds its own work term. The [Foundation proof](LEAN.md) checks the instantaneous balance for a finite table given these derivatives. A simulator needs a separate check. This derivation assumes positive strengths, positive r and nonnegative η. It does not show convergence or useful learning. A finite step can violate the continuous balance.
 
 **HYPOTHESIS · Run in this order.**
 
