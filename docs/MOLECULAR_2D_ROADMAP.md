@@ -4,6 +4,21 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5L hydration and melting](../experiments/molecular_2d_hydration_multi/README.md)** ·
+Holding one band fixed, unfitted adaptive 2D and ZeroNN had neighborhood
+agreement on melting (0.27085) and hydration (0.32041). Random codes
+matched the raw pattern. Removing equality and order left 0.00066
+and 0.00028, with swap tails 0.037 and 0.460. A shared supervised map
+assigned 7/20 melting pairs and 13/13 hydration pairs to unseen wording.
+Two numerical ranks gave 16/20 and 12/13. Higher mass alone ordered
+19/20 melting pairs. [Inspect both tests](../results/molecular_2d_hydration_multi/comparison.html).
+**PROVEN (Lean 4)** · [One specified band alone](../experiments/molecular_2d_hydration_multi/lean/README.md)
+imposes a 75% ceiling on equally weighted reciprocal tests. One scalar
+encoding both bands escapes the premise and reached 79.81% empirically.
+**HYPOTHESIS** · Expand measured pairs with balanced mass reversals
+and freeze wording on separate text-only calibration data. Require
+transfer in both mass directions beyond size and numerical controls.
+
 **PRELIMINARY / EXPLORATORY · [I5K fixed molecular input, new language](../experiments/molecular_2d_hydration_language/README.md)** ·
 With new wordings on the 39 I5J indirect pairs, the supervised descriptor
 map gave both ZeroNN and Qwen 32/39. Order alone gave 31/39. Both beat
@@ -16,9 +31,8 @@ left 0.00604 and 0.01143, with swap tails 0.306 and 0.006.
 **PROVEN (Lean 4)** · [Language controls](../experiments/molecular_2d_hydration_language/lean/README.md)
 explain why all 24 permutations average to half credit and why a
 normalized scalar difference encodes only order.
-**HYPOTHESIS** · Hold one property band constant and vary a second
-measured property. Require a gain beyond ordinal and shared-ID controls
-with fresh molecular families and unseen phrasings.
+**PRELIMINARY / EXPLORATORY** · I5L tested this prediction on new
+structures with a second physical measurement and unseen wording.
 
 **PRELIMINARY / EXPLORATORY · [I5J descriptor subtraction](../experiments/molecular_2d_hydration_residual/README.md)** ·
 On 39 fresh indirect pairs, ordinary descriptors matched Qwen descriptions

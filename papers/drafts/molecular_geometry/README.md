@@ -32,6 +32,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5K](../../../experiments/molecular_2d_hydration_language/README.md) held the I5J molecular descriptors fixed and changed the evaluation wording. Standalone ZeroNN and Qwen each assigned 32/39 pairs correctly. Order alone gave 31/39. The adaptive molecular chart gave ZeroNN 23/39 in a separate follow-up. Unfitted adaptive-to-ZeroNN neighborhood alignment was positive on both indirect panels. After removing shared energy bands, the remaining agreement varied between panels. Present this as a limit on the interpretation of supervised transfer. No new causal intervention or full-space rotation is established. Keep this follow-up separate from the frozen manuscript replay.
 
+**PRELIMINARY / EXPLORATORY** · [I5L](../../../experiments/molecular_2d_hydration_multi/README.md) tests a second physical property. Unfitted neighborhoods agree on both tasks, but random tokens reproduce the coarse agreement. The supervised adaptive map to ZeroNN matches 13/13 hydration pairs and just 7/20 melting pairs. Two numerical ranks give 12/13 and 16/20. Mass alone orders 19/20 melting pairs. Use this as a boundary on the interpretation of a shared geometry. The two tests share 17 molecules and provide no additional evidence of causal steering.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

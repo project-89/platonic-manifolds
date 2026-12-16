@@ -13,3 +13,11 @@
 ### R1 · Scoring
 
 > Story Emerging from the Data · PRELIMINARY / EXPLORATORY · R1 scoring review found no blocking science or implementation errors. Conditioning uses the correct held axis, the U-centering and independent block projections are correct, both tasks reuse the same reference-only polar fits, and paired draw indices plus mean-of-seed credits agree with the protocol. Clarify in reporting that the adjusted CKA pass requires both raw and adjusted flags (report.py stores them separately) and the ordinal comparator is one joint two-coordinate target. The swap tails are descriptive reassignment screens, as specified. No outcomes computed.
+
+### Independent post-run reconstruction
+
+> Independent geometry cross-check passed. I regressed unordered similarity edges on their two node effects within each held band, then removed equality and ordinal edge products by block. Adaptive ZeroNN melting CKA 0.270848493 (tail .026), adjusted 0.000659231 (.037). Hydration 0.320406099 (.003), adjusted 0.000280059 (.460). All 1,000 draws for ZeroNN, Qwen and five controls matched <1e−11. The tiny residual passes only on melting.
+
+> Independent assignment replay passed. From live features and language tables, dual-Gram PCA + direct QR of full phrase tables reproduced all 25 arms over 1,000 reference assignments within 1e−9 and every ZeroNN paired control tail. ZeroNN margins yielded 7/20 (.425), 13/13 (.001), joint ordinal 16/20 (.053), 12/13 (.004), Qwen 12/20 (.141), 12/13 (.017). Hydration ZeroNN vs ordinal tail .386. On six overlapping mass reversals ZeroNN got 1, Qwen 2, ordinal 5. No numerical defects. Melting survives only the direct geometry screen, with a tiny adjusted score and an unresolved size confound.
+
+**PRELIMINARY / EXPLORATORY** · This reconstruction covers the primary adaptive analysis. It does not independently audit the sources of individual laboratory measurements, every secondary molecular view or the separate post hoc wording exercise.
