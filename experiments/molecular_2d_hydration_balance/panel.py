@@ -62,7 +62,7 @@ def direction(a,b,task):
     return 1 if dm*(a[key]-b[key])>0 else -1
 
 
-def match(rows,task):
+def match(rows,task,gap_check=False):
     """Disjoint max cardinality with zero net mass sign in every held band."""
     axis = TASKS.index(task)
     edges = []
@@ -73,18 +73,20 @@ def match(rows,task):
             continue
         size = abs(a["mass"]-b["mass"])/max(a["mass"],b["mass"])
         gap = abs(a["dg"]-b["dg"])/.5 if task=="melting" else abs(a["mp"]-b["mp"])/7
-        edges.append((i,j,sign,a["bands"][axis],round(10000*(size+gap))))
+        block = (a["bands"][axis],int(abs(a["mass"]-b["mass"])//25) if gap_check else 0)
+        edges.append((i,j,sign,block,round(10000*(size+gap))))
     if not edges:
         return []
     n = len(rows)
-    a = np.zeros((n+3,len(edges)))
+    blocks = sorted({e[3] for e in edges})
+    a = np.zeros((n+len(blocks),len(edges)))
     for c,(i,j,d,held,_) in enumerate(edges):
         a[[i,j],c] = 1
-        a[n+held,c] = d
+        a[n+blocks.index(held),c] = d
     # The total tie-break penalty of any matching is less than one pair.
     cost = -1+np.array([e[-1] for e in edges])/(20001*n)
     fit = milp(cost,integrality=1,bounds=Bounds(0,1),
-               constraints=LinearConstraint(csc_matrix(a),0,np.r_[np.ones(n),np.zeros(3)]),
+               constraints=LinearConstraint(csc_matrix(a),0,np.r_[np.ones(n),np.zeros(len(blocks))]),
                options={"mip_rel_gap":0.})
     if not fit.success:
         raise RuntimeError(fit.message)
@@ -137,6 +139,26 @@ def check(body):
                 net[a["bands"][TASKS.index(task)]] += sign
             if len(ids)!=len(set(ids)) or any(net.values()):
                 raise ValueError("Disjointness or balance")
+
+
+def sensitivity(body):
+    extra = {}
+    for group in ("direct","indirect"):
+        ids = [i for i,r in enumerate(body["rows"]) if r["group"]==group]
+        rows = [body["rows"][i] for i in ids]
+        extra[group+"_gap"] = {}
+        for task in TASKS:
+            picked = match(rows,task,gap_check=True)
+            net = Counter()
+            for i,j in picked:
+                a,b = rows[i],rows[j]
+                key = (a["bands"][TASKS.index(task)],int(abs(a["mass"]-b["mass"])//25))
+                net[key] += direction(a,b,task)
+            if (any(net.values()) or len({i for p in picked for i in p})!=2*len(picked)
+                    or any(not possible(rows[i],rows[j],task) for i,j in picked)):
+                raise ValueError("Gap match")
+            extra[group+"_gap"][task] = [[ids[i],ids[j]] for i,j in picked]
+    return extra
 
 
 def panel():
