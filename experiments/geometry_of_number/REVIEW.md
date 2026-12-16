@@ -21,3 +21,11 @@ The reviewers agreed that the arithmetic symmetry limits which distances a map c
 > ## Technical Details & Receipts
 >
 > PRELIMINARY / EXPLORATORY · R1 read-only review of PROTOCOL.md, measure.py, setup.py, rings.py and report.py. Independently checked 66 disjoint rings, alternating gcd conditions, gap multisets and 160 translated cases from panel.json. All 160 source crossings disappear in kelvin. Fahrenheit crosses in 28/160 originals and 29/160 controls. Keep conversions as sensitivity checks. The star field, fixed-support CLR derivative, neighbor indexing, nuisance split, seed averaging and decision conjunctions agree with the protocol. No atlas scoring or edits.
+
+**PRELIMINARY / EXPLORATORY** · Language post-run review, verbatim.
+
+> The language comparison came back negative for shared factors and for adaptive improvement. The word reversal reproduces, with an important confound. Across the hundreds boundary the nearer phrase always changes token length. After translation all candidate lengths match. Shared wording, length and place value change together. An equal-length control would separate them.
+>
+> ## Technical Details & Receipts
+>
+> PRELIMINARY / EXPLORATORY · Independent read-only replay at 0495859 used archived token rows, ring selection and neighbors. I checked all nearest similarities, recomputed the adaptive updates in the original vector space, restored the shuffled codebooks by seed and refit the nuisance model by pivoted QR. All 640 ring sign screens and both overall verdicts matched. Maximum absolute errors were 8.89e−16 for edges and margins, 2.45e−15 for final couplings and 5.82e−13 for nuisance predictions. English word choices were 0/160 vs 160/160, plain digits 71/160 vs 107/160. Near–anchor lengths differed in 160/160 source crossings and 0/160 translations. No independent retokenization or corpus rebuild, no production functions or edits.
