@@ -64,9 +64,10 @@ def checked_proofs():
                 raise ValueError("Duplicate local declaration")
             declarations.update(item["dependencies"])
         records.append(receipt)
-    # Each later domain corollary imports the prebuilt Riemann Foundation delivery.
+    # Later receipts use one file each and the pinned Foundation environment.
     for prefix in ("trace/lean", "universes/lean", "universes/interaction",
-                   "inversion/lean", "orientation_proof"):
+                   "inversion/lean", "orientation_proof", "primitive_rays",
+                   "additive_view", "finite_response", "prime_endpoint"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
         item = json.loads(receipt.read_bytes())
@@ -74,6 +75,9 @@ def checked_proofs():
         if (sha256(src.read_bytes()).hexdigest() != item["sha256"]
                 or declarations.intersection(item["dependencies"])):
             raise ValueError(path_key(src))
+        for name, digest in item.get("local_sha256", {}).items():
+            if sha256((TRACK / name).read_bytes()).hexdigest() != digest:
+                raise ValueError(name)
         declarations.update(item["dependencies"])
         records.extend((src, receipt))
     return records, len(declarations)

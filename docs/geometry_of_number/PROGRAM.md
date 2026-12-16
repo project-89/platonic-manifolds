@@ -127,6 +127,16 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **PROVEN (Lean 4).** [Weighted readings and orientation](LEAN.md) give the linear sensitivity, a conditional inverse-choice rule, and the mixed observation of directional imbalance. The quaternion evolution and creation of that imbalance remain outside the proof.
 
+### R-P1 · Can a response identify the ingredients of multiplication?
+
+**HYPOTHESIS · Parallel study.** The prime experiment lives on `research/euler-prime-geometry`, starting from the arithmetic notebook at `347eef64137c21ffbd1dbd2c7ef8a6c04678c611`. Its protocol and results belong under `experiments/geometry_of_number/primes/` and `results/geometry_of_number/primes/` there. The common mathematical results and memory program remain in this notebook. The experiment needs its own receipt before any numerical claim.
+
+- Can a reader recover the unordered set of primitive symbols, then reconstruct the count of each ingredient in each symbol under one common relabeling? Keep the number of ingredients, factor counts, prime names and usual order hidden.
+- Hold back the only visible decomposition of some composites. Compare with the rule that anything absent from the output column is prime. Separate raw observations from a declared filter, direct algebra and frozen connections at the same accumulated pull.
+- Record omitted or extra generators, count failures and abstentions. Recovery and a specific benefit from changing couplings are different questions. These finite tables cannot establish a result about prime spacing.
+
+**PROVEN (Lean 4).** The [exact test and its limits](../../experiments/geometry_of_number/prime_endpoint/README.md) delimit this experiment. A full finite response can contain extra directions. An ideal endpoint can lose precisely those directions when the supplied products constrain it enough.
+
 ### R-U6 · Can we still read a turn after another history?
 
 **HYPOTHESIS.** Write independent signs on two closed triangles. Compare disjoint sites, a shared site and a shared ordered relation where the table permits it. On XOR, two different closed triples sharing a pair must share the third site, so use a repeated triangle as the full-overlap control. Cross the two independent signs and reverse the write order. Match each sign's age and work accounting against an isolated write. Measure circulation, first-sign and second-sign recall after an identical reset. Use fixed and pair-averaged controls, an explicit sum of isolated responses and the same register baseline. Vary spacing and independently fixed measurement noise. Failure on disjoint triangles at margins that pass in isolation would refute clean composition for that regime. Matching the sum leaves simple addition sufficient.

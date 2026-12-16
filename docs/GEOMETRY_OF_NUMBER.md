@@ -34,6 +34,8 @@ This matters for our work on language and physics. We hid the names of numbers a
 | Adaptive physical representation | Oscillator states, initial couplings, update law and boundary | Beat fixed, reassigned and direct controls on unseen relations at matched input budget |
 | A shared metric | Independently constructed spaces and restricted correspondences | Preserve held-out distances after one calibration, with mismatched and general-linear controls |
 
+**PROVEN (Lean 4)** · [The prime criterion](../experiments/geometry_of_number/prime_endpoint/README.md) identifies unnamed individual ingredients when complete real additive information survives in the responses, the counts are whole and every single ingredient occurs. The raw finite-time observation has a separate obstruction. [R-P1](geometry_of_number/PROGRAM.md) tests the finite instrument.
+
 ### First decisions
 
 | Study | Evidence | Disposition |

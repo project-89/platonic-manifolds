@@ -106,6 +106,12 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **ALGEBRAIC IDENTITY** · When all edges have identical K(t), u(t) = exp(−τ(t) BᵀB)x. A fixed-bond control at matched accumulated coupling traces exactly the same linear response. At finite τ the matrix exponential is invertible, so no nonzero candidate row vanishes exactly. Finite-time rankings and limiting identities are separate tests. Unequal histories can affect the intermediate motion even when the endpoint is identical. This is why [R-H1 and R-H2](PROGRAM.md) measure both the response while it unfolds and the response after agreement returns.
 
+### Which responses could identify a prime?
+
+**PROVEN (Lean 4)** · Suppose each prime in a finite inventory occurs on its own. Suppose too that the exponent columns span every real additive assignment compatible with the visible products. The [endpoint proof](../../experiments/geometry_of_number/prime_endpoint/README.md) uses the same signed corrections as the impulse theorem. Under its exact endpoint conditions, the observed rows are an injective linear image of the factor counts. Separate an outside direction from any mix of other directions. Along it, the first observed point beyond zero is the single copy. This test recognizes a role without using the label.
+
+**PROVEN (Lean 4)** · At a finite wait, take the exact full matrix exponential just described. The [finite-response proof](../../experiments/geometry_of_number/finite_response/README.md) shows that every row still has its own independent direction, even a composite. Exact mixtures of those rows cannot identify a product. A reader might still use information in the relative strength of the responses. An experiment that filters out rapidly fading modes has to count the filter as part of its method.
+
 ### Reading a hidden product
 
 **PRELIMINARY / EXPLORATORY · R-H1.** Start identical clocks at zero. Withhold a pair and its reverse before connecting them. Repeat from the same start, nudging each clock separately in both directions, measuring every signed turn. Now every symbol has a row of responses to those nudges. Add the rows for the operands and find the nearest result row. This external reader knows how composition works. The [experiment](../../experiments/geometry_of_number/living/README.md) asks whether the motions carry enough information for it to succeed.
