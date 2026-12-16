@@ -57,7 +57,9 @@ At 256 clues, 96.36% of unseen reversal comparisons were forced conditional on p
 
 **PROVEN (Lean 4)** · [Checking and choosing](../experiments/geometry_of_number/choice/README.md) give different conclusions. In a common frame the triangle has a margin of 3/2 against every wrong answer. The coincident arrangement ties them all. Both agree perfectly on true products. [Operations](../experiments/geometry_of_number/operations/README.md) shows why a given successor step supplies a ruler, why a shared group law for both arithmetic operations forces collapse, and when exact linear multiplier actions have to commute.
 
-**HYPOTHESIS** · The [research plan](geometry_of_number/PROGRAM.md) preserves R-F and the R-G1 through R-G6 lattice questions, plus the controlled comparison of worlds, observation and readers. The [Lean map](geometry_of_number/LEAN.md) separates checked results from the next proof obligations. The first lattice question is whether a detectable action survives without an externally drawn geometry. Its symmetry control comes first.
+**PROVEN (Lean 4)** · [The geometry of response](geometry_of_number/RESPONSE.md) distinguishes a supplied phase change from a local impulse. A prime count can be read from a prescribed turn even as every true product check stays fixed. Under explicit endpoint conditions, the [response to anonymous site impulses](../experiments/geometry_of_number/response/README.md) tests exactly the real additive consequences of the visible products. Whether living bonds reach that endpoint or carry useful history in the transient remains open.
+
+**HYPOTHESIS** · The [research plan](geometry_of_number/PROGRAM.md) preserves R-F, the R-G1 through R-G6 lattice questions, the R-H1 through R-H3 response tests and the controlled comparison of worlds, observation and readers. The [Lean map](geometry_of_number/LEAN.md) separates checked results from the next proof obligations. The first lattice question is whether a detectable action survives without an externally drawn geometry. Its symmetry control comes first.
 
 ### Next experiment · Can the changing bonds combine clues?
 

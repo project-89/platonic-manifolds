@@ -19,6 +19,9 @@ Our proofs have established those limits. They also give us a constructive resul
 | 15 · prime cycles, Clifford bond, triad, rephasing and spread | [Arithmetic clocks](../../experiments/geometry_of_number/clifford_cycle/README.md) | [Kernel record](../../experiments/geometry_of_number/clifford_cycle/receipt.json) |
 | 7 · operational size, collision of group laws, exact path squares | [Operations](../../experiments/geometry_of_number/operations/README.md) | [Kernel record](../../experiments/geometry_of_number/operations/receipt.json) |
 | 4 · candidate choice and exact margin | [Choosing a product](../../experiments/geometry_of_number/choice/README.md) | [Kernel record](../../experiments/geometry_of_number/choice/receipt.json) |
+| 14 · supplied phase, closed steps, local impulses and directed readout | [Response](../../experiments/geometry_of_number/response/README.md) | [Kernel record](../../experiments/geometry_of_number/response/receipt.json) |
+
+**PROVEN (Lean 4)** · [PhaseResponse.lean](../../experiments/geometry_of_number/response/PhaseResponse.lean) recovers the supplied prime count while every product check is invariant. [Impulse.lean](../../experiments/geometry_of_number/response/Impulse.lean) characterizes the real additive relations that survive under two explicit endpoint conditions. It also gives exact responses for a product and a chain of powers. [Readout.lean](../../experiments/geometry_of_number/response/Readout.lean) gives the normalized component derivative and a directed triangle with identical outputs at baseline and opposite slopes. The [response chapter](RESPONSE.md) distinguishes these proofs from convergence, identification of prime axes and memory.
 
 **PROVEN (Lean 4)** · In [Choice.lean](../../experiments/geometry_of_number/choice/Choice.lean), `equal_fit_different_margin` gives identical true scores in the two arrangements but a gap of 0 versus 3/2 to each wrong answer. This is exact counterfactual scoring in a shared frame. It leaves the selection and recovery of the code open.
 
@@ -56,6 +59,8 @@ Our proofs have established those limits. They also give us a constructive resul
 6. **Guard the zero symbol.** A total multiplicative map from the naturals into a group must send every element to the identity. Cancel f(0) in f(0) f(n) = f(0). Formalize the obstruction and keep zero outside the positive-integer phase model or represent it by an absorbing operation. The previously checked mixed-law theorem has different hypotheses.
 7. **A loop that earns its interpretation.** Prove telescoping for vertex-derived transports Tⱼᵢ = Uⱼ Uᵢ⁻¹. For approximately commuting multiplier squares derive an error bound in terms of the four edge errors and operator norms. Then ask which extra transported directions can turn while a point remains fixed. Keep algebraic order effects separate from temporal memory.
 8. **What would force a Clifford algebra?** Begin with explicit operational assumptions about reversibility, distinguishability and composition. First try to construct countermodels using permutations or ordinary commuting rotations. Identify any independently justified norm and linearity assumptions. Prove or refute the need for a quadratic form and the polarized relation vw + wv = 2⟨v,w⟩ for that form. Invoking the Clifford universal property only after assuming the defining relations gives a representation, leaving the origin of those relations open.
+9. **When does the response reach its predicted limit?** Derive the variational equation for the joint phase and bond flow at exact agreement in R-H1. Prove the norm bound in the [response chapter](RESPONSE.md) on the orthogonal complement of the kernel. Derive the two premises of `impulse_rows_iff` for converged limits and handle the zero matrix separately. For uniform strengths prove the time change, then test its failure under unequal histories. Keep a finite-window approximation separate from the infinite-time statement.
+10. **What can memory change?** Extend the checked R-H3 component derivative to the complete directed readout and its threshold branches. Prove its uniform rescaling invariance on a fixed positive-mass branch and identical full-state replay under a shared input. The checked constructed witness establishes possibility. Evidence of stored language history requires an intervention.
 
 ### Replay the arithmetic spine
 
@@ -64,7 +69,7 @@ Our proofs have established those limits. They also give us a constructive resul
 ```sh
 set -e
 root=experiments/geometry_of_number
-for group in lean order_clues/lean order_clues/sampling order_clues/sampling/general clifford_cycle operations choice; do
+for group in lean order_clues/lean order_clues/sampling order_clues/sampling/general clifford_cycle operations choice response; do
     python3 -B "$root/$group/check.py"
 done
 ```

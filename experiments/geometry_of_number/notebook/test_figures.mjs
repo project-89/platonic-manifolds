@@ -62,3 +62,25 @@ assert(clock.run('ids.every(i=>x[i]===0)'));
 clock.elements.reset.onclick();
 assert(worst() < 1e-10);
 console.log('PASS candidate scores, plane orientation and settling controls');
+
+const impulse = figure('response');
+for (const id of ['a', 'b', 'c', 'pair', 'bond']) {
+    const ui = impulse.elements;
+    ui[id].onclick();
+    assert.equal(ui[id]['aria-pressed'], 'true');
+    const start = Array.from(impulse.run('inputs[selected]'));
+    const initial = start[0]+start[1]-start[2];
+    for (let percent=0; percent<=100; percent++) {
+        ui.relax.value = String(percent);
+        ui.relax.oninput();
+        const [a,b,c] = impulse.run('response(inputs[selected],Number($("relax").value)/100)');
+        assert(Math.abs(a+b-c - initial*(1-percent/100)) < 1e-14);
+        // Independent invariants spanning the two-dimensional kernel.
+        assert(Math.abs(a+c-start[0]-start[2]) < 1e-14);
+        assert(Math.abs(b+c-start[1]-start[2]) < 1e-14);
+        assert(!ui.hands.innerHTML.includes('NaN'));
+    }
+    assert.equal(ui.error.textContent, '0');
+    if (id === 'a') assert.match(ui.hands.innerHTML, /\+2\/3.*−1\/3.*\+1\/3/);
+}
+console.log('PASS site impulses, supplied turn and pure bond change');

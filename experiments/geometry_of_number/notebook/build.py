@@ -16,8 +16,10 @@ DATA = ROOT / "results/geometry_of_number"
 BOOK = DATA / "notebook.html"
 SEAL = DATA / "notebook.sha256"
 CHAPTERS = {DOC / name: slug for name, slug in [
-    ("README.md", "notebook"), ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
+    ("README.md", "notebook"), ("RESPONSE.md", "response"),
+    ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    HERE / "response.html": ("impulse", "Response · What survives a nudge?", 565, 736),
     HERE / "settling.html": ("settle", "Settlement · Nudge a product and follow the factors", 455, 795),
     HERE / "plane.html": ("plane", "Bivector · Turn an arrow", 284, 498),
     HERE / "choice.html": ("choice", "Counterfactual · Hide the correct product", 508, 620),
@@ -26,7 +28,7 @@ FIGURES = {
     DATA / "comparison.html": ("language", "Laboratory · Word order, anonymous products and shared factors", 695, 1130),
 }
 PROOF_DIRS = ("lean", "order_clues/lean", "order_clues/sampling",
-              "order_clues/sampling/general", "clifford_cycle", "operations", "choice")
+              "order_clues/sampling/general", "clifford_cycle", "operations", "choice", "response")
 MD = MarkdownIt("commonmark", {"html": False}).enable("table")
 
 
@@ -74,7 +76,12 @@ def chapter(source, references):
         for item in block.children or []:
             if item.type != "link_open":
                 continue
-            target = (source.parent / item.attrGet("href")).resolve()
+            href = item.attrGet("href")
+            if href.startswith("https://github.com/openai/math/blob/"):
+                item.attrSet("target", "_blank")
+                item.attrSet("rel", "noopener noreferrer")
+                continue
+            target = (source.parent / href).resolve()
             target.relative_to(ROOT)
             if target in CHAPTERS:
                 anchor = CHAPTERS[target]
@@ -93,16 +100,20 @@ def chapter(source, references):
     body = body.replace('<h2>Technical Details &amp; Receipts</h2>',
                         '<h2>Technical Details &amp; Receipts</h2><nav class="sections">' +
                         "".join(headings) + "</nav>")
+    illustrations = {
+        "notebook": [("The shipping limit", "order"),
+                     ("The imaginary unit in a real plane", "plane"),
+                     ("Giving each number a clock", "hands"),
+                     ("Giving each number a clock", "settle"),
+                     ("When does a difference count?", "choice")],
+        "response": [("Touch just one clock", "impulse")],
+    }
+    for title, fig in illustrations.get(prefix, []):
+        pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
+        body, n = pattern.subn(lambda m: m[1] + figure(fig), body)
+        if n != 1:
+            raise ValueError(title)
     if prefix == "notebook":
-        for title, fig in (("The shipping limit", "order"),
-                           ("The imaginary unit in a real plane", "plane"),
-                           ("Giving each number a clock", "hands"),
-                           ("Giving each number a clock", "settle"),
-                           ("When does a difference count?", "choice")):
-            pattern = re.compile('(<h3 id="notebook-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
-            body, n = pattern.subn(lambda m: m[1] + figure(fig), body)
-            if n != 1:
-                raise ValueError(title)
         body += figure("language")
     return f'<article id="{prefix}">{body}<a class="up" href="#contents">Back to contents ↑</a></article>'
 

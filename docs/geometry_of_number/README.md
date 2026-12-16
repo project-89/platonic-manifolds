@@ -141,4 +141,6 @@ Then we asked what would happen if the numbers themselves were oscillators. Coul
 
 > What can the system tell apart, who supplied the distinction, and what can it do tomorrow because it kept that distinction today?
 
+**HYPOTHESIS** · [The geometry of response](RESPONSE.md) asks a question the still picture leaves out. If every hand coincides, can the way the clocks answer a nudge reveal the products that couple them? If two minds fall quiet, can the same word reveal which history each has lived?
+
 [Open the research plan](PROGRAM.md) · [Trace a proof or choose an open lemma](LEAN.md)

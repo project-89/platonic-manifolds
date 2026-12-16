@@ -1,0 +1,147 @@
+# The geometry of response
+
+*The Riemann notebook · From a number at rest to a word in context*
+
+## Story Emerging from the Data
+
+When a bell falls silent, has it lost the shape that gave it its voice? One way to find out is to strike it again. Now imagine that each strike can change the connections inside the bell. Its next sound might tell us something about its past.
+
+We had a version of that question in arithmetic. We gave each number a clock. Every multiplication rule could agree when all the hands pointed straight up. Had we lost every distinction?
+
+**The answer depends on what we can touch and what we can see.** We found a case where touching a single hand is enough. One clock stands for a building block, another for its square and another for its cube. All begin together. Nudge the first hand. If the clocks restore agreement by sharing the corrections allowed by those rules, the turns that remain reveal how many copies went into each product. Nobody had to tell the experimenter how far to move the other hands.
+
+There is a catch. The relationships were already present in the wiring. Even fixed connections can reveal them. And on a closed cycle the same kind of lasting response can vanish altogether. A system might reveal its structure as it moves, then hide it again when it settles.
+
+This gives us a precise question for language. Let different histories change the connections. Clear the recent activity and whisper the same word. If the replies differ, move the learned connections between the listeners and ask again. **Does the reply travel with the connections?** That part remains open.
+
+## Technical Details & Receipts
+
+### What exactly did we disturb?
+
+**HYPOTHESIS · Measurement design.** Define the initial state X, including phases, orientations, bonds, traces and clocks. Fix a drive, the way it enters, an observer h, a delay t and a common source of randomness. Let y(t, ε) = h(Φₜ(X, ε)) be the observation after perturbing the drive or initial state. The susceptibility χ(t) is the derivative of y with respect to ε at zero. Each input direction gives a column, each measured output a row. Different instruments can see different information.
+
+| Intervention · scope | What changes | What we can ask |
+|---|---|---|
+| ALGEBRAIC IDENTITY · Prime phase | All multiples move according to a supplied factor count. | Can an outside observer read the count? |
+| HYPOTHESIS · Local impulse | Only one anonymous hand starts displaced. | What motion propagates through the products? |
+| HYPOTHESIS · Relation | Change a strength, a preferred angle or one visible fact, separately. | Does that intervention exert a force? What changes on the next probe? |
+| HYPOTHESIS · History | Match recent activity but vary the retained connections. | Can the same input predictably reveal the past? |
+
+**ALGEBRAIC IDENTITY** · Identical complete states with identical future dynamics, inputs and random draws have identical responses. A hidden memory requires some difference to survive. Equality of the visible outputs alone leaves room for it. Record the baseline, the transient, the settled output and the response to a later event separately.
+
+### Turn a prime direction
+
+**ALGEBRAIC IDENTITY** · For a positive integer n write vₚ(n) for its count of prime p. Give each prime an independently addressable angle θₚ. Set zₙ = exp(i Σₚ vₚ(n) θₚ). Each sum has finite support. Counts add on products, so zₐᵦ = zₐ zᵦ. At θ = 0 every zₙ is 1. A small turn of the axis for 2 moves the hand of 12 twice as fast as the hand of 6. An axis for 3 moves both equally.
+
+**PROVEN (Lean 4)** · [PhaseResponse.lean](../../experiments/geometry_of_number/response/PhaseResponse.lean) checks the derivative along one real parameter for any starting unit phase z and assigned speed m. Taking m = vₚ(n) gives
+
+```text
+z(s) = z exp(i m s)       z′(0) = i m z       −i conjugate(z) z′(0) = m
+```
+
+**PROVEN (Lean 4)** · The factorization theorem in that file also proves that the entire complex product check conjugate(zₐᵦ) zₐ zᵦ is unchanged by the coordinated turn, for every probe strength and even from imperfect starting positions. The [Clifford bond](../../experiments/geometry_of_number/clifford_cycle/Triangle.lean) takes its real part. At matched bond strengths and parameters the agreement-driven update sees no difference. The speed readout uses a common phase reference and an input channel already indexed by the prime. This gives a calibration, leaving discovery of those channels open.
+
+**ALGEBRAIC IDENTITY** · In this particular family the mixed second derivative is `−v_p(n) v_q(n) z_n`. Given the phase and first slopes, it adds no independent information. A response that changes with history could behave differently. Higher derivatives in chosen coordinates are not automatically intrinsic curvature.
+
+**PROVEN (Lean 4)** · The [triangle](../../experiments/geometry_of_number/choice/README.md) lives in a different arithmetic. Its generator must obey u³ = 1. For any fixed positive period k, a differentiable complex path with u(s)ᵏ = 1 throughout has zero derivative. The separated and coincident choices can both exist with no infinitesimal motion between them through exact solutions. The prime-phase construction on positive integers does not solve the choice problem on the finite cycle.
+
+### Touch just one clock
+
+**ALGEBRAIC IDENTITY** · For a visible product A × B = C write the signed angle error as δ = θ_A + θ_B − θ_C. Its agreement score is cos δ. At perfect agreement a phase displacement with signed error slope d gives a first derivative of zero for the score, even when d is large. The signed sine has derivative d. The cosine has second derivative −d². A genuine multiplicative rephasing has d = 0 and preserves the score at every order. One insensitive instrument can make those cases look the same.
+
+**PROVEN (Lean 4)** · [Impulse.lean](../../experiments/geometry_of_number/response/Impulse.lean) checks an example with distinct sites. Give A a unit of infinitesimal displacement. The product rule subtracts the same correction y from each input and adds it to the output. The response has the form (1−y, −y, y). If it restores the relation, 1−2y = y. The final slopes are **(2, −1, 1)/3**. The second factor turns backward. Moving A and C together by design would give (1, 0, 1) and no correction.
+
+**ALGEBRAIC IDENTITY** · For the [proposed living law](PROGRAM.md), write b = (1,1,−1)ᵀ and τ(t) = ∫₀ᵗ K(s) ds along the unperturbed aligned trajectory. The linear response to an initial vector x is u = x − b(bᵀx)(1 − exp(−3τ))/3. The error bᵀu decays at rate 3K. A change of K alone at agreement supplies no angular force because sin δ = 0. It can change the time course of a *later* kick. Changing the preferred angle inside the sine supplies a different intervention.
+
+[Compare a local nudge, a supplied turn and a change of bond strength](../../experiments/geometry_of_number/notebook/response.html)
+
+### A power chain without names
+
+**PROVEN (Lean 4)** · Give the receiver only the rows A × A = B and A × B = C. Nudge A alone. If y and z are the signed corrections from those rows, the resulting slopes are (1−2y−z, y−z, z). A appears twice in the first row. The corrections leave a + 2b + 3c = 1 for slopes (a,b,c). At restored agreement b = 2a and c = a+b. Thus
+
+```text
+                  A       B       C
+Initial nudge     1       0       0
+Final slope      1/14    2/14    3/14
+```
+
+**PROVEN (Lean 4)** · [power_chain_impulse](../../experiments/geometry_of_number/response/Impulse.lean) derives the second line under these conditions. In the limit of small disturbances, it is the ratio of responses that survives. At zero disturbance the clock hands still coincide. We provided the operation, the role of each site, a signed correction law and a phase observer. A could stand for any generator, including a composite. The response establishes relative repetition within these rules. It cannot identify a particular prime or an absolute size.
+
+### What all the nudges can recover
+
+**PROVEN (Lean 4)** · Let B now denote the matrix of all visible rows, with +1 per input occurrence and −1 for the output. Let column j of P be the response to a unit kick at site j in a shared real phase frame. Suppose every linear combination Px of the responses satisfies both conditions.
+
+- BPx = 0. The endpoint obeys the visible additive constraints.
+- Px = x − Bᵀy for some y. All net corrections come from the signed product rows.
+
+Then [impulse_rows_iff](../../experiments/geometry_of_number/response/Impulse.lean) proves that a proposed row r satisfies rᵀP = 0 exactly when rᵀv = 0 for every v with Bv = 0. The reason is that row corrections leave every such v component unchanged. An additive input must come back intact. This is precisely the real additive test used by the [anonymous product control](../../experiments/geometry_of_number/anonymous/PROTOCOL.md). It does not grant uniqueness if multiple candidates pass.
+
+**ALGEBRAIC IDENTITY** · Under these assumptions P is the orthogonal projector onto ker B because the endpoint lies in that space and the correction is perpendicular to it. The operator depends on the relations and the site metric. Directions in its range can mix under a change of basis. Extracting independent prime labels needs extra structure or calibration. With all rows of a finite group present, any real additive v vanishes because every element has finite order. Missing rows can create false degrees of freedom. A zero response may leave every candidate tied.
+
+**ALGEBRAIC IDENTITY · Conditional dynamics.** For R-G1, use unwrapped angles and differentiate at an aligned trajectory with no continuing external drive. Assuming a smooth flow on fixed support, the phase response u obeys
+
+```text
+θ̇ = −Bᵀ diag(K) sin(Bθ)
+u̇ = −Bᵀ diag(K(t)) B u
+```
+
+The derivative of K multiplies a zero sine. The phase contribution to the first variation of the alignment-driven bond update is also zero. Bonds can continue to move along the base trajectory. A kick can reveal their current arrangement before it causes any first-order change to them.
+
+**ALGEBRAIC IDENTITY · Sufficient condition.** Write Q for the orthogonal projector onto ker B and w = u − Qx. Then Q u remains Qx. If B has a nonzero singular value, let λ be the smallest positive eigenvalue of BᵀB. For nonnegative K with k(t) = minₑ Kₑ(t),
+
+```text
+½ d‖w‖²/dt = −Σₑ Kₑ (Bw)ₑ² ≤ −k(t) λ ‖w‖²
+‖w(t)‖ ≤ exp(−λ ∫₀ᵗ k(s) ds) ‖w(0)‖.
+```
+
+A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unchanged. If bonds fade, the bound may say too little. This calculation concerns the linearization first and its long-time limit second. It does not exchange those limits, prove a discrete integrator converges or guarantee that arbitrary finite displacements stay on the same angle branch.
+
+**ALGEBRAIC IDENTITY** · When all edges have identical K(t), u(t) = exp(−τ(t) BᵀB)x. A fixed-bond control at matched accumulated coupling traces exactly the same linear response. At finite τ the matrix exponential is invertible, so no nonzero candidate row vanishes exactly. Finite-time rankings and limiting identities are separate tests. Unequal histories can affect the intermediate motion even when the endpoint is identical. This is why [R-H1 and R-H2](PROGRAM.md) measure both the response while it unfolds and the response after agreement returns.
+
+### When the same word has a different effect
+
+**HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.
+
+**PROVEN (Lean 4) · A small witness.** Take a triangular network. Each site sends a fraction p clockwise and the rest back the other way. Reverse every preference. The total strength on each pair is unchanged. A uniform input gives the same entire output in both networks. Now shift a small amount s from the last site to the middle site. The first site receives more from one side than it loses from the other, or the reverse.
+
+```text
+       ⎡  0    p  1−p ⎤
+W(p) = ⎢ 1−p   0   p  ⎥      x(s) = (1/3, 1/3+s, 1/3−s)ᵀ
+       ⎣  p   1−p  0  ⎦      y(s) = Wᵀx(s) / sum(Wᵀx(s))
+
+y₀(s) = 1/3 + s(1−2p)       slope at p = 3/4 is −1/2
+                              slope at p = 1/4 is +1/2
+```
+
+[Readout.lean](../../experiments/geometry_of_number/response/Readout.lean) checks equality of the entire baseline output and opposite derivatives, using |s| < 1/3 for the probability interpretation. This is a constructed control on two snapshots. The two networks agree even on the neutral input after the readout, which is a stronger condition than simply clearing the old activity. It proves the possibility of a difference hidden from a baseline readout. Who set the directions and whether they encode anything useful are separate questions.
+
+**PRELIMINARY / EXPLORATORY · Code inspection.** The following pins are local source pointers. They establish what the instruments implement. No new language experiment or independent replay is reported here.
+
+- Living Mind revision `ef997d3d914a938ea30e0275409fee3254cfc877`, `living_mind/active_ep_language.py`, lines 233–241, 261–290, 329–440, 448–470, 585–647 and 673–715. A free prediction is contrasted with a finite interpolation toward an observed token. The observation can change fast and slow symmetric and directional connections. Context reset retains them. The first token after reset sets the input and leaves the context trace empty. Its **following prediction** uses one hop. A cached prior prediction and history are needed for the usual update. Copying the bonds and restoring a snapshot have different effects on the caches.
+- Same revision, `living_mind/geometric_visit_reader.py`, lines 1049–1084. A bank of finite drives is compared to a quiet clone while couplings move. The reader infers current anchor positions. The experiment below asks whether a history-dependent response follows transplanted connections.
+- Living Mind revision `5ad3ed6c3dd40d20d7fbecb7eae57552947fe31d`, `tests/test_wave35_readout_invariance_and_motion_prose.py`, lines 316–324 and 451–480, tests synthetic reversed histories and successor lookup. Platonic Manifolds revision `0cbbf4fa79a3e234e721efa275a257e3b785eddf`, `experiments/zero_nn_e7_frontier/organ4_compositional_probes.py`, lines 18–25, contains the dog and cat role swaps. A stimulus or an order test alone supplies no derivative.
+
+**PROVEN (Lean 4) · Calibration.** For one normalized output component with numerator a + εb and total mass m + εn, m > 0, [normalized_probe_deriv](../../experiments/geometry_of_number/response/Readout.lean) gives slope (b − (a/m)n)/m. This is a quotient rule on the positive-mass branch. It does not certify floating-point software.
+
+**ALGEBRAIC IDENTITY** · In the one-hop case take z = Wᵀx, m = sum(z), u = z/m and perturb x along d. Then Du[d] = (Wᵀd − u sum(Wᵀd))/m. Scaling all of x or all of W by a positive constant cancels when the branch stays fixed. Use a mass-preserving change of input, keep the decoder unchanged and measure both site and predictive output. A perturbation can be invisible again after another readout.
+
+### Order, rotation and memory
+
+**ALGEBRAIC IDENTITY** · For smooth vector fields A and B with local flows, in the same chart, applying A then B and subtracting the reverse gives ε²(DB·A − DA·B) + O(ε³) at equal small flow times ε. The coefficient is the Lie bracket with this sign convention. For constant linear generators the difference acts by the matrix commutator in that application order. A [bivector](README.md) can generate a rotation within an oriented plane. Generators of rotations in the xy and yz planes have a nonzero commutator even though ordinary integer multiplication commutes.
+
+**HYPOTHESIS** · A token event may involve a discrete reset, drift or a change of branch. One cannot infer a Lie bracket just by reversing a sentence. Start with fixed weights as a control, match elapsed time and ordinary decay, subtract single-input and quiet effects, then ask whether a smooth two-drive test shows the predicted dependence on amplitude and order. A loop rotation additionally needs defined transports and a return comparison. A memory claim requires isolating a retained state. These tests can disagree.
+
+### What the manuscripts contribute
+
+**PRELIMINARY / EXPLORATORY · Primary-source reading.** The following links use OpenAI's math repository at revision `d8a83e95f2784780115951f4e26343f0de305676`. They locate the statements and hypotheses we used for comparison. This is a reading record, with no independent certification of those manuscripts. The local proofs above do not depend on them.
+
+- **A scale can wrap around.** In [Simultaneous adelic comparison, logarithmic circle](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L7160-L7178), the identity xᑫ = x in a finite field provides the dilation behind a logarithmic period log q. [Residue saturation](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L7354-L7369) equates a constant-height reading in one suitable band with access to a residue label under the stated rescaled limit assumptions. This is a result about a particular measurement. It supplies no dynamical route to log n from anonymous multiplication.
+- **A richer reading can beat another repetition.** The [Witt jet construction](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L10488-L10512) uses extra layers to access further digits in its setting. In the [powerful progressions manuscript](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L1083-L1115), changing the chosen compatible roots can change the first-order coefficient. The difference has valuation at least that of the original value. Its [two-layer product rule](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/build/main.tex#L1358-L1377) resembles the ordinary derivative rule. This coefficient lives in a different arithmetic from our real phase derivative.
+- **The cost of another copy matters.** The [Bose tail](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex#L5767-L5816) arises from the geometric sum over powers. [Scored exterior powers](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7462-L7485) give a logistic projection law, with the [scalar calculation](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7765-L7780) exhibiting its derivative. Matching a statistical formula gives no derivation of the maintenance cost in CliffordCLR.
+- **What forces a flat geometry?** [Arithmetic tensor geometry](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L1279-L1304) states existence of modular spectral flats in each positive integer dimension. Its [self-application argument](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L5478-L5492) and [3-SAT reference](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L7989-L7994) belong to that construction. The scope of the [Lean companion](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md#L10-L23) covers Beal and the Fermat consequence as documented there. It explicitly excludes the main results of the other three listed papers.
+
+**ALGEBRAIC IDENTITY** · For cost s > 0, the negative logarithmic derivative of Σₖ≥₀ exp(−ks) gives 1/(exp(s)−1). Restricting k to 0 or 1 gives 1/(exp(s)+1). A connection to the [Euler product](../GEOMETRY_OF_NUMBER.md) appears if each prime has cost β log p and repetitions are independent, β > 1. The costs and the allowed counts entered by hand. No inference about zeta zeros follows.
+
+**HYPOTHESIS** · What deserves testing across arithmetic, language and physical systems is whether an independently measured response predicts a hidden consequence better than a static picture of the same system. A shared instrument alone would be useful. To claim a common law we would also need a map between the drives, states, observation scales, time and work in each system.
+
+[Response experiments](PROGRAM.md) · [Proofs and open obligations](LEAN.md) · [Return to the notebook](README.md)
