@@ -19,6 +19,7 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "trace/comparison.html": ("trace", "Experiment · When can a quiet listener remember?", 635, 785),
     DATA / "living/comparison.html": ("living", "Measurement · Read a missing product", 590, 724),
     HERE / "response.html": ("impulse", "Response · What survives a nudge?", 565, 736),
     HERE / "settling.html": ("settle", "Settlement · Nudge a product and follow the factors", 455, 795),
@@ -61,6 +62,16 @@ def checked_proofs():
                 raise ValueError("Duplicate local declaration")
             declarations.update(item["dependencies"])
         records.append(receipt)
+    # The fan corollary imports the later Foundation delivery and has its own receipt.
+    folder = TRACK / "trace/lean"
+    receipt = folder / "receipt.json"
+    item = json.loads(receipt.read_bytes())
+    fan = folder / item["proof"]
+    if (sha256(fan.read_bytes()).hexdigest() != item["sha256"]
+            or declarations.intersection(item["dependencies"])):
+        raise ValueError("Changed fan proof or overlapping declarations")
+    declarations.update(item["dependencies"])
+    records.extend((fan, receipt))
     return records, len(declarations)
 
 
@@ -108,7 +119,8 @@ def chapter(source, references):
                      ("Giving each number a clock", "settle"),
                      ("When does a difference count?", "choice")],
         "response": [("Touch just one clock", "impulse"),
-                     ("Reading a hidden product", "living")],
+                     ("Reading a hidden product", "living"),
+                     ("A memory with a deadline", "trace")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -131,7 +143,8 @@ def figure(label):
 def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
-    sources.update((DATA / "living/SHA256SUMS", TRACK / "living/REVIEW.md", TRACK / "living/FREE.md",
+    sources.update((DATA / "trace/SHA256SUMS", TRACK / "trace/REVIEW.md",
+                    DATA / "living/SHA256SUMS", TRACK / "living/REVIEW.md", TRACK / "living/FREE.md",
                     DATA / "receipts.sha256", DATA / "order_clues/receipts.sha256",
                     TRACK / "order_clues/PROTOCOL.md", TRACK / "order_clues/REVIEW.md"))
     story = "".join(chapter(path, sources) for path in CHAPTERS)

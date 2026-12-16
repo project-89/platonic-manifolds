@@ -13,7 +13,15 @@ function figure(name) {
     });
     const document = {createElement: element, getElementById(id) {
         assert(html.includes('id="' + id + '"'), id);
-        return elements[id] ??= element();
+        const item = elements[id] ??= element();
+        if (item.value === undefined) {
+            const select = html.split('<select id="' + id + '"')[1];
+            if (select && select.split('</select>')[0].includes('<option')) {
+                const [,value,label] = select.match(/<option(?: value="([^"]+)")?>([^<]*)/);
+                item.value = value || label;
+            }
+        }
+        return item;
     }};
     const context = vm.createContext({document, requestAnimationFrame() {}, cancelAnimationFrame() {}});
     const run = source => vm.runInContext(source, context);
@@ -110,3 +118,30 @@ for (const [key, group] of Object.entries(groups)) {
     }
 }
 console.log('PASS all hidden-product comparisons and delays against the trial report');
+
+const folder = '../../../results/geometry_of_number/trace/';
+const trace = figure(folder + 'comparison').elements;
+const fetchReport = key => JSON.parse(readFileSync(new URL(folder+'run/'+key+'.json',import.meta.url),'utf8'));
+const trials = fetchReport('weak').pooled.horizons;
+const replay = fetchReport('memory').cases;
+function fractions(item) {
+    return [...item.innerHTML.matchAll(/<b>(\d+) \/ (\d+)<\/b>/g)].map(m=>[Number(m[1]),Number(m[2])]);
+}
+for (const [t, data] of Object.entries(trials)) for (const [group, row] of Object.entries(data)) {
+    trace.subset.value = group;
+    trace.time.value = t;
+    trace.time.onchange();
+    assert.deepEqual(fractions(trace.weak), ['live','target','other','matched','fixed1'].map(
+        key=>[row.arms[key].resolved,row.draws]));
+}
+for (const size of ['both','4','8']) for (const method of ['reset','natural']) {
+    trace.size.value = size;
+    trace.method.value = method;
+    trace.method.onchange();
+    const selected = replay.filter(r=>size==='both'||String(r.legs)===size);
+    assert.deepEqual(fractions(trace.memory), selected[0].washes.map((_,i)=>[
+        selected.reduce((n,r)=>n+r.washes[i].read[method][1].pairs,0),
+        selected.reduce((n,r)=>n+r.pairs,0)
+    ]));
+}
+console.log('PASS intervention and memory comparisons for all menu settings');

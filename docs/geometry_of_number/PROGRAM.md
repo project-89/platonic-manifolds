@@ -6,11 +6,11 @@ We want to build a world in which every symbol starts without a name or a place.
 
 The last comparison test showed that the clues carried useful information. Giving them to the reader after the connections had settled left the original, direct reading ahead. Letting the clues arrive during settling remains a fair next test. Alongside it we can use the clock problem to ask a more basic question. If the rules are equally happy with a crowd and a single point, what makes a meaningful distinction survive?
 
-In the first clock experiment, touching the hands revealed relationships invisible at rest. Fixed connections given the same total pull made the same choices. Now we want to know whether changing particular connections can change which distinctions survive.
+In the first clock experiment, touching the hands revealed relationships invisible at rest. Fixed connections given the same total pull made the same choices. Helping a weak connection then changed whether some starts settled. In a separate experiment, a difference in connections preserved a readable history after the hands fell quiet. That record faded. How many histories can it distinguish when they overlap?
 
 ## Technical Details & Receipts
 
-**HYPOTHESIS · Design register.** The first R-G1 symmetry checks, free-start diagnostic and R-H1 anonymous response test are complete. The original proposals below remain for comparison with the [locked scope](../../experiments/geometry_of_number/living/PROTOCOL.md). R-F remains the next comparison test. The extra cue, selective intervention and history studies remain proposals. [Notebook](README.md) · [The geometry of response](RESPONSE.md) · [Proof obligations](LEAN.md) · [Earlier protocols and decisions](../GEOMETRY_OF_NUMBER.md).
+**HYPOTHESIS · Design register.** The first R-G1 symmetry checks, free-start diagnostic and R-H1 anonymous response test are complete. The original proposals below remain for comparison with the [locked scope](../../experiments/geometry_of_number/living/PROTOCOL.md). R-F remains the next comparison test. The [weak-row intervention and first arithmetic history study](../../experiments/geometry_of_number/trace/README.md) are also complete. The extra cue and the language study remain proposals. [Notebook](README.md) · [The geometry of response](RESPONSE.md) · [Proof obligations](LEAN.md) · [Earlier protocols and decisions](../GEOMETRY_OF_NUMBER.md).
 
 ### What we can already rule out
 
@@ -55,6 +55,8 @@ The chain rule gives dF/dt = ‖θ̇‖² + Σₑ η R(Kₑ)(cos δₑ − U′(
 
 **HYPOTHESIS · Weak connections.** Choose a row using only an early measurement on fresh starts. Clone the state and support that row, support a different row for matched work, or wait. Preserve all starts. Track capital, agreement and the number of distinguishable outcomes separately, including after a longer wait. A general speedup or equally successful control would defeat the case for targeting the weak connection.
 
+**PRELIMINARY / EXPLORATORY · Prospective result.** At t = 48 the weakest-row intervention resolved 35/67 early warnings, with 25 fully distinct. Waiting resolved 14 and each alternate-row control 18. Of 21 extra resolutions versus waiting, 17 came from period 3. Fixed strengths from birth resolved every start. [Protocol](../../experiments/geometry_of_number/trace/WEAK.md) · [Evidence](../../experiments/geometry_of_number/trace/README.md). Resolution alone earns no preference for adaptive dynamics.
+
 ### R-G2 · Can a hypersphere retain useful differences?
 
 **HYPOTHESIS** · Assign unit vectors to the symbols. An arbitrary sphere has no canonical multiplication of its points. Specify the action, the orientation convention and the allowed changes of coordinates. Keep simple circular and commuting block rotations as controls. Hold the relation budget, elapsed time and readout capacity fixed. Move the couplings, retaining a frozen comparison.
@@ -96,6 +98,10 @@ A path claim needs a task with a measurable consequence, such as predicting the 
 **HYPOTHESIS · History in arithmetic.** Use matched streams of the same observed product events in different orders. Give both worlds the same support, exposures, elapsed time, drive budget and fresh start. Record whether writing actually produces different K. Perfectly aligned events with identical coupling schedules may leave no order trace. Measure natural washout, then separately clamp phases to the same aligned state while retaining the bonds, charging the reset as external work. Never equate a forced reset with spontaneous recovery.
 
 At matched time and total strength, use the same local impulse to predict which previously encountered event will be reinforced next under a predeclared history-dependent rule on held-out streams. Include a history-independent target control. Compare the early response to the quiet output, final response, direct weighted linear operator, recency and count baselines. Test separately whether the history can be read at all and whether it improves a prediction. Swap retained K, restore it, erase it, reassign placements at equal strengths, freeze during writing only and freeze during reading only. A response explained by a single change of time scale receives no credit for selective reorganization. A difference that fails to follow the swapped bonds fails the storage claim. Keep the result even if the answer is simple recency.
+
+**PRELIMINARY / EXPLORATORY · Scripted arithmetic result.** The [locked experiment](../../experiments/geometry_of_number/trace/PROTOCOL.md) tested paired signed drives on a shared operand. At wait 8 all 64 pairs were read under both natural settling and exact phase reset. Swapping the retained strengths exchanged the answers. Uniform strengths erased the difference. Frozen reading sufficed after living writing. A direct register tied the sensor. At wait 96 all pairs were below the scoring threshold. [Independent review](../../experiments/geometry_of_number/trace/POST_RUN_REVIEW.md).
+
+**HYPOTHESIS · Interference.** Write on overlapping products before revealing the query. Test whether the answer for an earlier event survives later writes at matched total strength, elapsed time and storage. Vary the overlap and the shape of the table. Include direct event registers, recency and coupling-only readers. If only the latest event survives, limit the claim to short-lived recency. Keep the language companion a separate test.
 
 ### R-H3 · Does a word's effect travel with the connections?
 

@@ -14,6 +14,8 @@ There is a catch. The relationships were already present in the wiring. Even fix
 
 We have now tried this on tables with the names removed and some answers held back. With enough facts left in the wiring, the movements revealed every hidden answer. Giving fixed connections the same total pull reproduced every choice.
 
+We also changed the order of events that the clocks experienced. After their hands came together, the connections still carried a trace. We could read it by tapping a shared hand. Swapping the connections exchanged the answers. Eventually the trace grew too faint to read.
+
 This gives us a precise question for language. Let different histories change the connections. Clear the recent activity and whisper the same word. If the replies differ, move the learned connections between the listeners and ask again. **Does the reply travel with the connections?** That part remains open.
 
 ## Technical Details & Receipts
@@ -107,6 +109,18 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 **PRELIMINARY / EXPLORATORY** · In the dense masks, living responses recovered 0, 55, 322 and 336 of 336 products after delays of 0, 0.5, 2 and 6. Every dense answer was already forced under the additive rule. Sparse masks gave 87/336 at the last delay. Fixed unit bonds at the same delay got 54, then matched all 87 when we let them pull for the same accumulated strength. The [comparison](../../results/geometry_of_number/living/comparison.html) shows both budgets. [Protocol](../../experiments/geometry_of_number/living/PROTOCOL.md) · [Independent rescoring](../../experiments/geometry_of_number/living/POST_RUN_REVIEW.md) · [Replay](../../experiments/geometry_of_number/living/REPLAY.md).
 
 **PRELIMINARY / EXPLORATORY** · The symmetry goes deeper than a tie in the final score. At every measured delay, even the wrong answers and ties agreed with fixed connections after the time adjustment. This gives us a simple explanation to rule out in a memory experiment. A listener that replies sooner may just be responding faster to everything.
+
+### A memory with a deadline
+
+**PRELIMINARY / EXPLORATORY** · In [the intervention](../../experiments/geometry_of_number/trace/WEAK.md), choosing the weakest connection early and helping it resolved an extra 21 of 67 qualifying starts by the later deadline. Five extra resolutions were collapses. This separated the ability to settle from the ability to preserve distinctions.
+
+**PRELIMINARY / EXPLORATORY** · Could a weak connection itself preserve a distinction? In [the history study](../../experiments/geometry_of_number/trace/README.md) every product shared an operand. The listeners received matching opening and closing events. We exchanged the two middle events. One side was first pushed farther from agreement. Its connection weakened relative to the other side. When the common operand was later nudged, the less responsive output identified that side.
+
+**PROVEN (Lean 4)** · The [fan pulse corollary](../../experiments/geometry_of_number/trace/lean/README.md) explains the first movement. On this table each output belongs to one product. After an exact reset, a pulse of ε at the common operand gives output velocity Kᵢ sin ε. Exchanging strengths reverses the velocity difference. The finite-delay measurements still need an experiment.
+
+**PRELIMINARY / EXPLORATORY** · Natural settling left a maximum paired phase difference below 10⁻¹³ radians by wait 8. Both histories were read correctly in 64/64 pairs. Explicitly zeroing the phases gave the same score. Frozen writing followed by living reading gave ties throughout. Living writing followed by frozen reading retained every answer. These controls separate writing from reading. Because the strengths are the only hidden state, the transplant after reset is a consistency check. Direct access to the strengths solves the problem too.
+
+**PRELIMINARY / EXPLORATORY** · Waiting before asking and waiting after asking both mattered. The trace fell below threshold by wait 96. Even at wait 8 the responses tied if measured 4 time units after the probe. Read the [comparison](../../results/geometry_of_number/trace/comparison.html) alongside the [protocol](../../experiments/geometry_of_number/trace/PROTOCOL.md) and [replay](../../experiments/geometry_of_number/trace/REPLAY.md). This was a designed binary question. Generalization to richer histories is open.
 
 ### When the same word has a different effect
 

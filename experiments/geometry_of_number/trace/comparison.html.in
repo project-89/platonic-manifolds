@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settling and the lifetime of a memory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#1f313b);font:14px/1.42 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+main{max-width:800px;margin:auto;--line:var(--border,#c4cece);--sub:var(--muted-foreground,#556768);--yes:var(--chart-2,#008573);--less:var(--chart-1,#447ab4);--lost:var(--chart-3,#af6633)}
+p{margin:0 0 8px;text-wrap:pretty}small,.small{font-size:12px;color:var(--sub)}
+h2{font-size:16px;font-weight:630;letter-spacing:-.015em;margin:0}
+header,nav,.key{display:flex;flex-wrap:wrap;align-items:center;gap:6px}header{justify-content:space-between;margin:10px 0 6px}
+select{font:inherit;font-size:12px;cursor:pointer;border-radius:var(--radius,5px);border:1px solid var(--line);color:inherit;background:transparent;padding:5px}
+option{color:var(--foreground,#182425);background:var(--background,#fff)}
+section + section{border-top:1px solid var(--line);margin-top:13px;padding-top:4px}
+.row{display:grid;grid-template-columns:142px 1fr 65px;align-items:center;gap:8px;min-height:25px;font-size:13px}
+.row b{text-align:right;font-weight:600}.track{display:flex;height:11px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--line) 42%,transparent)}
+.key{gap:4px 14px;font-size:12px;color:var(--sub);margin-bottom:5px}.key span:before{content:"";display:inline-block;background:var(--ink);width:9px;height:9px;border-radius:2px;margin-right:4px}
+.ticks{display:flex;justify-content:space-between}
+#memory .row{grid-template-columns:70px 1fr 65px}
+#memory .track{height:10px}.primary{font-weight:650}
+.details{font-size:12px;margin:6px 0 0;color:var(--sub)}
+@media(max-width:480px){.row{grid-template-columns:114px 1fr 58px;gap:5px;font-size:12px}#memory .row{grid-template-columns:60px 1fr 58px}p{font-size:13px}}
+</style></head>
+<body><main>
+<p>Helping a struggling connection sometimes brought every hand into agreement. In a separate test, the strength of a connection recorded which disturbance came first.</p>
+<small>Technical Details &amp; Receipts · PRELIMINARY / EXPLORATORY</small>
+<section><header><h2>Which starts settled?</h2><nav>
+<select id="subset" aria-label="Starting group"><option value="risk">Early warning</option><option value="all">All starts</option></select>
+<select id="time" aria-label="Deadline"><option>24</option><option>48</option></select></nav></header>
+<div class="key"><span style="--ink:var(--yes)">All distinct</span><span style="--ink:var(--less)">Some merged</span><span style="--ink:var(--lost)">All merged</span></div>
+<div id="weak"></div>
+<p class="details" id="info"></p></section>
+<section><header><h2>How long was the history readable?</h2><nav>
+<select id="size" aria-label="Number of product rows"><option value="both">Both sizes</option><option value="4">4 products</option><option value="8">8 products</option></select>
+<select id="method" aria-label="Phase handling"><option value="natural">Natural settling</option><option value="reset">Reset hands</option></select></nav></header>
+<div class="row small" style="grid-template-columns:70px 1fr 65px"><span>Wait</span><span>Both histories read correctly</span><b>Pairs</b></div>
+<div id="memory"></div>
+<p class="details">Wait and deadline are in model time. We nudged the same hand after each wait and read the response 0.125 time units later. The primary wait was 8. At 96 every difference fell below the measurement threshold.</p></section>
+</main><script>
+const data=DATA, el=id=>document.getElementById(id)
+function row(label,counts,total,extra=''){
+  const n=counts.reduce((a,b)=>a+b,0);
+  const pieces=counts.map((v,i)=>'<span style="background:var(--'+['yes','less','lost'][i]+');width:'+(100*v/total)+'%"></span>').join('');
+  const info=counts.length===3?counts.join(' / ')+' in legend order':n+' correct';
+  return '<div class="row '+extra+'" title="'+info+'"><span>'+label+'</span><div class="track" role="img" aria-label="'+info+'">'+pieces+'</div><b>'+n+' / '+total+'</b></div>'
+}
+function draw(){
+  const risk=el('subset').value==='risk', w=data.weak[el('time').value][el('subset').value];
+  const labels={live:'No help',target:'Weakest row',other:'Other · same lift',matched:risk?'Other · same cost':'Other · mixed',fixed1:'Fixed from start'};
+  el('weak').innerHTML=Object.entries(labels).map(([k,l])=>{
+    const a=w.arms[k];return row(l,[a.full,a.short,a.collapse],w.draws,k==='target'?'primary':'')
+  }).join('');
+  el('info').textContent=(risk?'Early warning means the weakest row was below its starting strength and in disagreement. Cost matches the immediate change in the model’s score.':'The mixed control matched the immediate score change when negative. Otherwise it used the same strength increase.')+' Fixed connections had a different history. Gray indicates unsettled starts.';
+  const choice=el('size').value, groups=choice==='both'?Object.values(data.memory):[data.memory[choice]];
+  el('memory').innerHTML=groups[0].map((v,i)=>{
+    const totals=groups.reduce(([a,b],g)=>[a+g[i][el('method').value].pairs,b+g[i].pairs],[0,0]);
+    return row(v.t,[totals[0]],totals[1],v.t===8?'primary':'')
+  }).join('')
+}
+for(const id of ['subset','time','size','method'])el(id).onchange=draw;draw()
+</script></body></html>
