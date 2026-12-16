@@ -1,0 +1,148 @@
+"""Make the offline edition from the working Markdown, illustrations and proof archive."""
+import argparse
+from hashlib import sha256
+from html import escape
+import json
+from pathlib import Path
+import re
+
+from markdown_it import MarkdownIt
+
+HERE = Path(__file__).resolve().parent
+TRACK = HERE.parent
+ROOT = TRACK.parents[1]
+DOC = ROOT / "docs/geometry_of_number"
+DATA = ROOT / "results/geometry_of_number"
+BOOK = DATA / "notebook.html"
+SEAL = DATA / "notebook.sha256"
+CHAPTERS = {DOC / name: slug for name, slug in [
+    ("README.md", "notebook"), ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
+FIGURES = {
+    HERE / "settling.html": ("settle", "Settlement · Nudge a product and follow the factors", 455, 795),
+    HERE / "plane.html": ("plane", "Bivector · Turn an arrow", 284, 498),
+    HERE / "choice.html": ("choice", "Counterfactual · Hide the correct product", 508, 620),
+    TRACK / "clifford_cycle/clock.html": ("hands", "Rephasing · Move a clock hand", 455, 736),
+    DATA / "order_clues/comparison.html": ("order", "Comparisons · Add order clues", 620, 758),
+    DATA / "comparison.html": ("language", "Laboratory · Word order, anonymous products and shared factors", 695, 1130),
+}
+PROOF_DIRS = ("lean", "order_clues/lean", "order_clues/sampling",
+              "order_clues/sampling/general", "clifford_cycle", "operations", "choice")
+MD = MarkdownIt("commonmark", {"html": False}).enable("table")
+
+
+def slug(text):
+    return re.sub("[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def path_key(file):
+    return str(file.relative_to(ROOT))
+
+
+def key(file):
+    return "ref-" + slug(path_key(file))
+
+
+def checked_proofs():
+    """Collect sources covered by final receipts, counting shared imports only once."""
+    declarations = set()
+    records = []
+    for folder in PROOF_DIRS:
+        receipt = TRACK / folder / "receipt.json"
+        proofs = json.loads(receipt.read_bytes())["proofs"]
+        for name, item in proofs.items():
+            src = receipt.parent / name
+            if sha256(src.read_bytes()).hexdigest() != item["sha256"]:
+                raise ValueError(path_key(src))
+            records.append(src)
+            if declarations.intersection(item["dependencies"]):
+                raise ValueError("Duplicate local declaration")
+            declarations.update(item["dependencies"])
+        records.append(receipt)
+    return records, len(declarations)
+
+
+def chapter(source, references):
+    prefix = CHAPTERS[source]
+    tokens = MD.parse(source.read_text())
+    headings = []
+    for idx, block in enumerate(tokens):
+        if block.type == "heading_open" and block.tag == "h3":
+            name = tokens[idx+1].content
+            anchor = prefix + "-" + slug(name)
+            block.attrSet("id", anchor)
+            headings.append(f'<a href="#{anchor}">{escape(name)}</a>')
+        for item in block.children or []:
+            if item.type != "link_open":
+                continue
+            target = (source.parent / item.attrGet("href")).resolve()
+            target.relative_to(ROOT)
+            if target in CHAPTERS:
+                anchor = CHAPTERS[target]
+            elif target in FIGURES:
+                anchor = FIGURES[target][0]
+            elif target == BOOK:
+                anchor = "contents"
+            else:
+                if not target.is_file():
+                    raise ValueError(f"Missing notebook source {path_key(target)}")
+                references.add(target)
+                anchor = key(target)
+            item.attrSet("href", "#" + anchor)
+    body = MD.renderer.render(tokens, MD.options, {})
+    body = body.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
+    body = body.replace('<h2>Technical Details &amp; Receipts</h2>',
+                        '<h2>Technical Details &amp; Receipts</h2><nav class="sections">' +
+                        "".join(headings) + "</nav>")
+    if prefix == "notebook":
+        for title, fig in (("The shipping limit", "order"),
+                           ("The imaginary unit in a real plane", "plane"),
+                           ("Giving each number a clock", "hands"),
+                           ("Giving each number a clock", "settle"),
+                           ("When does a difference count?", "choice")):
+            pattern = re.compile('(<h3 id="notebook-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
+            body, n = pattern.subn(lambda m: m[1] + figure(fig), body)
+            if n != 1:
+                raise ValueError(title)
+        body += figure("language")
+    return f'<article id="{prefix}">{body}<a class="up" href="#contents">Back to contents ↑</a></article>'
+
+
+def figure(label):
+    path, (_slug, title, h, narrow) = next(row for row in FIGURES.items() if row[1][0] == label)
+    content = path.read_text()
+    return (f'<details id="{label}" class="demo"><summary>{escape(title)}</summary>'
+            f'<iframe sandbox="allow-scripts" loading="lazy" title="{escape(title)}" '
+            f'style="--height:{h}px;--narrow:{narrow}px" srcdoc="{escape(content)}"></iframe></details>')
+
+
+def build():
+    proof_files, count = checked_proofs()
+    sources = set(proof_files)
+    sources.update((DATA / "receipts.sha256", DATA / "order_clues/receipts.sha256",
+                    TRACK / "order_clues/PROTOCOL.md", TRACK / "order_clues/REVIEW.md"))
+    story = "".join(chapter(path, sources) for path in CHAPTERS)
+    records = []
+    for path in sorted(sources):
+        records.append(f'<details class="record" id="{key(path)}"><summary>{escape(path_key(path))}</summary>'
+                       f'<pre>{escape(path.read_text())}</pre></details>')
+    html = (HERE / "edition.html").read_text()
+    for token, value in (("{{COUNT}}", str(count)), ("{{STORY}}", story), ("{{FILES}}", "".join(records))):
+        html = html.replace(token, value)
+    ids = re.findall(r' id="([^"]+)"', html)
+    links = set(re.findall(r' href="#([^"]+)"', html))
+    if len(ids) != len(set(ids)) or links.difference(ids):
+        raise ValueError(f"Nonunique or missing anchor {links.difference(ids)}")
+    return html.encode("utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="Refresh only this edition and sidecar")
+    data = build()
+    digest = sha256(data).hexdigest() + "  notebook.html\n"
+    if parser.parse_args().write:
+        BOOK.write_bytes(data)
+        SEAL.write_text(digest)
+    if BOOK.read_bytes() != data or SEAL.read_text() != digest:
+        raise SystemExit("Edition or sidecar differs. Inspect inputs and rebuild intentionally.")
+    print(digest.strip())

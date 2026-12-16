@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A bivector in a real plane</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 var(--font-sans,system-ui);color:var(--foreground,#223b41)}
+main{--a:var(--chart-1,#206566);--b:var(--chart-3,#ad6417);--line:var(--border,#cdd9d6);display:flex;align-items:center;justify-content:center;gap:20px;max-width:780px;margin:auto}
+svg{width:45%;height:254px;flex:none}svg text{font:14px var(--font-sans,system-ui);fill:currentColor}
+button{border:1px solid var(--line);border-radius:var(--radius,8px);background:transparent;color:inherit;padding:6px 11px;cursor:pointer;font:inherit}
+button:first-child{background:var(--a);color:var(--background,white);border-color:var(--a)}
+div{max-width:355px}h2{font-size:17px;margin:0}p{margin:5px 0 9px}strong{display:block;font-variant-numeric:tabular-nums}
+@media(max-width:520px){main{flex-direction:column;gap:3px}svg{width:100%;height:215px}div{max-width:none}}
+</style></head>
+<body><main><svg viewBox="-135 -127 270 254" role="img" aria-label="Multiplying a real vector by an oriented unit bivector turns it a quarter circle">
+<circle r="91" fill="none" stroke="var(--line)" stroke-width="1.5"/>
+<path d="M-107 0H107 M0 107V-107" stroke="var(--line)"/>
+<g id="mark"><path d="M0 0L91 0A91 91 0 0 0 0 -91Z" fill="var(--a)" opacity=".11"/>
+<path d="M72 0A72 72 0 0 0 0 -72 M10 -78L0 -72L10 -66" stroke="var(--a)" stroke-width="2" fill="none"/></g>
+<g id="v"><path d="M0 0H90 M79 -7L90 0L79 7" stroke="var(--b)" stroke-width="3" fill="none"/></g>
+<circle r="3" fill="currentColor"/><g text-anchor="middle"><text x="116" y="5">e₁</text><text y="-111">e₂</text><text x="-116" y="5">−e₁</text><text y="119">−e₂</text></g>
+</svg>
+<div><h2>The plane has an orientation</h2>
+<p>The shaded turn acts on the starting arrow e₁. Choose the orientation e₁e₂ for B or e₂e₁ for −B. Reversing the order reverses the turn.</p>
+<strong id="read" aria-live="polite"></strong>
+<p>Two turns reverse the arrow. Four bring it home. In this plane B plays the role of i.</p>
+<button id="again">Turn again</button> <button id="reverse">Reverse plane</button> <button id="reset">Reset</button>
+</div></main>
+<script>
+const el=id=>document.getElementById(id);
+let n=1,sign=1;
+function show(){
+ const step=(n*sign%4+4)%4;
+ el('mark').setAttribute('transform','scale(1 '+sign+')');
+ el('v').setAttribute('transform','rotate('+(-90*step)+')');
+ el('read').textContent=(sign>0?'B':'−B')+' applied '+n+(n===1?' time':' times')+' → '+['e₁','e₂','−e₁','−e₂'][step];
+}
+el('again').onclick=()=>{n=n===4?1:n+1;show()};
+el('reverse').onclick=()=>{sign=-sign;show()};
+el('reset').onclick=()=>{n=1;sign=1;show()};show();
+</script></body></html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Riemann notebook · What makes a difference real?</title>
+<style>
+:root{--ink:var(--foreground,#192d34);--muted-ink:var(--muted-foreground,#435c65);--teal:var(--chart-2,#006b60);--rust:var(--chart-3,#a24727);--rule:var(--border,#c8d5d5);--wash:var(--secondary,#edf4f2);--type:var(--font-sans,system-ui);--book:"Charter","Iowan Old Style","Sitka Text",Georgia,serif}
+*{box-sizing:border-box}body{margin:0;font:16px/1.58 var(--type);color:var(--ink)}
+main{max-width:790px;width:calc(100% - 24px);margin:auto}
+header{margin:18px 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header b{font:700 12px var(--type);text-transform:uppercase;letter-spacing:.14em;color:var(--teal)}
+header svg{width:98px;height:50px;flex:none}
+nav{display:flex;gap:8px 22px;flex-wrap:wrap;padding:10px 0;border-block:1px solid var(--rule);font-size:14px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
+nav a,.up{text-decoration:none;font-weight:570}a:hover{text-decoration:underline}summary:hover{color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}article{margin:32px 0 60px}
+h1,h3{font-family:var(--book);font-weight:600;line-height:1.15;letter-spacing:-.022em;text-wrap:balance}
+h1{font-size:clamp(34px,5.7vw,48px);margin:0 0 16px}h3{font-size:clamp(25px,4vw,31px);margin:40px 0 14px}
+h2{font-size:12px;font-weight:690;text-transform:uppercase;letter-spacing:.105em;color:var(--rust);margin:28px 0 12px}
+p{margin:0 0 15px}h1+p:has(>em:only-child){color:var(--muted-ink);font:15px var(--type)}
+article p,li{font-family:var(--book);font-size:18px;line-height:1.62}
+article h2:first-of-type~p{font-size:20px}article h2:nth-of-type(2)~p{font-size:18px}
+article p>strong:first-child,li>strong:first-child{font:620 .86em/1.45 var(--type);color:var(--teal)}
+article .sections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:20px;line-height:1.45}
+article .sections a{color:var(--muted-ink);font-weight:490}
+code{font:.86em/1.4 var(--font-mono,ui-monospace,monospace);overflow-wrap:anywhere}
+pre{border-left:2px solid var(--rule);padding:10px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.62 var(--font-mono,ui-monospace,monospace)}
+ul,ol{padding-left:25px}li{margin-bottom:10px}li::marker{color:var(--rust)}
+blockquote{margin:32px 0;padding-left:20px;border-left:3px solid var(--rust)}blockquote p{font:italic 23px/1.4 var(--book)}
+.table{overflow-x:auto;margin:18px 0 24px}table{width:100%;border-collapse:collapse;font:14px/1.5 var(--type)}
+td,th{vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--rule);text-align:left;overflow-wrap:anywhere}
+th{color:var(--teal);background:var(--wash);font-weight:600}td:first-child{min-width:115px}
+details{margin:12px 0;padding:8px 0;border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-size:14px;overflow-wrap:anywhere}
+.demo{border-block:1px solid var(--rule);margin:24px 0;padding:12px 0}
+.demo summary{font-weight:630;color:var(--teal)}iframe{display:block;max-width:100%;width:100%;height:var(--height);border:0;margin-top:12px}
+.up{display:inline-block;margin-top:18px;font-size:14px}
+details:target summary{color:var(--rust)}[id]{scroll-margin-top:12px}
+footer{border-top:1px solid var(--rule);padding:20px 0 38px;margin-top:30px;color:var(--muted-ink);font-size:14px}
+@media(max-width:660px){main{width:96%}nav{gap:7px 13px;font-size:13px}article{margin-top:22px}article .sections{grid-template-columns:1fr}article h2:first-of-type~p{font-size:18.5px}article h2:nth-of-type(2)~p,li{font-size:17.5px}iframe{height:var(--narrow)}td,th{min-width:145px}.table{border-right:1px solid var(--rule)}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--ink:var(--foreground,#e6ece9);--muted-ink:var(--muted-foreground,#c1d2d2);--teal:var(--chart-2,#78d7bd);--rust:var(--chart-3,#e7a07a);--rule:var(--border,#435659);--wash:var(--secondary,#213637)}iframe{background:white}}
+@media print{body{color:#111}header,nav,.demo,.up,#sources,.record,footer{display:none}main{width:100%}article{break-before:page}h1,h2,h3{break-after:avoid}pre,blockquote,tr{break-inside:avoid}article p,li,article h2:first-of-type~p,article h2:nth-of-type(2)~p{font-size:11.5pt}table{font-size:9pt}td,th,td:first-child{min-width:0}.table{overflow:visible}a{color:inherit;text-decoration:none}}
+</style></head>
+<body><main>
+<header id="contents"><b>Platonic Manifolds / Riemann</b>
+<svg viewBox="0 0 108 56" aria-hidden="true"><g stroke="var(--rule)" fill="none"><circle cx="26" cy="28" r="22"/><circle cx="82" cy="28" r="22"/><path d="M26 28V6M82 28V6M82 28L63 39M82 28L101 39"/></g><path d="M82 6L63 39H101Z" fill="none" stroke="var(--teal)" stroke-width="1.6"/><g fill="var(--rust)"><circle cx="26" cy="6" r="4"/><circle cx="82" cy="6" r="3"/><circle cx="63" cy="39" r="3"/><circle cx="101" cy="39" r="3"/></g></svg>
+</header>
+<nav aria-label="Chapters"><a href="#notebook">Notebook</a><a href="#research">Research plan</a><a href="#proofs">Lean map</a><a href="#sources">Sources</a><a href="#plane">Try the bivector ↗</a></nav>
+{{STORY}}
+<section id="sources">
+<h1>Source archive</h1>
+<p>The edition includes the local text behind its links and the Lean sources for {{COUNT}} checked statements. References open as source text, with their paths in Platonic Manifolds. The full raw arrays, compiled Lean dependencies and external repositories remain separate. Consult the replay notes for reconstruction.</p>
+{{FILES}}
+</section><footer>Riemann · Local research notebook · 16 December 2026 · <a href="#contents">Contents ↑</a></footer>
+</main>
+<script>
+function reveal(){
+ const target=document.getElementById(location.hash.slice(1));
+ if(target&&target.tagName==='DETAILS'){target.open=true;target.scrollIntoView()}
+}
+window.addEventListener('hashchange',reveal);
+document.addEventListener('click',e=>{
+ const ref=e.target.closest('a');
+ if(ref&&ref.hash===location.hash)reveal()
+});
+reveal()
+</script></body></html>

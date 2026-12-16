@@ -1,0 +1,144 @@
+# What makes a difference real?
+
+*The Riemann notebook · The geometry of number*
+
+## Story Emerging from the Data
+
+We began with a molecule and ended up asking what it takes for anything to be distinguishable from anything else.
+
+We were comparing a map of chemical structures with a map of language. The language side seemed to recognize when melting points were close. Then we took away the words for the property and the unit. Much of the signal survived. **What had the reader actually seen?** It had seen the written amounts. We needed to understand the geometry of those amounts before we could interpret the chemistry.
+
+Numbers give us an unusual advantage. We can hide their names, change what an observer sees and still know exactly which relationships we preserved. We can even build worlds that agree on every multiplication fact and disagree on which prime is smaller.
+
+The map followed the clues. It also picked up clues we never wrote down. The decision to leave out large products made some factors appear more often than others. A reader could learn something about size just by counting appearances.
+
+Then we asked what would happen if the numbers themselves were oscillators. Could each one find its place by trying to satisfy its relationships with the others? We found a case in which a pile of coincident points and a beautifully spaced triangle satisfy exactly the same rules. Even before the hands settle, a coordinated change in their positions can leave every signal to the connections unchanged. But ask each arrangement to pick a missing answer. The triangle can reject the mistakes. The pile accepts them all.
+
+**A relationship can be perfectly preserved while a distinction we care about disappears.** Our next question is which additional relationship makes that distinction necessary. We want to see whether a system can preserve a detectable change without anyone drawing the desired shape for it.
+
+## Technical Details & Receipts
+
+**HYPOTHESIS · Research notebook, 16 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.
+
+[Portable illustrated edition](../../results/geometry_of_number/notebook.html) · [Research plan](PROGRAM.md) · [Lean map](LEAN.md) · [Charter](../GEOMETRY_OF_NUMBER.md) · [How to extend this record](../../experiments/geometry_of_number/notebook/README.md)
+
+### The world, the sample and the observer
+
+**PRELIMINARY / EXPLORATORY** · The [molecular experiment that sparked the question](../../experiments/molecular_2d_hydration_continuous/README.md) put the nearer melting point closer in language space 71.5% of the time with a full sentence and 71.2% with the bare number in a post hoc control. The comparisons overlap within the 47 reference molecules. The printed quantity was supplied. The molecular chart's clearest result concerned hydration rather than temperature. Neither property passed all links between structure, measurement and language.
+
+**HYPOTHESIS** · Think about fire, smoke and heat. Physical processes make some events occur together. People notice a fraction of the events, discuss some of those, and write down fewer still. A corpus preserves traces of all those choices. Then a vocabulary, a counting rule, a coupling law and a way of reading distances make another set of choices. A map can reflect each stage.
+
+| Source of geometry · HYPOTHESIS | What we can change while holding the rest steady |
+|---|---|
+| The world | Change the composition table itself. Ask which predictions must change. |
+| Observation | Keep the table. Change only which events are visible or how often they appear. |
+| Representation | Express the same observation in digits, words, another unit or anonymous symbols. |
+| The observer | Replay identical observations to different readers or to moving and fixed connections. |
+| A shared structure | Require a restricted map fitted once to preserve unseen relationships across independent sources. |
+
+**HYPOTHESIS** · A soap film makes the distinction tangible. The wire boundary, the material law and the forces acting on the film all contribute to its shape. A resemblance between films could come from any of them. We want interventions that separate these explanations for ZeroNN. The same caution applies to molecular structures, language models and future EEG work.
+
+### A universe with the names erased
+
+**ALGEBRAIC IDENTITY** · Imagine finding a box of symbols and a record of which pairs combine to make which other symbols. A builder hands you one rule. When the symbols multiply, add their coordinates. Each prime can supply an independent direction. The coordinates of a positive integer record how many times it uses each prime. For example, 12 uses two copies of 2 and one copy of 3. Multiplication joins the inventories. You can stretch or shear the entire drawing and all the sums still work.
+
+**PRELIMINARY / EXPLORATORY** · In [R-A](../../experiments/geometry_of_number/README.md) the solver answered all 4,096 held-out questions at the primary budget. We had supplied the addition rule. We had hidden the labels and the dimension. In a [separate test of the measuring instrument](../../experiments/geometry_of_number/order_clues/metric/PROTOCOL.md), a shear preserved every supported product while the best orthogonal fit on anchors left 14.66% mean relative distance error on unseen pairs. A general linear fit removed the distortion. Product recovery, rank, distances and equivalence up to rotation are separate claims.
+
+**PROVEN (Lean 4)** · [Prime permutations](../../experiments/geometry_of_number/lean/PRIME.md) explain why even a perfect product map can leave magnitude undecided. Exchange the names of 2 and 3. Consistency exchanges 4 and 9, keeps 6 fixed and extends through all the products. Every divisibility relationship survives. Knowing that a number divides another already carries some order information on positive integers. It leaves the ordinary ranking of different primes open.
+
+**PROVEN (Lean 4)** · A distance that respects every such renaming gives every pair of distinct primes the same separation. Infinitely many equally separated points with a common positive separation cannot fit in a finite-dimensional real normed space. The [finite-dimensional theorem](../../experiments/geometry_of_number/lean/FINITE.md) concerns the full symmetry on infinitely many primes. A finite sample can fit. An asymmetric sample may already give away the names.
+
+**HYPOTHESIS** · What does “manifold” mean here? An exponent lattice is discrete. A set of phase states can lie on a circle, a torus or a sphere. The space of all consistent assignments is another object. A cloud of learned or settled points supplies no smooth limit by itself. Whenever we say “the manifold,” identify the points, relationships, allowed relabelings, measured distances and any limiting procedure.
+
+### The shipping limit
+
+**HYPOTHESIS** · Imagine watching shipments leave a factory. A weight ceiling leaves light ingredients more possible partners. A person outside can learn something about weight without seeing a scale. In arithmetic we can control the ceiling and repeat the observations with the very same multiplication table.
+
+**PRELIMINARY / EXPLORATORY** · In [R-E](../../experiments/geometry_of_number/order_clues/README.md) the observer received a random mask of a symmetric product table. Two worlds used different assignments of prime weights. We asked about pairs with the same multiset of exponents whose order reversed. Test symbols could appear in products but never in the comparison clues. Even a clue with the same direction as a test ratio was excluded from the primary bank.
+
+| What was allowed · PRELIMINARY / EXPLORATORY | Result on the paired reversals |
+|---|---|
+| Same decision in both worlds | 50% by construction, giving half credit for a tie |
+| 256 clues plus positive product-additive scores | 96.36% of answers forced, 99.29% correct guesses from the mean of extreme scores |
+| 256 clues read from product roles | 81.07% direct, 76.74% frozen, 76.14% moving bonds |
+| No clues, smaller half of the products visible | 84.41% from operand counts alone, versus 50% for a uniform half |
+
+**PRELIMINARY / EXPLORATORY** · The sampling diagnostic changes which facts are visible, including facts involving test symbols. It answers a different question from the comparison reader. The percentages average over 32 masks of four tables. The 4,753 reversal instances include repeated numbers. With no order clues the additive estimate achieved 88.09% on *all* held-out pairs while tying on every reversal. The hardest comparisons changed the interpretation.
+
+**PRELIMINARY / EXPLORATORY** · There is a difference between getting an answer right and ruling out every alternative. At 256 clues, 86.31% of reversals kept a strictly positive margin even at the boundary of the allowed scales. The estimated gaps between held-out symbols still had 2.49% relative error on the normalized log scale. Post hoc, 60.03% of answers followed from a single clue with the product equations and positivity, 36.33% needed several clues, and 3.64% remained open. This tells us where to look for integration in the next experiment. It does not tell us how a particular reader reached its answer.
+
+**PROVEN (Lean 4)** · In the [complete symmetric case](../../experiments/geometry_of_number/order_clues/sampling/README.md), exchanging a pair of exponents gives the smaller factor at least as many operand slots below a common inclusive ceiling. **FALSIFIED / RETIRED** · A wider permutation breaks the guarantee. At a ceiling of 1,764, with exponents of 2, 3, 5 and 7 bounded by 2, the larger factor 63 appears 9 times while 50 appears 8 times. [Exact counterexample](../../experiments/geometry_of_number/order_clues/sampling/general/README.md). Missing rows are a separate way to lose the guarantee.
+
+**PROVEN (Lean 4)** · A finite list of strict comparisons can force the sign of a difference and still allow different spacings. This requires an independent additive score direction. With ordinary order and exact product additivity on *all* positive integers, a scalar score must be a nonnegative multiple of log, including the zero solution. [Finite ambiguity](../../experiments/geometry_of_number/order_clues/lean/README.md) · [Global rigidity](../../experiments/geometry_of_number/lean/SCALE.md).
+
+### A number as something that happens
+
+**PROVEN (Lean 4)** · Our initial suspicion was that commutativity hid size. Addition also commutes, yet on positive integers a < b exactly when a positive c exists with a + c = b. Multiplication permits the prime exchanges above. Supplying the unit step removes that freedom. The issue is which transformations preserve all the relationships we gave the observer.
+
+**PROVEN (Lean 4)** · Start at 5. Step once, then double, and you reach 12. Double, then step once, and you reach 11. To reach 12 along the second route you need another step. More generally, let S advance by one and let Mₚ multiply by p. Then **Mₚ ∘ S = Sᵖ ∘ Mₚ**. The number of steps required after multiplying is uniquely p. This is a way to measure magnitude through an action. The unit step entered explicitly. [Operation proofs](../../experiments/geometry_of_number/operations/README.md).
+
+**PROVEN (Lean 4)** · The natural first attempt at a mixed oscillator has a hidden failure. Require the same code and the same group composition to represent both sums and products. Multiplying 1 by itself forces its code to be the identity. Adding 1 repeatedly then forces every positive integer to have that code. We need distinct operations or distinct roles. The mixed experiment must first demonstrate that its proposed representation permits a nontrivial answer.
+
+### What can a path remember?
+
+**ALGEBRAIC IDENTITY** · Think of walking to the same point by two routes while carrying a compass. Compare the final orientations in the same frame. Equivalently, return along the reverse of the other route and inspect the accumulated turn. This return transformation is holonomy when a transport law and reverse maps have been specified. A walk to 11 and a walk to 12 have different endpoints. The closed comparison above is double after one step versus two steps after doubling.
+
+**PROVEN (Lean 4)** · Another closed comparison is 1 → 2 → 6 versus 1 → 3 → 6. Shared exact multiplication actions agree on the endpoint. If the actions are linear and the starting states of complete exact squares span the space, the actions commute everywhere. [Exact hypotheses](../../experiments/geometry_of_number/operations/Operations.lean). Choosing a larger, noncommutative ambient group alone cannot create a path effect on these states.
+
+**HYPOTHESIS** · A point could carry a local frame with directions left unconstrained by its position. The loop could fix the point and rotate that frame. Transport built only from the choice of frame at each vertex cancels around a closed loop. A change of local basis conjugates a general loop return. Even a commuting phase group can accumulate a loop angle. To claim meaningful path memory, specify a subsequent action that the orientation helps predict, keep the same instantaneous connections along both routes and check that a change of coordinates cannot erase the effect. Ordinary multiplication supplies no path-dependent answer key.
+
+### The imaginary unit in a real plane
+
+**ALGEBRAIC IDENTITY** · Place two perpendicular arrows on a sheet of paper. Sweep from the first toward the second. A **bivector** records the plane, the orientation of that sweep and its area. Reversing the order reverses the orientation. Unlike an arrow, it does not select a single direction within the plane.
+
+**PROVEN (Lean 4)** · Foundation uses orthogonal unit generators with e₁² = e₂² = −1 in this sector. They anticommute. Set B = e₁e₂. Then B² = −e₁²e₂² = −1. In the even part of this real Clifford algebra, a + bB behaves exactly like a + bi. [Formal map and conventions](LEAN.md). In the chosen plane, left multiplication by B sends e₁ to e₂ and e₂ to −e₁. For the usual two-sided rotor action the exponent uses a half-angle.
+
+**ALGEBRAIC IDENTITY** · Multiplying unit complex numbers adds their turns. A complex number becomes an oscillation when a time evolution is supplied. Mathematics can be built without assuming complex numbers as its foundation. The attraction here is that a real plane already supports the algebra of phase. Positive real magnitudes connect to phase through x ↦ exp(i t log x). A fixed t wraps different magnitudes to the same angle on the positive reals when t ≠ 0. This construction chooses the logarithm. A discovery experiment must account for where it entered.
+
+[Turn the bivector in a real plane](../../experiments/geometry_of_number/notebook/plane.html)
+
+**HYPOTHESIS** · Larger Clifford sectors allow rotations whose order matters. We should ask what observations require those extra operations. A single repeating transformation always generates a commuting set of powers, even in a noncommutative system.
+
+### Giving each number a clock
+
+**HYPOTHESIS** · Start with anonymous symbols. Give each a point on a circle, later a unit vector on a sphere, and let the symbols interact through their observed roles. If a and b produce c, a rule can reward a turn for c equal to the combined turns for a and b. The strengths of those relationships can change while the hands move. This supplies a composition law. Whether the system can discover the law from less information is a harder experiment.
+
+[Nudge a product and watch the hands move](../../experiments/geometry_of_number/notebook/settling.html) · [Compare the two arrangements](../../experiments/geometry_of_number/clifford_cycle/clock.html)
+
+**PROVEN (Lean 4)** · For complex states the score Re(conjugate(c) a b) equals both an existing three-signal binding term and the Clifford bond with a in the link slot. The exact substitution tells us how to score agreement. A moving operand in the link slot must also receive its part of the force. In a square, the repeated factor contributes twice. [Clifford and triad bridge](../../experiments/geometry_of_number/clifford_cycle/README.md).
+
+**PROVEN (Lean 4)** · Work with remainders after division by 7. Doubling walks 1 → 2 → 4 → 1. If the repeated turn is u, then u³ = 1. Staying put works. So does advancing by a third of a revolution in either direction. Every product is satisfied. In a shared real plane the effective dimension of the coincident pattern is 1. For the equilateral triangle it is 2.
+
+**PROVEN (Lean 4)** · The ambiguity extends away from perfect solutions. Give every symbol an extra unit turn χ that respects multiplication. The extra factor in each product score is conjugate(χ(ab)) χ(a) χ(b) = 1. Every score survives. With matched bond strengths, update parameters and maintenance, so do the local free contributions and instantaneous CliffordCLR updates. This is a pointwise statement. We have yet to establish a full evolution law for the new arithmetic lattice.
+
+**PROVEN (Lean 4)** · The positive result is just as striking. If gᵖ is the identity for prime p and g actually moves, all p powers before the return are distinct. With a composite period a shorter repeating pattern can fit. The prime here is the period 3 in the example. The modulus 7 plays another role. [Prime-cycle theorem](../../experiments/geometry_of_number/clifford_cycle/Prime.lean).
+
+### When does a difference count?
+
+**ALGEBRAIC IDENTITY** · An orchestra can agree on a chord while musicians play different notes. The score tells us what agreement means. Counting notes tells us something about diversity. Recognizing the chord under transposition tests a further ability. In our experiment, checking composition, measuring the spread of vectors and predicting which action comes next are different measurements.
+
+**PROVEN (Lean 4)** · The reference free capital is weighted agreement less the cost of maintaining bonds. A spectral observable also uses the effective dimension of the Gram matrix. The original alignment-times-composite-richness score was retired as the capital of record. The detailed [capital distinctions](LEAN.md) matter. An increase in free capital alone establishes neither an increase in useful diversity nor a gain in capability.
+
+**PRELIMINARY / EXPLORATORY** · In the [language tests](../../experiments/geometry_of_number/README.md), local capital rose without a reliable shared-factor advantage. Summing token contributions gave the same representation to the words for 123 and 321. Ordered slots separated all 900 English names without requiring anyone to decode their values. This did little for judgments of numerical nearness. In R-E the moving bonds saw product facts and the comparison clues arrived afterward. The direct reader won in every box. The outcome leaves open what happens when comparisons enter during settling.
+
+**PROVEN (Lean 4)** · [Choosing a missing product](../../experiments/geometry_of_number/choice/README.md). Give both arrangements a true product to check. Both say yes. Then hide the result and offer all possible answers. In the collapsed arrangement every candidate looks right. In the triangle the true answer scores 1 and the others −1/2. The extra turns cancel on true products. For a wrong candidate d, the factor χ(ab) conjugate(χ(d)) can differ from 1. The reader is using its ability to compare alternatives in a shared frame. This distinguishes *checking a fact* from *choosing its missing part*. We still have to show how an observer obtains that frame and which arrangement a physical system reaches.
+
+[Compare every candidate](../../experiments/geometry_of_number/notebook/choice.html)
+
+**HYPOTHESIS** · Richness might mean how many states a reader can distinguish, how many independent directions they occupy, or how many different actions they support. Depth might mean that a relation itself can participate in a later relation. Test depth by withholding compositions of greater length while matching local statistics. Test usefulness by asking which new outcome becomes predictable. A hundred positions can live on the same circle.
+
+### Could something come before Clifford?
+
+**HYPOTHESIS** · We can put the speculation in an order that lets us stop at the right conclusion. Agreement between text models might reflect shared language. A relationship that survives changes of notation and predicts unseen physical measurements would support a connection to the world. A common feature across synthetic worlds might come from the observer or its coupling law. Reproducing that feature under independent measurement laws and deriving why it must appear would be a stronger result. A universal geometry is the most demanding possibility.
+
+**HYPOTHESIS** · Begin with possible changes, a way to compose them, a way to recognize a return and a way to detect that an action did something. Ask which parts of geometry those requirements force. A claim that such requirements imply Clifford structure needs a reason for a quadratic form, a sign convention and anticommutation. If we simply assume those relations, we have put the crucial structure into the premises.
+
+**HYPOTHESIS** · Work backward from a failure. Two observers agree on every product. One can identify a later action that the other misses. What is the smallest additional observation that separates them? Can it be derived from the allowed interactions? Would an ordinary permutation action work just as well? An equally capable simpler representation narrows the case for Clifford necessity. These tests leave the origin of physical laws open.
+
+**ALGEBRAIC IDENTITY** · The Riemann question remains a useful boundary. Assign log p as the cost of a prime occurrence. Summing over independent occupation counts recovers the Euler product for ζ(β) at real β > 1. The primes and their weights were inputs. The [charter](../GEOMETRY_OF_NUMBER.md) gives the derivation and sources. No observation here concerns the nontrivial zeros or proves the Riemann hypothesis.
+
+**HYPOTHESIS** · The question worth carrying forward is simple enough to ask of a clock, a molecule, a word or a living system.
+
+> What can the system tell apart, who supplied the distinction, and what can it do tomorrow because it kept that distinction today?
+
+[Open the research plan](PROGRAM.md) · [Trace a proof or choose an open lemma](LEAN.md)

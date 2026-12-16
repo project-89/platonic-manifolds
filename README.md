@@ -63,6 +63,15 @@ controls and the results that would rule out each claim.
 
 ---
 
+## Riemann · The geometry of number
+
+Which parts of a map come from the world, which come from the events we see,
+and which come from the observer? The [research notebook](docs/geometry_of_number/README.md)
+follows this question from molecular measurements to arithmetic and Clifford rotations.
+[Read the offline edition](results/geometry_of_number/notebook.html) ·
+[Experiments and controls](docs/geometry_of_number/PROGRAM.md) ·
+[Checked results and open Lean problems](docs/geometry_of_number/LEAN.md)
+
 ## 2-Second CPU Quickstart (`pip install -e .`, NumPy + SciPy Only)
 
 ```bash

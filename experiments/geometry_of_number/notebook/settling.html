@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settling an arithmetic clock</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#233a40);font:14px/1.5 var(--font-sans,system-ui)}
+main{max-width:760px;margin:auto;--line:var(--border,#c6d8d7);--a:var(--chart-1,#1d69ad);--b:var(--chart-2,#007768);--c:var(--chart-3,#b75b17);--sub:var(--muted-foreground,#50626c)}
+p{margin:0 0 10px}small{color:var(--sub);font-size:12px}
+#rig{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px auto}
+svg{width:46%;height:257px;flex:none}
+#controls{max-width:345px;flex:auto}
+.row{display:grid;grid-template-columns:1fr 64px 72px;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row :not(:first-child){text-align:right}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+button{cursor:pointer;background:transparent;color:inherit;border:1px solid var(--line);border-radius:var(--radius,7px);padding:6px 8px;font:inherit;font-size:13px}button:first-child{background:var(--foreground,#25343d);color:var(--background,white)}
+#status{font-size:13px;color:var(--sub);min-height:40px}
+@media(max-width:540px){#rig{flex-direction:column;gap:4px}svg{width:100%;height:237px}#controls{width:100%}}
+</style></head>
+<body><main><p>Nudge a product. Watch its factors respond, then look at their squares. Can all the rules fit after the hands change places?</p>
+<small>Technical Details &amp; Receipts · HYPOTHESIS · Interactive illustration</small>
+<div id="rig"><svg viewBox="-140 -138 280 276" role="img" aria-label="Six positions on a unit circle">
+<circle r="98" fill="none" stroke="var(--line)" stroke-width="1.5"/><g id="ticks"></g><g id="hands"></g><circle r="4" fill="currentColor"/></svg>
+<div id="controls"><div class="row"><b>Product</b><b>Error</b><b>Strength</b></div><div id="rows"></div>
+<div id="actions"><button id="bump">Nudge 6</button><button id="swap">Exchange 2 ↔ 3</button><button id="zero">All together</button><button id="reset">Reset</button></div>
+<div id="status"></div></div></div>
+<small>Each product asks its factors’ turns to add up to its own. Error is the shortest miss in degrees. The strengths change as the hands move. The identity stays at zero. The initial turns are chosen for visibility.</small></main>
+<script>
+const $=id=>document.getElementById(id),rad=Math.PI/180,ids=[1,2,3,4,6,9];
+const edges=[[2,2,4],[2,3,6],[3,3,9]];
+let x,k,frame=0,ticks=0;
+function reset(){x={1:0,2:51*rad,3:140*rad,4:102*rad,6:191*rad,9:280*rad};k=[1,1,1]}
+function swap(){[x[2],x[3]]=[x[3],x[2]];[x[4],x[9]]=[x[9],x[4]];[k[0],k[2]]=[k[2],k[0]]}
+function collapse(){ids.forEach(i=>x[i]=0);k=[1,1,1]}
+function nudge(){x[6]+=85*rad}
+function gap(e){const [a,b,c]=edges[e];return x[a]+x[b]-x[c]}
+function error(e){const d=gap(e);return Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))/rad}
+function ratio(w){
+ let term=1,s0=1,s1=1;
+ for(let j=1;j<=14;j++){term*=w*w/(4*j*j);s0+=term;s1+=term/(j+1)}
+ return .5*w*s1/s0
+}
+function step(dt){
+ const v={1:0,2:0,3:0,4:0,6:0,9:0};
+ edges.forEach(([a,b,c],e)=>{
+   const d=gap(e),f=k[e]*Math.sin(d);
+   v[a]-=f;v[b]-=f;v[c]+=f;
+   k[e]+=dt*.5*(ratio(k[e])*Math.cos(d)-k[e]/3)
+ });
+ ids.forEach(i=>x[i]+=dt*v[i])
+}
+const point=(r,t)=>[r*Math.sin(t),-r*Math.cos(t)];
+function line(r,s,t,c,w){const [x1,y1]=point(r,t),[x2,y2]=point(s,t);return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function render(){
+ let hands='',angles=[];
+ const same=ids.every(i=>Math.abs(x[i])<1e-10);
+ for(const i of ids){
+  const t=x[i],color=i===2?'var(--a)':i===3?'var(--b)':i===6?'var(--c)':'currentColor';
+  const [u,v]=point(98,t);
+  hands+=line(0,97,t,color,i===2||i===3||i===6?2.6:1.35)+'<circle cx="'+u+'" cy="'+v+'" r="4.8" fill="'+color+'"/>';
+  if(same)continue;
+  let a=t;
+  for(let j=0;j<16&&angles.some(b=>Math.cos(a-b)>Math.cos(14*rad));j++)a=t+14*rad*(Math.floor(j/2)+1)*(j%2===0?1:-1);
+  angles.push(a);
+  const [lx,ly]=point(120,a);
+  if(a!==t)hands+='<path d="M'+u+' '+v+' L'+lx+' '+ly+'" fill="none" stroke="var(--sub)" opacity=".5"/>';
+  hands+='<text x="'+lx+'" y="'+(ly+5)+'" text-anchor="middle" fill="'+color+'" font-size="16" font-weight="650">'+i+'</text>';
+ }
+ if(same)hands='<text text-anchor="middle" y="-116" fill="currentColor" font-size="15" font-weight="600">1 · 2 · 3 · 4 · 6 · 9</text>'+line(0,98,0,'currentColor',2);
+ $('hands').innerHTML=hands;
+ const err=edges.map((_,i)=>error(i));
+ $('rows').innerHTML=edges.map(([a,b,c],i)=>'<div class="row"><span>'+a+' × '+b+' = '+c+'</span><span>'+err[i].toFixed(1)+'°</span><span>'+k[i].toFixed(2)+'</span></div>').join('');
+ $('status').textContent=same?'Every product fits. Every hand coincides.':Math.max(...err)<.05?'All three rules fit at the displayed precision. Try exchanging the prime roles.':'The rules pull on all participating hands, with two contributions from the repeated factor in a square.';
+}
+function animate(){
+ for(let j=0;j<4;j++)step(.005);
+ ticks++;
+ if(ticks%3===0)render();
+ if(ticks<2500&&(ticks<80||edges.some((_,i)=>error(i)>.002)||k.some(w=>Math.abs(ratio(w)-w/3)>.0002)))frame=requestAnimationFrame(animate);
+ else render()
+}
+function apply(action){cancelAnimationFrame(frame);action();ticks=0;render();frame=requestAnimationFrame(animate)}
+$('ticks').innerHTML=Array.from({length:60},(_,i)=>line(i%5?94:90,98,6*rad*i,'var(--line)',1)).join('');
+$('bump').onclick=()=>apply(nudge);$('swap').onclick=()=>apply(swap);
+$('zero').onclick=()=>apply(collapse);$('reset').onclick=()=>apply(reset);
+reset();render()
+</script></body></html>

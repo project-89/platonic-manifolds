@@ -10,6 +10,8 @@ This matters for our work on language and physics. We hid the names of numbers a
 
 **The scale followed the clues.** We changed which quantities counted as larger without changing the multiplication facts. A reader could follow the new ordering even on comparisons it had never seen. Leaving large products out of the table also gave away much of the order. Moving connections did not improve on reading the original relationships directly. Our next test will give the observer clues while those connections are changing.
 
+**Start with the [Riemann notebook](geometry_of_number/README.md)** for the story of how we reached this question. The [illustrated edition](../results/geometry_of_number/notebook.html) includes a plane you can turn and clocks you can question.
+
 ## Technical Details & Receipts
 
 **HYPOTHESIS** · Local research charter, opened 15 December 2026 in Platonic Manifolds. Named for Bernhard Riemann. [Experimental report](../experiments/geometry_of_number/README.md) · [Interactive results](../results/geometry_of_number/comparison.html) · [Formal scope](../experiments/geometry_of_number/lean/README.md) · [Replay](../experiments/geometry_of_number/REPLAY.md) · [Checksums](../results/geometry_of_number/receipts.sha256).
@@ -52,6 +54,10 @@ At 256 clues, 96.36% of unseen reversal comparisons were forced conditional on p
 **PROVEN (Lean 4)** · [Arithmetic cycles and the Clifford bond](../experiments/geometry_of_number/clifford_cycle/README.md). A product encoded by phase composition gives the same score as the existing complex triad and a Clifford bond with one operand occupying the link slot. Multiplicative unit rephasings preserve local free contributions and instantaneous alignment-driven coupling updates at matched parameters, even away from exact solutions. Modulo 7, the cycle 1 → 2 → 4 → 1 permits both coincidence and a triangle in common coordinates. A nonidentity step closing after a prime number of iterations must visit distinct positions before returning. Its selection remains open.
 
 **HYPOTHESIS** · Before attributing numerical differentiation to coupling adaptation alone, specify how the observer recognizes a nontrivial step and which coordinate changes are physically observable. Score discrimination on unseen actions separately from agreement, maintenance and common-frame spread.
+
+**PROVEN (Lean 4)** · [Checking and choosing](../experiments/geometry_of_number/choice/README.md) give different conclusions. In a common frame the triangle has a margin of 3/2 against every wrong answer. The coincident arrangement ties them all. Both agree perfectly on true products. [Operations](../experiments/geometry_of_number/operations/README.md) shows why a given successor step supplies a ruler, why a shared group law for both arithmetic operations forces collapse, and when exact linear multiplier actions have to commute.
+
+**HYPOTHESIS** · The [research plan](geometry_of_number/PROGRAM.md) preserves R-F and the R-G1 through R-G6 lattice questions, plus the controlled comparison of worlds, observation and readers. The [Lean map](geometry_of_number/LEAN.md) separates checked results from the next proof obligations. The first lattice question is whether a detectable action survives without an externally drawn geometry. Its symmetry control comes first.
 
 ### Next experiment · Can the changing bonds combine clues?
 

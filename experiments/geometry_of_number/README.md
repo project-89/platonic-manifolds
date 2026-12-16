@@ -12,7 +12,7 @@ We asked whether a map built from relationships alone can tell us what numbers m
 
 ## Technical Details & Receipts
 
-[Order experiment](order_clues/README.md) · [Research charter and next experiment](../../docs/GEOMETRY_OF_NUMBER.md) · [Explore results](../../results/geometry_of_number/comparison.html) · [Formal results](lean/README.md) · [Arithmetic review](anonymous/REVIEW.md) · [Language and proof reviews](REVIEW.md) · [Replay](REPLAY.md) · [Checksums](../../results/geometry_of_number/receipts.sha256)
+[Order experiment](order_clues/README.md) · [Research notebook](../../docs/geometry_of_number/README.md) · [Choosing a missing product](choice/README.md) · [Operations and paths](operations/README.md) · [Research charter and next experiment](../../docs/GEOMETRY_OF_NUMBER.md) · [Explore results](../../results/geometry_of_number/comparison.html) · [Formal results](lean/README.md) · [Arithmetic review](anonymous/REVIEW.md) · [Language and proof reviews](REVIEW.md) · [Replay](REPLAY.md) · [Checksums](../../results/geometry_of_number/receipts.sha256)
 
 ### What the relationships determine
 
