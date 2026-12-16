@@ -53,3 +53,11 @@ The reviewers agreed that the arithmetic symmetry limits which distances a map c
 > ## Technical Details & Receipts
 >
 > PRELIMINARY / EXPLORATORY · R1 static review of ORDER.md, order.py and upstream setup, pooling and scoring functions found no blocking defect. Token indexing, inverse-frequency weights, joint reversal, per-phrase permutations, normalized squared distances, tie handling, matched strata and all four magnitude criteria agree with the design. Absolute left-aligned token position is the intervention. No scoring or edits.
+
+**PRELIMINARY / EXPLORATORY** · Independent position control replay, verbatim.
+
+> Keeping each word in its own place separated every phrase. It still failed to recover numerical closeness, even after matching phrase lengths. Word position lets the reader distinguish names, while judging amounts requires an additional rule. A next test could give the same reader ordered comparisons and check unseen amounts.
+>
+> ## Technical Details & Receipts
+>
+> PRELIMINARY / EXPLORATORY · Independent replay at 379d623. I recomputed the full token similarity matrix from the archived dictionary and combined pairwise token scores by slot. All 560,340 margins and 3,240 collision distances agreed within 1.27e−14. All 900 ordered phrases were distinct, resolving 324/324 pooled collisions. Crossing accuracy was 14.19% ordered, 16.14% pooled and 37.90% scrambled. Matched crossing accuracy was 7.81%, 20.21% and 44.99% respectively. Both verdicts, all eight scrambles, joint block reversal and digests checked. No production imports, edits, retokenization or corpus reconstruction.

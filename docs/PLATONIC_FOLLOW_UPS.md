@@ -19,6 +19,10 @@ two structures to two names in a new scaffold family. EEG needs an intervention
 in which a live participant can guide the system more effectively than a
 time-matched replay. Each study must make the simpler explanation competitive.
 
+**HYPOTHESIS · Related research** · [Riemann — The Geometry of Number](GEOMETRY_OF_NUMBER.md)
+asks which relationships determine distances. The arithmetic program grew from the
+molecular temperature controls and has its own proof and experiment records.
+
 ## 1. Molecular geometry beyond drug names
 
 **Working draft · [A Molecule Without Its Name](../papers/drafts/molecular_geometry/main.pdf)**
