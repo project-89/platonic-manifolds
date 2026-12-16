@@ -132,8 +132,9 @@ def evaluate(x,fixed,desc,values,cells,level,orders,grams):
     xr = reordered(Xr,groups,orders)
     yd = reordered(Y,groups,orders)
     yr = reordered(Yr,groups,orders)
-    numeric = np.stack([xdraw@Y,yd@center(fixed@fixed.T,groups),yd@center(ds@ds.T,groups),
-                        yd@mass_kernel,xr@Y,xdraw@Yr,xr@Yr])
+    controls = [center(fixed@fixed.T,groups),center(ds@ds.T,groups),mass_kernel]
+    numeric = np.stack([xdraw@Y,*(reordered(v,groups,orders)@Y for v in controls),
+                        xr@Y,xdraw@Yr,xr@Yr])
     # Hold the text fixed. Shuffle only the other endpoint of each link.
     target = np.stack([[center(g,groups) for g in family] for family in grams])
     raw = np.stack([target@draw.T for draw in (yd,xdraw)])

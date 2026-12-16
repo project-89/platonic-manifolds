@@ -58,6 +58,7 @@ class Continuous(unittest.TestCase):
         x = v[:,None]
         grams = np.tile(m.scalar(v),(len(m.ARMS),4,1,1))
         z = m.evaluate(x,x,rng.normal(size=(12,15)),v,cells,cells,m.permute(cells,rng),grams)
+        np.testing.assert_array_equal(z["numeric"][0],z["numeric"][1])
         report = r.axis_report(z,m.blocks(cells))
         self.assertTrue(report["raw_chain"])
         self.assertFalse(report["beyond"])
