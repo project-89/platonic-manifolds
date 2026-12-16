@@ -4,6 +4,18 @@
 
 ## Story Emerging from the Data
 
+**PRELIMINARY / EXPLORATORY · [I5N shared and separate rotations](../experiments/molecular_2d_hydration_split/README.md)** ·
+On the same I5M direct pairs, separating the maps left melting at 7/16
+and moved hydration from 8/18 to 11/18. The paired swap tails were 0.640
+and 0.097. Both reference scores rose while both mean test margins fell.
+Targeted swaps and random partitions gave little evidence of interference.
+The stricter hydration match repeated three of the same corrections.
+[Compare decisions](../results/molecular_2d_hydration_split/comparison.html).
+**PROVEN (Lean 4)** · [Separate optima](../experiments/molecular_2d_hydration_split/lean/README.md)
+can fit better while predicting worse.
+**HYPOTHESIS** · Compare continuous property differences with three-level
+descriptions and numerical controls on previously unused direct data.
+
 **PRELIMINARY / EXPLORATORY · [I5M balanced mass and calibrated wording](../experiments/molecular_2d_hydration_balance/README.md)** ·
 Of 233 distinct test molecules across three sources, 50 belonged to the
 primary direct panel. With equal mass agreements and reversals in every
@@ -15,9 +27,8 @@ removing band equality and order. [Compare sources and gap checks](../results/mo
 **PROVEN (Lean 4)** · [Mass order controls](../experiments/molecular_2d_hydration_balance/lean/README.md)
 force strictly monotone mass rankings to 50% within balanced strata.
 Nonlinear mass rankings can escape the bound.
-**HYPOTHESIS** · Compare shared and separate property maps on a fresh
-direct sample while keeping molecular inputs and target wording fixed.
-Require gains over numerical ranks and on mass reversals.
+**PRELIMINARY / EXPLORATORY** · I5N isolated map choice on these exact
+comparisons. Replication with a fresh direct sample remains open.
 
 **PRELIMINARY / EXPLORATORY · [I5L hydration and melting](../experiments/molecular_2d_hydration_multi/README.md)** ·
 Holding one band fixed, unfitted adaptive 2D and ZeroNN had neighborhood

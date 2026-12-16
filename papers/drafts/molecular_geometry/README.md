@@ -36,6 +36,8 @@
 
 **PRELIMINARY / EXPLORATORY** · [I5M](../../../experiments/molecular_2d_hydration_balance/README.md) found a limit to the I5L interpretation. On 50 directly measured molecules with mass order balanced, ZeroNN wording chosen by text-only calibration gave 7/16 melting and 8/18 hydration assignments. The original wording on these same pairs gave 8/16 and 13/18. Neither direct neighborhood comparison passed. A larger, separate indirect panel showed coarse similarity that did not survive adjustment for band equality and order. These checks concern assignment and geometry, without a new intervention.
 
+**PRELIMINARY / EXPLORATORY** · [I5N](../../../experiments/molecular_2d_hydration_split/README.md) reused I5M to compare a shared alignment with separate property maps. The reference fits improved. Direct hydration rose from 8/18 to 11/18 and melting stayed 7/16. Neither paired gain passed the locked screen. Do not count these tests as new molecules or infer that the properties interfere in a shared language space.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
