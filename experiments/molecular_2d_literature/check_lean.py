@@ -1,6 +1,7 @@
 """Recheck square Procrustes directly from the original Foundation source."""
 import json
 from pathlib import Path
+import re
 import sys
 
 HERE = Path(__file__).resolve().parent
@@ -16,7 +17,8 @@ def main(f):
     check_pin(f,FOUNDATION,["lean-toolchain","lake-manifest.json",str(src)])
     names = ["Foundation.Rung0.PlatonicProcrustes."+s for s in NAMES]
     commands = (f/src).read_text()+"\n"+"".join(f"#print axioms {name}\n" for name in names)
-    results = lean(f,f,commands,set(names))
+    expected = set(re.findall(r"^#print axioms (\S+)",commands,re.M))
+    results = lean(f,f,commands,expected)
     print(json.dumps(dict(tier="PROVEN (Lean 4)",foundation=FOUNDATION,source=str(src),
               sha256=sha(f/src),dependencies=results),indent=1,sort_keys=True))
 

@@ -94,3 +94,13 @@ def test_test_only_bound_with_reflection_and_padding():
     assert optimum(x,y,directions=True)[0]=={"best":1.,"min_rms":0.}
     assert optimum(x,y/2,directions=False)[0]=={"best":.5}
     assert optimum(x,np.tile(y[0],(4,1)),directions=True)[0]["best"]==.5
+
+
+def test_overlap_with_and_without_count_direction():
+    from experiments.molecular_2d_literature.overlap import split
+    x,y = np.eye(2)
+    a = (x+y)/np.sqrt(2)
+    np.testing.assert_allclose(split(a,a,x)["along_counts"],.5)
+    np.testing.assert_allclose(split(a,a,x)["orthogonal"],.5)
+    np.testing.assert_allclose(split(x,x,y)["orthogonal"],1.)
+    np.testing.assert_allclose(split(x,x,x)["orthogonal"],0.)
