@@ -246,6 +246,16 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PRELIMINARY / EXPLORATORY · R-X2b.** The changed-rule test failed on a landmark tie. In the [fresh follow-up](../../experiments/geometry_of_number/compatibility_tie/README.md), swapping the tied names changed the original decision. The conflict check stayed correct on all 11,340 paired questions. Only the deliberately selected boundary exchange was tested.
 
+### Which question settles a different prediction?
+
+**PROVEN (Lean 4) · Conditional.** Suppose A and B allow our target while C and D forbid it. Ask about a group accepted by A and C. Whichever answer we hear, the surviving rules disagree about our target. Instead ask about a group accepted by C and D. Again half the rules survive, but now they agree. The [general criterion](../../experiments/geometry_of_number/question_proof/README.md) is to separate every pair of explanations that predict different outcomes.
+
+**PRELIMINARY / EXPLORATORY · R-X3 and R-X3b.** In the [first test](../../experiments/geometry_of_number/ask_once/README.md) we let a pulse travel from the target to the rules accepting it and out to the other questions. The quietest question worked whenever the reader could finish its map. Two unfinished maps broke the test. In the [follow-up](../../experiments/geometry_of_number/ask_closure/README.md) each visible group could fill a blank using known readings at its other members. That saved every new map. All 192 four-law forecasts succeeded and none identified the governing law.
+
+**PRELIMINARY / EXPLORATORY.** Now ask whether that last group is forbidden. The same rules still agree with each other, but we have reversed who says yes. That changes the connections carrying the pulse. The decisive signal can move from the quietest to the loudest among the evenly dividing questions. Choosing the largest departure from their median worked on all 960 reversed attempts. Frozen bonds tied. The [workbench](../../results/geometry_of_number/ask_once/comparison.html) lets you change the reply, the question and its wording.
+
+**PROVEN (Lean 4) · Conditional.** [Reversal](../../experiments/geometry_of_number/question_closure_proof/README.md) preserves what a reply can teach us. In this family the distance of positive overlap from its midpoint detects a decisive balanced question. We supplied the possible laws and the way to read the signal. The proof leaves the later pulse ranking open.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.

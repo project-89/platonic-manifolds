@@ -42,7 +42,11 @@ Our proofs have established those limits. They also give us a constructive resul
 | 2 · common isometry preserves both language contrasts | [Rotations](../../experiments/geometry_of_number/ring_rotation/README.md) | [Kernel record](../../experiments/geometry_of_number/ring_rotation/receipt.json) |
 | 16 · parity cancellation, counterexample and change of root | [Anonymous groups](../../experiments/geometry_of_number/role_blind_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/role_blind_proof/receipt.json) |
 | 23 · protected paths and conditional profile certification | [Cut certificates](../../experiments/geometry_of_number/cut_certificate/README.md) | [Kernel record](../../experiments/geometry_of_number/cut_certificate/receipt.json) |
+| 27 · forecast separation and initial acceleration | [One question](../../experiments/geometry_of_number/question_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/question_proof/receipt.json) |
+| 14 · forced comparisons and reversal | [Changing a question](../../experiments/geometry_of_number/question_closure_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/question_closure_proof/receipt.json) |
 | 8 · unique false proposal for every incompatible pair at full visibility | [Post hoc explanation](../../experiments/geometry_of_number/overcompletion/README.md) | [Kernel record](../../experiments/geometry_of_number/overcompletion/receipt.json) |
+
+**PROVEN (Lean 4)** · [Question.lean](../../experiments/geometry_of_number/question_proof/Question.lean) characterizes an exact one-reply forecast. [Closure.lean](../../experiments/geometry_of_number/question_closure_proof/Closure.lean) proves sound propagation under parity and distinguishes the information in a question from its positive overlap. Both are local proofs. They leave the rankings of sampled oscillator phases open.
 
 **PROVEN (Lean 4)** · [CutCertificate.lean](../../experiments/geometry_of_number/cut_certificate/CutCertificate.lean) shows that true landmarks and parity-preserving rows prevent conflicting path readings. With full coverage a match to a genuine profile justifies a proposed partner in the ordinary disjoint-union model. Finding a conflict can disqualify a proposed map. No converse certifies the map from lack of conflict. The empirical [tie test](../../experiments/geometry_of_number/compatibility_tie/README.md) measures actual selection on incomplete observations.
 
@@ -140,7 +144,7 @@ See the [combined replay](../../experiments/geometry_of_number/prime_endpoint/RE
 Use a prebuilt Foundation checkout at `e8c700f5854039655f18c672d0daee133d08f711` for the recent language and anonymous group additions. Set `FOUNDATION` to that checkout.
 
 ```sh
-for group in ring_rotation role_blind_proof overcompletion cut_certificate; do
+for group in ring_rotation role_blind_proof overcompletion cut_certificate question_proof question_closure_proof; do
     python3 -B "experiments/geometry_of_number/$group/check.py" --foundation "$FOUNDATION"
 done
 ```

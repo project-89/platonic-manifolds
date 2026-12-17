@@ -463,3 +463,26 @@ console.log('PASS orientation, memory and inversion figures against the three in
     }
     console.log('PASS ordinary eligibility, switched worlds and tie-conditioned comparisons');
 }
+
+{
+    const {elements} = figure('../../../results/geometry_of_number/ask_once/comparison');
+    for (const orientation of ['0', '1']) {
+        elements.orientation.value = orientation;
+        elements.orientation.onchange();
+        assert.equal(elements.quiet.textContent, orientation === '0' ? 'CD · settled' : 'Tie · unresolved');
+        assert.equal(elements.extreme.textContent, 'CD · settled');
+        assert(elements.bars.innerHTML.includes(orientation === '0' ? '1.41' : '21.60'));
+        for (const group of ['AC','AD','BC','BD','CD']) {
+            elements.group.value = group;
+            elements.group.onchange();
+            for (const bit of ['0', '1']) {
+                elements.reply.value = bit;
+                elements.reply.onchange();
+                const forecast = group !== 'CD' ? 'must abstain' :
+                    bit === orientation ? 'Both allow the target' : 'Both forbid the target';
+                assert(elements.explain.textContent.includes(forecast));
+            }
+        }
+    }
+    console.log('PASS question reversal, pulse rankings and both replies to every balanced question');
+}

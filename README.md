@@ -17,6 +17,10 @@ the system responds, and which require another question.
   asks whether a ZeroNN map brings numbers with a shared factor closer.
   The matched comparison failed. Keeping words in order separated the names
   while leaving large errors in distance. [Data, tests and Lean](papers/drafts/zeronn_geometry_of_number/README.md).
+- **Riemann · PRELIMINARY / EXPLORATORY.** [Which question settles a prediction?](experiments/geometry_of_number/ask_once/README.md)
+  A reply can settle what happens next while several explanations survive.
+  [Reversing the question](experiments/geometry_of_number/ask_closure/README.md)
+  changed the signal without changing the information. [Try both replies](results/geometry_of_number/ask_once/comparison.html).
 - **Riemann · PRELIMINARY / EXPLORATORY.** [When should we refuse an answer?](experiments/geometry_of_number/compatibility/README.md)
   Examples ruled out every false proposal in the main puzzle. Changing the
   rules exposed an arbitrary choice of landmark. [Exchange the names](experiments/geometry_of_number/compatibility_tie/README.md)

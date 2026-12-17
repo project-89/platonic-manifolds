@@ -30,6 +30,10 @@ This matters for our work on language and physics. We hid the names of numbers a
 
 **PROVEN (Lean 4).** [Protected paths and catalogue matches](../experiments/geometry_of_number/cut_certificate/README.md) explain when local readings certify a valid partner. Selection of correct landmarks from incomplete data remains empirical.
 
+**PRELIMINARY / EXPLORATORY.** [Choosing a question](../experiments/geometry_of_number/ask_once/README.md) failed on incomplete maps. With a supplied parity rule the [fresh test](../experiments/geometry_of_number/ask_closure/README.md) settled every target from one new reply. Reversing a question broke quietest selection. A two-sided reading and its frozen control tied. [Reverse the question](../results/geometry_of_number/ask_once/comparison.html).
+
+**PROVEN (Lean 4) · Conditional.** [Forecast separation](../experiments/geometry_of_number/question_proof/README.md) characterizes when a reply suffices. [Forced marks and reversal](../experiments/geometry_of_number/question_closure_proof/README.md) explain how equivalently informative questions can produce different initial responses. Finite-time rankings remain empirical.
+
 ### What object are we studying?
 
 **ALGEBRAIC IDENTITY** · For positive integers the map to vectors of prime exponents sends multiplication to addition. Every vector has finite support. The natural algebraic object is a free commutative monoid, represented by discrete points of a lattice. On any finite set of axes an invertible linear change of coordinates preserves all sums. An anisotropic rescaling can change pairwise distances and angles. Therefore even perfect recovery of products alone does not specify a Euclidean metric up to rotation.
