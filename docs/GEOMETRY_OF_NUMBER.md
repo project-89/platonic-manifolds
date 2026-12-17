@@ -102,6 +102,10 @@ Unique factorization accounts for each positive integer once. This is a known co
 
 **PROVEN (Lean 4)** · The [scalar limit](../experiments/geometry_of_number/turn_code_proof/README.md) needs overlapping error intervals. The [arithmetic limit](../experiments/geometry_of_number/packed_proof/README.md) can apply even at perfect precision. A square hidden from the observer distinguishes two inventories with the same visible products.
 
+**PRELIMINARY / EXPLORATORY** · [R-U8](../experiments/geometry_of_number/second_probe/README.md) found that asking how strongly a clock pulls back protected all turns at more delays than any repeat rule could guarantee. Individual robust counts tied between the fixed readers. In [R-P4](geometry_of_number/PROGRAM.md), choosing the square of an apparent ingredient improved family identification over random selection. Asking about a pair instead could reveal the generator set.
+
+**PROVEN (Lean 4)** · [Joint measurement](../experiments/geometry_of_number/second_probe_proof/README.md) and [one-square selection](../experiments/geometry_of_number/square_proof/README.md) give exact limits under their respective observation rules. The first assumes bounded errors. The second assumes a finite set of possible inventories and a reliable reply.
+
 ### Custody
 
 **PRELIMINARY / EXPLORATORY** · Keep scripts, raw arrays, independent reviews and unsuccessful arms under the arithmetic track. The molecular fork retains the chemistry program. This charter is research planning, with no manuscript release, cloud allocation or change to the mother repository's submodule pins.

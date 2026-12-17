@@ -265,3 +265,46 @@ console.log('PASS orientation, memory and inversion figures against the three in
     assert.match(elements.decision.textContent,/answer of B/);
     console.log('PASS all 120 symbol pairs over both complete inventories');
 }
+
+{
+    const folder = '../../../results/geometry_of_number/second_probe/';
+    const ui = figure(folder+'comparison');
+    const r = JSON.parse(readFileSync(new URL(folder+'run/report.json', import.meta.url),'utf8'));
+    assert.deepEqual(Array.from(ui.run('data.counts')),['repeat','probe'].flatMap(k=>
+        [r.totals[k].complete.length,r.bounds[k].maximum]));
+    const pairs=JSON.parse(ui.run('JSON.stringify(data.pairs)'));
+    assert.equal(pairs.length,r.bounds.repeat.conflicts.length);
+    assert.equal(ui.elements.pair.children.length,pairs.length);
+    for (const [index,pair] of pairs.entries()) {
+        const entry = r.bounds.repeat.conflicts.find(e=>
+            e.waits.every((w,i)=>w===16*pair[i][0]));
+        assert.deepEqual(pair,[entry.left,entry.right].map(id=>{
+            const {wait,truth,y,z}=r.rows[id];
+            return [wait/16,truth,y,z];
+        }));
+        ui.elements.pair.value=String(index);
+        ui.elements.pair.onchange();
+        const verdicts=ui.elements.detail.innerHTML.match(/Separated|Overlap possible/g);
+        assert.deepEqual(verdicts,[2,3].map(k=>Math.abs(pair[0][k]-pair[1][k])>.002?'Separated':'Overlap possible'));
+    }
+    console.log('PASS second-probe graph and every repeat conflict against R-U8');
+}
+
+{
+    const {elements,run}=figure('question');
+    for (let m=1;m<=15;m++) {
+        elements.ask.value=String(m);
+        elements.ask.onchange();
+        const replies=Array.from(run('keys.map(k=>square(k,'+m+'))'));
+        const size=m.toString(2).replaceAll('0','').length;
+        assert.equal(replies.filter(Boolean).length,[0,6,2,0,0][size]);
+        for(const reply of new Set(replies)) {
+            elements.reply.value=String(reply);
+            elements.reply.onchange();
+            assert.equal(elements.verdict.textContent.startsWith('Only the packed'),reply!==0);
+            assert.equal(elements.verdict.textContent.includes('only possible ingredient set'),reply!==0&&size===2);
+            if(reply)assert.equal(reply&m,0);
+        }
+    }
+    console.log('PASS all questions and replies across 12 possible packings');
+}

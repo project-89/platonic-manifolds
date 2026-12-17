@@ -16,6 +16,8 @@ Then we asked what would happen if the numbers themselves were oscillators. Coul
 
 **A relationship can be perfectly preserved while a distinction we care about disappears.** We tried touching the hands separately while they all pointed the same way. With enough connections, the way the clocks moved gave away every missing product. Fixed connections did just as well when we gave them enough time. Then we let different experiences change the connections. After the hands had fallen quiet, the same touch made the clocks reply differently. We exchanged the connections and the replies went with them. We had found a temporary record of order. How much interference can that record survive?
 
+**What would we ask if we could disturb the clocks just once more?** Repeating a familiar question could leave two histories sounding alike. Asking how hard one clock pulled back sometimes distinguished them. In arithmetic, the question most likely to tell us which kind of table we had could still leave its ingredients a mystery. We had to decide which distinction mattered before we could choose a useful question.
+
 ## Technical Details & Receipts
 
 **HYPOTHESIS · Research notebook, 16 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.

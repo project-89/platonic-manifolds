@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which square would you ask for?</title>
+<style>
+:root{font:14px/1.5 var(--font-sans,system-ui);color:var(--foreground,#153339);--t:var(--chart-2,#067766);--line:var(--border,#c3d6d4);--sub:var(--muted-foreground,#4d6269)}
+*{box-sizing:border-box}body{margin:0}p{margin:0 0 9px}small{display:block;font-size:12px;color:var(--sub);margin-top:7px}
+h2{color:var(--sub);font-size:11px;letter-spacing:.045em;text-transform:uppercase}
+label{display:flex;align-items:center;gap:10px;font-weight:bold}select{font:inherit;background:var(--background,#fff);color:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:5px}
+#options{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}
+.entry{padding:6px 8px;border-radius:5px;background:var(--secondary,#eef4f3);font-size:12px}
+.entry.hit{color:var(--t);box-shadow:inset 0 0 0 1px currentColor}
+.entry b{display:block;font-size:13px}
+#verdict{border-top:1px solid var(--line);padding-top:9px;margin-top:10px}#result{font-weight:bold;color:var(--t);margin-top:8px}
+@media(max-width:470px){#options{grid-template-columns:1fr 1fr}.entry{font-size:11px;padding:5px}.entry b{font-size:12px}}
+</style>
+<p>Each letter looks like a basic ingredient. What if some are doubles of others? Pick a symbol and see which possible tables contain its square.</p>
+<h2>Technical details &amp; receipts · Conditional arithmetic example</h2>
+<label>Square of <select id="ask"></select></label>
+<p id="result"></p>
+<div id="options"></div>
+<label>Suppose the reply is <select id="reply"></select></label>
+<p id="verdict" aria-live="polite"></p>
+<small>AB means the product of A and B. Each tile gives a possible pairing, then the answer to this question alone. In the alternative table where all four letters are independent, every square is absent. A dash means certified absence.</small>
+<script>
+const el=id=>document.getElementById(id), letters=['A','B','C','D'];
+const masks=Array.from({length:15},(_,i)=>i+1);
+const name=m=>letters.filter((x,i)=>m&(1<<i)).join('')||'—';
+const arrays=m=>[1,2,4,8].filter(b=>m&b);
+const keys=masks.filter(m=>arrays(m).length===2).flatMap(low=>[arrays(15^low),arrays(15^low).reverse()].map(high=>({low,high})));
+function square(key,m){
+ if((m & key.low)!==m)return 0;
+ return arrays(key.low).reduce((v,b,i)=>v+(m&b?key.high[i]:0),0)
+}
+function verdict(){
+ const q=Number(el('ask').value),a=Number(el('reply').value);
+ const kept=keys.filter(key=>square(key,q)===a);
+ const sets=[...new Set(kept.map(k=>name(k.low)))];
+ if(!a)sets.unshift('ABCD');
+ el('verdict').textContent=(a?'Only the packed family fits. ':'Both families fit. ')+
+  (sets.length===1?'The only possible ingredient set is '+sets[0]+'.':'Possible ingredient sets include '+sets.join(', ')+'.');
+}
+function show(){
+ const q=Number(el('ask').value),replies=keys.map(k=>square(k,q));
+ const hits=replies.filter(Boolean).length;
+ el('result').textContent=hits+' of 12 packed tables return a square.';
+ el('options').innerHTML=keys.map((k,i)=>{
+  const label=arrays(k.low).map((v,j)=>name(v)+'²='+name(k.high[j])).join(' · ');
+  return '<div class="entry '+(replies[i]?'hit':'')+'"><b>'+label+'</b>'+name(q)+' squared gives '+name(replies[i])+'</div>'
+ }).join('');
+ el('reply').innerHTML=[...new Set(replies)].map(v=>'<option value="'+v+'">'+(v?name(v):'Absent')+'</option>').join('');
+ el('reply').value=String(replies.find(Boolean)||0);verdict()
+}
+el('ask').innerHTML=masks.map(m=>'<option value="'+m+'">'+name(m)+'</option>').join('');
+el('ask').value='1';el('ask').onchange=show;el('reply').onchange=verdict;show();
+</script></html>

@@ -178,6 +178,20 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **HYPOTHESIS.** This gives the experiments different next steps. Memory needs another way of observing the stored state when the readings overlap. Arithmetic needs access to a missing fact when two complete explanations fit exactly. In either case we can ask how to spend a single extra observation.
 
+### What the returning force tells us
+
+**PRELIMINARY / EXPLORATORY.** We tried the [extra measurement](../../experiments/geometry_of_number/second_probe/README.md). Imagine two visits to the same clock. We turned it one way and later turned it back. A little more rest and two turns the same way could have left the very same noisy reply. On a copy of the resting state we nudged a single clock and measured how hard it pulled back. The answers were far apart. The connections had kept changing during the rest, giving a clue to the conditions under which the second turn was written.
+
+**PRELIMINARY / EXPLORATORY.** The [new question](../../results/geometry_of_number/second_probe/comparison.html) protected all turns at 7 of 14 delays, one more than any rule could cover by repeating the original measurement. Both fixed rules protected 102 of 168 individual histories. The gain came from protecting more combinations completely at shorter waits. At the five longest waits, even the new measurement could leave opposing histories indistinguishable. Using the actual mean strength in place of the local measurement preserved the decisions.
+
+**PROVEN (Lean 4).** The [test for shared readings](../../experiments/geometry_of_number/second_probe_proof/README.md) separates a limitation of a particular rule from a limitation of the available evidence. If every measurement can be wrong by a bounded amount, the same error may recur. This leaves open what repeated measurements can do when the errors are independently random.
+
+### Which square would you ask for?
+
+**PRELIMINARY / EXPLORATORY.** This time the earlier example has a twist. The observer knows the two kinds of inventories but cannot tell which letters stand for single portions and which stand for doubles. When the goal is to identify the kind of inventory, choose at random among the symbols that never appear as a product. In the [square study](PROGRAM.md), this simple strategy matched a search over every compatible table. Even a certified absence leaves both kinds possible.
+
+**PROVEN (Lean 4).** Try asking for A squared, then AB squared, in the [example](../../experiments/geometry_of_number/square_proof/README.md). If A squared returns B, then A is a basic ingredient and B is a double. We still have to decide which of C or D is the other basic ingredient. Asking about AB succeeds less often. When it does succeed we learn that both A and B are basic. The best question depends on what we want to know.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.
