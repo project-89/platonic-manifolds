@@ -4,14 +4,25 @@
 
 ## Story Emerging from the Data
 
-Changing one atom left a difference that a reader could recover
-from the molecular coordinates using labeled examples. A map fitted
-on ordinary descriptions missed it. Systematic chemical names helped,
-and changing the element spellings in those names often reversed
-the answer. We should now keep the reference molecules fixed across
-writing styles and move an atom without changing the mass.
+Moving an atom around a ring leaves a detectable difference in the
+molecular map, even when both molecules weigh the same. The reader
+can match that difference to position words taught on other molecules.
+Swapping the taught words reverses almost every assignment. We should
+now ask whether a single structure can find an independently written
+description that avoids those words.
 
 ## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [M2D-L8 positional isomers](../experiments/molecular_2d_positions/README.md)** ·
+The direct structural control ordered 751/768 pairs. Using identical
+4,095 reference structures, generated site labels gave 95.25% paired
+assignment, 73.01% individual accuracy and 46.16% both correct.
+Exchanging reference labels reduced assignment to 5.08%. The same
+original calibration gave 47.01% with digit answers. Weighted counts
+reached 94.79% on position words. The chemistry-specific criterion
+failed. [Interactive comparison](../results/molecular_2d_positions/comparison.html)
+· [From Molecular Graphs to Words](../papers/drafts/molecular_geometry/structure_to_words/main.pdf)
+· [Paper replay](../papers/drafts/molecular_geometry/structure_to_words/README.md).
 
 **PRELIMINARY / EXPLORATORY · [M2D-L7 one-atom pairs](../experiments/molecular_2d_minimal_pairs/README.md)** ·
 On 723 held-out pairs the primary English assignment failed at 47.16%
@@ -833,18 +844,28 @@ ordinary prose. The systematic-name diagnostic changes both wording
 and reference chemistry. The earlier aim of testing independent
 natural passages under these constraints remains open.
 
-**M2D-L8 · HYPOTHESIS** · Compare positional isomers with equal
-formula, mass and element inventory. Use exact graph and symmetry
-checks to exclude equivalent positions. Keep the same reference
-molecules and insertion status across systematic names and checked
-prose. Hold out scaffolds, keep both answer orders, and distinguish
-independent accuracy from forced assignments. Include the direct
-labeled structural readout, spelling swaps, role and pooled readers,
-counts, shuffled calibration, broader science and fixed edges.
-Require that a position is recoverable before testing transfer. Lock
-the power calculation and direction-specific rules before scoring.
-A larger text atlas and joint reference count × fitted rank sweep
-remain separate questions.
+**M2D-L8 · PRELIMINARY / EXPLORATORY** · The [controlled position
+test](../experiments/molecular_2d_positions/README.md) passed the
+structural, paired and individual requirements with explicit labels.
+The targeted label exchanges were prespecified. A post hoc recount
+found that 765/768 pair assignments reversed in both article draws.
+[Four conditional Lean results](../experiments/molecular_2d_positions/lean/README.md)
+separate common inputs, answer preferences and paired decisions.
+[Receipts](../results/molecular_2d_positions/receipts.sha256) ·
+[Review](../experiments/molecular_2d_positions/REVIEW.md).
+
+**M2D-L9 · HYPOTHESIS** · Can the map handle new language for the
+same relation? Lock independent descriptions of the three relative
+positions before scoring, excluding the calibration labels, digits
+and shared identifying fragments. Screen their meaning blind to map
+outputs. Use fresh scaffolds, the same reference structures across
+conditions, and an individual choice as primary. Balance sites and
+halogens. Keep the original wording as a positive control. Compare
+against a within-element reference shuffle, weighted counts, random
+token vectors, broader science and fixed edges. Treat success confined
+to the original words as a failure of vocabulary transfer. Retain
+paired assignment as a diagnostic. A larger text atlas and a joint
+reference count × fitted rank sweep remain separate questions.
 
 **HYPOTHESIS** · Reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
 on the same molecular vocabulary. Use nested prefixes with a fixed domain

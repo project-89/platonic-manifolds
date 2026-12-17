@@ -8,6 +8,16 @@
 
 **PRELIMINARY / EXPLORATORY** · A projection from the bond graph also picked out individual name states on a fresh panel. Much less reached the answer. Once we removed a spelling-based prediction from the targets, the molecular advantage disappeared. **HYPOTHESIS** · Would the same relationships survive a different vocabulary? That question connects this follow-up to [The Platonic Manifold](../../the_platonic_manifold/main.tex).
 
+## Companion working paper
+
+[From Molecular Graphs to Words](structure_to_words/main.pdf) asks which
+descriptions a molecular graph can distinguish without a language model
+making the choice. The decisive comparison holds composition fixed and
+moves one atom. Exchanging the position words in the examples almost
+always reverses the assignment. The [evidence and replay](structure_to_words/README.md)
+keep this **PRELIMINARY / EXPLORATORY** study separate from the intervention
+results above.
+
 ## Subsequent experiments
 
 **PRELIMINARY / EXPLORATORY** · The [I5A reference sweep](../../../experiments/molecular_2d_anchors/README.md) halves the 768 pairs while holding the 100,000-node graph and all 903 test drugs fixed. This follow-up reuses the I5 panel. It is separate from the current manuscript and its locked evidence.

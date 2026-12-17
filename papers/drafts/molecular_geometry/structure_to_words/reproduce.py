@@ -1,0 +1,308 @@
+"""Offline table replay from archived query ranks, decisions and permutation draws."""
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+STUDIES = ("domain", "literature", "crosswidth", "minimal_pairs")
+L4, L5, L6, L7 = [ROOT / f"results/molecular_2d_{s}" for s in STUDIES]
+TOL = 1e-10
+METHODS = ("chemistry", "general", "scrambled", "counts")
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def checked(path, expected):
+    if digest(path) != expected:
+        raise ValueError(f"Digest mismatch for {path.name}")
+
+
+def credit(margin):
+    return (margin > TOL) + 0.5 * (abs(margin) <= TOL)
+
+
+def draws(method):
+    return ("",) if method == "counts" else ("a", "b")
+
+
+def ranks(root, prefix, labels, method="chemistry", width="common_1024", arm=0, k=10):
+    """Retain the draw × panel/direction × molecule axes until averaging."""
+    cells = []
+    for draw in draws(method):
+        with np.load(root / "raw" / f"{prefix}{draw}_{method}.npz") as z:
+            r = np.stack([z[f"{width}/{panel}"][arm] for panel in labels])
+        cells.append(np.clip((k - r[..., 0]) / r[..., 1], 0, 1))
+    return np.stack(cells)
+
+
+def describe(delta, seed=891636):
+    # One or two rows of distinct queries, after averaging any repeated measures.
+    unit = np.atleast_2d(delta)
+    rng = np.random.default_rng(seed)
+    idx = rng.integers(unit.shape[1], size=(9999, *unit.shape))
+    means = np.take_along_axis(unit[None], idx, axis=2).mean((1, 2))
+    return [float(unit.mean()), *np.quantile(means, [0.025, 0.975]).tolist()]
+
+
+def scaling():
+    old = ("english_a", "english_b")
+    fresh = ("fresh_a", "fresh_b")
+    article = "literature_100"
+    narrow = ranks(L5, article, fresh, width="common_256")
+    wide = ranks(L5, article, fresh, width="common_2048")
+    more = ranks(L5, article, fresh, width="ladder_1024")
+    less = ranks(L5, "literature_10", fresh, width="ladder_1024")
+    return {
+        "earlier_discussions": {m: ranks(L4, "10", old, m).mean() for m in METHODS[:2]},
+        "fresh_discussions": {m: ranks(L5, "discussion_10", fresh, m).mean() for m in METHODS[:2]},
+        "fresh_articles": {m: ranks(L5, article, fresh, m).mean() for m in METHODS},
+        "fresh_shuffled": ranks(L5, article, fresh, arm=2).mean(),
+        "volume_gain": describe((more - less).mean(0), 891625),
+        "width_gain": describe((wide - narrow).mean(0), 891625),
+        "last_doubling": describe((ranks(L6, "100", old, width=4096)
+                                    - ranks(L6, "100", old, width=2048)).mean(0)),
+    }
+
+
+def ncit_cluster():
+    """Recenter similarity tables after dropping the largest connected component."""
+    with np.load(L6 / "neighbors/ncit.npz") as z:
+        fp, structure, text, scores = (z[k] for k in ("fp", "molecule", "text", "scores"))
+    linked = fp >= 0.40
+    for k in range(len(fp)):
+        linked |= linked[:, k, None] & linked[k, None, :]
+    outside = ~linked[linked.sum(1).argmax()]
+
+    def centered(gram, mask):
+        x = gram[mask][:, mask].copy()
+        np.fill_diagonal(x, 0)
+        row = x.sum(1) / (len(x) - 2)
+        x -= row[:, None] + row[None, :] - row.sum() / (len(x) - 1)
+        v = x[np.triu_indices(len(x), 1)]
+        return v / np.sqrt((v * v).sum())
+
+    def cka(methods, mask):
+        u = centered(structure, mask)
+        return np.mean([(u * centered(m, mask)).sum() for k in methods for m in text[k]])
+
+    a = scores[[1, 4]]
+    margins = np.diagonal(a, axis1=-2, axis2=-1)[..., None] - a
+    hits = np.clip((10 - (margins < -TOL).sum(-1)) / (abs(margins) <= TOL).sum(-1), 0, 1)
+    all_rows = np.ones_like(outside)
+    return {
+        "excluded": int((~outside).sum()),
+        "full_cka": float(cka([1, 4], all_rows)),
+        "full_counts_cka": float(cka([0], all_rows)),
+        "outside_cka": float(cka([1, 4], outside)),
+        "outside_top10_live_shuffled": hits[..., outside].mean((0, 1, 3)).tolist(),
+    }
+
+
+def editorial(panel):
+    labels = [f"{panel}_from_{origin}" for origin in ("chebi", panel)]
+    scores = {m: ranks(L6, "100", labels, m, 0 if m == "counts" else 4096) for m in METHODS}
+    actual = scores["chemistry"]
+    narrow = ranks(L6, "100", labels, width=2048)
+    shuffled = ranks(L6, "100", labels, width=4096, arm=2)
+    p = {}
+    for method, hits in scores.items():
+        trials = []
+        for draw in draws(method):
+            with np.load(L6 / "permutations" / f"100{draw}_{method}.npz") as z:
+                trials.extend(z[label] for label in labels)
+        values = np.mean(trials, axis=(0, 2))
+        np.testing.assert_allclose(values[0], hits.mean())
+        p[method] = (1 + int((values[1:] >= values[0]).sum())) / len(values)
+    # Reuse archived directional SVD summaries, not the matrices used to fit the map.
+    geometry = [json.loads((L6 / "raw" / f"100{draw}_chemistry.json").read_bytes())
+                ["4096"][label] for draw in ("a", "b") for label in labels]
+    with np.load(L6 / "neighbors" / f"{panel}.npz") as z:
+        fp = z["fp"]
+        rows = z["scores"][[1, 4]]  # chemistry A and B, live and permuted
+    np.fill_diagonal(fp, -1)
+    nearest = fp == fp.max(1, keepdims=True)
+    win = credit(np.diagonal(rows, axis1=-2, axis2=-1)[..., None] - rows)
+    return {
+        "n": len(fp),
+        "top10": {m: v.mean() for m, v in scores.items()},
+        "fixed": ranks(L6, "100", labels, width=4096, arm=1).mean(),
+        "shuffled": shuffled.mean(),
+        "top1": ranks(L6, "100", labels, width=4096, k=1).mean(),
+        "by_direction": actual.mean((0, 2)).tolist(),
+        "transfer_gain": describe((actual - shuffled).mean((0, 1))),
+        "width_gain": describe((actual - narrow).mean((0, 1))),
+        "permutation_p": p,
+        "average_rival": ((win[:, :, 0].sum(-1) - 0.5) / (len(fp) - 1)).mean(),
+        "nearest_live_shuffled": (win * (nearest / nearest.sum(1, keepdims=True))).sum(-1)
+                                 .mean(axis=(0, 1, 3)).tolist(),
+        "rotation": {key: np.mean([r[key] for r in geometry])
+                     for key in ("directional_fit", "directional_ceiling")},
+    }
+
+
+def pair_indices(group):
+    rng = np.random.default_rng(891702)
+    return np.hstack([rng.choice(np.flatnonzero(group == g).astype(np.int32),
+                                size=(9999, int((group == g).sum()))) for g in np.unique(group)])
+
+
+def atoms():
+    with np.load(L7 / "raw/direct.npz") as z:
+        group = z["group"]
+        row = np.arange(len(group))
+        direct = credit(z["scores"][:, row, group]).sum(1).tolist()
+    idx = pair_indices(group)
+
+    def ci(wins):
+        means = wins.mean(0)[idx].mean(1)
+        return [wins.mean(), *np.quantile(means, [0.025, 0.975]).tolist()]
+
+    scores, trials, diagnostics = {}, [], {}
+    for source in ("prose", "iupac"):
+        for method in METHODS:
+            samples = []
+            for draw in draws(method):
+                with np.load(L7 / "raw" / f"{source}_100{draw}_{method}.npz") as z:
+                    samples.append(z["names_role"][0])
+                    for field in ("names_pooled", "names_reverse_pool"):
+                        np.testing.assert_allclose(z[field], 0, atol=TOL)
+                    if source == "prose" and method == "chemistry":
+                        trials.append(z["permutation_twice_credit"] * 0.5)
+                        diagnostics.setdefault("single_shuffle", []).append(
+                            credit(z["names_role"][2].sum(-1)).mean())
+            a = np.stack(samples)
+            if method == "chemistry":
+                diagnostics[source + "_by_change"] = [
+                    credit(a[:, group == g].sum(-1)).mean() for g in range(3)]
+                diagnostics[source + "_F_Cl_singles"] = credit(a[:, group == 0]).mean((0, 1)).tolist()
+            scores[f"{source}_{method}"] = {
+                "assignment": ci(credit(a.sum(-1))),
+                "single": credit(a).mean(),
+                "both": (a > TOL).all(-1).mean(),
+            }
+    diagnostics["single_shuffle"] = np.mean(diagnostics["single_shuffle"])
+    observed = scores["prose_chemistry"]["assignment"][0]
+    null = np.mean(trials, axis=(0, 2))
+    exceeded = int((null >= observed).sum())
+    with np.load(L7 / "wording/margins.npz") as z:
+        np.testing.assert_array_equal(group, z["group"])
+        projected = credit(z["projected_prose"][row, group]).mean()
+        original = credit(z["original"][:2].sum(-1))
+        common = np.mean([credit(z[f"all_{w}"][:2].sum(-1))
+                          for w in ("fluoro", "chloro", "bromo")], axis=0)
+        changed = np.empty_like(original)
+        for g, key in enumerate(("9-17", "9-35", "17-35")):
+            changed[:, group == g] = credit(z[f"swap_{key}"][:2, group == g].sum(-1))
+    np.testing.assert_allclose(original.mean(), scores["iupac_chemistry"]["assignment"][0])
+    return {
+        "diagnostics": diagnostics,
+        "direct_live_fixed": direct, "posthoc_projected": projected,
+        "roles": scores, "null_at_least_observed": exceeded,
+        "permutation_p": (1 + exceeded) / (1 + len(null)),
+        "common_spelling": common.mean(), "exchange": ci(changed),
+        "right_to_wrong": int((original - changed == 1).sum()),
+        "wrong_to_right": int((changed - original == 1).sum()),
+    }
+
+
+def positions():
+    """Position supervision, within-element refits and paired decision changes."""
+    src = ROOT / "results/molecular_2d_positions"
+    for part in ("panel", "direct", "raw", "analysis"):
+        folder = src / part
+        for name, sha in json.loads((folder / "manifest.json").read_bytes()).items():
+            checked(folder / name, sha)
+
+    with np.load(src / "direct/raw.npz") as z:
+        group = z["group"]
+        direct = credit(z["scores"][:, np.arange(len(group)), group])
+    idx = pair_indices(group)
+
+    def summarize(wins):
+        means = wins.mean(0)[idx].mean(1)
+        return [wins.mean(), *np.quantile(means, [0.025, 0.975]).tolist()]
+
+    def read(source="prose", answer="words", edit="original", method="chemistry", arm=0):
+        with np.load(src / "raw" / f"{source}_{edit}.npz") as z:
+            rows = []
+            for draw in draws(method):
+                key = f"100{draw}_{method}/{answer}"
+                rows.append(z[key + "_role"][arm])
+                np.testing.assert_allclose(z[key + "_pooled"], 0, atol=TOL)
+            return np.stack(rows)
+
+    def exchange(source):
+        result = np.empty((2, len(group), 2))
+        for g, edit in enumerate(("2-3", "2-4", "3-4")):
+            cols = group == g
+            result[:, cols] = read(source, edit=edit)[:, cols]
+        return credit(result.sum(-1))
+
+    table = {}
+    for src_name in ("prose", "systematic"):
+        for label in ("words", "digits"):
+            individual = read(src_name, label)
+            table[f"{src_name}_{label}"] = {
+                "assignment": summarize(credit(individual.sum(-1))),
+                "single": summarize(credit(individual).mean(-1)),
+                "both": (individual > TOL).all(-1).mean(),
+            }
+    original = read()
+    actual = credit(original.sum(-1))
+    swaps = exchange("prose")
+    controls = {m: credit(read(method=m).sum(-1)) for m in METHODS[1:]}
+    controls.update(fixed=credit(read(arm=1).sum(-1)), shuffle=credit(read(arm=2).sum(-1)))
+    with np.load(src / "raw/prose_original.npz") as z:
+        trials = np.mean([z[f"100{d}_chemistry/null_twice_credit"] for d in "ab"],
+                         axis=(0, 2)) / 2
+    reversed_both = int((actual != swaps).all(0).sum())
+    one_correct = int(((actual == 1) & ((original > TOL).sum(-1) == 1)).sum())
+    post = json.loads((src / "transitions.json").read_bytes())
+    np.testing.assert_equal(reversed_both, post["reversed_both_draws"])
+    np.testing.assert_equal(one_correct, post["original_assignment_wins_when_one_correct"])
+    return {
+        "n": len(group),
+        "structural_live_fixed": direct.sum(1).tolist(),
+        "calibrations": table,
+        "controls": {m: a.mean() for m, a in controls.items()},
+        "contrast": {m: summarize(actual - a) for m, a in controls.items()},
+        "null_mean": trials.mean(),
+        "null_range": np.quantile(trials, [0.025, 0.975]).tolist(),
+        "permutation_p": (1 + int((trials >= actual.mean()).sum())) / (len(trials) + 1),
+        "mask": summarize(credit(read(edit="mask").sum(-1))),
+        "exchange_words": summarize(swaps),
+        "exchange_digits_to_words": exchange("systematic").mean(),
+        "posthoc": {"won": int(actual.sum()), "only_one_correct": one_correct,
+                    "reversed_both_draws": reversed_both},
+    }
+
+
+def replay():
+    for folder in (L4, L5, L6, L7):
+        for line in (folder / "receipts.sha256").read_text().splitlines():
+            sha, path = line.split("  ", 1)
+            checked(folder / path, sha)
+    panels = {k: editorial(k) for k in ("ncit", "wiki")}
+    p = np.array([v for panel in panels.values() for v in panel["permutation_p"].values()])
+    order = np.argsort(p)
+    holm = np.minimum(1, np.maximum.accumulate(np.arange(len(p), 0, -1) * p[order]))
+    return {"tier": "PRELIMINARY / EXPLORATORY", "scaling": scaling(), "editorial": panels,
+            "ncit_cluster": ncit_cluster(), "positions": positions(),
+            "holm_ncit_then_wiki": holm[np.argsort(order)].tolist(), "atoms": atoms()}
+
+
+if __name__ == "__main__":
+    manifest = HERE / "paper.json"
+    if manifest.exists():
+        for receipt in json.loads(manifest.read_bytes())["receipts"]:
+            checked(ROOT / receipt["path"], receipt["sha256"])
+    result = json.dumps(replay(), sort_keys=True, indent=2, allow_nan=False) + "\n"
+    reference = HERE / "evidence.json"
+    if reference.exists() and result != reference.read_text():
+        raise ValueError("Result differs from the paper snapshot")
+    print(result, end="")
