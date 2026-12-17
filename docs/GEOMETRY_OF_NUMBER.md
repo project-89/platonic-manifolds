@@ -42,6 +42,10 @@ This matters for our work on language and physics. We hid the names of numbers a
 
 **PROVEN (Lean 4) · Conditional.** [Question costs](../experiments/geometry_of_number/unknown_rules_proof/README.md), [blind recovery](../experiments/geometry_of_number/blind_rules_proof/README.md) and [signed chain transport](../experiments/geometry_of_number/sign_chain_proof/README.md) bound the interpretation. [A misleading fit](../experiments/geometry_of_number/small_sample_proof/README.md) can be made unique on six rows and vanish on the seventh.
 
+**PRELIMINARY / EXPLORATORY.** [Searching for the exception](../experiments/geometry_of_number/exception/README.md) separated an unlikely absence from proof that a possibility is forbidden. When nearby examples were favored, the living bonds used supplied opportunities to save questions. A simple sum saved slightly more. [Vary the search budget](../results/geometry_of_number/exception/comparison.html).
+
+**PROVEN (Lean 4) · Conditional.** [Membership queries](../experiments/geometry_of_number/exception_proof/README.md) give certainty. [A sampling model](../experiments/geometry_of_number/exception_likelihood/README.md) tells us where to start. [The cost of a wrong order](../experiments/geometry_of_number/exception_gap/README.md) depends on the probability gaps of the reversed pairs.
+
 ### What object are we studying?
 
 **ALGEBRAIC IDENTITY** · For positive integers the map to vectors of prime exponents sends multiplication to addition. Every vector has finite support. The natural algebraic object is a free commutative monoid, represented by discrete points of a lattice. On any finite set of axes an invertible linear change of coordinates preserves all sums. An anisotropic rescaling can change pairwise distances and angles. Therefore even perfect recovery of products alone does not specify a Euclidean metric up to rotation.

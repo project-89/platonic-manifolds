@@ -524,3 +524,28 @@ console.log('PASS orientation, memory and inversion figures against the three in
     assert.match(elements.chance.textContent,/0.005%/);
     console.log('PASS constrained and free fits, sample sizes and conditional probabilities');
 }
+
+{
+    const {elements, run} = figure('../../../results/geometry_of_number/exception/comparison');
+    assert.match(elements.rows.innerHTML, /6\.903/);
+    for (const arm of ['uniform','walk']) for (const mode of ['expected','actual']) {
+        elements.arm.value = arm;
+        elements.arm.onchange();
+        elements.mode.value = mode;
+        elements.mode.onchange();
+        for (let b = 1; b <= 15; ++b) {
+            elements.budget.value = String(b);
+            elements.budget.oninput();
+            const values = Array.from(elements.rows.innerHTML.matchAll(/>([\d.]+)%<\/span>/g), m => +m[1]);
+            assert.equal(values.length, 6);
+            assert.equal(elements.count.textContent, b+' of 15');
+            if (arm==='uniform' && mode==='expected') {
+                assert(values.every(v => Math.abs(v - 100*b/15) < .051));
+            }
+            if (b===15) assert(values.every(v=>v===100));
+            if (arm==='walk' && b===1) assert.equal(values[0],mode==='expected'?11.1:12.1);
+        }
+        assert.equal(run('series.'+arm+'.live.'+mode+'[1].length'),15);
+    }
+    console.log('PASS search costs, observation regimes, ranking modes and question budgets');
+}

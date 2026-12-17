@@ -269,7 +269,15 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **ALGEBRAIC IDENTITY · Post-run.** The [exact rank calculation](../../experiments/geometry_of_number/unknown_rules/calibration.py) gives a unique fit after 6 examples with probability 2688/3599 in a free source and 128/261 with the shared rule. Both probabilities assume uniform sampling of distinct complete tables.
 
-**HYPOTHESIS · Next question.** Test a source obeying the learned relation against another excluding one undisclosed permitted row. Can the reader locate the exception or correctly refuse? Compare passive examples and bit queries to a separately charged intervention asking whether a proposed complete row is permitted. Count every exchange and keep overlapping histories visible.
+**HYPOTHESIS · Original R-X6 question.** Test a source obeying the learned relation against another excluding one undisclosed permitted row. Can the reader locate the exception or correctly refuse? Compare passive examples and bit queries to a separately charged intervention asking whether a proposed complete row is permitted. Count every exchange and keep overlapping histories visible.
+
+### R-X6 · Can the reader seek an exception?
+
+**PRELIMINARY / EXPLORATORY · Mixed.** [Study](../../experiments/geometry_of_number/exception/README.md) · [Independent reconstruction](../../experiments/geometry_of_number/exception/POST_RUN_REVIEW.md). All 960 positive histories admitted both the complete rule and each of 15 unseen deletions. On uniform histories every order cost 8 questions in conditional expectation. With a supplied preference for nearby examples, living bonds needed 6.903, frozen bonds 7.996 and a running sum 6.899. Search passed. Added value over simple controls failed. Source `9d9e1872279775987e54306bfed30c9b28c22976`, raw `b294adc88156b88f48b1f784bb798e0ebbdaac0d`, report `140a1a805f93ef453b2fefe2f2c8e3d4b6a79d7d`, raw manifest SHA-256 `bedf41ab6ce788d95315bb1cef8beba0907c73ae74e140ba0f92a8abed138065`.
+
+**PROVEN (Lean 4) · Conditional.** [The question bound](../../experiments/geometry_of_number/exception_proof/README.md) separates certification from ranking. [The likelihood calculation](../../experiments/geometry_of_number/exception_likelihood/README.md) gives the optimal order for supplied sampling weights. [The post-run identity](../../experiments/geometry_of_number/exception_gap/README.md) prices each disagreement.
+
+**HYPOTHESIS · Next question.** Hide how the source chooses the next example. Sometimes favor nearby rows, sometimes distant ones. Use uniform histories as a control. Can the reader infer which absences are surprising from the ordered positives alone? Require lower expected search cost than either fixed preference across a balanced mixture and report both directions separately. Compare the living memory with a simple transition count, a frozen copy, shuffled histories and exact inference averaging over the possible sources. Keep all queries charged and require correct refusal until a decisive reply. No added value for adaptation if the simple count matches it.
 
 ### Crossed worlds · Where did the shape enter?
 

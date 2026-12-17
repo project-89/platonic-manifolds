@@ -276,6 +276,14 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PROVEN (Lean 4) · Post-run.** [A short-sample construction](../../experiments/geometry_of_number/small_sample_proof/README.md) explains why a single perfect fit can mislead. Pick any nonempty group of answers in advance. Six observations can make that group the sole surviving parity. A seventh can destroy every fit.
 
+### When is an absence a clue?
+
+Imagine a guide who usually visits a nearby room next. One door has been within reach again and again. The guide never enters. That makes the door worth trying, even though the guide could simply have walked past it. If every unvisited room was equally likely, we would have no reason to start there.
+
+**PRELIMINARY / EXPLORATORY · R-X6.** In [the search](../../experiments/geometry_of_number/exception/README.md), equal and opposite pulls held each center still. The strength of each connection changed with how often and how strongly its candidate had been passed over. A common pulse read out that history. The system asked about weaker responses first. When the source favored nearby examples it needed 6.903 questions on average under the conditional probabilities, close to the optimum of 6.898. A running sum needed 6.899. The reader was given the probabilities. The full rule still took 15 checks to certify.
+
+**PROVEN (Lean 4) · Conditional.** [Positive records](../../experiments/geometry_of_number/exception_proof/README.md) leave every unseen deletion possible. [The path likelihood](../../experiments/geometry_of_number/exception_likelihood/README.md) can make some more plausible. [Each mistaken ordering](../../experiments/geometry_of_number/exception_gap/README.md) costs the probability gap between the two candidates. Many small disagreements can coexist with almost equal search costs.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.

@@ -50,7 +50,12 @@ Our proofs have established those limits. They also give us a constructive resul
 | 23 · hidden parity and its recovery threshold | [Blind rules](../../experiments/geometry_of_number/blind_rules_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/blind_rules_proof/receipt.json) |
 | 23 · reflected chains and exact integration steps | [Sign chain](../../experiments/geometry_of_number/sign_chain_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/sign_chain_proof/receipt.json) |
 | 15 · short samples and constructed false rules | [Small sample](../../experiments/geometry_of_number/small_sample_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/small_sample_proof/receipt.json) |
+| 22 · positive records and sharp costs of checking exceptions | [Search](../../experiments/geometry_of_number/exception_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/exception_proof/receipt.json) |
+| 8 · path probabilities and optimal order | [Likelihood](../../experiments/geometry_of_number/exception_likelihood/README.md) | [Kernel record](../../experiments/geometry_of_number/exception_likelihood/receipt.json) |
+| 4 · excess cost of inverted pairs, post-run | [Cost difference](../../experiments/geometry_of_number/exception_gap/README.md) | [Kernel record](../../experiments/geometry_of_number/exception_gap/receipt.json) |
 | 8 · unique false proposal for every incompatible pair at full visibility | [Post hoc explanation](../../experiments/geometry_of_number/overcompletion/README.md) | [Kernel record](../../experiments/geometry_of_number/overcompletion/receipt.json) |
+
+**PROVEN (Lean 4) · Conditional.** [ExceptionSearch.lean](../../experiments/geometry_of_number/exception_proof/ExceptionSearch.lean) bounds the information bought by an exact membership question. [ExceptionLikelihood.lean](../../experiments/geometry_of_number/exception_likelihood/ExceptionLikelihood.lean) assumes known positive sampling weights. [ExceptionGap.lean](../../experiments/geometry_of_number/exception_gap/ExceptionGap.lean) expresses excess search cost as a sum of probability gaps. These statements leave open how a living observer could infer the sampling mechanism.
 
 **PROVEN (Lean 4)** · [UnknownRules.lean](../../experiments/geometry_of_number/unknown_rules_proof/UnknownRules.lean) proves the fixed-table query optimum. [BlindRules.lean](../../experiments/geometry_of_number/blind_rules_proof/BlindRules.lean) and [SmallSample.lean](../../experiments/geometry_of_number/small_sample_proof/SmallSample.lean) distinguish a sufficient training size from a forced accidental fit. [SignChain.lean](../../experiments/geometry_of_number/sign_chain_proof/SignChain.lean) proves the normalized parity measurement under the stated exact transport and nonzero reference premises.
 
@@ -155,7 +160,7 @@ Use a prebuilt Foundation checkout at `e8c700f5854039655f18c672d0daee133d08f711`
 
 ```sh
 for group in ring_rotation role_blind_proof overcompletion cut_certificate question_proof question_closure_proof discover_proof discover_acceleration \
-    unknown_rules_proof blind_rules_proof sign_chain_proof small_sample_proof; do
+    unknown_rules_proof blind_rules_proof sign_chain_proof small_sample_proof exception_proof exception_likelihood exception_gap; do
     python3 -B "experiments/geometry_of_number/$group/check.py" --foundation "$FOUNDATION"
 done
 ```

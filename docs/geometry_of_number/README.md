@@ -26,11 +26,13 @@ The arithmetic question gave us a different kind of limit. Choosing carefully af
 
 We pushed the erasure further. Hide even which symbol is the product. We could still find missing members of genuine groups, yet the same method made convincing proposals for groups that could never exist. It mattered enormously whether the question itself came with a promise.
 
-Can genuine examples teach us to refuse a bad answer? In our latest puzzle they could. The observer used the most widely connected symbols as landmarks. An arbitrary choice between equally popular landmarks spoiled a test when we changed the rules. Trying both choices exposed the error. One map told us the same points were both together and apart.
+Can genuine examples teach us to refuse a bad answer? In the landmark puzzle they could. The observer used the most widely connected symbols as landmarks. An arbitrary choice between equally popular landmarks spoiled a test when we changed the rules. Trying both choices exposed the error. One map told us the same points were both together and apart.
+
+What if the rule fits and a single exception is hiding among the examples we have never seen? We found a way to choose where to look. When the source usually moves to a neighbor, the neighbor it keeps skipping is worth checking. The hands stayed still as the connections recorded those missed opportunities. A common push revealed which links had changed. Adding up the same clues by hand worked just as well.
 
 ## Technical Details & Receipts
 
-**HYPOTHESIS · Research notebook, 16 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.
+**HYPOTHESIS · Research notebook, 17 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.
 
 [Portable illustrated edition](../../results/geometry_of_number/notebook.html) · [Research plan](PROGRAM.md) · [Lean map](LEAN.md) · [Charter](../GEOMETRY_OF_NUMBER.md) · [How to extend this record](../../experiments/geometry_of_number/notebook/README.md)
 
@@ -45,6 +47,8 @@ Can genuine examples teach us to refuse a bad answer? In our latest puzzle they 
 **PRELIMINARY / EXPLORATORY** · [Construct the competing explanations](../../experiments/geometry_of_number/discover/README.md) from a rule and examples. A response can appear when we remove just one possibility, even when the question still leaves both answers open. [Change the rule and prior answers](../../results/geometry_of_number/discover/comparison.html).
 
 **PRELIMINARY / EXPLORATORY** · [What can we learn without the rule names?](../../experiments/geometry_of_number/unknown_rules/README.md) The observer found which anonymous answers belonged together. A single exception evaded it every time. [Short samples](../../results/geometry_of_number/unknown_rules/comparison.html) made some accidental relationships look equally convincing.
+
+**PRELIMINARY / EXPLORATORY** · [Can a reader look for its own mistake?](../../experiments/geometry_of_number/exception/README.md) The search saved questions only where the observation process left clues. [Change the budget or the sampling rule](../../results/geometry_of_number/exception/comparison.html). The learner received the probabilities of each missed opportunity.
 
 ### The paired studies
 
