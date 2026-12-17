@@ -444,3 +444,22 @@ console.log('PASS orientation, memory and inversion figures against the three in
     }
     console.log('PASS genuine and incompatible pairs at all twelve table sizes and budgets');
 }
+
+{
+    const root='../../../results/geometry_of_number/compatibility';
+    const {elements,run}=figure(root+'/comparison');
+    const report=dir=>JSON.parse(readFileSync(new URL(dir+'/run/report.json',import.meta.url)));
+    const {cases,change}=report(root).pooled;
+    const t=report(root+'_tie').primary;
+    for(let i=0;i<5;i++){
+        elements.view.value=String(i);
+        elements.view.onchange();
+        const k=cases['ordinary'+(i+1)];
+        const values=i<3?[k.genuine,k.offered_true,k.correct,k.offered_false,k.false]:
+            i===3?['total','both','fixed','swapped','identical'].map(name=>change.A[name]+change.B[name]):
+            [t.total,t.selected,t.arbitrary,t.first,t.second];
+        assert.deepEqual(Array.from(run(i<3?'data.ordinary['+i+']':i===3?'data.change':'data.fresh')),values);
+        for(const value of values)assert(elements.out.innerHTML.includes(value.toLocaleString('en-US')));
+    }
+    console.log('PASS ordinary eligibility, switched worlds and tie-conditioned comparisons');
+}

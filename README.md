@@ -17,6 +17,10 @@ the system responds, and which require another question.
   asks whether a ZeroNN map brings numbers with a shared factor closer.
   The matched comparison failed. Keeping words in order separated the names
   while leaving large errors in distance. [Data, tests and Lean](papers/drafts/zeronn_geometry_of_number/README.md).
+- **Riemann · PRELIMINARY / EXPLORATORY.** [When should we refuse an answer?](experiments/geometry_of_number/compatibility/README.md)
+  Examples ruled out every false proposal in the main puzzle. Changing the
+  rules exposed an arbitrary choice of landmark. [Exchange the names](experiments/geometry_of_number/compatibility_tie/README.md)
+  or [explore the results](results/geometry_of_number/compatibility/comparison.html).
 - **Riemann · PRELIMINARY / EXPLORATORY.** [Who belongs in a group?](experiments/geometry_of_number/role_blind/README.md)
   We filled every genuine gap in the largest test and answered most
   impossible questions too. [Why the same rule does both](experiments/geometry_of_number/overcompletion/README.md).

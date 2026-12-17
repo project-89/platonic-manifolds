@@ -241,6 +241,14 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **HYPOTHESIS · R-X2 proposed.** Can an independent test of compatibility use the pattern of neighboring groups to reject false proposals at fixed coverage? Lock an unused size, hide roles and memberships, compare against degree alone, witness count and random abstention. Require fewer false commitments at matched genuine completion, accounting for all withheld pairs. If only overall response rate changes, retire the claim. Product direction requires separate evidence.
 
+### R-X2 and R-X2b · Which proposed partners are allowed?
+
+**PRELIMINARY / EXPLORATORY · Partial success.** [Study](../../experiments/geometry_of_number/compatibility/README.md) · [Independent reconstruction](../../experiments/geometry_of_number/compatibility/POST_RUN_REVIEW.md). The ordinary 3/4 test retained 13,626/13,626 genuine completions and removed all 110,490 false answers. The changed-rule gate failed at 9,787/11,340, with the errors concentrated on one mask. Lock `6f3d431c4ffd02e194375d9af7d6eaa0ae50ab08`, raw `c1e650c29a978b41709ec1fd4f5b54e73ebed7e9`, manifest SHA-256 `528d1b1490fcc33cf35caff2257eb41eb4937421573ed1d2b0de4387a9c36477`.
+
+**PRELIMINARY / EXPLORATORY · Separate tie test PASS.** [Study](../../experiments/geometry_of_number/compatibility_tie/README.md) · [Independent reconstruction](../../experiments/geometry_of_number/compatibility_tie/POST_RUN_REVIEW.md). Rejecting the contradictory choice gave 11,340/11,340 on six fresh tie-selected masks against an equal-naming mean of 5,670. Lock `9d6cb8944229c8d9d692a6a466daa500168f027e`, raw `cbc7f2a9cf78903bead6a281d6de06c6875881fd`, manifest SHA-256 `9ca8619c297a682cc44643614ff274213956ae651a6a2dab2848fc9391989367`. Both reports at `24110229460c88a631600e7b7cc92ae1b8f65bd2`.
+
+**HYPOTHESIS · Next question.** Hide evidence until several candidate maps are consistent but disagree on an unseen group. Let the observer request one additional relationship that divides those maps. Compare against a random request and the most popular group at equal information cost. Count unresolved answers and mistakes separately. Retire the claim if the targeted question only increases abstention or fails to beat the controls. Coordinate with the related conditional-question proofs before locking any new run.
+
 ### Crossed worlds · Where did the shape enter?
 
 **HYPOTHESIS · Companion to the lattice experiments.** Use synthetic worlds with an inspectable answer key. Keep a common reserved, uncensored set of probes in each world. Specify corresponding probes and units before cross-world comparisons.

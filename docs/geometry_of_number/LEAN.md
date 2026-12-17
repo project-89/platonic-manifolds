@@ -41,7 +41,10 @@ Our proofs have established those limits. They also give us a constructive resul
 | 3 · anonymous generator recovery at an exact endpoint | [Endpoint recovery](../../experiments/geometry_of_number/prime_endpoint/README.md) | [Kernel record](../../experiments/geometry_of_number/prime_endpoint/receipt.json) |
 | 2 · common isometry preserves both language contrasts | [Rotations](../../experiments/geometry_of_number/ring_rotation/README.md) | [Kernel record](../../experiments/geometry_of_number/ring_rotation/receipt.json) |
 | 16 · parity cancellation, counterexample and change of root | [Anonymous groups](../../experiments/geometry_of_number/role_blind_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/role_blind_proof/receipt.json) |
+| 23 · protected paths and conditional profile certification | [Cut certificates](../../experiments/geometry_of_number/cut_certificate/README.md) | [Kernel record](../../experiments/geometry_of_number/cut_certificate/receipt.json) |
 | 8 · unique false proposal for every incompatible pair at full visibility | [Post hoc explanation](../../experiments/geometry_of_number/overcompletion/README.md) | [Kernel record](../../experiments/geometry_of_number/overcompletion/receipt.json) |
+
+**PROVEN (Lean 4)** · [CutCertificate.lean](../../experiments/geometry_of_number/cut_certificate/CutCertificate.lean) shows that true landmarks and parity-preserving rows prevent conflicting path readings. With full coverage a match to a genuine profile justifies a proposed partner in the ordinary disjoint-union model. Finding a conflict can disqualify a proposed map. No converse certifies the map from lack of conflict. The empirical [tie test](../../experiments/geometry_of_number/compatibility_tie/README.md) measures actual selection on incomplete observations.
 
 **PROVEN (Lean 4)** · [Rotation.lean](../../experiments/geometry_of_number/ring_rotation/Rotation.lean) preserves the difference of two sums of inner products and the nearer-candidate margin under a single linear isometry. [RoleBlind.lean](../../experiments/geometry_of_number/role_blind_proof/RoleBlind.lean) proves conditional uniqueness and output ambiguity. [Overcompletion.lean](../../experiments/geometry_of_number/overcompletion/Overcompletion.lean) extends its invalid example to the full family. These local proofs leave empirical scores and partial visibility rates to separate checks.
 
@@ -137,7 +140,7 @@ See the [combined replay](../../experiments/geometry_of_number/prime_endpoint/RE
 Use a prebuilt Foundation checkout at `e8c700f5854039655f18c672d0daee133d08f711` for the recent language and anonymous group additions. Set `FOUNDATION` to that checkout.
 
 ```sh
-for group in ring_rotation role_blind_proof overcompletion; do
+for group in ring_rotation role_blind_proof overcompletion cut_certificate; do
     python3 -B "experiments/geometry_of_number/$group/check.py" --foundation "$FOUNDATION"
 done
 ```

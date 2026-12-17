@@ -26,6 +26,8 @@ The arithmetic question gave us a different kind of limit. Choosing carefully af
 
 We pushed the erasure further. Hide even which symbol is the product. We could still find missing members of genuine groups, yet the same method made convincing proposals for groups that could never exist. It mattered enormously whether the question itself came with a promise.
 
+Can genuine examples teach us to refuse a bad answer? In our latest puzzle they could. The observer used the most widely connected symbols as landmarks. An arbitrary choice between equally popular landmarks spoiled a test when we changed the rules. Trying both choices exposed the error. One map told us the same points were both together and apart.
+
 ## Technical Details & Receipts
 
 **HYPOTHESIS · Research notebook, 16 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.
@@ -35,6 +37,8 @@ We pushed the erasure further. Hide even which symbol is the product. We could s
 ### From the language map to unnamed groups
 
 **PRELIMINARY / EXPLORATORY** · The internal draft [When Numbers Are Words](../../papers/drafts/zeronn_geometry_of_number/MANUSCRIPT.md) asks whether shared factors leave a trace when the numerals and their gaps are held fixed. [Evidence and replay](../../papers/drafts/zeronn_geometry_of_number/REPLAY.md) · [Independent review](../../papers/drafts/zeronn_geometry_of_number/audits/r1.md). The [anonymous group study](../../experiments/geometry_of_number/role_blind/README.md) takes the opposite starting point. We supply relationships and remove name, scale and direction. Compare [genuine and impossible pairs](../../results/geometry_of_number/role_blind/comparison.html). The two studies have separate inputs and endpoints.
+
+**PRELIMINARY / EXPLORATORY** · [When to refuse an answer](../../experiments/geometry_of_number/compatibility/README.md) and [the name exchange](../../experiments/geometry_of_number/compatibility_tie/README.md) use positive observations to test a supplied family of rules. The [worked example](../../results/geometry_of_number/compatibility/comparison.html) holds the local proposal and number of supporting clues fixed.
 
 ### The paired studies
 

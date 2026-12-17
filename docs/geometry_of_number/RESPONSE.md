@@ -236,6 +236,16 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PROVEN (Lean 4) · Post hoc.** Imagine a red-blue mixture and a red-green mixture. They overlap and neither contains the other. The clue points to blue-green because red disappears twice. On the [complete table](../../experiments/geometry_of_number/overcompletion/README.md) every incompatible pair supplies such a pattern. More genuine groups can turn silence into a false answer. They can never supply a competing answer under this rule.
 
+### When is a proposed partner legal?
+
+**PRELIMINARY / EXPLORATORY · R-X2.** Take the same pair, sites 130 and 150. In each of two worlds, nine clues suggest 245. A reader checking only the strength of that suggestion would see the same evidence. A reader that looks further finds examples of that kind of group only in the world where it is legal. This illustration comes from the archived first mask and was selected afterward. [Full experiment](../../experiments/geometry_of_number/compatibility/README.md).
+
+**PROVEN (Lean 4).** With correct landmarks, paths through groups that leave a particular comparison undisturbed reveal which points lie together. Count the points in neither list, only the first, only the second and both. If the four counts are positive, [the original disjoint-union law rules the pair out](../../experiments/geometry_of_number/cut_certificate/README.md). This last implication can fail when we change the law.
+
+**PRELIMINARY / EXPLORATORY.** The reader recorded which patterns appeared in genuine examples. Sparse evidence left most decisions unresolved. With three quarters visible in the ordinary world, the check retained all 13,626 genuine completions and stopped all 110,490 false proposals. A fixed empty-cell check tied it there. The live and frozen instruments read the same groups. These results concern the reader.
+
+**PRELIMINARY / EXPLORATORY · R-X2b.** The changed-rule test failed on a landmark tie. In the [fresh follow-up](../../experiments/geometry_of_number/compatibility_tie/README.md), swapping the tied names changed the original decision. The conflict check stayed correct on all 11,340 paired questions. Only the deliberately selected boundary exchange was tested.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.
