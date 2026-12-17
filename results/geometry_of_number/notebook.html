@@ -574,7 +574,7 @@ nav.firstChild.click();
 <p>Then we tried mirror images. Imagine pushing a system to the right, then forward, then up. In its mirror the last push goes down. Afterward we set every moving part to the same starting position. The response to an infinitesimal touch anywhere was the same in both systems. Yet a pair of touches in perpendicular directions made their shared partner move opposite ways.</p>
 <p>Why? As the earlier movements overlapped, the strength of the connections around a triangle changed more in one direction than in the other. The ordinary reading adds opposite directions together. The paired touch measures their difference. Averaging each connection with its reverse made the distinction disappear.</p>
 <p>This gives us a precise question for language. Let different histories change the connections. Clear the recent activity and whisper the same word. If the replies differ, move the learned connections between the listeners and ask again. <strong>Does the reply travel with the connections?</strong> That part remains open.</p>
-<h2>Technical Details &amp; Receipts</h2><nav class="sections"><a href="#response-what-exactly-did-we-disturb">What exactly did we disturb?</a><a href="#response-turn-a-prime-direction">Turn a prime direction</a><a href="#response-touch-just-one-clock">Touch just one clock</a><a href="#response-a-power-chain-without-names">A power chain without names</a><a href="#response-what-all-the-nudges-can-recover">What all the nudges can recover</a><a href="#response-which-responses-could-identify-a-prime">Which responses could identify a prime?</a><a href="#response-reading-a-hidden-product">Reading a hidden product</a><a href="#response-a-memory-with-a-deadline">A memory with a deadline</a><a href="#response-when-grouping-changes-the-answer">When grouping changes the answer</a><a href="#response-when-a-mirror-leaves-a-trace">When a mirror leaves a trace</a><a href="#response-can-two-turns-survive-together">Can two turns survive together?</a><a href="#response-when-the-same-word-has-a-different-effect">When the same word has a different effect</a><a href="#response-order-rotation-and-memory">Order, rotation and memory</a><a href="#response-what-the-manuscripts-contribute">What the manuscripts contribute</a></nav>
+<h2>Technical Details &amp; Receipts</h2><nav class="sections"><a href="#response-what-exactly-did-we-disturb">What exactly did we disturb?</a><a href="#response-turn-a-prime-direction">Turn a prime direction</a><a href="#response-touch-just-one-clock">Touch just one clock</a><a href="#response-a-power-chain-without-names">A power chain without names</a><a href="#response-what-all-the-nudges-can-recover">What all the nudges can recover</a><a href="#response-which-responses-could-identify-a-prime">Which responses could identify a prime?</a><a href="#response-reading-a-hidden-product">Reading a hidden product</a><a href="#response-a-memory-with-a-deadline">A memory with a deadline</a><a href="#response-when-grouping-changes-the-answer">When grouping changes the answer</a><a href="#response-when-a-mirror-leaves-a-trace">When a mirror leaves a trace</a><a href="#response-can-two-turns-survive-together">Can two turns survive together?</a><a href="#response-reading-two-turns-without-the-time">Reading two turns without the time</a><a href="#response-when-a-square-is-missing">When a square is missing</a><a href="#response-when-the-same-word-has-a-different-effect">When the same word has a different effect</a><a href="#response-order-rotation-and-memory">Order, rotation and memory</a><a href="#response-what-the-manuscripts-contribute">What the manuscripts contribute</a></nav>
 <h3 id="response-what-exactly-did-we-disturb">What exactly did we disturb?</h3>
 <p><strong>HYPOTHESIS · Measurement design.</strong> Define the initial state X, including phases, orientations, bonds, traces and clocks. Fix a drive, the way it enters, an observer h, a delay t and a common source of randomness. Let y(t, ε) = h(Φₜ(X, ε)) be the observation after perturbing the drive or initial state. The susceptibility χ(t) is the derivative of y with respect to ε at zero. Each input direction gives a column, each measured output a row. Different instruments can see different information.</p>
 <div class="table"><table>
@@ -1024,6 +1024,123 @@ for(const id of [&#x27;view&#x27;,&#x27;eps&#x27;,&#x27;wait&#x27;])el(id).oncha
 draw();
 &lt;/script&gt;
 &lt;/html&gt;
+"></iframe></details><h3 id="response-reading-two-turns-without-the-time">Reading two turns without the time</h3>
+<p><strong>PRELIMINARY / EXPLORATORY.</strong> We put the clock out of sight. Could an old calibration tell us what happened on two visits to the same place? In the <a href="#ref-experiments-geometry-of-number-turn-code-readme-md">memory study</a> the reader knew which clocks to touch and that there had been two visits. We gave it the signed size of one reply. On all the shorter schedules it recovered both directions in order, even allowing for the stated measurement error. On the longer schedules the second visit left a fainter trace.</p>
+<p><strong>PRELIMINARY / EXPLORATORY.</strong> Try changing the delay in the <a href="#delays">measured replies</a>. At wait 3 the calibration is becoming stale. Updating it using extra measurements restores robust recovery. At waits 6 and 12 even the updated rule can confuse different turns. At the very same cue, a reversal after a short wait and a repeat after a long one can both give a reading of .001839254 within the allowed error.</p>
+<p><strong>PROVEN (Lean 4).</strong> The <a href="#ref-experiments-geometry-of-number-turn-code-proof-readme-md">overlap argument</a> tells us when to stop adjusting the reader. If different histories admit the same reading and the observer knows the same things in both cases, every definite answer to that reading fails in at least one case. The full state could still distinguish them.</p>
+<p><strong>PRELIMINARY / EXPLORATORY.</strong> Time also changes the conditions under which the next memory is made. Just before the return visit we shifted every connection by the same amount, leaving the differences between them intact. On conflicting turns the weaker background let the later turn dominate. The stronger one favored the earlier turn. The clean reversal was consistent, yet some replies in the weaker condition were too small to trust at the promised precision. The change could affect both the new writing and how much of the old trace survived it.</p>
+<details id="delays" class="demo"><summary>History · Reading two turns without the time</summary><iframe sandbox="allow-scripts" loading="lazy" title="History · Reading two turns without the time" style="--height:590px;--narrow:800px" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Reading two turns without the time&lt;/title&gt;
+&lt;style&gt;
+:root{font:14px/1.44 var(--font-sans,system-ui);color:var(--foreground,#15363a);--ok:var(--chart-2,#047869);--bad:var(--chart-3,#b84d17);--line:var(--border,#c9d7d8);--sub:var(--muted-foreground,#4d6269)}
+*{box-sizing:border-box}body{margin:0}p{margin:0 0 10px}
+h2{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin:10px 0}
+label{font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:10px}
+select{max-width:100%;padding:6px;border:1px solid var(--line);border-radius:7px;color:var(--foreground,#15363a);background:var(--background,#fff);font:13px system-ui}
+.line{display:grid;grid-template-columns:48px 1fr 86px;align-items:center;gap:6px}
+.top{font-size:12px;color:var(--sub)}
+.lane{position:relative;height:37px;border-top:1px solid var(--line)}
+.rule{position:absolute;width:1px;height:100%;background:var(--sub);opacity:.55}
+.key{position:relative;height:22px}.key b{position:absolute;transform:translateX(-50%);font-size:14px}
+.band{position:absolute;top:15px;height:7px;border-radius:4px;background:currentColor;opacity:.4}
+.dot{position:absolute;top:12px;transform:translateX(-50%);width:13px;height:13px;background:currentColor;border-radius:50%}
+strong,.num{font-variant-numeric:tabular-nums}.num{text-align:right;font-size:12px;font-weight:600}
+small{display:block;font-size:12px;color:var(--sub);margin:7px 0}
+.totals{border-block:1px solid var(--line);display:flex;gap:6px 22px;flex-wrap:wrap;padding:9px 0;margin-top:12px;font-size:13px}
+@media(max-width:415px){.line{grid-template-columns:40px 1fr 75px;gap:3px}.totals{display:block}.totals span{display:flex;justify-content:space-between}}
+&lt;/style&gt;
+&lt;p&gt;A turn can reinforce an earlier one or partly cancel it. Can we tell which happened from a single reply, without knowing how long the lattice waited?&lt;/p&gt;
+&lt;h2&gt;Technical Details &amp;amp; Receipts · R-U7 · Preliminary / exploratory&lt;/h2&gt;
+&lt;label&gt;Extra wait and connection strength &lt;select id=&quot;setting&quot;&gt;&lt;option value=&quot;natural_4&quot;&gt;0.25 · natural&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;
+&lt;div class=&quot;line top&quot;&gt;&lt;span&gt;Truth&lt;/span&gt;&lt;span style=&quot;text-align:center&quot;&gt;Reader’s decision regions&lt;/span&gt;&lt;span style=&quot;text-align:right&quot;&gt;Fixed rule&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;line&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;div id=&quot;head&quot; class=&quot;key&quot;&gt;&lt;/div&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div id=&quot;rows&quot;&gt;&lt;/div&gt;
+&lt;small&gt;One cue shown. The dots are measured replies. Each bar spans the allowed measurement error of ±.001. A bar must stay inside its correct region for a guaranteed answer. Signs are in time order.&lt;/small&gt;
+&lt;div class=&quot;totals&quot; id=&quot;counts&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+&lt;small&gt;All three cues on the same table. The fixed reader uses the original calibration. The last comparison recalibrates separately for each setting with extra solitary histories. Low and high shift the mean strength just before the later turn.&lt;/small&gt;
+&lt;script&gt;
+const data={&quot;A&quot;:0.005974042705259697,&quot;cases&quot;:{&quot;high_4&quot;:{&quot;y&quot;:[0.00808652109691855,0.0031137106754430327,-0.0031137106754430327,-0.00808652109691855],&quot;scores&quot;:[12,12,12]},&quot;low_4&quot;:{&quot;y&quot;:[0.014200511962780906,-0.0009411896213788371,0.0009411896213788371,-0.014200511962780906],&quot;scores&quot;:[6,6,6]},&quot;natural_4&quot;:{&quot;y&quot;:[0.009976418316315839,0.0019698575406942903,-0.0019698575406942903,-0.009976418316315839],&quot;scores&quot;:[12,12,12]},&quot;natural_12&quot;:{&quot;y&quot;:[0.009380923475717586,0.0025139245213176837,-0.0025139245213176837,-0.009380923475717586],&quot;scores&quot;:[12,12,12]},&quot;high_24&quot;:{&quot;y&quot;:[0.008220748992885236,0.003247691019860638,-0.003247691019860638,-0.008220748992885236],&quot;scores&quot;:[12,12,12]},&quot;low_24&quot;:{&quot;y&quot;:[0.014359304246670968,-0.0007823659276924915,0.0007823659276924915,-0.014359304246670968],&quot;scores&quot;:[6,6,6]},&quot;natural_24&quot;:{&quot;y&quot;:[0.00851855445480266,0.0030780929498990667,-0.0030780929498990667,-0.00851855445480266],&quot;scores&quot;:[12,12,12]},&quot;natural_48&quot;:{&quot;y&quot;:[0.006936964598387793,0.0034719433726631385,-0.0034719433726631385,-0.006936964598387793],&quot;scores&quot;:[12,6,12]},&quot;high_96&quot;:{&quot;y&quot;:[0.006461421579051434,0.0014917811105079574,-0.0014917811105079574,-0.006461421579051434],&quot;scores&quot;:[12,6,12]},&quot;low_96&quot;:{&quot;y&quot;:[0.01227813894274692,-0.002863657387521433,0.002863657387521433,-0.01227813894274692],&quot;scores&quot;:[6,6,12]},&quot;natural_96&quot;:{&quot;y&quot;:[0.004428615635415487,0.0027710807851090307,-0.0027710807851090307,-0.004428615635415487],&quot;scores&quot;:[6,6,0]},&quot;natural_192&quot;:{&quot;y&quot;:[0.001708650430858463,0.0009439311231135804,-0.0009439311231135804,-0.001708650430858463],&quot;scores&quot;:[6,0,0]}}},el=id=&gt;document.getElementById(id);
+const names={natural:&#x27;natural&#x27;,low:&#x27;mean shifted to 0.8&#x27;,high:&#x27;mean shifted to 1.6&#x27;};
+el(&#x27;setting&#x27;).innerHTML=Object.keys(data.cases).sort((a,b)=&gt;{
+ const [x,w]=a.split(&#x27;_&#x27;),[y,v]=b.split(&#x27;_&#x27;);return w-v || Object.keys(names).indexOf(x)-Object.keys(names).indexOf(y);
+}).map(id=&gt;{const [x,w]=id.split(&#x27;_&#x27;);return &#x27;&lt;option value=&quot;&#x27;+id+&#x27;&quot;&gt;&#x27;+w/16+&#x27; · &#x27;+names[x]+&#x27;&lt;/option&gt;&#x27;}).join(&#x27;&#x27;);
+el(&#x27;setting&#x27;).value=&#x27;natural_4&#x27;;
+const labels=[&#x27;+ +&#x27;,&#x27;+ −&#x27;,&#x27;− +&#x27;,&#x27;− −&#x27;];
+const A=data.A,limits=[-A,0,A],range=Math.max(.013,...Object.values(data.cases).flatMap(item=&gt;item.y.map(y=&gt;Math.abs(y)+.0015)));
+const pos=x=&gt;50+50*x/range;
+const fences=[-range,...limits,range];
+el(&#x27;head&#x27;).innerHTML=labels.slice().reverse().map((s,i)=&gt;&#x27;&lt;b style=&quot;left:&#x27;+pos((fences[i]+fences[i+1])/2)+&#x27;%&quot;&gt;&#x27;+s+&#x27;&lt;/b&gt;&#x27;).join(&#x27;&#x27;);
+function draw(){
+ const {y,scores}=data.cases[el(&#x27;setting&#x27;).value];
+ el(&#x27;rows&#x27;).innerHTML=y.map((v,j)=&gt;{
+ const m=[v-A,Math.min(v,A-v),Math.min(A+v,-v),-A-v][j];
+ const state=m&gt;.001+1e-12?&#x27;Robust&#x27;:m&gt;1e-12?&#x27;At risk&#x27;:m&lt; -1e-12?&#x27;Wrong&#x27;:&#x27;Tie&#x27;;
+ const color=&#x27;var(--&#x27;+(state===&#x27;Robust&#x27;?&#x27;ok&#x27;:&#x27;bad&#x27;)+&#x27;)&#x27;;
+ const rules=limits.map(x=&gt;&#x27;&lt;i class=&quot;rule&quot; style=&quot;left:&#x27;+pos(x)+&#x27;%&quot;&gt;&lt;/i&gt;&#x27;).join(&#x27;&#x27;);
+ return &#x27;&lt;div class=&quot;line&quot;&gt;&lt;strong&gt;&#x27;+labels[j]+&#x27;&lt;/strong&gt;&lt;div class=&quot;lane&quot; title=&quot;&#x27;+v.toFixed(7)+&#x27;&quot; style=&quot;color:&#x27;+color+&#x27;&quot;&gt;&#x27;+rules+&#x27;&lt;i class=&quot;band&quot; style=&quot;left:&#x27;+pos(v-.001)+&#x27;%;width:&#x27;+(.1/range)+&#x27;%&quot;&gt;&lt;/i&gt;&lt;i class=&quot;dot&quot; style=&quot;left:&#x27;+pos(v)+&#x27;%&quot;&gt;&lt;/i&gt;&lt;/div&gt;&lt;span class=&quot;num&quot; style=&quot;color:&#x27;+color+&#x27;&quot;&gt;&#x27;+state+&#x27;&lt;/span&gt;&lt;/div&gt;&#x27;;
+ }).join(&#x27;&#x27;);
+ el(&#x27;counts&#x27;).innerHTML=scores.map((v,j)=&gt;&#x27;&lt;span&gt;&#x27;+[&#x27;Clean&#x27;,&#x27;Robust&#x27;,&#x27;Robust with recalibration&#x27;][j]+&#x27; &lt;b&gt;&#x27;+v+&#x27;/12&lt;/b&gt;&lt;/span&gt;&#x27;).join(&#x27;&#x27;);
+}
+el(&#x27;setting&#x27;).onchange=draw;draw();
+&lt;/script&gt;&lt;/html&gt;
+"></iframe></details><h3 id="response-when-a-square-is-missing">When a square is missing</h3>
+<p><strong>PRELIMINARY / EXPLORATORY.</strong> In the <a href="#research">prime study</a>, checking proposed counts against every visible product recovered many rejected answers. On sparse tables the same strategy admitted more errors. Could we settle the issue just by measuring more precisely?</p>
+<p><strong>PROVEN (Lean 4).</strong> Consider two possible inventories for the very same labels. In one, each ingredient can appear only once. In the other, what looked like a separate ingredient can be a double portion. Every multiplication fact in the first inventory survives the change. Only the second allows a particular ingredient to be multiplied by itself to give the disputed one. If that fact stays hidden, a reader given only the shared facts cannot guarantee which inventory it has. <a href="#ref-experiments-geometry-of-number-packed-proof-readme-md">The construction and proof</a> use whole counts throughout.</p>
+<p><strong>HYPOTHESIS.</strong> This gives the experiments different next steps. Memory needs another way of observing the stored state when the readings overlap. Arithmetic needs access to a missing fact when two complete explanations fit exactly. In either case we can ask how to spend a single extra observation.</p>
+<details id="carry" class="demo"><summary>Arithmetic · Which question would settle it?</summary><iframe sandbox="allow-scripts" loading="lazy" title="Arithmetic · Which question would settle it?" style="--height:475px;--narrow:660px" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;Which product would settle the question?&lt;/title&gt;
+&lt;style&gt;
+:root{--soft:var(--secondary,#eff6f4);--calm:var(--chart-2,#006956);--line:var(--border,#c8d4d5);font:14px/1.5 var(--font-sans,system-ui);color:var(--foreground,#153339)}
+*{box-sizing:border-box}body{margin:0}h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:12px 0}
+p{margin:5px 0 10px}strong{color:var(--calm)}select,button{font:inherit;padding:5px 10px;border:1px solid var(--line);border-radius:7px;color:inherit;background:var(--background,#fff);cursor:pointer}
+.controls{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0}button{font-size:12px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px}th{font-size:12px}
+td:first-child{font-weight:bold;width:22%}td{width:39%}
+#decision{border-left:3px solid var(--calm);padding-left:10px;margin:13px 0}
+small{font-size:12px;display:block}
+&lt;/style&gt;
+&lt;p&gt;Imagine every symbol has a hidden recipe. Is B a basic ingredient or is it made of two copies of A? Both explanations fit every product visible in the first inventory. Choose a multiplication to ask about.&lt;/p&gt;
+&lt;h2&gt;Technical Details &amp;amp; Receipts · Illustration of the Lean result&lt;/h2&gt;
+&lt;div class=&quot;controls&quot;&gt;&lt;select id=&quot;x&quot; aria-label=&quot;Left symbol&quot;&gt;&lt;option value=&quot;1&quot;&gt;A&lt;/option&gt;&lt;/select&gt; × &lt;select id=&quot;y&quot; aria-label=&quot;Right symbol&quot;&gt;&lt;option value=&quot;1&quot;&gt;A&lt;/option&gt;&lt;/select&gt;
+&lt;button id=&quot;both&quot;&gt;Shared fact&lt;/button&gt;&lt;button id=&quot;carry&quot;&gt;Separating fact&lt;/button&gt;&lt;/div&gt;
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;Symbol&lt;/th&gt;&lt;th&gt;Four ingredients&lt;/th&gt;&lt;th&gt;Two ingredients&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody id=&quot;body&quot;&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;div role=&quot;status&quot; id=&quot;decision&quot;&gt;&lt;/div&gt;
+&lt;small id=&quot;count&quot;&gt;&lt;/small&gt;
+&lt;p&gt;Coordinates give counts. Multiply by adding the counts. A dash means there is no product in that complete box. In the experiment a missing clue does not tell us whether the product exists.&lt;/p&gt;
+&lt;script&gt;
+const el=id=&gt;document.getElementById(id);
+const ids=Array.from({length:15},(_,i)=&gt;i+1);
+const nameOf=x=&gt;String.fromCharCode(x+64);
+const bits=x=&gt;[x&amp;1,x&gt;&gt;1&amp;1,x&gt;&gt;2&amp;1,x&gt;&gt;3&amp;1];
+const digits=x=&gt;[x%4,Math.floor(x/4)];
+function products(x,y){
+ const a=digits(x),b=digits(y);
+ return [(x&amp;y)===0?x+y:0,a[0]+b[0]&lt;4&amp;&amp;a[1]+b[1]&lt;4?x+y:0];
+}
+let together=0,separate=0;
+for(const i of ids)for(const j of ids)if(i&lt;=j){
+ const [a,b]=products(i,j); if(a&amp;&amp;a===b)together++;if(a!==b)separate++;
+}
+el(&#x27;count&#x27;).textContent=together+&#x27; shared products · &#x27;+separate+&#x27; extra products in the second box · unordered inputs, including squares&#x27;;
+const tuple=arr=&gt;&#x27;(&#x27;+arr.join(&#x27;, &#x27;)+&#x27;)&#x27;;
+function draw(){
+ const x=Number(el(&#x27;x&#x27;).value),y=Number(el(&#x27;y&#x27;).value);
+ const [a,b]=products(x,y);
+ const rows=[x,y].map(k=&gt;&#x27;&lt;tr&gt;&lt;td&gt;&#x27;+nameOf(k)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+tuple(bits(k))+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+tuple(digits(k))+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;);
+ const answer=(k,coordinates)=&gt;k?nameOf(k)+&#x27; &#x27;+tuple(coordinates(k)):&#x27;—&#x27;;
+ rows.push(&#x27;&lt;tr&gt;&lt;td&gt;Product&lt;/td&gt;&lt;td&gt;&#x27;+answer(a,bits)+&#x27;&lt;/td&gt;&lt;td&gt;&#x27;+answer(b,digits)+&#x27;&lt;/td&gt;&lt;/tr&gt;&#x27;);
+ el(&#x27;body&#x27;).innerHTML=rows.join(&#x27;&#x27;);
+ el(&#x27;decision&#x27;).textContent=a!==b?&#x27;This question separates the two inventories. An answer of &#x27;+nameOf(b)+&#x27; fits only the second. A certified absence fits only the first.&#x27;:
+ a?&#x27;Both inventories return &#x27;+nameOf(a)+&#x27;. This fact cannot distinguish them.&#x27;:&#x27;Neither complete box contains this product. Asking about it cannot distinguish them.&#x27;;
+}
+for(const id of [&#x27;x&#x27;,&#x27;y&#x27;]){
+ el(id).innerHTML=ids.map(k=&gt;&#x27;&lt;option value=&quot;&#x27;+k+&#x27;&quot;&gt;&#x27;+nameOf(k)+&#x27;&lt;/option&gt;&#x27;).join(&#x27;&#x27;);
+ el(id).onchange=draw;
+}
+function set(x,y){el(&#x27;x&#x27;).value=String(x);el(&#x27;y&#x27;).value=String(y);draw();}
+el(&#x27;both&#x27;).onclick=()=&gt;set(1,2);el(&#x27;carry&#x27;).onclick=()=&gt;set(1,1);set(1,1);
+&lt;/script&gt;&lt;/html&gt;
 "></iframe></details><h3 id="response-when-the-same-word-has-a-different-effect">When the same word has a different effect</h3>
 <p><strong>HYPOTHESIS</strong> · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through <em>cat</em> is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.</p>
 <p><strong>PROVEN (Lean 4) · A small witness.</strong> Take a triangular network. Each site sends a fraction p clockwise and the rest back the other way. Reverse every preference. The total strength on each pair is unchanged. A uniform input gives the same entire output in both networks. Now shift a small amount s from the last site to the middle site. The first site receives more from one side than it loses from the other, or the reverse.</p>
@@ -1062,7 +1179,7 @@ y₀(s) = 1/3 + s(1−2p)       slope at p = 3/4 is −1/2
 <p>We want to build a world in which every symbol starts without a name or a place. Let its relationships pull on it. Then hide a consequence of those relationships and ask whether the settled system can predict it.</p>
 <p>The last comparison test showed that the clues carried useful information. Giving them to the reader after the connections had settled left the original, direct reading ahead. Letting the clues arrive during settling remains a fair next test. Alongside it we can use the clock problem to ask a more basic question. If the rules are equally happy with a crowd and a single point, what makes a meaningful distinction survive?</p>
 <p>In the first clock experiment, touching the hands revealed relationships invisible at rest. Fixed connections given the same total pull made the same choices. Helping a weak connection then changed whether some starts settled. In a separate experiment, a difference in connections preserved a readable history after the hands fell quiet. That record faded. When writes overlapped, the earliest writer sometimes displaced an answer. In a separate test, a directional imbalance survived a reset. A pair of perpendicular touches revealed it. Now we can ask whether the signal can survive a second history and ordinary measurement error.</p>
-<h2>Technical Details &amp; Receipts</h2><nav class="sections"><a href="#research-what-we-can-already-rule-out">What we can already rule out</a><a href="#research-r-f-can-changing-bonds-combine-clues">R-F · Can changing bonds combine clues?</a><a href="#research-r-g1-can-a-clock-notice-that-something-happened">R-G1 · Can a clock notice that something happened?</a><a href="#research-r-g2-can-a-hypersphere-retain-useful-differences">R-G2 · Can a hypersphere retain useful differences?</a><a href="#research-r-g3-can-a-unit-of-size-emerge">R-G3 · Can a unit of size emerge?</a><a href="#research-r-g4-can-an-internal-compass-remember-the-path">R-G4 · Can an internal compass remember the path?</a><a href="#research-r-g5-which-effects-survive-scale">R-G5 · Which effects survive scale?</a><a href="#research-r-g6-what-would-earn-a-spectral-claim">R-G6 · What would earn a spectral claim?</a><a href="#research-r-h1-can-a-quiet-table-answer-a-local-probe">R-H1 · Can a quiet table answer a local probe?</a><a href="#research-r-h2-what-survives-in-the-timing">R-H2 · What survives in the timing?</a><a href="#research-r-h3-does-a-word-s-effect-travel-with-the-connections">R-H3 · Does a word&#x27;s effect travel with the connections?</a><a href="#research-r-u1-and-r-u2-can-two-worlds-share-a-measurement">R-U1 and R-U2 · Can two worlds share a measurement?</a><a href="#research-r-u3-through-r-u5-which-measurement-reveals-the-history">R-U3 through R-U5 · Which measurement reveals the history?</a><a href="#research-r-p1-can-a-response-identify-the-ingredients-of-multiplication">R-P1 · Can a response identify the ingredients of multiplication?</a><a href="#research-r-p2-how-much-precision-does-a-count-require">R-P2 · How much precision does a count require?</a><a href="#research-r-u6-can-we-still-read-a-turn-after-another-history">R-U6 · Can we still read a turn after another history?</a><a href="#research-r-u7-can-we-predict-the-size-of-a-reply-on-a-fresh-schedule">R-U7 · Can we predict the size of a reply on a fresh schedule?</a><a href="#research-crossed-worlds-where-did-the-shape-enter">Crossed worlds · Where did the shape enter?</a><a href="#research-before-each-run">Before each run</a></nav>
+<h2>Technical Details &amp; Receipts</h2><nav class="sections"><a href="#research-what-we-can-already-rule-out">What we can already rule out</a><a href="#research-r-f-can-changing-bonds-combine-clues">R-F · Can changing bonds combine clues?</a><a href="#research-r-g1-can-a-clock-notice-that-something-happened">R-G1 · Can a clock notice that something happened?</a><a href="#research-r-g2-can-a-hypersphere-retain-useful-differences">R-G2 · Can a hypersphere retain useful differences?</a><a href="#research-r-g3-can-a-unit-of-size-emerge">R-G3 · Can a unit of size emerge?</a><a href="#research-r-g4-can-an-internal-compass-remember-the-path">R-G4 · Can an internal compass remember the path?</a><a href="#research-r-g5-which-effects-survive-scale">R-G5 · Which effects survive scale?</a><a href="#research-r-g6-what-would-earn-a-spectral-claim">R-G6 · What would earn a spectral claim?</a><a href="#research-r-h1-can-a-quiet-table-answer-a-local-probe">R-H1 · Can a quiet table answer a local probe?</a><a href="#research-r-h2-what-survives-in-the-timing">R-H2 · What survives in the timing?</a><a href="#research-r-h3-does-a-word-s-effect-travel-with-the-connections">R-H3 · Does a word&#x27;s effect travel with the connections?</a><a href="#research-r-u1-and-r-u2-can-two-worlds-share-a-measurement">R-U1 and R-U2 · Can two worlds share a measurement?</a><a href="#research-r-u3-through-r-u5-which-measurement-reveals-the-history">R-U3 through R-U5 · Which measurement reveals the history?</a><a href="#research-r-p1-can-a-response-identify-the-ingredients-of-multiplication">R-P1 · Can a response identify the ingredients of multiplication?</a><a href="#research-r-p2-how-much-precision-does-a-count-require">R-P2 · How much precision does a count require?</a><a href="#research-r-p3-which-rejected-counts-can-be-recovered">R-P3 · Which rejected counts can be recovered?</a><a href="#research-r-u6-can-we-still-read-a-turn-after-another-history">R-U6 · Can we still read a turn after another history?</a><a href="#research-r-u7-can-we-predict-the-size-of-a-reply-on-a-fresh-schedule">R-U7 · Can we predict the size of a reply on a fresh schedule?</a><a href="#research-crossed-worlds-where-did-the-shape-enter">Crossed worlds · Where did the shape enter?</a><a href="#research-before-each-run">Before each run</a></nav>
 <p><strong>HYPOTHESIS · Design register.</strong> The first R-G1 symmetry checks, free-start diagnostic and R-H1 anonymous response test are complete. The original proposals below remain for comparison with the <a href="#ref-experiments-geometry-of-number-living-protocol-md">locked scope</a>. R-F remains the next comparison test. The <a href="#ref-experiments-geometry-of-number-trace-readme-md">weak-row intervention and first arithmetic history study</a> are also complete. The extra cue and the language study remain proposals. <a href="#notebook">Notebook</a> · <a href="#response">The geometry of response</a> · <a href="#proofs">Proof obligations</a> · <a href="#ref-docs-geometry-of-number-md">Earlier protocols and decisions</a>.</p>
 <h3 id="research-what-we-can-already-rule-out">What we can already rule out</h3>
 <div class="table"><table>
@@ -1182,12 +1299,20 @@ y₀(s) = 1/3 + s(1−2p)       slope at p = 3/4 is −1/2
 <h3 id="research-r-p2-how-much-precision-does-a-count-require">R-P2 · How much precision does a count require?</h3>
 <p><strong>PRELIMINARY / EXPLORATORY · Completed.</strong> Holding those records fixed, a paired error sweep found that the reader started declining correct counts before losing the identities of the ingredients. For partly masked tables, exact accepted counts first fell below 90% at 60 µrad per phase reading. The primitive sets crossed at 100 µrad. Dimension remained correct through 320 µrad. At 60 µrad, 12 of 13 misses had the full count table correct after rounding but failed the reconstruction tolerance. Living and matched frozen controls each gave 537/1,152 exact noisy masked tables. These are repeated measurements on finite synthetic cases.</p>
 <p><strong>PRELIMINARY / EXPLORATORY · Replay.</strong> In <code>research/euler-prime-geometry</code>, see <code>experiments/geometry_of_number/primes/robustness/{README,REPLAY,POST_RUN_REVIEW}.md</code>. Source <code>a2750eb525be779f0a152fea5842fb8e2a4dbc1e</code>, raw <code>a4199bbb633ce8e0d09002766b25b0e854241db5</code>, report <code>6c2020505272b2248971c1d1f05376e9bf7015f6</code>. Raw manifest SHA-256 <code>31c6f7ab9c75ff1e332557b832d4eb9863b7ccc2735164196d06e182a63b0381</code>. This notebook records the findings and leaves the branch and raw files separate.</p>
-<p><strong>HYPOTHESIS · R-P3 proposed.</strong> Can checking a refused count against the visible multiplication rules recover exact answers on fresh cases without admitting more wrong ones? Compare the locked reader, rounding alone and a rule that checks consistency using only visible relations. Measure wrong accepted counts alongside recoveries, and include underdetermined tables. Withhold a claim of safe recovery if wrong acceptances increase.</p>
+<p><strong>HYPOTHESIS · Original R-P3 proposal.</strong> Can checking a refused count against the visible multiplication rules recover exact answers on fresh cases without admitting more wrong ones? Compare the locked reader, rounding alone and a rule that checks consistency using only visible relations. Measure wrong accepted counts alongside recoveries, and include underdetermined tables. Withhold a claim of safe recovery if wrong acceptances increase.</p>
+<h3 id="research-r-p3-which-rejected-counts-can-be-recovered">R-P3 · Which rejected counts can be recovered?</h3>
+<p><strong>PRELIMINARY / EXPLORATORY · Standard recovery and veto PASS.</strong> On 24 fresh masks of familiar box families with two error draws each at 90 µrad per sign, correct complete inventories rose from 23/48 to 44/48. Rounding alone matched this. Across all 192 noisy standard readings, checking visible products blocked all 16 wrong rounded tables and kept all 121 correct ones. Partial answers retained 42 old row errors. Error levels reuse paths.</p>
+<p><strong>PRELIMINARY / EXPLORATORY · General safety and living advantage HONEST NULL.</strong> Sparse wrong tables rose from 22 to 34 of 192, with none correct. The same 8 clean recordings of 21 visible products scored 8/8 right under one inventory and 8/8 wrong under the other. These paired keys share observations. Every frozen and direct control tied the primary living score. See the <a href="#ref-experiments-geometry-of-number-packed-proof-readme-md">exact ambiguity</a>. No inference about the distribution of primes follows.</p>
+<p><strong>PRELIMINARY / EXPLORATORY · Replay.</strong> In <code>research/euler-prime-geometry</code>, see <code>experiments/geometry_of_number/primes/rescue/{README,REPLAY,POST_RUN_REVIEW}.md</code>. Source <code>76974b885340ddcc5a99dd2355b9839c91c5858d</code>, raw <code>b301557528f110951a45c32762a947d11158e635</code>, report <code>93b2d2a8c400aeab2e51e629ece41c152827b2a9</code>. Raw manifest SHA-256 <code>b3015ab896a63b9ee86ddbca3ded081fba26cecca61657441179eee188af9c29</code>. Independent reconstruction covered 2,520 readings. All 117 deterministic files matched the optimized replay.</p>
+<p><strong>HYPOTHESIS · R-P4 proposed.</strong> Choose a square to query from the visible facts alone. Receive its product or a certified absence. Compare with a random square at the same cost, retain abstention, and count wrong commitments under both keys. Test fresh anonymous permutations. Reject a targeting benefit if it fails to increase correct decisions without adding errors. Access to an answer about absence changes the information supplied.</p>
 <h3 id="research-r-u6-can-we-still-read-a-turn-after-another-history">R-U6 · Can we still read a turn after another history?</h3>
 <p><strong>HYPOTHESIS.</strong> Write independent signs on two closed triangles. Compare disjoint sites, a shared site and a shared ordered relation where the table permits it. On XOR, two different closed triples sharing a pair must share the third site, so use a repeated triangle as the full-overlap control. Cross the two independent signs and reverse the write order. Match each sign's age and work accounting against an isolated write. Measure circulation, first-sign and second-sign recall after an identical reset. Use fixed and pair-averaged controls, an explicit sum of isolated responses and the same register baseline. Vary spacing and independently fixed measurement noise. Failure on disjoint triangles at margins that pass in isolation would refute clean composition for that regime. Matching the sum leaves simple addition sufficient.</p>
 <p><strong>PRELIMINARY / EXPLORATORY · Completed.</strong> <a href="#ref-experiments-geometry-of-number-directional-readme-md">Report</a> · <a href="#ref-experiments-geometry-of-number-directional-replay-md">Replay</a> · <a href="#ref-experiments-geometry-of-number-directional-post-run-review-md">Independent checks</a>. At both waits the reader met the specified noise bound for both turns on all distinct pairs. Adding age-matched solitary responses gave every clean decision. Opposite turns written to the same address produced the earlier sign. A separate post hoc read of the amplitude distinguished both signs using extra calibration. Source <code>41712782512c57d955e517e171bd3fb51e5db885</code>, raw <code>b7889717c132baf418c67741d5d3a79f35364935</code>, report <code>e4ef10c509be9960566be1e3acb506abb5e75a0d</code>.</p>
 <h3 id="research-r-u7-can-we-predict-the-size-of-a-reply-on-a-fresh-schedule">R-U7 · Can we predict the size of a reply on a fresh schedule?</h3>
-<p><strong>HYPOTHESIS · Proposed.</strong> Lock a reader using solitary calibration from a development schedule only. Vary background strength independently of elapsed time. Hold out cue locations and spacings, mix all sign pairs, compare the direct register with a simple weighted sum, and test equal solitary amplitudes as a collision control. Count abstentions. If recovering order depends on matching the exact schedule, limit the claim to calibrated amplitude reading. Equal-strength opposite turns should be especially informative about cancellation.</p>
+<p><strong>HYPOTHESIS · Original R-U7 proposal.</strong> Lock a reader using solitary calibration from a development schedule only. Vary background strength independently of elapsed time. Hold out cue locations and spacings, mix all sign pairs, compare the direct register with a simple weighted sum, and test equal solitary amplitudes as a collision control. Count abstentions. If recovering order depends on matching the exact schedule, limit the claim to calibrated amplitude reading. Equal-strength opposite turns should be especially informative about cancellation.</p>
+<p><strong>PRELIMINARY / EXPLORATORY · R-U7 completed.</strong> <a href="#ref-experiments-geometry-of-number-turn-code-readme-md">Report</a> · <a href="#ref-experiments-geometry-of-number-turn-code-replay-md">Replay and numerical amendment</a> · <a href="#ref-experiments-geometry-of-number-turn-code-post-run-review-md">Independent reconstruction</a>. One fixed scalar rule recovered both turns robustly in 36/36 shorter and 12/36 longer histories at error .001. Only the primary range passed. Summing solitary replies reproduced 72/72 fixed decisions. A register given the two turns recovered all 72. Lowering versus raising mean strength before the later turn reversed the dominant sign in every clean conflict. Only 6/18 low-strength conflicts cleared the required margin, so the joint robust prediction failed. These are symmetry checks at known sites on one table. <a href="#ref-experiments-geometry-of-number-turn-code-proof-readme-md">The measurement limit</a> is conditional on which information the observer receives.</p>
+<p><strong>PRELIMINARY / EXPLORATORY · Custody.</strong> Source <code>652241ba459890d4a00bf8b34c992d55e503dc53</code>, raw <code>c50460a753ef7c82430644f5b502ccf4965416ca</code>, report <code>2e1ace839dc3df80c501ffccb1341ac14c93a05e</code>. Raw manifest SHA-256 <code>f829c5d29a577d750171d6ad925cfd2a00f4c4de536dfc78d0afe68603a51316</code>. First numerical stop preserved. All 34 deterministic files matched the amended optimized replay.</p>
+<p><strong>HYPOTHESIS · R-U8 proposed.</strong> Add one weak probe on a separate copy of the reset state. Can a local response to one impulse help estimate background strength and separate otherwise overlapping histories? Compare against repeating the original measurement at the same cost. Lock calibration before fresh waits and test the full error rectangle. A time estimate alone cannot remove within-wait overlap. Require improvement over the repeat and inspect whether any distinct histories still share both readings.</p>
 <p><strong>HYPOTHESIS · Separate scalar test.</strong> Vary writer age and isolate the first site's own sensitivity from the product signal. Predict which answer it will displace before a fresh run. Any reader allowed additional probes must disclose the extra information and compare against the same budget. Keep the set of eligible cues fixed across loads when testing a capacity limit.</p>
 <h3 id="research-crossed-worlds-where-did-the-shape-enter">Crossed worlds · Where did the shape enter?</h3>
 <p><strong>HYPOTHESIS · Companion to the lattice experiments.</strong> Use synthetic worlds with an inspectable answer key. Keep a common reserved, uncensored set of probes in each world. Specify corresponding probes and units before cross-world comparisons.</p>
@@ -1311,6 +1436,16 @@ y₀(s) = 1/3 + s(1−2p)       slope at p = 3/4 is −1/2
 <td><a href="#ref-experiments-geometry-of-number-directional-proof-receipt-json">Kernel record</a></td>
 </tr>
 <tr>
+<td>9 · reading two turns at unknown times</td>
+<td><a href="#ref-experiments-geometry-of-number-turn-code-proof-readme-md">Turn code</a></td>
+<td><a href="#ref-experiments-geometry-of-number-turn-code-proof-receipt-json">Kernel record</a></td>
+</tr>
+<tr>
+<td>7 · incompatible generators under the same positive facts</td>
+<td><a href="#ref-experiments-geometry-of-number-packed-proof-readme-md">Packed inventories</a></td>
+<td><a href="#ref-experiments-geometry-of-number-packed-proof-receipt-json">Kernel record</a></td>
+</tr>
+<tr>
 <td>4 · extreme rays and single copies</td>
 <td><a href="#ref-experiments-geometry-of-number-primitive-rays-readme-md">Primitive rays</a></td>
 <td><a href="#ref-experiments-geometry-of-number-primitive-rays-receipt-json">Kernel record</a></td>
@@ -1332,6 +1467,8 @@ y₀(s) = 1/3 + s(1−2p)       slope at p = 3/4 is −1/2
 </tr>
 </tbody>
 </table></div>
+<p><strong>PROVEN (Lean 4)</strong> · <a href="#ref-experiments-geometry-of-number-turn-code-proof-turncode-lean">TurnCode.lean</a> asks when one scalar reply distinguishes two successive signs. The decision boundaries follow from a fixed calibration with the first contribution larger. For fresh responses a s + b t and first calibration amplitude A, all four histories survive every scalar error ≤ e precisely when e &lt; min(a − b, b − |a − A|). Distinct histories separated by at most twice the error budget admit a shared midpoint, defeating any deterministic reader of that scalar alone. <a href="#ref-experiments-geometry-of-number-turn-code-proof-readme-md">Replay</a>.</p>
+<p><strong>PROVEN (Lean 4)</strong> · <a href="#ref-experiments-geometry-of-number-packed-proof-packed-lean">Packed.lean</a> constructs two complete inventories that agree on every positive product of the first inventory. A specific symbol is a generator in one and a square in the other. No deterministic observer of those common facts can always decide its status. A supplied dimension or a certified missing product would change the question. <a href="#ref-experiments-geometry-of-number-packed-proof-readme-md">Scope and replay</a>.</p>
 <p><strong>PROVEN (Lean 4)</strong> · <a href="#ref-experiments-geometry-of-number-prime-endpoint-recovery-lean">Recovery.lean</a> imports Foundation's impulse theorem and the two local results on additive representations and extreme rays. The resulting observation identifies unit inventories under complete span, presence of unit samples and whole counts. <a href="#ref-experiments-geometry-of-number-finite-response-finiteresponse-lean">FiniteResponse.lean</a> shows why using the full response after a finite time requires a different criterion. <a href="#ref-experiments-geometry-of-number-prime-endpoint-review-md">Independent scope review</a>.</p>
 <p><strong>PROVEN (Lean 4)</strong> · <a href="#ref-experiments-geometry-of-number-inversion-lean-inversion-lean">Inversion.lean</a> evaluates the derivative of the zero-phase velocity and, under a role-dependent weight assumption, identifies the term separating a product from its inverse answer. <a href="#ref-experiments-geometry-of-number-orientation-proof-orientation-lean">Orientation.lean</a> proves the linear incidence measurement is blind to reversing ordered weights. Its quaternion identity shows how a perpendicular probe reads their signed imbalance around a closed triangle. Neither proof establishes that a living history reaches the assumed weights.</p>
 <p><strong>PROVEN (Lean 4)</strong> · <a href="#ref-experiments-geometry-of-number-directional-proof-directional-lean">Directional.lean</a> adds a sharp error criterion to the orientation result. In a commutative table with (x ⋆ y) ⋆ y = x, after the paired reset probes all off-target transverse replies vanish for arbitrary strengths. With a distinct eligible target and a rival, bounded errors can weaken the correct reply and amplify a rival simultaneously. A separate result shows how mirror symmetry alone can mimic addition. <a href="#ref-experiments-geometry-of-number-directional-proof-review-md">Scope review</a> · <a href="#ref-experiments-geometry-of-number-directional-proof-readme-md">Directional replay</a>.</p>
@@ -1389,7 +1526,7 @@ y₀(s) = 1/3 + s(1−2p)       slope at p = 3/4 is −1/2
 </tbody>
 </table></div>
 <h3 id="proofs-the-arithmetic-bridge-into-foundation">The arithmetic bridge into Foundation</h3>
-<p><strong>PROVEN (Lean 4) · Local Foundation delivery.</strong> The original 73 statements are mapped one to one in Foundation revision <code>e8c700f5854039655f18c672d0daee133d08f711</code>, based on Steward revision <code>fb86ad59d75fda51f38f0cddfd2f5b42963b94b6</code>. That delivery adds 23 public statements, bringing the Foundation group to 96, of which 18 meet the strict spine criterion. The fan, Latin, pulse, inversion and orientation corollaries add 5 + 6 + 6 + 10 + 7 statements to the notebook only, separately checked against this delivery. The local prime study adds 15 more statements. The combined theorem imports the Foundation impulse result. The three component modules use Mathlib directly in the pinned environment. The delivery revision identifies a branch snapshot, with independent integration pending at handoff.</p>
+<p><strong>PROVEN (Lean 4) · Local Foundation delivery.</strong> The original 73 statements are mapped one to one in Foundation revision <code>e8c700f5854039655f18c672d0daee133d08f711</code>, based on Steward revision <code>fb86ad59d75fda51f38f0cddfd2f5b42963b94b6</code>. That delivery adds 23 public statements, bringing the Foundation group to 96, of which 18 meet the strict spine criterion. The fan, Latin, pulse, inversion and orientation corollaries add 5 + 6 + 6 + 10 + 7 statements to the notebook only, separately checked against this delivery. The first local prime study adds 15 more statements. The later directional, turn-code and packed inventory studies add 6, 9 and 7 respectively. These additional local checks do not change the delivery snapshot. In the first prime study the combined theorem imports the Foundation impulse result. Its three component modules use Mathlib directly in the pinned environment. The delivery revision identifies a branch snapshot, with independent integration pending at handoff.</p>
 <p>In that Foundation revision, import <code>Foundation</code> and open <code>Foundation.GeometryOfNumber</code>. See <code>docs/geometry_of_number/README.md</code> for replay, <code>theorems.tsv</code> there for the source map and <code>Dependencies.lean</code> for the proof dependencies. The pinned Platonic Manifolds source revision is <code>75febf39fda682137d836db662630be3caa73ea7</code>.</p>
 <ul>
 <li><strong>PROVEN (Lean 4) · Energy.</strong> In <code>Foundation/Rung0_Substrate/GeometryOfNumber/ProductEnergy.lean</code>, <code>matrix_product_table</code> and <code>clifford_product_table</code> express the same product agreement through the matrix and Clifford bonds. One operand acts as a rotation while remaining a moving site.</li>
@@ -1427,7 +1564,7 @@ done
 <a class="up" href="#contents">Back to contents ↑</a></article>
 <section id="sources">
 <h1>Source archive</h1>
-<p>The edition includes the local text behind its links and the Lean sources for 128 checked statements. Local references open as source text, with their paths in Platonic Manifolds. The manuscript links point to a pinned external revision and require a connection. The full raw arrays, compiled Lean dependencies and external repositories remain separate. Consult the replay notes for reconstruction.</p>
+<p>The edition includes the local text behind its links and the Lean sources for 144 checked statements. Local references open as source text, with their paths in Platonic Manifolds. The manuscript links point to a pinned external revision and require a connection. The full raw arrays, compiled Lean dependencies and external repositories remain separate. Consult the replay notes for reconstruction.</p>
 <details class="record" id="ref-docs-geometry-of-number-md"><summary>docs/GEOMETRY_OF_NUMBER.md</summary><pre># Riemann · The Geometry of Number
 
 ## Story Emerging from the Data
@@ -1525,6 +1662,12 @@ $$
 Unique factorization accounts for each positive integer once. This is a known construction that inputs the primes and their weights. See [NIST DLMF §27.4](https://dlmf.nist.gov/27.4#E3) and the [oscillator account, equations 316–317](https://arxiv.org/abs/1509.06411). The convergent product lies outside the critical strip. Prime mode energies and ordinates of zeta zeros are different observables.
 
 **HYPOTHESIS · Deferred spectral test** · Derive an operator from independently specified relations, boundary conditions and dynamics. State its domain, inner product, limiting procedure, multiplicities and scale before comparing with any target spectrum. Withhold entire spectral windows. Compare against matched spacing and density controls, and require a derivation of the link to arithmetic in addition to any numerical resemblance. Fitting prime weights, drawing a spiral of integers or matching a finite histogram cannot establish such an identification. This program makes no claim about a physical realization of the zeta zeros or a proof of the Riemann hypothesis.
+
+### What extra observation would settle it?
+
+**PRELIMINARY / EXPLORATORY** · In [R-U7](../experiments/geometry_of_number/turn_code/README.md) a single reply recovered both turns for short hidden waits. At longer waits different histories could give the same noisy reading. In [R-P3](geometry_of_number/PROGRAM.md) checking visible products rescued many counts on ordinary tables and introduced mistakes on sparse ones. Frozen controls tied the primary arithmetic result.
+
+**PROVEN (Lean 4)** · The [scalar limit](../experiments/geometry_of_number/turn_code_proof/README.md) needs overlapping error intervals. The [arithmetic limit](../experiments/geometry_of_number/packed_proof/README.md) can apply even at perfect precision. A square hidden from the observer distinguishes two inventories with the same visible products.
 
 ### Custody
 
@@ -4378,6 +4521,10 @@ The notebook preserves how a question about language became a question about the
 
 **PRELIMINARY / EXPLORATORY · Two turns.** [Memory after competing writes](../../../results/geometry_of_number/directional/comparison.html) separates sampled from bounded measurement errors in the [two-turn assay](../directional/README.md). The calibrated amplitude analysis is a separate post hoc reading.
 
+**PRELIMINARY / EXPLORATORY · Hidden delays.** The [fixed reader](../../../results/geometry_of_number/turn_code/comparison.html) compares observed amplitudes with thresholds from an earlier experiment. Select a new wait or a shifted strength and compare it with the [schedule-specific control](../turn_code/README.md).
+
+**PROVEN (Lean 4) · Illustration.** The [product chooser](packed.html) illustrates the [two compatible inventories](../packed_proof/README.md) with common labels A through O. The statements cover the mathematics. The browser logic is exercised separately on all unordered pairs.
+
 ### Offline edition
 
 From the repository root use Python 3.11 and markdown-it-py 4.3.0 for byte replay. The reader has no external runtime dependencies.
@@ -4389,7 +4536,7 @@ node experiments/geometry_of_number/notebook/test_figures.mjs
 (cd results/geometry_of_number &amp;&amp; shasum -a 256 -c notebook.sha256)
 ```
 
-The build reads local source and hashes. It embeds the Markdown chapters, twelve interactive figures and direct local references in [one HTML file](../../../results/geometry_of_number/notebook.html). Open the file locally with JavaScript enabled to use the figures. Chapter text, proof sources and receipts are also present without scripting. The source drawer presents the linked local files verbatim. Only deliberate visits to the external manuscript links require a network connection. Paths inside that source text are repository references. The full raw data, external dependencies and compiled proof objects remain in their respective repositories. Use the [proof replay](../../../docs/geometry_of_number/LEAN.md) to rerun Lean. The HTML builder only checks recorded source hashes, links and the deterministic edition.
+The build reads local source and hashes. It embeds the Markdown chapters, fourteen interactive figures and direct local references in [one HTML file](../../../results/geometry_of_number/notebook.html). Open the file locally with JavaScript enabled to use the figures. Chapter text, proof sources and receipts are also present without scripting. The source drawer presents the linked local files verbatim. Only deliberate visits to the external manuscript links require a network connection. Paths inside that source text are repository references. The full raw data, external dependencies and compiled proof objects remain in their respective repositories. Use the [proof replay](../../../docs/geometry_of_number/LEAN.md) to rerun Lean. The HTML builder only checks recorded source hashes, links and the deterministic edition.
 </pre></details><details class="record" id="ref-experiments-geometry-of-number-operations-operations-lean"><summary>experiments/geometry_of_number/operations/Operations.lean</summary><pre>import Mathlib.Data.Nat.SuccPred
 import Mathlib.Data.Real.Basic
 import Mathlib.LinearAlgebra.Span.Basic
@@ -5401,6 +5548,171 @@ The [checker](check.py) checks the pin and tracked inputs, invokes Lean on the s
   &quot;upstream_sha256&quot;: {
     &quot;Foundation/Rung0_Substrate/GeometryOfNumber/ProductEnergy.lean&quot;: &quot;afa3058f541f7882aea19f3dea102e0bd2714afc7dbc0c1d120a1342290dcca4&quot;,
     &quot;Foundation/Rung0_Substrate/GeometryOfNumber/ProductFlow.lean&quot;: &quot;a1f21b813cd03fdfe8a82ef3613b5e74551c9bbc75d1f31fb361897a0d388711&quot;,
+    &quot;lake-manifest.json&quot;: &quot;3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e&quot;,
+    &quot;lean-toolchain&quot;: &quot;33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8&quot;
+  }
+}
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-packed-proof-packed-lean"><summary>experiments/geometry_of_number/packed_proof/Packed.lean</summary><pre>import Std
+
+/-!
+# A hidden carry changes the generators
+
+An inventory consists of all nonzero bit quadruples. The same labels index
+all nonzero pairs of digits below four. Products use ordinary addition of
+exponents in the respective boxes, without reducing a sum modulo the base.
+-/
+
+namespace Platonic.Packed
+
+abbrev Slot := Nat × Nat × Nat × Nat
+abbrev DigitPair := Nat × Nat
+
+def bits (x : Slot) : Prop :=
+  x.1 &lt; 2 ∧ x.2.1 &lt; 2 ∧ x.2.2.1 &lt; 2 ∧ x.2.2.2 &lt; 2 ∧
+  0 &lt; x.1 + x.2.1 + x.2.2.1 + x.2.2.2
+
+def digits (p : DigitPair) : Prop := p.1 &lt; 4 ∧ p.2 &lt; 4 ∧ 0 &lt; p.1 + p.2
+
+def pack (x : Slot) : DigitPair := (x.1 + 2*x.2.1, x.2.2.1 + 2*x.2.2.2)
+
+def unpack (p : DigitPair) : Slot := (p.1 % 2, p.1 / 2, p.2 % 2, p.2 / 2)
+
+theorem bit_round_trip (x : Slot) (h : bits x) : digits (pack x) ∧ unpack (pack x) = x := by
+  rcases x with ⟨a,b,c,d⟩
+  simp only [bits, digits, pack, unpack, Prod.mk.injEq] at *
+  omega
+
+theorem digit_round_trip (p : DigitPair) (h : digits p) :
+    bits (unpack p) ∧ pack (unpack p) = p := by
+  rcases p with ⟨a,b⟩
+  simp only [bits, digits, pack, unpack, Prod.mk.injEq] at *
+  omega
+
+#print axioms bit_round_trip
+#print axioms digit_round_trip
+
+abbrev Rows := Slot → Slot → Slot → Prop
+
+def bitRow (x y z : Slot) : Prop :=
+  bits x ∧ bits y ∧ bits z ∧
+  x.1 + y.1 = z.1 ∧ x.2.1 + y.2.1 = z.2.1 ∧
+  x.2.2.1 + y.2.2.1 = z.2.2.1 ∧ x.2.2.2 + y.2.2.2 = z.2.2.2
+
+def packedRow (x y z : Slot) : Prop :=
+  bits x ∧ bits y ∧ bits z ∧
+  (pack x).1 + (pack y).1 = (pack z).1 ∧ (pack x).2 + (pack y).2 = (pack z).2
+
+def compatible (view full : Rows) : Prop := ∀ x y z, view x y z → full x y z
+
+theorem preserves_rows : compatible bitRow packedRow := by
+  intro x y z h
+  refine ⟨h.1, h.2.1, h.2.2.1, ?_⟩
+  simp only [pack]
+  have e := h.2.2.2
+  omega
+
+def one : Slot := (1,0,0,0)
+def high : Slot := (0,1,0,0)
+
+def generator (full : Rows) (z : Slot) : Prop := bits z ∧ ¬ ∃ x y, full x y z
+
+theorem high_is_generator : generator bitRow high := by
+  refine ⟨by unfold bits; decide, ?_⟩
+  rintro ⟨x,y,h⟩
+  simp only [bitRow, high, bits] at h
+  omega
+
+theorem carry : packedRow one one high ∧ ¬ bitRow one one high := by
+  unfold packedRow bitRow bits
+  decide
+
+theorem high_is_composite : ¬ generator packedRow high := by
+  intro h
+  exact h.2 ⟨one,one,carry.1⟩
+
+#print axioms preserves_rows
+#print axioms high_is_generator
+#print axioms carry
+#print axioms high_is_composite
+
+/-- Any visible subset of the bit rows admits two completions with
+opposite verdicts on the very same slot. The observation retains only
+positive visible facts, so absence of a row does not certify its falsity. -/
+theorem indistinguishable (view : Rows) (h : compatible view bitRow)
+    {Observation : Type} (observe : Rows → Observation) (read : Observation → Slot → Prop) :
+    ¬ ∀ full : Rows, (full = bitRow ∨ full = packedRow) → compatible view full →
+      (read (observe view) high ↔ generator full high) := by
+  intro correct
+  have h&#x27; : compatible view packedRow := fun x y z hv =&gt; preserves_rows x y z (h x y z hv)
+  exact high_is_composite ((correct packedRow (.inr rfl) h&#x27;).mp ((correct bitRow (.inl rfl) h).mpr high_is_generator))
+
+#print axioms indistinguishable
+
+end Platonic.Packed
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-packed-proof-readme-md"><summary>experiments/geometry_of_number/packed_proof/README.md</summary><pre># When every visible product agrees
+
+Can checking every available multiplication fact tell us which symbols are basic ingredients? Sometimes the same clues support incompatible answers. In one inventory a symbol stands for a basic ingredient. In another it stands for a double portion of something else. Both inventories agree on every product the observer sees.
+
+A useful extra clue would be whether a particular symbol multiplied by itself gives the disputed symbol. That single question separates these two possibilities. More accurate recordings of the same positive facts cannot settle it if the recordings depend only on those facts.
+
+## Technical Details &amp; Receipts
+
+**PROVEN (Lean 4) · R-P3 companion.** [Packed.lean](Packed.lean) formalizes the arithmetic behind the twin inventories. Coordinates count factors. Multiplication of symbols corresponds to ordinary addition of coordinates whenever the sum is still inside the box. We exclude the all-zero vector in both inventories. A generator means a present slot with no decomposition into two present slots in the **full** table. The visible evidence consists solely of positive products.
+
+- `bit_round_trip` and `digit_round_trip` prove that mapping (a,b,c,d) to (a + 2b, c + 2d) bijects the nonzero binary quadruples and the nonzero pairs of digits below four. Quotients and remainders by two give the inverse. The fifteen labels can therefore index either complete inventory.
+- `preserves_rows` proves that every product of the binary table is also a product of the packed table. There is no modular arithmetic. Packing is linear on each available sum.
+- `high_is_generator`, `carry` and `high_is_composite` separate the slot (0,1,0,0). The binary table admits no decomposition. In the packed table its coordinates are (2,0), the sum of two copies of (1,0), each represented by (1,0,0,0).
+- `indistinguishable` quantifies over every visible subset of the binary rows. The two complete tables are compatible with that view. Any deterministic observation of the view followed by a generator verdict for that slot must fail on at least one completion. An abstention can avoid a wrong commitment while leaving the question unresolved.
+
+**Scope.** The common slot labels are canonical. An identical relabeling of both inventories supplies no extra clue. The proof permits arbitrary deterministic processing of the positive view. A known dimension, certified absence of a row or other information about the hidden completion changes that premise. It makes no prediction about measurement error, dynamics, implementation fidelity, benchmark frequencies or prime distribution.
+
+### Replay
+
+Set `FOUNDATION` to the prebuilt checkout at `e8c700f5854039655f18c672d0daee133d08f711`. From the Platonic Manifolds repository run
+
+```sh
+python3 -B experiments/geometry_of_number/packed_proof/check.py --foundation &quot;$FOUNDATION&quot;
+python3 -B -O experiments/geometry_of_number/packed_proof/check.py --foundation &quot;$FOUNDATION&quot;
+```
+
+The [checker](check.py) uses the pinned Lean toolchain and verifies the local environment and [receipt](receipt.json). The proof imports Lean’s standard library only. The axiom allowlist contains `propext`, `Classical.choice` and `Quot.sound`.
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-packed-proof-receipt-json"><summary>experiments/geometry_of_number/packed_proof/receipt.json</summary><pre>{
+  &quot;dependencies&quot;: {
+    &quot;Platonic.Packed.bit_round_trip&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.Packed.carry&quot;: [],
+    &quot;Platonic.Packed.digit_round_trip&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.Packed.high_is_composite&quot;: [],
+    &quot;Platonic.Packed.high_is_generator&quot;: [
+      &quot;propext&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.Packed.indistinguishable&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.Packed.preserves_rows&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ]
+  },
+  &quot;mathlib&quot;: &quot;d568c8c09630de097a046763c17b9ea99f95f950&quot;,
+  &quot;proof&quot;: &quot;Packed.lean&quot;,
+  &quot;required_foundation&quot;: &quot;e8c700f5854039655f18c672d0daee133d08f711&quot;,
+  &quot;scope&quot;: &quot;Two different generator verdicts on the same visible positive products in binary and packed exponent boxes&quot;,
+  &quot;sha256&quot;: &quot;ebb688939f2f5e415d43843e6076e54e466ccd26da13376492490526c6ebc55e&quot;,
+  &quot;tier&quot;: &quot;PROVEN (Lean 4)&quot;,
+  &quot;toolchain&quot;: &quot;leanprover/lean4:v4.31.0-rc1&quot;,
+  &quot;upstream_sha256&quot;: {
     &quot;lake-manifest.json&quot;: &quot;3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e&quot;,
     &quot;lean-toolchain&quot;: &quot;33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8&quot;
   }
@@ -6566,6 +6878,484 @@ Only `propext`, `Classical.choice` and `Quot.sound` occur in the printed depende
     &quot;lean-toolchain&quot;: &quot;33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8&quot;
   }
 }
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-turn-code-post-run-review-md"><summary>experiments/geometry_of_number/turn_code/POST_RUN_REVIEW.md</summary><pre># Independent post-run review
+
+The study asked whether a single reply could reveal both turns in order when the waiting time was hidden. It passed at shorter waits and failed over the longer range. The later turn left a progressively smaller trace, bringing different histories close enough for the allowed reading error to hide the difference. Weakening the background made the later turn stronger, but its advantage over the earlier turn was often too small to clear the promised margin. A useful next test would ask whether a second observation can separate the histories that overlap.
+
+## Technical Details &amp; Receipts
+
+**R-U7 · PRELIMINARY / EXPLORATORY · Post-run audit PASS.** No blocking findings. I independently reconstructed calibration, choices, margins, controls, overlap witnesses and gates from committed arrays without importing the scorer or running simulations. All 144 live paired rows agreed, including the shifted arms. Fine-resolution choices and threshold outcomes were stable throughout.
+
+- **Primary PASS.** At waits 4, 12 and 24, all 36 cases were correct and robust at error .001. Minimum margin was .001969858.
+- **Extension HONEST NULL.** At 48, 96 and 192, clean counts were 12, 6 and 6 of 12. Robust counts were 6, 6 and 0. Combined natural totals were 60/72 clean and 48/72 robust, with no ties. At 48 the same-sign replies cleared the old cutoff by only .000962922, although the closest within-wait half-gap was .001732511. At 96 and 192 the same-sign replies crossed that cutoff, and within-wait half-gaps fell to .000828767 and .000382360.
+- **Overlap.** The closest distinct-wait half-gaps were .002241891 inside the primary range, .000478336 in the extension and .000130604 overall. At cue 0, `+-` at 4 and `++` at 192 can both report .001839254. This rules out a worst-case guarantee for that scalar under the stated error. It gives no error frequency.
+- **Joint background switch HONEST NULL.** The low-minus-high solitary contrast exceeded .00508999 at every crossed wait. All 18 high-background conflicts favored the early turn by more than .001. Low-background conflicts favored the later turn by .000941190, .000782366 and .002863657 at waits 4, 24 and 96. Only 6/18 cleared the threshold. The shift preserves differences at the fork and can also alter subsequent retention.
+- **Controls.** Matched forks, resets, adaptation, static baselines, mirrored dynamics, free-capital checks, transposition, mean and symmetric reads passed. Maximum direct circulation error was \(6.18\times10^{-16}\). Adding solitary responses gave the same fixed-reader choices in 72/72 natural cases. Timing-informed templates scored 72/72 clean and 48/72 robust. The cue sites are symmetry checks on one table.
+- **Amendment.** Only the two 192 second-slot resolutions changed. All 29 other NPZ files matched the stopped run byte for byte. Maximum final strength discrepancy at 192 dropped from \(1.25210\times10^{-6}\) to \(8.15897\times10^{-8}\). Across the amended run, maximum strength and normalized response discrepancies were \(6.11719\times10^{-7}\) and \(4.10954\times10^{-7}\), below the unchanged \(10^{-6}\) gate.
+- Checked 63 locked file hashes, both calibration inputs, the bundle and both receipt manifests. Lock `652241ba459890d4a00bf8b34c992d55e503dc53`, raw `c50460a753ef7c82430644f5b502ccf4965416ca`, report SHA-256 `d05923f38bbfc9bfda70e745c63d9d1e90599ecc9ce293f7c7c55cb1879df77b`.
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-turn-code-protocol-md"><summary>experiments/geometry_of_number/turn_code/PROTOCOL.md</summary><pre># Two turns with the clock hidden
+
+Can we recover an ordered pair of turns from one reply at a known location, without being told how long the lattice waited? The earlier study used a different calibration at each delay. Here we freeze the reader in advance. We also change the background strength of the connections just before the later turn, leaving the earlier directional differences intact. This asks whether the order of events alone dictates which turn dominates a conflict.
+
+## Technical Details &amp; Receipts
+
+**HYPOTHESIS · R-U7.** The [post hoc reading](../directional/README.md) becomes a prospective test on unused cue sites at unseen delays. We supply one fixed ordered multiplication table, a known target, the orientation frame and the knowledge that exactly two three-pulse events occurred at the same location. The reader receives one normalized scalar. It never receives a wait, an index, cue identity, background condition, truth label or assessment-only measurement from another history. No fitting, label selection, sampling inference or repeated random draws.
+
+### Calibration, splits and hidden schedules
+
+**HYPOTHESIS.** Take A and B solely from the positive early-only and late-only turns of R-U6 at zero additional wait. Use the final circulation around canonical (1,2,3), solitary jobs 36 and 48 of `live_0.npz`. Verify both input archives against the [pinned manifest](../../../results/geometry_of_number/directional/run/receipts.sha256) at raw revision b7889717c132baf418c67741d5d3a79f35364935. A ≈ .00597404 and B ≈ .00430284. Before any new measurement fix the four candidate replies to A+B, A−B, −A+B and −A−B for ++, +−, −+ and −−. Choose the nearest, counting every tie or abstention as a miss.
+
+**HYPOTHESIS.** Keep the same order-16 XOR table, permutation seed 96616. Test only (9,10,3), (11,13,6), (14,15,1) in the canonical labeling. All six cue sites were outside every R-U6 triangle. Partner sites have appeared before. These are symmetry checks, not independent worlds. Test all four sign pairs and both signs of each solitary slot plus quiet. Prior waits w=0,32 are excluded. No development trajectory uses this design. Unit tests simulate order 4 only for this assay and check agreement with the previous solver.
+
+- Primary interpolation inside the previously inspected wait range uses w=4,12,24. A separate extension uses w=48,96,192. The dimensionless extra wait is w/16 after the first slot&#x27;s reset. Test all natural schedules. No ex post choice of the successful range.
+- For w=4,24,96, fork the same earlier histories immediately before the next turn. Alongside natural K, shift **every** ordered strength by the same additive constant per history to set its mean to .8 or 1.6. The shift preserves all differences at this instant. Record external capital change. Resume living evolution immediately without a clamp. This manipulates the strength of the whole background, including its impact on retention during the later event. It does not isolate one term of the equations.
+
+### Physical experiment
+
+**ALGEBRAIC IDENTITY · Continuous balance.** Reuse the [quaternion dynamics](../dimensions/PROTOCOL.md) and [write schedule](../directional/PROTOCOL.md). On the closed table q are unit quaternions. C=⟨q_c,q_a q_b⟩ per ordered row. The q velocity is the spherical gradient of F=Σ(K C−U(K)), with U(1)=0, U′=K/(4R), R=I₁(K)/I₀(K). K̇=η(R C−K/4), η=1, born at unit strength and identity. Each autonomous contribution to the capital derivative is a squared projected gradient or ηR(C−U′)². This dimensionless calculation concerns the differential equations. The [Lean snapshot results](../directional_proof/README.md) cover the reset reading under their premises.
+
+**HYPOTHESIS · Measurement.** Within each slot drive +i,+j,±k with tangent kicks of .9 rad, free intervals .125/16, .125/16, 16/16, then reset q only. A silent slot has the same intervals and zero kicks. Between slots q is exactly stationary at identity. Integrate K with C=1 using the same RK4, grouping equal starts and saving all requested waits along one trajectory. Reuse identical prefixes before forking. At the second reset use the instantaneous transverse velocity at the supplied partner under simultaneous +i,+j probes of .2 rad, divided by sin²(.2). The observed site is constant within a query. Save all velocities, pre/post capital, eight checkpoints per slot (start, three kicks with free intervals, reset), strengths and capital after the inter-slot wait. Keep injected work separate from free changes.
+
+**HYPOTHESIS · Checks.** Use float64 normalized RK4, ceil(24 n duration) steps per interval and a twice-refined repeat of every live branch. Require finite arrays, positive K, adapting live weights, fixed controls constant, q norm squared within 10⁻¹² of one, exact resets and checkpoint free capital losses ≤10⁻⁹. Mirrored slot work and transposed K, direct circulation identity, silent rivals, and reversal must agree within 10⁻⁹. Require maximum final K and normalized target change under refinement below 10⁻⁶. Fail interpretation on check errors. Use exact saved forks. Record timing, branch work and raw data. No backpropagation or trained components.
+
+### Decisions and falsifiers
+
+**ALGEBRAIC IDENTITY.** With A&gt;B&gt;0 the adjacent template midpoints are −A, 0, A. The signed location relative to those three boundaries decides the pair. A clean correct guess remains correct under every additive read error bounded by e exactly when its distance to the nearest boundary exceeds e. In code use an additional 10⁻¹² tie guard. The error is on one normalized scalar after dynamics. No errors on calibration, clocks or writes. If two responses at the same cue with different true pairs lie at distance ≤2e, both can report their midpoint, defeating any deterministic reader using just that scalar. Report closest within-wait and across-wait witnesses separately. An overlap is a worst-case obstruction, not a failure rate.
+
+**HYPOTHESIS · Primary.** Fix e=.001 from the prior assay. Require all 36 natural interpolation cases robust to that error, with matching clean and robust decisions under refinement. Failure withholds the transfer claim. Apply the same criterion separately to the 36 extended cases and all 72 combined. Report clean accuracy, errors, abstentions, margins and witnesses even on failure. The test concerns two signs in the correct order on one table. It cannot establish general memory capacity.
+
+**HYPOTHESIS · Separate intervention.** At each crossed wait require the positive late-only half-contrast (positive minus negative divided by two) to exceed its high-background counterpart by more than .001 in the low arm, including refinement. In every opposed pair require a reply aligned by more than .001 with the later turn at low strength and the earlier turn at high strength, with the same signed threshold outcomes under refinement. Any miss gives an honest null for this joint switch prediction. Keep the separate contrast and every wait visible.
+
+**HYPOTHESIS · Controls.** Frozen unit and double writers are static baselines. Run each once across all pairs and cues since at reset their idle state is constant for any delay. They, the mean-only read and reverse-pair average must give zero within the tie guard. Transposition must negate the live signal. An explicit ordered register storing both supplied signs is an ideal information ceiling. Copying the sign into both slots ignores size. Compare the fixed reader&#x27;s choices on actual versus separately written responses added above silence. Use those same solitary sums as four matched templates only for a separate timing-informed comparison. They use extra histories and can even reorder the centers. A synthetic sum with equal gain A cancels opposite signs exactly. Keep scores, including ties, in full. No inference of superiority over simple addition or explicit storage.
+
+Use the locked [runner](run.py), [tests](test_study.py), pre-run review, fresh archive replay and independent raw check. Every missed case remains in the report.
+
+### Numerical amendment before the second run
+
+**PRELIMINARY / EXPLORATORY · First run stopped.** Lock `95ebe0a517db201644ff1827cbb11a068735c5c0` produced all arrays but failed the final K refinement threshold at w=192. See the [preserved stop](../../../results/geometry_of_number/turn_code/aborted/STOP.md). We inspected the per-case K and velocity discrepancies only before amendment. No scored report was available.
+
+**HYPOTHESIS · Restart.** Double the second-slot RK4 step count for both live resolutions for w=192 only (48 and 96 steps per site per unit of time), where the incoming background has had the longest to change. Keep the prefix, all shorter waits, all thresholds and every template, sign, condition and scoring rule unchanged. Rerun the entire study and optimized replay from the amended source. Check all unaffected NPZ files against the stopped run. Stop interpretation again on any failed refinement.
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-turn-code-readme-md"><summary>experiments/geometry_of_number/turn_code/README.md</summary><pre># Two turns with the clock hidden
+
+## Story Emerging from the Data
+
+Could the size of a single reply reveal which way we turned the same clocks on each visit, even if we hid the time between visits? **Yes for the shorter waits we tested.** We used an old calibration and new places to write. When we waited longer, the second turn left a fainter mark. Eventually, turning the same way after a long wait could sound just like changing direction after a short wait.
+
+Why would the newer event leave the weaker mark? The connections kept changing while every clock looked quiet. Just before the return visit, we shifted their overall strength while preserving the differences between them. With weaker connections the later turn won every clean conflict. With stronger connections the earlier turn won every clean conflict. Some victories were so narrow that the allowed reading error could reverse them.
+
+The next question is whether an extra measurement can tell these histories apart. A finer estimate of elapsed time can help at the first difficult delay. At the longest delays even knowing the time leaves room for confusion.
+
+## Technical Details &amp; Receipts
+
+**PRELIMINARY / EXPLORATORY · R-U7.** [Protocol and amendment](PROTOCOL.md) · [Pre-run reviews](REVIEW.md) · [Independent reconstruction](POST_RUN_REVIEW.md) · [Explore the replies](../../../results/geometry_of_number/turn_code/comparison.html) · [Full report](../../../results/geometry_of_number/turn_code/run/report.json) · [Replay](REPLAY.md).
+
+### What the reader knew
+
+**PRELIMINARY / EXPLORATORY.** We drove the same ordered triangle twice, with signs ++, +−, −+ or −−. After each write the clocks returned to identity by external reset. The directed strengths K kept evolving under CLR. A pair of probes at a supplied location gave a single signed transverse velocity at its known partner, divided by sin²(.2). The reader knew the frame and that both writes occurred. It saw only this scalar, without a time stamp. Three triangles supplied six unused cue sites, with previously encountered partner sites. These are symmetry checks on one order-16 XOR table. They support no population estimates.
+
+**PRELIMINARY / EXPLORATORY.** We took the early-only and late-only positive amplitudes A = .00597404 and B = .00430284 from [R-U6](../directional/README.md) at zero gap. The nearest of ±A ± B gives the ordered signs. Robust means correct for every additive reading error up to .001 in either direction, with a further 10⁻¹² numerical guard. This is a worst-case test on the normalized reading only. The control with timing information uses extra solitary measurements at each schedule.
+
+| Extra wait (w/16) | Fixed clean /12 | Fixed robust /12 | Timing-informed robust /12 |
+|---:|---:|---:|---:|
+| .25 | 12 | 12 | 12 |
+| .75 | 12 | 12 | 12 |
+| 1.5 | 12 | 12 | 12 |
+| 3 | 12 | 6 | 12 |
+| 6 | 6 | 6 | 0 |
+| 12 | 6 | 0 | 0 |
+
+**PRELIMINARY / EXPLORATORY · Interpolation PASS, extension and pooled gates HONEST NULL.** We required perfect robust recovery for each range. The shorter waits gave 36/36, the longer waits 12/36. Overall the fixed reader scored 60/72 clean and 48/72 robust, without ties. The timing-informed control scored 72/72 clean and 48/72 robust. At wait 6 the fixed rule always prefers opposing signs, protecting those cases at the expense of the others. Neither rule can protect all four labels there.
+
+**PROVEN (Lean 4) · Conditional limit.** The [reader theorems](../turn_code_proof/README.md) give the exact open decision intervals and a constraint on every deterministic scalar reader. When error intervals for two different labels overlap and side information is identical, both can report the very same value. No rule can guarantee both labels from that observation.
+
+**PRELIMINARY / EXPLORATORY · Witness.** At the same cue, +− after .25 gave .001969858 and ++ after 12 gave .001708650. Both can report .001839254 with absolute error about .000130604. Even within wait 6 or within wait 12, the smallest half-gaps (.000828767 and .000382360) fall below .001. This limits the instrument. It establishes neither erasure from the full state nor an error frequency.
+
+### Changing the background
+
+**PRELIMINARY / EXPLORATORY · Joint switch HONEST NULL.** At waits .25, 1.5 and 6 we forked each history and shifted all K values equally to mean .8 or 1.6 before the second write. We accounted for that external work and immediately resumed live evolution. The shift preserved directional differences at the fork. It could alter both subsequent retention and the new write. The late-only contrast grew by at least .00508999 in the weaker arm. On opposite writes, the reply followed the later turn in 18/18 clean weaker cases and the earlier one in 18/18 clean stronger cases. The stronger arm cleared the .001 requirement throughout. The weaker arm cleared it in only 6/18, with absolute replies .000941190, .000782366 and .002863657 by wait.
+
+**PRELIMINARY / EXPLORATORY · Controls.** Adding the age-matched solitary responses gave the same fixed decisions on 72/72 natural histories. This leaves simple addition sufficient for those decisions. Copying just the sign scored 36/72. An ideal register given both signs scored 72/72. Frozen unit and double writers, mean-only and symmetrized reads gave zero within tolerance. Transposition reversed the signal. Equal synthetic gains cancel opposite turns exactly. The study establishes no advantage over explicit storage.
+
+### Reproducibility
+
+**PRELIMINARY / EXPLORATORY.** The [first run](../../../results/geometry_of_number/turn_code/aborted/STOP.md) stopped before scoring when the strength discrepancy at wait 12 exceeded 10⁻⁶. We doubled integration steps for that second slot at both resolutions and repeated the full experiment with unchanged criteria. All 29 unaffected NPZ files matched. Maximum final strength and normalized reply discrepancies across the rerun were 6.12 × 10⁻⁷ and 4.11 × 10⁻⁷. All 34 deterministic files matched the optimized replay byte for byte. The independent audit reconstructed every paired decision directly from the arrays.
+
+- Stopped source `95ebe0a517db201644ff1827cbb11a068735c5c0` · archive commit `95574a53090a51f542244e25d19f092333cd2c4d`
+- Amended lock `652241ba459890d4a00bf8b34c992d55e503dc53` · [Source bundle](../../../results/geometry_of_number/turn_code/run/lock.json) SHA-256 `b10d875dd252dc437ff18ed5463a9c32da9ca93bc57f633442c5ed882013981b`
+- Raw commit `c50460a753ef7c82430644f5b502ccf4965416ca` · [Raw manifest](../../../results/geometry_of_number/turn_code/run/receipts.sha256) SHA-256 `f829c5d29a577d750171d6ad925cfd2a00f4c4de536dfc78d0afe68603a51316`
+- [Results checksums](../../../results/geometry_of_number/turn_code/SHA256SUMS) SHA-256 `8368add07ac620e5885fd4debebe28b272ec35ef307bffcfcb60638e9c8492fe`
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-turn-code-replay-md"><summary>experiments/geometry_of_number/turn_code/REPLAY.md</summary><pre># Replaying the hidden-delay experiment
+
+A single calibration from earlier measurements stays fixed as the waits change. Replay the measurements from a clean copy of the locked code. The separate control that knows each schedule never supplies data to the fixed reader.
+
+## Technical Details &amp; Receipts
+
+**PRELIMINARY / EXPLORATORY · R-U7.** From the Platonic Manifolds root, use CPython 3.11.2, NumPy 2.3.5 and SciPy 1.17.0 on Darwin arm64 for byte parity. Run the two independent copies with at most three CPU workers each, one copy at a time. The two prior inputs are bound into the same archive. Rerun the [Lean companion](../turn_code_proof/README.md) separately.
+
+```sh
+g=experiments/geometry_of_number
+d=$g/turn_code
+prev=results/geometry_of_number/directional
+z=results/geometry_of_number/turn_code
+p=python3
+pin=652241ba459890d4a00bf8b34c992d55e503dc53
+set -euo pipefail
+export PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+repo=&quot;$PWD&quot;
+work=$(mktemp -d)
+echo &quot;Directory $work&quot;
+m=experiments.geometry_of_number.turn_code
+for flag in -B -O; do
+  &quot;$p&quot; -B &quot;$flag&quot; -m unittest &quot;$m.test_study&quot; experiments.geometry_of_number.dimensions.test_study
+done
+for stage in run replay; do
+  mkdir &quot;$work/$stage-src&quot;
+  git archive &quot;$pin&quot; &quot;$d&quot; &quot;$g/dimensions&quot; &quot;$g/living&quot; &quot;$g/universes&quot; &quot;$g/directional&quot; &quot;$prev/run/design.npz&quot; &quot;$prev/run/live_0.npz&quot; | tar -x -C &quot;$work/$stage-src&quot;
+  (
+  cd &quot;$work/$stage-src&quot;
+  if test &quot;$stage&quot; = replay; then
+    &quot;$p&quot; -B -O -m &quot;$m.run&quot; &quot;$work/$stage&quot; --repo &quot;$repo&quot; --pin &quot;$pin&quot; &gt; &quot;$work/$stage-time.json&quot;
+  else
+    &quot;$p&quot; -B -m &quot;$m.run&quot; &quot;$work/$stage&quot; --repo &quot;$repo&quot; --pin &quot;$pin&quot; &gt; &quot;$work/$stage-time.json&quot;
+  fi
+  &quot;$p&quot; -B -O -m &quot;$m.run&quot; &quot;$work/$stage&quot; --check
+  cd &quot;$work/$stage&quot;
+  shasum -a 256 -c receipts.sha256
+  )
+  echo &quot;$stage completed&quot;
+  &quot;$p&quot; -B -c &#x27;import json,sys; print(json.load(open(sys.argv[1]))[&quot;seconds&quot;])&#x27; &quot;$work/$stage-time.json&quot;
+done
+diff -qr &quot;$work/run&quot; &quot;$work/replay&quot;
+echo &#x27;Byte replay passed&#x27;
+diff -qr &quot;$work/run&quot; &quot;$repo/$z/run&quot;
+(cd &quot;$repo/$z&quot; &amp;&amp; shasum -a 256 -c SHA256SUMS)
+&quot;$p&quot; -B &quot;$d/figure.py&quot;
+```
+
+**PRELIMINARY / EXPLORATORY · Numerical stop.** The initial run (`95ebe0a517db201644ff1827cbb11a068735c5c0`) stopped on the longest-wait K check. See [STOP.md](../../../results/geometry_of_number/turn_code/aborted/STOP.md). Its source lock and all raw arrays remain under `aborted/`. Only the two longest second-slot archives should change on the amended run. Run from the same shell after the checks above.
+
+```sh
+(cd &quot;$z/aborted&quot; &amp;&amp; shasum -a 256 -c SHA256SUMS)
+for receipt in &quot;$z&quot;/aborted/*.npz; do
+  case &quot;$receipt&quot; in
+    */fine_natural_192.npz|*/live_natural_192.npz) continue ;;
+  esac
+  cmp &quot;$receipt&quot; &quot;$z/run/$(basename &quot;$receipt&quot;)&quot;
+done
+```
+
+**PRELIMINARY / EXPLORATORY · Data dictionary.** Load the NPZ files with `allow_pickle=False`. The design stores the shared table, three indexed triangles in their anonymous coordinates, two calibration magnitudes, waits and the sign patterns. In each prefix there are three first-slot histories per cue in order +, −, quiet. The saved waits start at that slot&#x27;s reset and use numerators in units of 1/16. In each second-slot archive the same cues have nine histories each, ++, +−, −+, −−, +0, −0, 0+, 0− and 00. Here 0 denotes silence. Each slot stores q, K and F at eight checkpoints from start through the three pulse and wait pairs to reset. K has one entry per ordered pair in row-major order. Readout `v` contains the perpendicular velocity at all sites. Take the target column for the cue and divide by sin²(.2).
+
+**PRELIMINARY / EXPLORATORY · Interpretation.** In the summary, indices 0–3 identify ++, +−, −+, −−. A guess of −1 is an abstention. The radius belongs to the selected label. Only correct labels get robustness credit. The `local` control fits templates to separate solitary events under the same timing and strength. The `summed` control tests the fixed reader on their sum. Each `cross_wait` witness contains the nearest measured pair of different labels, at one shared cue but different waits. These diagnostics access the assessment labels only after predictions.
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-turn-code-review-md"><summary>experiments/geometry_of_number/turn_code/REVIEW.md</summary><pre># Independent checks before locking the reader
+
+The reviews separated a mistaken reading from an ambiguous one. One reviewer inspected the experiment and another checked its mathematical interpretation. Both cleared the design for measurement.
+
+## Technical Details &amp; Receipts
+
+**HYPOTHESIS · R-U7.** Verbatim scientific review before lock.
+
+&gt; The study asks whether a single reply reveals both turns in order when the delay is hidden. The design passes pre-run review. The reader uses a fixed calibration, and the strength comparison starts from the same earlier history while preserving directional differences. Proceed to the locked run and report the timing and strength results separately.
+&gt;
+&gt; ## Technical Details &amp; Receipts
+&gt;
+&gt; **R-U7 · R1 PASS · HYPOTHESIS.** No reachable P0/P1 defects. No R2 needed. No assessment trajectory was run.
+&gt;
+&gt; - Both R-U6 input digests matched the manifest at `b7889717c132baf418c67741d5d3a79f35364935`. Confirmed solitary jobs 36 and 48, disjoint cue sites and excluded waits. The cues are symmetry checks on one table.
+&gt; - Verified the inherited quaternion gradient, identity-wait reduction, matched forks, static controls, signal isolation, contrast signs, strict robustness margins and separate within/across-wait witnesses. The strength intervention also affects retention during the second event, as disclosed.
+&gt; - All 4 development tests passed in ordinary and optimized Python. An independent 1,001-point synthetic check matched the decision boundaries and margins.
+&gt; - The runner checks scoped archive bytes against the pinned commit. Use `python -B` or `PYTHONDONTWRITEBYTECODE=1` so imports leave the archive clean. Reviewed protocol SHA-256 `f18076b157aacabcfa6f1ce96e305ad5501e763289670e0962e4dd8dbf0a5872`.
+
+### Mathematical scope
+
+**HYPOTHESIS · R-U7.** Verbatim independent source review of the local companion.
+
+&gt; The question was whether a single reading can identify both turns in order when the delay is hidden. The proof and scoring rule agree under the stated conditions. A changed delay can push a reading across an old decision boundary even when the histories remain distinguishable. The next step is to score the held-out readings and check separately whether different histories could produce the same noisy observation.
+&gt;
+&gt; ## Technical Details &amp; Receipts
+&gt;
+&gt; **PASS for mathematical scope.** No blocking findings in this read-only source review. I did not run Lean, tests or experiments.
+&gt;
+&gt; - `TurnCode.lean` gives the correct strict transfer criterion for \(A&gt;B&gt;0\), \(e\ge0\) and fresh responses \(as+bt\). All four labels survive every allowed error iff \(e&lt;\min(a-b,b-|a-A|)\). Exact mirror symmetry suffices for this representation. The coefficients need not equal the solitary responses.
+&gt; - `score.py` checks the actual readings directly. Its winning-template radius agrees with the theorem’s margin on correct decisions. Clean decisions abstain at ties or within \(10^{-12}\) of a boundary. Robust credit requires the correct label and radius \(&gt;0.001+10^{-12}\). On a wrong decision the reported radius belongs to the winning label.
+&gt; - The midpoint obstruction correctly uses the physical error budget alone, with separation \(\le 2e\) and identical side information. A fixed-reader miss alone cannot establish impossibility. The proof leaves numerical conformance, writing dynamics and empirical transfer open.
+
+### Second round after the numerical stop
+
+**PRELIMINARY / EXPLORATORY.** Verbatim review of the amendment.
+
+&gt; The amendment passes this review. Only the longest wait produced a disagreement large enough to stop the first attempt, and it was in connection strength. The change gives the later turn smaller time steps while keeping the same elapsed time, earlier dynamics and scoring rules. Rerun the full study and independent replay from the new lock before interpreting any outcome.
+&gt;
+&gt; ## Technical Details &amp; Receipts
+&gt;
+&gt; **PRELIMINARY / EXPLORATORY · R2. No scientific blockers.** I verified all 33 entries in `results/geometry_of_number/turn_code/aborted/SHA256SUMS` and independently recomputed only the final K and normalized target velocity discrepancies for all 12 paired conditions. At `w=192`, maximum ΔK was `1.2520965251283656e-6` and maximum normalized Δv was `4.87483786948e-7`. Only ΔK exceeded the unchanged `1e-6` limit. No outcome rescore or assessment run was performed.
+&gt;
+&gt; Against `95ebe0a517db201644ff1827cbb11a068735c5c0`, the runner passes the wait into `finish`, which doubles the second-slot RK4 steps for every `w=192` live and fine history. All prefixes, shorter waits, controls, cases, calibration and decisions remain unchanged. `score.py` matches the original SHA-256 `56378e5fe5a3e09ffe446d2a136a252fbb0b578ccaa68382571a41b06f46249b`. The amendment calls for a complete rerun, optimized replay and comparison of the 29 unaffected NPZ files. Update the draft `REPLAY.md` pin to the amended commit before publishing.
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-turn-code-proof-readme-md"><summary>experiments/geometry_of_number/turn_code_proof/README.md</summary><pre># How can one reply carry two turns?
+
+Suppose the earlier turn leaves a stronger mark. Its direction sets the sign of the reply. The size of the reply tells us whether the next turn helped or opposed it. If the two contributions have equal strength, opposite turns cancel in either order in a simple sum.
+
+Changing the timing can introduce a different problem. The records might still be distinguishable while the reader keeps using yesterday’s thresholds. We can test this possibility separately from a real ambiguity. When different histories can produce the very same noisy reading, any rule given just that reading must fail on at least one of them.
+
+## Technical Details &amp; Receipts
+
+**PROVEN (Lean 4) · Conditional readout.** [TurnCode.lean](TurnCode.lean) imports the [directional response result](../directional_proof/README.md). Assume a known site, an oriented probe frame and exactly two ordered turns. Each turn has sign +1 or −1. The reader sees a single real amplitude. It compares the observation with four fixed template values A s + B t for signs s,t, using A &gt; B &gt; 0 from development. Neither sign is known to the reader. Ties fail.
+
+**PROVEN (Lean 4) · Sharp decision regions.** `closer_high` and `closer_low` compare distances by the midpoint. Theorem `nearest_iff` gives the resulting regions for all four templates. For a clean measurement y, `robust_iff` requires each relevant boundary to be strictly farther away than the error bound e ≥ 0. The disturbance may take any value in [−e,e].
+
+| True signs by time | Required for all errors | Strict upper limit on e |
+|---|---|---|
+| + + | y − e &gt; A | y − A |
+| + − | 0 &lt; y − e and y + e &lt; A | min(y, A − y) |
+| − + | −A &lt; y − e and y + e &lt; 0 | min(y + A, −y) |
+| − − | y + e &lt; −A | −A − y |
+
+For a correct choice, the nearest midpoint with any other template is one of the adjacent midpoints. Only A sets the nonzero boundaries. The magnitude of B matters for the ordering assumption and for separation of the templates themselves.
+
+**PROVEN (Lean 4) · Transfer.** If a fresh schedule gives clean responses a s + b t, `transfer_iff` gives this necessary and sufficient condition for the fixed reader to recover all four histories under every admissible error.
+
+    e &lt; min(a − b, b − |a − A|)
+
+The first term tests separation of the two opposing histories at zero. The second term allows the earlier amplitude to drift away from its calibration, up to the protection provided by the later amplitude. Exact calibration a = A, b = B reduces this to e &lt; min(A − B, B) by `matched_iff`.
+
+**PROVEN (Lean 4) · Mirror symmetry.** Theorem `mirror_transfer` uses [mirror_expansion](../directional_proof/Directional.lean) when simultaneous reversal negates the clean reading exactly. In this case the half-sum and half-difference of the ++ and +− readings give a and b. Those values diagnose a particular schedule. They need not equal the separately measured solitary amplitudes. A linear expression on these four cases alone cannot establish independence of the writes.
+
+**PROVEN (Lean 4) · Limits for every scalar reader.** `midpoint_obstruction` allows distinct labels from the same or different schedules. If their readings differ by at most 2e, the midpoint is compatible with either label. No deterministic rule of that scalar alone can guarantee both labels. This argument requires identical side information for both cases. Theorem `equal_collision` shows that in an exactly equal-weight sum the +− and −+ labels are indistinguishable even at zero error. Equal solitary amplitudes do not force exact cancellation in an interacting lattice.
+
+**Scope.** The proofs concern real arithmetic. They leave the writing dynamics, exact mirror symmetry of measured outputs, numerical conformance, and fresh-schedule performance to independent checks. The [experimental scorer](../turn_code/score.py) adds a 10⁻¹² numerical guard to its comparison with the error budget. Use the enlarged budget in the margin criterion for that conservative test. The midpoint obstruction uses the actual observation error budget.
+
+### Replay
+
+Use the pinned prebuilt Foundation checkout at `e8c700f5854039655f18c672d0daee133d08f711` as `FOUNDATION` and run from Platonic Manifolds.
+
+```sh
+python3 -B experiments/geometry_of_number/turn_code_proof/check.py --foundation &quot;$FOUNDATION&quot;
+```
+
+The [checker](check.py) verifies the Foundation and Mathlib pins, compiles both local proof dependencies in a temporary directory and checks the complete [receipt](receipt.json). The permitted axioms are `propext`, `Classical.choice` and `Quot.sound`.
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-turn-code-proof-turncode-lean"><summary>experiments/geometry_of_number/turn_code_proof/TurnCode.lean</summary><pre>import Directional
+
+/-!
+# Reading two turns from one scalar
+
+The site is supplied. Development writes set the four template amplitudes.
+A tie is a miss. Fresh amplitudes can differ from the templates, and
+the observation error can be any real number in a closed interval.
+-/
+
+namespace Platonic.TurnCode
+open Platonic.Directional
+noncomputable section
+
+variable {A B a b e : ℝ}
+
+/-- The first sign refers to the earlier turn. -/
+def center (A B : ℝ) (s t : Bool) : ℝ := A * sign s + B * sign t
+
+/-- Strictly closer to this template than to any different pair&#x27;s template. -/
+def nearest (A B : ℝ) (s t : Bool) (y : ℝ) : Prop :=
+  ∀ u v, (u ≠ s ∨ v ≠ t) → |y - center A B s t| &lt; |y - center A B u v|
+
+/-- Signed distance to the closest decision boundary for the proposed answer.
+A nonpositive result means a tie or a wrong answer, even before adding error. -/
+def margin (A : ℝ) (s t : Bool) (y : ℝ) : ℝ :=
+  if s then (if t then y - A else min y (A - y))
+  else (if t then min (y + A) (-y) else -A - y)
+
+theorem closer_high {x y z : ℝ} (h : z &lt; y) :
+    |x - y| &lt; |x - z| ↔ y + z &lt; 2 * x := by
+  rw [abs_lt]
+  rcases le_total z x with hz | hz
+  · rw [abs_of_nonneg (sub_nonneg.mpr hz)]
+    constructor
+    · rintro ⟨h₁, _⟩
+      linarith
+    · intro h₁
+      constructor &lt;;&gt; linarith
+  · rw [abs_of_nonpos (sub_nonpos.mpr hz)]
+    constructor
+    · rintro ⟨h₁, _⟩
+      linarith
+    · intro h₁
+      linarith
+
+theorem closer_low {x y z : ℝ} (h : y &lt; z) :
+    |x - y| &lt; |x - z| ↔ 2 * x &lt; y + z := by
+  have h&#x27; := closer_high (x := -x) (neg_lt_neg h)
+  rw [neg_sub_neg, neg_sub_neg, abs_sub_comm y x, abs_sub_comm z x] at h&#x27;
+  rw [h&#x27;]
+  constructor &lt;;&gt; intro h₁ &lt;;&gt; linarith
+
+#print axioms closer_high
+#print axioms closer_low
+
+/-- With the earlier development amplitude larger, only that amplitude
+sets the nonzero decision boundaries. -/
+theorem nearest_iff (hA : B &lt; A) (hB : 0 &lt; B) (s t : Bool) (y : ℝ) :
+    nearest A B s t y ↔ 0 &lt; margin A s t y := by
+  have h₁ : -A + -B &lt; -A + B := by linarith
+  have h₂ : -A + B &lt; A + -B := by linarith
+  have h₃ : A + -B &lt; A + B := by linarith
+  have h₄ := h₁.trans h₂
+  have h₅ := h₂.trans h₃
+  have h₆ := h₁.trans h₅
+  cases s &lt;;&gt; cases t &lt;;&gt;
+    simp [nearest, Bool.forall_bool, center, sign, margin,
+      closer_high h₁, closer_high h₂, closer_high h₃,
+      closer_high h₄, closer_high h₅, closer_high h₆,
+      closer_low h₁, closer_low h₂, closer_low h₃,
+      closer_low h₄, closer_low h₅, closer_low h₆] &lt;;&gt;
+    constructor &lt;;&gt; intro h &lt;;&gt; repeat&#x27; first | constructor | linarith
+
+theorem robust_iff (hA : B &lt; A) (hB : 0 &lt; B) (he : 0 ≤ e)
+    (s t : Bool) (y : ℝ) :
+    (∀ u : ℝ, |u| ≤ e → nearest A B s t (y + u)) ↔ e &lt; margin A s t y := by
+  simp_rw [nearest_iff hA hB]
+  constructor
+  · intro h
+    have lo := h (-e) (by rw [abs_neg, abs_of_nonneg he])
+    have hi := h e (abs_of_nonneg he).le
+    cases s &lt;;&gt; cases t &lt;;&gt; simp [margin] at lo hi ⊢ &lt;;&gt;
+      repeat&#x27; first | constructor | linarith
+  · intro h u hu
+    obtain ⟨lo, hi⟩ := abs_le.mp hu
+    cases s &lt;;&gt; cases t &lt;;&gt; simp [margin] at h ⊢ &lt;;&gt;
+      repeat&#x27; first | constructor | linarith
+
+#print axioms nearest_iff
+#print axioms robust_iff
+
+/-- Distinct labels with overlapping observation intervals have a common
+witness, even if a reader is allowed an arbitrary deterministic rule. -/
+theorem midpoint_obstruction {ι : Type*} {i j : ι} (labels : i ≠ j)
+    {x y : ℝ} (close : |x-y| ≤ 2*e) (read : ℝ → ι) :
+    ¬ ((∀ z, |z-x| ≤ e → read z = i) ∧ (∀ z, |z-y| ≤ e → read z = j)) := by
+  rintro ⟨hx, hy⟩
+  obtain ⟨lo, hi⟩ := abs_le.mp close
+  have l := hx ((x+y)/2) (by rw [abs_le]; constructor &lt;;&gt; linarith)
+  have r := hy ((x+y)/2) (by rw [abs_le]; constructor &lt;;&gt; linarith)
+  exact labels (l.symm.trans r)
+
+/-- Equal-amplitude opposite turns collide even in a noiseless sum. -/
+theorem equal_collision (A : ℝ) (read : ℝ → Bool × Bool) :
+    ¬ (∀ s t, read (center A A s t) = (s,t)) := by
+  intro h
+  have collision : center A A true false = center A A false true := by
+    simp [center, sign]
+  have h₁ := h true false
+  rw [collision, h false true] at h₁
+  contradiction
+
+#print axioms midpoint_obstruction
+#print axioms equal_collision
+
+/-- The fixed development reader must separate the two opposed histories at
+zero and the two aligned histories from their neighbors at ±A. -/
+theorem transfer_iff (hA : B &lt; A) (hB : 0 &lt; B) (he : 0 ≤ e) (a b : ℝ) :
+    (∀ (s t : Bool) (u : ℝ), |u| ≤ e → nearest A B s t (center a b s t + u)) ↔
+      e &lt; min (a - b) (b - |a - A|) := by
+  have overlap : e &lt; b - |a - A| ↔ e &lt; a + b - A ∧ e &lt; A - (a - b) := by
+    rw [lt_sub_comm, abs_lt]
+    constructor &lt;;&gt; intro h &lt;;&gt; constructor &lt;;&gt; linarith
+  simp_rw [robust_iff hA hB he]
+  rw [lt_min_iff, overlap]
+  simp [Bool.forall_bool, center, sign, margin]
+  constructor &lt;;&gt; intro h &lt;;&gt; repeat&#x27; first | constructor | linarith
+
+/-- In the exact calibrated sum the strict radius is the smaller of
+the late amplitude and the gap in amplitudes. -/
+theorem matched_iff (hA : B &lt; A) (hB : 0 &lt; B) (he : 0 ≤ e) :
+    (∀ (s t : Bool) (u : ℝ), |u| ≤ e → nearest A B s t (center A B s t + u)) ↔
+      e &lt; min (A - B) B := by
+  simpa using transfer_iff hA hB he A B
+
+/-- An odd snapshot response always admits an exact two-coefficient
+description. The coefficients need not be separate solitary responses. -/
+theorem mirror_transfer (hA : B &lt; A) (hB : 0 &lt; B) (he : 0 ≤ e)
+    (y : Bool → Bool → ℝ) (odd : ∀ s t, y (!s) (!t) = - y s t) :
+    (∀ (s t : Bool) (u : ℝ), |u| ≤ e → nearest A B s t (y s t + u)) ↔
+      let a := (y true true + y true false)/2
+      let b := (y true true - y true false)/2
+      e &lt; min (a - b) (b - |a - A|) := by
+  let a := (y true true + y true false)/2
+  let b := (y true true - y true false)/2
+  have h : ∀ s t, y s t = center a b s t := mirror_expansion y odd
+  exact (show (∀ (s t : Bool) (u : ℝ), |u| ≤ e → nearest A B s t (y s t + u)) ↔
+      e &lt; min (a - b) (b - |a - A|) from by
+    simp_rw [h]
+    exact transfer_iff hA hB he a b)
+
+#print axioms transfer_iff
+#print axioms matched_iff
+#print axioms mirror_transfer
+
+end
+end Platonic.TurnCode
+</pre></details><details class="record" id="ref-experiments-geometry-of-number-turn-code-proof-receipt-json"><summary>experiments/geometry_of_number/turn_code_proof/receipt.json</summary><pre>{
+  &quot;dependencies&quot;: {
+    &quot;Platonic.TurnCode.closer_high&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.TurnCode.closer_low&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.TurnCode.equal_collision&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.TurnCode.matched_iff&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.TurnCode.midpoint_obstruction&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.TurnCode.mirror_transfer&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.TurnCode.nearest_iff&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.TurnCode.robust_iff&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ],
+    &quot;Platonic.TurnCode.transfer_iff&quot;: [
+      &quot;propext&quot;,
+      &quot;Classical.choice&quot;,
+      &quot;Quot.sound&quot;
+    ]
+  },
+  &quot;local_sha256&quot;: {
+    &quot;directional_proof/Directional.lean&quot;: &quot;39a09f30097646f8a1e0f9c63ef1a14d2800a3c72f9cba9184934f5ca9ceba3c&quot;,
+    &quot;orientation_proof/Orientation.lean&quot;: &quot;a1d5c3e530d8aa4ea2c5eb723562bbb65dc877d1628a5e9d8f7a99f55e5257be&quot;
+  },
+  &quot;mathlib&quot;: &quot;d568c8c09630de097a046763c17b9ea99f95f950&quot;,
+  &quot;proof&quot;: &quot;TurnCode.lean&quot;,
+  &quot;required_foundation&quot;: &quot;e8c700f5854039655f18c672d0daee133d08f711&quot;,
+  &quot;scope&quot;: &quot;Sharp transfer and indistinguishability for a known-site two-turn amplitude reader&quot;,
+  &quot;sha256&quot;: &quot;b20250e10b69dedbc63c0c3b0f1306a8b6aeb6c214b8d3acd99f80941956e64b&quot;,
+  &quot;tier&quot;: &quot;PROVEN (Lean 4)&quot;,
+  &quot;toolchain&quot;: &quot;leanprover/lean4:v4.31.0-rc1&quot;,
+  &quot;upstream_sha256&quot;: {
+    &quot;Foundation/Rung0_Substrate/GeometryOfNumber/ProductFlow.lean&quot;: &quot;a1f21b813cd03fdfe8a82ef3613b5e74551c9bbc75d1f31fb361897a0d388711&quot;,
+    &quot;lake-manifest.json&quot;: &quot;3ea3c4e7ec2d24e7fa5858eba32f6556e8d4657bb16d5e93c033a802fcff985e&quot;,
+    &quot;lean-toolchain&quot;: &quot;33cbab0d3ba76bdf58d9f3638748f12cb9e3befb1336b223ddbd3567589a09e8&quot;
+  }
+}
 </pre></details><details class="record" id="ref-experiments-geometry-of-number-universes-post-run-review-md"><summary>experiments/geometry_of_number/universes/POST_RUN_REVIEW.md</summary><pre># Independent rescoring
 
 The experiment asked whether a paired touch reveals the built-in rule and whether changing connections remember an earlier touch. Both tests passed, with a caveat. Fixed connections worked equally well for simultaneous touches, while delayed retrieval depended on the pattern of changed strengths. One rule missed half its edited entries in a single direction. Next, test why reversing the touches changes those answers.
@@ -7692,6 +8482,44 @@ d222285c0b8404bc83f59902d70cefcbee38a251965fb1b9272b28e0a50922d4  replay_time.js
 351cae23ccaeefcf7fe12bd1b386db906dcf8129191ebc47b45649c9728f9424  run/weak_3.npz
 3bc8e71b18fb3cf437793f07afd618a5053f72af2bb9b274a5bcb82a0edb0fd0  run/weak_5.npz
 d567dde43d58328da9d478375621d037cf8fb12a9fff2a453239817b2301bdf1  run/weak_6.npz
+</pre></details><details class="record" id="ref-results-geometry-of-number-turn-code-sha256sums"><summary>results/geometry_of_number/turn_code/SHA256SUMS</summary><pre>1a9bb985a2e4fec6e81f6a842471c3305af2dd614c7a73061d0508928f5956ae  run/design.npz
+b5f22239d4747042b9c174da799c1f374c4608bc6669313c61c7010899601fd8  run/double_natural_4.npz
+6b61676b415aa569371d5c0a2248b0bc357cf74a9d600f92e40a92ec014048a0  run/fine_high_24.npz
+dcd930609a400e9db346a5aaa37683de0e52f42c0eccb01efa769f168e50bf0d  run/fine_high_4.npz
+fd972e6b253fc8e43e96679d413babece5c83338b4bec82bcd97636cf2f7251c  run/fine_high_96.npz
+67cb54c38535f23c290048fe9a5021b146f25bca43db99e79df8eed51535df72  run/fine_low_24.npz
+6347cb220c2bc3cb0241bfae4f1386bcbcb41cb5984f27b5dc0884ebaa0b5d6f  run/fine_low_4.npz
+babaacf9b2d3ef8977471c2027468dcf7a476728f6d1aeb197bd6a99be879449  run/fine_low_96.npz
+8c3b4aaf68e4722f6a56730ada6076990dc37b2caec677070f830febc9004117  run/fine_natural_12.npz
+22f022a78b4304f30b6a1b44c2f49cb3201f2b3dda5050092a025a9011c9b92f  run/fine_natural_192.npz
+7433d2b76f07f092bcbfcc80bb197cf5b57c5c3d35ab7300724a433c8d054894  run/fine_natural_24.npz
+957b3335f672316b480a7a89039e8df10869d12ee8a58188b9d282d3bdbf1235  run/fine_natural_4.npz
+c98492abfbac79c6aa86ab8879cb3041069a686558eef91b6e97a46ec1c2806e  run/fine_natural_48.npz
+e7bc966ad8d566e83c83da0cc188a13e4116e0c17b2c70c93d8e09a38615954d  run/fine_natural_96.npz
+18ebca4b34b6864f46d98564f8924555280a2ff766fcc97ff9f38701c8f949ac  run/frozen_natural_4.npz
+f8c602ef3ecb5aa7f47a3e5eae8a5d047b05fdc4fa3a46dc5c138e349d364af6  run/live_high_24.npz
+b3b491bf9ae030ce3fc3f92f78858c09c4c36190ba336a0f48d7a02d4a8a09b5  run/live_high_4.npz
+e888501ebb40ee298737954d556e3e28e4784fb52c3f5551d5c08ec327f4dc3f  run/live_high_96.npz
+743b660c609c6f3488334a913277dc9e553a17006ce66ff0baee2f8d5cdf1411  run/live_low_24.npz
+e64e5d3a453cdf829b57c1c7c9c9f6bbdcccb1eb88d8f90a0cac31d37067f05c  run/live_low_4.npz
+31fc242d079534d0ece86613ca717cae3a33d876cfc4dbe409f8597f40777260  run/live_low_96.npz
+ad54a8fbb71e34f2344a1770af490f98556d35a541b3ee9ad9d2155512706ab1  run/live_natural_12.npz
+ae5bd0bb304e31fff5fbbe63f5b4c529ec4f376a13b084849e8b1639546206a0  run/live_natural_192.npz
+e8bcdc90d8ef136c7aca36b85a6d9f3bb98aae345d21dfd95685b46e39e954c6  run/live_natural_24.npz
+a0d812c943a82edb54753925608845778016d6bf3c1203edd0636d808127525c  run/live_natural_4.npz
+883a2b60bffaf02f76bb4713ee833fd90c31d9f4a106c24428484ce9ab5c3338  run/live_natural_48.npz
+50a973c278b9871a469ce9b4c748454ba2c7d0f17b8b135cc21b0202f48960f1  run/live_natural_96.npz
+8edebbb67528f4e9e80e688de7c020b4d0c699471fa6515a1f728ffd27d9d992  run/lock.json
+c71e21f0b53defd0e282c0ea0574086cfdb85c065619b544339029e0280d0b2c  run/prefix_double.npz
+6eb47ebd4f50bc75206f581347e03052365f5346102d503d137528207ca85e53  run/prefix_fine.npz
+b3d35a6f0e906029fbe650ed90538c41744089a4a9f9fd1a8cc2306e1a19b82b  run/prefix_frozen.npz
+ba5bb62b74cdfba60ea4810fa05463cf5f4af30724c4f001dbb8acf0e5988d05  run/prefix_live.npz
+f829c5d29a577d750171d6ad925cfd2a00f4c4de536dfc78d0afe68603a51316  run/receipts.sha256
+d05923f38bbfc9bfda70e745c63d9d1e90599ecc9ce293f7c7c55cb1879df77b  run/report.json
+ba72d536ef6e516d201314b2f099a4ce4d77df63b2289e7acf6c6612b2081a32  aborted/SHA256SUMS
+acfa5801760d7f754847bd40de54437ade68838d7fa791aa7d65fb5b01aa3ddd  replay-time.json
+a4ea160bf229e89f3e2f9ff69ebb412c438dd8fc5f048b90955115064ea8229a  run-time.json
+5f4c0be057617ed437e6a173d76d44fd10bebb9ebe6bca179a342779681ddbc2  comparison.html
 </pre></details><details class="record" id="ref-results-geometry-of-number-universes-sha256sums"><summary>results/geometry_of_number/universes/SHA256SUMS</summary><pre>f26739b35feeea42f506fc98f0a39ce171e7e9e5dc77544c770407880753129e  original_joint.json
 82c7a3cd2f0166bbd480d851b16b8184cb7de5c64dd27eadf59f7fc464ee47e7  original_memory.json
 7df351defec959dd22cc61163bde6d86b2ead340455261ee1cd9bda34f9d83ac  replay_joint.json

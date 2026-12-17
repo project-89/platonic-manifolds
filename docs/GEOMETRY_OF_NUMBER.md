@@ -96,6 +96,12 @@ Unique factorization accounts for each positive integer once. This is a known co
 
 **HYPOTHESIS · Deferred spectral test** · Derive an operator from independently specified relations, boundary conditions and dynamics. State its domain, inner product, limiting procedure, multiplicities and scale before comparing with any target spectrum. Withhold entire spectral windows. Compare against matched spacing and density controls, and require a derivation of the link to arithmetic in addition to any numerical resemblance. Fitting prime weights, drawing a spiral of integers or matching a finite histogram cannot establish such an identification. This program makes no claim about a physical realization of the zeta zeros or a proof of the Riemann hypothesis.
 
+### What extra observation would settle it?
+
+**PRELIMINARY / EXPLORATORY** · In [R-U7](../experiments/geometry_of_number/turn_code/README.md) a single reply recovered both turns for short hidden waits. At longer waits different histories could give the same noisy reading. In [R-P3](geometry_of_number/PROGRAM.md) checking visible products rescued many counts on ordinary tables and introduced mistakes on sparse ones. Frozen controls tied the primary arithmetic result.
+
+**PROVEN (Lean 4)** · The [scalar limit](../experiments/geometry_of_number/turn_code_proof/README.md) needs overlapping error intervals. The [arithmetic limit](../experiments/geometry_of_number/packed_proof/README.md) can apply even at perfect precision. A square hidden from the observer distinguishes two inventories with the same visible products.
+
 ### Custody
 
 **PRELIMINARY / EXPLORATORY** · Keep scripts, raw arrays, independent reviews and unsuccessful arms under the arithmetic track. The molecular fork retains the chemistry program. This charter is research planning, with no manuscript release, cloud allocation or change to the mother repository's submodule pins.

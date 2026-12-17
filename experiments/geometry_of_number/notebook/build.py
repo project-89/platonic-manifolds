@@ -19,6 +19,8 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    HERE / "packed.html": ("carry", "Arithmetic · Which question would settle it?", 475, 660),
+    DATA / "turn_code/comparison.html": ("delays", "History · Reading two turns without the time", 590, 800),
     DATA / "directional/comparison.html": ("turns", "History · Can two turns survive together?", 610, 815),
     DATA / "response/comparison.html": ("mirrors", "History · Inverse choices, memory and direction", 734, 1020),
     DATA / "universes/comparison.html": ("universes", "Product tables · Simultaneous and delayed touches", 576, 716),
@@ -68,7 +70,7 @@ def checked_proofs():
     # Later receipts use one file each and the pinned Foundation environment.
     for prefix in ("trace/lean", "universes/lean", "universes/interaction",
                    "inversion/lean", "orientation_proof", "directional_proof", "primitive_rays",
-                   "additive_view", "finite_response", "prime_endpoint"):
+                   "additive_view", "finite_response", "prime_endpoint", "turn_code_proof", "packed_proof"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
         item = json.loads(receipt.read_bytes())
@@ -132,7 +134,9 @@ def chapter(source, references):
                      ("A memory with a deadline", "trace"),
                      ("When grouping changes the answer", "universes"),
                      ("When a mirror leaves a trace", "mirrors"),
-                     ("Can two turns survive together?", "turns")],
+                     ("Can two turns survive together?", "turns"),
+                     ("Reading two turns without the time", "delays"),
+                     ("When a square is missing", "carry")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -155,7 +159,9 @@ def figure(label):
 def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
-    sources.update((DATA / "directional/SHA256SUMS", TRACK / "directional/PROTOCOL.md",
+    sources.update((DATA / "turn_code/SHA256SUMS", TRACK / "turn_code/PROTOCOL.md",
+                    TRACK / "turn_code/REVIEW.md", TRACK / "turn_code/POST_RUN_REVIEW.md",
+                    DATA / "directional/SHA256SUMS", TRACK / "directional/PROTOCOL.md",
                     TRACK / "directional/REVIEW.md", TRACK / "directional/POST_RUN_REVIEW.md",
                     TRACK / "directional_proof/REVIEW.md", DATA / "response/SHA256SUMS", TRACK / "inversion/REVIEW.md",
                     TRACK / "inversion/POST_RUN_REVIEW.md", TRACK / "inversion/PROTOCOL.md",

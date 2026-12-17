@@ -160,6 +160,24 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PRELIMINARY / EXPLORATORY · Parallel in arithmetic.** In the [prime precision study](PROGRAM.md) the earliest large drop in accepted counts was mostly a refusal to report correctly rounded answers. In both tests the reader could hide distinctions. The memory reader discarded magnitude, while the arithmetic reader demanded a close reconstruction. These are different failure mechanisms and the noise scales have different units.
 
+### Reading two turns without the time
+
+**PRELIMINARY / EXPLORATORY.** We put the clock out of sight. Could an old calibration tell us what happened on two visits to the same place? In the [memory study](../../experiments/geometry_of_number/turn_code/README.md) the reader knew which clocks to touch and that there had been two visits. We gave it the signed size of one reply. On all the shorter schedules it recovered both directions in order, even allowing for the stated measurement error. On the longer schedules the second visit left a fainter trace.
+
+**PRELIMINARY / EXPLORATORY.** Try changing the delay in the [measured replies](../../results/geometry_of_number/turn_code/comparison.html). At wait 3 the calibration is becoming stale. Updating it using extra measurements restores robust recovery. At waits 6 and 12 even the updated rule can confuse different turns. At the very same cue, a reversal after a short wait and a repeat after a long one can both give a reading of .001839254 within the allowed error.
+
+**PROVEN (Lean 4).** The [overlap argument](../../experiments/geometry_of_number/turn_code_proof/README.md) tells us when to stop adjusting the reader. If different histories admit the same reading and the observer knows the same things in both cases, every definite answer to that reading fails in at least one case. The full state could still distinguish them.
+
+**PRELIMINARY / EXPLORATORY.** Time also changes the conditions under which the next memory is made. Just before the return visit we shifted every connection by the same amount, leaving the differences between them intact. On conflicting turns the weaker background let the later turn dominate. The stronger one favored the earlier turn. The clean reversal was consistent, yet some replies in the weaker condition were too small to trust at the promised precision. The change could affect both the new writing and how much of the old trace survived it.
+
+### When a square is missing
+
+**PRELIMINARY / EXPLORATORY.** In the [prime study](PROGRAM.md), checking proposed counts against every visible product recovered many rejected answers. On sparse tables the same strategy admitted more errors. Could we settle the issue just by measuring more precisely?
+
+**PROVEN (Lean 4).** Consider two possible inventories for the very same labels. In one, each ingredient can appear only once. In the other, what looked like a separate ingredient can be a double portion. Every multiplication fact in the first inventory survives the change. Only the second allows a particular ingredient to be multiplied by itself to give the disputed one. If that fact stays hidden, a reader given only the shared facts cannot guarantee which inventory it has. [The construction and proof](../../experiments/geometry_of_number/packed_proof/README.md) use whole counts throughout.
+
+**HYPOTHESIS.** This gives the experiments different next steps. Memory needs another way of observing the stored state when the readings overlap. Arithmetic needs access to a missing fact when two complete explanations fit exactly. In either case we can ask how to spend a single extra observation.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.

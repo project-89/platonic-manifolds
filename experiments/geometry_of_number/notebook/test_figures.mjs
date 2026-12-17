@@ -229,3 +229,39 @@ console.log('PASS orientation, memory and inversion figures against the three in
     }
     console.log('PASS all 80 two-turn views against the R-U6 report');
 }
+
+{
+    const root = '../../../results/geometry_of_number/turn_code/';
+    const {elements: ui} = figure(root + 'comparison');
+    const report = JSON.parse(readFileSync(new URL(root + 'run/report.json', import.meta.url), 'utf8'));
+    for (const [name, record] of Object.entries(report.cases)) {
+        ui.setting.value=name;
+        ui.setting.onchange();
+        const counts = Array.from(ui.counts.innerHTML.matchAll(/<b>(\d+)\/12<\/b>/g), m=>Number(m[1]));
+        assert.deepEqual(counts,[record.totals.exact,record.totals.robust,record.totals.local_robust]);
+        const states = Array.from(ui.rows.innerHTML.matchAll(/>(Robust|At risk|Wrong|Tie)<\/span>/g),m=>m[1]);
+        assert.deepEqual(states,record.rows.slice(0,4).map(r=>r.robust?'Robust':r.hit?'At risk':r.guess===-1?'Tie':'Wrong'));
+    }
+    console.log('PASS all hidden waits and strength contrasts against R-U7');
+}
+
+{
+    const {elements, run} = figure('packed');
+    let shared=0,extra=0;
+    for (let a=1;a<=15;a++) for (let b=a;b<=15;b++) {
+        const [x,y]=run('products('+a+','+b+')');
+        const count=(k,j)=>Math.floor(k / (2**j)) % 2;
+        const first=[0,1,2,3].every(i=>count(a,i)+count(b,i)<2);
+        const second=[0,2].every(i=>count(a,i)+count(b,i)+2*(count(a,i+1)+count(b,i+1))<4);
+        assert.equal(x,first?a+b:0);
+        assert.equal(y,second?a+b:0);
+        if(x) { assert.equal(y,x); shared++; }
+        if(x!==y)extra++;
+    }
+    assert.equal(shared,25);assert.equal(extra,11);
+    elements.both.onclick();
+    assert.match(elements.decision.textContent,/Both inventories return C/);
+    elements.carry.onclick();
+    assert.match(elements.decision.textContent,/answer of B/);
+    console.log('PASS all 120 symbol pairs over both complete inventories');
+}
