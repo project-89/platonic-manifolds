@@ -57,3 +57,12 @@ class TestHiddenSource(unittest.TestCase):
         np.testing.assert_array_equal(labels["frozen"], 2)
         self.assertTrue(all(abs(p["uniform"]["conditional"]-8) < 1e-10
                             for p in report["policies"].values()))
+
+    def test_weaker_kernel(self):
+        key = world.histories(3, 897, 1.5)
+        view = reader.infer(key["examples"], self.readings)
+        tie = reader.keys(9)["tie"]
+        benchmark = reference.exact(view, tie, 1.5)
+        worlds = world.open_key(key, view, benchmark, 1.5)
+        np.testing.assert_allclose(worlds["posterior"].sum(axis=1), 1)
+        self.assertFalse(np.allclose(benchmark["marginal"], reference.exact(view, tie)["marginal"]))

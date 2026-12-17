@@ -5,9 +5,9 @@ from scipy.special import logsumexp
 from ..living.study import require
 
 
-def exact(view, tie):
+def exact(view, tie, base=4.):
     # likelihood under the complete rule and then deletion correction
-    weights = np.stack((4.**(-np.arange(6)), 4.**(np.arange(6)-5), np.ones(6)))
+    weights = np.stack((base**(-np.arange(6)), base**(np.arange(6)-5), np.ones(6)))
     denominator = view["counts"] @ weights.T
     outcome = view["arrival"] @ weights.T
     log_full = np.log(outcome/denominator).sum(axis=1)-np.log(32)

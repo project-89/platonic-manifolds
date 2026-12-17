@@ -34,7 +34,7 @@ def lock(repo, pin):
     return header
 
 
-def process(folder, create):
+def process(folder, create, weak=False):
     def record(name, fn, *args):
         if create:
             trial(folder, name, fn, *args)
@@ -46,15 +46,16 @@ def process(folder, create):
     signals = {m: record("chain_"+m, chain.simulate, 6, *args)
                for m, args in chain.MODES.items()}
     readings, checks = chain.readings(signals)
-    key = record("world", world.histories)
-    summary = experiment(key["examples"], readings, record)
+    n, start, base = (240, 110101, 1.5) if weak else (360, 109101, 4.)
+    key = record("world", world.histories, n, start, base)
+    summary = experiment(key["examples"], readings, record, base)
     plans, labels, view, benchmark, health = summary
     # Only the scorer can supply the true source to the privileged comparator.
-    worlds = record("answers", world.open_key, key, view, benchmark)
+    worlds = record("answers", world.open_key, key, view, benchmark, base)
     return evaluate(worlds, plans, labels, view, benchmark, health, checks, record)
 
 
-def experiment(examples, readings, record):
+def experiment(examples, readings, record, base=4.):
     keys = record("keys", reader.keys, len(examples))
     ordered = record("ordered", reader.infer, examples, readings)
     permuted = np.take_along_axis(examples, keys["shuffle"][:, :, None], axis=1)
@@ -80,7 +81,7 @@ def experiment(examples, readings, record):
     inputs["count_bank"] = drive["count"]
     banks, second = bank("candidate", inputs)
     plans = record("requests", reader.plan, banks, drive, keys)
-    benchmark = record("exact", reference.exact, ordered, keys["tie"])
+    benchmark = record("exact", reference.exact, ordered, keys["tie"], base)
     return (plans, labels, ordered, benchmark, dict(preference=first, candidate=second))
 
 
@@ -97,12 +98,14 @@ def evaluate(worlds, saved_plans, labels, view, benchmark, health, checks, recor
                 **score.summarize(worlds, benchmark, plans, labels, costs))
 
 
-def run(folder, repo, pin):
+def run(folder, repo, pin, weak):
     start = time.monotonic()
     header = lock(repo, pin)
+    if weak:
+        header["variant"] = "weak"
     folder.mkdir(parents=True, exist_ok=False)
     (folder/"lock.json").write_text(encode(header))
-    report = process(folder, True)
+    report = process(folder, True, weak)
     (folder/"report.json").write_text(encode(report))
     (folder/"receipts.sha256").write_text(manifest(folder))
     print(encode(dict(seconds=time.monotonic()-start, peak_rss_native=resource.getrusage(
@@ -112,15 +115,16 @@ def run(folder, repo, pin):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", type=Path)
+    ap.add_argument("--weak", action="store_true")
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--repo", type=Path)
     ap.add_argument("--pin")
     args = ap.parse_args()
     if args.check:
         require(manifest(args.folder) == (args.folder/"receipts.sha256").read_text(), "manifest")
-        require(encode(process(args.folder, False)) == (args.folder/"report.json").read_text(),
+        require(encode(process(args.folder, False, args.weak)) == (args.folder/"report.json").read_text(),
                 "rescore")
         print("PASS raw rows and manifest")
     else:
         require(args.pin and args.repo, "source lock required")
-        run(args.folder, args.repo, args.pin)
+        run(args.folder, args.repo, args.pin, args.weak)

@@ -8,7 +8,7 @@ from ..unknown_rules.chain import inputs
 NAMES = ("near", "far", "uniform")
 
 
-def episode(i, source, start):
+def episode(i, source, start, base):
     seed = start+i
     rng = np.random.default_rng([seed, source])
     table = inputs(6)
@@ -23,7 +23,7 @@ def episode(i, source, start):
         pool = np.flatnonzero(rest)
         if t and source != 2:
             dist = np.count_nonzero(table[pool] != table[path[-1]], axis=1)
-            w = 4.**(1-dist if source == 0 else dist-6)
+            w = base**(1-dist if source == 0 else dist-6)
             addr = rng.choice(pool, p=w/w.sum())
         else:
             addr = rng.choice(pool)
@@ -34,13 +34,13 @@ def episode(i, source, start):
                 hole=hole, examples=table[path])
 
 
-def histories(n=360, start=109101):
-    rows = [episode(i, s, start) for s in range(3) for i in range(n)]
+def histories(n=360, start=109101, base=4.):
+    rows = [episode(i, s, start, base) for s in range(3) for i in range(n)]
     perm = np.random.default_rng(109099).permutation(len(rows))
     return {k: np.stack([r[k] for r in rows])[perm] for k in rows[0]}
 
 
-def open_key(key, view, reference):
+def open_key(key, view, reference, base=4.):
     """Recompute realized log likelihoods directly, without the odds shortcut."""
     valid, unseen = view["valid"], view["unseen"]
     require(np.array_equal(valid, key["valid"]), "inferred parity")
@@ -56,7 +56,7 @@ def open_key(key, view, reference):
     for t, addr in enumerate(addresses.T[:-1]):
         pool[idx, :, addr] = False
         step = np.count_nonzero(inputs(6)[None] != key["examples"][:, t, None], axis=2)
-        w = 4.**(np.array([-1, 1, 0])[key["source"], None]*step)
+        w = base**(np.array([-1, 1, 0])[key["source"], None]*step)
         logp += np.log(w[idx, addresses[:, t+1], None]) - np.log((pool*w[:, None]).sum(axis=2))
     check = reference["logp"][idx, key["source"]]
     require(np.max(abs(logp[:, :-1]-check)) < 1e-10, "ordered path probabilities")

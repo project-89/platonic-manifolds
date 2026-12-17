@@ -128,3 +128,18 @@ using the same history throughout. Use source posterior weights given the
 observed path and a deletion. Record this gap separately from empirical
 source-conditioned averages. It is a value of information conditional
 on the supplied model, with no new success threshold.
+
+## R-X7b · Weaker preference, prospective extension after opening R-X7
+
+The strong preference almost fully identified the source. Keep the primary
+run and its failure to beat counts. Test overlap once on a disjoint panel.
+Use --weak on both creation and rescore. Use 240 histories per source
+(16 cycles), start at 110101 instead of 109101, and replace base 4 with
+1.5 in both directional generators and the informed comparators. This gives
+a 7.59375-fold weight contrast between distances 1 and 6 instead of 1024.
+The unknown preference is still hidden from both banks, the count reader
+and all other blind controls. The exact benchmark sees the new menu.
+Preserve the original algorithm, fixed decision thresholds, tie and
+permutation schedules by mixed index and every gate above. No tuning
+or pooling across runs. Report failures and per-source behavior in full.
+The source bundle for this extension is locked separately.
