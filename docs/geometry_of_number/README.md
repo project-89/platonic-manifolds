@@ -32,6 +32,8 @@ What if the rule fits and a single exception is hiding among the examples we hav
 
 Then we hid the guide’s preference. The observer had to compare the jumps the guide made with the jumps available at each step. It recognized strong preferences. A subtle preference often looked neutral under our rule for naming it. Even then, the finer pattern in the connections helped the observer choose a question. Ordinary counts carried that information too.
 
+So we returned to a genuinely living, coupled lattice — where landmarks and bonds evolve together with zero supplied distances — and dropped it into an unlabeled river loop hit by a sudden flood that reverses travel from nearby banks to opposite banks. Every living organism recognized the flood and preserved far more of its river map than a matched ungated control whose bonds welded opposite banks into a tangle. Yet the strict five-gate challenge still failed overall: an always-attractive sensory pull eroded the map during sustained floods, leaving a quarter of episodes drifting out of flood posture and leaving small-sample margins against simple counters and a smoothed null counter unresolved. The next step is clear: let the living posture itself govern whether incoming observations pull landmarks together or push them apart.
+
 ## Technical Details & Receipts
 
 **HYPOTHESIS · Research notebook, 17 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.
@@ -53,6 +55,8 @@ Then we hid the guide’s preference. The observer had to compare the jumps the 
 **PRELIMINARY / EXPLORATORY** · [Can a reader look for its own mistake?](../../experiments/geometry_of_number/exception/README.md) The search saved questions only where the observation process left clues. [Change the budget or the sampling rule](../../results/geometry_of_number/exception/comparison.html). The learner received the probabilities of each missed opportunity.
 
 **PRELIMINARY / EXPLORATORY** · [Can it learn what to expect?](../../experiments/geometry_of_number/hidden_source/README.md) The living reader learned a preference from ordered visits using supplied distance bins and a comparison with available steps. [Weaken the preference](../../results/geometry_of_number/hidden_source/comparison.html) to separate useful search from correct labeling.
+
+**PRELIMINARY / EXPLORATORY** · [Can a living map survive a flood?](../../experiments/geometry_of_number/river_flood/README.md) A genuinely coupled $S^3$ Nematic-Lohe + shifted-nucleation `CliffordCLR` lattice self-organized an anonymous 16-site cycle without supplied coordinates and decisively beat matched ungated controls and ablations on flood survival (Gates 1, 3, and 4 passed), while failing overall (3/5 gates) on small-sample counter variance, a `0.0007`-nat spectral margin, and a heavily smoothed uniform counter. [Compare all 14 arms and the step-by-step flood curve](../../results/geometry_of_number/river_flood/comparison.html).
 
 ### The paired studies
 
