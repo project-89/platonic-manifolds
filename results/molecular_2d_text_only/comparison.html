@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Position names and their definitions</title>
+<style>
+body{margin:0;color:var(--foreground,#182d36);font:14px/1.45 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+header,.pick{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+b,strong{font-weight:620}
+select{border:1px solid var(--border,#c6d0d3);border-radius:var(--radius,6px);background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:12px;padding:5px}
+option{background:var(--background,#fff);color:var(--foreground,#182d36)}
+p{margin:7px 0;font-size:13px}
+small,footer,.axis{font-size:12px;color:var(--muted-foreground,#506270)}
+.axis,.row{display:grid;grid-template-columns:145px minmax(0,1fr) 60px;align-items:center;gap:10px;min-height:29px}
+.axis>div{display:flex;justify-content:space-between;font-size:11px;position:relative}
+.axis em{position:absolute;left:50%;transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.row{font-size:13px}.row b{text-align:right}
+.track{background:var(--secondary,#e8edf2);height:14px;border-radius:3px;position:relative}
+.track::after{content:"";border-left:1px dashed currentColor;position:absolute;left:50%;top:-5px;bottom:-5px;opacity:.65}
+.bar{background:var(--chart-1,#6587a8);border-radius:3px;height:100%}
+.active .bar{background:var(--chart-2,#008976)}
+.active{font-weight:620}
+aside,footer{border-top:1px solid var(--border,#d7e0e6);margin-top:10px;padding-top:10px}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+table{width:100%;font-size:12px;border-spacing:3px;text-align:right}
+th{font-weight:500}th:first-child{text-align:left}td,th{padding:3px 6px}
+td{border-radius:4px;background:var(--secondary,#e8edf2)}
+td.win{background:color-mix(in srgb,var(--chart-4,#cb862e) 28%,transparent);font-weight:700}
+@media(max-width:490px){.axis,.row{grid-template-columns:101px minmax(0,1fr) 49px;gap:6px;font-size:12px}
+.axis>div{font-size:10px}.row{min-height:32px}aside{grid-template-columns:1fr;gap:0}.pick{gap:5px}}
+</style></head><body>
+<header><strong>Can a position name find its definition?</strong>
+<div class="pick"><select id="view" aria-label="Query type"><option value="primary">Named position</option><option value="bare">Bare term</option><option value="centered">Centered sentences</option><option value="centroid">Labeled examples</option></select>
+<select id="draw" aria-label="Article sample"><option value="">Both samples</option><option value="100a_">Sample A</option><option value="100b_">Sample B</option></select></div></header>
+<div aria-live="polite">
+<p id="question"></p>
+<div class="axis"><b>Correct choices</b><div>0<em>50% chance</em><span>100%</span></div></div>
+<div id="bars"></div>
+<p id="note"></p>
+<aside><div><strong>What about the words alone?</strong>
+<p>Higher scores mean closer words. In both chemistry samples, each term was closer to the wrong word. Bold cells show the choices.</p></div>
+<table aria-label="Cosine similarity of the four isolated words"><thead><tr><th>Term</th><th>adjacent</th><th>opposite</th></tr></thead><tbody id="binary"></tbody></table></aside>
+</div>
+<footer>PRELIMINARY / EXPLORATORY · Text only. The same three meanings recur in 15 sets of sentences. The four-word example is a separate check. Word counts and the 32 random tables stay fixed across article samples.</footer>
+<script>
+const data={"": {"scores": {"primary": [0.4722222222222222, 0.48333333333333334, 0.5166666666666667, 0.5, 0.5006944444444444], "centroid": [0.5611111111111111, 0.5944444444444444, 0.5777777777777777, 0.6222222222222222, 0.6138888888888889], "bare": [0.4222222222222222, 0.5222222222222223, 0.31666666666666665, 0.5, 0.5086805555555556], "centered": [0.39444444444444443, 0.49444444444444446, 0.3333333333333333, 0.43333333333333335, 0.5177083333333333]}, "control": 1.0, "binary": [[0.012527129317609829, 0.08161425649013093], [0.036892573206414564, 0.028546928132979092]]}, "100a_": {"scores": {"primary": [0.4666666666666667, 0.45555555555555555, 0.4888888888888889, 0.5, 0.5006944444444444], "centroid": [0.5777777777777777, 0.5888888888888889, 0.5555555555555556, 0.6222222222222222, 0.6138888888888889], "bare": [0.5, 0.5333333333333333, 0.3888888888888889, 0.5, 0.5086805555555556], "centered": [0.4666666666666667, 0.5, 0.4111111111111111, 0.43333333333333335, 0.5177083333333333]}, "control": 1.0, "binary": [[0.016358891900992784, 0.11343469252634965], [0.03273563695893969, 0.024297302232375587]]}, "100b_": {"scores": {"primary": [0.4777777777777778, 0.5111111111111111, 0.5444444444444444, 0.5, 0.5006944444444444], "centroid": [0.5444444444444444, 0.6, 0.6, 0.6222222222222222, 0.6138888888888889], "bare": [0.34444444444444444, 0.5111111111111111, 0.24444444444444444, 0.5, 0.5086805555555556], "centered": [0.32222222222222224, 0.4888888888888889, 0.25555555555555554, 0.43333333333333335, 0.5177083333333333]}, "control": 1.0, "binary": [[0.008695366734226873, 0.04979382045391221], [0.04104950945388943, 0.0327965540335826]]}}, el=id=>document.getElementById(id);
+const captions={
+primary:'Given a sentence containing ortho, meta or para, which of two descriptions fits better?',
+bare:'Use the term alone to pick the better of two descriptions. The answer contains no term.',
+centered:'First subtract the average sentence in each set, then compare the remaining directions.',
+centroid:'Use labeled definitions by other writers in other styles as examples. This adds supervision.'};
+function draw(){
+ const view=el('view').value, run=data[el('draw').value], names=['Chemistry','Wider science','Scrambled text','Word counts','Random vectors'];
+ el('question').textContent=captions[view];
+ el('bars').innerHTML=run.scores[view].map((v,i)=>'<div class="row '+(i?'':'active')+'"><span>'+names[i]+'</span><div class="track"><div class="bar" style="width:'+100*v+'%"></div></div><b>'+(100*v).toFixed(2)+'%</b></div>').join('');
+ el('note').textContent='When the answer repeats the position name, the original chemistry query scores '+(100*run.control).toFixed(0)+'%.';
+ el('binary').innerHTML=run.binary.map((row,i)=>'<tr><th scope="row">'+['ortho','para'][i]+'</th>'+row.map(v=>'<td class="'+(v===Math.max(...row)?'win':'')+'">'+v.toFixed(4)+'</td>').join('')+'</tr>').join('');
+}
+el('draw').onchange=el('view').onchange=draw;draw();
+</script></body></html>
