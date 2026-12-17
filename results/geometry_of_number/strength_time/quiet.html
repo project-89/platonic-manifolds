@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One turn and a quiet interval</title>
+<style>
+:root{font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,#152e32);--mut:var(--muted-foreground,#466067);--line:var(--border,#c8d9db);--a:var(--chart-1,#4462a0);--b:var(--chart-2,#057768)}
+*{box-sizing:border-box}body{margin:0}p{margin:0 0 8px}small{color:var(--mut);display:block;margin:6px 0;font-size:12px}
+h2{font-size:11px;letter-spacing:.04em;color:var(--mut);text-transform:uppercase;margin:9px 0}
+label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;margin:12px 0}
+select{font:inherit;padding:5px 8px;background:var(--background,#fff);color:inherit;border:1px solid var(--line);border-radius:6px;max-width:100%}
+.group{display:grid;grid-template-columns:100px 1fr 88px;align-items:center;border-top:1px solid var(--line);gap:6px 12px;padding:10px 0;font-size:13px}
+.bar{height:8px;background:color-mix(in srgb,currentColor 9%,transparent);border-radius:4px;overflow:hidden}
+.bar div{height:100%}
+.val{font-variant-numeric:tabular-nums;text-align:right}
+.legend{display:flex;gap:5px 16px;flex-wrap:wrap;font-size:12px;margin-bottom:8px}
+i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+#result{font-size:13px;border-top:1px solid var(--line);padding-top:9px}
+@media(max-width:430px){.group{grid-template-columns:76px 1fr 74px;font-size:12px;column-gap:6px}}
+</style>
+<p>We made a single turn either early or late. A weaker start with a longer rest and a stronger start with a shorter rest bring the unwritten clocks to the same strength. Do the written traces match too?</p>
+<h2>Technical details &amp; receipts · R-U9 · Exploratory follow-up</h2>
+<label>Middle wait <select id="wait"></select></label>
+<div class="legend"><span><i style="background:var(--a)"></i>Early turn alone</span><span><i style="background:var(--b)"></i>Late turn alone</span></div>
+<div id="bars" aria-live="polite"></div><div id="result"></div>
+<small>One location shown. All seven groups use distinct waits for the three starting strengths. Bars measure the directional reply on the same scale. Each measurement comes from a separate history with the other turn omitted. The early and late histories are controls.</small>
+<script>
+const rows=[{"w":38,"offset":22,"early":0.008171359861994132,"late":0.00281659532780254},{"w":54,"offset":38,"early":0.0076897661589148125,"late":0.0020732697273668776},{"w":70,"offset":54,"early":0.00702713642168451,"late":0.00155201828963758},{"w":86,"offset":70,"early":0.006276479694550918,"late":0.0011916125093596186},{"w":102,"offset":86,"early":0.005508847632174518,"late":0.0009421229367330142},{"w":118,"offset":102,"early":0.004771214416454228,"late":0.0007675603920134222},{"w":134,"offset":118,"early":0.004090660466094409,"late":0.0006434995253439268},{"w":22,"offset":22,"early":0.0058383468151232965,"late":0.0028165953278034284},{"w":38,"offset":38,"early":0.0054934083085596,"late":0.0020732697273666556},{"w":54,"offset":54,"early":0.005019430223459853,"late":0.0015520182896380241},{"w":70,"offset":70,"early":0.00448282317687454,"late":0.0011916125093596186},{"w":86,"offset":86,"early":0.0039342808330316,"late":0.0009421229367330142},{"w":102,"offset":102,"early":0.0034072973121417327,"late":0.0007675603920134222},{"w":118,"offset":118,"early":0.002921168205662461,"late":0.0006434995253439268},{"w":6,"offset":22,"early":0.004224941516719705,"late":0.0028165953278034284},{"w":22,"offset":38,"early":0.003974911374877488,"late":0.0020732697273666556},{"w":38,"offset":54,"early":0.003631652626924886,"late":0.0015520182896380241},{"w":54,"offset":70,"early":0.0032432022264337057,"late":0.0011916125093596186},{"w":70,"offset":86,"early":0.002846209529292487,"late":0.0009421229367330142},{"w":86,"offset":102,"early":0.0024648791517094537,"late":0.0007675603920134222},{"w":102,"offset":118,"early":0.002113148425354261,"late":0.0006434995253439268}],el=id=>document.getElementById(id);
+const refs=[...new Set(rows.map(r=>r.offset))].sort((a,b)=>a-b);
+const scale=Math.max(...rows.map(r=>Math.max(r.early,r.late)));
+for(const w of refs){const opt=document.createElement('option');opt.value=String(w);opt.textContent=String(w/16);el('wait').append(opt)}
+function band(v,c){return '<div class="bar"><div style="width:'+100*v/scale+'%;background:var(--'+c+')"></div></div><div class="val">'+v.toFixed(7)+'</div>'}
+function draw(){
+ const group=rows.filter(r=>r.offset===Number(el('wait').value));
+ el('bars').innerHTML=group.map((r,i)=>'<div class="group"><b>'+['Weaker','Original','Stronger'][i]+'</b>'+band(r.early,'a')+'<div>Wait '+r.w/16+'</div>'+band(r.late,'b')+'</div>').join('');
+ el('result').textContent='Weak versus strong starts · the early-only reply was '+(group[0].early/group[2].early).toFixed(3)+' times as large. The late-only replies agreed to the precision shown.';
+}
+el('wait').value='54';el('wait').onchange=draw;draw()
+</script></html>

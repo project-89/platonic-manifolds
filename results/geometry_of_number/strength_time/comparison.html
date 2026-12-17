@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which clue helps when the starting strength changes?</title>
+<style>
+:root{color:var(--foreground,#143338);font:14px/1.44 var(--font-sans,system-ui);--sub:var(--muted-foreground,#53646d);--line:var(--border,#cfdbdd);--strong:var(--chart-2,#087967);--soft:var(--chart-1,#4268ab)}
+*{box-sizing:border-box}body{margin:0}p{margin:0 0 9px}
+h2{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:11px 0}
+label{font-weight:600;display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:10px 0}
+select{font:13px var(--font-sans,system-ui);background:var(--background,#fff);color:inherit;border:1px solid var(--line);max-width:100%;border-radius:7px;padding:6px}
+small,.legend{font-size:12px;color:var(--sub)}.legend{display:flex;flex-wrap:wrap;gap:5px 15px;margin:10px 0 5px}
+i{display:inline-block;background:var(--strong);height:9px;width:9px;border-radius:2px;margin-right:5px}
+.ceil{background:var(--soft)}.row{display:grid;grid-template-columns:143px 1fr 68px 1fr 68px;column-gap:9px;align-items:center;min-height:29px;border-top:1px solid var(--line);font-size:13px}
+.track{background:var(--secondary,#e9efef);border-radius:4px;height:10px;overflow:hidden}
+.bar{height:100%;background:var(--strong)}.hist{background:var(--soft)}
+b{font-variant-numeric:tabular-nums;text-align:right}.section{margin-top:14px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:72px repeat(9,minmax(0,1fr));gap:4px;align-items:center;font-size:12px;margin-bottom:8px}
+.cell{text-align:center;padding:5px 0;border-radius:4px;font-variant-numeric:tabular-nums}.hot{color:var(--strong);background:color-mix(in srgb,var(--strong) 16%,transparent);font-weight:bold}.mid{background:color-mix(in srgb,var(--soft) 14%,transparent)}.cold{background:var(--secondary,#f2f2f2)}.dim{color:var(--sub);text-align:center}
+#ceiling{font-weight:600;font-size:13px;margin-top:6px}
+@media(max-width:530px){.row{grid-template-columns:96px 1fr 38px 1fr 49px;gap:6px;font-size:11px;min-height:31px}.grid{font-size:11px;grid-template-columns:55px repeat(9,minmax(0,1fr));gap:2px}}
+</style>
+<p>We hid the time between turns and changed how strongly the clocks started out connected. Is a tap at the writing site more useful than a tap elsewhere?</p>
+<h2>Technical Details &amp; Receipts · R-U9 · Preliminary / exploratory</h2>
+<label>Starting strengths <select id="panel"><option value="changed">Weaker and stronger</option><option value="pooled">Include original strength</option></select></label>
+<div class="legend"><span><i></i>Complete conditions</span><span><i class="ceil"></i>Protected individual histories</span></div>
+<div id="bars" aria-live="polite"></div>
+<small>A condition counts only if all turns at every tested location remain correct within the allowed error. Clock and mean use extra information. Equalized readings follow a uniform shift just before measurement.</small>
+<div class="section"><label>Inspect a reader <select id="arm"></select></label></div>
+<div id="grid" class="grid"></div>
+<small>Columns give wait numerators in sixteenths. Cells show protected histories out of 12 per condition. A complete cell has 12.</small>
+<div id="ceiling" aria-live="polite"></div>
+<small>The ceiling allows any decision rule with hindsight on these same histories. It uses the same information and error limits.</small>
+<script>
+const data={"waits":[6,22,38,54,70,86,102,118,134],"cells":[{"local":12,"remote":12,"clock":12,"repeat":12,"global":12,"matched":12,"far":12},{"local":12,"remote":12,"clock":12,"repeat":12,"global":12,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":12,"remote":12,"clock":12,"repeat":12,"global":12,"matched":12,"far":12},{"local":12,"remote":12,"clock":12,"repeat":12,"global":12,"matched":12,"far":12},{"local":12,"remote":12,"clock":12,"repeat":12,"global":12,"matched":12,"far":12},{"local":12,"remote":12,"clock":12,"repeat":6,"global":12,"matched":12,"far":12},{"local":12,"remote":12,"clock":12,"repeat":6,"global":12,"matched":6,"far":6},{"local":0,"remote":0,"clock":0,"repeat":6,"global":0,"matched":6,"far":6},{"local":0,"remote":0,"clock":0,"repeat":6,"global":0,"matched":6,"far":6},{"local":0,"remote":0,"clock":0,"repeat":6,"global":0,"matched":6,"far":6},{"local":0,"remote":0,"clock":0,"repeat":6,"global":0,"matched":6,"far":6},{"local":12,"remote":12,"clock":12,"repeat":12,"global":12,"matched":12,"far":12},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6},{"local":6,"remote":6,"clock":6,"repeat":6,"global":6,"matched":6,"far":6}],"panels":{"changed":{"local":[3,6,150,126],"remote":[3,6,150,126],"clock":[3,7,138,126],"repeat":[3,5,162,126],"global":[3,6,150,126],"matched":[2,5,156,120],"far":[2,5,150,120]},"pooled":{"local":[8,9,258,186],"remote":[8,9,258,186],"clock":[8,10,246,186],"repeat":[6,8,240,198],"global":[8,9,258,186],"matched":[6,8,240,198],"far":[6,8,234,198]}}},el=id=>document.getElementById(id);
+const names={local:'Writing site',remote:'Outside site',clock:'Exact wait',repeat:'Repeat',global:'Actual mean',matched:'Equalized · local',far:'Equalized · outside'};
+for(const [k,title] of Object.entries(names)){const opt=document.createElement('option');opt.value=k;opt.textContent=title;el('arm').append(opt)}
+el('arm').value='local';
+function draw(){
+ const which=el('panel').value,rows=which==='changed'?[0,2]:[0,1,2],n=rows.length*data.waits.length;
+ const panel=data.panels[which],arm=el('arm').value;
+ const bar=(v,t,cls)=>'<div class="track"><div class="bar '+cls+'" style="width:'+100*v/t+'%"></div></div><b>'+v+'/'+t+'</b>';
+ el('bars').innerHTML=Object.entries(names).map(([k,title])=>'<div class="row"><span>'+title+'</span>'+bar(panel[k][0],n,'')+bar(panel[k][3],12*n,'hist')+'</div>').join('');
+ const cells=rows.map(i=>'<span>'+['Weaker','Original','Stronger'][i]+'</span>'+data.waits.map((w,j)=>{
+  const count=data.cells[i*data.waits.length+j][arm];
+  return '<div class="cell '+(count===12?'hot':count?'mid':'cold')+'">'+count+'</div>'
+ }).join('')).join('');
+ el('grid').innerHTML='<span>Wait</span>'+data.waits.map(w=>'<span class="dim">'+w+'</span>').join('')+cells;
+ const [complete,best,clean]=panel[arm];
+ el('ceiling').textContent='Complete '+complete+'/'+n+' · Ceiling '+best+'/'+n+' · Clean individual readings '+clean+'/'+(12*n);
+}
+el('arm').onchange=draw;el('panel').onchange=draw;draw();
+</script></html>
