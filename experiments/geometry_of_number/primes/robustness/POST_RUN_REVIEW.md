@@ -1,0 +1,18 @@
+# Independent check of the precision thresholds
+
+We asked whether measurement noise would spoil exact counts before it obscured the ingredients or the broad shape of the table. It did, and changing the connections gave no advantage over the controls. At the first clear drop in reliability, nearly every missed table still rounded to the right answer, but the reader rejected it because the pieces did not fit closely enough. The next test should compare acceptance rules on fresh tables and track how often each rule lets a wrong count through.
+
+## Technical Details & Receipts
+
+**R-P2 independent post-run verdict · PRELIMINARY / EXPLORATORY.** PASS for the ordered loss of recovery and the rejection mechanism. HONEST NULL for living advantage. No reachable P0 or P1 findings.
+
+- Verified 12 R-P1 and 18 R-P2 source hashes, both source bundles and all 75 manifest entries per study. R-P2 lock `a2750eb525be779f0a152fea5842fb8e2a4dbc1e`, raw revision `a4199bbb633ce8e0d09002766b25b0e854241db5`, bundle SHA-256 `5c3c303055d87a0a5f1ec9c613de90e2a6e4705b51d76534452bf507db0403f9`, manifest SHA-256 `31c6f7ab9c75ff1e332557b832d4eb9863b7ccc2735164196d06e182a63b0381`. R-P1 input manifest SHA-256 `0e23a905122a4d85157e1b984ecb0297a20af165c9260a6b724031a21c4101aa`.
+- Rebuilt keys, unordered-pair splits, paired normal draws, signed response slopes and visible projectors. Checked the noise scaling, spectra, angular overlaps, available solves, row error bounds and guards across all 17,640 assessment readings plus 245 excluded fixture readings. Rescored every prediction under one common column permutation per table, including abstentions. All curves, paired comparisons, shape breakdowns, bounds and decisions matched the full report under normal and optimized Python. Independent checker SHA-256 `418c1ff21d195e34fd7acae2469aaac163ff16a0bd1354793377ce3a3ea9d648`.
+- Every arm recovered 24/24 clean complete tables, 24/24 masked and 0/24 sparse. Masked living exact tables fell from 66/72 at 50 µrad per sign to 59/72 at 60. Primitive sets and unguarded rounding crossed the 90% threshold between 90 and 100 µrad. Rank stayed correct through 320 µrad, the last sampled level.
+- At 60 µrad, 12 of 13 masked living table failures came solely from the relative fit guard. All 38 refused rows rounded correctly. The largest coordinate error across those 12 tables was 0.185143, below the 0.20 guard. An angular overlap stopped the remaining reading. I independently checked the grouping at this crossing and recomputed cone classifications for all 71 readings that reached that step, using residuals from the returned coefficients.
+- Across 1,152 masked positive-noise readings per arm, living, fixed and matched each recovered 537 tables. Strong fixed and the projector each recovered 538. Living had no paired wins, no losses against fixed or matched and one loss against each of strong and projector.
+- This audit used the archived motions and no production imports. It did not rerun the physical solver or independently refit cones outside the primary crossing. Repeated measurements on the same finite panels establish a sampled operating range for this reader. They provide no device calibration, population guarantee or evidence of selective adaptation.
+
+---
+
+**PRELIMINARY / EXPLORATORY · Author follow-up.** The preceding text is the independent native referee's final report verbatim. I ran the [independent checker](independent.py) under optimization, then enabled its cone comparison for all 5,880 masked and 5,880 complete readings. All classifications matched, including the grouping failures. See [replay](REPLAY.md) for this extension. No sparse cone refit was added.
