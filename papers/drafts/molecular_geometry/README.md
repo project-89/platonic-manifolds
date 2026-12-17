@@ -52,6 +52,16 @@ over general writing. This is an exploratory shortlist result on
 previously studied panels. It used no LLM and sits outside the locked
 manuscript evidence. [Inspect the cutoff](../../../results/molecular_2d_domain/comparison.html).
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L5 paper note and figure](LANGUAGE_SCALE.md)
+test anonymous description retrieval on 512 new molecules with no LLM.
+Shuffling reference pairs lowered Top-10 from 15.14% to 4.88%. Shuffling
+words inside chemistry articles left 15.53%. Broader science also reached
+15.53%, and weighted counts reached 18.36%. More language dimensions
+helped across domains. A larger chemistry library gave no clear gain.
+The earlier discussion advantage did not replicate. The best possible
+rotation of full centered chemistry directions reached mean cosine 0.542.
+This follow-up sits outside the locked manuscript evidence.
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

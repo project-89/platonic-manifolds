@@ -4,14 +4,26 @@
 
 ## Story Emerging from the Data
 
-Writing about chemistry helped the molecular map put the correct description
-on a shortlist. That improvement survived a shared vocabulary and a change
-of discussion threads. It disappeared for first place and for a change
-of editorial source. The next question is whether independently written
-descriptions of the same chemical facts can reproduce the improvement
-on new families of molecules.
+A molecular structure helped find its own description after calibration
+on other molecules. The advantage of reading chemistry did not repeat
+on new molecular families. Wider language maps helped even after the
+words inside each paper were shuffled. The next test should hold chemical
+facts constant while independent writers change the words used to
+express them.
 
 ## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [M2D-L5 literature and width](../experiments/molecular_2d_literature/README.md)** ·
+On 512 new structures, chemistry gave 15.14% Top-10 at 100M tokens and
+1,024D versus 15.53% for broader science, 15.53% for shuffled chemistry,
+18.36% for weighted counts and 4.88% with shuffled reference pairs.
+The primary missed by −0.39 points (paired interval −2.54 to +1.66).
+From 256D to 2,048D chemistry gained 4.59 points. Increasing text from
+10M to 100M with fixed vocabulary changed it by −1.56 points. The pooled
+200M sample gave 14.65%. Even a rotation allowed every test answer
+reached only 0.542 full-direction cosine in the primary chemistry maps.
+[Paper note](../papers/drafts/molecular_geometry/LANGUAGE_SCALE.md) ·
+[Inspect the two axes](../results/molecular_2d_literature/comparison.html).
 
 **PRELIMINARY / EXPLORATORY · [M2D-L4 subject and scale](../experiments/molecular_2d_domain/README.md)** ·
 At 10M tokens and 1,024D, structure-only queries after reference calibration
@@ -770,17 +782,24 @@ directions on training data and test it on unseen panels.
 crossed 1M, 10M and pooled 20M tokens with 256–2,048D language atlases
 at fixed molecular geometry. The locked common-vocabulary English
 shortlist comparison passed on two text draws and two previously
-studied panels. Increasing tokens alone gave mixed results. Keep
-the 100M and 1B chemistry studies open until sufficient independent
-text can be screened without repeating documents.
+studied panels. Increasing tokens alone gave mixed results. L5 tests
+fresh families and a larger independent journal collection.
 
-**M2D-L5 · HYPOTHESIS** · On fresh families collect independently
-worded, subject-masked descriptions covering the same facts. Match
-per-token exposures between language corpora and add within-document
-context shuffles preserving counts. Retain both Top-10 and first place.
-Require replication against weighted counts and transfer across sources
-before interpreting this as a general advantage of chemistry context.
-This complements the data acquisition work in L3E.
+**M2D-L5 · PRELIMINARY / EXPLORATORY** · [Literature scaling](../experiments/molecular_2d_literature/README.md)
+reached two disjoint 100M draws per journal group and 200M pooled.
+The primary, context and gated transfer criteria failed. The earlier
+45-molecule ChEBI and NCIt panel favored chemistry in both directions,
+with uncertainty spanning zero against broader science and counts.
+The original aim of two independent fact-matched accounts per new
+molecule and matching term frequencies across corpora remains open.
+
+**M2D-L6 · HYPOTHESIS** · Collect independent accounts of the same
+chemical facts on new structures. Compare both directions against
+weighted counts and within-article order shuffles. Predefine matching
+for wording overlap, term exposure and close alternatives. Retain
+first place and shortlist retrieval. Test whether expanding language
+width still helps when wording is controlled. A 1B chemistry atlas
+remains a distinct scale question. Coordinate data acquisition with L3E.
 
 **HYPOTHESIS** · Reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
 on the same molecular vocabulary. Use nested prefixes with a fixed domain

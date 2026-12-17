@@ -48,3 +48,31 @@ square trace inequality, attainment, real SVD and orthogonal optimum.
 preservation and the unit-row distance identity. The numerical
 pipeline, rectangular reduction, data and empirical interpretation
 are outside these proofs.
+
+### Results on new families
+
+**PRELIMINARY / EXPLORATORY** · With 100M tokens per draw at 1,024D,
+the chemistry atlas could attain only 0.5420 and 0.5419 mean cosine
+on the full reference-centered unit directions. A perfect match would
+give 1. Even a separate rotation for each text draw with access to all
+answers missed the 0.90 benchmark used for close agreement in L3A.
+
+| Geometry, averaged over draws | Full best | 128D fitted | 128D best | Retrieval cosine fitted | Retrieval cosine best |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Chemistry | 0.5420 | 0.1992 | 0.4407 | 0.1776 | 0.3839 |
+| Broader science | 0.5560 | 0.1935 | 0.4456 | 0.1698 | 0.3837 |
+| Shuffled chemistry | 0.5777 | 0.1941 | 0.4487 | 0.1663 | 0.3733 |
+| Weighted counts | 0.6677 | 0.2267 | 0.4645 | 0.1333 | 0.2825 |
+
+The full chemistry optimum decreased from 0.5730 to 0.5412 to 0.5318
+at 10M, 100M and pooled 200M with a fixed vocabulary. The projected
+optima were 0.4547, 0.4411 and 0.4379. These are different geometries.
+The optimum depends on dimension, anisotropy and the finite sample.
+Comparing best achievable cosines across spaces is descriptive.
+All estimates concern these particular coordinates and centering choices.
+Other projections, local maps and nonlinear relations remain open.
+
+[Per-draw results](../../results/molecular_2d_literature/oracle/summary.json) ·
+[Row scores and singular values](../../results/molecular_2d_literature/oracle/rows.npz) ·
+[Square proof dependencies](../../results/molecular_2d_literature/procrustes.json) ·
+[Replay](REPLAY.md)
