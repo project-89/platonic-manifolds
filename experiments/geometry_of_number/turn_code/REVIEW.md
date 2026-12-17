@@ -30,3 +30,15 @@ The reviews separated a mistaken reading from an ambiguous one. One reviewer ins
 > - `TurnCode.lean` gives the correct strict transfer criterion for \(A>B>0\), \(e\ge0\) and fresh responses \(as+bt\). All four labels survive every allowed error iff \(e<\min(a-b,b-|a-A|)\). Exact mirror symmetry suffices for this representation. The coefficients need not equal the solitary responses.
 > - `score.py` checks the actual readings directly. Its winning-template radius agrees with the theorem’s margin on correct decisions. Clean decisions abstain at ties or within \(10^{-12}\) of a boundary. Robust credit requires the correct label and radius \(>0.001+10^{-12}\). On a wrong decision the reported radius belongs to the winning label.
 > - The midpoint obstruction correctly uses the physical error budget alone, with separation \(\le 2e\) and identical side information. A fixed-reader miss alone cannot establish impossibility. The proof leaves numerical conformance, writing dynamics and empirical transfer open.
+
+### Second round after the numerical stop
+
+**PRELIMINARY / EXPLORATORY.** Verbatim review of the amendment.
+
+> The amendment passes this review. Only the longest wait produced a disagreement large enough to stop the first attempt, and it was in connection strength. The change gives the later turn smaller time steps while keeping the same elapsed time, earlier dynamics and scoring rules. Rerun the full study and independent replay from the new lock before interpreting any outcome.
+>
+> ## Technical Details & Receipts
+>
+> **PRELIMINARY / EXPLORATORY · R2. No scientific blockers.** I verified all 33 entries in `results/geometry_of_number/turn_code/aborted/SHA256SUMS` and independently recomputed only the final K and normalized target velocity discrepancies for all 12 paired conditions. At `w=192`, maximum ΔK was `1.2520965251283656e-6` and maximum normalized Δv was `4.87483786948e-7`. Only ΔK exceeded the unchanged `1e-6` limit. No outcome rescore or assessment run was performed.
+>
+> Against `95ebe0a517db201644ff1827cbb11a068735c5c0`, the runner passes the wait into `finish`, which doubles the second-slot RK4 steps for every `w=192` live and fine history. All prefixes, shorter waits, controls, cases, calibration and decisions remain unchanged. `score.py` matches the original SHA-256 `56378e5fe5a3e09ffe446d2a136a252fbb0b578ccaa68382571a41b06f46249b`. The amendment calls for a complete rerun, optimized replay and comparison of the 29 unaffected NPZ files. Update the draft `REPLAY.md` pin to the amended commit before publishing.

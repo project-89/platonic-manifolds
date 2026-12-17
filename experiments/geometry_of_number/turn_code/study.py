@@ -122,13 +122,16 @@ def probe(L,sites,k):
     return dict(v=v, pre=before, post=after)
 
 
-def finish(data, mode, incoming, background):
+def finish(data, mode, incoming, background, wait):
     n = len(data["table"])
     L = rot.layout(data["table"])
     sites = np.repeat(data["sites"],len(PATTERNS),axis=0)
     k = shift(incoming[fork(len(data["sites"]))],background)
     signs = np.tile(data["patterns"][:,1],len(data["sites"]))
-    saved = slot(L,sites,signs,k,float(mode in ("live","fine")),2 if mode=="fine" else 1)
+    # Amendment after the initial refinement stop. The additional factor applies
+    # to both resolutions for every second slot after the longest idle interval.
+    steps = (2 if mode=="fine" else 1) * (2 if wait==192 else 1)
+    saved = slot(L,sites,signs,k,float(mode in ("live","fine")),steps)
     end = saved["K"][-1]
     saved.update(probe(L,sites,end))
     if mode == "live":

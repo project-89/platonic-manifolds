@@ -41,13 +41,22 @@ class TurnTests(unittest.TestCase):
             self.assertAlmostEqual(float(np.mean(new)),mean)
             np.testing.assert_allclose(np.diff(new),np.diff(k),atol=1e-14)
 
+    def test_long_delay_resolution(self):
+        data=dict(table=np.arange(4)[:,None]^np.arange(4),sites=np.array([[1,2,3]]),
+                  patterns=np.asarray(u.PATTERNS))
+        for mode,ordinary in [("live",1),("fine",2)]:
+            for wait,factor in [(3,1),(192,2)]:
+                with patch.object(u,"slot",return_value={"K":[np.ones((9,16))]}) as mock:
+                    u.finish(data,mode,np.ones((3,16)),"natural",wait)
+                    self.assertEqual(mock.call_args.args[-1],ordinary*factor)
+
     def test_two_slot_parity(self):
         data=dict(table=np.arange(4)[:,None]^np.arange(4),sites=np.array([[1,2,3]]),
                   patterns=np.asarray(u.PATTERNS))
         jobs=np.array([[0,0,a,b] for a,b in u.PATTERNS])
         with patch.object(u,"WAITS",(3,)), patch.object(u,"CROSS",()):
             p=u.prefix(data,"live")
-            out=u.finish(data,"live",p["wait_3"],"natural")
+            out=u.finish(data,"live",p["wait_3"],"natural",3)
             compare=before.write(u.rot.layout(data["table"]),data["sites"],jobs,3,"live")
             np.testing.assert_allclose(out["K"][-1],compare["K"][-1],atol=2e-14,rtol=0)
             np.testing.assert_allclose(out["q"][-2],compare["q"][-2],atol=2e-14,rtol=0)

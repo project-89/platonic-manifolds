@@ -44,7 +44,7 @@ def report(folder):
 
 def arm(folder,mode,wait,background,data,incoming):
     start = time.perf_counter()
-    trial(folder, f"{mode}_{background}_{wait}", finish, data, mode, incoming, background)
+    trial(folder, f"{mode}_{background}_{wait}", finish, data, mode, incoming, background, wait)
     return dict(mode=mode, wait=wait, background=background, seconds=time.perf_counter()-start,
                 worker_peak_rss_native=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
 
