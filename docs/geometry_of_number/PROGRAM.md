@@ -261,7 +261,15 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **PRELIMINARY / EXPLORATORY · Mixed.** [Report](../../experiments/geometry_of_number/discover/README.md) · [Independent reconstruction](../../experiments/geometry_of_number/discover/POST_RUN_REVIEW.md). The paired readout and its frozen control each found 384 decisive histories and refused the other 2,064 under each constrained grammar. The free control required 2,448 refusals. Excluding the all-no table provoked 672 unnecessary requests by contrast alone. The grammar was supplied. Lock `94228787005d908a64b305eaee5cb602a8b48d7a`, raw `a68dd12169dac8c07fa1b36c209ccc2c709e833e`, report `47d5e585d0c1b88d94af5103c0bf7b96ac97e3ef`, manifest SHA-256 `e27a96508abe7291104e705c07b76d5f41f178f17f29e2cb894c0f0ce7a45e97`.
 
-**HYPOTHESIS · Next question.** Withhold the choice of grammar. Test whether an observer can find observations that rule out a candidate rule family. A broader family can include every prediction of a narrower one. Require a counterexample for exclusion, decline unique attribution on their overlap, and count all paid observations. Compare to enumeration and frozen bonds.
+**HYPOTHESIS · Original R-X5 question.** Withhold the choice of grammar. Test whether an observer can find observations that rule out a candidate rule family. A broader family can include every prediction of a narrower one. Require a counterexample for exclusion, decline unique attribution on their overlap, and count all paid observations. Compare to enumeration and frozen bonds.
+
+### R-X5 · When can the reader identify a rule?
+
+**PRELIMINARY / EXPLORATORY · Mixed.** [Report](../../experiments/geometry_of_number/unknown_rules/README.md) · [Independent reconstruction](../../experiments/geometry_of_number/unknown_rules/POST_RUN_REVIEW.md). All 64 fixed-table reports were correct across 8 masks. Exactly 32 tables identified a unique source. With the family list removed, a search over all nonempty subsets recovered the correct parity in all 30 constrained panels after 17 distinct rows and detected none in 15 free panels. The stronger permission test failed on all 15 deliberately excluded exceptions. Frozen and direct decisions tied live. Lock `73f5bce2bd0c652bef688cba95e658e83167bf9d`, raw `eeb0551215d5f341efbf27b3e764f501eb5e85ed`, report `452bac2f08d0edfaed4cc8b57e29f2f9c2c7f070`, manifest SHA-256 `472ef99b962f4490dfa51204ce67e5493b80a35286cbfad4bc82d863b1ff4748`.
+
+**ALGEBRAIC IDENTITY · Post-run.** The [exact rank calculation](../../experiments/geometry_of_number/unknown_rules/calibration.py) gives a unique fit after 6 examples with probability 2688/3599 in a free source and 128/261 with the shared rule. Both probabilities assume uniform sampling of distinct complete tables.
+
+**HYPOTHESIS · Next question.** Test a source obeying the learned relation against another excluding one undisclosed permitted row. Can the reader locate the exception or correctly refuse? Compare passive examples and bit queries to a separately charged intervention asking whether a proposed complete row is permitted. Count every exchange and keep overlapping histories visible.
 
 ### Crossed worlds · Where did the shape enter?
 

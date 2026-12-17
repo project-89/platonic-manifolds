@@ -44,6 +44,8 @@ Can genuine examples teach us to refuse a bad answer? In our latest puzzle they 
 
 **PRELIMINARY / EXPLORATORY** · [Construct the competing explanations](../../experiments/geometry_of_number/discover/README.md) from a rule and examples. A response can appear when we remove just one possibility, even when the question still leaves both answers open. [Change the rule and prior answers](../../results/geometry_of_number/discover/comparison.html).
 
+**PRELIMINARY / EXPLORATORY** · [What can we learn without the rule names?](../../experiments/geometry_of_number/unknown_rules/README.md) The observer found which anonymous answers belonged together. A single exception evaded it every time. [Short samples](../../results/geometry_of_number/unknown_rules/comparison.html) made some accidental relationships look equally convincing.
+
 ### The paired studies
 
 **PRELIMINARY / EXPLORATORY** · Start with [Riemann's external reading](../../experiments/geometry_of_number/offset_probe/README.md) and [Euler's shortest guaranteed search](../../experiments/geometry_of_number/primes/depth/README.md). The [response chapter](RESPONSE.md) lets you change precision and question budget. The [Lean map](LEAN.md) states the limits on what follows from each result.

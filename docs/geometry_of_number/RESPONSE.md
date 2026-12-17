@@ -266,6 +266,16 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PROVEN (Lean 4) · Post-run explanation.** When a binary target is disputed, a decisive reply must always copy it or always reverse it. With equally weighted possibilities and the prescribed initial velocities, [the initial acceleration difference](../../experiments/geometry_of_number/discover_acceleration/README.md) has maximum possible magnitude exactly then. A vote against the majority reduces the magnitude. A later reading requires a separate check.
 
+### What if the rule is hidden?
+
+**PRELIMINARY / EXPLORATORY · R-X5.** [Start with one table](../../experiments/geometry_of_number/unknown_rules/README.md). The reader identified which explanations remained possible at optimal mean cost. Half the tables still admitted several explanations. Next we removed the family list. Across tables the reader could test any group of answers for an even or odd number of yeses that stayed the same. It recovered the hidden relationship in every constrained panel at the primary budget. It accepted every exception to that relationship too. Fixed bonds and direct arithmetic tied.
+
+**PROVEN (Lean 4) · Conditional.** In the complete family of 32 tables, every observation of up to 3 columns has the same relative frequencies as in the full set of 64. [The pattern appears across four columns](../../experiments/geometry_of_number/blind_rules_proof/README.md). Seventeen distinct valid examples determine it within this search language.
+
+**PRELIMINARY / EXPLORATORY.** After 6 examples, 12 of 15 unrestricted samples left exactly one possible parity. Each such proposal ruled out 32 legal tables that the observer had not seen. [Follow the sample sizes](../../results/geometry_of_number/unknown_rules/comparison.html).
+
+**PROVEN (Lean 4) · Post-run.** [A short-sample construction](../../experiments/geometry_of_number/small_sample_proof/README.md) explains why a single perfect fit can mislead. Pick any nonempty group of answers in advance. Six observations can make that group the sole surviving parity. A seventh can destroy every fit.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.

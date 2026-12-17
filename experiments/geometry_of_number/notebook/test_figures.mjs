@@ -507,3 +507,20 @@ console.log('PASS orientation, memory and inversion figures against the three in
     }
     console.log('PASS all loop histories, assumption switches, signals and refusal cases');
 }
+
+{
+    const {elements, run} = figure('../../../results/geometry_of_number/unknown_rules/comparison');
+    assert.equal(run('rows.length'), 7);
+    assert.equal(elements.budget.value, '6');
+    assert.match(elements.chance.textContent, /74.7%/);
+    for(const [i,n] of [1,4,6,8,12,16,17].entries()){
+        elements.budget.value=String(n);
+        elements.budget.onchange();
+        assert.equal(run('rows['+i+'].tags.unique'),[0,0,9,14,15,15,15][i]);
+        assert.equal(run('rows['+i+'].free.unique'),[0,0,12,4,0,0,0][i]);
+        assert.match(elements.story.textContent,n<6?/Several/:n<12?/32 unseen/:/No parity/);
+        assert.equal((elements.grid.innerHTML.match(/<b class=/g)||[]).length,210);
+    }
+    assert.match(elements.chance.textContent,/0.005%/);
+    console.log('PASS constrained and free fits, sample sizes and conditional probabilities');
+}

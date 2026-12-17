@@ -46,7 +46,13 @@ Our proofs have established those limits. They also give us a constructive resul
 | 14 · forced comparisons and reversal | [Changing a question](../../experiments/geometry_of_number/question_closure_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/question_closure_proof/receipt.json) |
 | 23 · realizable tables, loop closure and signed counts | [Discovery](../../experiments/geometry_of_number/discover_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/discover_proof/receipt.json) |
 | 14 · disputed forecasts and initial acceleration gap | [Paired acceleration](../../experiments/geometry_of_number/discover_acceleration/README.md) | [Kernel record](../../experiments/geometry_of_number/discover_acceleration/receipt.json) |
+| 28 · fixed-table exclusion and optimal question cost | [Unknown rules](../../experiments/geometry_of_number/unknown_rules_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/unknown_rules_proof/receipt.json) |
+| 23 · hidden parity and its recovery threshold | [Blind rules](../../experiments/geometry_of_number/blind_rules_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/blind_rules_proof/receipt.json) |
+| 23 · reflected chains and exact integration steps | [Sign chain](../../experiments/geometry_of_number/sign_chain_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/sign_chain_proof/receipt.json) |
+| 15 · short samples and constructed false rules | [Small sample](../../experiments/geometry_of_number/small_sample_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/small_sample_proof/receipt.json) |
 | 8 · unique false proposal for every incompatible pair at full visibility | [Post hoc explanation](../../experiments/geometry_of_number/overcompletion/README.md) | [Kernel record](../../experiments/geometry_of_number/overcompletion/receipt.json) |
+
+**PROVEN (Lean 4)** · [UnknownRules.lean](../../experiments/geometry_of_number/unknown_rules_proof/UnknownRules.lean) proves the fixed-table query optimum. [BlindRules.lean](../../experiments/geometry_of_number/blind_rules_proof/BlindRules.lean) and [SmallSample.lean](../../experiments/geometry_of_number/small_sample_proof/SmallSample.lean) distinguish a sufficient training size from a forced accidental fit. [SignChain.lean](../../experiments/geometry_of_number/sign_chain_proof/SignChain.lean) proves the normalized parity measurement under the stated exact transport and nonzero reference premises.
 
 **PROVEN (Lean 4)** · [Discovery.lean](../../experiments/geometry_of_number/discover_proof/Discovery.lean) characterizes decisive questions for the six special types. [Acceleration.lean](../../experiments/geometry_of_number/discover_acceleration/Acceleration.lean) checks the post-run general criterion for the initial torque derivative, under the stated disputed target, unit coupling and initial velocity assumptions. Neither proves a later phase ranking.
 
@@ -148,7 +154,8 @@ See the [combined replay](../../experiments/geometry_of_number/prime_endpoint/RE
 Use a prebuilt Foundation checkout at `e8c700f5854039655f18c672d0daee133d08f711` for the recent language and anonymous group additions. Set `FOUNDATION` to that checkout.
 
 ```sh
-for group in ring_rotation role_blind_proof overcompletion cut_certificate question_proof question_closure_proof discover_proof discover_acceleration; do
+for group in ring_rotation role_blind_proof overcompletion cut_certificate question_proof question_closure_proof discover_proof discover_acceleration \
+    unknown_rules_proof blind_rules_proof sign_chain_proof small_sample_proof; do
     python3 -B "experiments/geometry_of_number/$group/check.py" --foundation "$FOUNDATION"
 done
 ```
