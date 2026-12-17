@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How often does a single rule fit?</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#202630,#f1f2f7));--sub:color-mix(in srgb,var(--ink) 77%,transparent);--line:color-mix(in srgb,var(--ink) 16%,transparent);--a:var(--chart-2,light-dark(#08756a,#3fcec0));--b:var(--chart-4,light-dark(#ae581e,#eab160))}
+body{margin:0;font:14px/1.5 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+p{margin:0 0 13px}.bar{height:12px;display:grid;grid-template-columns:repeat(15,1fr);gap:2px}
+.bar b{display:block;width:100%;height:12px;background:var(--line);border-radius:2px}.tags .yes,.nonempty .yes{background:var(--a)}.free .yes{background:var(--b)}
+.row{display:grid;grid-template-columns:65px 1fr 1fr;gap:18px;align-items:center;padding:5px 0}
+.row>span{display:flex;align-items:center;gap:8px}.bar{flex:1}
+.row em{font-style:normal;font-weight:550;min-width:22px;text-align:right;font-variant-numeric:tabular-nums}
+.head{font-size:12px;font-weight:600;border-bottom:1px solid var(--line)}
+.marker{color:var(--sub);font-size:12px}.active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.line{border-top:1px solid var(--line);padding:14px 0 10px;margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+select{background:var(--card,Canvas);color:var(--ink);border:1px solid var(--line);padding:5px 10px;border-radius:6px;font:inherit}
+footer{color:var(--sub);font-size:12px}
+#story{min-height:42px}
+@media (max-width:480px){.row{grid-template-columns:60px 1fr 1fr;gap:9px}.bar{gap:1px}.row>span{gap:3px}.row em{min-width:17px}.row{font-size:13px}.head{font-size:12px}.line{gap:7px}}
+</style></head><body>
+<p><strong>How often did just one rule fit?</strong> A parity rule says a group of answers always contains an even or always an odd number of yeses. Colored marks count how many of 15 samples left exactly one such rule.</p>
+<div class="row head"><div>Examples</div><div>Hidden rule</div><div>No restriction</div></div>
+<div id="grid"></div>
+<div class="line"><label for="budget">Inspect the result after</label><select id="budget"><option value="6">6 examples</option><option value="1">1 example</option><option value="4">4 examples</option><option value="8">8 examples</option><option value="12">12 examples</option><option value="16">16 examples</option><option value="17">17 examples</option></select></div>
+<section aria-live="polite"><p id="story"></p><p id="chance"></p></section>
+<footer>PRELIMINARY / EXPLORATORY · These rows reuse progressively longer samples. Probabilities count distinct samples drawn without replacement. The separate exception test is omitted here.</footer>
+<script>
+const rows=[{"n": 1, "tags": {"unique": 0, "prob": 0.0, "wrong": 0}, "nonempty": {"unique": 0, "prob": 0.0, "wrong": 0}, "free": {"unique": 0, "prob": 0.0, "wrong": 0}}, {"n": 4, "tags": {"unique": 0, "prob": 0.0, "wrong": 0}, "nonempty": {"unique": 0, "prob": 0.0, "wrong": 0}, "free": {"unique": 0, "prob": 0.0, "wrong": 0}}, {"n": 6, "tags": {"unique": 9, "prob": 0.4904214559386973, "wrong": 0}, "nonempty": {"unique": 6, "prob": 0.4904214559386973, "wrong": 6}, "free": {"unique": 12, "prob": 0.7468741317032509, "wrong": 384}}, {"n": 8, "tags": {"unique": 14, "prob": 0.924255820807545, "wrong": 0}, "nonempty": {"unique": 14, "prob": 0.924255820807545, "wrong": 14}, "free": {"unique": 4, "prob": 0.276745556968083, "wrong": 128}}, {"n": 12, "tags": {"unique": 15, "prob": 0.9995002498750625, "wrong": 0}, "nonempty": {"unique": 15, "prob": 0.9995002498750625, "wrong": 15}, "free": {"unique": 0, "prob": 0.008658288988701095, "wrong": 0}}, {"n": 16, "tags": {"unique": 15, "prob": 0.9999998968523994, "wrong": 0}, "nonempty": {"unique": 15, "prob": 0.9999998968523994, "wrong": 15}, "free": {"unique": 0, "prob": 0.00015502957069420052, "wrong": 0}}, {"n": 17, "tags": {"unique": 15, "prob": 1.0, "wrong": 0}, "nonempty": {"unique": 15, "prob": 1.0, "wrong": 15}, "free": {"unique": 0, "prob": 5.1676528895043475e-05, "wrong": 0}}];
+const el=id=>document.getElementById(id);
+function strip(d,k){
+ const a=d[k].unique;
+ return '<span class="'+k+'" aria-label="'+a+' of 15"><span class="bar" aria-hidden="true" style="display:grid">'+Array.from({length:15},(_,i)=>'<b class="'+(i<a?'yes':'')+'"></b>').join("")+'</span><em>'+a+'</em></span>';
+}
+function percent(p){
+ if(p===0)return "0%";
+ if(p===1)return "100%";
+ if(p>.9999)return "over 99.99%";
+ return (p*100).toFixed(p<0.001?3:1)+"%";
+}
+function show(){
+ const n=+el("budget").value, row=rows.find(d=>d.n===n);
+ el("grid").innerHTML=rows.map(d=>'<div class="row'+(d.n===n?" active":"")+'"><div>'+d.n+'</div>'+strip(d,"tags")+strip(d,"free")+'</div>').join("");
+ const good=row.tags.unique,bad=row.free.unique;
+ el("story").textContent=n<6?"Several rules still fit each sample. The reader withheld a unique proposal.":bad?"The reader recovered the hidden rule in "+good+" sets. It also proposed a rule in "+bad+" unrestricted sets. Each of those claims wrongly rejected 32 unseen tables.":"The reader recovered the hidden rule in all 15 sets. No parity rule survived in the unrestricted samples.";
+ el("chance").textContent="With no restriction, the exact chance of finding a single rule that fits "+n+(n===1?" example":" examples")+" is "+percent(row.free.prob)+".";
+}
+el("budget").onchange=show;show();
+</script></body></html>
