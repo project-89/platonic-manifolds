@@ -4,15 +4,24 @@
 
 ## Story Emerging from the Data
 
-When we changed the writer, a molecular structure could still
-help find its own description. Mixing up the example pairs
-weakened the search. Counting words worked about as well as
-reading chemistry papers. The hardest choice was between a
-molecule and its closest relative. The next experiment should
-give both answers the same family language and test the fact
-that distinguishes them.
+Changing one atom left a difference that a reader could recover
+from the molecular coordinates using labeled examples. A map fitted
+on ordinary descriptions missed it. Systematic chemical names helped,
+and changing the element spellings in those names often reversed
+the answer. We should now keep the reference molecules fixed across
+writing styles and move an atom without changing the mass.
 
 ## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [M2D-L7 one-atom pairs](../experiments/molecular_2d_minimal_pairs/README.md)** ·
+On 723 held-out pairs the primary English assignment failed at 47.16%
+versus 50% chance. The separate labeled structure control reached
+722/723. Systematic reference names reached 74.34% for chemistry
+and 81.54% for broader science. Targeted reference spelling swaps
+reduced chemistry to 15.28% in a post hoc check. Independent
+accuracy with original systematic names was only 57.26%.
+[Paper note](../papers/drafts/molecular_geometry/ONE_ATOM.md) ·
+[Interactive comparison](../results/molecular_2d_minimal_pairs/comparison.html).
 
 **PRELIMINARY / EXPLORATORY · [M2D-L6 transfer across sources](../experiments/molecular_2d_crosswidth/README.md)** ·
 At 4,096D the chemistry map placed the right description in the
@@ -815,20 +824,27 @@ CKA from .628 to .370. Counts, shuffled words and broad science
 remain competitive. This limits the interpretation of shortlist
 transfer as evidence for a common rotation.
 
-**M2D-L7 · HYPOTHESIS** · Test a choice between close structural
-relatives on fresh families. Select pairs by structure before
-reading scores. Require independently checked passages that share
-the family and differ on one verifiable chemical fact. Match wording,
-length and term exposure. Include reciprocal choices so favoring
-the same generic description cannot win both. Keep test families
-out of the reference set and report reference distance. A win needs
-the structure to identify the distinguishing fact beyond shuffled
-references, weighted counts and broad science in both directions.
-Lock the sample, power calculation, decision rule and pair-level
-uncertainty before scoring. If only the broad shortlist works,
-retain a family-level interpretation. A 1B chemistry atlas and a
-joint sweep of reference count and fitted rank are separate scale
-questions. Coordinate acquisition with L3E.
+**M2D-L7 · PRELIMINARY / EXPLORATORY** · [Same-word answers](../experiments/molecular_2d_minimal_pairs/README.md)
+used constructed minimal sentences and independently verified
+structures. Pure pooling tied in every case, as required by the
+[conditional Lean identities](../experiments/molecular_2d_minimal_pairs/lean/README.md).
+Even supplying the grammatical roles did not establish transfer from
+ordinary prose. The systematic-name diagnostic changes both wording
+and reference chemistry. The earlier aim of testing independent
+natural passages under these constraints remains open.
+
+**M2D-L8 · HYPOTHESIS** · Compare positional isomers with equal
+formula, mass and element inventory. Use exact graph and symmetry
+checks to exclude equivalent positions. Keep the same reference
+molecules and insertion status across systematic names and checked
+prose. Hold out scaffolds, keep both answer orders, and distinguish
+independent accuracy from forced assignments. Include the direct
+labeled structural readout, spelling swaps, role and pooled readers,
+counts, shuffled calibration, broader science and fixed edges.
+Require that a position is recoverable before testing transfer. Lock
+the power calculation and direction-specific rules before scoring.
+A larger text atlas and joint reference count × fitted rank sweep
+remain separate questions.
 
 **HYPOTHESIS** · Reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
 on the same molecular vocabulary. Use nested prefixes with a fixed domain

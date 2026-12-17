@@ -72,6 +72,15 @@ sets. In a post hoc check the fit lost its advantage against the
 closest structural rival. This follow-up is outside the locked
 manuscript evidence. [Explore the results](../../../results/molecular_2d_crosswidth/comparison.html).
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L7 paper note and figure](ONE_ATOM.md)
+ask if a one-atom difference can select between sentences with
+the same words. Plain pooling tied. With supplied roles, ordinary
+reference prose reached 47.16% forced assignment and systematic
+names reached 74.34%. Targeted spelling swaps reduced the latter
+to 15.28% post hoc. Direct labeled structural contrasts recovered
+722/723 pairs. These tests sit outside the locked manuscript
+evidence. [Compare the readouts](../../../results/molecular_2d_minimal_pairs/comparison.html).
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
