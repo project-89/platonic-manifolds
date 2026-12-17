@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From molecular structure to the right description</title>
+<style>
+:root{color-scheme:light dark;--chem:var(--chart-2,#168673);--broad:var(--chart-1,#3879bd);--shuffle:var(--chart-4,#9773b5);--count:var(--chart-3,#c47728);--line:color-mix(in srgb,currentColor 18%,transparent);--rail:color-mix(in srgb,currentColor 7%,transparent)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:760px;font:14px/1.4 var(--font-sans,system-ui);color:var(--foreground,inherit);font-variant-numeric:tabular-nums}
+small,p,label{font-size:12px}p{opacity:.82;margin:6px 0}h2{font-size:16px;line-height:1.25;letter-spacing:-.02em;margin:6px 0}
+select,button{color:inherit;background:var(--card,transparent);font:inherit;border:1px solid var(--line);border-radius:7px;padding:6px 9px;min-width:0;max-width:100%}
+button,select,input{cursor:pointer}
+header,nav,.slider{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:10px}
+header label{display:grid;gap:3px;flex:1 0 40%}
+.slider{margin:10px 0 4px}
+input{accent-color:var(--chem);flex:1;min-width:55px}
+button{font-size:12px}button[aria-pressed=true]{background:var(--rail);border-color:currentColor;font-weight:600}
+.value{font-weight:600;text-align:right}
+.row{display:grid;grid-template-columns:148px minmax(40px,1fr) 64px;gap:10px;font-size:13px;align-items:center;min-height:26px}
+.track{position:relative;height:10px;background:var(--rail);border-radius:3px}
+.fill{height:100%;border-radius:3px;position:absolute}
+.tick{height:18px;width:1px;position:absolute;background:currentColor;top:-4px;opacity:.78}
+aside{margin:10px 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:12px}
+#scale{display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:14px;margin:12px 0 8px}
+.pair{position:relative;display:flex;justify-content:space-evenly;align-items:end;height:88px;border-bottom:1px solid var(--line);gap:4px}
+.pair:after{content:"";position:absolute;bottom:var(--zero);width:100%;height:1px;background:var(--line)}.column{position:relative;width:40%;max-width:42px;border-radius:3px 3px 0 0}
+.caption{font-weight:600;font-size:12px;margin-bottom:6px;text-align:center}
+.vals{display:flex;justify-content:space-evenly;font-size:12px;margin-top:4px;gap:2px}
+.vals span{font-weight:600}
+.dot{display:inline-block;height:9px;width:9px;border-radius:2px;margin-right:4px}
+.legend{font-size:12px;margin-top:10px}
+nav{margin-top:8px;gap:5px}
+#baseline{min-height:1.4em}
+footer{font-size:10px;opacity:.68;margin-top:9px;letter-spacing:.04em}
+@media(max-width:500px){.row{grid-template-columns:123px minmax(35px,1fr) 59px;gap:5px;font-size:12px}#scale{gap:6px}.vals{font-size:11px;flex-direction:column;align-items:center}nav button{font-size:11px;padding:5px 7px}header select{padding:6px 3px}header{gap:6px}.slider{gap:5px}.slider button{padding:4px 6px}}
+</style></head><body>
+<header>
+<label>Molecule set<select id="group"><option value="fresh">New families</option><option value="english">Earlier families</option></select></label>
+<label>Measure<select id="metric"><option>Top 10</option><option>First place</option><option>Rivals beaten</option><option>First among six</option><option>Raw alignment</option><option>Adjusted alignment</option><option>Correct cosine</option></select></label>
+</header>
+<h2 id="heading"></h2>
+<p>512 molecular structures · 256 descriptions per query · 100M tokens per draw · 1,024 dimensions</p>
+<div class="slider" id="slider"><label for="limit">Shortlist size</label><input id="limit" type="range" min="1" max="50" value="10"><output for="limit" id="k"></output><button id="reset">Reset to 10</button></div>
+<div id="bars" aria-live="polite"></div>
+<p id="baseline"></p>
+<aside id="difference"></aside>
+<h2>What changes as the map grows?</h2>
+<nav id="modes"><button data-view="ladder" aria-pressed="true">More text</button><button data-view="common" aria-pressed="false">Let vocabulary grow</button><button data-view="dim" aria-pressed="false">Wider maps</button></nav>
+<div class="legend"><i class="dot" style="background:var(--chem)"></i>Chemistry &nbsp; <i class="dot" style="background:var(--broad)"></i>Broader science</div>
+<div id="scale"></div>
+<p id="notes"></p>
+<footer>PRELIMINARY / EXPLORATORY &nbsp;·&nbsp; M2D-L5 &nbsp;·&nbsp; ZeroNN &nbsp;·&nbsp; No LLM</footer>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id);
+const keys=["chemistry","general","scrambled","counts"],names=["Chemistry","Broader science","Shuffled chemistry","Weighted counts"];
+const colors=["var(--chem)","var(--broad)","var(--shuffle)","var(--count)"];
+const labels=["Correct description in the first ","Correct description ranked first","Fraction of alternatives beaten","First among six descriptor-matched options","Similarity of the two maps before fitting","Alignment left after wording and count controls","Mean cosine to the correct description"];
+const pt=x=>(x>0?"+":"")+(x*100).toFixed(2);
+let mode="ladder";
+function render(){
+ const panel=el("group").value,i=el("metric").selectedIndex,slide=panel==="fresh"&&i===0;
+ const k=slide?+el("limit").value:10;
+ const percent=i<4;
+ const format=x=>percent?(100*x).toFixed(2)+"%":x.toFixed(4);
+ el("slider").style.display=slide?"flex":"none";
+ el("k").textContent=k;
+ el("heading").textContent=labels[i]+(i===0?k:"");
+ const fixed=data[panel+"/common/100/1024"];
+ const v=keys.map(d=>slide?data.curves[d][k-1]:fixed[d][i]);
+ const ref=[k/256,1/256,.5,1/6,0,0,0][i],lo=Math.min(0,...v),hi=Math.max(...v,ref,.0001);
+ const xpos=x=>100*(x-lo)/(hi-lo);
+ el("bars").innerHTML=v.map((x,j)=>'<div class="row"><span>'+names[j]+'</span><div class="track"><div class="fill" style="background:'+colors[j]+';left:'+xpos(Math.min(0,x))+'%;width:'+Math.abs(xpos(x)-xpos(0))+'%"></div><i class="tick" style="left:'+xpos(ref)+'%"></i></div><span class="value">'+format(x)+'</span></div>').join("");
+ el("baseline").textContent=(percent?"Mark shows chance at "+format(ref)+". ":"Mark shows zero. ")+(i===5?"Residual inner product after subtracting wording and count effects.":"The shuffle moves whole words inside each chemistry article.");
+ const primary=slide&&k===10, interval=data.contrasts.general.interval;
+ if(primary)el("baseline").textContent="Chance is marked at "+format(ref)+". Shuffling the reference pairs gives "+format(data.wrong)+". Shuffled chemistry moves words within each article.";
+ el("difference").textContent=primary?"Chemistry minus broader science gives "+pt(v[0]-v[1])+" percentage points. The paired 95% interval spans "+pt(interval[0])+" to "+pt(interval[1])+" points for these fixed maps and candidates.":"Descriptive comparison. The planned test uses the new families and a shortlist of ten.";
+ const width=mode==="dim",xs=width?[256,512,1024,2048]:[10,100,200];
+ const pairs=xs.map(x=>keys.slice(0,2).map(d=>data[[panel,width?"common":mode,width?100:x,width?x:1024].join("/")][d][i]));
+ const low=Math.min(0,...pairs.flat()),m=Math.max(.0001,...pairs.flat())-low;
+ el("scale").style.setProperty("--zero",(-low*100/m)+"%");
+ el("scale").style.setProperty("--cols",xs.length);
+ el("scale").innerHTML=pairs.map((a,j)=>'<div><div class="caption">'+xs[j]+(width?"D":"M")+'</div><div class="pair">'+a.map((x,c)=>'<div class="column" title="'+names[c]+' '+format(x)+'" style="background:'+colors[c]+';bottom:'+((Math.min(0,x)-low)*100/m)+'%;height:'+(Math.abs(x)*100/m)+'%"></div>').join("")+'</div><div class="vals">'+a.map((x,c)=>'<span><i class="dot" style="background:'+colors[c]+'"></i>'+format(x)+'</span>').join("")+'</div></div>').join("");
+ const msg=width?"100M tokens per map. Shared vocabulary across all widths.":(mode==="ladder"?"Only tokens supported at every size.":"The shared vocabulary can grow with the corpus.")+" Width held at 1,024. The 200M pool combines the same two samples.";
+ el("notes").textContent=(i===0?"Top 10 at every size. ":"")+msg;
+}
+for(const id of ["metric","group","limit"])el(id).oninput=render;
+el("reset").onclick=()=>{el("limit").value=10;render()};
+for(const b of el("modes").children)b.onclick=()=>{mode=b.dataset.view;for(const node of el("modes").children)node.setAttribute("aria-pressed",String(node===b));render()};
+render();
+</script></body></html>
