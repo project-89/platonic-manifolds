@@ -20,11 +20,19 @@ Then we asked what would happen if the numbers themselves were oscillators. Coul
 
 We found a reason to listen before deciding what to ask next. In a multiplication table the first answer can tell us that a planned question is already settled. That frees us to ask something genuinely useful. In the clocks, a familiar measurement lost its advantage when we changed how strongly the connections began. Looking inside, we found a difference that could survive even as the visible trace faded. Can we hear that difference from outside?
 
+**We could hear the record from outside when the instruments were precise.** Let the measurements blur enough, and earlier turns in opposite directions could give the same reply. There is a second limit too. After another visit we could read what the connections had become and still miss what they used to be.
+
+The arithmetic question gave us a different kind of limit. Choosing carefully after a reply let us finish some searches earlier. When we insisted on a guarantee for every table, even a reader free to ask about any product needed as many questions as a well-chosen fixed list.
+
 ## Technical Details & Receipts
 
 **HYPOTHESIS · Research notebook, 16 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.
 
 [Portable illustrated edition](../../results/geometry_of_number/notebook.html) · [Research plan](PROGRAM.md) · [Lean map](LEAN.md) · [Charter](../GEOMETRY_OF_NUMBER.md) · [How to extend this record](../../experiments/geometry_of_number/notebook/README.md)
+
+### The paired studies
+
+**PRELIMINARY / EXPLORATORY** · Start with [Riemann's external reading](../../experiments/geometry_of_number/offset_probe/README.md) and [Euler's shortest guaranteed search](../../experiments/geometry_of_number/primes/depth/README.md). The [response chapter](RESPONSE.md) lets you change precision and question budget. The [Lean map](LEAN.md) states the limits on what follows from each result.
 
 ### The world, the sample and the observer
 

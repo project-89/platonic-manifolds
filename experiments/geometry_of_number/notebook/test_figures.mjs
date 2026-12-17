@@ -23,10 +23,16 @@ function figure(name) {
         }
         return item;
     }};
+    const buttons=Array.from(html.matchAll(/<button[ >]/g),element);
+    document.querySelectorAll = tag => {
+        assert.equal(tag, 'button');
+        return buttons;
+    };
+    document.querySelector = key => document.getElementById(key.slice(1));
     const context = vm.createContext({document, requestAnimationFrame() {}, cancelAnimationFrame() {}});
     const run = source => vm.runInContext(source, context);
     run(html.split('<script>')[1].split('</script>')[0]);
-    return {elements, run};
+    return {elements, run, buttons};
 }
 
 const {elements, run} = figure('choice');
@@ -367,4 +373,50 @@ console.log('PASS orientation, memory and inversion figures against the three in
         assert(quiet.elements.result.textContent.includes((group[0].early/group[2].early).toFixed(3)));
     }
     console.log('PASS every strength comparison and solitary control against the saved rows');
+}
+
+{
+    const dir='../../../results/geometry_of_number/offset_probe/';
+    const {elements,run}=figure(dir+'comparison');
+    const report=JSON.parse(readFileSync(new URL(dir+'run/report.json',import.meta.url),'utf8'));
+    const pairs=JSON.parse(run('JSON.stringify(data.pairs)'));
+    assert.equal(pairs.length,14);
+    for(const p of pairs) {
+        const rows=report.rows.live.filter(r=>r.wait===p.wait&&r.birth===p.birth&&r.kind==='early').reverse();
+        assert.deepEqual(p.y,rows.map(r=>r.y));
+        assert.deepEqual(p.z,rows.map(r=>r.z));
+        assert.equal(p.truth,rows[1].H);
+        assert.equal(p.prediction,rows[1].read.clean.local.value);
+        elements.birth.value=p.birth;
+        elements.wait.value=String(p.wait);
+        for (const [i,eps] of [0,.0001,.001].entries()) {
+            elements.precision.value=String(i);
+            elements.precision.onchange();
+            assert.equal(elements.detail.innerHTML.includes('Indistinguishable'),
+                ['y','z'].every(k=>Math.abs(rows[0][k]-rows[1][k])<=2*eps));
+            assert(elements.detail.innerHTML.includes(p.prediction.toFixed(6)));
+        }
+    }
+    const panels=report.results.live;
+    const expected=['early','late','active','retrospective'].flatMap(k=>
+        ['clean','precise','primary'].map(e=>panels[k][e].arms.local.protected+'/'+panels[k][e].n));
+    assert.deepEqual(Array.from(elements.body.innerHTML.matchAll(/>(\d+\/\d+)</g),m=>m[1]),expected);
+    console.log('PASS 42 external measurement views and all protected counts');
+}
+
+{
+    const {buttons,elements,run}=figure('../../../results/geometry_of_number/primes/depth/paths');
+    assert.equal(buttons.length,4);
+    for (const [i,b] of buttons.entries()){
+        b.onclick();
+        const expected = [[0,0],[0,0],[6,8],[13,13]][i];
+        for(const [j,k] of ['fixed','adaptive'].entries()){
+            const groups=Array.from(run('data.'+k+'['+i+'].classes'));
+            assert.equal(groups.reduce((a,b)=>a+b),13);
+            assert.equal(Math.max(...groups),[13,7,3,1][i]);
+            assert.equal(groups.filter(g=>g===1).length,expected[j]);
+            assert(elements.out.innerHTML.includes(expected[j]+'/13'));
+        }
+    }
+    console.log('PASS all four question budgets and both plans across the finite family');
 }

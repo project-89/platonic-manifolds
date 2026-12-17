@@ -2,6 +2,8 @@
 
 This directory houses the complete, standalone experiment codebase for **`project-89/platonic-manifolds`** (`16` chronological suites, `102` Python scripts, `22` pre-registrations), unified directly inside `coherence-lattice/platonic-manifolds/` with zero runtime dependence on legacy workspace paths.
 
+**Geometry of Number · HYPOTHESIS.** Which distinctions can an observer recover from relationships alone? Start with [the paired program](../docs/geometry_of_number/PROGRAM.md), [Riemann's clock experiment](geometry_of_number/offset_probe/README.md) and [Euler's minimum questions](geometry_of_number/primes/depth/README.md).
+
 > **Cache and provenance.** Generated caches are ignored by default. The [E7c 2D molecular archive](zero_nn_e7_frontier/README.md) keeps the original six locked GPU inputs, build provenance and two ChEMBL responses in place so the builder and R3D readers work without downloading data. Its [decoded outputs](zero_nn_e7_frontier/v1_1_results/) are separate from the 3D results. Other suites also use [results](../results/) and [audits](../audits/).
 
 ---

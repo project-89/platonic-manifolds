@@ -19,6 +19,8 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "offset_probe/comparison.html": ("offset", "History · Can opposite memories sound alike?", 570, 755),
+    DATA / "primes/depth/paths.html": ("depth", "Arithmetic · How many tables remain possible?", 465, 590),
     HERE / "followup.html": ("adapt", "Arithmetic · When the first reply changes the question", 590, 960),
     DATA / "strength_time/comparison.html": ("strength", "History · Changing the starting strength", 690, 880),
     DATA / "strength_time/quiet.html": ("quiet", "History · Matched silent endpoints", 500, 700),
@@ -77,7 +79,7 @@ def checked_proofs():
                    "inversion/lean", "orientation_proof", "directional_proof", "primitive_rays",
                    "additive_view", "finite_response", "prime_endpoint", "turn_code_proof", "packed_proof",
                    "second_probe_proof", "square_proof", "strength_time_proof", "quiet_flow_proof",
-                   "adaptive_square_proof"):
+                   "adaptive_square_proof", "offset_bound", "minimum_proof"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
         item = json.loads(receipt.read_bytes())
@@ -148,7 +150,9 @@ def chapter(source, references):
                      ("Which square would you ask for?", "square"),
                      ("When a clock starts stronger", "strength"),
                      ("What stays fixed during silence?", "quiet"),
-                     ("When the first reply changes the question", "adapt")],
+                     ("When the first reply changes the question", "adapt"),
+                     ("Can a listener recover the hidden offset?", "offset"),
+                     ("What would guarantee every table?", "depth")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -171,6 +175,10 @@ def figure(label):
 def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
+    for folder in ("offset_probe", "primes/depth"):
+        sources.add(DATA / folder / "SHA256SUMS")
+        for name in ("PROTOCOL.md", "REVIEW.md", "POST_RUN_REVIEW.md", "REPLAY.md"):
+            sources.add(TRACK / folder / name)
     sources.update((DATA / "strength_time/SHA256SUMS", TRACK / "strength_time/PROTOCOL.md",
                     TRACK / "strength_time/REVIEW.md", TRACK / "strength_time/POST_RUN_REVIEW.md",
                     TRACK / "strength_time/QUIET_REVIEW.md",

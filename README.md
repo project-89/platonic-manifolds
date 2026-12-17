@@ -2,6 +2,30 @@
 
 **Zero-neural-network spectral-nematic representation geometry, rigid Platonic alignment, and $E(3)$-invariant physical domain manifolds.**
 
+## Geometry of Number · Riemann and Euler
+
+**What can a relationship tell us when the names disappear?** Imagine a
+multiplication table with every number replaced by a symbol. Could you find
+the basic ingredients? If every symbol were a clock and every hand pointed
+straight up, could a gentle tap reveal which relationships had changed?
+
+**HYPOTHESIS** · A system can satisfy all the relationships we give it and
+still hide important differences. We ask which differences survive in how
+the system responds, and which require another question.
+
+- **Riemann · PRELIMINARY / EXPLORATORY.** [Read a memory from outside](experiments/geometry_of_number/offset_probe/README.md).
+  The response revealed a timing difference after the hands reset. Limited
+  precision made opposite histories sound alike.
+- **Euler · PROVEN (Lean 4).** [How many products settle the table?](experiments/geometry_of_number/minimum_proof/README.md)
+  Under a finite promise, a short fixed list succeeds even in the hardest
+  case. [Explore the search](experiments/geometry_of_number/primes/depth/README.md).
+
+[Research notebook](docs/geometry_of_number/README.md) ·
+[Interactive edition](results/geometry_of_number/notebook.html) ·
+[Core hypothesis](docs/GEOMETRY_OF_NUMBER.md) ·
+[Experiments and controls](docs/geometry_of_number/PROGRAM.md) ·
+[Lean proofs and open questions](docs/geometry_of_number/LEAN.md)
+
 ## After The Platonic Manifold
 
 Our next two studies ask which details survive a change of representation.
@@ -62,15 +86,6 @@ controls and the results that would rule out each claim.
 > **Program Status & Roadmap (`2026-12-02`):** See [`STATUS_AND_NEXT.md`](STATUS_AND_NEXT.md) for the complete standalone workspace status, pure geometric intelligence transfer assessment, and ordered roadmap (**`EXP-NEXT-21` `9/9` Holm-3 PASS [`20/20` wins on all `37/37` subtests, `zero_nn v0.16.0` pure-NumPy 15-step Inner Monologue + Zero-`argmax` Voluntary Mouth Gate + Direct `FoldCoreArchive v0.2.2` 4-Day Sleep Consolidation & Zero-Oracle Cross-Day Reawakening, `0.0` `I_outer` drift, `0.000e+00` Pi-A -> Pi-B $O(64)$ Vault rotation loss]** Cold Pre-Run R2 + Cold Post-Run R1 `PASS: 0 P0 / 0 P1 / 0 P2`, **`EXP-NEXT-20` `9/9` Holm-3 PASS [`20/20` wins on all `29/29` subtests, `M = 10,240` oscillators, `131,200` live `LivingMindS4Body` calls, `1,524×` live CSC sparse NPD compression]** Cold Pre-Run R2 + Cold Post-Run R2 `PASS: 0 P0 / 0 P1 / 0 P2`, **`EXP-NEXT-19` `9/9` Holm-3 PASS [`20/20` wins on all 27 subtests]** Cold Pre-Run R2 + Cold Post-Run R2 `PASS: 0 P0 / 0 P1 / 0 P2`, **`EXP-NEXT-18` `8/9` Holm-3 PASS + `1` candid honest null `H2a`** Cold Pre-Run R2 + Cold Post-Run R2 `PASS`, **`LIVING_MIND_V01_INTEGRATION_CONTRACT.md`** complete, **Paper 6 `v1.2.0`** Opus 5.5 R3 `PASS`, **`EXP-NEXT-17` `8/9` Holm-3 PASS** Fable R3 + Opus R2 `PASS`, next: `LIVING_MIND_V01_INTEGRATION_CONTRACT.md v0.1.0-rc2` + Stage S7 `d438` Sync -> Standalone Rust + Lean-Pinned `project-89/living-mind`). All `16` experiment suites (`102` scripts, `22` pre-registrations) are unified under [`experiments/`](experiments/README.md).
 
 ---
-
-## Riemann · The geometry of number
-
-Which parts of a map come from the world, which come from the events we see,
-and which come from the observer? The [research notebook](docs/geometry_of_number/README.md)
-follows this question from molecular measurements to arithmetic and Clifford rotations.
-[Read the offline edition](results/geometry_of_number/notebook.html) ·
-[Experiments and controls](docs/geometry_of_number/PROGRAM.md) ·
-[Checked results and open Lean problems](docs/geometry_of_number/LEAN.md)
 
 ## 2-Second CPU Quickstart (`pip install -e .`, NumPy + SciPy Only)
 

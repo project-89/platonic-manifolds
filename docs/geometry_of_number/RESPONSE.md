@@ -212,6 +212,20 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PRELIMINARY / EXPLORATORY.** In the [arithmetic study](PROGRAM.md), skipping the symbol returned by the first answer matched exhaustive planning. Try changing the hidden table below. In some cases the answers still leave multiple tables possible. Declining to decide is essential to the guarantee.
 
+### Can a listener recover the hidden offset?
+
+**PRELIMINARY / EXPLORATORY.** The observer hears a directional response and a restoring pull. The pull lets us estimate how fast the connections are moving. Divide a small distance by the local speed and we get an estimate of travel time. In [R-U10](../../experiments/geometry_of_number/offset_probe/README.md) this estimate tracked a hidden sum of time differences closely when the readings were clean. Try a long wait after a stronger start. At ordinary precision even opposite directions can sound alike. At finer precision the signs separate, although estimating the magnitude still poses a challenge.
+
+**PROVEN (Lean 4).** The [overlap theorem](../../experiments/geometry_of_number/offset_bound/README.md) explains the limit. An observer who could receive the same readings from different histories must give an estimate acceptable for all of them. For a single real target, pairwise overlap of those acceptable ranges suffices. This is a guarantee for an observer with the whole family of possibilities.
+
+**PRELIMINARY / EXPLORATORY.** The bottom rows below hold the readings fixed and change what the listener is asked to recover. After a second active visit, even the clean estimate of today's offset consistently missed the original one. Other ways to infer a past state remain open.
+
+### What would guarantee every table?
+
+**PROVEN (Lean 4).** Under the [finite promise](../../experiments/geometry_of_number/minimum_proof/README.md), ask for the squares of any three distinct candidate ingredients. If all three are absent, the table must be binary. Otherwise each hit identifies a double. With at most one ingredient left unasked, the replies determine the remaining assignment. Two absences can still leave the binary world and two possible pairings.
+
+**PRELIMINARY / EXPLORATORY.** [The exhaustive search](../../experiments/geometry_of_number/primes/depth/README.md) also allowed every product of different symbols. The visible facts already tell us their shared ingredients. Only these can be duplicated in the product. A square query about that shared part supplies all the new information we need. Change the budget below to see why a better early result can coexist with the same worst case.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.

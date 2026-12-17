@@ -110,6 +110,12 @@ Unique factorization accounts for each positive integer once. This is a known co
 
 **PROVEN (Lean 4)** · The [timing theorem](../experiments/geometry_of_number/quiet_flow_proof/README.md) needs a common nonzero rate law and a time coordinate. The [arithmetic bound](../experiments/geometry_of_number/adaptive_square_proof/README.md) applies to a finite promise with exact replies.
 
+### What can an observer guarantee?
+
+**PRELIMINARY / EXPLORATORY** · [R-U10](../experiments/geometry_of_number/offset_probe/README.md) recovered the quiet record closely on clean readings. The planned error allowed opposite histories to sound alike. A second active visit changed the target. [R-P6](../experiments/geometry_of_number/primes/depth/README.md) found that a clever follow-up can settle some tables earlier while leaving the hardest case unchanged.
+
+**PROVEN (Lean 4)** · [Compatible estimates](../experiments/geometry_of_number/offset_bound/README.md) characterize a real-valued observer under bounded noise. [Three questions](../experiments/geometry_of_number/minimum_proof/README.md) are necessary and sufficient to identify all thirteen promised tables with exact replies.
+
 ### Custody
 
 **PRELIMINARY / EXPLORATORY** · Keep scripts, raw arrays, independent reviews and unsuccessful arms under the arithmetic track. The molecular fork retains the chemistry program. This charter is research planning, with no manuscript release, cloud allocation or change to the mother repository's submodule pins.

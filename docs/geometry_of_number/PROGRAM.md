@@ -12,6 +12,12 @@ In the first clock experiment, touching the hands revealed relationships invisib
 
 **HYPOTHESIS · Design register.** The first R-G1 symmetry checks, free-start diagnostic and R-H1 anonymous response test are complete. The original proposals below remain for comparison with the [locked scope](../../experiments/geometry_of_number/living/PROTOCOL.md). R-F remains the next comparison test. The [weak-row intervention and first arithmetic history study](../../experiments/geometry_of_number/trace/README.md) are also complete. The extra cue and the language study remain proposals. [Notebook](README.md) · [The geometry of response](RESPONSE.md) · [Proof obligations](LEAN.md) · [Earlier protocols and decisions](../GEOMETRY_OF_NUMBER.md).
 
+### Where to start
+
+**PRELIMINARY / EXPLORATORY · Research main.** The complete arithmetic sequence is here, including wrong commitments and matched-control ties. Follow [ingredient recovery](../../experiments/geometry_of_number/primes/README.md), [precision](../../experiments/geometry_of_number/primes/robustness/README.md), [rejected counts](../../experiments/geometry_of_number/primes/rescue/README.md), [one square](../../experiments/geometry_of_number/primes/square/README.md), [adaptive questions](../../experiments/geometry_of_number/primes/second/README.md) and [worst-case cost](../../experiments/geometry_of_number/primes/depth/README.md). The earlier branch references record their original custody.
+
+**PRELIMINARY / EXPLORATORY · Memory.** Compare [two turns](../../experiments/geometry_of_number/turn_code/README.md), [an extra observation](../../experiments/geometry_of_number/second_probe/README.md), [changed starting strengths](../../experiments/geometry_of_number/strength_time/README.md) and [external offset recovery](../../experiments/geometry_of_number/offset_probe/README.md).
+
 ### What we can already rule out
 
 | Evidence | Finding | Design consequence |
@@ -173,7 +179,15 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **PRELIMINARY / EXPLORATORY · Custody.** In `research/euler-prime-geometry`, see `experiments/geometry_of_number/primes/second/{README,REPLAY,POST_RUN_REVIEW}.md`. Source `0c166dc57b80831de0155eff80f460812eb30586`, raw `95a786af0680f8225c4bdbf9ebacea5de36e0062`, report `aaddd73094400315038836d29285349706a4b5da`. Raw manifest SHA-256 `c1ca4932977a74d92a6efb589e7e70be7c511ea83ead0ba72f0a3652d8f16828`. All 22 deterministic files replayed exactly.
 
-**HYPOTHESIS · R-P6 proposed.** Identify the smallest number of questions that suffices for every promised table, including the binary one. Compare square-only with arbitrary product queries at equal budget, exact absence and zero mistakes. Require a policy and a lower bound to claim a minimum.
+**HYPOTHESIS · Original R-P6 proposal.** Identify the smallest number of questions that suffices for every promised table, including the binary one. Compare square-only with arbitrary product queries at equal budget, exact absence and zero mistakes. Require a policy and a lower bound to claim a minimum.
+
+### R-P6 · How many questions guarantee the entire table?
+
+**PROVEN (Lean 4) · [Sharp bound](../../experiments/geometry_of_number/minimum_proof/README.md).** Three fixed singleton squares identify all 13 tables. Two questions can leave the binary table and both matchings of a remaining low pair indistinguishable even with adaptive products. This uses known supports, exact replies and certified absence.
+
+**PRELIMINARY / EXPLORATORY.** [Results](../../experiments/geometry_of_number/primes/depth/README.md) · [Independent audit](../../experiments/geometry_of_number/primes/depth/POST_RUN_REVIEW.md). The worst unresolved group shrank from 13 to 7, 3 and 1. The early advantage of adaptation survived. A smaller worst-case budget from feedback or unrestricted products failed. Lock `a6a105d55d9997f316820e93c3ef68a3a0d92d73`, raw `d0f787532803c6f6907cecdd0f4e24f7d99bf93d`, report `6351daf23357b19872165fcb3c89fa7949e5f4b6`, raw manifest SHA-256 `0f5038735c8132bcf13f7724eb1c9f05e9073fdf3b121ad09d6f7399c0d66014`.
+
+**HYPOTHESIS · R-P7 proposed.** Remove enough visible products to make the supports themselves ambiguous. Compare square and mixed-product queries at matched worst-case cost. First check whether identification is possible with the full menu. A permutation of names alone leaves the original information intact.
 
 ### R-U6 · Can we still read a turn after another history?
 
@@ -209,7 +223,15 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **PRELIMINARY / EXPLORATORY · Custody.** Lock `8afac84dabb08f2dce0a3fde77116cecde031c30`, raw `47f4e5c4950c0e666bab1664fac6252cde45b924`, report `4d9eef70de851df1d335d8e3afdd171d3a5db1ab`. Raw manifest SHA-256 `c46e08083aa2761de6166a86f93248c57db05a93382d0c769602641c59b92030`. All 68 deterministic files replayed exactly.
 
-**HYPOTHESIS · R-U10 proposed.** Can an observer estimate the quiet offset from accessible responses alone? Test fresh starts and waits, solitary and active second visits, matched probe costs and worst-case error. Compare with raw responses using the same observations and with the privileged individual strengths. A new function of the old readings cannot undo their overlapping error rectangles. Require additional observable information to claim a raised ceiling.
+**HYPOTHESIS · Original R-U10 proposal.** Can an observer estimate the quiet offset from accessible responses alone? Test fresh starts and waits, solitary and active second visits, matched probe costs and worst-case error. Compare with raw responses using the same observations and with the privileged individual strengths. A new function of the old readings cannot undo their overlapping error rectangles. Require additional observable information to claim a raised ceiling.
+
+### R-U10 · Is the hidden offset accessible?
+
+**PRELIMINARY / EXPLORATORY · Primary FAIL.** [Study](../../experiments/geometry_of_number/offset_probe/README.md) · [Independent review](../../experiments/geometry_of_number/offset_probe/POST_RUN_REVIEW.md). At ±0.001 no early-only history was certified to 10% relative error. There were 26 witnessed misses and 2 unresolved. At ±0.0001, 24/28 were protected. The worst clean error was 0.3033%. After both visits the clean rule covered 56/56 current offsets and 0/56 original ones. Lock `3597983804e310050a3d8bc1edd7df1f2ddc7d73`, raw `3d2d367d068485bd0003d2dca52a84d93724575b`, report `0015993f24b2dd7bf383374fa295452f90244ca0`, raw manifest SHA-256 `3cc272ed7e9be53246b2df73b016baeb1ec1373e7e587d717a29741efaec776b`.
+
+**PROVEN (Lean 4).** The [interval criterion](../../experiments/geometry_of_number/offset_bound/README.md) determines whether any reader could achieve a given tolerance. Its use with measured inputs is a numerical application.
+
+**HYPOTHESIS · R-U11 proposed.** Test held-out strengths and waits at finer precision. Lock a reader that bounds compatible offsets from independent development data, withholding evaluation schedules and labels. Compare at equal coverage with normalization and a repeated reading. Abstentions count against coverage. Keep the original precision as a negative control.
 
 ### Crossed worlds · Where did the shape enter?
 
