@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How a loop of flipped connections can preserve a shape</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground);font:14px/1.43 var(--font-sans,system-ui)}
+p{margin:6px 0 10px}h2{font-size:16px;line-height:1.3;margin:0}
+.explain{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:14px;padding:4px 0 13px}
+small,footer{font-size:12px;color:var(--muted-foreground);line-height:1.45}
+svg{width:100%;height:145px;display:block;overflow:visible}
+text{font:12px system-ui;fill:currentColor}
+.controls{display:flex;align-items:center;gap:8px;justify-content:space-between;border-top:1px solid var(--border);padding:14px 0 8px}
+select{font:inherit;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);color:var(--foreground);padding:5px 6px;max-width:100%}
+.row{display:grid;grid-template-columns:162px minmax(25px,1fr) 57px 58px;align-items:center;gap:6px;min-height:29px;font-variant-numeric:tabular-nums}
+.head{color:var(--muted-foreground);font-size:12px;height:27px}
+.bar{height:11px;background:color-mix(in srgb,currentColor 7%,transparent);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:11px;background:var(--chart-2);border-radius:2px}
+b{font-weight:600}
+.end{text-align:right}
+.label{font-size:13px}
+.focus .label{font-weight:650}
+.focus .bar i{background:var(--chart-1)}
+.split{margin-top:6px;border-top:1px dashed var(--border);padding-top:7px}
+footer{margin-top:12px}
+@media(max-width:510px){
+.explain{grid-template-columns:1fr;gap:0}svg{height:120px}
+.row{grid-template-columns:118px minmax(20px,1fr) 50px 43px;gap:4px;font-size:12px}
+.label{font-size:12px} .head{font-size:11px}
+.controls{flex-wrap:wrap}h2{font-size:15px}select{font-size:13px}
+}
+</style>
+<body>
+<section class="explain">
+<svg viewBox="0 0 288 149" role="img" aria-label="Starting at the right, each of five equal angular changes of 36 degrees adds up to half a turn.">
+<path d="M26 122 A118 118 0 0 1 262 122" fill="none" stroke="var(--chart-1)" stroke-width="2.5"/>
+<g id="rays"></g>
+<text x="264" y="143" text-anchor="middle">Start</text><text x="27" y="143" text-anchor="middle">Flipped</text>
+<text x="230" y="99" text-anchor="middle">36°</text>
+</svg>
+<div><h2>Why the arrows spread out</h2>
+<p>In this five-link loop, the connections ask the starting arrow to return reversed. When all links count equally, the best compromise shares the half-turn evenly. Each link misses perfect agreement by 36°.</p>
+<small>Exact geometry of one loop after accounting for its signs. The drawing shows directions, not vertex positions.</small></div>
+</section>
+<div class="controls"><h2>Did the full shape return?</h2>
+<select aria-label="How connection strengths change" id="arm"><option value="shared">Shared moving strength</option><option value="local">Independent strengths</option><option value="frozen">Frozen control</option></select></div>
+<div class="row head"><span>Connection rule</span><span>Shape share</span><span></span><span class="end">Hits</span></div>
+<div id="rows" aria-live="polite"></div>
+<p id="reading" aria-live="polite"></p>
+<footer>Exploratory · R-V2. Bars show the average fraction of spin power in the original smooth pattern. A hit requires all pairwise angles to match by cosine within 0.01 and the external clock to return within 1% error. Each row uses the same 16 starts. Sparse cases end at 64 time units. Dense cases below the line end at 256. Only sparse cases tested independent strengths.</footer>
+<script>
+const data={"complement_frozen": {"gain": 1.0, "hits": 0, "rank": 3.9188390299537192, "smooth": 0.9969555278615709, "uniform": 7.24174125904752e-09}, "complement_shared": {"gain": 4.268815002431017, "hits": 16, "rank": 3.9999999976464364, "smooth": 0.999999999926451, "uniform": 5.893796182097646e-29}, "complete_frozen": {"gain": 1.0, "hits": 0, "rank": 3.906607654069111, "smooth": 0.03424015640487671, "uniform": 4.388318033444175e-34}, "complete_shared": {"gain": 0.03863222297662822, "hits": 0, "rank": 3.906607654068869, "smooth": 0.03424015640486276, "uniform": 3.817912966435068e-32}, "flat_frozen": {"gain": 1.0, "hits": 0, "rank": 1.0, "smooth": 0.052932578027780106, "uniform": 5.004782253400738e-33}, "flat_local": {"gain": 11.059131467281155, "hits": 0, "rank": 1.0010433312433353, "smooth": 0.05295916140505339, "uniform": 9.384099251570752e-06}, "flat_shared": {"gain": 11.083187035922837, "hits": 0, "rank": 1.0, "smooth": 0.052932578027780106, "uniform": 7.088211082664913e-34}, "mirror_frozen": {"gain": 1.0, "hits": 16, "rank": 3.9999935768092065, "smooth": 0.999999799270247, "uniform": 1.3620622099473385e-32}, "mirror_local": {"gain": 8.558787790421041, "hits": 0, "rank": 1.0000000000000087, "smooth": 0.6714938687340857, "uniform": 0.0010937500000000003}, "mirror_shared": {"gain": 8.793667402780095, "hits": 16, "rank": 4.0, "smooth": 1.0, "uniform": 2.2218166641264533e-34}, "permuted_frozen": {"gain": 1.0, "hits": 0, "rank": 3.9413290990383008, "smooth": 0.04309437661553359, "uniform": 1.363413081923563e-10}, "permuted_shared": {"gain": 4.274105564519867, "hits": 0, "rank": 3.9999999991763437, "smooth": 0.042840436960532746, "uniform": 5.642194750943648e-30}, "plain_frozen": {"gain": 1.0, "hits": 0, "rank": 1.0000000003451248, "smooth": 1.7256254675782933e-10, "uniform": 0.9999999998274374}, "plain_local": {"gain": 5.13409417922669, "hits": 0, "rank": 1.0004835692648488, "smooth": 6.013041060534365e-05, "uniform": 0.9982111202844909}, "plain_shared": {"gain": 5.14814177969651, "hits": 0, "rank": 1.0, "smooth": 4.6026359667270826e-32, "uniform": 0.9999999999999991}, "positive_frozen": {"gain": 1.0, "hits": 0, "rank": 1.0, "smooth": 7.269732161118482e-34, "uniform": 1.0}, "positive_local": {"gain": 11.030293399713901, "hits": 0, "rank": 1.0028081119472194, "smooth": 0.0002190111840348942, "uniform": 0.9936486756627774}, "positive_shared": {"gain": 11.08517709678927, "hits": 0, "rank": 1.0, "smooth": 6.823678095176832e-34, "uniform": 0.9999999999999983}, "scramble_frozen": {"gain": 1.0, "hits": 0, "rank": 3.101567893474352, "smooth": 0.049444813913542454, "uniform": 1.5921902583606116e-15}, "scramble_local": {"gain": 6.657307809959789, "hits": 0, "rank": 1.0000000010756152, "smooth": 0.040270602358965776, "uniform": 0.004774305554481426}, "scramble_shared": {"gain": 4.66111422227304, "hits": 0, "rank": 3.2662205691414457, "smooth": 0.052785780495616136, "uniform": 4.842575311202506e-34}};
+const names=[['plain','Ordinary'],['positive','All attractive'],['flat','Flips cancel'],['scramble','Random flips'],['mirror','Mirror links'],['complete','Oppose all'],['permuted','Wrong labels'],['complement','Oppose non-neighbors']];
+const ray=document.getElementById('rays');
+for(let j=0;j<=5;j++){
+ const ang=j*Math.PI/5, x=144+118*Math.cos(ang), y=122-118*Math.sin(ang);
+ ray.innerHTML+='<path d="M144 122 L'+x+' '+y+'" stroke="currentColor" opacity=".58" stroke-width="1.4"/><circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--chart-1)"/>';
+}
+const arm=document.getElementById('arm'),rows=document.getElementById('rows');
+function render(){
+ rows.innerHTML='';
+ document.getElementById('reading').textContent={
+ shared:'Both rules recovered the shape. With the labels changed, the network recovered the relabeled shape every time.',
+ local:'The mirror network kept some of the pattern, but the arrows ended up on one axis. The links that disagreed became much weaker.',
+ frozen:'Fixed mirror links also worked. Opposing non-neighbors came close, but the largest individual errors still exceeded the limit.'
+ }[arm.value];
+ for(const [k,label] of names){
+  const v=data[k+'_'+arm.value]; if(!v)continue;
+  const p=Math.min(100,Math.max(0,100*v.smooth));
+  const t=p<.05?'&lt;0.1%':p.toFixed(1)+'%';
+  const row=document.createElement('div');
+  row.className='row'+(k==='complete'?' split':'')+(['mirror','complement'].includes(k)?' focus':'');
+  row.title='Mean strength '+v.gain.toFixed(3)+' · Uniform share '+(100*v.uniform).toFixed(2)+'% · Effective rank '+v.rank.toFixed(2);
+  row.innerHTML='<span class="label">'+label+'</span><div class="bar"><i style="width:'+p+'%"></i></div><span class="end">'+t+'</span><b class="end">'+v.hits+'/16</b>';
+  rows.append(row);
+ }
+}
+arm.addEventListener('change',render);render();
+</script>
+</body></html>
