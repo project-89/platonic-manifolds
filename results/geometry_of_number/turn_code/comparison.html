@@ -1,0 +1,55 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reading two turns without the time</title>
+<style>
+:root{font:14px/1.44 var(--font-sans,system-ui);color:var(--foreground,#15363a);--ok:var(--chart-2,#047869);--bad:var(--chart-3,#b84d17);--line:var(--border,#c9d7d8);--sub:var(--muted-foreground,#4d6269)}
+*{box-sizing:border-box}body{margin:0}p{margin:0 0 10px}
+h2{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin:10px 0}
+label{font-weight:600;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:10px}
+select{max-width:100%;padding:6px;border:1px solid var(--line);border-radius:7px;color:var(--foreground,#15363a);background:var(--background,#fff);font:13px system-ui}
+.line{display:grid;grid-template-columns:48px 1fr 86px;align-items:center;gap:6px}
+.top{font-size:12px;color:var(--sub)}
+.lane{position:relative;height:37px;border-top:1px solid var(--line)}
+.rule{position:absolute;width:1px;height:100%;background:var(--sub);opacity:.55}
+.key{position:relative;height:22px}.key b{position:absolute;transform:translateX(-50%);font-size:14px}
+.band{position:absolute;top:15px;height:7px;border-radius:4px;background:currentColor;opacity:.4}
+.dot{position:absolute;top:12px;transform:translateX(-50%);width:13px;height:13px;background:currentColor;border-radius:50%}
+strong,.num{font-variant-numeric:tabular-nums}.num{text-align:right;font-size:12px;font-weight:600}
+small{display:block;font-size:12px;color:var(--sub);margin:7px 0}
+.totals{border-block:1px solid var(--line);display:flex;gap:6px 22px;flex-wrap:wrap;padding:9px 0;margin-top:12px;font-size:13px}
+@media(max-width:415px){.line{grid-template-columns:40px 1fr 75px;gap:3px}.totals{display:block}.totals span{display:flex;justify-content:space-between}}
+</style>
+<p>A turn can reinforce an earlier one or partly cancel it. Can we tell which happened from a single reply, without knowing how long the lattice waited?</p>
+<h2>Technical Details &amp; Receipts · R-U7 · Preliminary / exploratory</h2>
+<label>Extra wait and connection strength <select id="setting"><option value="natural_4">0.25 · natural</option></select></label>
+<div class="line top"><span>Truth</span><span style="text-align:center">Reader’s decision regions</span><span style="text-align:right">Fixed rule</span></div>
+<div class="line"><span></span><div id="head" class="key"></div><span></span></div>
+<div id="rows"></div>
+<small>One cue shown. The dots are measured replies. Each bar spans the allowed measurement error of ±.001. A bar must stay inside its correct region for a guaranteed answer. Signs are in time order.</small>
+<div class="totals" id="counts" aria-live="polite"></div>
+<small>All three cues on the same table. The fixed reader uses the original calibration. The last comparison recalibrates separately for each setting with extra solitary histories. Low and high shift the mean strength just before the later turn.</small>
+<script>
+const data={"A":0.005974042705259697,"cases":{"high_4":{"y":[0.00808652109691855,0.0031137106754430327,-0.0031137106754430327,-0.00808652109691855],"scores":[12,12,12]},"low_4":{"y":[0.014200511962780906,-0.0009411896213788371,0.0009411896213788371,-0.014200511962780906],"scores":[6,6,6]},"natural_4":{"y":[0.009976418316315839,0.0019698575406942903,-0.0019698575406942903,-0.009976418316315839],"scores":[12,12,12]},"natural_12":{"y":[0.009380923475717586,0.0025139245213176837,-0.0025139245213176837,-0.009380923475717586],"scores":[12,12,12]},"high_24":{"y":[0.008220748992885236,0.003247691019860638,-0.003247691019860638,-0.008220748992885236],"scores":[12,12,12]},"low_24":{"y":[0.014359304246670968,-0.0007823659276924915,0.0007823659276924915,-0.014359304246670968],"scores":[6,6,6]},"natural_24":{"y":[0.00851855445480266,0.0030780929498990667,-0.0030780929498990667,-0.00851855445480266],"scores":[12,12,12]},"natural_48":{"y":[0.006936964598387793,0.0034719433726631385,-0.0034719433726631385,-0.006936964598387793],"scores":[12,6,12]},"high_96":{"y":[0.006461421579051434,0.0014917811105079574,-0.0014917811105079574,-0.006461421579051434],"scores":[12,6,12]},"low_96":{"y":[0.01227813894274692,-0.002863657387521433,0.002863657387521433,-0.01227813894274692],"scores":[6,6,12]},"natural_96":{"y":[0.004428615635415487,0.0027710807851090307,-0.0027710807851090307,-0.004428615635415487],"scores":[6,6,0]},"natural_192":{"y":[0.001708650430858463,0.0009439311231135804,-0.0009439311231135804,-0.001708650430858463],"scores":[6,0,0]}}},el=id=>document.getElementById(id);
+const names={natural:'natural',low:'mean shifted to 0.8',high:'mean shifted to 1.6'};
+el('setting').innerHTML=Object.keys(data.cases).sort((a,b)=>{
+ const [x,w]=a.split('_'),[y,v]=b.split('_');return w-v || Object.keys(names).indexOf(x)-Object.keys(names).indexOf(y);
+}).map(id=>{const [x,w]=id.split('_');return '<option value="'+id+'">'+w/16+' · '+names[x]+'</option>'}).join('');
+el('setting').value='natural_4';
+const labels=['+ +','+ −','− +','− −'];
+const A=data.A,limits=[-A,0,A],range=Math.max(.013,...Object.values(data.cases).flatMap(item=>item.y.map(y=>Math.abs(y)+.0015)));
+const pos=x=>50+50*x/range;
+const fences=[-range,...limits,range];
+el('head').innerHTML=labels.slice().reverse().map((s,i)=>'<b style="left:'+pos((fences[i]+fences[i+1])/2)+'%">'+s+'</b>').join('');
+function draw(){
+ const {y,scores}=data.cases[el('setting').value];
+ el('rows').innerHTML=y.map((v,j)=>{
+ const m=[v-A,Math.min(v,A-v),Math.min(A+v,-v),-A-v][j];
+ const state=m>.001+1e-12?'Robust':m>1e-12?'At risk':m< -1e-12?'Wrong':'Tie';
+ const color='var(--'+(state==='Robust'?'ok':'bad')+')';
+ const rules=limits.map(x=>'<i class="rule" style="left:'+pos(x)+'%"></i>').join('');
+ return '<div class="line"><strong>'+labels[j]+'</strong><div class="lane" title="'+v.toFixed(7)+'" style="color:'+color+'">'+rules+'<i class="band" style="left:'+pos(v-.001)+'%;width:'+(.1/range)+'%"></i><i class="dot" style="left:'+pos(v)+'%"></i></div><span class="num" style="color:'+color+'">'+state+'</span></div>';
+ }).join('');
+ el('counts').innerHTML=scores.map((v,j)=>'<span>'+['Clean','Robust','Robust with recalibration'][j]+' <b>'+v+'/12</b></span>').join('');
+}
+el('setting').onchange=draw;draw();
+</script></html>
