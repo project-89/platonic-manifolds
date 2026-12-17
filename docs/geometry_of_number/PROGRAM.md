@@ -129,7 +129,7 @@ At matched time and total strength, use the same local impulse to predict which 
 
 ### R-P1 · Can a response identify the ingredients of multiplication?
 
-**HYPOTHESIS · Parallel study.** The prime experiment lives on `research/euler-prime-geometry`, starting from the arithmetic notebook at `347eef64137c21ffbd1dbd2c7ef8a6c04678c611`. Its protocol and results belong under `experiments/geometry_of_number/primes/` and `results/geometry_of_number/primes/` there. The common mathematical results and memory program remain in this notebook. The experiment needs its own receipt before any numerical claim.
+**HYPOTHESIS · Parallel study.** The prime experiment lives on `research/euler-prime-geometry`, starting from the arithmetic notebook at `347eef64137c21ffbd1dbd2c7ef8a6c04678c611`. Its protocol and results belong under `experiments/geometry_of_number/primes/` and `results/geometry_of_number/primes/` there. The common mathematical results and memory program remain in this notebook. The following design questions preceded its separate measurements.
 
 - Can a reader recover the unordered set of primitive symbols, then reconstruct the count of each ingredient in each symbol under one common relabeling? Keep the number of ingredients, factor counts, prime names and usual order hidden.
 - Hold back the only visible decomposition of some composites. Compare with the rule that anything absent from the output column is prime. Separate raw observations from a declared filter, direct algebra and frozen connections at the same accumulated pull.
@@ -137,9 +137,25 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **PROVEN (Lean 4).** The [exact test and its limits](../../experiments/geometry_of_number/prime_endpoint/README.md) delimit this experiment. A full finite response can contain extra directions. An ideal endpoint can lose precisely those directions when the supplied products constrain it enough.
 
+**PRELIMINARY / EXPLORATORY · R-P1 completed.** On the isolated branch at `d1480883b4f0294dad7d32e5db77640f417a96f3`, both the generators and all counts were recovered for 24/24 complete and 24/24 partly masked tables. Sparse cases gave 0/24. Fixed connections and direct algebra made identical final predictions. See `experiments/geometry_of_number/primes/README.md` in that checkout. Raw manifest SHA-256 `0e23a905122a4d85157e1b984ecb0297a20af165c9260a6b724031a21c4101aa`.
+
+### R-P2 · How much precision does a count require?
+
+**PRELIMINARY / EXPLORATORY · Completed.** Holding those records fixed, a paired error sweep found that the reader started declining correct counts before losing the identities of the ingredients. For partly masked tables, exact accepted counts first fell below 90% at 60 µrad per phase reading. The primitive sets crossed at 100 µrad. Dimension remained correct through 320 µrad. At 60 µrad, 12 of 13 misses had the full count table correct after rounding but failed the reconstruction tolerance. Living and matched frozen controls each gave 537/1,152 exact noisy masked tables. These are repeated measurements on finite synthetic cases.
+
+**PRELIMINARY / EXPLORATORY · Replay.** In `research/euler-prime-geometry`, see `experiments/geometry_of_number/primes/robustness/{README,REPLAY,POST_RUN_REVIEW}.md`. Source `a2750eb525be779f0a152fea5842fb8e2a4dbc1e`, raw `a4199bbb633ce8e0d09002766b25b0e854241db5`, report `6c2020505272b2248971c1d1f05376e9bf7015f6`. Raw manifest SHA-256 `31c6f7ab9c75ff1e332557b832d4eb9863b7ccc2735164196d06e182a63b0381`. This notebook records the findings and leaves the branch and raw files separate.
+
+**HYPOTHESIS · R-P3 proposed.** Can checking a refused count against the visible multiplication rules recover exact answers on fresh cases without admitting more wrong ones? Compare the locked reader, rounding alone and a rule that checks consistency using only visible relations. Measure wrong accepted counts alongside recoveries, and include underdetermined tables. Withhold a claim of safe recovery if wrong acceptances increase.
+
 ### R-U6 · Can we still read a turn after another history?
 
 **HYPOTHESIS.** Write independent signs on two closed triangles. Compare disjoint sites, a shared site and a shared ordered relation where the table permits it. On XOR, two different closed triples sharing a pair must share the third site, so use a repeated triangle as the full-overlap control. Cross the two independent signs and reverse the write order. Match each sign's age and work accounting against an isolated write. Measure circulation, first-sign and second-sign recall after an identical reset. Use fixed and pair-averaged controls, an explicit sum of isolated responses and the same register baseline. Vary spacing and independently fixed measurement noise. Failure on disjoint triangles at margins that pass in isolation would refute clean composition for that regime. Matching the sum leaves simple addition sufficient.
+
+**PRELIMINARY / EXPLORATORY · Completed.** [Report](../../experiments/geometry_of_number/directional/README.md) · [Replay](../../experiments/geometry_of_number/directional/REPLAY.md) · [Independent checks](../../experiments/geometry_of_number/directional/POST_RUN_REVIEW.md). At both waits the reader met the specified noise bound for both turns on all distinct pairs. Adding age-matched solitary responses gave every clean decision. Opposite turns written to the same address produced the earlier sign. A separate post hoc read of the amplitude distinguished both signs using extra calibration. Source `41712782512c57d955e517e171bd3fb51e5db885`, raw `b7889717c132baf418c67741d5d3a79f35364935`, report `e4ef10c509be9960566be1e3acb506abb5e75a0d`.
+
+### R-U7 · Can we predict the size of a reply on a fresh schedule?
+
+**HYPOTHESIS · Proposed.** Lock a reader using solitary calibration from a development schedule only. Vary background strength independently of elapsed time. Hold out cue locations and spacings, mix all sign pairs, compare the direct register with a simple weighted sum, and test equal solitary amplitudes as a collision control. Count abstentions. If recovering order depends on matching the exact schedule, limit the claim to calibrated amplitude reading. Equal-strength opposite turns should be especially informative about cancellation.
 
 **HYPOTHESIS · Separate scalar test.** Vary writer age and isolate the first site's own sensitivity from the product signal. Predict which answer it will displace before a fresh run. Any reader allowed additional probes must disclose the extra information and compare against the same budget. Keep the set of eligible cues fixed across loads when testing a capacity limit.
 

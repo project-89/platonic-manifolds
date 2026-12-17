@@ -204,3 +204,28 @@ for (const mode of ['reset','forecast','edited','natural']) {
     }));
 }
 console.log('PASS orientation, memory and inversion figures against the three independent reports');
+
+{
+    const root = '../../../results/geometry_of_number/directional/';
+    const {elements: ui} = figure(root + 'comparison');
+    const report = JSON.parse(readFileSync(new URL(root + 'run/report.json', import.meta.url), 'utf8'));
+    for (const [wait, section] of Object.entries(report)) {
+        ui.wait.value=wait;
+        for (const [eps, groups] of Object.entries(section.sweep)) {
+            ui.eps.value=eps;
+            for (const view of [0,1,2,3,4]) {
+                ui.view.value=String(view);
+                ui.view.onchange();
+                const cells = Array.from(ui.rows.innerHTML.matchAll(/<strong>(\d+\/\d+)<\/strong>/g), m=>m[1]);
+                const expected = ['apart','shared','repeat_same','repeat_opposed'].flatMap(name => {
+                    const r = groups[name];
+                    const n = section.groups[name].histories * ([2,4].includes(view) ? 32 : 1);
+                    return [r.guaranteed, r.known_site, r.sampled.live, r.alone, r.sampled.sum][view]
+                        .map(hit=>hit+'/'+n);
+                });
+                assert.deepEqual(cells,expected);
+            }
+        }
+    }
+    console.log('PASS all 80 two-turn views against the R-U6 report');
+}

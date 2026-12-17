@@ -19,6 +19,7 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "directional/comparison.html": ("turns", "History · Can two turns survive together?", 610, 815),
     DATA / "response/comparison.html": ("mirrors", "History · Inverse choices, memory and direction", 734, 1020),
     DATA / "universes/comparison.html": ("universes", "Product tables · Simultaneous and delayed touches", 576, 716),
     DATA / "trace/comparison.html": ("trace", "Experiment · When can a quiet listener remember?", 635, 785),
@@ -66,7 +67,7 @@ def checked_proofs():
         records.append(receipt)
     # Later receipts use one file each and the pinned Foundation environment.
     for prefix in ("trace/lean", "universes/lean", "universes/interaction",
-                   "inversion/lean", "orientation_proof", "primitive_rays",
+                   "inversion/lean", "orientation_proof", "directional_proof", "primitive_rays",
                    "additive_view", "finite_response", "prime_endpoint"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
@@ -130,7 +131,8 @@ def chapter(source, references):
                      ("Reading a hidden product", "living"),
                      ("A memory with a deadline", "trace"),
                      ("When grouping changes the answer", "universes"),
-                     ("When a mirror leaves a trace", "mirrors")],
+                     ("When a mirror leaves a trace", "mirrors"),
+                     ("Can two turns survive together?", "turns")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -153,7 +155,9 @@ def figure(label):
 def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
-    sources.update((DATA / "response/SHA256SUMS", TRACK / "inversion/REVIEW.md",
+    sources.update((DATA / "directional/SHA256SUMS", TRACK / "directional/PROTOCOL.md",
+                    TRACK / "directional/REVIEW.md", TRACK / "directional/POST_RUN_REVIEW.md",
+                    TRACK / "directional_proof/REVIEW.md", DATA / "response/SHA256SUMS", TRACK / "inversion/REVIEW.md",
                     TRACK / "inversion/POST_RUN_REVIEW.md", TRACK / "inversion/PROTOCOL.md",
                     TRACK / "capacity/PROTOCOL.md", TRACK / "dimensions/PROTOCOL.md",
                     DATA / "universes/SHA256SUMS", TRACK / "universes/REVIEW.md",
