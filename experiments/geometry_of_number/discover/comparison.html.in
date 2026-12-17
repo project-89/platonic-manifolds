@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When can a different question settle the forecast?</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#202630,#f1f2f7));--sub:color-mix(in srgb,var(--ink) 78%,transparent);--line:color-mix(in srgb,var(--ink) 17%,transparent);--a:var(--chart-2,light-dark(#097469,#50c7b6));--b:var(--chart-1,light-dark(#365abb,#9aaff9))}
+body{margin:0;font:14px/1.5 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+p{margin:0 0 12px}.controls,.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+select{display:block;margin-top:4px;box-sizing:border-box;width:100%;color:var(--ink);font:inherit;border:1px solid var(--line);background:var(--card,Canvas);border-radius:6px;padding:7px 8px}
+label,footer,.muted{color:var(--sub);font-size:12px}select{font-size:14px}
+.compare{border-block:1px solid var(--line);margin:16px 0 12px;align-items:center;padding:16px 0}
+svg{color:var(--ink);width:100%;height:182px;display:block}svg text{font-size:13px;font-weight:550;fill:currentColor;text-anchor:middle}
+svg circle{fill:color-mix(in srgb,var(--ink) 10%,transparent);stroke:var(--line)}
+svg path{fill:none;stroke-width:2;stroke:currentColor}
+#left,#right{font-size:12px}.bar{height:22px;display:flex;gap:2px;margin:5px 0;border-radius:4px;overflow:hidden}
+.bar span{display:grid;place-items:center;font-size:12px;font-weight:650}
+.negative{background:color-mix(in srgb,var(--b) 28%,transparent)}
+.positive{background:color-mix(in srgb,var(--a) 30%,transparent)}
+.legend{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--sub);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+#chart{font-variant-numeric:tabular-nums}.info{font-size:13px;margin-top:12px}
+#result{display:block;margin:0 0 4px;font-size:16px}
+#explain{margin-bottom:10px}
+@media(max-width:530px){.compare,.controls{grid-template-columns:1fr;gap:9px}.compare{margin:12px 0;padding:8px 0 12px}svg{height:158px}}
+</style></head><body>
+<p>Each corner has a hidden color, light or dark. A side says <b>yes</b> when its ends differ. Can asking about the bottom side settle the top?</p>
+<div class="controls"><label>Known side answers<select id="clues"><option value="0">Left no · right no</option><option value="1">Left no · right yes</option><option value="2">Only left no</option><option value="3">Neither known</option></select></label>
+<label>Assumption<select id="family"><option value="0">Colors on corners</option><option value="1">Exclude the all-no table</option><option value="2">Independent side answers</option></select></label></div>
+<div class="compare">
+<svg viewBox="0 0 284 180" role="img" aria-label="The target is the top side of a loop. The question is the bottom side. The left and right sides can supply clues.">
+<path d="M76 35 H208" style="stroke:var(--b)"/><path d="M76 145 H208" style="stroke:var(--a)"/>
+<path id="west" d="M60 51 V129"/><path id="east" d="M224 51 V129"/>
+<circle cx="60" cy="35" r="16"/><circle cx="224" cy="35" r="16"/><circle cx="224" cy="145" r="16"/><circle cx="60" cy="145" r="16"/>
+<text x="60" y="40">A</text><text x="224" y="40">B</text><text x="224" y="150">C</text><text x="60" y="150">D</text>
+<text x="142" y="22">Target</text><text x="142" y="168">Ask here</text>
+<text id="left" x="35" y="94"></text><text id="right" x="249" y="94"></text>
+<text id="worlds" x="142" y="88" style="font-size:22px"></text><text x="142" y="108" style="font-weight:400;font-size:12px">possible tables</text>
+</svg>
+<div><strong>What each reply leaves possible</strong>
+<div id="chart"></div>
+<div class="legend"><span><i class="negative"></i>Target no</span><span><i class="positive"></i>Target yes</span></div>
+</div></div>
+<section aria-live="polite"><strong id="result"></strong><p id="explain"></p></section>
+<footer id="reading"></footer><footer>PRELIMINARY / EXPLORATORY · Measured example from mask 105101. Counts include two additional answers outside the loop.</footer>
+<script>
+const rows={{CASES}};
+const el=id=>document.getElementById(id);
+function draw(){
+ const i=+el("clues").value,f=+el("family").value,d=rows[i][f];
+ el("left").textContent=i===3?"?":"No";
+ el("right").textContent=["No","Yes","?","?"][i];
+ for(const [id,known] of [["west",i<3],["east",i<2]])el(id).setAttribute("stroke-dasharray",known?"none":"4 5");
+ el("worlds").textContent=d.readings;
+ const max=Math.max(...d.counts.map(([a,b])=>a+b));
+ el("chart").innerHTML=d.counts.map(([a,b],idx)=>'<div class="info">Bottom replies <b>'+(idx?"yes":"no")+'</b></div><div class="bar" style="width:'+100*(a+b)/max+'%">'+[a,b].map((v,k)=>v?'<span class="'+(k?"positive":"negative")+'" style="flex:'+v+'">'+v+'</span>':"").join("")+'</div>').join("");
+ el("result").textContent=d.match?"Ask. Either answer settles the target.":"Abstain. Both target answers remain possible.";
+ el("explain").textContent=f===2?"With independent answers, the colors no longer constrain the sides. The top can change while every other answer stays the same.":d.match?i===0?"Both sides say their ends match. The top must give the same answer as the bottom, even though the table is still uncertain.":"Only one side says its ends match. A trip around the loop changes color an even number of times, so the top must give the opposite answer to the bottom.":f===1?"Excluding the all-no table creates a small imbalance. The sensor reacts, but neither reply rules out either target answer.":"A missing side can change along with the target. The bottom reply alone cannot tell the two possibilities apart.";
+ el("reading").textContent="Bottom signal · "+d.gap.toFixed(2)+" milliradians. The signal-only rule "+(d.asks?"requests a reply.":"abstains.");
+}
+el("clues").onchange=el("family").onchange=draw;draw();
+</script></body></html>
