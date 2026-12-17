@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When should we refuse a completion?</title>
+<style>
+:root{color-scheme:light dark;--ok:var(--chart-2,#148374);--err:var(--chart-5,#be5820);--gray:color-mix(in srgb,currentColor 50%,transparent);--line:var(--border,color-mix(in srgb,currentColor 17%,transparent));--fill:color-mix(in srgb,currentColor 9%,transparent)}
+body{margin:0;color:var(--foreground,CanvasText);font:14px/1.42 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+header,.top,.row{display:flex;align-items:center;gap:10px}.top,header{justify-content:space-between;flex-wrap:wrap}
+select{color:inherit;background:transparent;font:inherit;padding:5px 6px;border-radius:6px;border:1px solid var(--line)}
+.example{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 20px}
+.example div{padding-top:7px;border-top:3px solid var(--err)}.example div+div{border-color:var(--ok)}
+small{display:block;font-size:12px;margin-top:3px}.row{margin-top:12px}
+.label{width:134px}.rail{flex:1;height:12px;background:var(--fill);border-radius:3px;overflow:hidden}.bar{height:100%;background:var(--gray)}
+.ok{background:var(--ok)}.err{background:var(--err)}.value{text-align:right;width:80px;font-weight:600}
+footer{margin-top:14px;padding-top:9px;border-top:1px solid var(--line);font-size:12px}
+p{margin:9px 0 6px;font-size:13px}
+@media(max-width:435px){.label{width:110px;font-size:12px}.value{width:60px;font-size:13px}.row{gap:6px}.example{gap:10px}}
+</style></head>
+<body>
+<header><b>One hidden pair · two possible worlds</b><span>130 &amp; 150 → 245</span></header>
+<p>In both worlds, nine clues suggest the same missing member. The reader checks whether it has seen this pattern of shared and private ingredients in a genuine group.</p>
+<div class="example"><div><b>World A · Refuse</b><small>Pattern absent. The group is illegal here.</small></div><div><b>World B · Accept</b><small>Pattern present. The group is legal here.</small></div></div>
+<div class="top"><label for="view"><b>Test results</b></label><select id="view">
+<option value="2">Original rule · ¾ visible</option><option value="1">Original rule · ½ visible</option><option value="0">Original rule · ¼ visible</option><option value="3">Changed rules · first test</option><option value="4">Changed rules · fresh ties</option></select></div>
+<main id="out" aria-live="polite"></main>
+<footer>Preliminary · The example uses anonymous site numbers from the first mask and was selected after the run. Counts combine repeated views of the same finite tables.</footer>
+<script>
+const data={"ordinary": [[40842, 14766, 14764, 7788, 7481], [27234, 25911, 25911, 48651, 3317], [13626, 13626, 13626, 110490, 0]], "change": [11340, 9787, 45, 0, 0], "fresh": [11340, 11340, 5670.0, 7560, 3780]};
+const menu=document.getElementById('view'),out=document.getElementById('out');
+const num=x=>x.toLocaleString('en-US');
+function row(label,x,n,tone=''){
+ return '<div class="row"><span class="label">'+label+'</span><div class="rail"><div class="bar '+tone+'" style="width:'+100*x/n+'%"></div></div><span class="value">'+num(x)+'</span></div>';
+}
+function draw(){
+ const i=Number(menu.value);
+ if(i<3){
+  const [n,before,after,bad,left]=data.ordinary[i];
+  out.innerHTML='<p>Of '+num(n)+' hidden genuine questions, '+num(before)+' were answered correctly before the check and '+num(after)+' afterward.</p>'+
+   row('Correct before',before,n)+row('Correct after',after,n,'ok')+
+   '<p>False answers remaining out of '+num(bad)+' initial mistakes</p>'+
+   row('Before check',bad,bad)+row('After check',left,bad,'err');
+ }else{
+  const [n,a,b,c,d]=i===3?data.change:data.fresh;
+  out.innerHTML='<p>Correct in both worlds on the same question, out of '+num(n)+'</p>'+
+   (i===3?row('Example check',a,n,'ok')+row('Fixed rule',b,n)+row('Swapped lists',c,n)+row('Identical clues',d,n)+
+   '<p>Failed the required standard in one mask. An arbitrary label broke a tie.</p>':
+   row('Conflict check',a,n,'ok')+row('Arbitrary mean',b,n)+row('First naming',c,n)+row('Names swapped',d,n)+
+   '<p>Fresh cases selected for a tie. Each choice was tested against the same evidence.</p>');
+ }
+}
+menu.onchange=draw;
+draw();
+</script></body></html>
