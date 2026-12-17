@@ -62,6 +62,16 @@ The earlier discussion advantage did not replicate. The best possible
 rotation of full centered chemistry directions reached mean cosine 0.542.
 This follow-up sits outside the locked manuscript evidence.
 
+**PRELIMINARY / EXPLORATORY** · [M2D-L6 paper note and figure](AUTHOR_TRANSFER.md)
+change the writer and extend language width to 4,096 dimensions.
+With structure-only queries, Top-10 reached 31.25% on ChEBI ↔ NCIt
+and 14.96% on ChEBI ↔ Wikipedia, versus 9.66% and 8.03% with
+shuffled reference pairs. Weighted counts reached 32.39% and
+14.23%. The extra width helped clearly only on the earlier English
+sets. In a post hoc check the fit lost its advantage against the
+closest structural rival. This follow-up is outside the locked
+manuscript evidence. [Explore the results](../../../results/molecular_2d_crosswidth/comparison.html).
+
 ## Replay without a GPU
 
 Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.

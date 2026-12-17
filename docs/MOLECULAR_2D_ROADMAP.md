@@ -4,14 +4,27 @@
 
 ## Story Emerging from the Data
 
-A molecular structure helped find its own description after calibration
-on other molecules. The advantage of reading chemistry did not repeat
-on new molecular families. Wider language maps helped even after the
-words inside each paper were shuffled. The next test should hold chemical
-facts constant while independent writers change the words used to
-express them.
+When we changed the writer, a molecular structure could still
+help find its own description. Mixing up the example pairs
+weakened the search. Counting words worked about as well as
+reading chemistry papers. The hardest choice was between a
+molecule and its closest relative. The next experiment should
+give both answers the same family language and test the fact
+that distinguishes them.
 
 ## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [M2D-L6 transfer across sources](../experiments/molecular_2d_crosswidth/README.md)** ·
+At 4,096D the chemistry map placed the right description in the
+Top-10 at 31.25% on 88 ChEBI ↔ NCIt pairs and 14.96% on 137
+ChEBI ↔ Wikipedia pairs. Shuffled calibration reached 9.66% and
+8.03%. Weighted counts reached 32.39% and 14.23%. Transfer met
+the locked rule. Chemistry specificity and general width gains
+failed. Only the earlier English sets cleared the last doubling
+(+1.66 points). A post hoc check against the nearest structure gave
+53.81% and 45.41% wins versus 53.89% and 51.40% under shuffled
+calibration. [Paper note](../papers/drafts/molecular_geometry/AUTHOR_TRANSFER.md)
+· [Inspect the comparison](../results/molecular_2d_crosswidth/comparison.html).
 
 **PRELIMINARY / EXPLORATORY · [M2D-L5 literature and width](../experiments/molecular_2d_literature/README.md)** ·
 On 512 new structures, chemistry gave 15.14% Top-10 at 100M tokens and
@@ -793,13 +806,29 @@ with uncertainty spanning zero against broader science and counts.
 The original aim of two independent fact-matched accounts per new
 molecule and matching term frequencies across corpora remains open.
 
-**M2D-L6 · HYPOTHESIS** · Collect independent accounts of the same
-chemical facts on new structures. Compare both directions against
-weighted counts and within-article order shuffles. Predefine matching
-for wording overlap, term exposure and close alternatives. Retain
-first place and shortlist retrieval. Test whether expanding language
-width still helps when wording is controlled. A 1B chemistry atlas
-remains a distinct scale question. Coordinate data acquisition with L3E.
+**M2D-L6 · PRELIMINARY / EXPLORATORY** · [Width and separate editorial sources](../experiments/molecular_2d_crosswidth/README.md)
+tested shared facts in independently credited descriptions, with
+blind review by two AI readers. Distinct authorship and identical
+fact inventories are unverified. The largest NCIt fingerprint group
+strongly affected raw alignment. Removing its 16 members reduced
+CKA from .628 to .370. Counts, shuffled words and broad science
+remain competitive. This limits the interpretation of shortlist
+transfer as evidence for a common rotation.
+
+**M2D-L7 · HYPOTHESIS** · Test a choice between close structural
+relatives on fresh families. Select pairs by structure before
+reading scores. Require independently checked passages that share
+the family and differ on one verifiable chemical fact. Match wording,
+length and term exposure. Include reciprocal choices so favoring
+the same generic description cannot win both. Keep test families
+out of the reference set and report reference distance. A win needs
+the structure to identify the distinguishing fact beyond shuffled
+references, weighted counts and broad science in both directions.
+Lock the sample, power calculation, decision rule and pair-level
+uncertainty before scoring. If only the broad shortlist works,
+retain a family-level interpretation. A 1B chemistry atlas and a
+joint sweep of reference count and fitted rank are separate scale
+questions. Coordinate acquisition with L3E.
 
 **HYPOTHESIS** · Reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
 on the same molecular vocabulary. Use nested prefixes with a fixed domain
