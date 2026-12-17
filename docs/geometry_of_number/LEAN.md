@@ -39,6 +39,11 @@ Our proofs have established those limits. They also give us a constructive resul
 | 3 · additive span and row representation | [Coordinate mixing](../../experiments/geometry_of_number/additive_view/README.md) | [Kernel record](../../experiments/geometry_of_number/additive_view/receipt.json) |
 | 5 · finite matrix exponential obstruction | [Finite response](../../experiments/geometry_of_number/finite_response/README.md) | [Kernel record](../../experiments/geometry_of_number/finite_response/receipt.json) |
 | 3 · anonymous generator recovery at an exact endpoint | [Endpoint recovery](../../experiments/geometry_of_number/prime_endpoint/README.md) | [Kernel record](../../experiments/geometry_of_number/prime_endpoint/receipt.json) |
+| 2 · common isometry preserves both language contrasts | [Rotations](../../experiments/geometry_of_number/ring_rotation/README.md) | [Kernel record](../../experiments/geometry_of_number/ring_rotation/receipt.json) |
+| 16 · parity cancellation, counterexample and change of root | [Anonymous groups](../../experiments/geometry_of_number/role_blind_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/role_blind_proof/receipt.json) |
+| 8 · unique false proposal for every incompatible pair at full visibility | [Post hoc explanation](../../experiments/geometry_of_number/overcompletion/README.md) | [Kernel record](../../experiments/geometry_of_number/overcompletion/receipt.json) |
+
+**PROVEN (Lean 4)** · [Rotation.lean](../../experiments/geometry_of_number/ring_rotation/Rotation.lean) preserves the difference of two sums of inner products and the nearer-candidate margin under a single linear isometry. [RoleBlind.lean](../../experiments/geometry_of_number/role_blind_proof/RoleBlind.lean) proves conditional uniqueness and output ambiguity. [Overcompletion.lean](../../experiments/geometry_of_number/overcompletion/Overcompletion.lean) extends its invalid example to the full family. These local proofs leave empirical scores and partial visibility rates to separate checks.
 
 **PROVEN (Lean 4)** · [OffsetBound.lean](../../experiments/geometry_of_number/offset_bound/OffsetBound.lean) gives necessary and sufficient compatibility for a real-valued reader on a specified family, plus a conditional normalization bound. [Minimum.lean](../../experiments/geometry_of_number/minimum_proof/Minimum.lean) reduces mixed products to at most one square apiece and proves the three-question minimum. Both are local results pending Foundation integration.
 
@@ -128,5 +133,13 @@ done
 The [fan](../../experiments/geometry_of_number/trace/lean/README.md), [Latin](../../experiments/geometry_of_number/universes/lean/README.md), [interaction](../../experiments/geometry_of_number/universes/interaction/README.md), [inversion](../../experiments/geometry_of_number/inversion/lean/README.md) and [orientation](../../experiments/geometry_of_number/orientation_proof/README.md) replays require the prebuilt Riemann Foundation delivery specified above.
 
 See the [combined replay](../../experiments/geometry_of_number/prime_endpoint/README.md) for the prime proof modules. The checker builds the two local dependencies in a temporary directory and leaves Foundation untouched.
+
+Use a prebuilt Foundation checkout at `e8c700f5854039655f18c672d0daee133d08f711` for the recent language and anonymous group additions. Set `FOUNDATION` to that checkout.
+
+```sh
+for group in ring_rotation role_blind_proof overcompletion; do
+    python3 -B "experiments/geometry_of_number/$group/check.py" --foundation "$FOUNDATION"
+done
+```
 
 The checkers verify local source digests and theorem dependencies under the pinned toolchain and mathlib. They allow only propext, Classical.choice and Quot.sound. They use existing compiled dependencies. Software behavior and experimental outcomes have separate [early](../../experiments/geometry_of_number/REPLAY.md) and [order](../../experiments/geometry_of_number/order_clues/REPLAY.md) replays.

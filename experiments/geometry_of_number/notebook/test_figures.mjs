@@ -420,3 +420,27 @@ console.log('PASS orientation, memory and inversion figures against the three in
     }
     console.log('PASS all four question budgets and both plans across the finite family');
 }
+
+{
+    const root='../../../results/geometry_of_number/role_blind/';
+    const {elements,run}=figure(root+'comparison');
+    const {totals}=JSON.parse(readFileSync(new URL(root+'run/report.json', import.meta.url)));
+    assert.equal(elements.size.value,'7');
+    for(const d of [4,5,6,7]){
+        elements.size.value=String(d);
+        elements.size.onchange();
+        const sections=elements.plot.innerHTML.split('<section>').slice(1);
+        assert.equal(sections.length,3);
+        for(const [i,section] of sections.entries()){
+            const t=totals[d+'_'+(i+1)];
+            const {correct,total}=t.held.live;
+            const bad=t.invalid.live;
+            assert.deepEqual(Array.from(run('data['+d+']['+i+']')), [correct,total,bad.wrong,bad.total]);
+            for(const [a,b] of [[correct,total],[bad.wrong,bad.total]]){
+                assert(section.includes(a+' of '+b+'"'));
+                assert(section.includes('>'+ (100*a/b).toFixed(1)+'%</b>'));
+            }
+        }
+    }
+    console.log('PASS genuine and incompatible pairs at all twelve table sizes and budgets');
+}

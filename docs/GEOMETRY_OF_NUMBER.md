@@ -12,11 +12,17 @@ This matters for our work on language and physics. We hid the names of numbers a
 
 **A still picture hid the answers.** We started every clock pointing the same way and touched each in turn. With enough multiplication facts connecting them, their movements revealed every missing answer we asked for. Fixed connections given the same total pull did just as well. We then gave the same clocks different histories. Their hands came back together, yet a nudge still revealed which event had come first. The answers followed the connections when we exchanged them. Given enough time, that record grew too faint to read.
 
+**We then erased the arrows.** Imagine seeing which symbols appear together without any mark for the product. Our reader could complete genuine groups and still invent groups that could never exist. We can explain both outcomes by the same rule for canceling shared ingredients.
+
 **Start with the [Riemann notebook](geometry_of_number/README.md)** for the story of how we reached this question. The [illustrated edition](../results/geometry_of_number/notebook.html) includes a plane you can turn and clocks you can question.
 
 ## Technical Details & Receipts
 
 **HYPOTHESIS** · Local research charter, opened 15 December 2026 in Platonic Manifolds. Named for Bernhard Riemann. [Experimental report](../experiments/geometry_of_number/README.md) · [Interactive results](../results/geometry_of_number/comparison.html) · [Formal scope](../experiments/geometry_of_number/lean/README.md) · [Replay](../experiments/geometry_of_number/REPLAY.md) · [Checksums](../results/geometry_of_number/receipts.sha256).
+
+**PRELIMINARY / EXPLORATORY** · [When Numbers Are Words](../papers/drafts/zeronn_geometry_of_number/README.md) gathers the early ZeroNN tests, the [illustrated draft](../papers/drafts/zeronn_geometry_of_number/main.pdf) and their independent replay. The [anonymous group study](../experiments/geometry_of_number/role_blind/README.md) tests a different input and a supplied overlap rule. The [comparison](../results/geometry_of_number/role_blind/comparison.html) shows how correct and false answers grow together.
+
+**PROVEN (Lean 4)** · [Role ambiguity](../experiments/geometry_of_number/role_blind_proof/README.md) survives even complete evidence about unordered groups. [Every incompatible pair](../experiments/geometry_of_number/overcompletion/README.md) gets a false proposal under the specified rule at full visibility in this Boolean family. These local results leave alternative readers open.
 
 ### What object are we studying?
 

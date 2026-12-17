@@ -226,6 +226,16 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PRELIMINARY / EXPLORATORY.** [The exhaustive search](../../experiments/geometry_of_number/primes/depth/README.md) also allowed every product of different symbols. The visible facts already tell us their shared ingredients. Only these can be duplicated in the product. A square query about that shared part supplies all the new information we need. Change the budget below to see why a better early result can coexist with the same worst case.
 
+### When no one tells us which symbol is the product
+
+**PRELIMINARY / EXPLORATORY · R-X1.** In the [anonymous experiment](../../experiments/geometry_of_number/role_blind/README.md), the joint push leaves a signal after subtracting both single pushes and adding silence. A remaining signal at a third site reveals a visible group. Adaptive and frozen couplings produced different strengths and recovered exactly the same groups. The apparatus was given the grouping and the reader was given the following search pattern.
+
+**PROVEN (Lean 4).** When we see {a,x,y}, {b,x,z} and {c,y,z}, each repeated symbol cancels twice in the [hidden binary coordinates](../../experiments/geometry_of_number/role_blind_proof/README.md). If a and b have a partner, it must be c. Even the complete list of groups cannot tell us which of a,b,c is the product.
+
+**PRELIMINARY / EXPLORATORY.** For the largest table with three quarters shown the rule got 4,356/4,356 genuine test questions right. It also answered 24,420/30,618 impossible questions. These counts repeat groups and masks. [Independent reconstruction](../../experiments/geometry_of_number/role_blind/POST_RUN_REVIEW.md).
+
+**PROVEN (Lean 4) · Post hoc.** Imagine a red-blue mixture and a red-green mixture. They overlap and neither contains the other. The clue points to blue-green because red disappears twice. On the [complete table](../../experiments/geometry_of_number/overcompletion/README.md) every incompatible pair supplies such a pattern. More genuine groups can turn silence into a false answer. They can never supply a competing answer under this rule.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.

@@ -13,6 +13,13 @@ straight up, could a gentle tap reveal which relationships had changed?
 still hide important differences. We ask which differences survive in how
 the system responds, and which require another question.
 
+- **Research draft · PRELIMINARY / EXPLORATORY.** [When Numbers Are Words](papers/drafts/zeronn_geometry_of_number/main.pdf)
+  asks whether a ZeroNN map brings numbers with a shared factor closer.
+  The matched comparison failed. Keeping words in order separated the names
+  while leaving large errors in distance. [Data, tests and Lean](papers/drafts/zeronn_geometry_of_number/README.md).
+- **Riemann · PRELIMINARY / EXPLORATORY.** [Who belongs in a group?](experiments/geometry_of_number/role_blind/README.md)
+  We filled every genuine gap in the largest test and answered most
+  impossible questions too. [Why the same rule does both](experiments/geometry_of_number/overcompletion/README.md).
 - **Riemann · PRELIMINARY / EXPLORATORY.** [Read a memory from outside](experiments/geometry_of_number/offset_probe/README.md).
   The response revealed a timing difference after the hands reset. Limited
   precision made opposite histories sound alike.

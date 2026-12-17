@@ -233,6 +233,14 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **HYPOTHESIS · R-U11 proposed.** Test held-out strengths and waits at finer precision. Lock a reader that bounds compatible offsets from independent development data, withholding evaluation schedules and labels. Compare at equal coverage with normalization and a repeated reading. Abstentions count against coverage. Keep the original precision as a negative control.
 
+### R-X1 · Can we recover a missing member without a product label?
+
+**PRELIMINARY / EXPLORATORY · Conditional completion passed. General validity failed.** [Protocol](../../experiments/geometry_of_number/role_blind/PROTOCOL.md) · [Study and controls](../../experiments/geometry_of_number/role_blind/README.md) · [Replay](../../experiments/geometry_of_number/role_blind/REPLAY.md). The six primary masks yielded 4,356/4,356 correct on promised pairs and 24,420/30,618 false commitments on incompatible pairs. The live, frozen and direct paths must tie after lossless detection. The anonymous rule was supplied. Lock `bdba7e33eb8c71e6947f790038589eda4bf5ec77`, raw `82059e6105b96db73c1a71e3d587d23c17ba7298`, report `36511c193d686f6ffef1163989d4354676599846`. Raw receipt SHA-256 `c5981c339543a0e5d80dc68f8da2987d80dbba28d9c1e34a50520ffd091cf185`.
+
+**PROVEN (Lean 4).** [Changing the root](../../experiments/geometry_of_number/role_blind_proof/README.md) preserves the unordered data and allows any member of an individual event to count as its product. The [post hoc theorem](../../experiments/geometry_of_number/overcompletion/README.md) forces a false answer on every incompatible pair when all genuine groups are shown.
+
+**HYPOTHESIS · R-X2 proposed.** Can an independent test of compatibility use the pattern of neighboring groups to reject false proposals at fixed coverage? Lock an unused size, hide roles and memberships, compare against degree alone, witness count and random abstention. Require fewer false commitments at matched genuine completion, accounting for all withheld pairs. If only overall response rate changes, retire the claim. Product direction requires separate evidence.
+
 ### Crossed worlds · Where did the shape enter?
 
 **HYPOTHESIS · Companion to the lattice experiments.** Use synthetic worlds with an inspectable answer key. Keep a common reserved, uncensored set of probes in each world. Specify corresponding probes and units before cross-world comparisons.

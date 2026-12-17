@@ -24,11 +24,17 @@ We found a reason to listen before deciding what to ask next. In a multiplicatio
 
 The arithmetic question gave us a different kind of limit. Choosing carefully after a reply let us finish some searches earlier. When we insisted on a guarantee for every table, even a reader free to ask about any product needed as many questions as a well-chosen fixed list.
 
+We pushed the erasure further. Hide even which symbol is the product. We could still find missing members of genuine groups, yet the same method made convincing proposals for groups that could never exist. It mattered enormously whether the question itself came with a promise.
+
 ## Technical Details & Receipts
 
 **HYPOTHESIS · Research notebook, 16 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.
 
 [Portable illustrated edition](../../results/geometry_of_number/notebook.html) · [Research plan](PROGRAM.md) · [Lean map](LEAN.md) · [Charter](../GEOMETRY_OF_NUMBER.md) · [How to extend this record](../../experiments/geometry_of_number/notebook/README.md)
+
+### From the language map to unnamed groups
+
+**PRELIMINARY / EXPLORATORY** · The internal draft [When Numbers Are Words](../../papers/drafts/zeronn_geometry_of_number/MANUSCRIPT.md) asks whether shared factors leave a trace when the numerals and their gaps are held fixed. [Evidence and replay](../../papers/drafts/zeronn_geometry_of_number/REPLAY.md) · [Independent review](../../papers/drafts/zeronn_geometry_of_number/audits/r1.md). The [anonymous group study](../../experiments/geometry_of_number/role_blind/README.md) takes the opposite starting point. We supply relationships and remove name, scale and direction. Compare [genuine and impossible pairs](../../results/geometry_of_number/role_blind/comparison.html). The two studies have separate inputs and endpoints.
 
 ### The paired studies
 

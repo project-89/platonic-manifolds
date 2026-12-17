@@ -19,6 +19,7 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "role_blind/comparison.html": ("blind", "Anonymous groups · Is there a missing member?", 470, 600),
     DATA / "offset_probe/comparison.html": ("offset", "History · Can opposite memories sound alike?", 570, 755),
     DATA / "primes/depth/paths.html": ("depth", "Arithmetic · How many tables remain possible?", 465, 590),
     HERE / "followup.html": ("adapt", "Arithmetic · When the first reply changes the question", 590, 960),
@@ -79,7 +80,8 @@ def checked_proofs():
                    "inversion/lean", "orientation_proof", "directional_proof", "primitive_rays",
                    "additive_view", "finite_response", "prime_endpoint", "turn_code_proof", "packed_proof",
                    "second_probe_proof", "square_proof", "strength_time_proof", "quiet_flow_proof",
-                   "adaptive_square_proof", "offset_bound", "minimum_proof"):
+                   "adaptive_square_proof", "offset_bound", "minimum_proof",
+                   "ring_rotation", "role_blind_proof", "overcompletion"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
         item = json.loads(receipt.read_bytes())
@@ -152,7 +154,8 @@ def chapter(source, references):
                      ("What stays fixed during silence?", "quiet"),
                      ("When the first reply changes the question", "adapt"),
                      ("Can a listener recover the hidden offset?", "offset"),
-                     ("What would guarantee every table?", "depth")],
+                     ("What would guarantee every table?", "depth"),
+                     ("When no one tells us which symbol is the product", "blind")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -175,7 +178,7 @@ def figure(label):
 def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
-    for folder in ("offset_probe", "primes/depth"):
+    for folder in ("offset_probe", "primes/depth", "role_blind"):
         sources.add(DATA / folder / "SHA256SUMS")
         for name in ("PROTOCOL.md", "REVIEW.md", "POST_RUN_REVIEW.md", "REPLAY.md"):
             sources.add(TRACK / folder / name)
