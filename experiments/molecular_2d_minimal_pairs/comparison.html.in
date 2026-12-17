@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Identifying a one-atom difference</title>
+<style>
+body{margin:0;color:var(--foreground,#1b343e);font:14px/1.43 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+strong,b{font-weight:600}
+p{margin:5px 0 11px}
+small,.muted,.axis{font-size:12px;color:var(--muted-foreground,#596b7a)}
+section{margin:12px 0;padding:12px 0 4px;border-top:1px solid var(--border,#dedede)}
+.row{display:grid;grid-template-columns:145px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px;min-height:28px}
+.row b{text-align:right}
+.track{position:relative;background:var(--secondary,#eceff0);border-radius:3px;height:13px}
+.track::after{position:absolute;content:"";width:0;border-left:1px dashed currentColor;top:-4px;bottom:-4px;left:50%;opacity:.65}
+.bar{display:block;height:100%;border-radius:3px}
+.axis{display:flex;justify-content:space-between;margin:1px 62px 7px 155px}
+header,nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+header{justify-content:space-between;row-gap:7px}
+button,select{font:inherit;font-size:12px;cursor:pointer;color:inherit;background:transparent;border:1px solid var(--border,#ddd);padding:5px 8px;border-radius:var(--radius,6px)}
+option{color:var(--foreground,#1b343e);background:var(--background,white)}
+button[aria-pressed=true]{border-color:currentColor;background:var(--secondary,#ebf0f1);font-weight:600}
+button:hover,select:hover{border-color:currentColor}
+#description{font-size:13px;margin:10px 0}
+#outcomes{margin-top:3px}
+#explain{font-size:13px;margin:4px 0 2px;border-left:3px solid var(--chart-2,#bc682d);padding-left:9px}
+@media(max-width:500px){.row{grid-template-columns:112px minmax(0,1fr) 45px;gap:6px;font-size:12px;min-height:27px}.axis{margin-left:118px;margin-right:51px}button,select{padding:4px 6px}header{gap:5px}}
+</style>
+<strong>Same words, opposite facts</strong>
+<p id="description">“The molecule contains fluorine and lacks chlorine.”<br>“The molecule contains chlorine and lacks fluorine.”</p>
+<div id="summary"></div>
+<div class="axis"><span>0%</span><span>50% chance</span><span>100%</span></div>
+<small>723 held-out pairs · Full element names · Chemistry articles. The whole-sentence reader ties on every pair. Both language fits use explicit roles. The structural control uses separate labeled pairs.</small>
+<section>
+<header>
+<nav id="language" aria-label="Reference wording"></nav>
+<select id="group" aria-label="Changed atom"><option value="all">All changes</option><option value="9-17">F ↔ Cl</option><option value="9-35">F ↔ Br</option><option value="17-35">Cl ↔ Br</option></select>
+</header>
+<p><nav id="readout" aria-label="Scoring rule"></nav></p>
+<div id="outcomes" aria-live="polite"></div>
+<div id="explain"></div>
+</section>
+<section>
+<strong>When the reference spellings change</strong>
+<p class="muted">Post hoc · Same systematic reference structures, chemistry maps and full-name answers.</p>
+<div id="post"></div>
+</section>
+<small>Exploratory · Each spelling swap targets its own atom comparison. Ordinary prose and systematic names use different reference molecules. A pair can be assigned correctly even when the two independent choices agree.</small>
+<script>
+const d=__DATA__;
+const $=s=>document.getElementById(s), pct=x=>(x*100).toFixed(2)+'%';
+const colors=['var(--chart-1,#176c7f)','var(--chart-2,#086950)','var(--chart-3,#946234)','var(--chart-4,#785c9c)'];
+const row=(label,x,c)=>'<div class="row"><span>'+label+'</span><div class="track"><i class="bar" style="background:'+colors[c]+';width:'+pct(x)+'"></i></div><b>'+pct(x)+'</b></div>';
+$('summary').innerHTML=row('Whole sentence',d.pooled,3)+row('Ordinary prose',d.primary.mean,0)+row('Systematic names',d.edits.original.mean,1)+row('Structural control',d.direct.mean,2);
+$('post').innerHTML=row('Original names',d.edits.original.mean,1)+row('Shared spelling',d.edits.collapsed.mean,2)+row('Swapped spellings',d.edits.targeted.mean,3);
+let source='prose',measure='assignment';
+function buttons(id,pairs,fn){
+ for(const [key,label] of pairs){
+ const button=document.createElement('button');button.textContent=label;button.dataset.id=key;
+ button.onclick=()=>{fn(key);update()};$(id).append(button);
+ }
+}
+buttons('language',[['prose','Ordinary prose'],['iupac','Systematic names']],key=>source=key);
+buttons('readout',[['assignment','Match the pair'],['single','One at a time'],['both','Both right']],key=>measure=key);
+$('group').onchange=update;
+function update(){
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String([source,measure].includes(b.dataset.id)));
+ const g=$('group').value,a=d.views[source+'_names'][g];
+ $('outcomes').innerHTML=Object.entries(d.labels).map(([key,label],i)=>row(label,a[key][measure],i)).join('');
+ $('explain').textContent=(g==='all'?'723':'241')+' pairs · '+({assignment:'Did assigning one answer to each structure beat exchanging them?',single:'How often did a structure prefer its own answer when judged alone?',both:'How often did both structures independently prefer the right answer? The dashed line only marks the midpoint here.'}[measure]);
+}
+update();
+</script>
+</html>
