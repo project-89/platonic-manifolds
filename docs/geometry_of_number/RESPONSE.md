@@ -192,6 +192,26 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PROVEN (Lean 4).** Try asking for A squared, then AB squared, in the [example](../../experiments/geometry_of_number/square_proof/README.md). If A squared returns B, then A is a basic ingredient and B is a double. We still have to decide which of C or D is the other basic ingredient. Asking about AB succeeds less often. When it does succeed we learn that both A and B are basic. The best question depends on what we want to know.
 
+### When a clock starts stronger
+
+**PRELIMINARY / EXPLORATORY.** Start with weaker connections and give the clocks a longer rest. Start with stronger ones and shorten the rest. We chose the waits so that without a visit the clocks would finish with the same strength. What happens if someone visits early? The weaker start left a larger record, even though that record had longer to fade. A large reply could mean the second visit reinforced the first, or that the first already left a large mark.
+
+**PRELIMINARY / EXPLORATORY.** On the [unfamiliar starts](../../experiments/geometry_of_number/strength_time/README.md), feeling how hard the first clock pulled back lost its earlier advantage. We could ask a clock we had never touched directly and get the same decisions. Repeating the directional reading and supplying the exact wait also tied the local tap on complete recovery. The first directional measurement still needs the original address.
+
+### What stays fixed during silence?
+
+**PRELIMINARY / EXPLORATORY · Follow-up.** Imagine two runners on the same route who slow down at the same hill. Their distance apart can shrink as they climb. If each runs at the same speed whenever they pass the same spot, the time between their passages stays fixed. In the quiet clocks, the connection strengths play the role of positions. We could see the difference in travel time only by opening up the simulation and inspecting each connection.
+
+**PROVEN (Lean 4).** The [time coordinate](../../experiments/geometry_of_number/quiet_flow_proof/README.md) requires motion at a nonzero speed given by a common function of position, and a coordinate whose derivative is the reciprocal speed. Under those conditions each transformed connection advances at unit speed. The difference of forward and backward travel times around a triangle stays fixed. The proof covers the quiet part. An active visit can change the offset. Near a standstill a small measurement error can hide the difference.
+
+**PRELIMINARY / EXPLORATORY.** In the [solitary controls](../../experiments/geometry_of_number/strength_time/QUIET_REVIEW.md), the early visit already left different offsets before the rest began. A visit made only at the end gave virtually the same response across matched starts. Change the wait below to compare those separate histories.
+
+### When the first reply changes the question
+
+**PROVEN (Lean 4).** Suppose the square of A comes back as B. In the [bounded tables](../../experiments/geometry_of_number/adaptive_square_proof/README.md) we are considering, B must already be a double. We know its square lies outside the table. The remaining possibilities disagree about C. Either C squares to D, or D squares to C. Asking for the square of C tells us which, even when the answer certifies that the square is absent.
+
+**PRELIMINARY / EXPLORATORY.** In the [arithmetic study](PROGRAM.md), skipping the symbol returned by the first answer matched exhaustive planning. Try changing the hidden table below. In some cases the answers still leave multiple tables possible. Declining to decide is essential to the guarantee.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.

@@ -18,6 +18,8 @@ Then we asked what would happen if the numbers themselves were oscillators. Coul
 
 **What would we ask if we could disturb the clocks just once more?** Repeating a familiar question could leave two histories sounding alike. Asking how hard one clock pulled back sometimes distinguished them. In arithmetic, the question most likely to tell us which kind of table we had could still leave its ingredients a mystery. We had to decide which distinction mattered before we could choose a useful question.
 
+We found a reason to listen before deciding what to ask next. In a multiplication table the first answer can tell us that a planned question is already settled. That frees us to ask something genuinely useful. In the clocks, a familiar measurement lost its advantage when we changed how strongly the connections began. Looking inside, we found a difference that could survive even as the visible trace faded. Can we hear that difference from outside?
+
 ## Technical Details & Receipts
 
 **HYPOTHESIS · Research notebook, 16 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.

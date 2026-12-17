@@ -163,7 +163,17 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **PRELIMINARY / EXPLORATORY · Custody.** The 18 relabelings of 8 former masks and 1 symmetric control gave 234 worlds and 3,744 alternative branches, including the no-question control. The checker independently rebuilt the possibilities. All 22 deterministic files matched. In `research/euler-prime-geometry` see `experiments/geometry_of_number/primes/square/{README,REPLAY,POST_RUN_REVIEW}.md`. Lock `8f06aff352e7984ec847a22bc08226bf7d616065`, raw `0b13d25e9d819db00c212ef2c419ae9b3fd7e5b1`, report `667e1b38004cbd01bab18f7236ec365dd34655b9`. Manifest SHA-256 `356421b5446e2022dc4b6fbc22658bd408ab57bedc3a37f0b22fafb4f69971fe`.
 
-**HYPOTHESIS · R-P5 proposed.** Can choosing the second square in light of the first reply safely identify more complete inventories than the best pair of questions fixed beforehand? Enumerate both policies under the same two-query budget. Allow abstention, score family and generators separately, and withhold a benefit if full identification ties or new errors appear.
+**HYPOTHESIS · Original R-P5 proposal.** Can choosing the second square in light of the first reply safely identify more complete inventories than the best pair of questions fixed beforehand? Enumerate both policies under the same two-query budget. Allow abstention, score family and generators separately, and withhold a benefit if full identification ties or new errors appear.
+
+### R-P5 · Can we spend the second question better?
+
+**PRELIMINARY / EXPLORATORY · Table gain PASS.** With 2 exact square replies including certified absence, the best fixed pair identified 6/12 packed tables. Choosing the second in light of the first identified 8/12. No wrong commitments. The binary table always remained ambiguous. Equal family weights give 1/4 and 1/3 complete recovery. The generator-set optima also rose from 6 to 8. Family-only identification tied at 10/12 packed tables. Simply skipping a symbol just returned matched the optimal table policy. The 49,140 transcripts cover 18 relabelings of 9 existing masks, not independent samples.
+
+**PROVEN (Lean 4).** The [sharp two-question theorem](../../experiments/geometry_of_number/adaptive_square_proof/README.md) gives both upper bounds, attaining policies and the binary impossibility for the 13 promised tables. It assumes reliable complete-box replies. There is no inference about the distribution of ordinary primes.
+
+**PRELIMINARY / EXPLORATORY · Custody.** In `research/euler-prime-geometry`, see `experiments/geometry_of_number/primes/second/{README,REPLAY,POST_RUN_REVIEW}.md`. Source `0c166dc57b80831de0155eff80f460812eb30586`, raw `95a786af0680f8225c4bdbf9ebacea5de36e0062`, report `aaddd73094400315038836d29285349706a4b5da`. Raw manifest SHA-256 `c1ca4932977a74d92a6efb589e7e70be7c511ea83ead0ba72f0a3652d8f16828`. All 22 deterministic files replayed exactly.
+
+**HYPOTHESIS · R-P6 proposed.** Identify the smallest number of questions that suffices for every promised table, including the binary one. Compare square-only with arbitrary product queries at equal budget, exact absence and zero mistakes. Require a policy and a lower bound to claim a minimum.
 
 ### R-U6 · Can we still read a turn after another history?
 
@@ -189,7 +199,17 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **PRELIMINARY / EXPLORATORY · Custody.** Lock `9cd0f8773e78cb7173ee159f7fdf126d1afc90b6`, complete raw `d4d7b70880013a407888a4c6350e59976c550c0a`, report `a9ef19ad637a982ca0aa31543f312838a90fa742`. Manifest SHA-256 `2d1e627000beb0bf84cb5072b89b5d0f77b1368775f8062e5b187531549fa8d3`. All 38 deterministic files matched.
 
-**HYPOTHESIS · R-U9 proposed.** Does the restoring measurement travel across a change in starting strength? Cross initial strength and fresh unseen waits, including matched final means. Keep the two-reading budget and lock the cutoff in advance. Compare with a distant site's restoring response, a repeat and a time-informed diagnostic. Report both complete-delay and individual robust counts. If a remote tap ties, withhold any claim that the local response is necessary.
+**HYPOTHESIS · Original R-U9 proposal.** Does the restoring measurement travel across a change in starting strength? Cross initial strength and fresh unseen waits, including matched final means. Keep the two-reading budget and lock the cutoff in advance. Compare with a distant site's restoring response, a repeat and a time-informed diagnostic. Report both complete-delay and individual robust counts. If a remote tap ties, withhold any claim that the local response is necessary.
+
+### R-U9 · Does the old reading work at a new starting strength?
+
+**PRELIMINARY / EXPLORATORY · Transfer and local specificity HONEST NULL.** [Study](../../experiments/geometry_of_number/strength_time/README.md) · [Independent reconstruction](../../experiments/geometry_of_number/strength_time/POST_RUN_REVIEW.md) · [Replay](../../experiments/geometry_of_number/strength_time/REPLAY.md). Local pull, outside pull, true mean, supplied wait and repetition each protected 3/18 changed conditions and 126/216 histories. Their hindsight ceilings were 6, 6, 6, 7 and 5 conditions. Equalizing means gave local and outside probes 2/18 each. Including the original start raises local complete coverage to 8/27 versus 6/27 for repetition, with 186 versus 198 robust histories.
+
+**PRELIMINARY / EXPLORATORY · Follow-up only.** At matched silent endpoints, the solitary early visit left about 1.935 times the response at a weaker start than a stronger one. The late-only response was unchanged to numerical precision. A [diagnostic](../../experiments/geometry_of_number/strength_time/QUIET_REVIEW.md) using individual hidden bonds found a maximum change of 2.27 × 10⁻¹³ in a transformed triangle sum during rest. Independent review confirmed both the difference already present after writing and its retention. The [conditional theorem](../../experiments/geometry_of_number/quiet_flow_proof/README.md) assumes a common nonzero autonomous scalar rate and a differentiable time coordinate.
+
+**PRELIMINARY / EXPLORATORY · Custody.** Lock `8afac84dabb08f2dce0a3fde77116cecde031c30`, raw `47f4e5c4950c0e666bab1664fac6252cde45b924`, report `4d9eef70de851df1d335d8e3afdd171d3a5db1ab`. Raw manifest SHA-256 `c46e08083aa2761de6166a86f93248c57db05a93382d0c769602641c59b92030`. All 68 deterministic files replayed exactly.
+
+**HYPOTHESIS · R-U10 proposed.** Can an observer estimate the quiet offset from accessible responses alone? Test fresh starts and waits, solitary and active second visits, matched probe costs and worst-case error. Compare with raw responses using the same observations and with the privileged individual strengths. A new function of the old readings cannot undo their overlapping error rectangles. Require additional observable information to claim a raised ceiling.
 
 ### Crossed worlds · Where did the shape enter?
 

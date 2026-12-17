@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When to change the next question</title>
+<style>
+:root{font:14px/1.48 var(--font-sans,system-ui);color:var(--foreground,#182f36);--hint:var(--muted-foreground,#425762);--good:var(--chart-2,#007463);--line:var(--border,#c7d9db)}
+*{box-sizing:border-box}body{margin:0}p{margin:0 0 10px}h2{font-size:11px;letter-spacing:.05em;color:var(--hint);text-transform:uppercase;margin:12px 0}
+label{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap;font-weight:600}
+select{font:inherit;padding:5px 9px;color:inherit;background:var(--background,#fff);border-radius:6px;border:1px solid var(--line)}
+summary{cursor:pointer}
+.box{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:14px}
+article{border-top:2px solid var(--line);padding-top:7px;font-size:13px}
+h3{font-size:14px;margin:0 0 7px}
+.item{display:flex;justify-content:space-between;gap:6px;margin-bottom:4px}
+.alts{padding:8px 0;font-size:13px}.alt{display:inline-block;padding:4px 8px;border-radius:5px;background:var(--secondary,#ecf1f2);margin:2px}
+.good{color:var(--good);font-weight:bold}
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:10px 0 5px}
+.tile{height:16px;border-radius:3px;background:color-mix(in srgb,currentColor 12%,transparent)}.yes{background:var(--good)}.current{outline:1px solid currentColor;outline-offset:1px}
+small{display:block;color:var(--hint);margin-top:9px;font-size:12px}
+#help{margin:14px 0 0;padding-top:11px;border-top:1px solid var(--line)}
+@media(max-width:490px){.box{grid-template-columns:1fr}article{padding:7px 0}.box{gap:8px}.tiles{margin:6px 0}.alts{padding:4px 0}}
+</style>
+<p>A table has four apparent ingredients. Some may be doubles. We can ask for two squares, and we only give an answer if the entire table is certain.</p>
+<h2>Technical details &amp; receipts · R-P5 · Finite proof example</h2>
+<label>Hidden table <select id="world"></select></label>
+<small>Choose what is true behind the scenes. The reader sees only the replies. A dash means that the square is absent from the full table.</small>
+<div class="box" id="cases" aria-live="polite"></div>
+<p id="help"></p>
+<small>Each strip covers the same 12 packed tables. Filled squares mean the reader can identify the whole table. The outline marks the selected packing. The separate binary table has no squares and remains ambiguous for both strategies.</small>
+<script>
+const el=id=>document.getElementById(id), letters=['A','B','C','D'], worlds=[];
+for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+ const rest=letters.filter((v,k)=>k!==i&&k!==j);
+ for(const match of [rest,rest.slice().reverse()])worlds.push({[letters[i]]:match[0],[letters[j]]:match[1]});
+}
+worlds.push({});
+const name=w=>Object.entries(w).map(([x,y])=>x+'²='+y).join(' · ')||'Binary · no squares';
+const ask=(w,x)=>w[x]||'—';
+function solve(w,adaptive){
+ const reply=ask(w,'A'),next=adaptive&&reply==='B'?'C':'B',last=ask(w,next);
+ const candidates=worlds.filter(v=>ask(v,'A')===reply&&ask(v,next)===last);
+ return {reply,next,last,candidates};
+}
+worlds.forEach((w,i)=>{const opt=document.createElement('option');opt.value=String(i);opt.textContent=name(w);el('world').append(opt)});
+function panel(i,adaptive){
+ const {reply,next,last,candidates}=solve(worlds[i],adaptive);
+ const successes=worlds.slice(0,12).map((w,j)=>solve(w,adaptive).candidates.length===1);
+ return '<article><h3>'+(adaptive?'Choose after the reply':'Ask A², then B²')+'</h3>'+
+ '<div class="item">First reply <b>A² → '+reply+'</b></div><div class="item">Next reply <b>'+next+'² → '+last+'</b></div>'+
+ '<div class="alts">'+candidates.map(w=>'<span class="alt">'+name(w)+'</span>').join('')+'</div>'+
+ (candidates.length===1?'<div class="good">One possible table</div>':'<div>'+candidates.length+' possibilities · abstain</div>')+
+ '<div class="tiles">'+successes.map((y,j)=>'<i class="tile '+(y?'yes':'')+(i===j?' current':'')+'"></i>').join('')+'</div>'+
+ '<b>'+successes.filter(Boolean).length+' / 12</b> packed tables identified</article>'
+}
+function show(){
+ const i=Number(el('world').value);
+ el('cases').innerHTML=panel(i,false)+panel(i,true);
+ el('help').textContent=worlds[i].A==='B'?'A² gives B, so B already represents a double. Its square is outside the table. Asking C² instead tells us which way C and D are related. Even an absent C² settles that question.':'The rule switches only when A² gives B. Try either table with A²=B to see where it gains.';
+}
+el('world').value=String(worlds.findIndex(w=>w.A==='B'&&w.C==='D'));
+el('world').onchange=show;show();
+</script></html>

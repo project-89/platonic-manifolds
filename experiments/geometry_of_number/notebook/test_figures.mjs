@@ -308,3 +308,63 @@ console.log('PASS orientation, memory and inversion figures against the three in
     }
     console.log('PASS all questions and replies across 12 possible packings');
 }
+
+{
+    const {elements,run}=figure('followup');
+    const names=JSON.parse(run('JSON.stringify(worlds.map(name))'));
+    assert.equal(new Set(names).size,13);
+    const counts=[0,0];
+    for(let i=0;i<13;i++) {
+        elements.world.value=String(i);
+        elements.world.onchange();
+        for(let adaptive=0;adaptive<2;adaptive++){
+            const out=JSON.parse(run('JSON.stringify(solve(worlds['+i+'],'+adaptive+'))'));
+            assert.equal(out.next,adaptive && out.reply==='B'?'C':'B');
+            const matches=names.filter(k=>{
+                const value=c=>k.split(' · ').find(s=>s.startsWith(c+'²='))?.at(-1)||'—';
+                return value('A')===out.reply && value(out.next)===out.last;
+            });
+            assert.equal(out.candidates.length,matches.length);
+            if(matches.length===1) counts[adaptive]++;
+            assert(matches.includes(names[i]));
+            if(i===12)assert(matches.length>1);
+        }
+    }
+    assert.deepEqual(counts,[6,8]);
+    console.log('PASS fixed and conditional questions and abstentions across all 13 worlds');
+}
+
+{
+    const dir='../../../results/geometry_of_number/strength_time/';
+    const saved = name=>JSON.parse(readFileSync(new URL(dir+name+'.json',import.meta.url),'utf8'));
+    const report=saved('run/report');
+    const {elements,run}=figure(dir+'comparison');
+    const data=JSON.parse(run('JSON.stringify(data)'));
+    assert.deepEqual(data.waits,[...new Set(report.cells.map(c=>c.wait))]);
+    for(const panel of ['changed','pooled']) {
+        elements.panel.value=panel;
+        elements.panel.onchange();
+        const cells=report.cells.filter((c,i)=>panel==='pooled'||i<9||i>=18);
+        for (const {value:arm} of elements.arm.children) {
+            elements.arm.value=arm;
+            elements.arm.onchange();
+            const scores=report[panel].scores[arm], best=report[panel].bounds[arm].maximum;
+            assert.deepEqual(data.panels[panel][arm],[scores.cells.length,best,scores.clean,scores.robust]);
+            const shown=Array.from(elements.grid.innerHTML.matchAll(/class="cell \w+">(\d+)</g),m=>Number(m[1]));
+            assert.deepEqual(shown,cells.map(c=>c.scores[arm].robust));
+            assert(elements.ceiling.textContent.includes('Ceiling '+best+'/'+cells.length));
+        }
+    }
+    const quiet=figure(dir+'quiet'), raw=saved('quiet');
+    assert.equal(quiet.elements.wait.children.length,7);
+    for(const {value} of quiet.elements.wait.children){
+        quiet.elements.wait.value=value;
+        quiet.elements.wait.onchange();
+        const group=raw.rows.filter(r=>r.cue===0&&r.mode==='live'&&r.offset===Number(value));
+        assert.equal(group.length,3);
+        const bars=Array.from(quiet.elements.bars.innerHTML.matchAll(/class="val">([\d.]+)</g),m=>m[1]);
+        assert.deepEqual(bars,group.flatMap(r=>[r.early.toFixed(7),r.late.toFixed(7)]));
+        assert(quiet.elements.result.textContent.includes((group[0].early/group[2].early).toFixed(3)));
+    }
+    console.log('PASS every strength comparison and solitary control against the saved rows');
+}

@@ -106,6 +106,10 @@ Unique factorization accounts for each positive integer once. This is a known co
 
 **PROVEN (Lean 4)** · [Joint measurement](../experiments/geometry_of_number/second_probe_proof/README.md) and [one-square selection](../experiments/geometry_of_number/square_proof/README.md) give exact limits under their respective observation rules. The first assumes bounded errors. The second assumes a finite set of possible inventories and a reliable reply.
 
+**PRELIMINARY / EXPLORATORY** · [R-U9](../experiments/geometry_of_number/strength_time/README.md) changed how strongly the clocks began. The local pull lost its advantage. A difference in travel times survived quiet intervals inside the simulation. Its accessibility remains open. In [R-P5](geometry_of_number/PROGRAM.md), adapting the next question identified more complete tables at the same cost.
+
+**PROVEN (Lean 4)** · The [timing theorem](../experiments/geometry_of_number/quiet_flow_proof/README.md) needs a common nonzero rate law and a time coordinate. The [arithmetic bound](../experiments/geometry_of_number/adaptive_square_proof/README.md) applies to a finite promise with exact replies.
+
 ### Custody
 
 **PRELIMINARY / EXPLORATORY** · Keep scripts, raw arrays, independent reviews and unsuccessful arms under the arithmetic track. The molecular fork retains the chemistry program. This charter is research planning, with no manuscript release, cloud allocation or change to the mother repository's submodule pins.

@@ -19,6 +19,9 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    HERE / "followup.html": ("adapt", "Arithmetic · When the first reply changes the question", 590, 960),
+    DATA / "strength_time/comparison.html": ("strength", "History · Changing the starting strength", 690, 880),
+    DATA / "strength_time/quiet.html": ("quiet", "History · Matched silent endpoints", 500, 700),
     HERE / "question.html": ("square", "Arithmetic · One question, different goals", 590, 820),
     DATA / "second_probe/comparison.html": ("probe", "History · What a second question adds", 575, 820),
     HERE / "packed.html": ("carry", "Arithmetic · Which question would settle it?", 475, 660),
@@ -73,7 +76,8 @@ def checked_proofs():
     for prefix in ("trace/lean", "universes/lean", "universes/interaction",
                    "inversion/lean", "orientation_proof", "directional_proof", "primitive_rays",
                    "additive_view", "finite_response", "prime_endpoint", "turn_code_proof", "packed_proof",
-                   "second_probe_proof", "square_proof"):
+                   "second_probe_proof", "square_proof", "strength_time_proof", "quiet_flow_proof",
+                   "adaptive_square_proof"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
         item = json.loads(receipt.read_bytes())
@@ -141,7 +145,10 @@ def chapter(source, references):
                      ("Reading two turns without the time", "delays"),
                      ("When a square is missing", "carry"),
                      ("What the returning force tells us", "probe"),
-                     ("Which square would you ask for?", "square")],
+                     ("Which square would you ask for?", "square"),
+                     ("When a clock starts stronger", "strength"),
+                     ("What stays fixed during silence?", "quiet"),
+                     ("When the first reply changes the question", "adapt")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -164,7 +171,10 @@ def figure(label):
 def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
-    sources.update((DATA / "second_probe/SHA256SUMS", TRACK / "second_probe/PROTOCOL.md",
+    sources.update((DATA / "strength_time/SHA256SUMS", TRACK / "strength_time/PROTOCOL.md",
+                    TRACK / "strength_time/REVIEW.md", TRACK / "strength_time/POST_RUN_REVIEW.md",
+                    TRACK / "strength_time/QUIET_REVIEW.md",
+                    DATA / "second_probe/SHA256SUMS", TRACK / "second_probe/PROTOCOL.md",
                     TRACK / "second_probe/REVIEW.md", TRACK / "second_probe/POST_RUN_REVIEW.md",
                     DATA / "turn_code/SHA256SUMS", TRACK / "turn_code/PROTOCOL.md",
                     TRACK / "turn_code/REVIEW.md", TRACK / "turn_code/POST_RUN_REVIEW.md",
