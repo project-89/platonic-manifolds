@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matching a structure to its description</title>
+<style>
+body{margin:0;color:var(--foreground,#19333d);font:14px/1.42 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+header,nav,.key,.line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}
+nav{gap:4px}button{background:transparent;font:inherit;border:1px solid var(--border,#ccc);border-radius:var(--radius,6px);padding:5px 9px;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--secondary,#e5efef);border-color:currentColor;font-weight:600}
+button:hover{border-color:currentColor}button:focus-visible{outline:2px solid var(--ring,#076)}
+small,.sub,.key{color:var(--muted-foreground,#566773);font-size:12px}.sub{margin-top:6px}
+.key{column-gap:14px;row-gap:4px;margin:8px 0 0}
+.key span{display:inline-flex;align-items:center;gap:4px}
+svg{display:block;overflow:visible}#plot{height:196px;width:100%}svg text{font:11px var(--font-sans,system-ui);fill:currentColor}
+.line{justify-content:space-between;border-bottom:1px solid var(--border,#ddd);padding:6px 0;font-size:13px}
+strong{font-weight:600}#table{margin-bottom:10px}
+#interval{font-size:13px;margin:7px 0}
+@media(max-width:480px){button{font-size:12px;padding:5px 6px}.key{column-gap:10px}.line{font-size:12px}}
+</style>
+<header><nav id="panel" aria-label="Source pair"></nav><nav id="metric" aria-label="Success rule"></nav></header>
+<div id="context" class="sub"></div>
+<div id="legend" class="key"></div>
+<svg id="plot" role="img" aria-label="Retrieval rate over five language widths"></svg>
+<header><strong>Language dimensions</strong><nav id="width" aria-label="Dimensions"></nav></header>
+<div id="table" aria-live="polite"></div>
+<div id="interval"></div>
+<small>Exploratory · Each query uses molecular structure. The rotation uses separate reference pairs. Intervals resample molecules with the maps and answer choices held fixed.</small>
+<script>
+const {results:r,labels,dims,tests}=__RESULTS__;
+const $=id=>document.getElementById(id), pct=v=>(100*v).toFixed(2)+'%', pp=v=>(v>0?'+':'')+(100*v).toFixed(2);
+let p='wiki',m='top10',w=4096;
+const lines=[
+ ['chemistry','Chemistry','var(--chart-1,#096866)',''],
+ ['general','Broader science','var(--chart-2,#b3561e)','6 3'],
+ ['scrambled','Shuffled words','var(--chart-3,#7f5cab)','2 3'],
+ ['counts','Weighted counts','currentColor','7 3 2 3'],
+ ['chance','Chance','var(--muted-foreground,#888)','3 5']
+];
+function buttons(id,options,cur,fn){
+ const nav=$(id);
+ if(!nav.children.length)for(const [k,label] of options){
+  let b=document.createElement('button');b.textContent=label;b.dataset.key=k;b.onclick=()=>{fn(k);render()};nav.append(b);
+ }
+ for(let b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.key===String(cur)));
+}
+$('legend').innerHTML=lines.map(([k,l,c,d])=>'<span><svg width="24" height="10"><path d="M0 5H24" stroke="'+c+'" stroke-width="2" stroke-dasharray="'+d+'"/></svg>'+l+'</span>').join('');
+function render(){
+ buttons('panel',[['wiki','Wikipedia'],['ncit','NCIt'],['english','English']],p,k=>p=k);
+ buttons('metric',[['top10','Top 10'],['top1','First place']],m,k=>m=k);
+ buttons('width',dims.map(x=>[x,x.toLocaleString('en-US')]),w,k=>w=k);
+ const a=r.accuracy[p],b=r.contrasts[p],n=p==='english'?256:b.narrow.n;
+ const rate=(key,k)=>key==='chance'?(m==='top10'?10:1)/n:a[key+'_'+(key==='counts'?0:k)][m];
+ $('context').textContent=(p==='english'?'Two previously tested sets':labels[p]+' · both directions')+' · '+n+' choices per molecule · '+pct(rate('chance',w))+' by chance';
+ const plot=$('plot'),W=plot.clientWidth,H=196;
+ let cap=Math.max(...lines.flatMap(([key])=>dims.map(k=>rate(key,k))));
+ const step=cap<.08?.02:cap<.2?.05:.1,hi=step*Math.ceil((cap+.00001)/step);
+ const X=x=>38+(W-64)*Math.log2(x/512)/3,Y=y=>H-27-(H-47)*y/hi;
+ let s='';
+ for(let i=0;i<=Math.round(hi/step);i++){
+  let y=Y(i*step);
+  s+='<path stroke="currentColor" opacity=".13" d="M36 '+y+'H'+(W-13)+'"/><text x="29" y="'+(y+4)+'" text-anchor="end">'+Math.round(100*i*step)+'%</text>';
+ }
+ for(let k of dims)s+='<text x="'+X(k)+'" y="188" text-anchor="middle">'+k.toLocaleString('en-US')+'</text>';
+ s+='<path d="M'+X(w)+' 10 V173" stroke="currentColor" opacity=".25"/>';
+ for(let [key,label,c,d] of [...lines].reverse()){
+   let pts=dims.map(k=>[X(k),Y(rate(key,k))]);
+   s+='<polyline fill="none" stroke="'+c+'" stroke-width="'+(key==='chemistry'?2.6:1.7)+'" stroke-dasharray="'+d+'" points="'+pts.map(q=>q.join(',')).join(' ')+'"/>';
+   if(key!=='chance'&&key!=='counts')pts.forEach(([x,y],i)=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+(dims[i]===w?4.6:2.6)+'" fill="'+c+'"><title>'+label+' · '+dims[i]+' · '+pct(rate(key,dims[i]))+'</title></circle>');
+ }
+ plot.innerHTML=s;
+ const row=(l,v)=>'<div class="line"><span>'+l+'</span><strong>'+v+'</strong></div>';
+ $('table').innerHTML=lines.slice(0,4).map(([k,l])=>row(l,pct(rate(k,w)))).join('')+(m==='top10'&&p!=='english'?row('Chemistry · fit on ChEBI / fit on '+(p==='wiki'?'Wikipedia':'NCIt'),a['chemistry_'+w].by_direction.map(pct).join(' / ')):'');
+ const delta=x=>pp(x.gain)+' pp ['+x.interval.map(pp).join(', ')+']';
+ $('interval').textContent='Locked Top-10 comparisons for chemistry at 4,096D (95% intervals) · vs 2,048D '+delta(b.narrow)+' · vs shuffled reference pairs '+delta(b.shuffled_fit)+'.';
+}
+render();new ResizeObserver(render).observe($('plot'));
+</script>
+</html>
