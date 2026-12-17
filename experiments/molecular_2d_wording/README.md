@@ -57,7 +57,7 @@ inverse mapping across fits. No other endpoint replaces the primary.
 | Word order scrambled | 50.08% | 48.94% | -1.14 [-1.63, -0.64] |
 | Weighted token counts | 48.93% | 45.62% | 0.02 [-0.42, 0.45] |
 | Random token vectors | 50.03% | 50.15% | -1.08 [-1.49, -0.67] |
-| Fixed query edges | 48.95% | 48.22% | −0.003 [-0.15, 0.14] |
+| Fixed query edges | 48.95% | 48.22% | −0.0035 [-0.15, 0.14] |
 | Shuffled references | 48.47% | 46.69% | 0.48 [-0.06, 1.00] |
 
 | Possible sites | Familiar, individual | New, individual | New, lower site | New, higher site | New, assignment |
@@ -77,7 +77,7 @@ if the readout represents them similarly.
 Across 8 triplets × 3 comparisons × 2 chemistry draws the full-space
 direction cosines ranged from −0.0410 to +0.0366 (mean −0.0026).
 After projection into the fitted text axes, their mean was −0.0416
-(range −0.394 to +0.380). The columns compare text with text. This
+(range −0.394 to +0.380). Both measurements compare text with text. This
 diagnostic identifies weak agreement in this particular weighted
 pooling of token vectors. It cannot establish a unique cause of the
 failure or rule out relationships in other text representations.
@@ -97,16 +97,7 @@ failure or rule out relationships in other text representations.
 | b4 | 51.00% | 54.72% | 86.00% | 8.00% |
 | example | 44.86% | 32.61% | 84.83% | 2.44% |
 | familiar | 71.67% | 94.22% | 56.67% | 43.33% |
-full chemistry 48 -0.002558794300134245 22 -0.041012507306194525 0.03663661860295665
-full general 48 -0.0003333077763535128 24 -0.027827381025170492 0.036981778588191204
-full counts 24 1.7385676561792203e-06 16 -1.1324022644323647e-05 1.5591454555677834e-05
-full scrambled 48 -0.003956905101537771 21 -0.036153560517138014 0.033065601014514105
-full random 192 0.0003450526286095452 101 -0.04061103306327691 0.03939022557014015
-chart chemistry 48 -0.04156599864658306 24 -0.393705490360238 0.3801920907182282
-chart general 48 6.453245620711343e-05 22 -0.3282714602605444 0.3643729192928342
-chart counts 24 -0.03633689403981799 10 -0.23692032040209496 0.2439422667938534
-chart scrambled 48 -0.028599093966659165 21 -0.36242490002511596 0.3398193817832533
-chart random 192 -0.002044572055558256 93 -0.47747323679391934 0.4415476498176315
+
 ### What the map saw
 
 We used only the molecular graph to represent each test structure.
@@ -135,7 +126,7 @@ unchanged. [Details and checks](REVIEW.md).
 
 ### What counts as evidence
 
-Within each question we score the affirmative alternatives directly.
+Within each question we score the candidate sentences directly.
 A forced match adds correct-minus-rival scores for the two molecules.
 A separate choice for each molecule gives credit before averaging.
 Ties within 1e−10 earn half. All intervals resample 900 complete

@@ -45,3 +45,7 @@ AI reviews. The empirical tier is unchanged.
   and analyses produced byte-identical files excluding local compiled
   libraries. Historical anchors were reused. The full language tables
   were restored once and compared with the original L6 hashes.
+* **Terminology.** The protocol calls the alternatives “affirmative”
+  to distinguish direct sentence scoring from the L8 present-minus-absent
+  rule. One B4 sentence says “No carbon lies between ...”. All sentences
+  were scored directly as locked, including that negative wording.

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "slug": "from-molecular-graphs-to-words",
   "title": "From Molecular Graphs to Words",
-  "version": "0.1.0",
-  "date": "2026-12-16",
+  "version": "0.2.0",
+  "date": "2026-12-17",
   "status": "draft",
   "evidence_tiers": [
     "PROVEN (Lean 4)",
@@ -14,7 +14,7 @@
   "subpath": "papers/drafts/molecular_geometry/structure_to_words",
   "license": "CC-BY-4.0",
   "plain_hook": "Can the bonds in a molecule help find its description and distinguish it from a close relative?",
-  "abstract": "Can a molecule find its description from its atoms and bonds? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close chemical relative. Given two possible sites for an atom, the map can match each structure to its site when the examples explicitly name those positions. Exchanging the position words in the examples reverses nearly every assignment. The molecular graph carries the distinction. The examples teach the map what to call it.",
+  "abstract": "Can a molecule find its description from its atoms and bonds? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close chemical relative. When the examples name the position of an atom, the map can match structures to those labels. Exchanging the labels reverses nearly every assignment. On fresh molecules, the same map still recognizes the labels but loses its advantage when the answers describe the positions in different words.",
   "authors": [
     {
       "name": "Michael Sharpe",
@@ -33,13 +33,17 @@
     "Molecular2D.position_both_imply_pair",
     "Molecular2D.position_formula_mass_tie",
     "Molecular2D.position_pair_without_both",
-    "Molecular2D.position_shared_preference"
+    "Molecular2D.position_shared_preference",
+    "Molecular2D.wording_balance",
+    "Molecular2D.wording_pair_win_half",
+    "Molecular2D.wording_projection_tie",
+    "Molecular2D.wording_same_choice"
   ],
   "reproducer": "papers/drafts/molecular_geometry/structure_to_words/reproduce.py",
   "receipts": [
     {
       "path": "papers/drafts/molecular_geometry/structure_to_words/evidence.json",
-      "sha256": "3aea07e0a8dfe2dd18eebb2166b6a058d16063c6208db452b9dbada6a9c00cd3"
+      "sha256": "e1b90d122ac0e27e98846e114d87b5b8a13799df4c90891ccd1ef13b7c4d1ac6"
     },
     {
       "path": "results/molecular_2d_domain/receipts.sha256",
@@ -84,6 +88,26 @@
     {
       "path": "experiments/molecular_2d_positions/lean/receipt.json",
       "sha256": "5edcb78bc005f1b388ccaa5593fc95960ec653b644779f345c6cddd98ca5c45f"
+    },
+    {
+      "path": "experiments/molecular_2d_wording/PROTOCOL.md",
+      "sha256": "bc5f26e2607a273e925689f33976e77bd2b528e73def612bfdd3e14d7f94d100"
+    },
+    {
+      "path": "experiments/molecular_2d_wording/prompts.json",
+      "sha256": "5a53935c09f8f5dc13398cdc38c262b33767df3eacbb4475a61efb717caa9fa3"
+    },
+    {
+      "path": "experiments/molecular_2d_wording/screen.json",
+      "sha256": "810a59235c1091ec99ae7f84de50a1e74bdd73583d9bf9c80fcad66a5cbcdb76"
+    },
+    {
+      "path": "experiments/molecular_2d_wording/lean/receipt.json",
+      "sha256": "974074901fdc4a32bf8772beb6394e374f95f3a34927a9043267bddc5e2f4de1"
+    },
+    {
+      "path": "results/molecular_2d_wording/receipts.sha256",
+      "sha256": "34eac27ce1a88fe36159c56ee719120c7bdc9250d84398a00876d563fd461ac8"
     }
   ],
   "audits": [],
@@ -94,6 +118,7 @@
     "The shortlist advantage largely vanished against the closest fingerprint rival. Projected test directions could not be superposed by a rigid map.",
     "The primary halogen assignment failed with English references. Systematic names were sensitive to vocabulary edits.",
     "Explicit position labels gave strong assignment. Replacing the answer words by digits reduced it to near chance. Ordered chemistry failed the joint specificity criterion.",
+    "On fresh scaffolds, individual accuracy fell from 71.67% with taught labels to 48.95% with independently authored descriptions. The two article draws fell on opposite sides of chance.",
     "The molecular anchor solver stopped at the iteration limit before convergence. A benefit of adapting the incoming weights remains unestablished."
   ]
 }

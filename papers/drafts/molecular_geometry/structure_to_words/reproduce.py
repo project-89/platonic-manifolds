@@ -7,8 +7,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-STUDIES = ("domain", "literature", "crosswidth", "minimal_pairs")
-L4, L5, L6, L7 = [ROOT / f"results/molecular_2d_{s}" for s in STUDIES]
+STUDIES = ("domain", "literature", "crosswidth", "minimal_pairs", "wording")
+L4, L5, L6, L7, L9 = [ROOT / f"results/molecular_2d_{s}" for s in STUDIES]
 TOL = 1e-10
 METHODS = ("chemistry", "general", "scrambled", "counts")
 
@@ -145,8 +145,8 @@ def editorial(panel):
     }
 
 
-def pair_indices(group):
-    rng = np.random.default_rng(891702)
+def pair_indices(group, seed=891702):
+    rng = np.random.default_rng(seed)
     return np.hstack([rng.choice(np.flatnonzero(group == g).astype(np.int32),
                                 size=(9999, int((group == g).sum()))) for g in np.unique(group)])
 
@@ -282,8 +282,104 @@ def positions():
     }
 
 
+def wording():
+    """Score each query before pooling partner, wording or article draw."""
+    src = L9
+    pairs = json.loads((src / "panel/pairs.json").read_bytes())
+    groups = ("2-3", "2-4", "3-4")
+    cells = [(g, atom) for g in groups for atom in ("Br", "Cl", "F")]
+    cell = np.array([cells.index((p["group"], p["element"])) for p in pairs])
+    if len({p["scaffold"] for p in pairs}) != len(pairs) or len(set(np.bincount(cell, minlength=9))) != 1:
+        raise ValueError("Expected distinct scaffolds balanced by position contrast and element")
+    with np.load(src / "raw/layout.npz") as z:
+        np.testing.assert_array_equal(z["cell"], cell)
+        np.testing.assert_array_equal(z["group"], cell // 3)
+    idx = pair_indices(cell, seed=891901)
+    order = [f"{w}{i}" for w in "ab" for i in range(1, 5)] + ["example", "familiar"]
+    lock = json.loads((src / "raw/lock.json").read_bytes())
+    np.testing.assert_equal(lock["order"], order)
+    np.testing.assert_equal(lock["primary"], order[:8])
+    np.testing.assert_equal(lock["views"], ["live", "fixed", "shuffle"])
+
+    def read(key):
+        with np.load(src / "raw" / (key + ".npz")) as z:
+            return z["margins"]
+
+    def ci(per_pair):
+        samples = per_pair[idx].mean(axis=1)
+        return [per_pair.mean(), *np.quantile(samples, [0.025, 0.975]).tolist()]
+
+    def single(v):
+        return credit(v).mean(axis=(1, 3))
+
+    def metrics(v):
+        # Correct answers differ by member. A shared strict choice makes one error.
+        both = (v > TOL).all(axis=-1)
+        neither = (v < -TOL).all(axis=-1)
+        tie = (abs(v) <= TOL).any(axis=-1)
+        return {"individual": credit(v).mean(), "assignment": credit(v.sum(-1)).mean(),
+                "both": both.mean(), "neither": neither.mean(),
+                "same": ((~tie) & (~both) & (~neither)).mean(), "any_tie": tie.mean()}
+
+    def summarize(v):
+        individual = single(v)
+        forced = credit(v.sum(-1)).mean(axis=(0, 1))
+        return {**metrics(v), "individual_ci": ci(individual.mean(0)), "assignment_ci": ci(forced),
+                "by_draw": individual.mean(1).tolist()}
+
+    # Axes are article draw, view, wording, scaffold and member.
+    chem = np.stack([read(f"100{d}_chemistry") for d in "ab"])
+    actual = chem[:, 0, :8]
+    individual = single(actual)
+    base = individual.mean(0)
+    blocks = {"unfamiliar": actual, "writer_a": actual[:, :4], "writer_b": actual[:, 4:],
+              "example": chem[:, 0, 8:9], "familiar": chem[:, 0, 9:]}
+    controls = {"fixed": chem[:, 1, :8], "shuffle": chem[:, 2, :8],
+                "counts": read("counts")[None, 0, :8],
+                "random": np.stack([read(f"random_{i}")[0, :8] for i in range(8)])}
+    for domain in ("general", "scrambled"):
+        controls[domain] = np.stack([read(f"100{d}_{domain}")[0, :8] for d in "ab"])
+
+    # Each null trial permutes the same reference alignment for both article draws.
+    trials, cosines = [], []
+    for d in "ab":
+        with np.load(src / "raw" / f"100{d}_chemistry.npz") as z:
+            trials.append(z["null_twice"].sum(axis=1))
+            if not z["valid"][:, :8].all():
+                raise ValueError("Missing wording directions")
+            cosines.append(z["cosine"][:, :8])
+    directions = {}
+    for name, layer in zip(("full", "projected"), np.stack(cosines, axis=1), strict=True):
+        directions[name] = {"n": int(layer.size), "mean": layer.mean(),
+                            "range": [layer.min(), layer.max()]}
+    # These are archived checks of restored vocabulary and the old readout.
+    pack = json.loads((src / "pack/setup.json").read_bytes())
+    tokens = {t for row in pack["token_ids"] for t in row}
+    refits = json.loads((src / "familiar.json").read_bytes())["comparisons"]
+    changes = sum(r["individual_credit_changes"] + r["assignment_credit_changes"]
+                  for r in refits.values())
+    totals = np.stack(trials).sum(axis=0)
+    null = totals / (2 * actual.size)
+    exceed = int((totals >= 2 * credit(actual).sum()).sum())
+    return {
+        "n": len(pairs),
+        "direction_cosines": directions,
+        "answer_tokens": len(tokens),
+        "restored_decision_changes": changes,
+        "wording": {k: summarize(v) for k, v in blocks.items()},
+        "by_triplet": {k: metrics(actual[:, j:j+1]) for j, k in enumerate(order[:8])},
+        "by_contrast": {g: metrics(actual[:, :, cell // 3 == j]) for j, g in enumerate(groups)},
+        "controls": {k: metrics(v) for k, v in controls.items()},
+        "gain": {k: ci(base - single(v).mean(0)) for k, v in controls.items()},
+        "change_from_familiar": ci(base - single(blocks["familiar"]).mean(0)),
+        "shuffle_gain_by_draw": (individual - single(controls["shuffle"])).mean(1).tolist(),
+        "null_mean": null.mean(), "null_range": np.quantile(null, [0.025, 0.975]).tolist(),
+        "null_at_least_observed": exceed, "permutation_p": (1 + exceed) / (1 + len(null)),
+    }
+
+
 def replay():
-    for folder in (L4, L5, L6, L7):
+    for folder in (L4, L5, L6, L7, L9):
         for line in (folder / "receipts.sha256").read_text().splitlines():
             sha, path = line.split("  ", 1)
             checked(folder / path, sha)
@@ -292,7 +388,7 @@ def replay():
     order = np.argsort(p)
     holm = np.minimum(1, np.maximum.accumulate(np.arange(len(p), 0, -1) * p[order]))
     return {"tier": "PRELIMINARY / EXPLORATORY", "scaling": scaling(), "editorial": panels,
-            "ncit_cluster": ncit_cluster(), "positions": positions(),
+            "ncit_cluster": ncit_cluster(), "positions": positions(), "wording": wording(),
             "holm_ncit_then_wiki": holm[np.argsort(order)].tolist(), "atoms": atoms()}
 
 

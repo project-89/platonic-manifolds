@@ -14,7 +14,9 @@
 descriptions a molecular graph can distinguish without a language model
 making the choice. The decisive comparison holds composition fixed and
 moves one atom. Exchanging the position words in the examples almost
-always reverses the assignment. The [evidence and replay](structure_to_words/README.md)
+always reverses the assignment. On fresh molecules the familiar labels
+work again, while unfamiliar descriptions of the same positions fail
+to carry the distinction. The [evidence and replay](structure_to_words/README.md)
 keep this **PRELIMINARY / EXPLORATORY** study separate from the intervention
 results above.
 

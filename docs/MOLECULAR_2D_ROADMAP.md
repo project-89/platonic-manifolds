@@ -1,17 +1,29 @@
 # Program 4B · 2D molecular geometry
 
-**Research roadmap · 16 December 2026 · Platonic Manifolds**
+**Research roadmap · 17 December 2026 · Platonic Manifolds**
 
 ## Story Emerging from the Data
 
-Moving an atom around a ring leaves a detectable difference in the
-molecular map, even when both molecules weigh the same. The reader
-can match that difference to position words taught on other molecules.
-Swapping the taught words reverses almost every assignment. We should
-now ask whether a single structure can find an independently written
-description that avoids those words.
+Can a molecule find a description in words it was never taught? On
+fresh structures the familiar position terms worked again. Changing
+the answers to unfamiliar expressions brought accuracy back to around
+guessing. The map usually preferred the same sentence for both
+molecules. Even in the text alone, the familiar and unfamiliar ways
+to express a change of position barely lined up. The next test should
+isolate how well the language map represents that relationship.
 
 ## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [M2D-L9 unfamiliar wording](../experiments/molecular_2d_wording/README.md)** ·
+Across 900 fresh pairs the same map gave 71.67% individual accuracy
+on familiar terms and 48.95% on eight new wording sets (p = .829
+against shuffled fits). The suggested adjacent / separated / opposite
+example gave 44.86%. For the primary the same sentence won twice
+85.66% of the time. All 85 answer tokens were represented. The
+full-space text contrast cosine averaged −0.0026. The study failed
+the prespecified transfer criterion.
+[Interactive results](../results/molecular_2d_wording/comparison.html)
+· [Updated manuscript, §7](../papers/drafts/molecular_geometry/structure_to_words/main.pdf).
 
 **PRELIMINARY / EXPLORATORY · [M2D-L8 positional isomers](../experiments/molecular_2d_positions/README.md)** ·
 The direct structural control ordered 751/768 pairs. Using identical
@@ -854,18 +866,27 @@ separate common inputs, answer preferences and paired decisions.
 [Receipts](../results/molecular_2d_positions/receipts.sha256) ·
 [Review](../experiments/molecular_2d_positions/REVIEW.md).
 
-**M2D-L9 · HYPOTHESIS** · Can the map handle new language for the
-same relation? Lock independent descriptions of the three relative
-positions before scoring, excluding the calibration labels, digits
-and shared identifying fragments. Screen their meaning blind to map
-outputs. Use fresh scaffolds, the same reference structures across
-conditions, and an individual choice as primary. Balance sites and
-halogens. Keep the original wording as a positive control. Compare
-against a within-element reference shuffle, weighted counts, random
-token vectors, broader science and fixed edges. Treat success confined
-to the original words as a failure of vocabulary transfer. Retain
-paired assignment as a diagnostic. A larger text atlas and a joint
-reference count × fitted rank sweep remain separate questions.
+**M2D-L9 · PRELIMINARY / EXPLORATORY** · The [matched test](../experiments/molecular_2d_wording/README.md)
+held the examples, maps and molecular panel fixed across answer
+wordings. Familiar terms worked again. Transfer to the independently
+drafted alternatives failed. The two article samples fell on opposite
+sides of chance. The matched loss of 22.72 points distinguishes a
+wording effect from changing the underlying molecules.
+[Review](../experiments/molecular_2d_wording/REVIEW.md)
+· [Local score identities](../experiments/molecular_2d_wording/lean/README.md)
+· [Receipts](../results/molecular_2d_wording/receipts.sha256).
+
+**M2D-L10 · HYPOTHESIS** · Can a text-only reader match “ortho”
+with “adjacent” and distinguish both from “opposite”? Lock a new
+independent set of definitions and near alternatives, with familiar
+labels as the positive control. Compare token vectors, pooled sentences
+and contrasts within matched sentence frames. Include common vocabulary,
+token counts, random tokens and a balanced label shuffle. Require
+consistent transfer across held-out phrasings and both article draws.
+If it fails before alignment, investigate the text representation.
+If it succeeds, test the same descriptions after text projection
+and then after molecular alignment on a separate panel. Hold the
+reference count × fitted rank and atlas scale sweeps separate.
 
 **HYPOTHESIS** · Reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
 on the same molecular vocabulary. Use nested prefixes with a fixed domain

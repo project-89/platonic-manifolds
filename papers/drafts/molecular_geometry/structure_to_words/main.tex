@@ -45,7 +45,7 @@ Michael Sharpe \enspace{\color{graytext}\small Project 89 \enspace / \enspace Gr
 \vspace{4pt}
 \divider
 
-\key{Abstract}\quad Can a molecule find its description from its atoms and bonds? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close chemical relative. Given two possible sites for an atom, the map can match each structure to its site when the examples explicitly name those positions. Exchanging the position words in the examples reverses nearly every assignment. The molecular graph carries the distinction. The examples teach the map what to call it.
+\key{Abstract}\quad Can a molecule find its description from its atoms and bonds? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close chemical relative. When the examples name the position of an atom, the map can match structures to those labels. Exchanging the labels reverses nearly every assignment. On fresh molecules, the same map still recognizes the labels but loses its advantage when the answers describe the positions in different words.
 
 \subhead{Technical Details \& Receipts}
 
@@ -53,7 +53,7 @@ Paired structures and texts supervise the fit of an orthogonal map. At test time
 
 On 723 pairs differing by one halogen, English descriptions gave 47.16\% correct assignments (chance 50\%). A separate set of reference molecules with systematic names gave 74.34\%.
 
-We then moved the same atom between sites, holding formula and mass fixed. On 768 such pairs, graph-generated reference sentences explicitly labeling position gave 95.25\% assignment. Independent choices were correct 73.01\% of the time. Weighted token counts gave 94.79\% assignment. Exchanging the taught site words reduced assignment to 5.08\%. No neural language model supplied features or predictions.
+We then moved the same atom between sites, holding formula and mass fixed. On 768 such pairs, graph-generated reference sentences explicitly labeling position gave 95.25\% assignment. Independent choices were correct 73.01\% of the time. Weighted token counts gave 94.79\% assignment. Exchanging the taught site words reduced assignment to 5.08\%. On 900 fresh pairs, individual accuracy was 71.67\% with those labels and 48.95\% with independently written alternatives (50\% chance). No neural language model supplied features or predictions.
 
 \vspace{5pt}
 \divider
@@ -258,23 +258,54 @@ Systematic names & Digits & 67.71 [64.91, 70.44] & 55.01 & 12.50\\
 \key{Intervention.} Masking the site word in the references reduced assignment to 57.23\%. Exchanging the two site words under test reduced it to 5.08\% $[3.65,6.64]$, pooling three prespecified refits. Exchanging digits in systematic names barely moved word assignment (63.09\% to 63.67\%).
 
 \newpage
-\head{7\quad Discussion}
+\head{7\quad Can the map recognize a position in new words?}
 
-Molecular structure helped retrieve descriptions across sources. Precision depended on the alternatives and on the examples used to fit the map. The strongest result came from examples that explicitly taught position words. The same examples gave near-chance assignment when we asked for digits.
+The examples taught the word \emph{ortho}. Can the map recognize that two groups occupy adjacent carbons? To test this, we changed the answers for the same molecules under the same fitted map.
 
-\key{How much did the words matter?} A post hoc recount found that exchanging position words reversed the assignment on 765 of 768 pairs in \emph{both} article draws. Across the two draws, 754 of 1,463 original assignment wins had only one correct independent choice. An assignment can capture a relative difference while leaving an individual molecule ambiguous.
+\key{Design.} We selected 900 new pairs on distinct scaffolds, 100 per combination of halogen and site contrast. We refitted the map on the same 4,095 labeled examples. Replaying the original text factorization restored coverage of all 85 answer tokens. Every decision on the earlier position test was unchanged.
 
-\key{Which ingredients mattered?} Weighted counts reached 94.79\% on the position task. Chemistry led by 0.46 points $[0.07,0.98]$. Broader science and word-shuffled chemistry each reached 95.05\%, with both difference intervals touching zero. Fixed edges reached 95.18\%. The required advantage over every text control failed.
+Two AI writers from the same model family independently drafted four sets of three descriptions each. A separate reader matched the shuffled sentences to sites without seeing scores. The new answers excluded digits and all token pieces of the three taught labels. The writers sometimes used similar phrases.
 
-\key{Next test.} We generated the reference position words from the graphs. Can independently written passages express the same spatial relation without repeating the taught labels? That would test generalization beyond this vocabulary. Changing a language model's output is a separate question.
+\key{Primary test.} Each molecule chose between two candidate sentences independently. We averaged individual accuracy over the eight sets and both article draws within each pair. Familiar labels were a positive control. A separate diagnostic used \emph{adjacent to each other}, \emph{separated by one carbon} and \emph{opposite each other}.
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\key{Table 6}\quad Answers & Individual (95\% interval) & Assigned & Same choice & Both right\\
+\midrule
+Familiar labels & 71.67 [70.17, 73.17] & 94.22 & 56.67 & 43.33\\
+\textbf{New descriptions} & \textbf{48.95} [48.55, 49.34] & 48.02 & 85.66 & 6.12\\
+Separate diagnostic & 44.86 [44.00, 45.75] & 32.61 & 84.83 & 2.44\\
+\bottomrule
+\end{tabular*}\par}
+\note{All entries are percentages. Assigned requires a one-to-one match. Same choice means the map chose the same sentence for both molecules. Intervals resample pairs within the nine cells and condition on the descriptions and maps.}
+
+\key{Result.} The new wording cost 22.72 points $[21.16,24.30]$ on the same molecules. Individual accuracy was 50.39\% and 47.51\% across article draws, and 48.74\% and 49.16\% across writers. One within-element shuffle gave 48.47\%. Of 999 further refits, 828 matched or exceeded the observed accuracy (one-sided $p=.829$). We found no reliable transfer or consistent reversal across draws.
+
+\key{Why near chance?} With new descriptions, both choices were correct in 6.12\% of cases and both were wrong in 8.22\%. For the remaining 85.66\%, the map chose the same sentence twice. Because the correct answers differ, that strict preference scores exactly half \textsc{[proven (Lean 4)]}.
+
+\key{Text alone.} We subtracted the two candidate vectors for each site contrast and compared the direction with its familiar counterpart. Across 48 comparisons the cosine averaged $-0.003$ (range $-0.041$ to $0.037$) before projection and $-0.042$ after projection onto the reference axes. The wording changes shared little direction in this representation even before molecular alignment. This diagnostic cannot by itself locate the cause of the failure.
+
+\newpage
+\head{8\quad Discussion}
+
+The molecular map preserved a small structural difference that its translation into words often lost. Giving the map examples that explicitly named positions supported accurate pairing. Describing those same positions in new words removed the advantage on the very same molecules.
+
+\key{Pairing and identification.} In Section~6, exchanging position words reversed the assignment on 765 of 768 pairs in \emph{both} article draws. This post hoc recount also found that 754 of 1,463 original assignment wins had only one correct independent choice. A relative preference can distinguish a pair while leaving one member misidentified.
+
+\key{Which ingredients mattered?} With the taught words, weighted counts reached 94.79\% assignment in Section~6. Chemistry led by 0.46 points $[0.07,0.98]$. Broader science and word-shuffled chemistry each reached 95.05\%, with both difference intervals touching zero. Fixed edges reached 95.18\%.
+
+With new wording in Section~7, individual accuracy reached 48.93\% for counts, 50.46\% for broader science, 50.08\% for word-shuffled chemistry, 50.03\% for eight random token tables on average and 48.95\% for fixed edges. Neither test established an advantage specific to chemistry text.
+
+\key{Next test.} Can the text representation alone match \emph{ortho} with \emph{adjacent} among close alternatives? Testing that correspondence before fitting a molecular map would help separate a vocabulary limitation from a failure of alignment. Changing a language model's output is a separate question.
 
 \subhead{Design, uncertainty and data availability}
 {\small
 \key{Samples.} We filtered duplicates and normalized five-word overlaps with study texts from Common Pile PMC. The rebuilt sample spans 42,602 articles. Each journal group supplied two disjoint draws of 100 million tokens. Shuffles preserve article membership and within-word pieces. Width varies by equal prefixes of both spectral halves within each fit.
 
-\key{Uncertainty.} We report percentile 95\% intervals from 9,999 paired bootstrap resamples, averaging repeated measures within molecule or pair first. We stratify PubChem retrieval by panel and pairs by contrast. Intervals condition on fits and candidates. Shared motifs and overlapping references limit extrapolation. Under complete reference exchangeability, all four text methods beat all 999 permutations on each editorial panel (Holm $p=.008$ over eight tests).
+\key{Uncertainty.} We report percentile 95\% intervals from 9,999 paired bootstrap resamples, averaging repeated measures within molecule or pair first. We stratify PubChem retrieval by panel and pairs by contrast, also by halogen in Section~7. Intervals condition on fits and candidates. Shared motifs and overlapping references limit extrapolation. Under complete reference exchangeability, all four text methods beat all 999 permutations on each editorial panel (Holm $p=.008$ over eight tests).
 
-\key{Evidence.} The companion archive in \texttt{project-89/platonic-manifolds} indexes protocols L4--L8, scores, source credits and an offline replay. Lean verifies the stated algebra. All empirical results are exploratory.
+\key{Evidence.} The companion archive in \texttt{project-89/platonic-manifolds} indexes protocols L4--L9, scores, source credits and an offline replay. Lean verifies the stated algebra. All empirical results are exploratory.
 \par}
 \subhead{References}
 {\footnotesize\raggedright\setlength\parskip{1.4pt}
