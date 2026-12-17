@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading back two turns</title>
+<style>
+*{box-sizing:border-box}
+:root{font:14px/1.42 system-ui,sans-serif;color:#19333a;--old:#00695e;--new:#b75522;--both:#384282}
+body{margin:0;padding:14px;background:#fff}
+h1{font:600 clamp(22px,4.5vw,30px)/1.15 Georgia,serif;margin:0 0 8px}
+p{margin:5px 0 12px}
+.top{font-size:11px;font-weight:650;letter-spacing:.09em;color:#4c646a;text-transform:uppercase;margin:14px 0 7px}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px;padding:9px;background:#eff5f3;border-radius:10px}
+label{display:grid;gap:4px;font-weight:550;font-size:12px;flex:1 1 auto}
+select{font:normal 13px system-ui;color:#153534;padding:6px;border:1px solid #b0c7c3;background:white;border-radius:5px}
+.grid{display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));column-gap:14px;align-items:center}
+.heading{font-size:13px;font-weight:650;padding:4px 0}
+.metric{padding:11px 0;border-top:1px solid #dae5e5;line-height:1.27;font-size:13px}
+.bar{height:7px;border-radius:4px;background:#e7edec;overflow:hidden;margin-top:5px}
+i{display:block;height:100%;border-radius:4px}
+strong{font-variant-numeric:tabular-nums;font-weight:600}
+small{display:block;line-height:1.4;font-size:12px;color:#526368}
+#note{margin:3px 0 8px;font-size:13px}
+@media(max-width:430px){body{padding:9px}.grid{column-gap:7px;grid-template-columns:1.28fr repeat(3,minmax(0,1fr))}.heading,.metric{font-size:12px}.metric{padding:8px 0}small{font-size:11.5px}}
+</style>
+<h1>Can we read back both turns?</h1>
+<p>Write a turn, reset the moving parts, then do it again. Ask about each turn separately. What happens when they share a site, or when both questions give the reader exactly the same cue?</p>
+<div class="top">Technical Details &amp; Receipts · R-U6 · Preliminary / exploratory</div>
+<div class="controls">
+<label>Reading<select id="view"><option value="0">Guaranteed · find the site</option><option value="1">Guaranteed · site given</option><option value="2">Sampled · find the site</option><option value="3">Guaranteed · written alone</option><option value="4">Sampled · sum of solitary reads</option></select></label>
+<label>Max error<select id="eps"><option>0.001</option></select></label>
+<label>Extra wait<select id="wait"><option value="0">None</option><option value="32">2 time units</option></select></label>
+</div>
+<div class="grid heading"><span>Sites used</span><span style="color:var(--old)">Earlier</span><span style="color:var(--new)">Later</span><span style="color:var(--both)">Both</span></div>
+<div id="rows" aria-live="polite"></div>
+<p id="note"></p>
+<small>One supplied 16-site table, with both write orders for distinct triangles. The repeated cue gives a single answer. Opposite turns there cannot both be correct on the same reading. Errors are added to normalized output, after writing.</small>
+<script>
+const data={"0":{"apart":{"n":8,"levels":{"0.0":[[8,8,8],[8,8,8],[256,256,256],[8,8,8],[256,256,256]],"0.0001":[[8,8,8],[8,8,8],[256,256,256],[8,8,8],[256,256,256]],"0.001":[[8,8,8],[8,8,8],[256,256,256],[8,8,8],[256,256,256]],"0.002":[[8,8,8],[8,8,8],[256,256,256],[8,8,8],[256,256,256]],"0.003":[[0,0,0],[8,8,8],[256,188,188],[0,0,0],[256,188,188]],"0.004":[[0,0,0],[8,8,8],[192,148,113],[0,0,0],[192,148,113]],"0.005":[[0,0,0],[8,0,0],[170,118,78],[0,0,0],[170,118,78]],"0.01":[[0,0,0],[0,0,0],[84,72,23],[0,0,0],[84,72,23]]}},"shared":{"n":24,"levels":{"0.0":[[24,24,24],[24,24,24],[768,768,768],[24,24,24],[768,768,768]],"0.0001":[[24,24,24],[24,24,24],[768,768,768],[24,24,24],[768,768,768]],"0.001":[[24,24,24],[24,24,24],[768,768,768],[24,24,24],[768,768,768]],"0.002":[[24,24,24],[24,24,24],[768,768,768],[24,24,24],[768,768,768]],"0.003":[[0,0,0],[24,24,24],[768,542,542],[0,0,0],[768,542,542]],"0.004":[[0,0,0],[24,24,24],[558,440,319],[0,0,0],[558,440,319]],"0.005":[[0,0,0],[24,0,0],[480,360,226],[0,0,0],[480,360,226]],"0.01":[[0,0,0],[0,0,0],[278,226,76],[0,0,0],[278,226,76]]}},"repeat_same":{"n":2,"levels":{"0.0":[[2,2,2],[2,2,2],[64,64,64],[2,2,2],[64,64,64]],"0.0001":[[2,2,2],[2,2,2],[64,64,64],[2,2,2],[64,64,64]],"0.001":[[2,2,2],[2,2,2],[64,64,64],[2,2,2],[64,64,64]],"0.002":[[2,2,2],[2,2,2],[64,64,64],[2,2,2],[64,64,64]],"0.003":[[2,2,2],[2,2,2],[64,64,64],[0,0,0],[64,64,64]],"0.004":[[2,2,2],[2,2,2],[64,64,64],[0,0,0],[64,64,64]],"0.005":[[2,2,2],[2,2,2],[64,64,64],[0,0,0],[64,64,64]],"0.01":[[0,0,0],[2,2,2],[37,37,37],[0,0,0],[37,37,37]]}},"repeat_opposed":{"n":2,"levels":{"0.0":[[2,0,0],[2,0,0],[64,0,0],[2,2,2],[64,0,0]],"0.0001":[[2,0,0],[2,0,0],[64,0,0],[2,2,2],[64,0,0]],"0.001":[[0,0,0],[2,0,0],[46,0,0],[2,2,2],[48,0,0]],"0.002":[[0,0,0],[0,0,0],[28,0,0],[2,2,2],[28,0,0]],"0.003":[[0,0,0],[0,0,0],[22,0,0],[0,0,0],[22,0,0]],"0.004":[[0,0,0],[0,0,0],[21,0,0],[0,0,0],[21,0,0]],"0.005":[[0,0,0],[0,0,0],[18,0,0],[0,0,0],[18,0,0]],"0.01":[[0,0,0],[0,0,0],[14,0,0],[0,0,0],[14,0,0]]}}},"32":{"apart":{"n":8,"levels":{"0.0":[[8,8,8],[8,8,8],[256,256,256],[8,8,8],[256,256,256]],"0.0001":[[8,8,8],[8,8,8],[256,256,256],[8,8,8],[256,256,256]],"0.001":[[8,8,8],[8,8,8],[256,256,256],[8,8,8],[256,256,256]],"0.002":[[8,0,0],[8,8,8],[256,160,160],[8,0,0],[256,160,160]],"0.003":[[0,0,0],[8,0,0],[248,104,101],[0,0,0],[248,104,101]],"0.004":[[0,0,0],[8,0,0],[186,82,59],[0,0,0],[186,82,59]],"0.005":[[0,0,0],[8,0,0],[156,72,45],[0,0,0],[156,72,45]],"0.01":[[0,0,0],[0,0,0],[78,48,15],[0,0,0],[78,48,15]]}},"shared":{"n":24,"levels":{"0.0":[[24,24,24],[24,24,24],[768,768,768],[24,24,24],[768,768,768]],"0.0001":[[24,24,24],[24,24,24],[768,768,768],[24,24,24],[768,768,768]],"0.001":[[24,24,24],[24,24,24],[768,768,768],[24,24,24],[768,768,768]],"0.002":[[24,0,0],[24,24,24],[768,470,470],[24,0,0],[768,468,468]],"0.003":[[0,0,0],[24,0,0],[738,332,318],[0,0,0],[738,332,318]],"0.004":[[0,0,0],[24,0,0],[530,276,194],[0,0,0],[532,276,195]],"0.005":[[0,0,0],[24,0,0],[456,244,146],[0,0,0],[456,244,146]],"0.01":[[0,0,0],[0,0,0],[266,144,45],[0,0,0],[266,144,45]]}},"repeat_same":{"n":2,"levels":{"0.0":[[2,2,2],[2,2,2],[64,64,64],[2,2,2],[64,64,64]],"0.0001":[[2,2,2],[2,2,2],[64,64,64],[2,2,2],[64,64,64]],"0.001":[[2,2,2],[2,2,2],[64,64,64],[2,2,2],[64,64,64]],"0.002":[[2,2,2],[2,2,2],[64,64,64],[2,0,0],[64,64,64]],"0.003":[[2,2,2],[2,2,2],[64,64,64],[0,0,0],[64,64,64]],"0.004":[[0,0,0],[2,2,2],[64,64,64],[0,0,0],[64,64,64]],"0.005":[[0,0,0],[2,2,2],[46,46,46],[0,0,0],[46,46,46]],"0.01":[[0,0,0],[0,0,0],[28,28,28],[0,0,0],[28,28,28]]}},"repeat_opposed":{"n":2,"levels":{"0.0":[[2,0,0],[2,0,0],[64,0,0],[2,2,2],[64,0,0]],"0.0001":[[2,0,0],[2,0,0],[64,0,0],[2,2,2],[64,0,0]],"0.001":[[2,0,0],[2,0,0],[64,0,0],[2,2,2],[64,0,0]],"0.002":[[0,0,0],[2,0,0],[47,0,0],[2,0,0],[48,0,0]],"0.003":[[0,0,0],[2,0,0],[37,0,0],[0,0,0],[37,0,0]],"0.004":[[0,0,0],[0,0,0],[28,0,0],[0,0,0],[28,0,0]],"0.005":[[0,0,0],[0,0,0],[24,0,0],[0,0,0],[24,0,0]],"0.01":[[0,0,0],[0,0,0],[18,0,0],[0,0,0],[18,0,0]]}}}};
+const el=id=>document.getElementById(id);
+const title={apart:'Separate',shared:'One in common',repeat_same:'Same · agree',repeat_opposed:'Same · oppose'};
+const colors=['old','new','both'];
+const notes=['Each success survives every combination of errors up to the bound. The reader must locate the site and return the sign.',
+'The correct site is supplied. Only the sign has to survive every allowed error.',
+'Each history uses 32 uniform error draws per cue. Matching cues reuse the same draws. These are repeated measurements.',
+'Each turn is written in a separate copy, with silence in the other slot. Both copies must withstand the error bound for a joint success.',
+'Add the two separately written responses above silence, then apply the same 32 error draws. This control has extra histories.'];
+const levels=Object.keys(data['0'].apart.levels);
+el('eps').innerHTML=levels.map(x=>'<option>'+x+'</option>').join('');
+el('eps').value='0.001';
+function draw(){
+ const view=Number(el('view').value);
+ const sampled=view===2||view===4;
+ el('rows').innerHTML=Object.entries(data[el('wait').value]).map(([name,cell])=>{
+    const n=cell.n*(sampled?32:1);
+    const bars=cell.levels[el('eps').value][view].map((hit,i)=>
+      '<div><strong>'+hit+'/'+n+'</strong><div class="bar"><i style="background:var(--'+colors[i]+');width:'+100*hit/n+'%"></i></div></div>').join('');
+    return '<div class="grid metric"><span>'+title[name]+'</span>'+bars+'</div>';
+ }).join('');
+ el('note').textContent=notes[view];
+}
+for(const id of ['view','eps','wait'])el(id).onchange=draw;
+draw();
+</script>
+</html>
