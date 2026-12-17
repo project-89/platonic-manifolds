@@ -28,9 +28,15 @@ def figure(data,dest):
                          "xtick.color":muted,"ytick.color":muted,"xtick.major.size":0,"ytick.major.size":0,
                          "axes.spines.top":False,"axes.spines.left":False,"axes.spines.right":False,
                          "pdf.fonttype":42,"font.family":"DejaVu Sans"})
-    fig = plt.figure(figsize=(8,5.55))
-    axes = [fig.add_axes([.073+.321*i,.542,.263,.298]) for i in range(3)]
-    fig.text(.025,.96,"A    Can a wider map find the right description?",fontsize=11,weight="bold")
+    fig = plt.figure(figsize=(8,7.55))
+    def rect(x,y,w,h):
+        return [x,(2+5.55*y)/7.55,w,h*5.55/7.55]
+
+    def baseline(y):
+        return (2+5.55*y)/7.55
+
+    axes = [fig.add_axes(rect(.073+.321*i,.542,.263,.298)) for i in range(3)]
+    fig.text(.025,baseline(.96),"A    Can a wider map find the right description?",fontsize=11,weight="bold")
     for i,(p,ax) in enumerate(zip(PANELS,axes)):
         panel = data["accuracy"][p]
         n = 256 if p=="english" else data["contrasts"][p]["narrow"]["n"]
@@ -46,11 +52,11 @@ def figure(data,dest):
         ax.yaxis.set_major_locator(mt.MaxNLocator(5,integer=True))
         if not i:
             ax.set_ylabel("Top-10 hits (%)")
-    fig.legend(*axes[0].get_legend_handles_labels(),loc="upper left",bbox_to_anchor=(.012,.944),
+    fig.legend(*axes[0].get_legend_handles_labels(),loc="upper left",bbox_to_anchor=(.012,baseline(.944)),
                ncol=5,frameon=False,columnspacing=1.55,handlelength=2.5,handletextpad=.55,fontsize=8.25)
-    fig.text(.523,.464,"Language dimensions  (1k = 1,024)",ha="center",color=muted,fontsize=8.3)
-    fig.text(.025,.40,"B    What does chemistry at 4,096 dimensions add?",fontsize=11,weight="bold")
-    plots = [fig.add_axes([.23+.393*i,.094,.335,.235]) for i in range(2)]
+    fig.text(.523,baseline(.464),"Language dimensions  (1k = 1,024)",ha="center",color=muted,fontsize=8.3)
+    fig.text(.025,baseline(.40),"B    What does chemistry at 4,096 dimensions add?",fontsize=11,weight="bold")
+    plots = [fig.add_axes(rect(.23+.393*i,.094,.335,.235)) for i in range(2)]
     limit = 5*math.ceil(max(abs(v)*100 for p in ("ncit","wiki")
                          for x in data["contrasts"][p].values() for v in x["interval"])/5)
     for i,(p,ax) in enumerate(zip(("ncit","wiki"),plots)):
@@ -67,8 +73,30 @@ def figure(data,dest):
         ax.set_xlim(-limit,limit)
         ax.xaxis.set_major_locator(mt.MaxNLocator(5,symmetric=True,integer=True))
         ax.grid(axis="x",color=rule,lw=.55)
-    fig.text(.587,.022,"Difference in Top-10 hits (percentage points)  ·  Paired 95% intervals",
+    fig.text(.587,baseline(.022),"Difference in Top-10 hits (percentage points)  ·  Paired 95% intervals",
              color=muted,ha="center",fontsize=8.3)
+    fig.text(.025,.225,"C    Which source supplied the reference descriptions?",fontsize=11,weight="bold")
+    categories,points = [],[]
+    for family,other in (("ncit","NCIt"),("wiki","Wikipedia")):
+        a = data["accuracy"][family]
+        real = np.array(a["chemistry_4096"]["by_direction"])
+        counts = np.array(a["counts_0"]["by_direction"])
+        wrong = real-np.array(data["contrasts"][family]["shuffled_fit"]["draw_by_direction"]).mean(axis=0)
+        points.extend(zip(real,counts,wrong))
+        categories.extend(["ChEBI → "+other,other+" → ChEBI"])
+    ax = fig.add_axes([.23,.058,.728,.119])
+    for j,(label,color,marker) in enumerate([("Chemistry",SERIES["chemistry"][1],"o"),
+                ("Weighted counts",ink,"s"),("Shuffled pairs",SERIES["general"][1],"^")]):
+        ax.scatter(100*np.array(points)[:,j],np.arange(4)+.145*(j-1),marker=marker,
+                   label=label,color=color,s=23,zorder=3)
+    ax.set_yticks(range(4),categories)
+    ax.set_ylim(3.5,-.5)
+    ax.axhline(1.5,color=rule,lw=.8)
+    ax.set_xlim(0,5*math.ceil(20*np.max(points)+.2))
+    ax.grid(axis="x",color=rule,lw=.55)
+    ax.legend(loc="lower center",bbox_to_anchor=(.5,1.),frameon=False,ncol=3,
+              columnspacing=1.2,handletextpad=.25,borderaxespad=0.,fontsize=8.1)
+    ax.set_xlabel("Top-10 hits (%)  ·  Reference source → candidate source",fontsize=8.3,color=muted)
     for ext in ("pdf","png"):
         fig.savefig(dest/("transfer."+ext),dpi=200)
     plt.close(fig)
