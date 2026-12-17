@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "slug": "when-numbers-are-words",
+  "title": "When Numbers Are Words",
+  "version": "0.1.0",
+  "date": "2026-12-16",
+  "status": "draft",
+  "evidence_tiers": [
+    "PRELIMINARY / EXPLORATORY",
+    "PROVEN (Lean 4)",
+    "ALGEBRAIC IDENTITY",
+    "HYPOTHESIS"
+  ],
+  "repo": "project-89/platonic-manifolds",
+  "subpath": "papers/drafts/zeronn_geometry_of_number",
+  "license": "CC-BY-4.0",
+  "plain_hook": "Does ZeroNN language geometry bring numbers with a common factor closer together?",
+  "abstract": "Can the geometry of a language distinguish an arithmetic relationship from the way numbers appear in text? We arranged the same numerals into alternative pairings with exactly the same numerical gaps. In one pairing the numbers shared a factor. In the other they were coprime. A spectral map built from text showed no consistent preference for the shared factors. The local objective rose as connections adapted, yet the test for a stronger factor preference still failed. We then found a different regularity in English number names. Moving a comparison across a hundreds boundary often reversed which candidate appeared closer. Preserving word order separated every name in our sample, yet the preference for the numerically nearer candidate remained weak across boundaries. These results distinguish three properties of a representation that are easy to conflate. It can preserve identity, reflect numerical distance, or expose shared factors. Each requires its own test.",
+  "authors": [
+    {
+      "name": "Project 89 Geometry of Number working group",
+      "github": "project-89",
+      "roles": [
+        "author"
+      ]
+    }
+  ],
+  "contributors": [],
+  "lean_theorems": [
+    "GeometryOfNumber.matched_ring_cancel",
+    "GeometryOfNumber.pooled_permutation",
+    "GeometryOfNumber.pooled_error_bound",
+    "GeometryOfNumber.hundreds_units_error",
+    "GeometryOfNumber.invariant_prime_pairs",
+    "GeometryOfNumber.ring_isometry",
+    "GeometryOfNumber.nearer_isometry"
+  ],
+  "reproducer": "papers/drafts/zeronn_geometry_of_number/reproduce.py",
+  "receipts": [
+    {
+      "path": "papers/drafts/zeronn_geometry_of_number/evidence.json",
+      "sha256": "1e361103633109f801d67b710a55c004cc52c9851af71ad19f74bbc37f417ef9"
+    },
+    {
+      "path": "results/geometry_of_number/receipts.sha256",
+      "sha256": "14bd1bfeb92ae786f914176c4ec65c3defe990a7c53407d2ddde5c638f3a0dff"
+    },
+    {
+      "path": "experiments/geometry_of_number/lean/receipt.json",
+      "sha256": "1a9676b33bfcf7ce8b5aef39aac428a3051e4ccfde3c41eb994c8df1577445dc"
+    },
+    {
+      "path": "experiments/geometry_of_number/ring_rotation/receipt.json",
+      "sha256": "2fa002a0f1dc48e91aae4eab64df379daf4effe91d35be886072ce5bfdf3304f"
+    },
+    {
+      "path": "papers/drafts/zeronn_geometry_of_number/MANUSCRIPT.md",
+      "sha256": "3f82e35f2533ba6b26f5b06ade6c7bd65bdc1317c7ee60fe2998477d52d01889"
+    },
+    {
+      "path": "papers/drafts/zeronn_geometry_of_number/main.pdf",
+      "sha256": "529b5e1d58f8264b696b1d80bc15d9435d5592937578685b799b7076f6b3f6b7"
+    }
+  ],
+  "audits": [
+    {
+      "round": "R1",
+      "reviewer": "Independent Codex research agent",
+      "verdict": "Primary comparison and replay passed review. Clarifications incorporated.",
+      "path": "audits/r1.md"
+    }
+  ],
+  "pdf": "main.pdf",
+  "honest_negatives": [
+    "Neither direct nor adaptive similarity met the prespecified factor-preference criterion.",
+    "Ordered slots separated all sampled English names but still favored many more distant numbers across hundreds boundaries.",
+    "The order analysis is post hoc, on the same dictionary. No second corpus has been tested.",
+    "The separate anonymous arithmetic control supplies an additive law. It cannot establish that text taught this law."
+  ]
+}
