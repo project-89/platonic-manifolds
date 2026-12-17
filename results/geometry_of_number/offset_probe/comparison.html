@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can opposite memories sound alike?</title>
+<style>
+:root{color-scheme:light dark;--mut:var(--muted-foreground,GrayText);--line:var(--border,#8886);--neg:var(--chart-1,#5867dc);--pos:var(--chart-2,#0c9581)}
+*{box-sizing:border-box}body{font:14px/1.46 var(--font-sans,system-ui);color:var(--foreground,CanvasText);margin:0;font-variant-numeric:tabular-nums}
+p{margin:0 0 10px}small{color:var(--mut);font-size:12px}h2{margin:10px 0;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}label{display:flex;align-items:center;gap:6px;font-size:13px}
+select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;padding:5px;background:var(--background,Canvas)}
+#axis{position:relative;margin:12px 3px 30px;height:64px;border-bottom:1px solid var(--line)}
+#axis:before{content:'';position:absolute;inset:0 50% 0 auto;border-left:1px dashed var(--mut)}
+.range{position:absolute;height:13px;border-radius:3px;background:var(--c);opacity:.65;min-width:1px}
+.dot{width:9px;height:9px;border-radius:50%;position:absolute;background:var(--c);transform:translateX(-50%)}
+.mark{color:var(--mut);font-size:11px;position:absolute;top:68px}
+#detail{font-size:13px;min-height:38px}table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}
+td,th{padding:7px 2px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}
+tr:last-child td{border-bottom:0}.pick{background:color-mix(in srgb,var(--pos) 10%,transparent);font-weight:600}
+@media(max-width:480px){table,small{font-size:11px}td:first-child,th:first-child{max-width:100px}#detail{min-height:72px}}
+</style>
+<p>Can two opposite turns sound the same? Let the clocks rest, then tap them. When the colored ranges overlap, both histories can give the same directional reading. The restoring pull is the same to numerical precision.</p>
+<h2>Technical Details &amp; Receipts · R-U10 · Preliminary / exploratory</h2>
+<nav>
+<label>Start <select id="birth"><option value="strong">Stronger</option><option value="weak">Weaker</option></select></label>
+<label>Wait <select id="wait"></select></label>
+<label>Error per reading <select id="precision"><option value="2">±0.001</option><option value="1">±0.0001</option><option value="0">None</option></select></label>
+</nav>
+<small>Directional reading · dots show clean replies, bars show allowed error</small>
+<div id="axis" aria-hidden="true"></div>
+<div aria-live="polite" id="detail"></div>
+<table><thead><tr><th>Within 10% for every allowed error</th><th>Clean</th><th>±0.0001</th><th>±0.001</th></tr></thead><tbody id="body"></tbody></table>
+<small>Each row counts histories protected by the same rule. The last two rows use the same observations to estimate different targets. An unprotected case may still be accurate for some errors.</small>
+<script>
+const data={"pairs":[{"birth":"weak","wait":2,"y":[-0.009488943369877306,0.009488943369877306],"z":[1.1140015785305784,1.1140015785305784],"truth":0.0459405747024061,"prediction":0.045878447473368555},{"birth":"weak","wait":26,"y":[-0.010147634861648278,0.010147634861648278],"z":[1.4374978106220955,1.4374978106220955],"truth":0.04594057470245042,"prediction":0.04593275087600392},{"birth":"weak","wait":58,"y":[-0.009549541451489904,0.009549541451489904],"z":[1.8714535146519844,1.8714535146519844],"truth":0.045940574702449784,"prediction":0.04599311730206955},{"birth":"weak","wait":90,"y":[-0.007916617982924881,0.007916617982924881],"z":[2.2530879775718438,2.2530879775718438],"truth":0.04594057470249954,"prediction":0.04603222496563261},{"birth":"weak","wait":122,"y":[-0.006072965392291563,0.006072965392291563],"z":[2.5566213167681404,2.5566213167681404],"truth":0.0459405747024349,"prediction":0.04605515601149318},{"birth":"weak","wait":158,"y":[-0.004274474959315213,0.004274474959315213],"z":[2.807643974145786,2.807643974145786],"truth":0.04594057470241883,"prediction":0.046069756232567274},{"birth":"weak","wait":206,"y":[-0.002553592513482383,0.002553592513482383],"z":[3.02584545134252,3.02584545134252],"truth":0.04594057470218051,"prediction":0.046079896347199355},{"birth":"strong","wait":2,"y":[-0.003543393794367149,0.003543393794367149],"z":[1.789261147194148,1.789261147194148],"truth":0.01665376199755875,"prediction":0.016664377900775046},{"birth":"strong","wait":26,"y":[-0.0031564503509147464,0.0031564503509147464],"z":[2.0920270322990495,2.0920270322990495],"truth":0.016653761997553064,"prediction":0.016672924047834523},{"birth":"strong","wait":58,"y":[-0.0024933819955523756,0.0024933819955523756],"z":[2.4313441135664022,2.4313441135664022],"truth":0.0166537619974986,"prediction":0.016680214078296837},{"birth":"strong","wait":90,"y":[-0.0018596909799380187,0.0018596909799380187],"z":[2.6913591573357483,2.6913591573357483],"truth":0.016653761997523546,"prediction":0.016684444857496306},{"birth":"strong","wait":122,"y":[-0.0013413385749194123,0.0013413385749194123],"z":[2.881916168924929,2.881916168924929],"truth":0.016653761997643162,"prediction":0.01668694515881733},{"birth":"strong","wait":158,"y":[-0.0009070935476419062,0.0009070935476419062],"z":[3.03182791968827,3.03182791968827],"truth":0.016653761997525673,"prediction":0.01668861622407154},{"birth":"strong","wait":206,"y":[-0.0005266593783713913,0.0005266593783713913],"z":[3.157804300963792,3.157804300963792],"truth":0.016653761997489185,"prediction":0.016689847600477346}],"counts":{"early":[28,24,0],"late":[28,12,0],"active":[56,46,6],"retrospective":[0,0,0]}}, el=id=>document.getElementById(id);
+for(const r of data.pairs.filter(r=>r.birth==='weak')){
+ const o=document.createElement('option');o.value=String(r.wait);o.textContent=String(r.wait/16);el('wait').append(o)
+}
+el('wait').value='158';
+function draw(){
+ const i=Number(el('precision').value),eps=[0,.0001,.001][i];
+ const r=data.pairs.find(x=>x.birth===el('birth').value&&x.wait===Number(el('wait').value));
+ const span=Math.ceil((Math.max(...r.y.map(Math.abs))+.001)*1000)/1000;
+ const pc=x=>50*(1+x/span);
+ el('axis').innerHTML=r.y.map((v,j)=>{
+  const css='--c:var(--'+(j?'pos':'neg')+');';
+  return '<div class="range" style="'+css+'top:'+(11+j*26)+'px;left:'+pc(v-eps)+'%;width:'+100*eps/span+'%"></div>'+
+         '<div class="dot" style="'+css+'top:'+(13+j*26)+'px;left:'+pc(v)+'%"></div>'
+ }).join('')+'<span class="mark" style="left:0">−'+span.toFixed(3)+'</span><span class="mark" style="left:50%">0</span><span class="mark" style="right:0">+'+span.toFixed(3)+'</span>';
+ const overlap=r.y[1]-r.y[0]<=2*eps&&Math.abs(r.z[1]-r.z[0])<=2*eps;
+ el('detail').innerHTML='<b>'+(overlap?'Indistinguishable at some readings.':'The two signs are distinguishable.')+'</b> Clean replies '+r.y[0].toFixed(6)+' and +'+r.y[1].toFixed(6)+'. The positive turn left an offset of '+r.truth.toFixed(6)+'. The clean estimate is '+r.prediction.toFixed(6)+'.';
+ const titles={early:'Early visit alone',late:'Late visit alone',active:'Both visits · current offset',retrospective:'Both visits · original offset'};
+ el('body').innerHTML=Object.entries(titles).map(([key,title],n)=>'<tr><td>'+title+'</td>'+data.counts[key].map((c,j)=>'<td class="'+(i===j?'pick':'')+'">'+c+'/'+(n<2?28:56)+'</td>').join('')+'</tr>').join('');
+}
+for(const id of ['birth','wait','precision'])el(id).onchange=draw;
+draw();
+</script></html>
