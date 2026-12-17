@@ -42,6 +42,8 @@ Can genuine examples teach us to refuse a bad answer? In our latest puzzle they 
 
 **PRELIMINARY / EXPLORATORY** · When the same observations permit opposing predictions, [which question should we ask](../../experiments/geometry_of_number/ask_once/README.md)? A missing comparison stopped the first reader. The [follow-up](../../experiments/geometry_of_number/ask_closure/README.md) used known groups to finish the map and found a new weakness. [Turn a question around](../../results/geometry_of_number/ask_once/comparison.html) to change the pulse without changing what can be learned.
 
+**PRELIMINARY / EXPLORATORY** · [Construct the competing explanations](../../experiments/geometry_of_number/discover/README.md) from a rule and examples. A response can appear when we remove just one possibility, even when the question still leaves both answers open. [Change the rule and prior answers](../../results/geometry_of_number/discover/comparison.html).
+
 ### The paired studies
 
 **PRELIMINARY / EXPLORATORY** · Start with [Riemann's external reading](../../experiments/geometry_of_number/offset_probe/README.md) and [Euler's shortest guaranteed search](../../experiments/geometry_of_number/primes/depth/README.md). The [response chapter](RESPONSE.md) lets you change precision and question budget. The [Lean map](LEAN.md) states the limits on what follows from each result.

@@ -255,7 +255,13 @@ At matched time and total strength, use the same local impulse to predict which 
 
 **PRELIMINARY / EXPLORATORY · R-X3b mixed.** [Study](../../experiments/geometry_of_number/ask_closure/README.md) · [Independent reconstruction](../../experiments/geometry_of_number/ask_closure/POST_RUN_REVIEW.md). Across eight fresh masks a supplied parity rule filled 149 missing entries, enabling 192/192 and 384/384. Reversing one question changed the quietest selection 48/240 times. The two-sided rule, frozen control and exact logic settled 960/960. Lock `60eb4157e0dd4253183fb631c9472d2570d51124`, raw `703c7f7f1dce453a59072ac843af41622569598b`, manifest SHA-256 `d224e17f248a783b46013b53c742696b6f289684eff52fbf48ea62d13f51295c`. Reports `c8255cfc0c5e5f208ff1f73672f243ee408a665a`.
 
-**HYPOTHESIS · Next question.** Remove the supplied list of surviving laws. Give a finite class of allowed rules, common observations and a target. Can the reader construct the competing explanations and a question that separates them? Include cases with no decisive question, compare with exact logic, random and frozen controls, and reject a guarantee if the reader misses an available separator or asserts a prediction where the remaining possibilities disagree.
+**HYPOTHESIS · Original R-X4 question.** Remove the supplied list of surviving laws. Give a finite class of allowed rules, common observations and a target. Can the reader construct the competing explanations and a question that separates them? Include cases with no decisive question, compare with exact logic, random and frozen controls, and reject a guarantee if the reader misses an available separator or asserts a prediction where the remaining possibilities disagree.
+
+### R-X4 · Can the reader work out when to ask?
+
+**PRELIMINARY / EXPLORATORY · Mixed.** [Report](../../experiments/geometry_of_number/discover/README.md) · [Independent reconstruction](../../experiments/geometry_of_number/discover/POST_RUN_REVIEW.md). The paired readout and its frozen control each found 384 decisive histories and refused the other 2,064 under each constrained grammar. The free control required 2,448 refusals. Excluding the all-no table provoked 672 unnecessary requests by contrast alone. The grammar was supplied. Lock `94228787005d908a64b305eaee5cb602a8b48d7a`, raw `a68dd12169dac8c07fa1b36c209ccc2c709e833e`, report `47d5e585d0c1b88d94af5103c0bf7b96ac97e3ef`, manifest SHA-256 `e27a96508abe7291104e705c07b76d5f41f178f17f29e2cb894c0f0ce7a45e97`.
+
+**HYPOTHESIS · Next question.** Withhold the choice of grammar. Test whether an observer can find observations that rule out a candidate rule family. A broader family can include every prediction of a narrower one. Require a counterexample for exclusion, decline unique attribution on their overlap, and count all paid observations. Compare to enumeration and frozen bonds.
 
 ### Crossed worlds · Where did the shape enter?
 

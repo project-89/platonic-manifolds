@@ -34,6 +34,10 @@ This matters for our work on language and physics. We hid the names of numbers a
 
 **PROVEN (Lean 4) · Conditional.** [Forecast separation](../experiments/geometry_of_number/question_proof/README.md) characterizes when a reply suffices. [Forced marks and reversal](../experiments/geometry_of_number/question_closure_proof/README.md) explain how equivalently informative questions can produce different initial responses. Finite-time rankings remain empirical.
 
+**PRELIMINARY / EXPLORATORY.** [Discovering compatible explanations](../experiments/geometry_of_number/discover/README.md) removes the supplied list and retains a declared rule for building it. The paired readings found every decisive question and declined the rest. Dropping one possibility fooled the simpler signal test. Fixed bonds tied live. [Change the assumptions](../results/geometry_of_number/discover/comparison.html).
+
+**PROVEN (Lean 4) · Conditional.** [Loop constraints](../experiments/geometry_of_number/discover_proof/README.md) determine when a different question suffices here. With a disputed binary target and the specified initial conditions, [full initial acceleration contrast](../experiments/geometry_of_number/discover_acceleration/README.md) characterizes a guaranteed forecast across a finite set of explanations. The last result is a post-run explanation.
+
 ### What object are we studying?
 
 **ALGEBRAIC IDENTITY** · For positive integers the map to vectors of prime exponents sends multiplication to addition. Every vector has finite support. The natural algebraic object is a free commutative monoid, represented by discrete points of a lattice. On any finite set of axes an invertible linear change of coordinates preserves all sums. An anisotropic rescaling can change pairwise distances and angles. Therefore even perfect recovery of products alone does not specify a Euclidean metric up to rotation.

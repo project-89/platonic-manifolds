@@ -19,6 +19,7 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "discover/comparison.html": ("discover", "Can we discover the explanations?", 595, 900),
     DATA / "ask_once/comparison.html": ("ask", "Which question settles a different prediction?", 585, 720),
     DATA / "compatibility/comparison.html": ("allowed", "Anonymous groups · When should we refuse an answer?", 500, 665),
     DATA / "role_blind/comparison.html": ("blind", "Anonymous groups · Is there a missing member?", 470, 600),
@@ -84,7 +85,8 @@ def checked_proofs():
                    "second_probe_proof", "square_proof", "strength_time_proof", "quiet_flow_proof",
                    "adaptive_square_proof", "offset_bound", "minimum_proof",
                    "ring_rotation", "role_blind_proof", "overcompletion", "cut_certificate",
-                   "question_proof", "question_closure_proof"):
+                   "question_proof", "question_closure_proof", "discover_proof",
+                   "discover_acceleration"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
         item = json.loads(receipt.read_bytes())
@@ -160,7 +162,8 @@ def chapter(source, references):
                      ("What would guarantee every table?", "depth"),
                      ("When no one tells us which symbol is the product", "blind"),
                      ("When is a proposed partner legal?", "allowed"),
-                     ("Which question settles a different prediction?", "ask")],
+                     ("Which question settles a different prediction?", "ask"),
+                     ("Can we discover the explanations?", "discover")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -184,7 +187,7 @@ def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
     for folder in ("offset_probe", "primes/depth", "role_blind", "compatibility", "compatibility_tie",
-                   "ask_once", "ask_closure"):
+                   "ask_once", "ask_closure", "discover"):
         sources.add(DATA / folder / "SHA256SUMS")
         for name in ("PROTOCOL.md", "REVIEW.md", "POST_RUN_REVIEW.md", "REPLAY.md"):
             sources.add(TRACK / folder / name)

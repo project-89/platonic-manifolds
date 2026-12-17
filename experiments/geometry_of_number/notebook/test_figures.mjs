@@ -486,3 +486,24 @@ console.log('PASS orientation, memory and inversion figures against the three in
     }
     console.log('PASS question reversal, pulse rankings and both replies to every balanced question');
 }
+
+{
+    const {elements} = figure('../../../results/geometry_of_number/discover/comparison');
+    const n = [[8,7,16], [8,8,16], [16,15,32], [32,31,64]];
+    for(let clues=0;clues<4;clues++){
+        elements.clues.value=String(clues);
+        elements.clues.onchange();
+        for(let family=0;family<3;family++){
+            elements.family.value=String(family);
+            elements.family.onchange();
+            const good=clues<2 && family<2;
+            assert.equal(elements.worlds.textContent,n[clues][family]);
+            assert.equal(elements.result.textContent.startsWith('Ask.'),good);
+            assert.equal(elements.reading.textContent.includes('requests'),good || family===1);
+            const values=Array.from(elements.chart.innerHTML.matchAll(/>(\d+)<\/span>/g),m=>Number(m[1]));
+            assert.equal(values.reduce((s,v)=>s+v,0),n[clues][family]);
+            assert.equal(values.length,good?2:4);
+        }
+    }
+    console.log('PASS all loop histories, assumption switches, signals and refusal cases');
+}

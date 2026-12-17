@@ -44,7 +44,11 @@ Our proofs have established those limits. They also give us a constructive resul
 | 23 · protected paths and conditional profile certification | [Cut certificates](../../experiments/geometry_of_number/cut_certificate/README.md) | [Kernel record](../../experiments/geometry_of_number/cut_certificate/receipt.json) |
 | 27 · forecast separation and initial acceleration | [One question](../../experiments/geometry_of_number/question_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/question_proof/receipt.json) |
 | 14 · forced comparisons and reversal | [Changing a question](../../experiments/geometry_of_number/question_closure_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/question_closure_proof/receipt.json) |
+| 23 · realizable tables, loop closure and signed counts | [Discovery](../../experiments/geometry_of_number/discover_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/discover_proof/receipt.json) |
+| 14 · disputed forecasts and initial acceleration gap | [Paired acceleration](../../experiments/geometry_of_number/discover_acceleration/README.md) | [Kernel record](../../experiments/geometry_of_number/discover_acceleration/receipt.json) |
 | 8 · unique false proposal for every incompatible pair at full visibility | [Post hoc explanation](../../experiments/geometry_of_number/overcompletion/README.md) | [Kernel record](../../experiments/geometry_of_number/overcompletion/receipt.json) |
+
+**PROVEN (Lean 4)** · [Discovery.lean](../../experiments/geometry_of_number/discover_proof/Discovery.lean) characterizes decisive questions for the six special types. [Acceleration.lean](../../experiments/geometry_of_number/discover_acceleration/Acceleration.lean) checks the post-run general criterion for the initial torque derivative, under the stated disputed target, unit coupling and initial velocity assumptions. Neither proves a later phase ranking.
 
 **PROVEN (Lean 4)** · [Question.lean](../../experiments/geometry_of_number/question_proof/Question.lean) characterizes an exact one-reply forecast. [Closure.lean](../../experiments/geometry_of_number/question_closure_proof/Closure.lean) proves sound propagation under parity and distinguishes the information in a question from its positive overlap. Both are local proofs. They leave the rankings of sampled oscillator phases open.
 
@@ -144,7 +148,7 @@ See the [combined replay](../../experiments/geometry_of_number/prime_endpoint/RE
 Use a prebuilt Foundation checkout at `e8c700f5854039655f18c672d0daee133d08f711` for the recent language and anonymous group additions. Set `FOUNDATION` to that checkout.
 
 ```sh
-for group in ring_rotation role_blind_proof overcompletion cut_certificate question_proof question_closure_proof; do
+for group in ring_rotation role_blind_proof overcompletion cut_certificate question_proof question_closure_proof discover_proof discover_acceleration; do
     python3 -B "experiments/geometry_of_number/$group/check.py" --foundation "$FOUNDATION"
 done
 ```

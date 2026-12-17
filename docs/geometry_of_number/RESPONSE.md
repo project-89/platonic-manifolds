@@ -256,6 +256,16 @@ A divergent integral suffices for convergence to Qx. If B = 0 the kick stays unc
 
 **PROVEN (Lean 4) · Conditional.** [Reversal](../../experiments/geometry_of_number/question_closure_proof/README.md) preserves what a reply can teach us. In this family the distance of positive overlap from its midpoint detects a decisive balanced question. We supplied the possible laws and the way to read the signal. The proof leaves the later pulse ranking open.
 
+### Can we discover the explanations?
+
+**PRELIMINARY / EXPLORATORY · R-X4.** [This time](../../experiments/geometry_of_number/discover/README.md) we supplied a way to build explanations. The reader constructed the different tables that fit its evidence. It could ask about a new group or decline. When it compared the pair of motions for yes and no with the target pair in both orders, it found every decisive question and declined every impossible case. Frozen bonds tied live.
+
+**PROVEN (Lean 4) · Conditional.** Imagine lights at the corners of a square. A side answers yes if its ends differ. Moving around the square must change the light an even number of times. Once we know two sides, asking about a third settles the fourth. The [loop proof](../../experiments/geometry_of_number/discover_proof/README.md) derives this from the rule that was supplied. Independent side answers lose the guarantee.
+
+**PRELIMINARY / EXPLORATORY.** Try [removing a possibility](../../results/geometry_of_number/discover/comparison.html). Leave both sides unknown and exclude the table saying no everywhere. An imbalance appears, yet either answer still permits both outcomes. Following the strongest detectable difference wasted 672 questions across the restricted histories. The conservative decoder refused to guess afterward.
+
+**PROVEN (Lean 4) · Post-run explanation.** When a binary target is disputed, a decisive reply must always copy it or always reverse it. With equally weighted possibilities and the prescribed initial velocities, [the initial acceleration difference](../../experiments/geometry_of_number/discover_acceleration/README.md) has maximum possible magnitude exactly then. A vote against the majority reduces the magnitude. A later reading requires a separate check.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.
