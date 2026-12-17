@@ -106,7 +106,9 @@ def main(src,dest):
     verify(src)
     data = json.loads((src/"decision.json").read_bytes())
     template = Path(__file__).with_name("comparison.html.in").read_text()
-    obj = dict(results=data,labels=PANELS,dims=WIDTHS,tests=TESTS)
+    extra = json.loads((src.parent/"neighbors.json").read_bytes())
+    neighbors = {name:row["subsets"]["all"]["chemistry"] for name,row in extra["results"].items()}
+    obj = dict(results=data,labels=PANELS,dims=WIDTHS,neighbors=neighbors)
     (dest/"comparison.html").write_text(template.replace("__RESULTS__",json.dumps(obj,separators=(",",":"))))
     figure(data,dest)
 

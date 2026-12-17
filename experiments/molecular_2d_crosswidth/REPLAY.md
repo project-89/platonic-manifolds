@@ -35,6 +35,8 @@ python -B -m "$m.recheck" analyze "$r/permutations" "$work/permutations.json"
 cmp "$r/permutations.json" "$work/permutations.json"
 python -B -m "$m.descriptive" "$work/analysis" "$work/descriptive.json"
 cmp "$r/descriptive.json" "$work/descriptive.json"
+python -B -m "$m.neighbors" analyze "$r/neighbors" "$work/neighbors.json"
+cmp "$r/neighbors.json" "$work/neighbors.json"
 python -B -m "$m.report" "$work/analysis" "$work"
 for item in comparison.html transfer.pdf transfer.png
 do
@@ -51,6 +53,15 @@ source. The permutation archive indexes observed order first, then
 999 random orders. The compressed arrays retain individual Top-10
 credits. Grid rows import the geometry diagnostics from the recorded
 JSON. Recomputing those diagnostics requires embeddings.
+
+The neighbors archive stores test fingerprint similarities, molecular
+and text Gram matrices and the full live and shuffled score matrices.
+Its lock specifies method order, source direction and arm. Text has
+shape method × direction × molecule × candidate. Scores insert an
+arm axis after direction. Each full-matrix rank and tie count was
+checked against the primary receipt. The diagnostic recomputes
+centered alignment on each indicated subset. All retrieval ranks
+still use the original candidate pool.
 
 ### From source inputs
 
@@ -93,8 +104,12 @@ python -B -m "$m.analyze" "$b/scores" "$b/selection" "$b/scores_analysis"
 git switch --detach 56fdcc6
 python -B -m "$m.recheck" simulate "${args[@]}" "$b/scores" "$b/permutations"
 python -B -m "$m.recheck" analyze "$b/permutations" "$b/permutations.json"
+git switch --detach b986875
+python -B -m "$m.neighbors" matrices "${args[@]}" "$b/scores" "$b/neighbors"
+python -B -m "$m.neighbors" analyze "$b/neighbors" "$b/neighbors.json"
 cd "$root"
 python -B -m "$m.archive" archive "$b" "$b/archive"
+cp -R "$b/neighbors" "$b/neighbors.json" "$b/archive/"
 python -B -m "$m.descriptive" "$b/archive/analysis" "$b/archive/descriptive.json"
 python -B -m "$m.report" "$b/archive/analysis" "$b/archive"
 python -B -m "$m.archive" seal "$b/archive"

@@ -16,6 +16,8 @@ svg{display:block;overflow:visible}#plot{height:196px;width:100%}svg text{font:1
 .line{justify-content:space-between;border-bottom:1px solid var(--border,#ddd);padding:6px 0;font-size:13px}
 strong{font-weight:600}#table{margin-bottom:10px}
 #interval{font-size:13px;margin:7px 0}
+#rival:not(:empty){font-size:13px;border-left:3px solid var(--chart-1,#096866);padding-left:10px;margin:12px 0}
+#rival b{font-weight:600}
 @media(max-width:480px){button{font-size:12px;padding:5px 6px}.key{column-gap:10px}.line{font-size:12px}}
 </style>
 <header><nav id="panel" aria-label="Source pair"></nav><nav id="metric" aria-label="Success rule"></nav></header>
@@ -25,11 +27,12 @@ strong{font-weight:600}#table{margin-bottom:10px}
 <header><strong>Language dimensions</strong><nav id="width" aria-label="Dimensions"></nav></header>
 <div id="table" aria-live="polite"></div>
 <div id="interval"></div>
+<div id="rival"></div>
 <small>Exploratory · Each query uses molecular structure. The rotation uses separate reference pairs. Intervals resample molecules with the maps and answer choices held fixed.</small>
 <script>
-const {results:r,labels,dims,tests}=__RESULTS__;
+const {results:r,labels,dims,neighbors}=__RESULTS__;
 const $=id=>document.getElementById(id), pct=v=>(100*v).toFixed(2)+'%', pp=v=>(v>0?'+':'')+(100*v).toFixed(2);
-let p='wiki',m='top10',w=4096;
+let p='ncit',m='top10',w=4096;
 const lines=[
  ['chemistry','Chemistry','var(--chart-1,#096866)',''],
  ['general','Broader science','var(--chart-2,#b3561e)','6 3'],
@@ -46,7 +49,7 @@ function buttons(id,options,cur,fn){
 }
 $('legend').innerHTML=lines.map(([k,l,c,d])=>'<span><svg width="24" height="10"><path d="M0 5H24" stroke="'+c+'" stroke-width="2" stroke-dasharray="'+d+'"/></svg>'+l+'</span>').join('');
 function render(){
- buttons('panel',[['wiki','Wikipedia'],['ncit','NCIt'],['english','English']],p,k=>p=k);
+ buttons('panel',[['ncit','NCIt'],['wiki','Wikipedia'],['english','English']],p,k=>p=k);
  buttons('metric',[['top10','Top 10'],['top1','First place']],m,k=>m=k);
  buttons('width',dims.map(x=>[x,x.toLocaleString('en-US')]),w,k=>w=k);
  const a=r.accuracy[p],b=r.contrasts[p],n=p==='english'?256:b.narrow.n;
@@ -55,7 +58,7 @@ function render(){
  const plot=$('plot'),W=plot.clientWidth,H=196;
  let cap=Math.max(...lines.flatMap(([key])=>dims.map(k=>rate(key,k))));
  const step=cap<.08?.02:cap<.2?.05:.1,hi=step*Math.ceil((cap+.00001)/step);
- const X=x=>38+(W-64)*Math.log2(x/512)/3,Y=y=>H-27-(H-47)*y/hi;
+ const X=x=>38+(W-64)*(x-512)/3584,Y=y=>H-27-(H-47)*y/hi;
  let s='';
  for(let i=0;i<=Math.round(hi/step);i++){
   let y=Y(i*step);
@@ -71,6 +74,8 @@ function render(){
  plot.innerHTML=s;
  const row=(l,v)=>'<div class="line"><span>'+l+'</span><strong>'+v+'</strong></div>';
  $('table').innerHTML=lines.slice(0,4).map(([k,l])=>row(l,pct(rate(k,w)))).join('')+(m==='top10'&&p!=='english'?row('Chemistry · fit on ChEBI / fit on '+(p==='wiki'?'Wikipedia':'NCIt'),a['chemistry_'+w].by_direction.map(pct).join(' / ')):'');
+ const t=neighbors[p];
+ $('rival').innerHTML=t?'<b>Closest rival · exploratory follow-up at 4,096D</b><br>With chemistry, the true description beat '+pct(t.win[0])+' of all alternatives. Against the closest structure alone, it won '+pct(t.nearest[0])+' of the time ('+pct(t.nearest[1])+' with shuffled pairs).':'';
  const delta=x=>pp(x.gain)+' pp ['+x.interval.map(pp).join(', ')+']';
  $('interval').textContent='Locked Top-10 comparisons for chemistry at 4,096D (95% intervals) · vs 2,048D '+delta(b.narrow)+' · vs shuffled reference pairs '+delta(b.shuffled_fit)+'.';
 }
