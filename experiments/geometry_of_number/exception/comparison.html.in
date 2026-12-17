@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How often did the search find the exception?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:var(--foreground,#213045);font:14px/1.42 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+main{--quiet:color-mix(in srgb,currentColor 73%,transparent);--edge:var(--border,#8c9aa54a);--signal:var(--chart-1,#067972);--simple:var(--chart-2,#c27516)}
+h2{font-size:18px;letter-spacing:-.025em;margin:0 0 6px}
+p{margin:6px 0;color:var(--quiet)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:14px 0 10px}
+select{font:inherit;color:inherit;background:transparent;border:1px solid var(--edge);border-radius:var(--radius,7px);padding:5px;max-width:100%}
+option{background:var(--background,white);color:var(--foreground,#213045)}
+label{display:flex;align-items:center;gap:7px;font-weight:600;margin:14px 0}
+input{flex:1;min-width:50px;accent-color:var(--signal)}
+output{text-align:right;min-width:54px;font-weight:600}
+.row{display:grid;grid-template-columns:148px 1fr 56px 78px;align-items:center;gap:7px;min-height:36px}
+.row span:nth-child(n+3){text-align:right}
+.track{background:color-mix(in srgb,currentColor 8%,transparent);border-radius:4px;height:13px;position:relative}
+.fill{border-radius:4px;background:color-mix(in srgb,currentColor 50%,transparent);height:100%}
+.live .fill{background:var(--signal)}
+.sum .fill{background:var(--simple)}
+.live{font-weight:700}
+.hd{font-size:12px;color:var(--quiet);border-bottom:1px solid var(--edge);padding-bottom:5px}
+.scale{display:flex;justify-content:space-between}
+#story{border-top:1px solid var(--edge);margin-top:5px;padding-top:11px;font-size:14px}
+#note{font-size:12px}
+@media(max-width:500px){.row{font-size:12px;grid-template-columns:100px 1fr 44px 51px;gap:4px;min-height:38px}.controls{font-size:13px}.hd{font-size:11px}.scale span:nth-child(2){display:none}}
+@media(prefers-color-scheme:dark){body{color:var(--foreground,#dce7ed)}main{--signal:var(--chart-1,#45c4ad);--simple:var(--chart-2,#f5af56)}}
+</style></head><body><main>
+<h2>How often did the search find the exception?</h2>
+<p>The search starts after the same number of examples. A direct question checks one unseen possibility.</p>
+<div class="controls">
+<select id="arm" aria-label="How examples were drawn"><option value="walk">Nearby examples favored</option><option value="uniform">Uniform sampling</option></select>
+<select id="mode" aria-label="How to score the search"><option value="expected">Expected over possible exceptions</option><option value="actual">Observed on hidden exceptions</option></select>
+</div>
+<label for="budget">Questions <input id="budget" type="range" min="1" max="15" value="3"><output id="count" for="budget"></output></label>
+<div class="row hd"><span>Search order</span><span class="scale"><span>0%</span><span>50%</span><span>100%</span></span><span>Found</span><span>Avg. cost</span></div>
+<div id="rows" aria-live="polite"></div>
+<div id="story"></div><p id="note"></p>
+</main>
+<script>
+const series=@@SERIES@@;
+const get=id=>document.getElementById(id);
+const labels=[['live','Living bonds','live'],['mass','Simple sum','sum'],['local','Exact model',''],['reverse','Reversed input',''],['scrambled','Shuffled bonds',''],['frozen','Frozen / random','']];
+function show(){
+  const arm=get('arm').value,mode=get('mode').value,n=Number(get('budget').value);
+  get('count').textContent=n+' of 15';
+  get('rows').innerHTML=labels.map(([key,title,css])=>{
+    const [avg,cdf]=series[arm][key][mode],pct=(100*cdf[n-1]).toFixed(1);
+    const label=key==='local'&&arm==='uniform'?'Wrong model':title;
+    return '<div class="row '+css+'"><span>'+label+'</span><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><span>'+pct+'%</span><span>'+avg.toFixed(3)+'</span></div>';
+  }).join('');
+  get('story').textContent=arm==='walk'?'Repeatedly passing over a likely neighbor is a clue. The living bonds preserve it, and a running sum uses it just as well.':'Each unseen candidate is equally likely. Even the favored-neighbor calculation is guessing here.';
+  get('note').textContent='PRELIMINARY / EXPLORATORY · 480 histories per setting. '+(mode==='expected'?'Each possible exception is weighted by its probability given the history.':'Each history counts once at its actual hidden location. Sampling variation can change the ranking.')+' Cost counts questions until discovery. With no exception, certainty costs all 15 questions.';
+}
+get('budget').value='3';
+get('budget').oninput=get('mode').onchange=get('arm').onchange=show;
+show();
+</script></body></html>
