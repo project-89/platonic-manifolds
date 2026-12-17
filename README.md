@@ -2,6 +2,23 @@
 
 **Zero-neural-network spectral-nematic representation geometry, rigid Platonic alignment, and $E(3)$-invariant physical domain manifolds.**
 
+## The Platonic Manifold
+
+Can a physical simulation recover part of the map a language model learns from English?
+We counted which words occur near one another, let points settle on a sphere, then aligned
+the resulting map with a model's map using a separate set of examples.
+
+**Preliminary / exploratory.** In one follow-up, the nearest point was the matching
+GPT-2 input token for 1,791 of 2,000 tokens held out of the alignment fit. The search
+was among those 2,000 candidates. The score measures token matching within that set.
+
+[Read the paper](papers/the_platonic_manifold/main.pdf) ·
+[Open the notebook](notebooks/the_platonic_manifold_quickstart.ipynb) ·
+[Inspect the Lean proofs](https://github.com/project-89/Foundation/blob/b107e4a45491b6edac783beb133bed789a19843d/Foundation/Rung0_Substrate/ZeroNNFrontierTheorems.lean)
+
+**Version 0.17.0** is the Apache-2.0 research implementation. You can use it commercially.
+See [licensing and working with Green Loom](LICENSING.md) for the policy on new production code.
+
 ## After The Platonic Manifold
 
 Our next two studies ask which details survive a change of representation.
@@ -21,15 +38,28 @@ controls and the results that would rule out each claim.
 
 ---
 
-## 2-Second CPU Quickstart (`pip install -e .`, NumPy + SciPy Only)
+## Check the results on a CPU
+
+From the repository root, use Python 3.10 or later in a fresh virtual environment.
 
 ```bash
-pip install -e .
-python papers/01_zero_nn_platonic_manifold/reproduce.py
-pytest -q
+python -m pip install -e ".[dev]"
+python papers/the_platonic_manifold/reproduce.py
+python -m pytest -q
 ```
 
-Verify in `< 2 s` on any laptop CPU:
+The flagship verifier runs small numerical tests and compares the paper's tables
+with saved experiment results. Leave Python assertions enabled. Repeating the
+original model runs requires separate experiments.
+
+For a standalone checkout, the test suite skips checks that need adjacent
+repositories. If you also have a sibling `foundation/` checkout, install
+`python -m pip install -e ".[dev,mouth]"` before testing. The FoldCore
+integration check also needs `coherence-compression/` alongside this repository.
+
+The [earlier paper's CPU checks](papers/01_zero_nn_platonic_manifold/reproduce.py)
+cover the following results.
+
 - **InfoNCE ≡ Nematic Lohe algebraic identity** (`|err| ≤ 2.2e-16`; Lean 4 verified in `project-89/Foundation`).
 - **Sub-millisecond zero-anchor-drift online insertion** (`0.02 ms` Nyström / `0.60 ms` Frozen-Bath Lohe, `0.0` anchor drift, `cos = 0.9998` global basin uniqueness).
 - **Strictly causal prefix nematic anti-collapse** (`0.0e+00` future leakage in FP64/FP32; `6.9% → 90.8%` zero-NN depth-16 MQAR).
@@ -303,9 +333,14 @@ platonic-manifolds/
 
 ## Licensing & Attribution
 
-- **Code (`zero_nn/`, `domains/`, `tests/`, scripts):** `Apache-2.0` (`LICENSE`)
-- **Papers, figures, benchmark summaries & verbatim audits:** `CC-BY-4.0`
-- **ChEMBL Attribution (for `E7c` / `R3D` drug cohort):** Data from the ChEMBL Database — https://chembl.gitbook.io/chembl-interface-documentation/about.
+- Project code in v0.17.0 is available under [Apache 2.0](LICENSE).
+- Original papers, figures, benchmark summaries and audits generally use
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  See [Paper 00's separate terms](papers/00_platonic_rotation/README.md#license-and-patent).
+- [ChEMBL source data and derivatives](experiments/zero_nn_e7_frontier/README.md#source-data)
+  retain their own attribution and share-alike terms.
+- [Licensing and participation](LICENSING.md) explains future engine releases,
+  research partnerships and the contribution process.
 
 ---
 
@@ -315,7 +350,7 @@ platonic-manifolds/
 |---|---|---|
 | **`project-89/coherence-lattice`** | Thin front-door meta-repo, `PROGRAM_MAP.md`, `.gitmodules`, stewardship | `Apache-2.0` / `CC-BY-4.0` |
 | **`project-89/Foundation`** | Lean 4 formal math spine (**`2,604` unified nodes**, `0 sorry`) + `Living Mind` organisms | `Apache-2.0` / `CC-BY-4.0` / `AGPL-3.0-only` |
-| **`project-89/platonic-manifolds`** *(this repo)* | Zero-NN representation geometry, `zero_nn` library, Platonic Rotation, 2D/3D molecular resonance | `Apache-2.0` / `CC-BY-4.0` |
+| **`project-89/platonic-manifolds`** *(this repo)* | Zero-NN representation geometry, `zero_nn` library, Platonic Rotation, 2D/3D molecular resonance | [v0.17.0 and future engine terms](LICENSING.md) |
 | **`project-89/coherence-compression`** | Transformer & Video-DiT anatomy, `M7+M8` virtual-memory KV folding, `Gate 18` portable memory | `Apache-2.0` / `CC-BY-4.0` |
 | **`project-89/llama.cpp-fold`** | Experimental C++/Metal GGUF runtime fork (`Fold-KV`) | `MIT` |
 | **`project-89/geometry-of-consciousness`** | Falsifiable consciousness measurement framework & interactive web edition | `CC-BY-4.0` / `AGPL-3.0-only` |
