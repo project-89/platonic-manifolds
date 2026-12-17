@@ -4,15 +4,25 @@
 
 ## Story Emerging from the Data
 
-Can a molecule find a description in words it was never taught? On
-fresh structures the familiar position terms worked again. Changing
-the answers to unfamiliar expressions brought accuracy back to around
-guessing. The map usually preferred the same sentence for both
-molecules. Even in the text alone, the familiar and unfamiliar ways
-to express a change of position barely lined up. The next test should
-isolate how well the language map represents that relationship.
+If we already know the position is *ortho*, can the language map
+pick the sentence saying the groups are neighbors? It recognized
+a repeated name perfectly but struggled with definitions, even with
+the molecular map removed. Giving it other labeled descriptions
+helped, though simply counting words worked better. We should test
+how the term is used in passages about rings before asking a molecule
+to find the same meaning in unfamiliar words.
 
 ## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [M2D-L10 text only](../experiments/molecular_2d_text_only/README.md)** ·
+Direct transfer failed at 85/180 (47.22%) on 15 new sets of definitions.
+The intended mapping ranked fourth of six in each chemistry sample.
+All decisions reuse three meanings. With labeled definitions from
+other writers and other explanation styles, chemistry reached 56.11%
+against 62.22% for weighted token counts. No molecule, rotation or
+LLM inference entered these scores.
+[Interactive results](../results/molecular_2d_text_only/comparison.html)
+· [Companion paper, §8](../papers/drafts/molecular_geometry/structure_to_words/main.pdf).
 
 **PRELIMINARY / EXPLORATORY · [M2D-L9 unfamiliar wording](../experiments/molecular_2d_wording/README.md)** ·
 Across 900 fresh pairs the same map gave 71.67% individual accuracy
@@ -876,17 +886,34 @@ wording effect from changing the underlying molecules.
 · [Local score identities](../experiments/molecular_2d_wording/lean/README.md)
 · [Receipts](../results/molecular_2d_wording/receipts.sha256).
 
-**M2D-L10 · HYPOTHESIS** · Can a text-only reader match “ortho”
-with “adjacent” and distinguish both from “opposite”? Lock a new
-independent set of definitions and near alternatives, with familiar
-labels as the positive control. Compare token vectors, pooled sentences
-and contrasts within matched sentence frames. Include common vocabulary,
-token counts, random tokens and a balanced label shuffle. Require
-consistent transfer across held-out phrasings and both article draws.
-If it fails before alignment, investigate the text representation.
-If it succeeds, test the same descriptions after text projection
-and then after molecular alignment on a separate panel. Hold the
-reference count × fitted rank and atlas scale sweeps separate.
+**M2D-L10 · PRELIMINARY / EXPLORATORY** · The [language-only
+test](../experiments/molecular_2d_text_only/README.md) used the
+full 4,096-dimensional L6 tables on both 100M-token article draws.
+The repeated-label control passed. No writer exceeded half in either
+chemistry draw on fresh definitions. Bare terms and centered sentences
+also failed to clear half overall. This isolates a limitation in the
+text readout. It does not measure what fraction of L9's loss came
+from the fitted rotation or the structure representation.
+[Review](../experiments/molecular_2d_text_only/REVIEW.md)
+· [Permutation limits](../experiments/molecular_2d_text_only/lean/README.md)
+· [Receipts](../results/molecular_2d_text_only/receipts.sha256).
+
+**M2D-L11 · HYPOTHESIS** · Do positions become distinguishable when
+their names occur in passages about substituted rings? Before scoring,
+check that enough distinct articles contain unambiguous uses of all
+three terms. Lock a balanced sample by article, with blinded sense
+checks and separate development and test articles. Compare the term
+alone, the same term with a matched chemical context, and the context
+with the term masked. Exclude direct definitions, position numbers
+and positional synonyms from the context. Include swapped contexts,
+weighted counts, random tokens, shuffled chemistry and broader science.
+Use unseen definition sets with independent choices and a fixed
+permutation of labels across all phrasings per shuffle. Require gains
+over the term alone and the matched controls in both draws, for
+each position. If the gain disappears under vocabulary controls,
+retain the text bottleneck. If it holds, check the projection next
+and use a separate molecular panel only after that. Keep reference
+count, fitted rank and atlas scale separate.
 
 **HYPOTHESIS** · Reproduce the [original text scale ladder](../papers/the_platonic_manifold/main.tex)
 on the same molecular vocabulary. Use nested prefixes with a fixed domain

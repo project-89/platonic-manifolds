@@ -2,7 +2,7 @@
   "schema_version": 1,
   "slug": "from-molecular-graphs-to-words",
   "title": "From Molecular Graphs to Words",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "date": "2026-12-17",
   "status": "draft",
   "evidence_tiers": [
@@ -14,7 +14,7 @@
   "subpath": "papers/drafts/molecular_geometry/structure_to_words",
   "license": "CC-BY-4.0",
   "plain_hook": "Can the bonds in a molecule help find its description and distinguish it from a close relative?",
-  "abstract": "Can a molecule find its description from its atoms and bonds? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close chemical relative. When the examples name the position of an atom, the map can match structures to those labels. Exchanging the labels reverses nearly every assignment. On fresh molecules, the same map still recognizes the labels but loses its advantage when the answers describe the positions in different words.",
+  "abstract": "Can the atoms and bonds of a molecule help find its description? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close relative. When the examples name an atom's position, the map can match structures to those labels. Exchanging the labels reverses nearly every assignment. Describing the same positions in new words removes the advantage. Even with the correct label supplied and the molecular map removed, the text representation fails to favor the right definition consistently.",
   "authors": [
     {
       "name": "Michael Sharpe",
@@ -37,13 +37,17 @@
     "Molecular2D.wording_balance",
     "Molecular2D.wording_pair_win_half",
     "Molecular2D.wording_projection_tie",
-    "Molecular2D.wording_same_choice"
+    "Molecular2D.wording_same_choice",
+    "Molecular2D.textOnly_contrast",
+    "Molecular2D.textOnly_maps",
+    "Molecular2D.textOnly_mean",
+    "Molecular2D.textOnly_tail"
   ],
   "reproducer": "papers/drafts/molecular_geometry/structure_to_words/reproduce.py",
   "receipts": [
     {
       "path": "papers/drafts/molecular_geometry/structure_to_words/evidence.json",
-      "sha256": "e1b90d122ac0e27e98846e114d87b5b8a13799df4c90891ccd1ef13b7c4d1ac6"
+      "sha256": "7596e1a026da32bc85819b3bb4373f26fdf557779499a396061898ba7626f5bc"
     },
     {
       "path": "results/molecular_2d_domain/receipts.sha256",
@@ -108,6 +112,26 @@
     {
       "path": "results/molecular_2d_wording/receipts.sha256",
       "sha256": "34eac27ce1a88fe36159c56ee719120c7bdc9250d84398a00876d563fd461ac8"
+    },
+    {
+      "path": "experiments/molecular_2d_text_only/PROTOCOL.md",
+      "sha256": "e2deede80b1468422c4373d74e458dd794a90ae49603b084d8fb6a22e96fcf37"
+    },
+    {
+      "path": "experiments/molecular_2d_text_only/prompts.json",
+      "sha256": "a96da2ec56eb534edbe64ed31e17248c16707fd9c8e0866cbba4874a24fa8ae8"
+    },
+    {
+      "path": "experiments/molecular_2d_text_only/screen.json",
+      "sha256": "da499c340cb27ce7a20f2c2addf50602cf5087d4cbb60045c641f538a60d66b3"
+    },
+    {
+      "path": "experiments/molecular_2d_text_only/lean/receipt.json",
+      "sha256": "1de6e135dc1c3a73f425e8babd8377d70310d8cfe3ca3429c165d0a465a3f8e7"
+    },
+    {
+      "path": "results/molecular_2d_text_only/receipts.sha256",
+      "sha256": "6a6d827118f9f335441f7e541d38fccb8f6c153498cf32fc1ad536de7daacc70"
     }
   ],
   "audits": [],
@@ -119,6 +143,7 @@
     "The primary halogen assignment failed with English references. Systematic names were sensitive to vocabulary edits.",
     "Explicit position labels gave strong assignment. Replacing the answer words by digits reduced it to near chance. Ordered chemistry failed the joint specificity criterion.",
     "On fresh scaffolds, individual accuracy fell from 71.67% with taught labels to 48.95% with independently authored descriptions. The two article draws fell on opposite sides of chance.",
+    "With molecules removed, a familiar label preferred the correct new definition in 47.22% of comparisons. Providing labeled definitions gave 56.11% for chemistry and 62.22% for weighted counts.",
     "The molecular anchor solver stopped at the iteration limit before convergence. A benefit of adapting the incoming weights remains unestablished."
   ]
 }

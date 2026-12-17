@@ -1,14 +1,15 @@
 """Offline table replay from archived query ranks, decisions and permutation draws."""
 import hashlib
 import json
+from itertools import permutations
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
-STUDIES = ("domain", "literature", "crosswidth", "minimal_pairs", "wording")
-L4, L5, L6, L7, L9 = [ROOT / f"results/molecular_2d_{s}" for s in STUDIES]
+STUDIES = ("domain", "literature", "crosswidth", "minimal_pairs", "wording", "text_only")
+L4, L5, L6, L7, L9, L10 = [ROOT / f"results/molecular_2d_{s}" for s in STUDIES]
 TOL = 1e-10
 METHODS = ("chemistry", "general", "scrambled", "counts")
 
@@ -378,8 +379,71 @@ def wording():
     }
 
 
+def text_only():
+    """Compare each label with every rival before averaging phrasings and tables."""
+    raw = L10 / "raw"
+    terms = ("ortho", "meta", "para")
+    lock = json.loads((raw / "lock.json").read_bytes())
+    assert lock["frames"] == [w + str(j) for w in "abc" for j in range(1, 6)]
+    assert lock["terms"] == list(terms) and lock["tolerance"] == TOL
+
+    def read(name):
+        with np.load(raw / f"{name}.npz") as f:
+            return dict(f)
+
+    panels = {m: [read(f"100{d}_{m}") for d in "ab"] for m in METHODS[:3]}
+    panels["counts"] = [read("counts")]
+    panels["random"] = [read(f"random_{i}") for i in range(892000, 892032)]
+
+    def comparisons(scores, mapping):
+        # Directed correct-versus-rival margins under one global key.
+        return np.stack([credit(scores[..., q, target] - scores[..., q, rival])
+                         for q, target in enumerate(mapping)
+                         for rival in mapping if rival != target], axis=-1)
+
+    def rate(method, view):
+        scores = np.stack([f[view] for f in panels[method]])
+        assert np.isfinite(scores).all()
+        trials = comparisons(scores, range(scores.shape[-1]))
+        return trials.mean(), trials.mean((1, 2)).tolist()
+
+    control = {m: rate(m, "primary") for m in panels}
+    examples = {m: rate(m, "centroid")[0] for m in panels}
+    diagnostic = {v: rate("chemistry", v) for v in
+                  ("control", "bare", "centered", "centroid", "prior", "example", "binary")}
+    s = np.stack([f["primary"] for f in panels["chemistry"]])
+    direction = np.stack([f["primary_direction"] for f in panels["chemistry"]])
+    assert s.shape == (2, 15, 3, 3) and np.isfinite(direction).all()
+    keys = list(permutations(range(3)))
+    a = comparisons(s, keys[0]).reshape(2, 3, 5, 3, 2)
+    mappings = np.stack([comparisons(s, key).mean((1, 2)) for key in keys], -1)
+    np.testing.assert_allclose(mappings.mean(1), 0.5)
+    pooled = mappings.mean(0)
+    top = s.max(-1, keepdims=True) - s <= TOL
+    nearest = (top / top.sum(-1, keepdims=True)).trace(axis1=-2, axis2=-1) / 3
+    totals = np.stack([sum(s[..., i, j] for i, j in enumerate(key)) for key in keys], -1)
+    best = totals.max(-1, keepdims=True) - totals <= TOL
+    return {
+        "individual": {m: v[0] for m, v in control.items()},
+        "wins": int((a == 1).sum()), "ties": int((a == 0.5).sum()), "comparisons": a.size,
+        "examples": examples,
+        "by_draw": {m: control[m][1] for m in METHODS[:3]},
+        "diagnostic": {view: v[0] for view, v in diagnostic.items()},
+        "diagnostic_by_draw": {view: v[1] for view, v in diagnostic.items()},
+        "by_writer_per_draw": a.mean((2, 3, 4)).tolist(),
+        "by_term": dict(zip(terms, a.mean((0, 1, 2, 4)).tolist())),
+        "mapping_order": ["".join(terms[j][0] for j in key) for key in keys],
+        "mapping_by_draw": mappings.tolist(), "mapping": pooled.tolist(),
+        "rank": 1 + int((pooled > pooled[0]).sum()),
+        "rank_by_draw": (1 + (mappings > mappings[:, :1]).sum(1)).tolist(),
+        "at_least_observed": int((pooled >= pooled[0]).sum()),
+        "nearest": nearest.mean(), "assignment": np.mean(best[..., 0] / best.sum(-1)),
+        "direction": direction.mean(),
+    }
+
+
 def replay():
-    for folder in (L4, L5, L6, L7, L9):
+    for folder in (L4, L5, L6, L7, L9, L10):
         for line in (folder / "receipts.sha256").read_text().splitlines():
             sha, path = line.split("  ", 1)
             checked(folder / path, sha)
@@ -389,6 +453,7 @@ def replay():
     holm = np.minimum(1, np.maximum.accumulate(np.arange(len(p), 0, -1) * p[order]))
     return {"tier": "PRELIMINARY / EXPLORATORY", "scaling": scaling(), "editorial": panels,
             "ncit_cluster": ncit_cluster(), "positions": positions(), "wording": wording(),
+            "text_only": text_only(),
             "holm_ncit_then_wiki": holm[np.argsort(order)].tolist(), "atoms": atoms()}
 
 

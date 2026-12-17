@@ -45,15 +45,15 @@ Michael Sharpe \enspace{\color{graytext}\small Project 89 \enspace / \enspace Gr
 \vspace{4pt}
 \divider
 
-\key{Abstract}\quad Can a molecule find its description from its atoms and bonds? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close chemical relative. When the examples name the position of an atom, the map can match structures to those labels. Exchanging the labels reverses nearly every assignment. On fresh molecules, the same map still recognizes the labels but loses its advantage when the answers describe the positions in different words.
+\key{Abstract}\quad Can the atoms and bonds of a molecule help find its description? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close relative. When the examples name an atom's position, the map can match structures to those labels. Exchanging the labels reverses nearly every assignment. Describing the same positions in new words removes the advantage. Even with the correct label supplied and the molecular map removed, the text representation fails to favor the right definition consistently.
 
 \subhead{Technical Details \& Receipts}
 
-Paired structures and texts supervise the fit of an orthogonal map. At test time only a bond graph represents each new molecule. Across two changes of editorial source, the correct entry ranked among the first ten in 31.25\% and 14.96\% of queries, versus 9.66\% and 8.03\% with shuffled reference pairs.
+We fit an orthogonal map to paired structures and texts. Only a bond graph represents each new molecule. Across two changes of editorial source, the correct entry ranked among the first ten in 31.25\% and 14.96\% of queries, versus 9.66\% and 8.03\% with shuffled reference pairs.
 
 On 723 pairs differing by one halogen, English descriptions gave 47.16\% correct assignments (chance 50\%). A separate set of reference molecules with systematic names gave 74.34\%.
 
-We then moved the same atom between sites, holding formula and mass fixed. On 768 such pairs, graph-generated reference sentences explicitly labeling position gave 95.25\% assignment. Independent choices were correct 73.01\% of the time. Weighted token counts gave 94.79\% assignment. Exchanging the taught site words reduced assignment to 5.08\%. On 900 fresh pairs, individual accuracy was 71.67\% with those labels and 48.95\% with independently written alternatives (50\% chance). No neural language model supplied features or predictions.
+Moving an atom between sites preserved formula and mass. On 768 pairs, reference sentences naming the site gave 95.25\% assignment. Independent choices were correct 73.01\% of the time. Weighted token counts gave 94.79\% assignment. Exchanging the taught site words reduced assignment to 5.08\%. On 900 fresh pairs, individual accuracy was 71.67\% with those labels and 48.95\% with new descriptions (50\% chance). With only text, a sentence naming the site favored the correct definition in 47.22\% of comparisons. No neural model supplied retrieval features or predictions.
 
 \vspace{5pt}
 \divider
@@ -76,7 +76,7 @@ Similar molecules often share both substructures and vocabulary. This makes chem
 
 \subhead{Three sources of information}
 
-\key{Structure.} A query supplies a two-dimensional bond graph. We measure its similarity to 100,000 unlabeled molecular anchors. For two graphs, let $T_4,T_6$ denote Tanimoto similarities of circular fingerprints \rf{3} at radii two and three, $M$ the MACCS key similarity and $a,b$ standardized vectors of 15 descriptors. We use
+\key{Structure.} A molecular query supplies a two-dimensional bond graph. We measure its similarity to 100,000 unlabeled molecular anchors. For two graphs, let $T_4,T_6$ denote Tanimoto similarities of circular fingerprints \rf{3} at radii two and three, $M$ the MACCS key similarity and $a,b$ standardized vectors of 15 descriptors. We use
 \[
  K = .45T_4+.25T_6+.20M+.10\exp(-\|a-b\|^2/30).
 \]
@@ -287,25 +287,56 @@ Separate diagnostic & 44.86 [44.00, 45.75] & 32.61 & 84.83 & 2.44\\
 \key{Text alone.} We subtracted the two candidate vectors for each site contrast and compared the direction with its familiar counterpart. Across 48 comparisons the cosine averaged $-0.003$ (range $-0.041$ to $0.037$) before projection and $-0.042$ after projection onto the reference axes. The wording changes shared little direction in this representation even before molecular alignment. This diagnostic cannot by itself locate the cause of the failure.
 
 \newpage
-\head{8\quad Discussion}
+\head{8\quad Can the words find each other?}
 
-The molecular map preserved a small structural difference that its translation into words often lost. Giving the map examples that explicitly named positions supported accurate pairing. Describing those same positions in new words removed the advantage on the very same molecules.
+Suppose we already know the position is \emph{ortho}. Does the sentence ``The halogen is present at the \emph{ortho} position'' sit closer to a description of neighboring sites than to one of opposite sites? We removed the molecular graph and the fitted map and asked this question directly.
+
+\key{Design.} We used all 4,096 dimensions of the same ZeroNN text tables. Three AI writers from one model family each supplied five new sets of definitions. A separate AI reader recovered all 45 positions from the shuffled sentences. The definitions shared no token pieces with the position labels.
+
+For each of \emph{ortho}, \emph{meta} and \emph{para}, we compared the cosine of the correct definition with each rival separately. We averaged the six comparisons per set, then the sets and article draws. Ties within $10^{-10}$ earned half credit. As a check, we replaced the definitions with sentences repeating the labels. Chemistry then scored 100\% in both draws.
+
+\subhead{The label gave little guidance}
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+\key{Table 7}\quad Correct comparisons (\%) & Label in a sentence & Labeled examples\\
+\midrule
+\textbf{Chemistry articles} & \textbf{47.22} & 56.11\\
+Broader science articles & 48.33 & 59.44\\
+Chemistry, words shuffled within articles & 51.67 & 57.78\\
+Weighted token counts & 50.00 & 62.22\\
+Random token vectors & 50.07 & 61.39\\
+\bottomrule
+\end{tabular*}\par}
+\note{The first column tests direct transfer. The second supplies extra supervision. Both use the same definitions as targets. The random control averages 32 tables. Chance is 50\%.}
+
+\key{Direct test.} We required above half for each writer in each draw and for each label overall. The correct definition won 85 of 180 comparisons. Neither article draw cleared half (46.67\%, 47.78\%), nor did any writer within a draw. The rates by label were 31.67\% for \emph{ortho}, 56.67\% for \emph{meta} and 53.33\% for \emph{para}. In a separate check using only the bare words, \emph{ortho} favored \emph{opposite} and \emph{para} favored \emph{adjacent} in both draws. This reversal concerns one word pair.
+
+\key{How much evidence?} The comparisons reuse three meanings. We tried all six ways of assigning the labels to those meanings, applying each assignment to every set at once. The intended mapping had to win outright in both draws and beat the pooled count and random controls. It ranked fourth in each draw and overall, trailing both controls. The six scores average half and the smallest possible inclusive upper tail is $1/6$ \textsc{[proven (Lean 4)]}. Rephrasing the same relations adds no new mappings.
+
+\key{What examples add.} We replaced each query by the normalized mean of other definitions with the right label. We excluded the test writer and the entire style of description under test (site, route length or diagram). Performance improved, but even weighted counts scored higher than chemistry. Shared vocabulary can help even without article context.
+
+\newpage
+\head{9\quad Discussion}
+
+A small structural change was readable in the molecular representation. Translating it into words worked best when the examples named the sites explicitly. The difficulty with new descriptions also appeared within text alone. The alignment may contribute to the loss on molecules. The text-only test shows a separate limitation in how these short sentences represent the sites.
 
 \key{Pairing and identification.} In Section~6, exchanging position words reversed the assignment on 765 of 768 pairs in \emph{both} article draws. This post hoc recount also found that 754 of 1,463 original assignment wins had only one correct independent choice. A relative preference can distinguish a pair while leaving one member misidentified.
 
 \key{Which ingredients mattered?} With the taught words, weighted counts reached 94.79\% assignment in Section~6. Chemistry led by 0.46 points $[0.07,0.98]$. Broader science and word-shuffled chemistry each reached 95.05\%, with both difference intervals touching zero. Fixed edges reached 95.18\%.
 
-With new wording in Section~7, individual accuracy reached 48.93\% for counts, 50.46\% for broader science, 50.08\% for word-shuffled chemistry, 50.03\% for eight random token tables on average and 48.95\% for fixed edges. Neither test established an advantage specific to chemistry text.
+With new wording in Section~7, individual accuracy reached 48.93\% for counts, 50.46\% for broader science, 50.08\% for word-shuffled chemistry, 50.03\% for eight random token tables on average and 48.95\% for fixed edges. None of these tests established an advantage specific to chemistry text.
 
-\key{Next test.} Can the text representation alone match \emph{ortho} with \emph{adjacent} among close alternatives? Testing that correspondence before fitting a molecular map would help separate a vocabulary limitation from a failure of alignment. Changing a language model's output is a separate question.
+\key{Next test.} Would richer chemical context make the labels easier to interpret? We propose testing them in sentences about substituted rings, withholding words that give away the definition. Matched count, random-vector and shuffled-text controls would test how much simple word overlap explains.
 
 \subhead{Design, uncertainty and data availability}
 {\small
-\key{Samples.} We filtered duplicates and normalized five-word overlaps with study texts from Common Pile PMC. The rebuilt sample spans 42,602 articles. Each journal group supplied two disjoint draws of 100 million tokens. Shuffles preserve article membership and within-word pieces. Width varies by equal prefixes of both spectral halves within each fit.
+\key{Samples.} We screened Common Pile PMC for duplicates and normalized five-word overlaps with the source descriptions. The later position probes were written after that screen. The rebuilt sample spans 42,602 articles. Each journal group supplied two disjoint draws of 100 million tokens. Shuffles preserve article membership and within-word pieces. Width varies by equal prefixes of both spectral halves within each fit.
 
 \key{Uncertainty.} We report percentile 95\% intervals from 9,999 paired bootstrap resamples, averaging repeated measures within molecule or pair first. We stratify PubChem retrieval by panel and pairs by contrast, also by halogen in Section~7. Intervals condition on fits and candidates. Shared motifs and overlapping references limit extrapolation. Under complete reference exchangeability, all four text methods beat all 999 permutations on each editorial panel (Holm $p=.008$ over eight tests).
 
-\key{Evidence.} The companion archive in \texttt{project-89/platonic-manifolds} indexes protocols L4--L9, scores, source credits and an offline replay. Lean verifies the stated algebra. All empirical results are exploratory.
+\key{Evidence.} The companion archive in \texttt{project-89/platonic-manifolds} indexes protocols L4--L10, scores, source credits and an offline replay. Lean verifies the stated algebra. All empirical results are exploratory.
 \par}
 \subhead{References}
 {\footnotesize\raggedright\setlength\parskip{1.4pt}
