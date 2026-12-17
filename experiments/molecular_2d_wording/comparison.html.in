@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can a molecular map recognize new wording?</title>
+<style>
+body{margin:0;color:var(--foreground,#172d39);font:14px/1.42 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+p{margin:5px 0 10px}
+strong,b{font-weight:620}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:5px}
+section{border-top:1px solid var(--border,#dce2e7);padding:12px 0 5px;margin-top:9px}
+small,footer,.axis{font-size:12px;color:var(--muted-foreground,#587080)}
+button,select{cursor:pointer;background:transparent;color:inherit;font:inherit;font-size:12px;border:1px solid var(--border,#c4ced4);border-radius:var(--radius,6px);padding:5px 9px}
+button[aria-pressed=true]{background:var(--secondary,#e8eff3);border-color:currentColor}
+option{background-color:var(--background,#fff);color:var(--foreground,#172d39)}
+.axis,.row{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:10px;align-items:center;min-height:30px}
+.axis>span{display:flex;justify-content:space-between;position:relative;font-size:11px}
+.axis em{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal}
+.row{font-size:13px}
+.row b{text-align:right}
+.track{height:15px;position:relative;border-radius:3px;background:var(--secondary,#eff2f6)}
+.track:after{position:absolute;content:"";top:-4px;bottom:-4px;border-left:1px dashed currentColor;opacity:.6;left:50%}
+.bar{height:100%;border-radius:3px;background:var(--chart-1,#5582b8)}
+.new .bar{background:var(--chart-2,#008975)}
+.ex .bar{background:var(--chart-4,#bf7540)}
+#readout{font-size:13px;min-height:20px;margin-top:6px}
+#wording{margin:9px 0}
+.phrase{display:grid;grid-template-columns:68px 1fr;gap:9px;font-size:13px;align-items:baseline;padding:3px 0}
+.phrase b{color:var(--chart-2,#008975)}
+footer{border-top:1px solid var(--border,#dce2e7);padding-top:9px;margin-top:10px}
+@media(max-width:460px){.row,.axis{grid-template-columns:103px minmax(0,1fr) 46px;gap:6px;font-size:12px}.row{min-height:32px}.axis>span{font-size:10px}.phrase{grid-template-columns:46px 1fr;font-size:12px}header{gap:8px}}
+</style></head><body>
+<header><strong>Can the map recognize a new way to say it?</strong>
+<nav aria-label="Scoring method"><button id="individual" aria-pressed="true">Individual choice</button><button id="assigned" aria-pressed="false">Match the pair</button></nav></header>
+<p id="rule"></p>
+<div class="axis"><b>Accuracy</b><span>0<em>50% chance</em><span>100%</span></span></div>
+<div id="chart" aria-live="polite"></div>
+<p><small id="range"></small></p>
+<section><header><strong>What changed in the answers?</strong><select id="set" aria-label="Select a wording"><option value="example">Original suggestion</option></select></header>
+<div id="wording"></div>
+<div id="readout" aria-live="polite"></div>
+<small>The labels at left are a key for the reader. Each molecule sees only two candidate sentences.</small></section>
+<section><strong>Same unfamiliar wording across controls</strong>
+<div id="controls"></div></section>
+<footer id="note"></footer>
+<script>
+const D=@DATA@;
+const get=k=>document.getElementById(k), pct=x=>(100*x).toFixed(2)+'%';
+let metric='individual';
+for (const key of Object.keys(D.variants)) if(key!=='example'){
+ const option=document.createElement('option');option.value=key;
+ option.textContent='Writer '+key.toUpperCase().split('').join(' · '); get('set').appendChild(option);
+}
+function row(label,score,cls){
+ return '<div class="row '+cls+'"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+pct(score)+'"></div></div><b>'+pct(score)+'</b></div>';
+}
+function show(){
+ const k=get('set').value;
+ get('wording').innerHTML=D.variants[k].map((s,i)=>'<div class="phrase"><b>'+['ortho','meta','para'][i]+'</b><span>'+s+'</span></div>').join('');
+ get('readout').innerHTML='With these sentences the map scored <b>'+pct(D.stats[k][metric])+'</b>.';
+}
+function plot(){
+ const one=metric==='individual';
+ get('rule').textContent=one?'Each molecule chooses its description independently. The same answer can win twice.':'Each description must be used once. The map picks the assignment with the larger total score.';
+ get('chart').innerHTML=[['Familiar labels','familiar',''],['New wording','unfamiliar','new'],['Suggested example','example','ex']].map(([l,k,c])=>row(l,D.stats[k][metric],c)).join('');
+ const ci=D.stats.unfamiliar[metric+'_ci'];
+ get('range').textContent='New wording averages eight sets from two writers. The 95% interval across molecular pairs is '+pct(ci[0])+' to '+pct(ci[1])+'.';
+ get('controls').innerHTML=[['Chemistry text','chemistry'],['Broader science','general'],['Scrambled text','scrambled'],['Token counts','counts'],['Random vectors','random'],['Shuffled examples','shuffle'],['Fixed edges','fixed']].map(([l,k])=>row(l,D.controls[k][metric],k==='chemistry'?'new':'')).join('');
+ get('note').textContent='PRELIMINARY / EXPLORATORY · '+D.n+' new molecular pairs. Individual choice on new wording is the primary test. The suggested example is separate. All maps use the same 4,095 labeled examples.';
+ for(const key of ['individual','assigned'])get(key).setAttribute('aria-pressed',String(key===metric));
+ show();
+}
+for (const key of ['individual','assigned'])get(key).onclick=()=>{metric=key;plot()};
+get('set').onchange=show;plot();
+</script></body></html>
