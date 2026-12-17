@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can one square settle?</title>
+<style>
+:root{color-scheme:light dark;--family:var(--chart-2,#008875);--set:var(--chart-1,#b66b12);--rule:var(--border,#8885)}
+body{font:14px/1.45 var(--font-sans,system-ui);margin:0;color:var(--foreground,CanvasText)}
+p{margin:0 0 12px}h2{font-size:15px;margin:0}small,.note{font-size:12px;color:var(--muted-foreground,GrayText)}
+label{font-size:13px;font-weight:550}select{margin-left:6px;padding:4px 6px;color:inherit;background:var(--card,Canvas);border:1px solid var(--rule);border-radius:var(--radius,6px);font:inherit;max-width:100%}
+nav{margin:12px 0 10px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.row{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:18px;font-size:13px;align-items:center;min-height:30px}
+.row:first-child{font-size:12px;font-weight:580;border-bottom:1px solid var(--rule)}
+.row:nth-child(2){font-weight:620}
+.col{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums}.track{flex:1;height:10px;border-radius:3px;background:color-mix(in srgb,currentColor 12%,transparent);overflow:hidden}
+.bar{display:block;height:100%}.value{min-width:45px;text-align:right}
+.note{margin:8px 0 12px}section{border-top:1px solid var(--rule)}
+#example{min-height:42px;margin:0}
+@media(max-width:480px){body{font-size:13px}.row{gap:9px;font-size:12px;grid-template-columns:1.14fr 1fr 1fr;min-height:33px}.row:first-child{font-size:11px}.col{gap:3px}.value{min-width:39px}select{font-size:12px;margin-left:0}}
+</style></head>
+<body>
+<p>Can the visible products tell us which square to ask for? They point to a group of promising symbols. A hit can settle which kind of table we have while leaving some ingredients unknown. For the full ingredient list, ask about the square of a product that combines a pair.</p>
+<h2>Technical Details &amp; Receipts</h2>
+<small>R-P4 · PRELIMINARY / EXPLORATORY · Correct commitments per opportunity</small>
+<nav><label for="scope">Which hidden table?</label><select id="scope"><option>Packed · repeats allowed</option><option>Equal family weights</option><option>Binary · no repeats</option></select></nav>
+<div id="plot" aria-live="polite"></div>
+<p class="note">All bars use a 0–100% scale. Every remaining case is an abstention. No incorrect commitments. Each strategy gets one square lookup, except the no-query reference.</p>
+<section>
+<nav><label for="reply">One reply from view 418000</label><select id="reply">
+<option>No question</option><option>Slot 1 squared is absent</option><option selected>Slot 1 squared gives slot 9</option><option>Slot 12 squared gives slot 4</option>
+</select></nav>
+<p id="example" aria-live="polite"></p>
+<small>Slot numbers are anonymous labels. Each example starts with the same visible facts.</small>
+</section>
+<script>
+const {rates,branches}={"rates":{"frequent":[["1/2","0"],["1/4","0"],["0","0"]],"none":[["0","0"],["0","0"],["0","0"]],"nonoutput":[["1/2","0"],["1/4","0"],["0","0"]],"operand":[["238/675","19/350"],["119/675","19/700"],["0","0"]],"pair":[["1/6","1/6"],["1/12","1/12"],["0","0"]],"target":[["1/2","0"],["1/4","0"],["0","0"]],"uniform":[["1/5","1/15"],["1/10","1/30"],["0","0"]]},"branches":[{"answer":"UNASKED","ask":null,"decision":{"binary":true,"certain":[],"family":null,"packings":12,"possible_sets":7,"units":null}},{"answer":"ABSENT","ask":1,"decision":{"binary":true,"certain":[],"family":null,"packings":6,"possible_sets":4,"units":null}},{"answer":9,"ask":1,"decision":{"binary":false,"certain":[1],"family":"packed","packings":2,"possible_sets":2,"units":null}},{"answer":4,"ask":12,"decision":{"binary":false,"certain":[1,14],"family":"packed","packings":2,"possible_sets":1,"units":[1,14]}}]};
+const names={target:'Targeted',nonoutput:'Never a result',frequent:'Most frequent input',uniform:'Random symbol',operand:'Random input occurrence',pair:'Product of two singletons',none:'No question'};
+const scope=document.querySelector('#scope'), reply=document.querySelector('#reply');
+function col(text,i){
+ const [n,d=1]=text.split('/').map(Number), v=100*n/d;
+ return '<div class="col" title="'+text+'"><span class="track"><i class="bar" style="width:'+v+'%;background:var(--'+(i?'set':'family')+')"></i></span><span class="value">'+(Math.round(10*v)/10)+'%</span></div>';
+}
+function draw(){
+ document.querySelector('#plot').innerHTML='<div class="row"><span>Choice</span><span>Family identified</span><span>Full generator set</span></div>'+
+ Object.entries(names).map(([k,name])=>'<div class="row"><span>'+name+'</span>'+rates[k][scope.selectedIndex].map(col).join('')+'</div>').join('');
+}
+function show(){
+ const d=branches[reply.selectedIndex].decision;
+ const family=d.binary?'Either family fits.':'Only the packed family fits.';
+ const options=d.units?'The generators are slots '+d.units.join(' and ')+'.':d.possible_sets+' different generator sets remain possible.';
+ const count=d.packings+' packed assignments remain.';
+ document.querySelector('#example').innerHTML='<strong>'+family+'</strong> '+count+' '+options;
+}
+scope.onchange=draw;reply.onchange=show;draw();show();
+</script></body></html>
