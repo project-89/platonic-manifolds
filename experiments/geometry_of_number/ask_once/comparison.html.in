@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which question settles the forecast?</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#1c2930,#f0f5f7));--dim:var(--muted-foreground,light-dark(#566370,#bdc8d0));--line:var(--border,light-dark(#dbe1e5,#46515b));--signal:var(--chart-2,light-dark(#097c75,#65ccc1))}
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui,sans-serif);color:var(--ink)}
+p{margin:0 0 12px}select{border-radius:6px;border:1px solid var(--line);background:var(--card,Canvas);color:var(--ink);font:inherit;padding:6px 10px}
+.controls,.choice{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls{justify-content:space-between;border-bottom:1px solid var(--line);padding:0 0 12px}
+.key,footer{font-size:12px;color:color-mix(in srgb,var(--ink) 38%,var(--dim))}
+.head,.row{display:grid;grid-template-columns:46px 68px 1fr 57px;align-items:center;column-gap:6px}
+.head{padding:12px 0 4px;font-size:12px;color:color-mix(in srgb,var(--ink) 38%,var(--dim))}
+.row{height:34px;font-variant-numeric:tabular-nums}
+.row b,.row .num,.head span:last-child{text-align:right}
+.track{height:13px;border-radius:3px;background:color-mix(in srgb,var(--ink) 6%,transparent);overflow:hidden}
+.bar{height:100%;background:color-mix(in srgb,var(--ink) 35%,transparent);border-radius:3px}
+.outlier .bar{background:var(--signal)}
+.result{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:12px 0;border-block:1px solid var(--line);margin:10px 0 14px}
+.result>div{flex:1 1 130px}.result strong{display:block;font-size:15px}
+#explain{margin:10px 0 12px}
+footer{line-height:1.5}
+</style></head><body>
+<p>Rules A and B allow the target. C and D forbid it. You can ask about a different group. Each group’s name tells you which rules allow it. Can the reply settle the target?</p>
+<div class="controls"><label for="orientation"><strong>Change the question about CD</strong></label>
+<select id="orientation"><option value="0">Is CD allowed?</option><option value="1">Is CD forbidden?</option></select></div>
+<div class="head"><span>Group</span><span>Yes from</span><span>Pulse response</span><span>mrad</span></div>
+<div id="bars"></div>
+<div class="result" aria-live="polite"><div><span class="key">Quietest signal</span><strong id="quiet"></strong></div>
+<div><span class="key">Farthest from median</span><strong id="extreme"></strong></div></div>
+<div class="choice"><label for="group">Ask about</label><select id="group"><option>CD</option><option>AC</option><option>AD</option><option>BC</option><option>BD</option></select>
+<label for="reply">Reply</label><select id="reply"><option value="1">Yes</option><option value="0">No</option></select></div>
+<p id="explain" aria-live="polite"></p>
+<footer>PRELIMINARY / EXPLORATORY · First four-rule example from mask 104101. Only CD changes wording. Bars show how far each oscillator turned in the same time, on a scale of 0 to 24 milliradians.</footer>
+<script>
+const rows={{DATA}};
+const el=id=>document.getElementById(id);
+function show(){
+ const data=rows[+el("orientation").value];
+ el("bars").innerHTML=data.map(r=>'<div class="row'+(r.extreme?' outlier':'')+'"><strong>'+r.label+'</strong><span>'+r.yes+'</span><div class="track"><div class="bar" style="width:'+100*r.value/24+'%"></div></div><span class="num">'+r.value.toFixed(2)+'</span></div>').join("");
+ for(const method of ["quiet","extreme"]){
+   const picked=data.filter(r=>r[method]);
+   el(method).textContent=(picked.length>1?"Tie":picked[0].label)+(picked.every(r=>!r.answers.includes(-1))?" · settled":" · unresolved");
+ }
+ const r=data.find(x=>x.label===el("group").value),bit=+el("reply").value;
+ const [a,b]=bit?r.yes:r.no;
+ el("explain").textContent=a+" and "+b+" remain. "+["They disagree about the target. The reader must abstain.","Both forbid the target.","Both allow the target."][1+r.answers[bit]];
+}
+for(const id of ["orientation","group","reply"]) el(id).onchange=show;
+show();
+</script></body></html>
