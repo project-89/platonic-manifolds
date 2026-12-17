@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which patterns survived?</title>
+<style>
+:root{color-scheme:light dark;--soft:var(--chart-2,#22857c);--hard:var(--chart-3,#c47723);--same:var(--chart-1,#4771c2);--else:color-mix(in srgb,currentColor 16%,transparent)}
+body{margin:0;color:var(--foreground,CanvasText);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+nav,.legend,.step,.label,.track{display:flex;align-items:center;gap:6px 13px;flex-wrap:wrap}
+nav{justify-content:space-between}select{border:1px solid var(--border,GrayText);border-radius:5px;background:transparent;color:inherit;font:inherit;padding:4px}
+.step{flex-wrap:nowrap;margin:14px 0}.step input{flex:1;min-width:40px;accent-color:var(--soft)}
+output{text-align:right;min-width:38px}
+.legend{font-size:12px}.legend span:before{display:inline-block;content:"";width:10px;height:10px;border-radius:2px;background:var(--color);margin-right:5px}
+.label{justify-content:space-between;font-weight:550;margin:16px 0 5px}
+.track{gap:0;flex-wrap:nowrap;background:var(--else);height:17px;overflow:hidden;border-radius:4px}
+.track div{background:var(--color);height:17px;flex-shrink:0}
+small,footer{font-size:12px}small{display:block;margin-top:5px}
+footer{margin-top:15px;padding-top:9px;border-top:1px solid var(--border,var(--else))}
+</style>
+</head>
+<body>
+<nav><label>Graph <select id="graph"><option value="cell">600-cell</option><option value="swaps">Rewired</option></select></label>
+<label>Connections <select id="arm"><option value="live">Adapt separately</option><option value="shared">Adapt together</option><option value="frozen">Fixed control</option></select></label></nav>
+<div class="step"><label for="tick">Simulation time</label><input type="range" id="tick" min="0" max="8" value="8"><output id="time" for="tick"></output></div>
+<div class="legend"><span style="--color:var(--soft)">Smooth waves</span><span style="--color:var(--hard)">Opposing waves</span><span style="--color:var(--same)">Uniform</span><span style="--color:var(--else)">Other</span></div>
+<main id="bars" aria-live="polite"></main>
+<footer>Exploratory · Each bar splits the full signal power, averaged over 16 starts. The percentages below are mean shares. A wave match needs at least 90% in the two target families together and at most 10% return error under the external clock. Counts apply only to the final time. The reference geometry stays fixed even when the graph is rewired.</footer>
+<script>
+const data={{DATA}}, grab=id=>document.getElementById(id);
+const graph=grab('graph'),arm=grab('arm'),tick=grab('tick');
+function draw(){
+  const i=Number(tick.value);
+  grab('time').textContent=data.times[i];
+  grab('bars').innerHTML=['free','balanced','opposed'].map((mode,index)=>{
+    const row=data.cases[graph.value+'_'+mode+'_'+arm.value];
+    const name=['Ordinary attraction','Attraction with a penalty for uniformity','Opposition'][index];
+    const hits=i===8?row.wave_hits+'/'+data.n+' matches':'';
+    const parts=['smooth','opposite','uniform'].map(k=>Math.max(0,100*row[k][i]));
+    const lines=parts.map((p,j)=>'<div style="--color:var(--'+['soft','hard','same'][j]+');width:'+p+'%"></div>').join('');
+    const label=parts.map((p,j)=>p.toFixed(1)+'% '+['smooth','opposing','uniform'][j]).join(' · ');
+    return '<div class="label"><span>'+name+'</span><span>'+hits+'</span></div><div class="track">'+lines+'</div><small>'+label+'</small>';
+  }).join('');
+}
+graph.onchange=arm.onchange=tick.oninput=draw;
+draw();
+</script>
+</body>
+</html>
