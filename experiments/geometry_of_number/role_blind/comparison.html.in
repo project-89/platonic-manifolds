@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What happens when more groups are visible?</title>
+<style>
+:root{color-scheme:light dark;--good:var(--chart-2,#168477);--bad:var(--chart-5,#b45320);--rail:color-mix(in srgb,currentColor 9%,transparent)}
+body{margin:0;color:var(--foreground,CanvasText);font:14px/1.45 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+header,.legend,.row{display:flex;align-items:center;gap:10px}header,.legend{flex-wrap:wrap}
+header{justify-content:space-between}select{font:inherit;color:inherit;background:transparent;border:1px solid var(--border,GrayText);border-radius:6px;padding:4px 8px}
+.legend{margin:12px 0 16px;gap:4px 20px}.legend span:before{display:inline-block;content:"";width:10px;height:10px;background:var(--tone);margin-right:6px;border-radius:2px}
+.good{--tone:var(--good)}.bad{--tone:var(--bad)}
+section{margin-top:13px}strong{font-size:13px;font-weight:600}
+.row{margin:4px 0;height:24px}.track{height:12px;border-radius:3px;background:var(--rail);flex:1;overflow:hidden}.bar{background:var(--tone);height:100%}
+b{width:56px;text-align:right;font-weight:600}small{width:112px;text-align:right}
+footer{border-top:1px solid var(--border,var(--rail));margin-top:16px;padding-top:10px;font-size:12px;line-height:1.55}
+@media(max-width:480px){.row{gap:6px}small{width:91px;font-size:10px}b{font-size:13px;width:49px}}
+</style>
+</head>
+<body>
+<header><strong>Share of pairs answered</strong><label>Table size &nbsp;<select id="size"><option value="7">127 symbols</option><option value="6">63 symbols</option><option value="5">31 symbols</option><option value="4">15 symbols</option></select></label></header>
+<div class="legend"><span class="good">Correct on genuine pairs</span><span class="bad">False answer on incompatible pairs</span></div>
+<main id="plot" aria-live="polite"></main>
+<footer>Preliminary · Six different ways of hiding groups in each table. Each bar uses its own set of eligible pairs, on a scale from 0 to 100%. The same test pairs recur as more groups are shown. Unanswered pairs count against completion.</footer>
+<script>
+const data={{DATA}};
+const size=document.getElementById('size');
+const plot=document.getElementById('plot');
+function bar(tone,count,total){
+  const pct=100*count/total;
+  const label=tone==='good'?'Correct on genuine pairs':'False answer on incompatible pairs';
+  return '<div class="row '+tone+'" role="img" aria-label="'+label+', '+count+' of '+total+'"><div class="track"><div class="bar" style="width:'+pct+'%"></div></div><b>'+pct.toFixed(1)+'%</b><small>'+count.toLocaleString('en-US')+' / '+total.toLocaleString('en-US')+'</small></div>';
+}
+function draw(){
+  plot.innerHTML=data[size.value].map(([a,n,b,m],i)=>'<section><strong>'+['One quarter','Half','Three quarters'][i]+' visible</strong>'+bar('good',a,n)+bar('bad',b,m)+'</section>').join('');
+}
+size.onchange=draw;
+draw();
+</script>
+</body></html>
