@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many tables remain possible?</title>
+<style>
+:root{color-scheme:light dark;--line:var(--border,#8886);--hit:var(--chart-2,#008b78);--miss:var(--chart-1,#3e67b3);--other:var(--muted-foreground,GrayText)}
+body{font:14px/1.45 var(--font-sans,system-ui);margin:0;color:var(--foreground,CanvasText)}
+p{margin:0 0 12px}h2{font-size:15px;margin:0}small,.note{font-size:12px;color:var(--other)}
+nav{margin:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{font:inherit;background:transparent;color:inherit;min-width:35px;padding:4px 9px;border:1px solid var(--line);border-radius:var(--radius,6px);cursor:pointer}
+button[aria-pressed=true]{background:var(--primary,#008b78);color:var(--primary-foreground,white)}
+.row{display:grid;grid-template-columns:80px 1fr 76px 62px;gap:10px;align-items:center;text-align:right;min-height:48px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row:first-child{font-size:12px;min-height:30px}
+.row span:first-child,.row span:nth-child(2){text-align:left}
+.track{display:flex;gap:4px}.group{height:24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:550;border-radius:4px;background:color-mix(in srgb,var(--c) 21%,transparent);border-bottom:3px solid var(--c)}
+.note{margin:10px 0}#detail{font-size:13px;min-height:40px;margin:0}
+@media(max-width:520px){body{font-size:13px}.row{grid-template-columns:55px 1fr 52px 46px;font-size:12px;gap:5px}.row:first-child{font-size:10px}.track{gap:2px}.group{font-size:10px}nav{gap:5px}button{min-width:30px;padding:4px 7px}}
+</style></head><body>
+<p>Can waiting for a reply shorten the longest search? It helps some tables finish early, but the hardest cases still need the same number of questions. Asking for any product gives the same limit as asking for squares. The simplest guaranteed plan is to square distinct candidate ingredients.</p>
+<h2>Technical Details &amp; Receipts</h2>
+<small>R-P6 · PRELIMINARY / EXPLORATORY · Square-only and unrestricted products</small>
+<nav>Questions asked <button>0</button><button>1</button><button aria-pressed="true">2</button><button>3</button></nav>
+<div class="row"><span>Plan</span><span>Sizes of remaining groups</span><span>Identified</span><span>Largest</span></div>
+<div id="out" aria-live="polite"></div>
+<p class="note">Each block groups tables with identical replies. A block of size 1 identifies a table. The first block includes the binary table. Larger groups require another answer.</p>
+<p id="detail"></p>
+<script>
+const data={"adaptive":[{"abstain":13,"binary":13,"classes":[13],"correct":0,"wrong":0},{"abstain":13,"binary":7,"classes":[7,2,2,2],"correct":0,"wrong":0},{"abstain":5,"binary":3,"classes":[3,2,1,1,1,1,1,1,1,1],"correct":8,"wrong":0},{"abstain":0,"binary":1,"classes":[1,1,1,1,1,1,1,1,1,1,1,1,1],"correct":13,"wrong":0}],"fixed":[{"abstain":13,"binary":13,"classes":[13],"correct":0,"wrong":0},{"abstain":13,"binary":7,"classes":[7,2,2,2],"correct":0,"wrong":0},{"abstain":7,"binary":3,"classes":[3,2,2,1,1,1,1,1,1],"correct":6,"wrong":0},{"abstain":0,"binary":1,"classes":[1,1,1,1,1,1,1,1,1,1,1,1,1],"correct":13,"wrong":0}]};
+const buttons=[...document.querySelectorAll('button')];
+const text=['The visible products are consistent with all 13 tables.','A certified miss leaves 7 possibilities. Even a hit leaves 2 ways to finish the inventory.','The adaptive plan resolves one extra pair. The hardest group still contains the binary table and two ways to match the packed ingredients to their doubles.','All 13 tables are identified with zero mistakes. Three distinct singleton squares suffice even when chosen in advance.'];
+function draw(n){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+ document.querySelector('#out').innerHTML=['fixed','adaptive'].map((name,i)=>{
+ const row=data[name][n];
+ const bars=row.classes.map((size,j)=>'<div class="group" style="flex:'+size+';--c:var(--'+(size===1?'hit':j===0?'miss':'other')+')">'+size+'</div>').join('');
+ return '<div class="row"><span>'+(i?'Adaptive':'Fixed')+'</span><span class="track">'+bars+'</span><span>'+row.correct+'/13</span><span>'+row.classes[0]+'</span></div>';
+ }).join('');
+ document.querySelector('#detail').textContent=text[n];
+}
+buttons.forEach((b,i)=>b.onclick=()=>draw(i));draw(2);
+</script></body></html>

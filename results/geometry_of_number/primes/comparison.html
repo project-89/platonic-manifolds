@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the anonymous tables revealed</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font:14px/1.45 var(--font-sans,system-ui);color:var(--foreground,CanvasText)}
+p{margin:0 0 12px}h2{font-size:15px;margin:0 0 4px}
+small,.note{color:var(--muted-foreground,GrayText);font-size:12px}
+nav{display:flex;gap:4px;margin:14px 0 12px}
+button{font:inherit;font-weight:550;border-radius:var(--radius,8px);padding:5px 12px;cursor:pointer;color:inherit;border:1px solid var(--border,GrayText);background:none}
+button[aria-pressed="true"]{color:var(--primary-foreground,Canvas);background:var(--primary,CanvasText);border-color:transparent}
+.line{display:grid;grid-template-columns:clamp(114px,27%,163px) repeat(3,1fr);gap:clamp(6px,2vw,18px);align-items:center;height:33px;border-bottom:1px solid var(--border,#8884);font-variant-numeric:tabular-nums}
+.head{font-weight:600;font-size:12px}.metric{display:flex;align-items:center;gap:5px}
+b{font-weight:580;min-width:2ch;text-align:right}
+.track{height:8px;flex:1;border-radius:3px;background:var(--secondary,#8883)}
+.fill{background:var(--chart-2,#198b81);height:8px;border-radius:3px}
+.line:first-child{font-weight:650}.line:nth-child(5) .fill,.line:nth-child(6) .fill,.line:nth-child(7) .fill,.line:nth-child(8) .fill{background:var(--chart-3,#b47334)}
+.note{margin:11px 0 0} @media(max-width:480px){.line,button{font-size:12px}.head{font-size:11px}.metric{gap:3px}}
+</style></head><body>
+<p>Could the clocks reveal the pieces behind each symbol? They did when enough facts survived, even when we hid the only visible way to make some products. Other relationships still gave the pieces away. Fixed connections worked just as well, so a useful next test is how much measurement error the reading can tolerate.</p>
+<h2>Technical Details &amp; Receipts</h2>
+<small>R-P1 · PRELIMINARY / EXPLORATORY · Exact panels out of 24 for each column</small>
+<nav aria-label="Scoring target"><button aria-pressed="true">Generator set</button><button aria-pressed="false">All factor counts</button></nav>
+<div class="line head"><span>Reading</span><span>Complete</span><span>Masked</span><span>Sparse</span></div>
+<div id="plot" aria-live="polite"></div>
+<p class="note" id="note"></p>
+<script>
+const data=[["Living, filtered",[24,24],[24,24],[0,0]],["Fixed",[24,24],[24,24],[0,0]],["Fixed, equal pull",[24,24],[24,24],[0,0]],["Direct algebra",[24,24],[24,24],[0,0]],["Living, raw",[22,24],[21,21],[0,0]],["Living, 10× noise",[0,11],[0,8],[0,0]],["All on outer rays",[null,8],[null,8],[null,0]],["Never a product",[null,24],[null,0],[null,0]]];
+const buttons=[...document.querySelectorAll("button")];
+function draw(index){
+ buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i!==index)));
+ document.querySelector("#plot").innerHTML=data.filter(r=>r[1][index]!==null).map(([label,...cells])=>
+ '<div class="line"><span>'+label+'</span>'+cells.map(c=>'<div class="metric"><div class="track"><div class="fill" style="width:'+100*c[index]/24+'%"></div></div><b>'+c[index]+'</b></div>').join("")+'</div>').join("");
+ document.querySelector("#note").textContent=index===0?"A hit requires the right generators and every count under one common relabeling. Abstentions are misses. The masks reuse the same underlying tables.":"A hit requires every generator and no extras. Masking deliberately hides the only decomposition of at least one composite. Powers can share a ray with a generator.";
+}
+buttons.forEach((b,i)=>b.onclick=()=>draw(1-i));draw(1);
+</script></body></html>
