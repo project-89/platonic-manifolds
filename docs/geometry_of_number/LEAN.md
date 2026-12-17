@@ -53,7 +53,11 @@ Our proofs have established those limits. They also give us a constructive resul
 | 22 · positive records and sharp costs of checking exceptions | [Search](../../experiments/geometry_of_number/exception_proof/README.md) | [Kernel record](../../experiments/geometry_of_number/exception_proof/receipt.json) |
 | 8 · path probabilities and optimal order | [Likelihood](../../experiments/geometry_of_number/exception_likelihood/README.md) | [Kernel record](../../experiments/geometry_of_number/exception_likelihood/receipt.json) |
 | 4 · excess cost of inverted pairs, post-run | [Cost difference](../../experiments/geometry_of_number/exception_gap/README.md) | [Kernel record](../../experiments/geometry_of_number/exception_gap/receipt.json) |
+| 5 · exposure under an unobserved deletion | [Available steps](../../experiments/geometry_of_number/hidden_exposure/README.md) | [Kernel record](../../experiments/geometry_of_number/hidden_exposure/receipt.json) |
+| 15 · the cost of hiding a source | [Hidden mixture](../../experiments/geometry_of_number/hidden_mixture/README.md) | [Kernel record](../../experiments/geometry_of_number/hidden_mixture/receipt.json) |
 | 8 · unique false proposal for every incompatible pair at full visibility | [Post hoc explanation](../../experiments/geometry_of_number/overcompletion/README.md) | [Kernel record](../../experiments/geometry_of_number/overcompletion/receipt.json) |
+
+**PROVEN (Lean 4) · Conditional.** [HiddenExposure.lean](../../experiments/geometry_of_number/hidden_exposure/HiddenExposure.lean) corrects fair-draw frequencies for a hidden deletion. [HiddenMixture.lean](../../experiments/geometry_of_number/hidden_mixture/HiddenMixture.lean) proves the optimal marginal order and identifies strict conflicts that make source information valuable. Both assume supplied probability models.
 
 **PROVEN (Lean 4) · Conditional.** [ExceptionSearch.lean](../../experiments/geometry_of_number/exception_proof/ExceptionSearch.lean) bounds the information bought by an exact membership question. [ExceptionLikelihood.lean](../../experiments/geometry_of_number/exception_likelihood/ExceptionLikelihood.lean) assumes known positive sampling weights. [ExceptionGap.lean](../../experiments/geometry_of_number/exception_gap/ExceptionGap.lean) expresses excess search cost as a sum of probability gaps. These statements leave open how a living observer could infer the sampling mechanism.
 
@@ -160,7 +164,7 @@ Use a prebuilt Foundation checkout at `e8c700f5854039655f18c672d0daee133d08f711`
 
 ```sh
 for group in ring_rotation role_blind_proof overcompletion cut_certificate question_proof question_closure_proof discover_proof discover_acceleration \
-    unknown_rules_proof blind_rules_proof sign_chain_proof small_sample_proof exception_proof exception_likelihood exception_gap; do
+    unknown_rules_proof blind_rules_proof sign_chain_proof small_sample_proof exception_proof exception_likelihood exception_gap hidden_exposure hidden_mixture; do
     python3 -B "experiments/geometry_of_number/$group/check.py" --foundation "$FOUNDATION"
 done
 ```

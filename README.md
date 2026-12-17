@@ -17,6 +17,10 @@ the system responds, and which require another question.
   asks whether a ZeroNN map brings numbers with a shared factor closer.
   The matched comparison failed. Keeping words in order separated the names
   while leaving large errors in distance. [Data, tests and Lean](papers/drafts/zeronn_geometry_of_number/README.md).
+- **Riemann · PRELIMINARY / EXPLORATORY.** [Can a learner work out which absences matter?](experiments/geometry_of_number/hidden_source/README.md)
+  The reader used the order of visits to find missing destinations sooner. A subtle
+  preference guided search even when the label failed. Counts worked about as well.
+  [Compare strong and subtle preferences](results/geometry_of_number/hidden_source/comparison.html).
 - **Riemann · PRELIMINARY / EXPLORATORY.** [Can a learner find the exception to its own rule?](experiments/geometry_of_number/exception/README.md)
   An expected example that never arrived helped the reader choose where to check.
   A running sum did just as well. [Change the search budget](results/geometry_of_number/exception/comparison.html).

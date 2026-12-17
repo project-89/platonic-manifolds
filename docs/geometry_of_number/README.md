@@ -30,6 +30,8 @@ Can genuine examples teach us to refuse a bad answer? In the landmark puzzle the
 
 What if the rule fits and a single exception is hiding among the examples we have never seen? We found a way to choose where to look. When the source usually moves to a neighbor, the neighbor it keeps skipping is worth checking. The hands stayed still as the connections recorded those missed opportunities. A common push revealed which links had changed. Adding up the same clues by hand worked just as well.
 
+Then we hid the guide’s preference. The observer had to compare the jumps the guide made with the jumps available at each step. It recognized strong preferences. A subtle preference often looked neutral under our rule for naming it. Even then, the finer pattern in the connections helped the observer choose a question. Ordinary counts carried that information too.
+
 ## Technical Details & Receipts
 
 **HYPOTHESIS · Research notebook, 17 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.
@@ -49,6 +51,8 @@ What if the rule fits and a single exception is hiding among the examples we hav
 **PRELIMINARY / EXPLORATORY** · [What can we learn without the rule names?](../../experiments/geometry_of_number/unknown_rules/README.md) The observer found which anonymous answers belonged together. A single exception evaded it every time. [Short samples](../../results/geometry_of_number/unknown_rules/comparison.html) made some accidental relationships look equally convincing.
 
 **PRELIMINARY / EXPLORATORY** · [Can a reader look for its own mistake?](../../experiments/geometry_of_number/exception/README.md) The search saved questions only where the observation process left clues. [Change the budget or the sampling rule](../../results/geometry_of_number/exception/comparison.html). The learner received the probabilities of each missed opportunity.
+
+**PRELIMINARY / EXPLORATORY** · [Can it learn what to expect?](../../experiments/geometry_of_number/hidden_source/README.md) The living reader learned a preference from ordered visits using supplied distance bins and a comparison with available steps. [Weaken the preference](../../results/geometry_of_number/hidden_source/comparison.html) to separate useful search from correct labeling.
 
 ### The paired studies
 

@@ -46,6 +46,10 @@ This matters for our work on language and physics. We hid the names of numbers a
 
 **PROVEN (Lean 4) · Conditional.** [Membership queries](../experiments/geometry_of_number/exception_proof/README.md) give certainty. [A sampling model](../experiments/geometry_of_number/exception_likelihood/README.md) tells us where to start. [The cost of a wrong order](../experiments/geometry_of_number/exception_gap/README.md) depends on the probability gaps of the reversed pairs.
 
+**PRELIMINARY / EXPLORATORY.** [Hide the sampling rule](../experiments/geometry_of_number/hidden_source/README.md). Comparing steps taken with steps available let the reader learn where to search. The search still helped when recognition failed on subtler preferences. The advantage over counting failed in both settings. [Change the guide](../results/geometry_of_number/hidden_source/comparison.html).
+
+**PROVEN (Lean 4) · Conditional.** [Availability](../experiments/geometry_of_number/hidden_exposure/README.md) sets a baseline for a fair guide. [Hiding the guide](../experiments/geometry_of_number/hidden_mixture/README.md) costs extra questions exactly when compatible guides rank some pair in strictly opposite orders.
+
 ### What object are we studying?
 
 **ALGEBRAIC IDENTITY** · For positive integers the map to vectors of prime exponents sends multiplication to addition. Every vector has finite support. The natural algebraic object is a free commutative monoid, represented by discrete points of a lattice. On any finite set of axes an invertible linear change of coordinates preserves all sums. An anisotropic rescaling can change pairwise distances and angles. Therefore even perfect recovery of products alone does not specify a Euclidean metric up to rotation.

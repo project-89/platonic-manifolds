@@ -19,6 +19,7 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "hidden_source/comparison.html": ("hidden", "Can the reader learn which absences matter?", 655, 850),
     DATA / "exception/comparison.html": ("exception", "When is an absence a clue?", 560, 750),
     DATA / "unknown_rules/comparison.html": ("rules", "What if the rule is hidden?", 600, 740),
     DATA / "discover/comparison.html": ("discover", "Can we discover the explanations?", 595, 900),
@@ -90,7 +91,7 @@ def checked_proofs():
                    "question_proof", "question_closure_proof", "discover_proof",
                    "discover_acceleration", "unknown_rules_proof", "blind_rules_proof",
                    "sign_chain_proof", "small_sample_proof",
-                   "exception_proof", "exception_likelihood", "exception_gap"):
+                   "exception_proof", "exception_likelihood", "exception_gap", "hidden_exposure", "hidden_mixture"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
         item = json.loads(receipt.read_bytes())
@@ -169,7 +170,8 @@ def chapter(source, references):
                      ("Which question settles a different prediction?", "ask"),
                      ("Can we discover the explanations?", "discover"),
                      ("What if the rule is hidden?", "rules"),
-                     ("When is an absence a clue?", "exception")],
+                     ("When is an absence a clue?", "exception"),
+                     ("Can the reader learn which absences matter?", "hidden")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -193,10 +195,11 @@ def build():
     proof_files, count = checked_proofs()
     sources = set(proof_files)
     for folder in ("offset_probe", "primes/depth", "role_blind", "compatibility", "compatibility_tie",
-                   "ask_once", "ask_closure", "discover", "unknown_rules", "exception"):
+                   "ask_once", "ask_closure", "discover", "unknown_rules", "exception", "hidden_source"):
         sources.add(DATA / folder / "SHA256SUMS")
         for name in ("PROTOCOL.md", "REVIEW.md", "POST_RUN_REVIEW.md", "REPLAY.md"):
             sources.add(TRACK / folder / name)
+    sources.update((TRACK / "hidden_source/WEAK_REVIEW.md", TRACK / "hidden_source_audit/check.py"))
     sources.update((DATA / "strength_time/SHA256SUMS", TRACK / "strength_time/PROTOCOL.md",
                     TRACK / "strength_time/REVIEW.md", TRACK / "strength_time/POST_RUN_REVIEW.md",
                     TRACK / "strength_time/QUIET_REVIEW.md",

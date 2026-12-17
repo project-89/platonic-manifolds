@@ -549,3 +549,22 @@ console.log('PASS orientation, memory and inversion figures against the three in
     }
     console.log('PASS search costs, observation regimes, ranking modes and question budgets');
 }
+
+{
+    const {elements, run} = figure('../../../results/geometry_of_number/hidden_source/comparison');
+    for (const strength of ['strong','weak']) for (const source of ['all','near','far','uniform']) {
+        elements.strength.value = strength;
+        elements.strength.onchange();
+        elements.source.value = source;
+        elements.source.onchange();
+        assert.equal((elements.rows.innerHTML.match(/class="row /g)||[]).length, 8);
+        if (source==='all') {
+            assert.match(elements.summary.textContent, strength==='strong'?/1073 of 1080/:/298 of 720/);
+            assert.match(elements.summary.textContent, strength==='strong'?/7\.209/:/7\.895/);
+        }
+        if (source==='uniform') assert.equal((elements.rows.innerHTML.match(/>0\.000</g)||[]).length,8);
+        assert(run('methods.every(([m])=>{const k=data[get("strength").value][m][get("source").value];'+
+                   'const g=(8-k.conditional)*45;return g>=-25 && g<=75;})'));
+    }
+    console.log('PASS hidden guide recognition and search savings across both panels');
+}

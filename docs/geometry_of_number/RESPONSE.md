@@ -284,6 +284,16 @@ Imagine a guide who usually visits a nearby room next. One door has been within 
 
 **PROVEN (Lean 4) · Conditional.** [Positive records](../../experiments/geometry_of_number/exception_proof/README.md) leave every unseen deletion possible. [The path likelihood](../../experiments/geometry_of_number/exception_likelihood/README.md) can make some more plausible. [Each mistaken ordering](../../experiments/geometry_of_number/exception_gap/README.md) costs the probability gap between the two candidates. Many small disagreements can coexist with almost equal search costs.
 
+### Can the reader learn which absences matter?
+
+A guide who often takes short steps might prefer nearby rooms. Or most choices might be nearby. To tell those stories apart, remember the choices the guide had as well as the ones they made.
+
+**PRELIMINARY / EXPLORATORY · R-X7 and R-X7b.** In the [hidden-source study](../../experiments/geometry_of_number/hidden_source/README.md), the living reader received the ordered examples and a distance-based procedure. It identified 1,073 of 1,080 strong-source histories and 298 of 720 in a fresh weaker setting. The original recognition criterion failed on the weaker test. Search passed in both. Moving the preference learned from shuffled visits onto the intact route raised expected cost from 7.209 to 7.834 questions and from 7.895 to 7.994. A running count adjusted for available choices performed about as well as the living reader.
+
+**PRELIMINARY / EXPLORATORY · Post-run.** The search used a whole response profile. The separate direction label ignored shifts within half a bit of uniform. Among 421 subtly biased walks classified as neutral, 402 shifts pointed the right way. Counts got 403. This comparison selects cases using the true source and does not repair the failed recognition test.
+
+**PROVEN (Lean 4) · Conditional.** [Available choices](../../experiments/geometry_of_number/hidden_exposure/README.md) give the correct expectation for fair draws under a uniform hidden deletion. [Knowing the guide](../../experiments/geometry_of_number/hidden_mixture/README.md) has strictly positive search value when plausible guides disagree strictly on the order of a pair.
+
 ### When the same word has a different effect
 
 **HYPOTHESIS** · In “The dog chased the cat” and “The cat chased the dog”, the same word enters at different positions, after different histories. To isolate history, we need to match the position of the probe. In “The cat chased the dog” and “The cat was chased by the dog”, the prefix through *cat* is identical. A causal receiver with the same complete past must give the same response until the continuations diverge. The later question is whether subsequent words change the influence of the earlier cue. Measure the difference between the two continuations' responses to the original perturbation. The continuations' ordinary output difference alone would answer a much easier question.
