@@ -4,29 +4,22 @@
 
 ## Story Emerging from the Data
 
-Code inspection showed that `M2D-L4..L10` paired our physical Coherence Capital
-molecular map with a stripped-down static word-neighbor table rather than our full
-order-sensitive ZeroNN language manifold. We ran two paired tests on the exact same
-mass-matched positional isomers: rotating the molecular manifold straight into
-frozen language-model inner layers (`M2D-L11`), and upgrading the pure-physics
-ZeroNN language side to Directed Coherence Capital, non-Abelian gauge rotations,
-fiber-bundle separation, and active spherical relaxation (`M2D-L12`).
+**M2D-L13 resolved the composition-interference and ring-ordering hypotheses via rank-2 familiar-plane bridges (`pair_diff_l8_960` and `stripped_pos_only_3`)—unlocking verified zero-shot unfamiliar-wording transfer in BOTH our pure-physics ZeroNN gauge-and-relaxation manifold (zero neural networks, zero LLM weights) AND frozen `Qwen2.5-7B` Layer 21, while revealing persistent same-choice bias blocking single-molecule live causal steering.**
 
-Both experiments delivered a remarkably unified diagnosis. Real ZeroNN genuinely
-broke the bag-of-words word-order tie on same-word sentences (though reversed-clause
-checks showed direction-dependent mention-order sensitivity rather than
-syntax-invariant negation), jumped sharply over static word-bags on centered
-definitions, and reached nearly the same modest unfamiliar-wording accuracy as a
-frozen seven-billion-parameter model. Yet **both** pure-physics ZeroNN and the
-frozen seven-billion-parameter model fell short of reliable zero-shot transfer
-under our current calibration prose. The LLM steering oracle established that a
-single early-layer vector *can* steer unfamiliar descriptions strongly when clean,
-raising the concrete **hypothesis** that composition-heavy calibration prose may
-be crowding out the small ring-position direction inside global rotations. The
-next clean test should **subtract partner isomers within each scaffold** to
-isolate position from composition directly.
+Cancelling whole-molecule composition through the rank-2 familiar position plane (`pair_diff_l8_960` and `stripped_pos_only_3`) unlocked verified primary 512D unfamiliar-wording transfer in pure-physics `cc_procrustes_gauge_relax` (`58.36%` individual / `62.62%` paired, swap `41.51% / 36.19%`, `Gate B2-v2` PASS, `p_perm = 0.001`, `+8.63 pp` ind / `+12.89 pp` paired over same-arm `old_svd_bow` at `49.73%`) and in `Qwen2.5-7B` `L21` (`59.52% / 65.11%` `pair_diff_l8_960`, swap `39.83% / 35.46%`, `Gate A2` PASS, `p_perm = 0.001`; `59.33% / 64.93%` `stripped_pos_only_3`, `Gate A2b` PASS, `p_perm = 0.001`). Separately, our new pure-physics 2D shortest-path and graph-Laplacian effective-resistance Coherence Capital molecular manifold satisfied both pre-registered ring-ordering distance inequalities (`Gate B4-v2` PASS: `100.0%` paired accuracy on `900` unseen scaffolds, without claiming an exact 1D embedding), and descriptive topological transfer variants (no separate archived permutation arrays) reached `64.65% / 70.51%` in ZeroNN and `67.51% / 69.38%` in `Qwen2.5-7B` `L21` (matching the `66.67%` oracle ceiling). Conversely, linear recipe subtraction on high-rank contextual prose (`Gate A1`), clause-local unsupervised/signed-permuted gauge gates (`Gates B1-v2`), and all primary `cut7` blank-prompt steering gates (`Gates C1–C2b`) failed honestly—with diagnostic `cut14` showing a `69.67% → 28.56%` swap paired steering reversal alongside `100%` same-choice bias (`50.00%` individual; mean-shift attribution and zero-mean differential steering remain open hypotheses).
 
 ## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [M2D-L13 composition cancellation, topological ring geometry, clause-local gauge & early steering](../experiments/molecular_2d_composition_cancellation/README.md)** ·
+Pre-run lock `2ed90a3168` (parity-check alignment `64f55a80a3`) · `5,955` disjoint scaffolds, `7,815` disjoint keys.
+* **PASS (`4` gates):**
+  * **`Gate B4-v2` (2D Topological + Resistance Coherence Capital `topo_256d_live`):** `centroid_meta_between = True` (`d_OM=0.896, d_MP=0.707, d_OP=0.988`), `pair_meta_between = True` (`1.308 / 1.157 / 1.401`), direct `L9` structural `99.22%` ind / `100.00%` (`900/900`) paired (`topo_256d_fixed` `99.28% / 100.00%`, shared frozen anchors).
+  * **`Gate B2-v2` (Pure-Physics ZeroNN `cc_procrustes_gauge_relax` + `pair_diff_l8_960`, rank-2 familiar-plane bridge, `0` NNs / `0` LLM weights):** Primary 512D `58.36% [57.82, 58.90]` ind / `62.62% [61.64, 63.53]` ass on `L9` (`2-3/2-4/3-4 = 64.4/54.2/56.4%`, `L10 = 57.08/61.54%`, swap `41.51%/36.19%`, synchronized pooled `p_perm = 0.001 / 0.001`, same-arm gain `+8.63 pp` ind / `+12.89 pp` ass over `old_svd_bow` `49.73%`); descriptive `topo_live` variant (no archived permutation array): **`64.65% [64.31, 64.98]` ind / `70.51%` ass** (`L10 = 60.93% / 68.53%`), beating `old_svd_bow` (`49.73%`), `desc_15d` (`50.21%`), and `Qwen2.5-1.5B` (`45.97%`).
+  * **`Gate A2` & `Gate A2b` (`Qwen2.5-7B` `L21`, rank-2 familiar-plane bridges `pair_diff_l8_960` and `stripped_pos_only_3`, single unseen molecule):** Primary 512D `pair_diff_l8_960` `59.52% [58.95, 60.09]` ind / `65.11% [64.29, 65.89]` ass (`swap = 39.83%/35.46%`, `p_perm = 0.001`); `stripped_pos_only_3` `59.33% / 64.93%` (`p_perm = 0.001`); descriptive `topo_live` variant (no archived permutation array): **`67.51% [67.25, 67.76]` ind / `69.38%` ass** (matching `66.67%` oracle). End-to-end static `static_full` (`59.91%` / `58.59%`) and `topo_static_full` (`67.49%` / `64.65%`) matched living query CLR.
+* **FAIL (honest negatives):** `Gate A1` high-rank 32D `recipe_subtracted_prose` (`52.67%` vs `52.39%` `matched_full_prose_whitened`; descriptive `topo_live` `56.12%`); `Gates B1-v2` (`clause_local_pairwise` unsupervised `cos(cat,dog)=0.418, diff_cos=+0.9994` scored `45.57%/34.11%` fwd & `45.57%/33.53%` rev due to `R_absent = I`; explicit `-1` negation hit `71.52%/95.31%` fwd & `71.94%/95.44%` rev yet **failed to outperform** matched `permuted_signed_neg` `72.72%/95.05%`, diff `−1.20 pp [−2.28, −0.13]`); all primary `cut7` steering gates `C1/C2/C2b` failed (`7B cut7` `ORACLE_3` = `50.00%/100.00%` with `r_f3 = 1.1742 > baseline 0.8610 / L11 0.8540` and high same-choice bias; `7B cut14` diagnostic `pair_diff_l8_960` reached `69.67%` paired vs `28.56%` swap at `100%` same-choice / `50.00%` ind). Astra cold-start audit: `PASS (0 P0, 0 P1)`.
+[Protocol](../experiments/molecular_2d_composition_cancellation/PROTOCOL.md) ·
+[Summary JSON](../results/molecular_2d_composition_cancellation/summary.json) ·
+[SHA-256 receipts](../results/molecular_2d_composition_cancellation/receipts.sha256).
 
 **PRELIMINARY / EXPLORATORY · [M2D-L12 true ZeroNN (Coherence Capital + Gauge + Fiber-Bundle)](../experiments/molecular_2d_zeronn_true/README.md)** ·
 Zero neural networks, zero SGD, zero LLM weights. Rebuilt all four locked `100M`
