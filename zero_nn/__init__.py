@@ -310,6 +310,15 @@ _LAZY_EXPORTS: dict[str, str] = {
     "fp_sherman_morrison_burg": "pure_geometric_substrate",
     "fp_sphere_exp_retract": "pure_geometric_substrate",
     "fp_spmv_sym_skew": "pure_geometric_substrate",
+    # .living_nonabelian_gauge_substrate (Phase 9B Layer 1: Living Non-Abelian Matter (+) Gauge!)
+    "LivingNonAbelianGaugeConfig": "living_nonabelian_gauge_substrate",
+    "LivingNonAbelianGaugeSubstrate": "living_nonabelian_gauge_substrate",
+    "LivingNonAbelianReadout": "living_nonabelian_gauge_substrate",
+    "RUST_U7_LAYER1_GAUGE_SPEC": "living_nonabelian_gauge_substrate",
+    "audit_living_nonabelian_gauge_purity": "living_nonabelian_gauge_substrate",
+    "fp_abelian_torus_project": "living_nonabelian_gauge_substrate",
+    "fp_clone_holonomy_commutator_probe": "living_nonabelian_gauge_substrate",
+    "fp_gauge_centered_hankel_step": "living_nonabelian_gauge_substrate",
 }
 
 __all__ = [
@@ -578,6 +587,14 @@ __all__ = [
     "fp_sherman_morrison_burg",
     "fp_sphere_exp_retract",
     "fp_spmv_sym_skew",
+    "LivingNonAbelianGaugeConfig",
+    "LivingNonAbelianGaugeSubstrate",
+    "LivingNonAbelianReadout",
+    "RUST_U7_LAYER1_GAUGE_SPEC",
+    "audit_living_nonabelian_gauge_purity",
+    "fp_abelian_torus_project",
+    "fp_clone_holonomy_commutator_probe",
+    "fp_gauge_centered_hankel_step",
 ]
 
 
