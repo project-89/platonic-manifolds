@@ -4,15 +4,74 @@
 
 ## Story Emerging from the Data
 
-If we already know the position is *ortho*, can the language map
-pick the sentence saying the groups are neighbors? It recognized
-a repeated name perfectly but struggled with definitions, even with
-the molecular map removed. Giving it other labeled descriptions
-helped, though simply counting words worked better. We should test
-how the term is used in passages about rings before asking a molecule
-to find the same meaning in unfamiliar words.
+Code inspection showed that `M2D-L4..L10` paired our physical Coherence Capital
+molecular map with a stripped-down static word-neighbor table rather than our full
+order-sensitive ZeroNN language manifold. We ran two paired tests on the exact same
+mass-matched positional isomers: rotating the molecular manifold straight into
+frozen language-model inner layers (`M2D-L11`), and upgrading the pure-physics
+ZeroNN language side to Directed Coherence Capital, non-Abelian gauge rotations,
+fiber-bundle separation, and active spherical relaxation (`M2D-L12`).
+
+Both experiments delivered a remarkably unified diagnosis. Real ZeroNN genuinely
+broke the bag-of-words word-order tie on same-word sentences (though reversed-clause
+checks showed direction-dependent mention-order sensitivity rather than
+syntax-invariant negation), jumped sharply over static word-bags on centered
+definitions, and reached nearly the same modest unfamiliar-wording accuracy as a
+frozen seven-billion-parameter model. Yet **both** pure-physics ZeroNN and the
+frozen seven-billion-parameter model fell short of reliable zero-shot transfer
+under our current calibration prose. The LLM steering oracle established that a
+single early-layer vector *can* steer unfamiliar descriptions strongly when clean,
+raising the concrete **hypothesis** that composition-heavy calibration prose may
+be crowding out the small ring-position direction inside global rotations. The
+next clean test should **subtract partner isomers within each scaffold** to
+isolate position from composition directly.
 
 ## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · [M2D-L12 true ZeroNN (Coherence Capital + Gauge + Fiber-Bundle)](../experiments/molecular_2d_zeronn_true/README.md)** ·
+Zero neural networks, zero SGD, zero LLM weights. Rebuilt all four locked `100M`
+`crosswidth` draws via monotone-legal Directed Jordan–Wielandt Coherence Capital
+(`p = 0.5`, `pr_jw = 97.5–98.3`, `0` SVD) plus `2,000` non-Abelian $O(128)$
+Procrustes gauge operators (`orth ≤ 3.93e-14`), alongside the `1B` multi-domain
+Coherence Capital atlas (`z_cc_d512`) and exact historical `L9/L10` replay (`old_svd_bow`
+reproduced `71.67% / 94.22% / 48.95%` and `47.22% / 39.44% / 56.11%` to 4 decimals).
+**Gate B1 (`raw same-multiset sentences`) PASSED** (`cc_fiber_bundle` `56.35%` ind /
+`76.04%` ass, `cc_procrustes_gauge_relax` `58.92% / 84.24%`, `1b_cc_ordered_uv_phase`
+`66.86% / 90.89%` vs. exact `50.00%` BOW tie), while reversed-clause checks showed
+direction-dependent mention-order sensitivity (forward-preferring arms flipped below
+`50%` reversed, whereas recency-ramped `ordered_causal` flipped from `5.60%` forward
+to `94.53%` reversed). **Gate B2 (`L9` unfamiliar wording) FAILED**: `cc_fiber_bundle`
+reached `51.45%` `[51.12, 51.78]` (`swap` `48.95%`), beating `old_svd_bow` (`+2.50 pp`)
+and `weighted_counts` (`+2.53 pp`), yet missed both the `2–4` contrast threshold
+(`48.33%` vs. `53.42%` `2–3` and `52.60%` `3–4`) and synchronized pooled `p_perm = 0.130`. **Gate B3
+(`L10` text-only) FAILED**: `cc_procrustes_gauge_relax` jumped `+21.67 pp` over SVD BOW
+to `61.11%` (rank `1/6`) on centered definitions and `cc_dirjw_ordered_uv` (`55.00%`)
+and `1B` `CC_dirJW` (`54.44%`) ranked `1/6` raw, but `para` stayed `< 50%`. B4 showed
+the 512D fingerprint molecular manifold places `meta` and `para` closest (`0.324`) with
+`ortho` as the outlier (`0.544 / 0.492`). B5 living CLR (`dK/dt ≠ 0`, `clr_motion = 0.033–0.034`,
+`0.0` anchor drift) did not beat matched random-context subsamples.
+[Protocol](../experiments/molecular_2d_zeronn_true/PROTOCOL.md) ·
+[Summary JSON](../results/molecular_2d_zeronn_true/summary.json) ·
+[SHA-256 receipts](../results/molecular_2d_zeronn_true/receipts.sha256).
+
+**PRELIMINARY / EXPLORATORY · [M2D-L11 2D positional isomers in frozen LLM inner layers](../experiments/molecular_2d_llm_positions/README.md)** ·
+Rotated the locked 512D Coherence Capital molecular manifold (4,095 `L8` refs → 900
+fresh `L9` pairs) into frozen `Qwen2.5-7B` and `Qwen2.5-1.5B` (BF16, exact causal
+parity `0.0`). **All three primary gates at locked `L14` / `cut14` FAILED** on both
+models. Depth diagnostics isolated the mechanism: (A) `Qwen2.5-7B` text-only `L10`
+centered accuracy climbed from `45.56%` (`L7`) → `57.78%` (`L14`) → **`70.00%` (rank `1/6`,
+`O/M/P = 76.7 / 70.0 / 63.3%`) at late `L21`**; (B) molecular→LLM alignment strongly
+recovered familiar *ortho/meta/para* labels at `L14` (`85.00%` ass / `63.33%` ind,
+`p_perm = 0.001`, reversing to `17.33%` under label swap; `1.5B` `87.56% → 8.44%`),
+while unfamiliar `L9` wording stayed at `50.31%` (`L14`, `p_perm = 0.478`) and reached
+only `51.90%` (`L21`, `swap` `49.30%`, `live - swap = +2.60 pp`); (C) live causal steering `oracle_familiar` succeeded at **`cut7` (`75.00%`
+prior-calibrated unfamiliar, `83.33%` familiar)** while failing at `cut14` (`33.33%`),
+whereas `live` molecular steering stayed near chance (`49.56%` `cut14`, `49.69%`
+`cut7`), leaving composition interference inside the 32D calibration subspace as an
+open hypothesis for a dedicated ablation.
+[Protocol](../experiments/molecular_2d_llm_positions/PROTOCOL.md) ·
+[Summary JSON](../results/molecular_2d_llm_positions/summary.json) ·
+[SHA-256 receipts](../results/molecular_2d_llm_positions/receipts.sha256).
 
 **PRELIMINARY / EXPLORATORY · [M2D-L10 text only](../experiments/molecular_2d_text_only/README.md)** ·
 Direct transfer failed at 85/180 (47.22%) on 15 new sets of definitions.
