@@ -1,0 +1,1794 @@
+{
+  "epistemic_tier": "PRELIMINARY / EXPLORATORY",
+  "git_branch": "research/living-zeronn",
+  "git_clean_at_run": true,
+  "git_head": "4ca1a2949ae739cf4f3a7695e05d2d9f67baa3e1",
+  "pre_run_bundle_manifest": {
+    "experiments/phase9b_layer1_nonabelian_gauge/exp_phase9b_bs_naho_falsifier.py": "8c451098fb1bd51e4390da4bf64f571db3d1ac258ade6d038043a489e6f337f1",
+    "tests/test_living_nonabelian_gauge_substrate.py": "3416771e3e0b5ee8cefa15c6b2d5221088e78e28ded4fee480e27307318e4e3e",
+    "zero_nn/living_nonabelian_gauge_substrate.py": "e6e8ec046ef81652c06cad440be8c57a1c4ccbfa7188fd6eaa4c0e5178901716",
+    "zero_nn/pure_geometric_substrate.py": "9d9ae1f0d81a3983c429ce13f33061a24697262427689aff1a90d2ad183def57"
+  },
+  "pre_run_bundle_sha256": "a3b68b6fd2e4fad8908dc9fdde32e974e566cb5c1b3bd33953e64a0ab3503d43",
+  "python_optimize_flag": 0,
+  "rust_u7_layer1_spec": {
+    "base_primitives_count": 8,
+    "count_tables_permitted": false,
+    "extends": "cartan.phase9.u7_rust_fp_kernel_spec.v1",
+    "layer1_primitives": [
+      {
+        "id": 9,
+        "lean_invariants": [
+          "O(D) & det(Q)=-1 covariance H -> Q H Q^T",
+          "exact rank-1 constant annihilation Cov(const, X) = 0",
+          "O(D) & det(Q)=-1 invariant PR(H) and ||H||_F (Module 25 Thm 3/4)"
+        ],
+        "python_ref": "fp_gauge_centered_hankel_step",
+        "rust_fn": "fp_gauge_centered_hankel_step(c_mat: &mut [f64], mu_o: &mut [f64], mu_i: &mut [f64], w_ema: &mut f64, y: &[f64], h: &[f64], alpha: f64, h_out: &mut [f64]) -> (f64, f64)"
+      },
+      {
+        "id": 10,
+        "lean_invariants": [
+          "0-bit parent immutability",
+          "exact u_a <-> u_b antisymmetry on signed holonomy",
+          "exact zero curvature on commuting torus [U_a, U_b] = 0",
+          "O(D) & det(Q)=-1 invariance"
+        ],
+        "python_ref": "fp_clone_holonomy_commutator_probe",
+        "rust_fn": "fp_clone_holonomy_commutator_probe(u_a: &[f64], u_b: &[f64], q_state: &[f64], q_ref: &[f64]) -> (f64, f64)"
+      }
+    ],
+    "schema": "cartan.phase9b.layer1_nonabelian_gauge_fp_kernel_spec.v1"
+  },
+  "schema": "cartan.phase9b.layer1_bs_naho_falsifier_receipt.v1",
+  "summary": {
+    "all_gates_passed": false,
+    "arm_means": {
+      "clone_live_comm_disp": 1.4069648116512514,
+      "clone_live_comm_frob": 3.920249419447051,
+      "phase1_abelian_2step_acc": 0.2638888888888889,
+      "phase1_abelian_2step_nll": 4.004889101883726,
+      "phase1_abelian_2step_swap_sep": 0.10416666666666667,
+      "phase1_cache_2step_acc": 0.2222222222222222,
+      "phase1_cache_2step_nll": 2.644536795379884,
+      "phase1_cut_holo_acc": 0.2881944444444444,
+      "phase1_frozen_2step_acc": 0.2222222222222222,
+      "phase1_frozen_2step_nll": 3.663561646129646,
+      "phase1_live_2step_acc": 0.9722222222222222,
+      "phase1_live_2step_nll": 1.6117393358377057,
+      "phase1_live_2step_swap_sep": 0.9583333333333333,
+      "phase1_rare_s3_live_acc": 0.9375,
+      "phase1_rare_s3_live_nll": 1.8955146603524737,
+      "phase1_rare_s3_no_gclr_acc": 0.0,
+      "phase1_rare_s3_no_gclr_nll": 5.863574886132433,
+      "phase1_single_u_2step_acc": 0.25,
+      "phase1_single_u_2step_nll": 3.7139552159233116,
+      "phase2_rev_gated_acc": 1.0,
+      "phase2_rev_gated_nll": 1.6446349961934166,
+      "phase2_rev_rare_gated_acc": 0.46875,
+      "phase2_rev_ungated_acc": 0.1284722222222222,
+      "phase2_rev_ungated_nll": 4.990332393649205,
+      "silence50_oneway_acc": 0.22569444444444442,
+      "silence50_oneway_nll": 4.013758242486533,
+      "silence50_twoway_acc": 0.9861111111111112,
+      "silence50_twoway_nll": 1.628320333411983
+    },
+    "gate_a_purity_and_transplant": {
+      "passed": true,
+      "purity_all_worlds": true,
+      "transplant_all_worlds": true
+    },
+    "gate_b_nonabelian_order_and_invariants": {
+      "all_holm_passed": true,
+      "holm_tests": {
+        "H1_2step_vs_frozen_nll": {
+          "cohens_d": 8.6754328399589,
+          "mean_diff": 2.05182231029194,
+          "n_positive": 16,
+          "p_holm": 0.0001220703125,
+          "passed": true,
+          "raw_p_exhaustive": 1.52587890625e-05,
+          "sd_diff": 0.23650950311565788,
+          "sim_lb_t": 1.8375495719229114,
+          "t_stat": 34.7017313598356
+        },
+        "H2_2step_vs_ngram_cache_nll": {
+          "cohens_d": 4.366832816172803,
+          "mean_diff": 1.0327974595421785,
+          "n_positive": 16,
+          "p_holm": 0.0001220703125,
+          "passed": true,
+          "raw_p_exhaustive": 1.52587890625e-05,
+          "sd_diff": 0.23650950311565788,
+          "sim_lb_t": 0.8185247211731497,
+          "t_stat": 17.46733126469121
+        },
+        "H3_2step_vs_single_global_u_nll": {
+          "cohens_d": 6.600622043400618,
+          "mean_diff": 2.102215880085606,
+          "n_positive": 16,
+          "p_holm": 0.0001220703125,
+          "passed": true,
+          "raw_p_exhaustive": 1.52587890625e-05,
+          "sd_diff": 0.31848754045649785,
+          "sim_lb_t": 1.8136727284108154,
+          "t_stat": 26.40248817360247
+        },
+        "H4_2step_vs_commuting_abelian_nll": {
+          "cohens_d": 4.824930611345685,
+          "mean_diff": 2.3931497660460197,
+          "n_positive": 16,
+          "p_holm": 0.0001220703125,
+          "passed": true,
+          "raw_p_exhaustive": 1.52587890625e-05,
+          "sd_diff": 0.4959967217805365,
+          "sim_lb_t": 1.9437869522989353,
+          "t_stat": 19.29972244538274
+        },
+        "H5_rare_s3_vs_no_gauge_clr_nll": {
+          "cohens_d": 2.929465464693285,
+          "mean_diff": 3.9680602257799604,
+          "n_positive": 15,
+          "p_holm": 0.0001220703125,
+          "passed": true,
+          "raw_p_exhaustive": 3.0517578125e-05,
+          "sd_diff": 1.3545338812162497,
+          "sim_lb_t": 2.7408804291190982,
+          "t_stat": 11.71786185877314
+        },
+        "H6_silence50_twoway_vs_oneway_nll": {
+          "cohens_d": 12.321853367424113,
+          "mean_diff": 2.3854379090745508,
+          "n_positive": 16,
+          "p_holm": 0.0001220703125,
+          "passed": true,
+          "raw_p_exhaustive": 1.52587890625e-05,
+          "sd_diff": 0.19359408345022588,
+          "sim_lb_t": 2.2100456569812525,
+          "t_stat": 49.28741346969645
+        },
+        "H7_reversal_gated_vs_ungated_nll": {
+          "cohens_d": 12.307182329144066,
+          "mean_diff": 3.3456973974557886,
+          "n_positive": 16,
+          "p_holm": 0.0001220703125,
+          "passed": true,
+          "raw_p_exhaustive": 1.52587890625e-05,
+          "sd_diff": 0.27184917781976775,
+          "sim_lb_t": 3.0994076417062053,
+          "t_stat": 49.22872931657626
+        },
+        "H8_clone_holonomy_commutator_vs_abelian": {
+          "cohens_d": 14.438818749669169,
+          "mean_diff": 1.406964811651251,
+          "n_positive": 16,
+          "p_holm": 0.0001220703125,
+          "passed": true,
+          "raw_p_exhaustive": 1.52587890625e-05,
+          "sd_diff": 0.0974432075119364,
+          "sim_lb_t": 1.318683272711001,
+          "t_stat": 57.755274998676676
+        }
+      },
+      "invariants": {
+        "all_zero_bit_restores_ok": true,
+        "birth_gram_match_all": true,
+        "cut_holo_gauge_acc_drop": 0.6840277777777778,
+        "max_abelian_comm_frob": 2.9087179750736445e-15,
+        "max_antisym_err": 0.0,
+        "max_k_gauge_cons_err": 3.552713678800501e-14,
+        "max_k_mat_cons_err": 2.1316282072803006e-14,
+        "max_matter_gamma": 0.0,
+        "max_refl_dp": 1.4432899320127035e-15,
+        "max_refl_dprobe": 2.55351295663786e-15,
+        "min_bridge_gamma": 0.937247787798765,
+        "min_gauge_gamma": 0.11760657037270929,
+        "zero_count_isolation_ok": true
+      },
+      "invariants_passed": false,
+      "passed": false
+    },
+    "gate_c_analytical_ceiling_and_power": {
+      "alpha_bonferroni": 0.00125,
+      "alpha_familywise": 0.01,
+      "cache_state_uniform_ceiling_nats": 2.4849066497880004,
+      "frozen_ceiling_nats": 3.6635616461296463,
+      "headroom_vs_state_uniform_nats": 1.3862943611198906,
+      "min_simultaneous_lb_t": 0.8185247211731497,
+      "passed": true,
+      "pure_geo_role_ceiling_nats": 1.0986122886681098,
+      "t_star_df15": 3.6239176108580313,
+      "vocab_size": 39,
+      "z_star": 3.0233414397391405
+    }
+  },
+  "workers": 1,
+  "world_seeds": [
+    992000,
+    992001,
+    992002,
+    992003,
+    992004,
+    992005,
+    992006,
+    992007,
+    992008,
+    992009,
+    992010,
+    992011,
+    992012,
+    992013,
+    992014,
+    992015
+  ],
+  "worlds": [
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 7.920034342494021e-16,
+        "abelian_mean_comm_frob": 2.9087179750736445e-15,
+        "live_mean_comm_disp": 1.4359195296663347,
+        "live_mean_comm_frob": 3.6254135728065493,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 4.3003564018068205,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.05555555555555555
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.712223865705959,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.5087990166066962,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.4910892987165163,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 5.930012970245404,
+        "role_acc": 0.0,
+        "swap_sep": 1.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.7036815551590436,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.1111111111111111
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.5949709333434199,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.2550110980626883,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 5.252509599987485,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.5
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -1.0000000000000009,
+        "max_dp": 6.38378239159465e-16,
+        "max_dprobe": 1.3322676295501878e-15
+      },
+      "seed": 992000,
+      "silence50_oneway": {
+        "mean_nll": 3.8634370805998426,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.5076053798212048,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 4.1666176492963457e-16,
+        "abelian_mean_comm_frob": 2.3826800082619397e-15,
+        "live_mean_comm_disp": 1.0873423877625046,
+        "live_mean_comm_frob": 3.8311592092072626,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 3.552713678800501e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 0.937247787798765,
+      "min_gauge_gamma": 0.11760657037270929,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.6520066597256267,
+        "role_acc": 0.3888888888888889,
+        "swap_sep": 0.1111111111111111
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.3525594594684254,
+        "role_acc": 0.16666666666666666,
+        "swap_sep": 0.2222222222222222
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 2.4664512942866628,
+        "role_acc": 0.5555555555555556,
+        "swap_sep": 0.3333333333333333
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 6.40123768733544,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 5.5129161944849585,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.84676585007778,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.2222222222222222
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 2.248666677794686,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 5.467239604705344,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 5.196353253050349,
+        "role_acc": 0.16666666666666666,
+        "swap_sep": 0.3333333333333333
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -1.0000000000000004,
+        "max_dp": 9.43689570931383e-16,
+        "max_dprobe": 2.55351295663786e-15
+      },
+      "seed": 992001,
+      "silence50_oneway": {
+        "mean_nll": 4.837741855825344,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 2.859132651178435,
+        "role_acc": 0.8333333333333334,
+        "swap_sep": 0.6666666666666666
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 6.608157505459703e-16,
+        "abelian_mean_comm_frob": 2.650198880101221e-15,
+        "live_mean_comm_disp": 1.4929505694529348,
+        "live_mean_comm_frob": 4.115304492641108,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 3.552713678800501e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.5459978821524816,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.05555555555555555
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.528239765285001,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.502259606205467,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.7361990691126699,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 6.299748038724285,
+        "role_acc": 0.0,
+        "swap_sep": 1.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.454426292546872,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.656858764331897,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.6483504371797926,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 5.33098382807567,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -0.9999999999999999,
+        "max_dp": 3.885780586188048e-16,
+        "max_dprobe": 8.881784197001252e-16
+      },
+      "seed": 992002,
+      "silence50_oneway": {
+        "mean_nll": 3.9560819546259314,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.4868428424496294,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 6.713621079451247e-16,
+        "abelian_mean_comm_frob": 2.8317626362484245e-15,
+        "live_mean_comm_disp": 1.4875869697946846,
+        "live_mean_comm_frob": 3.567324730246946,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.1316282072803006e-14,
+      "max_k_mat_cons_err": 2.1316282072803006e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.4707672954257687,
+        "role_acc": 0.3888888888888889,
+        "swap_sep": 0.16666666666666666
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.605158081252673,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.3888888888888889
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.6611495126302906,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.6495440838761666,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 5.922364608347291,
+        "role_acc": 0.0,
+        "swap_sep": 1.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.457742810048809,
+        "role_acc": 0.3888888888888889,
+        "swap_sep": 0.2222222222222222
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.611257292424644,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.496138858330615,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 4.8902137278911155,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -0.9999999999999988,
+        "max_dp": 6.661338147750939e-16,
+        "max_dprobe": 6.661338147750939e-16
+      },
+      "seed": 992003,
+      "silence50_oneway": {
+        "mean_nll": 3.9414191361744773,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.4780588785288222,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 5.76428652407321e-16,
+        "abelian_mean_comm_frob": 2.3577082269099953e-15,
+        "live_mean_comm_disp": 1.4800283676625432,
+        "live_mean_comm_frob": 3.9438932943179004,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.765281659300583,
+        "role_acc": 0.2777777777777778,
+        "swap_sep": 0.0
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.4700008718681503,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.5182468049470645,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.6801280043806326,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 6.037942559014297,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.8761949985816253,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.6886543088963202,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.670914997212268,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 5.012862976516427,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -0.9999999999999996,
+        "max_dp": 3.3306690738754696e-16,
+        "max_dprobe": 4.440892098500626e-16
+      },
+      "seed": 992004,
+      "silence50_oneway": {
+        "mean_nll": 3.907101168209935,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.503012871217004,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 5.782411586589357e-17,
+        "abelian_mean_comm_frob": 2.5185737990100816e-16,
+        "live_mean_comm_disp": 1.4667563674195396,
+        "live_mean_comm_frob": 3.9765963943631686,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.863498140911507,
+        "role_acc": 0.2777777777777778,
+        "swap_sep": 0.05555555555555555
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.584315908727781,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.6216069309835928,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.6646324767061553,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 6.007093569034399,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.737620518543169,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.6556314274268722,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.485529848065009,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 4.697342241292665,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -0.9999999999999991,
+        "max_dp": 6.938893903907228e-17,
+        "max_dprobe": 1.1102230246251565e-15
+      },
+      "seed": 992005,
+      "silence50_oneway": {
+        "mean_nll": 3.8575454202438695,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.657516994767193,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 5.189724660269794e-16,
+        "abelian_mean_comm_frob": 2.351267251511373e-15,
+        "live_mean_comm_disp": 1.310688375130355,
+        "live_mean_comm_frob": 4.084613446237065,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 0.8923150625003817,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.6773626069130265,
+        "role_acc": 0.2777777777777778,
+        "swap_sep": 0.05555555555555555
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.4419304940472606,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.58194480764921,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.7249190002029833,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 4.978404918402493,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.3777157895477803,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.7247728152548585,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 2.876022200615817,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 4.907093520717556,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -0.9999999999999993,
+        "max_dp": 1.1188966420050406e-16,
+        "max_dprobe": 1.9984014443252818e-15
+      },
+      "seed": 992006,
+      "silence50_oneway": {
+        "mean_nll": 4.674164389244637,
+        "role_acc": 0.2777777777777778,
+        "swap_sep": 0.1111111111111111
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.746582509483457,
+        "role_acc": 0.9444444444444444,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 6.562954741857539e-16,
+        "abelian_mean_comm_frob": 2.870609475111691e-15,
+        "live_mean_comm_disp": 1.425946197757287,
+        "live_mean_comm_frob": 3.8932866231468233,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 3.552713678800501e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 4.236138958639444,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.381182710412661,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.6463147435161465,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.7090494428715883,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 6.164040311184391,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.7422422587506543,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.6214421557559715,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.5048665700100856,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 5.210559301445227,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.4444444444444444
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -1.0000000000000018,
+        "max_dp": 5.273559366969494e-16,
+        "max_dprobe": 1.2212453270876722e-15
+      },
+      "seed": 992007,
+      "silence50_oneway": {
+        "mean_nll": 3.8603495056359023,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.5297370277592088,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 6.186755128894706e-16,
+        "abelian_mean_comm_frob": 2.1154732864493235e-15,
+        "live_mean_comm_disp": 1.4336542270525978,
+        "live_mean_comm_frob": 4.120702037444213,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.9226583821347623,
+        "role_acc": 0.16666666666666666,
+        "swap_sep": 0.16666666666666666
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.461428440061528,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.5116912882356557,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.5100671322928152,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 5.874803534996139,
+        "role_acc": 0.0,
+        "swap_sep": 1.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.6721037133689873,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.4893276432700875,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 2.8533327708123117,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 5.247498039720486,
+        "role_acc": 0.05555555555555555,
+        "swap_sep": 0.2222222222222222
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -1.0000000000000009,
+        "max_dp": 2.7755575615628914e-16,
+        "max_dprobe": 3.3306690738754696e-16
+      },
+      "seed": 992008,
+      "silence50_oneway": {
+        "mean_nll": 3.9094179900216526,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.4838978914852132,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 6.585717783085989e-16,
+        "abelian_mean_comm_frob": 2.781678558569659e-15,
+        "live_mean_comm_disp": 1.411087418754291,
+        "live_mean_comm_frob": 3.737015373161718,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 2.1316282072803006e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 4.505906902633502,
+        "role_acc": 0.2777777777777778,
+        "swap_sep": 0.2777777777777778
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.711466383247723,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.6033034114982765,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.4496667644011563,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 5.8222730032559,
+        "role_acc": 0.0,
+        "swap_sep": 1.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.80894342925802,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.5923231960173096,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.430786873160547,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 5.0172470846630475,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -0.999999999999997,
+        "max_dp": 2.220446049250313e-16,
+        "max_dprobe": 1.1102230246251565e-16
+      },
+      "seed": 992009,
+      "silence50_oneway": {
+        "mean_nll": 3.950939004171218,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.5281300033180303,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 5.390229591809297e-16,
+        "abelian_mean_comm_frob": 2.0883767769333115e-15,
+        "live_mean_comm_disp": 1.4454486621409144,
+        "live_mean_comm_frob": 3.601283265892301,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 3.552713678800501e-14,
+      "max_k_mat_cons_err": 2.1316282072803006e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 4.6137060594037465,
+        "role_acc": 0.16666666666666666,
+        "swap_sep": 0.2222222222222222
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.4625226056656397,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.5386011309072924,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.5075571111693886,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 5.8303680182029485,
+        "role_acc": 0.0,
+        "swap_sep": 1.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 4.232854205744169,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.5488291121122768,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 2.8152412160037743,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 5.17702500980912,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.4444444444444444
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -1.0000000000000009,
+        "max_dp": 2.220446049250313e-16,
+        "max_dprobe": 4.440892098500626e-16
+      },
+      "seed": 992010,
+      "silence50_oneway": {
+        "mean_nll": 3.9373608274917675,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.5257604394182236,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 7.12637449906005e-16,
+        "abelian_mean_comm_frob": 2.848933991986219e-15,
+        "live_mean_comm_disp": 1.4366016403086503,
+        "live_mean_comm_frob": 3.9410552019187413,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 4.317508922719565,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.4701059912876566,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.5555555555555556
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.6364367973561587,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.5685432248638138,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 5.786035432778517,
+        "role_acc": 0.0,
+        "swap_sep": 1.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.7467042236608026,
+        "role_acc": 0.05555555555555555,
+        "swap_sep": 0.3333333333333333
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.5693711154865413,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 2.9806799368759322,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 4.5853897990161805,
+        "role_acc": 0.16666666666666666,
+        "swap_sep": 0.6666666666666666
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -1.000000000000001,
+        "max_dp": 1.4432899320127035e-15,
+        "max_dprobe": 1.1102230246251565e-16
+      },
+      "seed": 992011,
+      "silence50_oneway": {
+        "mean_nll": 3.8583135249197724,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.675691444413093,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 5.046483270131614e-16,
+        "abelian_mean_comm_frob": 2.1126449566223507e-15,
+        "live_mean_comm_disp": 1.4199799157987478,
+        "live_mean_comm_frob": 4.2488802419079486,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.967192123443745,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.16666666666666666
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.5601911011239733,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.4996013533009533,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.5677075745792939,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 6.05633476056616,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.438358112193198,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.16666666666666666
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.5273851783774746,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.4833983276700704,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 4.519565358534935,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.1111111111111111
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -1.0000000000000002,
+        "max_dp": 1.3877787807814457e-15,
+        "max_dprobe": 0.0
+      },
+      "seed": 992012,
+      "silence50_oneway": {
+        "mean_nll": 3.8130991011658537,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.4784860357512588,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 5.389673405416699e-16,
+        "abelian_mean_comm_frob": 2.6225821370558537e-15,
+        "live_mean_comm_disp": 1.4198103344474102,
+        "live_mean_comm_frob": 4.039577423852754,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 3.552713678800501e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.949568180524027,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.05555555555555555
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.2975205998980974,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.4472258473518183,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.5462010753194404,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 5.4456895221344475,
+        "role_acc": 0.0,
+        "swap_sep": 1.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.548535799275191,
+        "role_acc": 0.3333333333333333,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.6777586670784603,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.4426476844374023,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 4.911037595244778,
+        "role_acc": 0.16666666666666666,
+        "swap_sep": 0.5555555555555556
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -0.9999999999999997,
+        "max_dp": 7.216449660063518e-16,
+        "max_dprobe": 1.6653345369377348e-15
+      },
+      "seed": 992013,
+      "silence50_oneway": {
+        "mean_nll": 3.942414567595108,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.5239056216658622,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 4.630817918399184e-16,
+        "abelian_mean_comm_frob": 2.218209447236737e-15,
+        "live_mean_comm_disp": 1.4103379658849906,
+        "live_mean_comm_frob": 4.003638403109279,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 4.669425396520746,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.2222222222222222
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.7543316539265366,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.5423816510513544,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.558758084446502,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 6.723530965509996,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 3.606585340612401,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.5604717854062646,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.124069192284523,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 4.785926984880408,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.2777777777777778
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -1.0000000000000002,
+        "max_dp": 6.38378239159465e-16,
+        "max_dprobe": 1.887379141862766e-15
+      },
+      "seed": 992014,
+      "silence50_oneway": {
+        "mean_nll": 3.9463579135495497,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.5286960195446484,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    },
+    {
+      "clone_holonomy_probe": {
+        "abelian_mean_comm_disp": 5.202229482391098e-16,
+        "abelian_mean_comm_frob": 2.3600114509827187e-15,
+        "live_mean_comm_disp": 1.3472980573862383,
+        "live_mean_comm_frob": 3.9942470008990405,
+        "max_antisym_err": 0.0,
+        "probe_zero_bit": true
+      },
+      "cut_holo_zero_bit": true,
+      "max_k_gauge_cons_err": 2.842170943040401e-14,
+      "max_k_mat_cons_err": 1.4210854715202004e-14,
+      "max_matter_gamma": 0.0,
+      "min_bridge_gamma": 1.0,
+      "min_gauge_gamma": 1.0,
+      "phase1_abelian_2step": {
+        "mean_nll": 3.6208500578842577,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.05555555555555555
+      },
+      "phase1_cache_2step": {
+        "mean_nll": 2.644536795379884,
+        "role_acc": 0.2222222222222222
+      },
+      "phase1_cut_holo_2step": {
+        "mean_nll": 3.6160116158222473,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.1111111111111111
+      },
+      "phase1_frozen_2step": {
+        "mean_nll": 3.663561646129646,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "phase1_live_2step": {
+        "mean_nll": 1.5018151768766512,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_live": {
+        "mean_nll": 1.5629345353650153,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase1_rare_s3_no_gclr": {
+        "mean_nll": 5.425639771237313,
+        "role_acc": 0.0,
+        "swap_sep": 0.0
+      },
+      "phase1_single_u_2step": {
+        "mean_nll": 4.172808557404483,
+        "role_acc": 0.1111111111111111,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_gated": {
+        "mean_nll": 1.5464388661175772,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "phase2_rev_rare_gated": {
+        "mean_nll": 3.1179833626349183,
+        "role_acc": 0.5,
+        "swap_sep": 0.0
+      },
+      "phase2_rev_ungated": {
+        "mean_nll": 5.103709977541828,
+        "role_acc": 0.05555555555555555,
+        "swap_sep": 0.3333333333333333
+      },
+      "purity_gate_a_passed": true,
+      "reafferent_zero_bit": true,
+      "reflection_audit": {
+        "birth_gram_match": true,
+        "det_q": -1.0000000000000007,
+        "max_dp": 3.608224830031759e-16,
+        "max_dprobe": 1.4432899320127035e-15
+      },
+      "seed": 992015,
+      "silence50_oneway": {
+        "mean_nll": 3.9643884403096794,
+        "role_acc": 0.2222222222222222,
+        "swap_sep": 0.0
+      },
+      "silence50_twoway": {
+        "mean_nll": 1.5400687237904398,
+        "role_acc": 1.0,
+        "swap_sep": 1.0
+      },
+      "transplant_donor_zero_bit": true,
+      "transplant_exact_copy": true,
+      "zero_count_audit": {
+        "max_bi_ga_gb": 0,
+        "max_bi_gb_br": 0,
+        "max_quad": 0,
+        "max_rare_s3_bi": 0,
+        "max_tri": 0
+      }
+    }
+  ]
+}
