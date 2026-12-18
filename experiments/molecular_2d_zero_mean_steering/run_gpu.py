@@ -232,20 +232,8 @@ def forward_with_layer_interventions(
     return out_h
 
 
-def _expand_batch_obj(obj, bs: int):
-    import torch
-
-    if isinstance(obj, torch.Tensor):
-        if obj.ndim >= 1 and obj.shape[0] == 1 and bs > 1:
-            return obj.expand(bs, *obj.shape[1:])
-        return obj
-    if isinstance(obj, tuple):
-        return tuple(_expand_batch_obj(x, bs) for x in obj)
-    return obj
-
-
 def capture_pre_cut_state(model, input_ids, attn_mask, min_cut: int):
-    """Run layers 0..min_cut-1 once and capture exact inputs to layers[min_cut] via forward_pre_hook."""
+    """Run layers 0..min_cut-1 once at the exact target batch shape and capture inputs to layers[min_cut]."""
     captured = {}
 
     def _pre_hook(_mod, args, kwargs):
@@ -255,7 +243,6 @@ def capture_pre_cut_state(model, input_ids, attn_mask, min_cut: int):
         captured["kwargs"] = kw
         return None
 
-    # Stop immediately? We only run this once per continuation (bs=1, ~15ms), so full pass is tiny and exact.
     hook = model.model.layers[min_cut].register_forward_pre_hook(_pre_hook, with_kwargs=True)
     try:
         _ = model.model(input_ids=input_ids, attention_mask=attn_mask, use_cache=False, return_dict=True)
@@ -273,10 +260,7 @@ def forward_tail_from_layer(
     interventions: dict[int, tuple[str, object]],
 ):
     """Exact tail forward starting at output of layers[min_cut - 1] through final RMSNorm."""
-    first_vec = next(iter(interventions.values()))[1]
-    bs = int(first_vec.shape[0])
-    h = h_pre.expand(bs, -1, -1).clone() if h_pre.shape[0] == 1 and bs > 1 else h_pre.clone()
-    kw = {k: _expand_batch_obj(v, bs) for k, v in layer_kwargs.items()}
+    h = h_pre.clone()
 
     def _apply_at(tensor, layer_1based: int):
         if layer_1based not in interventions:
@@ -296,7 +280,7 @@ def forward_tail_from_layer(
     # Apply min_cut intervention (output of layers[min_cut - 1])
     h = _apply_at(h, min_cut)
     for idx in range(min_cut, len(model.model.layers)):
-        out = model.model.layers[idx](h, **kw)
+        out = model.model.layers[idx](h, **layer_kwargs)
         h = out[0] if isinstance(out, tuple) else out
         h = _apply_at(h, idx + 1)
     return model.model.norm(h)
@@ -352,15 +336,10 @@ def check_parity_for_site(
         h_zero = forward_with_layer_interventions(model, tokens, mask, patch_pos, iv_zero)
         h_probe_full = forward_with_layer_interventions(model, tokens, mask, patch_pos, iv_probe)
 
-        # Verify exact tail-layer execution matches full hooked forward bit-for-bit (including bs=1 -> bs>1 expansion!)
+        # Verify exact tail-layer execution matches full hooked forward bit-for-bit
         h_pre, kw_pre = capture_pre_cut_state(model, tokens, mask, min_cut)
         h_tail_noop = forward_tail_from_layer(model, h_pre, kw_pre, min_cut, patch_pos, iv_noop_add)
         h_tail_probe = forward_tail_from_layer(model, h_pre, kw_pre, min_cut, patch_pos, iv_probe)
-        h_pre1, kw_pre1 = capture_pre_cut_state(model, tokens[0:1], mask[0:1], min_cut)
-        h_tail_exp = forward_tail_from_layer(model, h_pre1, kw_pre1, min_cut, patch_pos, iv_probe)
-        h_full_exp = forward_with_layer_interventions(
-            model, tokens[0:1].expand(2, -1), mask[0:1].expand(2, -1), patch_pos, iv_probe
-        )
 
         ref_logits = model(input_ids=tokens, attention_mask=mask, use_cache=False, return_dict=True).logits
 
@@ -372,7 +351,6 @@ def check_parity_for_site(
             "noop_replace": _err(h_nat, h_noop_rep),
             "tail_vs_full_noop": _err(h_nat, h_tail_noop),
             "tail_vs_full_probe": _err(h_probe_full, h_tail_probe),
-            "tail_expand_vs_full": _err(h_full_exp, h_tail_exp),
             "prefix": _err(h_nat[0, : len(prefix_ids)], h_nat[1, : len(prefix_ids)]),
             "before": _err(h_nat[:, :patch_pos], h_zero[:, :patch_pos]),
             "zero_change": _err(h_nat[:, patch_pos:], h_zero[:, patch_pos:]),
@@ -386,7 +364,6 @@ def check_parity_for_site(
                 "noop_replace",
                 "tail_vs_full_noop",
                 "tail_vs_full_probe",
-                "tail_expand_vs_full",
                 "prefix",
                 "before",
                 "head",
@@ -439,17 +416,6 @@ def score_continuations(
             base_ids = torch.tensor(full, dtype=torch.long, device=device)
             target_ids = torch.tensor(c_ids, dtype=torch.long, device=device)
 
-            if min_cut is not None:
-                cache_key = (min_cut, ci)
-                if pre_cache is not None and cache_key in pre_cache:
-                    h_pre, kw_pre = pre_cache[cache_key]
-                else:
-                    inp1 = base_ids.unsqueeze(0)
-                    attn1 = torch.ones_like(inp1)
-                    h_pre, kw_pre = capture_pre_cut_state(model, inp1, attn1, min_cut)
-                    if pre_cache is not None:
-                        pre_cache[cache_key] = (h_pre, kw_pre)
-
             for s0 in range(0, n_q, batch_size):
                 s1 = min(s0 + batch_size, n_q)
                 bs = s1 - s0
@@ -458,6 +424,15 @@ def score_continuations(
                     attn = torch.ones_like(inp)
                     h_last = forward_with_layer_interventions(model, inp, attn, patch_pos, None)
                 else:
+                    cache_key = (min_cut, ci, bs)
+                    if pre_cache is not None and cache_key in pre_cache:
+                        h_pre, kw_pre = pre_cache[cache_key]
+                    else:
+                        inp_b = base_ids.unsqueeze(0).expand(bs, -1)
+                        attn_b = torch.ones_like(inp_b)
+                        h_pre, kw_pre = capture_pre_cut_state(model, inp_b, attn_b, min_cut)
+                        if pre_cache is not None and bs == batch_size:
+                            pre_cache[cache_key] = (h_pre, kw_pre)
                     iv = {
                         L: (op, torch.tensor(arr[s0:s1], dtype=torch.float32, device=device))
                         for L, (op, arr) in interventions_np.items()
@@ -779,6 +754,10 @@ def run_format(
             "oracle_alphas": list(ORACLE_ALPHAS),
             "arms": arm_names,
         }
+        # Free pre_cache for cuts > 14 (keep cut=14 cached for ml_14_20!)
+        if cut != ML_LAYERS[0]:
+            for k_del in [k for k in list(pre_cache.keys()) if k[0] == cut]:
+                del pre_cache[k_del]
 
     # 5. Multi-layer site: ml_14_20 ({14, 16, 18, 20}, per-layer step = 0.25 * r_f3[L])
     site_key = "ml_14_20"
