@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment R-X12: Basin Annealing &amp; Product-Bundle Fiber Spawning</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+    line-height: 1.45;
+    font-size: 13px;
+  }
+  .wrap { width: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .gate-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(108px, 1fr));
+    gap: 8px;
+  }
+  .gate-pill {
+    background: var(--card, #f9fafb);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 8px);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .g-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .badge {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+  }
+  .badge-pass {
+    background: color-mix(in srgb, var(--success, #16a34a) 16%, transparent);
+    color: var(--success, #16a34a);
+  }
+  .badge-fail {
+    background: var(--warning-surface, color-mix(in srgb, var(--warning, #d97706) 16%, transparent));
+    color: var(--warning, #d97706);
+  }
+  .g-sub { font-size: 11px; color: var(--muted-foreground, #6b7280); }
+  .g-num { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; color: var(--foreground); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
+  }
+  .panel {
+    background: var(--card, #f9fafb);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius, 8px);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .panel-title { font-size: 13px; font-weight: 700; }
+  .panel-sub { font-size: 11px; color: var(--muted-foreground, #6b7280); margin-top: 2px; }
+  .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+  .tab-btn {
+    border: 1px solid var(--border, #e5e7eb);
+    background: transparent;
+    color: var(--muted-foreground, #6b7280);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  .bars { display: flex; flex-direction: column; gap: 6px; }
+  .bar-row { display: grid; grid-template-columns: 122px 1fr 48px; align-items: center; gap: 8px; }
+  .bar-lbl {
+    font-size: 11px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-lbl.hi { font-weight: 700; color: var(--foreground); }
+  .bar-track {
+    height: 15px;
+    background: var(--secondary, rgba(128,128,128,0.14));
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill { height: 100%; border-radius: 4px; transition: width 220ms ease; }
+  .bar-val { font-family: var(--font-mono, ui-monospace, monospace); font-size: 11px; text-align: right; }
+  .bar-val.hi { font-weight: 700; }
+  .svg-box { width: 100%; height: 210px; }
+  .svg-box-tall { width: 100%; height: 220px; }
+  .callout {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    border-top: 1px solid var(--border, #e5e7eb);
+    padding-top: 8px;
+    line-height: 1.4;
+  }
+  .callout strong { color: var(--foreground); }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: var(--muted-foreground, #6b7280); }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .foot {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 2px;
+  }
+  .mono { font-family: var(--font-mono, ui-monospace, monospace); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- 6-Gate Scoreboard -->
+  <div class="gate-strip">
+    <div class="gate-pill">
+      <div class="g-top"><span>Gate 1</span><span class="badge badge-pass">PASS</span></div>
+      <div class="g-sub">First-Law &amp; RK2</div>
+      <div class="g-num">24/24 · bal 6.6e-4</div>
+    </div>
+    <div class="gate-pill">
+      <div class="g-top"><span>Gate 2</span><span class="badge badge-fail">FAIL</span></div>
+      <div class="g-sub">Compact Z₃₀ SO(8)</div>
+      <div class="g-num">10/12 · 85.6% corr</div>
+    </div>
+    <div class="gate-pill">
+      <div class="g-top"><span>Gate 3</span><span class="badge badge-pass">PASS</span></div>
+      <div class="g-sub">Product Spawn D=9</div>
+      <div class="g-num">11/11 · 92.2% / 97.0%</div>
+    </div>
+    <div class="gate-pill">
+      <div class="g-top"><span>Gate 4</span><span class="badge badge-pass">PASS</span></div>
+      <div class="g-sub">Open Line {1..30}</div>
+      <div class="g-num">21/21 · 100% / 97.1%</div>
+    </div>
+    <div class="gate-pill">
+      <div class="g-top"><span>Gate 5</span><span class="badge badge-pass">PASS</span></div>
+      <div class="g-sub">Bond Memory Fork</div>
+      <div class="g-num">5/5 · 97.6% vs 9.1%</div>
+    </div>
+    <div class="gate-pill">
+      <div class="g-top"><span>Gate 6</span><span class="badge badge-fail">FAIL</span></div>
+      <div class="g-sub">Joint Adelic (25%)</div>
+      <div class="g-num">8/10 · 98.5% / 80.3%</div>
+    </div>
+  </div>
+
+  <!-- Row 1: Two Breakthroughs (Gate 3 Retention-Plasticity & Gate 4/5 Conformal Cooling) -->
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Gate 3: Online Fiber Spawning (Memory vs. Plasticity)</div>
+          <div class="panel-sub">Z₆ (D=4) → Z₃₀ (D=9) across 20 production worlds · PASS 11/11</div>
+        </div>
+        <div class="tabs" id="g3-tabs">
+          <button class="tab-btn active" data-tab="scatter">Pareto Plane</button>
+          <button class="tab-btn" data-tab="bars">Bars</button>
+        </div>
+      </div>
+      <div id="g3-body"></div>
+      <div class="callout">
+        <strong>Two separable effects:</strong> Parity lift <strong>O(4) ↪ SO(5)</strong> unlocks <strong>+30.3 pp</strong> accuracy over R-X11 D=8 (p_holm=0.0038); the product bundle adds <strong>+22.9 pp</strong> fixed-subspace Z₆ retention over direct D=9 (19/20, p=2.0e-5) with only a <strong>4.4 pp</strong> gap to cold D=9.
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Gates 4 &amp; 5: Open Number Line &amp; Causal Bond Memory</div>
+          <div class="panel-sub">Conformal SL(2,R) cooling · 21/21 &amp; 5/5 PASS</div>
+        </div>
+        <div class="tabs" id="g4-tabs">
+          <button class="tab-btn active" data-tab="g4corr">G4 Corrupt</button>
+          <button class="tab-btn" data-tab="g4clean">G4 Clean</button>
+          <button class="tab-btn" data-tab="g5fork">G5 Fork</button>
+        </div>
+      </div>
+      <div id="g4-body"></div>
+      <div class="callout" id="g4-note"></div>
+    </div>
+  </div>
+
+  <!-- Row 2: Honest Negatives Autopsy (Gate 6 Bimodal Collapse & Gate 2) + Emergent Prime Logs -->
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Honest Negatives: Compact Quotient Collapse vs. Line Recovery</div>
+          <div class="panel-sub">Why hot-to-cold γ_d cooling failed Gates 2 (10/12) &amp; 6 (8/10)</div>
+        </div>
+        <div class="tabs" id="neg-tabs">
+          <button class="tab-btn active" data-tab="g6split">G6 Collapse Split</button>
+          <button class="tab-btn" data-tab="g6arms">G6 Adelic Arms</button>
+          <button class="tab-btn" data-tab="g2arms">G2 Compact</button>
+        </div>
+      </div>
+      <div id="neg-body"></div>
+      <div class="callout" id="neg-note"></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Emergent Prime Logarithms (Zero Supplied Order or Logs)</div>
+          <div class="panel-sub">Gate 4 recovered dilation scales λ vs. exact 0, log 2, log 3, log 5</div>
+        </div>
+        <div class="tabs" id="lam-tabs">
+          <button class="tab-btn active" data-tab="corrupt">25% Lies (n=20)</button>
+          <button class="tab-btn" data-tab="clean">Clean (n=10)</button>
+        </div>
+      </div>
+      <div id="lam-body"></div>
+      <div class="callout">
+        <strong>Unclipped living scales:</strong> Every additive step stays near <strong>0</strong> while prime multipliers converge onto <strong>log 2, log 3, log 5</strong> purely from the stepping–scaling clash (Gate 4 corrupt max|λ_err| = <strong>0.133</strong>, Gate 6 joint = <strong>0.085</strong>; <strong>0</strong> live clamps).
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span><strong>R-X12</strong> · 111 disjoint worlds (<span class="mono">500001..500111</span>) · <strong>79/83</strong> checks · <strong>4/6</strong> gates PASS (overall FAIL) · 17 Lean 4 decls (<span class="mono">0 sorry</span>)</span>
+    <span class="mono">PIN e88cc1ea · ARCHIVE 8aa78e9a · -B -O REPLAY BIT-EXACT</span>
+  </div>
+</div>
+
+<script>
+const C1 = 'var(--chart-1, #2563eb)';
+const C2 = 'var(--chart-2, #16a34a)';
+const C3 = 'var(--chart-3, #d97706)';
+const C4 = 'var(--chart-4, #7c3aed)';
+const C5 = 'var(--chart-5, #dc2626)';
+const CM = 'var(--muted-foreground, #6b7280)';
+const CS = 'var(--success, #16a34a)';
+const CW = 'var(--warning, #d97706)';
+
+function renderBars(el, items, maxVal = 100, suffix = '%') {
+  el.innerHTML = '<div class="bars">' + items.map(it => {
+    const pct = Math.max(0, Math.min(100, (it.val / maxVal) * 100));
+    const cls = it.hi ? ' hi' : '';
+    const vtxt = it.fmt ? it.fmt(it.val) : (it.val.toFixed(1) + suffix);
+    return `<div class="bar-row">
+      <div class="bar-lbl${cls}" title="${it.label}">${it.label}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${it.color};"></div></div>
+      <div class="bar-val${cls}">${vtxt}</div>
+    </div>`;
+  }).join('') + '</div>';
+}
+
+// --- Panel 1: Gate 3 Retention vs Plasticity ---
+const G3_ARMS = [
+  { name: 'Product D=9 (R-X12)', held: 92.22, ret: 96.96, color: CS, r: 7, dx: -112, dy: -10 },
+  { name: 'Direct D=9 (no bundle)', held: 94.17, ret: 74.03, color: C1, r: 5.5, dx: -126, dy: 5 },
+  { name: 'Cold D=9 (fresh)', held: 96.67, ret: 9.35, color: C4, r: 5.5, dx: -96, dy: -9 },
+  { name: 'R-X11 Warm D=8', held: 61.94, ret: 89.82, color: CW, r: 5.5, dx: -44, dy: 18 },
+  { name: 'Frozen D=4 / Nematic', held: 25.00, ret: 99.00, color: CM, r: 4.5, dx: -16, dy: 18 },
+];
+
+function renderG3(tab) {
+  const el = document.getElementById('g3-body');
+  if (tab === 'scatter') {
+    const W = 340, H = 216, pL = 38, pR = 14, pT = 22, pB = 34;
+    const x = v => pL + (v / 100) * (W - pL - pR);
+    const y = v => H - pB - (v / 100) * (H - pT - pB);
+    let grid = '';
+    for (const v of [0, 25, 50, 75, 100]) {
+      grid += `<line x1="${x(v)}" y1="${pT}" x2="${x(v)}" y2="${H-pB}" stroke="var(--border,#e5e7eb)" stroke-dasharray="2,3"/>`;
+      grid += `<line x1="${pL}" y1="${y(v)}" x2="${W-pR}" y2="${y(v)}" stroke="var(--border,#e5e7eb)" stroke-dasharray="2,3"/>`;
+      grid += `<text x="${x(v)}" y="${H-16}" text-anchor="middle" font-size="9.5" fill="${CM}">${v}%</text>`;
+      grid += `<text x="${pL-5}" y="${y(v)+3}" text-anchor="end" font-size="9.5" fill="${CM}">${v}%</text>`;
+    }
+    // Target zone >= 85% x >= 85%
+    const tx = x(85), ty = y(100), tw = x(100) - x(85), th = y(85) - y(100);
+    const pProd = G3_ARMS[0], pDir = G3_ARMS[1], pRx = G3_ARMS[3];
+    let pts = G3_ARMS.map(a => `
+      <circle cx="${x(a.held).toFixed(1)}" cy="${y(a.ret).toFixed(1)}" r="${a.r}" fill="${a.color}" stroke="var(--card,#fff)" stroke-width="1.5"/>
+      <text x="${(x(a.held)+a.dx).toFixed(1)}" y="${(y(a.ret)+a.dy).toFixed(1)}" font-size="9.5" font-weight="${a.r>6?'700':'500'}" fill="${a.r>6?CS:'var(--foreground,#111)'}">${a.name}</text>
+    `).join('');
+    el.innerHTML = `<svg class="svg-box" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <rect x="${tx}" y="${ty}" width="${tw}" height="${th}" fill="color-mix(in srgb, var(--success,#16a34a) 13%, transparent)" stroke="${CS}" stroke-dasharray="3,2"/>
+      ${grid}
+      <line x1="${x(pRx.held)}" y1="${y(pRx.ret)}" x2="${x(pProd.held)-7}" y2="${y(pProd.ret)+1}" stroke="${CS}" stroke-width="1.5" stroke-dasharray="3,2"/>
+      <line x1="${x(pDir.held)}" y1="${y(pDir.ret)-5}" x2="${x(pProd.held)+1}" y2="${y(pProd.ret)+7}" stroke="${C1}" stroke-width="1.3" stroke-dasharray="3,2"/>
+      ${pts}
+      <text x="${(pL+W-pR)/2}" y="${H-3}" text-anchor="middle" font-size="10" fill="${CM}">Held-Out Z₃₀ Accuracy (Plasticity)</text>
+      <text x="11" y="${(pT+H-pB)/2}" text-anchor="middle" font-size="10" fill="${CM}" transform="rotate(-90 11 ${(pT+H-pB)/2})">Z₆ Subspace Retention</text>
+    </svg>`;
+  } else {
+    renderBars(el, [
+      { label: 'Product D=9 · Held', val: 92.22, color: CS, hi: true },
+      { label: 'Product D=9 · Z₆ Ret', val: 96.96, color: CS, hi: true },
+      { label: 'Direct D=9 · Held', val: 94.17, color: C1 },
+      { label: 'Direct D=9 · Z₆ Ret', val: 74.03, color: C1 },
+      { label: 'Cold D=9 · Held', val: 96.67, color: C4 },
+      { label: 'Cold D=9 · Z₆ Ret', val: 9.35, color: C4 },
+      { label: 'R-X11 D=8 · Held', val: 61.94, color: CW },
+      { label: 'Frozen D=4 · Held', val: 25.00, color: CM },
+    ]);
+  }
+}
+
+// --- Panel 2: Gate 4 & 5 ---
+function renderG4(tab) {
+  const el = document.getElementById('g4-body');
+  const note = document.getElementById('g4-note');
+  if (tab === 'g4corr') {
+    renderBars(el, [
+      { label: 'Live Cool SL(2,R)', val: 97.06, color: CS, hi: true },
+      { label: 'R-X11 Fixed σ', val: 95.59, color: C1 },
+      { label: 'Compact SO(8) Held', val: 76.76, color: CW },
+      { label: 'Compact SO(8) Comp', val: 54.05, color: CW },
+      { label: 'Frozen K (Cool)', val: 37.06, color: CM },
+      { label: 'Mult-Only (no +1)', val: 20.00, color: CM },
+      { label: 'Ungated CLR (Cool)', val: 16.47, color: CM },
+      { label: 'Affine IRLS', val: 6.47, color: C5 },
+      { label: 'Huber / Tukey SL(2)', val: 4.71, color: C5 },
+    ]);
+    note.innerHTML = '<strong>Gate 4 Corrupt (25% lies, n=20):</strong> <strong>97.1%</strong> held-out, <strong>99.97%</strong> ordering, <strong>86.7%</strong> unseen composites (vs 54.0% SO(8), 19/20), max|y| = <strong>0.0065</strong> (beats R-X11 0.0152 on 19/20, p=2.0e-5).';
+  } else if (tab === 'g4clean') {
+    renderBars(el, [
+      { label: 'Held-Out Accuracy', val: 100.0, color: CS, hi: true },
+      { label: 'Pairwise Order', val: 100.0, color: CS, hi: true },
+      { label: 'R-X12 max|y| (×100)', val: 0.000033, color: CS, fmt: () => '3.3e-7' },
+      { label: 'R-X11 Clean max|y|', val: 1.58, color: CW, fmt: () => '0.0158' },
+      { label: 'Log-Prime Max Err', val: 6.22, color: C1, fmt: () => '0.0622' },
+      { label: 'Zero Spread (units)', val: 1.98, color: C1, fmt: () => '0.0198' },
+    ], 100);
+    note.innerHTML = '<strong>Gate 4 Clean (n=10):</strong> <strong>10/10</strong> perfect <strong>100.0%</strong> held-out and <strong>100.0%</strong> integer ordering; max transverse fold collapsed to <strong>3.3 × 10⁻⁷</strong> (completely curing R-X11’s clean Gate 4 sideways fold).';
+  } else {
+    renderBars(el, [
+      { label: 'Preserved K · Held', val: 97.65, color: CS, hi: true },
+      { label: 'Live Fork · Held', val: 96.47, color: C1, hi: true },
+      { label: 'Scrambled K · Held', val: 9.12, color: C5 },
+      { label: 'Preserved K · Order', val: 99.99, color: CS },
+      { label: 'Scrambled K · Order', val: 80.11, color: C5 },
+      { label: 'Preserved λ Err', val: 3.66, color: CS, fmt: () => '0.0366' },
+      { label: 'Scrambled λ Err', val: 49.13, color: C5, fmt: () => '0.4913' },
+    ]);
+    note.innerHTML = '<strong>Gate 5 Causal Bond Fork (n=20):</strong> Transferring settled bonds into fresh random geometry jumps held-out accuracy <strong>9.1% → 97.6%</strong> (<strong>20/20</strong>, p_holm=3.8e-6) and cuts λ error <strong>13.4×</strong>.';
+  }
+}
+
+// --- Panel 3: Honest Negatives (Gate 6 Bimodal Collapse & Gate 2) ---
+const G6_WORLDS = [
+  [500096,100,100,0.7255],[500097,100,100,0.5904],[500098,94.1,15,1.0000],[500099,100,100,0.5000],
+  [500100,100,100,0.5000],[500101,100,100,0.5002],[500102,100,100,0.7218],[500103,100,25,1.0000],
+  [500104,82.4,100,0.5017],[500105,100,100,0.5000],[500106,100,70,1.0000],[500107,100,100,0.4878],
+  [500108,100,45,1.0000],[500109,100,65,1.0000],[500110,100,100,0.5000],[500111,100,65,1.0000],
+];
+
+function renderNeg(tab) {
+  const el = document.getElementById('neg-body');
+  const note = document.getElementById('neg-note');
+  if (tab === 'g6split') {
+    const W = 340, H = 216, pL = 38, pR = 16, pT = 14, pB = 34;
+    const x = v => pL + ((v - 0.45) / 0.58) * (W - pL - pR);
+    const y = v => H - pB - (v / 100) * (H - pT - pB);
+    let grid = '';
+    for (const v of [0.5, 0.7, 0.85, 1.0]) {
+      grid += `<line x1="${x(v)}" y1="${pT}" x2="${x(v)}" y2="${H-pB}" stroke="var(--border,#e5e7eb)" stroke-dasharray="2,3"/>`;
+      grid += `<text x="${x(v)}" y="${H-16}" text-anchor="middle" font-size="9.5" fill="${CM}">${v.toFixed(2)}</text>`;
+    }
+    for (const v of [0, 25, 50, 75, 100]) {
+      grid += `<line x1="${pL}" y1="${y(v)}" x2="${W-pR}" y2="${y(v)}" stroke="var(--border,#e5e7eb)" stroke-dasharray="2,3"/>`;
+      grid += `<text x="${pL-5}" y="${y(v)+3}" text-anchor="end" font-size="9.5" fill="${CM}">${v}%</text>`;
+    }
+    const pts = G6_WORLDS.map(([s, ar, fi, mc]) => {
+      const col = fi === 100 ? CS : CW;
+      const jx = mc > 0.99 ? ((s % 5) - 2) * 1.4 : 0;
+      return `<circle cx="${(x(mc)+jx).toFixed(1)}" cy="${y(fi).toFixed(1)}" r="4.8" fill="${col}" fill-opacity="0.88" stroke="var(--card,#fff)" stroke-width="1"><title>Seed ${s}: fin=${fi}%, arch=${ar}%, max_cos=${mc.toFixed(4)}</title></circle>`;
+    }).join('');
+    el.innerHTML = `<svg class="svg-box" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+      <rect x="${x(0.97)}" y="${pT}" width="${x(1.03)-x(0.97)}" height="${H-pT-pB}" fill="color-mix(in srgb, var(--warning,#d97706) 13%, transparent)"/>
+      ${grid}
+      ${pts}
+      <text x="${x(0.61)}" y="${y(84)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${CS}">10/16 faithful (100%)</text>
+      <text x="${x(0.84)}" y="${y(30)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${CW}">6/16 collapsed</text>
+      <text x="${x(0.84)}" y="${y(19)}" text-anchor="middle" font-size="8.8" fill="${CM}">cos ≥ 0.999999</text>
+      <text x="${(pL+W-pR)/2}" y="${H-3}" text-anchor="middle" font-size="10" fill="${CM}">Max Distinct-Vertex Cosine in SO(8)</text>
+      <text x="11" y="${(pT+H-pB)/2}" text-anchor="middle" font-size="10" fill="${CM}" transform="rotate(-90 11 ${(pT+H-pB)/2})">Finite-Place Held-Out</text>
+    </svg>`;
+    note.innerHTML = '<strong>Exact bimodal split (Gate 6, n=16):</strong> 10/16 worlds hit <strong>100.0%</strong> finite accuracy (max cos ≤ 0.73), while 6/16 collapsed onto near-identical vertices (<strong>cos ≥ 0.999999</strong>) once γ_d cooled back to 0.50.';
+  } else if (tab === 'g6arms') {
+    renderBars(el, [
+      { label: 'Live · Arch Held', val: 98.53, color: CS, hi: true },
+      { label: 'Decoupled · Arch', val: 93.01, color: C1 },
+      { label: 'R-X11 · Arch', val: 91.54, color: C4 },
+      { label: 'Frozen K · Arch', val: 48.53, color: CM },
+      { label: 'Live · Fin Held', val: 80.31, color: CW, hi: true },
+      { label: 'R-X11 · Fin Held', val: 75.31, color: C4 },
+      { label: 'Decoupled · Fin', val: 68.44, color: C1 },
+      { label: 'Live · Fin Cosine', val: 100.0, color: CS, fmt: () => '1.000' },
+      { label: 'Frozen · Fin Cos', val: 87.44, color: CM, fmt: () => '0.874' },
+    ]);
+    note.innerHTML = '<strong>Adelic synergy holds, finite collapse remains:</strong> Shared living bonds beat decoupled on both Arch (<strong>98.5% vs 93.0%</strong>, p=0.035) and Fin (<strong>80.3% vs 68.4%</strong>, p=0.035), and crush Frozen on Fin cosine (<strong>1.000 vs 0.874</strong>), but Fin held-out missed 88% &amp; R-X11 p&lt;0.05.';
+  } else {
+    renderBars(el, [
+      { label: 'Live Anneal (Clean)', val: 97.22, color: CS, hi: true },
+      { label: 'R-X11 3200s (Clean)', val: 97.57, color: C1 },
+      { label: 'R-X11 3200s (Corr)', val: 88.89, color: C1 },
+      { label: 'Live Anneal (Corr)', val: 85.56, color: CW, hi: true },
+      { label: 'Huber Flow (Corr)', val: 78.61, color: C4 },
+      { label: 'Frozen K (Corr)', val: 64.44, color: CM },
+      { label: 'Ungated CLR (Corr)', val: 61.11, color: CM },
+      { label: 'Huber IRLS (Corr)', val: 56.11, color: CM },
+      { label: 'Abelian SO(2) (Corr)', val: 38.06, color: C5 },
+      { label: 'Nematic (Corr)', val: 20.83, color: C5 },
+    ]);
+    note.innerHTML = '<strong>Gate 2 (10/12 FAIL):</strong> Annealed living SO(8) passed clean (<strong>97.2%</strong>) and beat all 5 ablated/classical controls (p_holm ≤ 0.0002), but throttled early CLR trailed unannealed 3200-step R-X11 on corrupt (<strong>85.6% vs 88.9%</strong>; missed ≥ 88% floor).';
+  }
+}
+
+// --- Panel 4: Emergent Prime Logarithms ---
+const LAM_DATA = {
+  corrupt: [
+    { op: '+1 (add)', exact: 0.0, got: -0.0066, sd: 0.0041 },
+    { op: '+2 (add)', exact: 0.0, got: -0.0118, sd: 0.0066 },
+    { op: '+3 (add)', exact: 0.0, got: -0.0180, sd: 0.0095 },
+    { op: '×2 (prime)', exact: Math.log(2), got: 0.6400, sd: 0.0247 },
+    { op: '×3 (prime)', exact: Math.log(3), got: 1.0184, sd: 0.0337 },
+    { op: '×5 (prime)', exact: Math.log(5), got: 1.4763, sd: 0.0519 },
+  ],
+  clean: [
+    { op: '+1 (add)', exact: 0.0, got: -0.0031, sd: 0.001 },
+    { op: '+2 (add)', exact: 0.0, got: -0.0062, sd: 0.002 },
+    { op: '+3 (add)', exact: 0.0, got: -0.0092, sd: 0.003 },
+    { op: '×2 (prime)', exact: Math.log(2), got: 0.6677, sd: 0.006 },
+    { op: '×3 (prime)', exact: Math.log(3), got: 1.0588, sd: 0.009 },
+    { op: '×5 (prime)', exact: Math.log(5), got: 1.5472, sd: 0.014 },
+  ],
+};
+
+function renderLam(tab) {
+  const el = document.getElementById('lam-body');
+  const rows = LAM_DATA[tab];
+  const W = 340, H = 216, pL = 68, pR = 42, pT = 16, pB = 34;
+  const x = v => pL + ((v + 0.12) / 1.80) * (W - pL - pR);
+  let grid = '';
+  for (const [v, lbl] of [[0, '0'], [Math.log(2), 'log 2'], [Math.log(3), 'log 3'], [Math.log(5), 'log 5']]) {
+    grid += `<line x1="${x(v).toFixed(1)}" y1="${pT}" x2="${x(v).toFixed(1)}" y2="${H-pB}" stroke="var(--border,#e5e7eb)" stroke-dasharray="3,3"/>`;
+    grid += `<text x="${x(v).toFixed(1)}" y="${H-16}" text-anchor="middle" font-size="9.5" fill="${CM}">${lbl}</text>`;
+  }
+  const dy = (H - pT - pB) / rows.length;
+  const body = rows.map((r, i) => {
+    const cy = pT + dy * (i + 0.5);
+    const col = r.exact === 0 ? C4 : CS;
+    const x1 = x(r.got - r.sd), x2 = x(r.got + r.sd);
+    return `
+      <text x="${pL-6}" y="${(cy+3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--foreground,#111)">${r.op}</text>
+      <line x1="${pL}" y1="${cy.toFixed(1)}" x2="${W-pR}" y2="${cy.toFixed(1)}" stroke="var(--secondary,rgba(128,128,128,0.18))" stroke-width="1"/>
+      <polygon points="${x(r.exact).toFixed(1)},${(cy-5).toFixed(1)} ${(x(r.exact)+4.5).toFixed(1)},${cy.toFixed(1)} ${x(r.exact).toFixed(1)},${(cy+5).toFixed(1)} ${(x(r.exact)-4.5).toFixed(1)},${cy.toFixed(1)}" fill="none" stroke="${CM}" stroke-width="1.3"/>
+      <line x1="${x1.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="${col}" stroke-width="2.2"/>
+      <circle cx="${x(r.got).toFixed(1)}" cy="${cy.toFixed(1)}" r="4.2" fill="${col}"/>
+      <text x="${(x(Math.max(r.got+r.sd, r.exact))+7).toFixed(1)}" y="${(cy+3.5).toFixed(1)}" font-size="9.2" font-family="var(--font-mono,monospace)" fill="${CM}">${r.got.toFixed(3)}</text>
+    `;
+  }).join('');
+  el.innerHTML = `<svg class="svg-box" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
+    ${grid}${body}
+    <text x="${(pL+W-pR)/2}" y="${H-3}" text-anchor="middle" font-size="9.5" fill="${CM}">◊ exact target · ● recovered mean (±1 SD)</text>
+  </svg>`;
+}
+
+function wireTabs(containerId, fn) {
+  const c = document.getElementById(containerId);
+  c.addEventListener('click', e => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    c.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    fn(btn.dataset.tab);
+  });
+}
+
+wireTabs('g3-tabs', renderG3);
+wireTabs('g4-tabs', renderG4);
+wireTabs('neg-tabs', renderNeg);
+wireTabs('lam-tabs', renderLam);
+
+renderG3('scatter');
+renderG4('g4corr');
+renderNeg('g6split');
+renderLam('corrupt');
+</script>
+</body>
+</html>
