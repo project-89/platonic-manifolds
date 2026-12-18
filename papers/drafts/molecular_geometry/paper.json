@@ -2,8 +2,8 @@
   "schema_version": 1,
   "slug": "a-molecule-without-its-name",
   "title": "A Molecule Without Its Name",
-  "version": "0.1.0",
-  "date": "2026-12-14",
+  "version": "0.2.0",
+  "date": "2026-12-18",
   "status": "draft",
   "evidence_tiers": [
     "PROVEN (Lean 4)",
@@ -15,7 +15,7 @@
   "subpath": "papers/drafts/molecular_geometry",
   "license": "CC-BY-4.0",
   "plain_hook": "Can a two-dimensional molecular graph steer a language model?",
-  "abstract": "Can a language model recognize a drug from a vector built without words? We construct the vector from a two-dimensional bond graph, withholding the drug's name, description and class. We fit a map into a frozen language model using other molecules paired with their names. Across five models, injecting this vector elicited the donor drug's class in 34.68% of trials, against 2.03% for a wrong-class donor. The graph had no clear advantage over name features alone (30.89%). Class prototypes did better (41.01%). Could the vector distinguish individual drugs? In three-way tests on 822 held-out drugs, it matched the correct Qwen2.5-7B name state 44.65% of the time (chance 33.33%, shuffled pairs 33.97%). It showed no reliable advantage over a fingerprint baseline at 40.88%. Subtracting a spelling-based prediction from the target erased the advantage over shuffling. At the output, the intervention yielded a net gain of 15 correct choices in 822 trials. Molecular structure can steer a language model through a map learned from named examples. How much transfers beyond naming conventions remains open.",
+  "abstract": "Can a language model recognize or act on a molecule from a vector built without words? We build each vector from a two-dimensional bond graph, withholding the query's name, description and class, and calibrate a linear map into a frozen language model on other molecules. Across five models, injecting this vector elicited the donor drug's class in 34.68% of trials (wrong-class donor 2.03%, name features 30.89%, class prototypes 41.01%). On 822 held-out drugs, it matched the correct Qwen2.5-7B name state in 44.65% of three-way trials (chance 33.33%, shuffled pairs 33.97%, fingerprints 40.88%), but subtracting a spelling prediction erased the gain and output choices rose by only 15 net decisions. Removing drug names altogether, we next held chemical formula fixed and moved one halogen around a benzene ring across 900 locked isomer pairs in Qwen2.5-7B, scoring unfamiliar spatial continuations without ortho, meta, para or numbered labels. Two of nine pre-registered causal steering gates passed at halfway depth on Format A's primary triplet: origin-preserving topological additive steering reached 61.83% individual and 71.00% paired accuracy (swap 34.89%), and subtracting a single calibration-origin pass lifted replacement individual accuracy from 50.00% to 76.67% while preserving its 83.22% paired assignment (swap 22.39%). Yet Format A's alternate unfamiliar triplet reversed below chance (44.72% and 45.00% individual), all six full-sentence Format B gates failed (48.57% to 51.76%), and static topological geometry matched live insertion. Molecular graphs can causally steer frozen models beyond shared naming stems, within sharp phrasing and continuation-format bounds.",
   "authors": [
     {
       "name": "Michael Sharpe",
@@ -38,7 +38,7 @@
   "receipts": [
     {
       "path": "papers/drafts/molecular_geometry/evidence.json",
-      "sha256": "b79f0affb569e2d4952b99183d2ca9d02557ce403925b22f6a024f9e254e0b9e"
+      "sha256": "8ff11b304613210f01c778769d75a86be45f38c1c05054e1cbd6365811817a7a"
     },
     {
       "path": "results/molecular_2d_matrix/receipts.sha256",
@@ -59,6 +59,34 @@
     {
       "path": "experiments/molecular_2d_replication_gpu/lean/receipt.json",
       "sha256": "e88f7b3c4e186b7e46a4f1c4d0998449617c6b08b9cc74c35be95d332cb22585"
+    },
+    {
+      "path": "experiments/molecular_2d_llm_positions/PROTOCOL.md",
+      "sha256": "0f1752d5f1856c2ca23b93542f68226411f29c926752d7e1c189031e098d4ec4"
+    },
+    {
+      "path": "results/molecular_2d_llm_positions/receipts.sha256",
+      "sha256": "82433cea21aeb5b7a570441f1ea632a3a28b7088754068825b711de865e3b86c"
+    },
+    {
+      "path": "experiments/molecular_2d_composition_cancellation/PROTOCOL.md",
+      "sha256": "dab7dba4ea1e3aa130d73ee83deb4d87a5c5f1282ee42ddb0e3502aca7794373"
+    },
+    {
+      "path": "results/molecular_2d_composition_cancellation/receipts.sha256",
+      "sha256": "3ffe353d8e2d4b4efabdb772392736b97e339e016cb7fbcf6fadd6c0a94c9678"
+    },
+    {
+      "path": "experiments/molecular_2d_zero_mean_steering/PROTOCOL.md",
+      "sha256": "2f263a00375a63d14a2e478b6e7a4f3ab411859fd9d348286eebb670e5a5a4cd"
+    },
+    {
+      "path": "results/molecular_2d_zero_mean_steering/receipts.sha256",
+      "sha256": "6b7dc1aad924b6f060202a546ba4d4111b8af908a7961de9522c89d22550ff12"
+    },
+    {
+      "path": "results/molecular_2d_wording/panel/pairs.json",
+      "sha256": "62d29fba6715039e34d12e41f77cb5e3ad0089171cb61404d7eff428ae3661b7"
     }
   ],
   "audits": [
@@ -81,6 +109,9 @@
     "The 7B state advantage disappeared after spelling adjustment. The patch added only 15 net correct choices across 822 trials.",
     "The adaptive source failed to establish an advantage over fixed edges or direct fingerprints. The language atlas showed no clear advantage over random token codes.",
     "The raw matched views violate exact isometry. The 25 primary scaling fits missed the solver tolerance.",
-    "The fresh 14B test remains unmeasured."
+    "The fresh 14B test remains unmeasured.",
+    "In positional-isomer causal steering, M2D-L11 blank-prompt replacement (4,095-reference 32D fit) failed at chance (49.94% primary / 99.89% same-choice and 49.56% pooled / 88.44% same-choice at cut14; 49.69% pooled / 68.28% same-choice calibrated and 50.00% / 100.0% raw at cut7). M2D-L13 (960-pair Morgan pair_diff_l8_960) failed its primary cut7 steering gates (0/3 gates, 47.00% individual / 46.89% paired), and its diagnostic cut14 Morgan run collapsed to 50.00% individual (100.0% same-choice) despite a 69.67% vs 28.56% paired reversal.",
+    "In M2D-L14, seven of nine pre-registered gates failed: Morgan additive steering (S3-morgan: 57.06% [55.00, 59.11] / 62.00% [58.89, 65.11], 10/13 checks) narrowly missed strict lower bounds, and both primary (S1, S2) and co-primary/secondary (S4-B, S5-cut18/cut21/ml14_20) Format B full-sentence pooled gates stalled at 48.57% to 51.76% individual. Even inside Format A, the alternate unfamiliar triplet reversed below chance for the same topological vectors (44.72% / 41.22% cut14 additive; 45.00% / 40.78% cut14 replacement mu-cal; 44.06% / 42.11% cut21 additive).",
+    "In M2D-L14, static topological geometry sharing frozen L8 anchors matched live query insertion (63.78% vs 61.83% at cut14; 88.89% vs 87.33% exploratory at cut21; no static replacement control ran for S4-A); calibration shuffles are independent +/-1 calibration-pair sign flips rather than full reference permutations; 3-row text-only oracles carry a batch-shape caveat (up to 0.066 nat BF16 drift on unpatched baselines) and serve only as qualitative ceilings; and M2D-L11/L13/L14 reuse the same locked 900-pair L9 evaluation panel."
   ]
 }

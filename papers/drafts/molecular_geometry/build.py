@@ -186,8 +186,61 @@ def choices(c):
     line(c, 0, 9, W, 9)
 
 
+def isomer_steering(c):
+    iso = DATA["isomer_steering"]["l14"]
+    g = iso["gates"]
+    c14 = iso["format_a_cut14_controls"]
+    dep = iso["format_a_exploratory_depth"]
+    fb = iso["format_b_diagnostics"]
+    panel_a = [
+        ("S4-A replace (mu-cal, PASS)", g["S4_A"]["live"], TEAL, True),
+        ("Static topo add (control)", c14["topo_static_full_add"], MUTED, False),
+        ("S3-topo add (PASS)", g["S3_topo"]["live"], TEAL, True),
+        ("S3-morgan add (FAIL)", g["S3_morgan"]["live"], DARK, False),
+        ("L14 replace (prior-cal)", c14["topo_live_replace_prior"], MUTED, False),
+        ("S3-topo label swap", g["S3_topo"]["swap"], RUST, True),
+    ]
+    panel_b = [
+        ("Format A cut21 topo add", dep["cut21"]["topo_live_add"]["primary"], TEAL, True),
+        ("Format A ml_14_20 topo add", dep["ml_14_20"]["topo_live_add"]["primary"], TEAL, False),
+        ("Format A cut21 label swap", dep["cut21"]["topo_live_add_swap"]["primary"], RUST, True),
+        ("Format B cut21 set b4 (tok 0)", fb["cut21_b4"]["live"], DARK, False),
+        ("Format B S5 cut21 pooled (FAIL)", g["S5_cut21"]["live"], MUTED, False),
+    ]
+    label(c, 0, 215, "A    PREREGISTERED CUT14 (FORMAT A)", 9.0, "Label", DARK)
+    label(c, 0, 102, "B    EXPLORATORY DEPTH VS. FORMAT B", 9.0, "Label", DARK)
+    def pos(f):
+        return 192 + f * 242
+    for i in range(0, 101, 20):
+        x = pos(i / 100)
+        label(c, x, 4, f"{i}%", 8.8, "Sans", MUTED, "center")
+        for a, b in [(118, 209), (16, 95)]:
+            line(c, x, a, x, b)
+    for a, b in [(118, 209), (16, 95)]:
+        c.setDash([2, 2])
+        line(c, pos(0.5), a, pos(0.5), b, RUST, .95)
+        c.setDash()
+    label(c, pos(0.5), 215, "Chance 50%", 8.9, "Label", RUST, "center")
+    for (title, entry, color, bold), y in zip(panel_a, [201, 186, 171, 156, 141, 126]):
+        label(c, 0, y - 3, title, 9.6, "Label" if bold else "Sans", color)
+        lo, hi = entry["ind_ci"]
+        if hi > lo:
+            line(c, pos(lo), y, pos(hi), y, color, 1.7)
+        c.setFillColor(HexColor(color))
+        c.circle(pos(entry["ind"]), y, 3.6, fill=1, stroke=0)
+        label(c, W, y - 3, f"{entry['ind']:.2%}", 9.8, "Label", color, "right")
+    for (title, entry, color, bold), y in zip(panel_b, [87, 72, 57, 42, 27]):
+        label(c, 0, y - 3, title, 9.6, "Label" if bold else "Sans", color)
+        lo, hi = entry["ind_ci"]
+        if hi > lo:
+            line(c, pos(lo), y, pos(hi), y, color, 1.7)
+        c.setFillColor(HexColor(color))
+        c.circle(pos(entry["ind"]), y, 3.6, fill=1, stroke=0)
+        label(c, W, y - 3, f"{entry['ind']:.2%}", 9.8, "Label", color, "right")
+
+
 PLOTS = {"transfer": (transfer, 138), "classes": (classes, 143), "triple": (triple, 226),
-         "states": (states, 193), "choices": (choices, 99)}
+         "states": (states, 193), "choices": (choices, 99), "isomer_steering": (isomer_steering, 226)}
 
 
 def export_plots():
@@ -228,20 +281,22 @@ def paragraph(s, width, size, leading, font="Book", color=INK, align=0):
 def table(c, text, y, scale):
     rows = [[s.strip() for s in row.strip("|").split("|")] for row in text.splitlines()]
     align = [2 if t.endswith(":") else 0 for t in rows.pop(1)]
-    fractions = {2: [.42, .58], 3: [.47, .26, .27]}[len(align)]
+    fractions = {2: [.42, .58], 3: [.47, .26, .27], 4: [.40, .24, .22, .14]}[len(align)]
     if "Molecular anchors" in rows[0]:
         fractions = [.30, .31, .39]
     line(c, MARGIN, y, WIDTH-MARGIN, y, DARK, 1)
     for i, row in enumerate(rows):
-        parts = [paragraph(t, W*f-12, (9.7 if not i else 10.3)*scale, 12.6*scale,
+        base_sz = (9.1 if not i else 9.4) if len(align) == 4 else (9.7 if not i else 10.3)
+        lead = 11.4 if len(align) == 4 else 12.6
+        parts = [paragraph(t, W*f-12, base_sz*scale, lead*scale,
                            "Label" if i == 0 else "Sans", DARK if not i else INK, a)
                  for t, f, a in zip(row, fractions, align)]
         high = max(h for p, h in parts)
         x = MARGIN
         for (p, h), f in zip(parts, fractions):
-            p.drawOn(c, x+5, y-(high+h)/2-4)
+            p.drawOn(c, x+5, y-(high+h)/2-(3 if len(align) == 4 else 4))
             x += W*f
-        y -= high+8
+        y -= high+(6 if len(align) == 4 else 8)
         line(c, MARGIN, y, WIDTH-MARGIN, y, TEAL if i == 0 else RULE)
     return y-7
 

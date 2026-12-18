@@ -4,11 +4,11 @@
 
 Michael Sharpe · Project 89 / Green Loom Association
 
-Working draft · December 2026
+Working draft · v0.2.0 · December 2026
 
 ## Abstract
 
-Can a language model recognize a drug from a vector built without words? We construct the vector from a two-dimensional bond graph, withholding the drug's name, description and class. We fit a map into a frozen language model using other molecules paired with their names. Across five models, injecting this vector elicited the donor drug's class in 34.68% of trials, against 2.03% for a wrong-class donor. The graph had no clear advantage over name features alone (30.89%). Class prototypes did better (41.01%). Could the vector distinguish individual drugs? In three-way tests on 822 held-out drugs, it matched the correct Qwen2.5-7B name state 44.65% of the time (chance 33.33%, shuffled pairs 33.97%). It showed no reliable advantage over a fingerprint baseline at 40.88%. Subtracting a spelling-based prediction from the target erased the advantage over shuffling. At the output, the intervention yielded a net gain of 15 correct choices in 822 trials. Molecular structure can steer a language model through a map learned from named examples. How much transfers beyond naming conventions remains open.
+Can a language model recognize or act on a molecule from a vector built without words? We build each vector from a two-dimensional bond graph, withholding the query's name, description and class, and calibrate a linear map into a frozen language model on other molecules. Across five models, injecting this vector elicited the donor drug's class in 34.68% of trials (wrong-class donor 2.03%, name features 30.89%, class prototypes 41.01%). On 822 held-out drugs, it matched the correct Qwen2.5-7B name state in 44.65% of three-way trials (chance 33.33%, shuffled pairs 33.97%, fingerprints 40.88%), but subtracting a spelling prediction erased the gain and output choices rose by only 15 net decisions. Removing drug names altogether, we next held chemical formula fixed and moved one halogen around a benzene ring across 900 locked isomer pairs in Qwen2.5-7B, scoring unfamiliar spatial continuations without ortho, meta, para or numbered labels. Two of nine pre-registered causal steering gates passed at halfway depth on Format A's primary triplet: origin-preserving topological additive steering reached 61.83% individual and 71.00% paired accuracy (swap 34.89%), and subtracting a single calibration-origin pass lifted replacement individual accuracy from 50.00% to 76.67% while preserving its 83.22% paired assignment (swap 22.39%). Yet Format A's alternate unfamiliar triplet reversed below chance (44.72% and 45.00% individual), all six full-sentence Format B gates failed (48.57% to 51.76%), and static topological geometry matched live insertion. Molecular graphs can causally steer frozen models beyond shared naming stems, within sharp phrasing and continuation-format bounds.
 
 ## 1. Does the agreement begin with words?
 
@@ -20,7 +20,7 @@ That result left a question. Both routes started with words. Was the agreement a
 
 A drug gives us two ways to begin the calculation. One side has a graph of atoms and bonds. The other has the state of a frozen model reading a drug name. We connect the two observations on reference drugs. Then we withhold the next name.
 
-**Evidence status.** The historical class experiment is MEASURED (Audited). The new identity and language comparisons are PRELIMINARY / EXPLORATORY. A shared geometry beyond language is the HYPOTHESIS under test.
+**Evidence status.** The historical class experiment is MEASURED (Audited). The drug-identity, scaling and positional-isomer causal steering studies are PRELIMINARY / EXPLORATORY. A shared geometry beyond language is the HYPOTHESIS under test.
 
 ---
 
@@ -159,31 +159,73 @@ At fixed pairing budget, adding structures gave no consistent improvement. At 10
 
 ---
 
-## 8. How far beyond language?
+## 8. Can a one-atom move steer unfamiliar descriptions?
 
-A class prototype sufficed to change a generated class. Within groups sharing a name stem, a molecular vector could still help identify which name the model had read. But a name itself carries clues to chemistry. Even random token codes preserve the fact that two names share pieces.
+**PRELIMINARY / EXPLORATORY · Positional-isomer causal steering (M2D-L11, M2D-L13, M2D-L14).** To remove drug names, stems and composition cues, we held chemical formula and mass fixed and moved one halogen around a benzene ring across 900 locked, scaffold-disjoint L9 pairs in frozen Qwen2.5-7B (2–3, 2–4, 3–4), patching a blank prompt and scoring unfamiliar spatial continuations without ortho, meta, para or numbered labels.
+
+M2D-L11 fitted a 32D map on 4,095 individual L8 references; blank-prompt replacement stayed at chance at cut14 (49.94% primary, 99.89% same-choice; 49.56% pooled, 88.44% same-choice) and cut7 (49.69% pooled, 68.28% same-choice; raw 50.00%, 100.0% same-choice). M2D-L13 switched to 960 within-scaffold L8 Morgan partner differences (pair_diff_l8_960) onto the rank-2 familiar plane; primary cut7 failed (0/3 gates, 47.00% / 46.89%), while diagnostic cut14 uncovered a paired reversal (69.67% vs 28.56% swapped) with individual accuracy pinned at 50.00% (100.0% same-choice) by default-label offset from replacing the neutral state with the calibration mean.
+
+![Figure 6. Causal steering across positional-isomer gates, controls and depth.](figures/isomer_steering.png)
+
+*Figure 6. PRELIMINARY / EXPLORATORY. Single-molecule accuracy on the 900 locked L9 isomer pairs in Qwen2.5-7B (Format A primary unfamiliar triplet vs Format B pooled sets; 95% CIs at cut14, Bonferroni 98.33% on secondary sites).*
+
+M2D-L14 extended pair_diff_l8_960 steering to topology alongside Morgan across nine pre-registered gates (2/9 passed, 7/9 failed). On Format A's primary triplet at cut14, adding a unit-radius topological displacement onto the untouched neutral state (h + α Δh(x), α = 1.0) passed all 13 checks of **Gate S3-topo**: 61.83% [59.83, 63.89] individual, 71.00% [68.22, 73.78] paired, 54.3% same-choice, reversing under swap to 34.89% / 26.67% (+26.94 points) and beating sign-flip shuffles (+14.08), 15D descriptors (+11.11) and prior-calibrated replacement (+11.83, 100.0% same-choice). Subtracting one zero-molecule calibration-origin pass (mu-cal) passed all 13 checks of **Gate S4-A**: replacement individual accuracy rose from 50.00% to 76.67% [75.33, 78.00] while preserving its 83.22% [81.11, 85.33] paired assignment (0 paired decisions changed; common baseline cancels in pairs), 40.9% same-choice, swap 22.39% / 12.89% (+54.28; Morgan mu-cal 63.78% / 71.44%). **Gate S3-morgan** (57.06% / 62.00%, swap 41.89% / 34.89%) missed strict bounds (10/13). Static topology sharing frozen L8 anchors matched additive steering (63.78% / 71.33%; no static replacement arm ran for S4-A), tracing the gain to topology and origin control rather than query-time edge plasticity.
+
+---
+
+### Where single-token steering failed
+
+**PRELIMINARY / EXPLORATORY.** Both pre-registered primary Format B gates (S1, S2) and all four co-primary/secondary Format B gates (S4-B, S5-cut18, S5-cut21, S5-ml14_20) — pooling eight independently authored full-sentence unfamiliar wording sets after a colon — failed across every cut and readout (48.57% to 51.76% individual; Table 3). Crucially, phrasing sensitivity also appeared inside Format A itself: on Format A's alternate unfamiliar triplet (“neighboring ring carbons…” / “ring carbons with…” / “ring carbons directly…”), the same three topological vectors reversed below chance: **44.72% individual / 41.22% paired** at cut14 additive, **45.00% / 40.78%** at cut14 replacement (mu-cal), and **44.06% / 42.11%** at cut21 additive.
+
+| Gate and condition | Individual [CI] | Paired / Same | Verdict |
+| --- | ---: | ---: | ---: |
+| S3-topo · A primary cut14 topo add (prior-cal) | 61.83% [59.8, 63.9] | 71.00% / 54.3% | PASS |
+| S4-A · A primary cut14 topo replace (mu-cal) | 76.67% [75.3, 78.0] | 83.22% / 40.9% | PASS |
+| S3-morgan · A primary cut14 Morgan add | 57.06% [55.0, 59.1] | 62.00% / 57.9% | FAIL |
+| S1 · B primary cut14 topo add (8 sets) | 50.22% [49.7, 50.8] | 50.88% / 77.5% | FAIL |
+| S2 · B primary cut14 Morgan add (8 sets) | 50.46% [49.9, 51.0] | 50.72% / 77.5% | FAIL |
+| S4-B · B co-primary cut14 topo replace (mu-cal) | 48.57% [47.8, 49.3] | 47.35% / 61.0% | FAIL |
+| S5-cut18 · B secondary cut18 topo add (Bonf.) | 51.39% [50.7, 52.1] | 54.44% / 74.1% | FAIL |
+| S5-cut21 · B secondary cut21 topo add (Bonf.) | 51.76% [51.1, 52.4] | 54.47% / 76.5% | FAIL |
+| S5-ml14_20 · B secondary 4-layer add (Bonf.) | 50.90% [50.2, 51.6] | 52.74% / 77.8% | FAIL |
+
+*Table 3. PRELIMINARY / EXPLORATORY. All nine pre-registered M2D-L14 gates on 900 locked L9 pairs in Qwen2.5-7B (zero test-set centering; 95% CIs at cut14, Bonferroni 98.33% CIs for S5). Format A gates score the primary unfamiliar triplet; the alternate Format A triplet reversed below chance at cut14 and cut21 (44.06%–45.00%).*
+
+Format A's primary triplet branches immediately at token zero (“adjacent”, “carbons”, “opposite”), whereas Format A's alternate triplet shares three tokens (“ring carbons”) on contrast 3–4, and seven of eight Format B full-sentence sets share three to eleven opening tokens after the colon. Within Format B, the lone token-zero branching set (b4) reached 62.22% / 68.00% at cut21 (swap 38.94% / 38.44%), while a3 at cut18 reached 55.28% / 64.22% (swap 44.17% / 35.89%) despite eight shared tokens. Because Format A and Format B also vary prefix, calibration prompts and length, prefix-length attenuation remains an open hypothesis for a controlled single-variable ablation.
+
+### Exploratory depth scaling and audit boundaries
+
+**PRELIMINARY / EXPLORATORY (non-gating).** Extending Format A additive steering deeper (Bonferroni 98.33% CIs) drove cut21 topological steering on the primary triplet to 87.33% individual (85.61 to 89.00%) and 96.67% paired (95.22 to 98.00%), with 23.6% same-choice and swap reversal to 10.50% / 2.56% (static topology 88.89% / 97.33%; Morgan 71.33% / 79.22%; 15D descriptors 50.44%; shuffles 49.50% and 54.39%; familiar control 64.39% / 75.89%; alternate unfamiliar triplet 44.06% / 42.11%). Both cut18 (69.39% / 52.89% / 58.28%) and ml_14_20 (71.00% / 56.06% / 63.17%) steered all three Format A triplets above chance with swap reversals.
+
+Three boundaries apply. Calibration shuffles are independent ±1 sign flips across the 960 L8 pairs, not full reference permutations. Text-only oracles ran at batch size 3 while molecular arms ran at batch size 60 (where batch-1 versus batch-60 BF16 drift reached 0.066 nats on unpatched Format A baselines), so oracle rates serve only as qualitative ceilings. Finally, M2D-L11, M2D-L13 and M2D-L14 share the same locked 900-pair L9 panel, so S3-topo and S4-A pass pre-registered unfamiliar-wording gates on that panel without yet establishing fresh unseen-panel or cross-family generalization.
+
+---
+
+## 9. How far beyond language?
+
+A class prototype sufficed to change a generated drug class, and within shared name stems the molecular advantage over shuffled fits vanished after subtracting spelling. On fixed-formula positional isomers, canceling composition and preserving the blank prompt's origin let a topological graph vector pass pre-registered unfamiliar-wording steering gates on Format A's primary triplet without drug names or position labels — yet Format A's alternate unfamiliar triplet reversed below chance (44.06%–45.00%), all six full-sentence Format B gates failed, and static topology matched live insertion.
 
 ### Three explanations still fit
 
-**HYPOTHESIS.** A map fitted on paired drugs can exploit several kinds of agreement at once.
+**HYPOTHESIS.** A map fitted on paired examples can exploit several kinds of agreement at once.
 
 | Explanation | What would distinguish it? |
 | --- | --- |
 | Chemists name related drugs alike. | Spelling and shared word pieces should predict much of the match. |
-| Models learn how drugs are described. | The effect should extend to descriptions that omit identifying words. |
-| Both domains preserve common relations. | Some directions should transfer across independent naming systems. |
+| Models learn how structures are described. | Steering should persist on unfamiliar descriptions without identifying labels. |
+| Both domains preserve common relations. | Directions should transfer across full sentences, fresh panels and model families. |
 
-**PRELIMINARY / EXPLORATORY.** Spelling clearly predicts name states. Evidence beyond names is weaker. After adjustment for wording, the association between molecular and language neighborhoods had opposite signs on two panels of English descriptions. In another test, structural directions helped on both structural and functional descriptions. A clean separation of structure and function did not replicate.
+**PRELIMINARY / EXPLORATORY.** Spelling clearly predicts drug-name states. Evidence beyond names is now split rather than uniformly null: earlier English description panels gave mixed signs after wording adjustment, while a companion retrieval paper [14] and M2D-L14 show that canceling composition unlocks unfamiliar-wording alignment and short-horizon causal steering on one frozen model. Whether that signal survives shared opening boilerplate in full sentences remains open.
 
-Text2Mol [9] studies retrieval from text. MolCA [12] trains a projector connecting a graph encoder to a language model. We ask how far an analytic source and an orthogonal fit can go. Similarity depends on the transformations allowed [10]. Intervention results depend on site and score [11]. Changing the output by replacing a state cannot establish that the model normally computes the injected representation.
+Text2Mol [9] studies text retrieval; MolCA [12] trains a graph-to-LLM projector. We ask how far an analytic source and linear fit can go. Similarity depends on allowed transformations [10], and interventions depend on site, origin and phrasing [11]. Shifting continuation log probabilities shows causal leverage along a calibrated plane, not that the model natively uses the injected basis.
 
 ### A result that would change the interpretation
 
-**HYPOTHESIS.** Hold out whole naming families and structural scaffolds together. Have independent writers describe experimentally documented differences between matched molecules without using names, class terms or identifying fragments. Lock the descriptions and recipient sites before collecting scores. Test whether exchanging the injected structures exchanges the model's preferred descriptions in a second naming system and a second model family.
+**HYPOTHESIS.** Isolate the Format A versus Format B boundary with a single-variable ablation varying only shared prefix length before the spatial branch, testing whether multi-token or multi-layer injection restores full-sentence steering. Then hold out a brand-new unseen post-L9 isomer panel and replicate the pre-registered gates in a second model family and naming system.
 
-Compare against shuffled fits, spelling, class centers, fingerprints, fixed couplings and random token codes. A loss of transfer when names and shared wording go away would favor the naming account. If transfer persists, ask which relationships remain invariant under the change of vocabulary.
+Compare against sign-flip shuffles, label swaps, descriptors, fingerprints and end-to-end static geometry. If full-sentence steering collapses even after prefix control, or fails in a second family, the effect remains a narrow lexical-horizon channel. If it survives both, we can ask which geometric relations remain invariant across vocabularies and architectures.
 
-The molecule contributed no words. Someone still had to teach the map which reference molecules went with which names. The open question is how much of what crossed that boundary would survive if we named the world differently.
+The molecule contributed no words, though reference pairs still anchored a plane between chemistry and text. A topological vector can now causally steer unfamiliar spatial continuations when origin and composition are controlled; how far that channel reaches across phrasing, fresh panels and architectures remains open.
 
 ---
 
@@ -234,7 +276,7 @@ Of 3,503 eligible records, we took at most one per connected component (2,264 co
 | Fixed edges | 0.168 | Unplanned |
 | Direct fingerprint | 0.421 | Unplanned |
 
-*Table 3. PRELIMINARY / EXPLORATORY. Conservative upper bounds on adjusted p values. Each shuffle pairs every reference with a different target.*
+*Table 4. PRELIMINARY / EXPLORATORY. Conservative upper bounds on adjusted p values. Each shuffle pairs every reference with a different target.*
 
 ---
 
@@ -255,6 +297,24 @@ A size pilot reused those 21 triples on five Qwen2.5 models from 0.5B through 14
 **PRELIMINARY / EXPLORATORY.** We used frozen BF16 Qwen2.5-7B base weights. The host prompt places “Drug: unknown” and “Drug name:” on consecutive lines. Inputs right-align the subject in six positions using space padding. We flatten the six residual vectors for matching by centered cosine. Candidate names are teacher-forced, scoring the mean log probability of their tokens under the patched prefix. Tolerances for shared credit are 10⁻¹⁰ for cosine and 10⁻⁶ for log scores. A separate spelling predictor uses binary character unigrams, bigrams and trigrams including boundaries. Residual targets are the native vectors minus this prediction, normalized to unit length.
 
 We added the standalone language comparison as a descriptive diagnostic before opening the 7B results. The ZeroNN atlas uses a five-token window on 9,200,205,696 tokens. We pooled GPT-2 word pieces with frequency weight 0.0001 / (0.0001 + p) for token frequency p. A random token dictionary assigns the same code to every occurrence of each word piece. It loses corpus geometry while retaining overlap between names. No language model scores this comparison.
+
+---
+
+## Appendix D. Positional-isomer causal steering
+
+### D.1 Topological ring geometry and differential injection
+
+**PRELIMINARY / EXPLORATORY.** M2D-L11 calibrated a 32-dimensional map on 4,095 individual L8 references. For M2D-L13 (historical Morgan source) and M2D-L14 (extending to topology), the 256-dimensional topological source combines 2,048-bit AtomPair fingerprints, a 12-bin halogen shortest-path histogram and 10 graph-Laplacian effective-resistance moments over 4,095 L8 anchors settled by Coherence Capital (static queries share these frozen L8 anchors). At each Qwen2.5-7B cut, the three familiar calibration states define a centered rank-2 orthonormal plane B, mean μ and native radius r. Ridge regression (λ = 0.05) maps the 960 within-scaffold L8 partner differences onto plane differences; an unseen L9 query centers by the L8 mean and normalizes to a unit direction u. Additive steering updates the untouched neutral residual stream to h + α r B u (α = 1.0) and scores continuations against the unpatched neutral prompt. Replacement applies μ + r B u and compares scoring against the unpatched prompt (prior-cal) versus a single zero-molecule pass at μ (mu-cal).
+
+Each continuation is scored by per-token mean log-probability minus its calibration baseline (unpatched or μ-origin). For a pair with active sites (a, b), molecule A's two-candidate margin is d_A = s(A, a) − s(A, b) and molecule B's is d_B = s(B, b) − s(B, a). Individual accuracy averages credit(d_A) and credit(d_B), paired assignment scores credit(d_A + d_B) (canceling any common additive baseline across the two molecules), and same-choice rates score 1 when d_A d_B < 0, with exact ties receiving 0.5 credit throughout.
+
+### D.2 Panel disjointness, bootstrap inference and shuffles
+
+**PRELIMINARY / EXPLORATORY.** The isomer dataset partitions 5,955 unique Bemis–Murcko scaffolds and 7,815 unique connectivity keys with zero overlap across 4,095 L8 references, 960 L8 calibration pairs and 900 L9 test pairs (100 per halogen × contrast stratum). M2D-L11, M2D-L13 and M2D-L14 all evaluate on this locked L9 panel. M2D-L14 computes 9,999 stratified whole-pair bootstrap draws (seed 20261218) with two-sided 95% intervals at cut14 and Bonferroni-adjusted 98.33% intervals across the three secondary sites (cut18, cut21 and ml_14_20, the latter distributing 0.25 r B u per layer across layers 14, 16, 18 and 20). Calibration shuffles apply independent ±1 sign flips across the 960 L8 pairs rather than full reference permutations; contrast-conditioned swaps refit three L8 label-exchanged regressions routed by pair contrast.
+
+### D.3 Causal parity, batch-shape drift and continuation formats
+
+**PRELIMINARY / EXPLORATORY.** M2D-L14 ran frozen BF16 Qwen2.5-7B weights (revision d149729398, SDPA) and passed preflight checks before scoring: 39/39 exact prefix-plus-continuation tokenizer boundaries (0 mismatches) and exact 0.0 causal-hook, tail-layer and tile-spread parity across all four sites. Every 1,800-molecule arm and tiled unpatched and mu-origin baseline ran at batch size 60 (zero remainder). Single-row versus batch-60 BF16 drift reached 0.0658 nats on unpatched Format A (0.0319 on Format B); because 3-row text-only oracle passes ran at batch size 3, oracle individual rates carry an unmeasured batch-shape offset and serve only as qualitative ceilings (paired assignment cancels any common offset). Format A's primary unfamiliar triplet branches at token zero after “the two substituents sit on” (whereas its alternate triplet shares three tokens “ring carbons” on contrast 3–4); seven of eight Format B full-sentence sets share three to eleven opening tokens after “Relative ring geometry:”.
 
 ---
 
@@ -286,8 +346,10 @@ We added the standalone language comparison as a descriptive diagnostic before o
 
 [13] S. Kim et al. *PubChem 2023 update.* Nucleic Acids Research, 2023. [Article](https://pubmed.ncbi.nlm.nih.gov/36305812/)
 
+[14] M. Sharpe. *From Molecular Graphs to Words.* Companion working draft, Project 89. [Source](https://github.com/project-89/platonic-manifolds/tree/main/papers/drafts/molecular_geometry/structure_to_words)
+
 ### Data and code availability
 
-The draft draws on the local [Project 89 repository](https://github.com/project-89/platonic-manifolds). It includes the experiment code, score archives, protocols, formal statements and reviews indexed in the reproduction guide. The class replay starts with saved hit vectors. Pair identifiers and some secondary masks were absent from the archive. The fresh study preserves individual scores and cohort assignments. The draft bundle includes an offline replay and the source for every figure.
+The draft draws on the local [Project 89 repository](https://github.com/project-89/platonic-manifolds). It includes the experiment code, score archives, protocols, formal statements and reviews indexed in the reproduction guide. The class replay starts with saved hit vectors; pair identifiers and some secondary masks were absent from the archive. The fresh drug study and positional-isomer steering suite (M2D-L11, M2D-L13, M2D-L14) preserve tracked JSON receipts and locally archived score arrays. The draft bundle includes an offline replay verifying all pinned receipts and recomputing M2D-L14 gates directly from raw log probabilities when archived locally, plus the source for every figure.
 
 Molecular drawings were generated with RDKit from [ChEMBL](https://chembl.gitbook.io/chembl-interface-documentation/about) release 37. The ChEMBL subset and derived data are covered by [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). These experiments concern representations and offer no clinical guidance.

@@ -1,26 +1,33 @@
 # A Molecule Without Its Name
 
-[Read the 12-page draft](main.pdf) · [Edit the manuscript](MANUSCRIPT.md) · [Inspect the numbers](evidence.json) · [Review responses](audits/response.md)
+[Read the 15-page draft (v0.2.0)](main.pdf) · [Edit the manuscript](MANUSCRIPT.md) · [Inspect the numbers](evidence.json) · [Review responses](audits/response.md)
 
 ## Story Emerging from the Data
 
 **MEASURED (Audited)** · Molecular relationships can steer a frozen language model toward a drug class after calibration with other named drugs. A coarse class representation worked even better.
 
-**PRELIMINARY / EXPLORATORY** · A projection from the bond graph also picked out individual name states on a fresh panel. Much less reached the answer. Once we removed a spelling-based prediction from the targets, the molecular advantage disappeared. **HYPOTHESIS** · Would the same relationships survive a different vocabulary? That question connects this follow-up to [The Platonic Manifold](../../the_platonic_manifold/main.tex).
+**PRELIMINARY / EXPLORATORY** · A projection from the bond graph also picked out individual name states on a fresh drug panel, though little reached the answer and subtracting a spelling-based prediction erased the advantage. Removing drug names altogether by moving a single halogen around a fixed-formula benzene ring across 900 locked isomer pairs in frozen `Qwen2.5-7B` (`M2D-L11`, `M2D-L13`, `M2D-L14`) isolated a sharp causal boundary: blank-prompt replacement stalled at chance in `M2D-L11` (4,095-reference 32D fit; `99.89%` same-choice calibrated primary / `88.44%` pooled at `cut14`, `68.28%` calibrated / `100.0%` raw at `cut7`), failed primary `cut7` in `M2D-L13` (`0/3` gates, `47.00% / 46.89%`) and collapsed to `100.0%` same-choice at diagnostic `cut14` (`50.00%` ind despite `69.67%` paired). In `M2D-L14`, preserving the neutral residual origin (`Gate S3-topo`: `61.83%` individual / `71.00%` paired, swap `34.89%`) or subtracting a single zero-molecule calibration-origin pass (`Gate S4-A`: individual rose `50.00% -> 76.67%` while preserving `83.22%` paired assignment, swap `22.39%`) passed two of nine pre-registered gates at `cut14` on Format A's primary triplet (with exploratory `cut21` additive reaching `87.33% / 96.67%`, swap `10.50%`). Yet Format A's alternate unfamiliar triplet reversed below chance (`44.72%`, `45.00%`, `44.06%`), all six primary and co-primary/secondary full-sentence `Format B` pooled gates failed (`48.57%–51.76%`), static topological geometry matched live query insertion, and all three steering runs reuse the locked `L9` panel. **HYPOTHESIS** · Whether the steering channel survives prefix-controlled full sentences, fresh unseen panels, and a second model family connects this follow-up to [The Platonic Manifold](../../the_platonic_manifold/main.tex).
 
 ## Companion working paper
 
-[From Molecular Graphs to Words](structure_to_words/main.pdf) asks which
-descriptions a molecular graph can distinguish without a language model
-making the choice. The decisive comparison holds composition fixed and
-moves one atom. Exchanging the position words in the examples almost
-always reverses the assignment. On fresh molecules the familiar labels
-work again, while unfamiliar descriptions of the same positions fail
-to carry the distinction. Even given the correct position name directly,
-the text representation struggles to match it with a fresh definition.
-The [evidence and replay](structure_to_words/README.md)
-keep this **PRELIMINARY / EXPLORATORY** study separate from the intervention
-results above.
+[From Molecular Graphs to Words (v0.4.0)](structure_to_words/main.pdf) asks which
+descriptions a molecular graph can distinguish across pure-physics and
+frozen-layer manifolds without causal steering. Teaching ring positions lets a
+graph match unseen molecules to those labels and swapping the labels reverses
+nearly every choice, yet rephrasing those positions in unfamiliar words
+initially erased the advantage under the static word-bag SVD baseline and
+recipe-heavy calibration prose. Upgrading the text side to our true
+pure-physics ZeroNN language geometry (zero neural networks, zero gradient
+descent, zero LLM weights) or frozen `Qwen2.5-7B` inner layers restored
+centered text-only matching, and canceling whole-molecule composition onto the
+rank-2 familiar plane finally passed the pre-registered unfamiliar-wording
+transfer gates in both systems while leaving the static word-bag at chance; a
+topological and effective-resistance molecular manifold ordered the ring sites
+and lifted descriptive transfer further. High-rank subtraction, clause-local
+gauge binding, `Qwen2.5-1.5B`, and companion `M2D-L11`/`L13` steering failed.
+The [evidence and replay](structure_to_words/README.md) keep that
+**PRELIMINARY / EXPLORATORY** retrieval and geometry study separate from the
+causal-steering manuscript above.
 
 ## Subsequent experiments
 
@@ -97,7 +104,7 @@ evidence. [Compare the readouts](../../../results/molecular_2d_minimal_pairs/com
 
 ## Replay without a GPU
 
-Run in the leaf repository at the manuscript commit. The source experiments were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
+Run in the leaf repository at the manuscript commit. The historical `v0.1.0` source experiments (`E7c`, `I5`, scaling) were present at `d91a2ae36e9eca4e997e75bfc03ed13330cda2ef`; the `M2D-L11`, `M2D-L13`, and `M2D-L14` archives are present from `f6266f3378c3857a14c7ee1bae2da3270b48766d` onward. The CPU replay uses local receipts and needs no model, credentials, GPU or network once dependencies are installed.
 
 ```sh
 paper=papers/drafts/molecular_geometry
@@ -112,7 +119,8 @@ The default checks [evidence.json](evidence.json) byte for byte, including the p
 | 3 · MEASURED (Audited) | [E7c](../../../experiments/zero_nn_e7_frontier/README.md) and [conditional original review](../../../audits/OPUS_ADVERSARIAL_VERIFICATION_E7_2026-11-27.md). Validation selection, full-pair hit rates, McNemar tests and paired bootstrap replay from archived hits. Missing IDs prevent independent rescoring and reconstruction of the two subset tests in [the original report](../../../audits/FINDINGS_E7.md). |
 | 4–6 · PRELIMINARY / EXPLORATORY | [I5 protocol](../../../experiments/molecular_2d_replication_gpu/PROTOCOL.md), [reviews](../../../experiments/molecular_2d_replication_gpu/REVIEW.md) and [archive](../../../results/molecular_2d_replication_gpu/receipts.sha256). Replay from per-trial scores, including the first stem triple, switches, Holm family, paired intervals and the separate atlas comparison. No new inference. |
 | 7 · PRELIMINARY / EXPLORATORY | [Scaling grid](../../../experiments/molecular_2d_matrix/README.md). Recompute Table 2, the 512-dimensional comparison and the neighbor vote from rank rows. Compute the obstruction from stored cosines. The solver discussion uses the source report. |
-| 8 · PRELIMINARY / EXPLORATORY | [English descriptions](../../../experiments/molecular_2d_subspace/README.md) and [fresh functional comparison](../../../experiments/molecular_2d_replication/README.md). Context from earlier studies outside the draft replay. |
+| 8 & Appendix D · PRELIMINARY / EXPLORATORY | Positional-isomer causal steering progression in frozen `Qwen2.5-7B`: [M2D-L11](../../../experiments/molecular_2d_llm_positions/README.md) ([receipts](../../../results/molecular_2d_llm_positions/receipts.sha256)), [M2D-L13](../../../experiments/molecular_2d_composition_cancellation/README.md) ([receipts](../../../results/molecular_2d_composition_cancellation/receipts.sha256)) and [M2D-L14](../../../experiments/molecular_2d_zero_mean_steering/README.md) ([protocol](../../../experiments/molecular_2d_zero_mean_steering/PROTOCOL.md), [receipts](../../../results/molecular_2d_zero_mean_steering/receipts.sha256)). Verifies all tracked JSON receipts (plus locally archived `.npz` arrays when present) and recomputes all nine pre-registered M2D-L14 gates and cited Format A/B diagnostic arms directly from `raw/part_s_steer.npz` when archived locally. |
+| 9 · PRELIMINARY / EXPLORATORY | [English descriptions](../../../experiments/molecular_2d_subspace/README.md) and [fresh functional comparison](../../../experiments/molecular_2d_replication/README.md). Context from earlier studies outside the draft replay. |
 | Appendix C · PRELIMINARY / EXPLORATORY | Development history from [I1](../../../experiments/molecular_2d_intervention/README.md), [I2](../../../experiments/molecular_2d_sites/README.md), [I3](../../../experiments/molecular_2d_names/README.md), [I4](../../../experiments/molecular_2d_triples/README.md) and [the size pilot](../../../experiments/molecular_2d_gpu/README.md). The 14B fresh test is absent. No pilot serves as a replacement. |
 
 ### Per-model class results
@@ -141,7 +149,7 @@ Neither theorem establishes an empirical model result.
 
 ## Rebuild the figures and paper
 
-The Markdown is the source. Horizontal rules separate pages. The plot functions in [build.py](build.py) write the five inline PNGs and draw the same graphics directly into the PDF. Figure 3 starts with three [ChEMBL 37](https://chembl.gitbook.io/chembl-interface-documentation/about) records, including each structure's ID. The source subset and derived drawings retain [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+The Markdown is the source. Horizontal rules separate pages. The plot functions in [build.py](build.py) write the six inline PNGs and draw the same graphics directly into the PDF. Figure 3 starts with three [ChEMBL 37](https://chembl.gitbook.io/chembl-interface-documentation/about) records, including each structure's ID. The source subset and derived drawings retain [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ```sh
 paper=papers/drafts/molecular_geometry
