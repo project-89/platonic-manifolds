@@ -710,13 +710,13 @@ def verify_and_build_token_specs(tok, texts: dict) -> dict:
 
 
 def resolve_execution_commit(explicit_commit: str | None) -> tuple[str, bool]:
-    here = Path(__file__).resolve().parent
-    root = here.parents[1]
     if explicit_commit is not None:
         c = explicit_commit.strip().lower()
         if len(c) != 40 or any(ch not in "0123456789abcdef" for ch in c):
             raise ValueError(f"Invalid --execution-commit (expected 40-char git SHA): {explicit_commit!r}")
         return c, False
+    here = Path(__file__).resolve().parent
+    root = here.parents[1]
     commit = subprocess.check_output(["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
     dirty = bool(
         subprocess.check_output(
