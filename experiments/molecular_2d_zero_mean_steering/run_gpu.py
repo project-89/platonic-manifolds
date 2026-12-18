@@ -232,10 +232,80 @@ def forward_with_layer_interventions(
     return out_h
 
 
+def _expand_batch_obj(obj, bs: int):
+    import torch
+
+    if isinstance(obj, torch.Tensor):
+        if obj.ndim >= 1 and obj.shape[0] == 1 and bs > 1:
+            return obj.expand(bs, *obj.shape[1:])
+        return obj
+    if isinstance(obj, tuple):
+        return tuple(_expand_batch_obj(x, bs) for x in obj)
+    return obj
+
+
+def capture_pre_cut_state(model, input_ids, attn_mask, min_cut: int):
+    """Run layers 0..min_cut-1 once and capture exact inputs to layers[min_cut] via forward_pre_hook."""
+    captured = {}
+
+    def _pre_hook(_mod, args, kwargs):
+        h_in = args[0] if len(args) > 0 else kwargs["hidden_states"]
+        kw = {k: v for k, v in kwargs.items() if k != "hidden_states"}
+        captured["h"] = h_in.detach().clone()
+        captured["kwargs"] = kw
+        return None
+
+    # Stop immediately? We only run this once per continuation (bs=1, ~15ms), so full pass is tiny and exact.
+    hook = model.model.layers[min_cut].register_forward_pre_hook(_pre_hook, with_kwargs=True)
+    try:
+        _ = model.model(input_ids=input_ids, attention_mask=attn_mask, use_cache=False, return_dict=True)
+    finally:
+        hook.remove()
+    return captured["h"], captured["kwargs"]
+
+
+def forward_tail_from_layer(
+    model,
+    h_pre,
+    layer_kwargs: dict,
+    min_cut: int,
+    patch_pos: int,
+    interventions: dict[int, tuple[str, object]],
+):
+    """Exact tail forward starting at output of layers[min_cut - 1] through final RMSNorm."""
+    first_vec = next(iter(interventions.values()))[1]
+    bs = int(first_vec.shape[0])
+    h = h_pre.expand(bs, -1, -1).clone() if h_pre.shape[0] == 1 and bs > 1 else h_pre.clone()
+    kw = {k: _expand_batch_obj(v, bs) for k, v in layer_kwargs.items()}
+
+    def _apply_at(tensor, layer_1based: int):
+        if layer_1based not in interventions:
+            return tensor
+        op_mode, patch_vec = interventions[layer_1based]
+        if patch_vec.shape != (tensor.shape[0], tensor.shape[2]):
+            raise ValueError(f"Patch shape mismatch: {patch_vec.shape} vs {(tensor.shape[0], tensor.shape[2])}")
+        out = tensor.clone()
+        if op_mode == "replace":
+            out[:, patch_pos, :] = patch_vec.to(tensor.dtype)
+        elif op_mode == "add":
+            out[:, patch_pos, :] = (tensor[:, patch_pos, :].float() + patch_vec.float()).to(tensor.dtype)
+        else:
+            raise ValueError(f"Unknown intervention op: {op_mode}")
+        return out
+
+    # Apply min_cut intervention (output of layers[min_cut - 1])
+    h = _apply_at(h, min_cut)
+    for idx in range(min_cut, len(model.model.layers)):
+        out = model.model.layers[idx](h, **kw)
+        h = out[0] if isinstance(out, tuple) else out
+        h = _apply_at(h, idx + 1)
+    return model.model.norm(h)
+
+
 def check_parity_for_site(
     model, tok, neutral_prefix: str, layers: tuple[int, ...], device: str
 ) -> dict:
-    """Exact equal-length causal-prefix parity check for both replace and add ops."""
+    """Exact equal-length causal-prefix parity check for full hooks AND exact tail-layer execution."""
     import torch
 
     prefix_ids = tok.encode(neutral_prefix, add_special_tokens=False)
@@ -250,6 +320,7 @@ def check_parity_for_site(
     )
     mask = torch.ones_like(tokens)
     d_model = int(model.config.hidden_size)
+    min_cut = min(layers)
 
     # Capture native hidden states at `layers`
     captured = {}
@@ -270,15 +341,27 @@ def check_parity_for_site(
                 hk.remove()
 
         zeros = torch.zeros((2, d_model), dtype=torch.float32, device=device)
-        h_noop_add = forward_with_layer_interventions(
-            model, tokens, mask, patch_pos, {L: ("add", zeros) for L in layers}
+        delta_probe = torch.full((2, d_model), 0.125, dtype=torch.float32, device=device)
+        iv_noop_add = {L: ("add", zeros) for L in layers}
+        iv_noop_rep = {L: ("replace", captured[L]) for L in layers}
+        iv_zero = {L: ("replace", zeros) for L in layers}
+        iv_probe = {L: ("add", delta_probe) for L in layers}
+
+        h_noop_add = forward_with_layer_interventions(model, tokens, mask, patch_pos, iv_noop_add)
+        h_noop_rep = forward_with_layer_interventions(model, tokens, mask, patch_pos, iv_noop_rep)
+        h_zero = forward_with_layer_interventions(model, tokens, mask, patch_pos, iv_zero)
+        h_probe_full = forward_with_layer_interventions(model, tokens, mask, patch_pos, iv_probe)
+
+        # Verify exact tail-layer execution matches full hooked forward bit-for-bit (including bs=1 -> bs>1 expansion!)
+        h_pre, kw_pre = capture_pre_cut_state(model, tokens, mask, min_cut)
+        h_tail_noop = forward_tail_from_layer(model, h_pre, kw_pre, min_cut, patch_pos, iv_noop_add)
+        h_tail_probe = forward_tail_from_layer(model, h_pre, kw_pre, min_cut, patch_pos, iv_probe)
+        h_pre1, kw_pre1 = capture_pre_cut_state(model, tokens[0:1], mask[0:1], min_cut)
+        h_tail_exp = forward_tail_from_layer(model, h_pre1, kw_pre1, min_cut, patch_pos, iv_probe)
+        h_full_exp = forward_with_layer_interventions(
+            model, tokens[0:1].expand(2, -1), mask[0:1].expand(2, -1), patch_pos, iv_probe
         )
-        h_noop_rep = forward_with_layer_interventions(
-            model, tokens, mask, patch_pos, {L: ("replace", captured[L]) for L in layers}
-        )
-        h_zero = forward_with_layer_interventions(
-            model, tokens, mask, patch_pos, {L: ("replace", zeros) for L in layers}
-        )
+
         ref_logits = model(input_ids=tokens, attention_mask=mask, use_cache=False, return_dict=True).logits
 
         def _err(a, b) -> float:
@@ -287,13 +370,29 @@ def check_parity_for_site(
         out = {
             "noop_add": _err(h_nat, h_noop_add),
             "noop_replace": _err(h_nat, h_noop_rep),
+            "tail_vs_full_noop": _err(h_nat, h_tail_noop),
+            "tail_vs_full_probe": _err(h_probe_full, h_tail_probe),
+            "tail_expand_vs_full": _err(h_full_exp, h_tail_exp),
             "prefix": _err(h_nat[0, : len(prefix_ids)], h_nat[1, : len(prefix_ids)]),
             "before": _err(h_nat[:, :patch_pos], h_zero[:, :patch_pos]),
             "zero_change": _err(h_nat[:, patch_pos:], h_zero[:, patch_pos:]),
             "head": _err(model.lm_head(h_nat), ref_logits),
         }
     if (
-        max(out[k] for k in ("noop_add", "noop_replace", "prefix", "before", "head")) != 0.0
+        max(
+            out[k]
+            for k in (
+                "noop_add",
+                "noop_replace",
+                "tail_vs_full_noop",
+                "tail_vs_full_probe",
+                "tail_expand_vs_full",
+                "prefix",
+                "before",
+                "head",
+            )
+        )
+        != 0.0
         or out["zero_change"] <= 0.0
     ):
         raise RuntimeError(f"Parity check FAILED for layers={layers}: {out}")
@@ -307,9 +406,10 @@ def score_continuations(
     continuations: list[str],
     interventions_np: dict[int, tuple[str, np.ndarray]] | None,
     device: str,
-    batch_size: int = 256,
+    batch_size: int = 200,
+    pre_cache: dict[tuple[int, int], tuple] | None = None,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Score mean and sum log-probabilities of each continuation under optional interventions."""
+    """Score mean and sum log-probabilities using exact tail-layer execution and fused cross_entropy."""
     import torch
     import torch.nn.functional as F
 
@@ -320,12 +420,14 @@ def score_continuations(
     n_c = len(cont_seqs)
     if interventions_np is None:
         n_q = 1
+        min_cut = None
     else:
         first_arr = next(iter(interventions_np.values()))[1]
         n_q = int(first_arr.shape[0])
         for _, arr in interventions_np.values():
             if int(arr.shape[0]) != n_q:
                 raise ValueError("Inconsistent query counts across intervention layers")
+        min_cut = min(interventions_np.keys())
 
     mean_lp = np.empty((n_q, n_c), dtype=np.float32)
     sum_lp = np.empty((n_q, n_c), dtype=np.float32)
@@ -336,22 +438,35 @@ def score_continuations(
             c_len = len(c_ids)
             base_ids = torch.tensor(full, dtype=torch.long, device=device)
             target_ids = torch.tensor(c_ids, dtype=torch.long, device=device)
+
+            if min_cut is not None:
+                cache_key = (min_cut, ci)
+                if pre_cache is not None and cache_key in pre_cache:
+                    h_pre, kw_pre = pre_cache[cache_key]
+                else:
+                    inp1 = base_ids.unsqueeze(0)
+                    attn1 = torch.ones_like(inp1)
+                    h_pre, kw_pre = capture_pre_cut_state(model, inp1, attn1, min_cut)
+                    if pre_cache is not None:
+                        pre_cache[cache_key] = (h_pre, kw_pre)
+
             for s0 in range(0, n_q, batch_size):
                 s1 = min(s0 + batch_size, n_q)
                 bs = s1 - s0
-                inp = base_ids.unsqueeze(0).expand(bs, -1)
-                attn = torch.ones_like(inp)
                 if interventions_np is None:
-                    iv = None
+                    inp = base_ids.unsqueeze(0).expand(bs, -1)
+                    attn = torch.ones_like(inp)
+                    h_last = forward_with_layer_interventions(model, inp, attn, patch_pos, None)
                 else:
                     iv = {
                         L: (op, torch.tensor(arr[s0:s1], dtype=torch.float32, device=device))
                         for L, (op, arr) in interventions_np.items()
                     }
-                h_last = forward_with_layer_interventions(model, inp, attn, patch_pos, iv)
+                    h_last = forward_tail_from_layer(model, h_pre, kw_pre, min_cut, patch_pos, iv)
                 logits = model.lm_head(h_last[:, p_len - 1 : p_len + c_len - 1, :]).float()
-                logp = F.log_softmax(logits, dim=-1)
-                tok_lp = logp.gather(-1, target_ids.view(1, c_len, 1).expand(bs, c_len, 1)).squeeze(-1)
+                targets_flat = target_ids.unsqueeze(0).expand(bs, c_len).reshape(-1)
+                nll = F.cross_entropy(logits.reshape(-1, logits.shape[-1]), targets_flat, reduction="none")
+                tok_lp = -nll.reshape(bs, c_len)
                 s_lp = tok_lp.sum(dim=-1)
                 sum_lp[s0:s1, ci] = s_lp.cpu().numpy()
                 mean_lp[s0:s1, ci] = (s_lp / float(c_len)).cpu().numpy()
@@ -459,17 +574,22 @@ def score_tiled_reference(
     interventions_single: dict[int, tuple[str, np.ndarray]],
     device: str,
     batch_size: int,
+    pre_cache: dict | None = None,
 ) -> tuple[np.ndarray, np.ndarray, dict]:
     """Score a single-vector reference tiled to exact `batch_size` and verify against bs=1."""
     tiled_iv = {
         L: (op, np.repeat(vec, batch_size, axis=0))
         for L, (op, vec) in interventions_single.items()
     }
-    m_tile, s_tile = score_continuations(model, tok, neutral_prefix, continuations, tiled_iv, device, batch_size)
+    m_tile, s_tile = score_continuations(
+        model, tok, neutral_prefix, continuations, tiled_iv, device, batch_size, pre_cache=pre_cache
+    )
     row_spread = float(np.abs(m_tile - m_tile[0:1]).max())
     if row_spread != 0.0:
         raise RuntimeError(f"Non-zero tile row spread ({row_spread}) across identical reference rows")
-    m_bs1, _ = score_continuations(model, tok, neutral_prefix, continuations, interventions_single, device, batch_size=1)
+    m_bs1, _ = score_continuations(
+        model, tok, neutral_prefix, continuations, interventions_single, device, batch_size=1, pre_cache=pre_cache
+    )
     bs1_vs_tile = float(np.abs(m_tile[0] - m_bs1[0]).max())
     return m_tile[0], s_tile[0], {"tile_row_spread": row_spread, "bs1_vs_tile_max_abs": bs1_vs_tile}
 
@@ -535,9 +655,10 @@ def run_format(
         }
 
     # 2. Batch-shape-matched unpatched baseline (tiled zero-add at exact `batch_size`, verified against unpatched bs=1!)
+    pre_cache: dict[tuple[int, int], tuple] = {}
     zero_row = np.zeros((1, d_model), dtype=np.float32)
     unp_mean, unp_sum, unp_tile_diag = score_tiled_reference(
-        model, tok, neutral, all_conts, {SINGLE_CUTS[0]: ("add", zero_row)}, device, batch_size
+        model, tok, neutral, all_conts, {SINGLE_CUTS[0]: ("add", zero_row)}, device, batch_size, pre_cache=pre_cache
     )
     unp_raw_m, _ = score_continuations(model, tok, neutral, all_conts, None, device, batch_size=1)
     unp_tile_diag["zero_add_vs_unpatched_bs1_max_abs"] = float(np.abs(unp_mean - unp_raw_m[0]).max())
@@ -568,18 +689,18 @@ def run_format(
 
         # Reference passes: shape-matched mu_origin + oracles
         mu_m, mu_s, mu_tile_diag = score_tiled_reference(
-            model, tok, neutral, all_conts, {cut: ("replace", mu_row)}, device, batch_size
+            model, tok, neutral, all_conts, {cut: ("replace", mu_row)}, device, batch_size, pre_cache=pre_cache
         )
         parity[f"{site_key}_mu_origin_batch_shape"] = mu_tile_diag
         or_rep_ex_m, or_rep_ex_s = score_continuations(
-            model, tok, neutral, all_conts, {cut: ("replace", h_fam3_exact)}, device, batch_size
+            model, tok, neutral, all_conts, {cut: ("replace", h_fam3_exact)}, device, batch_size, pre_cache=pre_cache
         )
         or_unit_delta = (rad * (unit(y_f3) @ basis_f3.T)).astype(np.float32)
         or_rep_u_m, or_rep_u_s = score_continuations(
-            model, tok, neutral, all_conts, {cut: ("replace", mu_row + or_unit_delta)}, device, batch_size
+            model, tok, neutral, all_conts, {cut: ("replace", mu_row + or_unit_delta)}, device, batch_size, pre_cache=pre_cache
         )
         or_add_ex_m, or_add_ex_s = score_continuations(
-            model, tok, neutral, all_conts, {cut: ("add", (h_fam3_exact - mu_row))}, device, batch_size
+            model, tok, neutral, all_conts, {cut: ("add", (h_fam3_exact - mu_row))}, device, batch_size, pre_cache=pre_cache
         )
         arrays[f"{fmt_name}__{site_key}__mu_origin_mean_lp"] = mu_m
         arrays[f"{fmt_name}__{site_key}__mu_origin_sum_lp"] = mu_s
@@ -593,7 +714,7 @@ def run_format(
         or_dose_m, or_dose_s = [], []
         for alpha in ORACLE_ALPHAS:
             dm, ds = score_continuations(
-                model, tok, neutral, all_conts, {cut: ("add", alpha * or_unit_delta)}, device, batch_size
+                model, tok, neutral, all_conts, {cut: ("add", alpha * or_unit_delta)}, device, batch_size, pre_cache=pre_cache
             )
             or_dose_m.append(dm)
             or_dose_s.append(ds)
@@ -644,7 +765,7 @@ def run_format(
         for arm_name, op, vec in arm_specs:
             t0 = time.monotonic()
             m_lp, s_lp = score_continuations(
-                model, tok, neutral, all_conts, {cut: (op, vec)}, device, batch_size
+                model, tok, neutral, all_conts, {cut: (op, vec)}, device, batch_size, pre_cache=pre_cache
             )
             res_m.append(m_lp)
             res_s.append(s_lp)
@@ -667,10 +788,10 @@ def run_format(
     or_ml_rep = {L: h_cal[L].astype(np.float32) for L in ML_LAYERS}
 
     or_ex_m, or_ex_s = score_continuations(
-        model, tok, neutral, all_conts, {L: ("add", or_ml_exact[L]) for L in ML_LAYERS}, device, batch_size
+        model, tok, neutral, all_conts, {L: ("add", or_ml_exact[L]) for L in ML_LAYERS}, device, batch_size, pre_cache=pre_cache
     )
     or_rp_m, or_rp_s = score_continuations(
-        model, tok, neutral, all_conts, {L: ("replace", or_ml_rep[L]) for L in ML_LAYERS}, device, batch_size
+        model, tok, neutral, all_conts, {L: ("replace", or_ml_rep[L]) for L in ML_LAYERS}, device, batch_size, pre_cache=pre_cache
     )
     arrays[f"{fmt_name}__{site_key}__oracle_add_exact_mean_lp"] = or_ex_m
     arrays[f"{fmt_name}__{site_key}__oracle_add_exact_sum_lp"] = or_ex_s
@@ -680,7 +801,7 @@ def run_format(
     or_dose_m, or_dose_s = [], []
     for alpha in ORACLE_ALPHAS:
         dm, ds = score_continuations(
-            model, tok, neutral, all_conts, {L: ("add", alpha * or_ml_unit[L]) for L in ML_LAYERS}, device, batch_size
+            model, tok, neutral, all_conts, {L: ("add", alpha * or_ml_unit[L]) for L in ML_LAYERS}, device, batch_size, pre_cache=pre_cache
         )
         or_dose_m.append(dm)
         or_dose_s.append(ds)
@@ -720,7 +841,9 @@ def run_format(
             )
             for L in ML_LAYERS
         }
-        m_lp, s_lp = score_continuations(model, tok, neutral, all_conts, iv_np, device, batch_size)
+        m_lp, s_lp = score_continuations(
+            model, tok, neutral, all_conts, iv_np, device, batch_size, pre_cache=pre_cache
+        )
         ml_names.append(arm_name)
         ml_m.append(m_lp)
         ml_s.append(s_lp)
