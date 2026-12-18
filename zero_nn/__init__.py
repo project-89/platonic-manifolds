@@ -296,6 +296,20 @@ _LAZY_EXPORTS: dict[str, str] = {
     "unit_rows": "generative_gauge_lm",
     "whiten_to_sphere": "generative_gauge_lm",
     "zero_tax_excess_born": "generative_gauge_lm",
+    # .pure_geometric_substrate (Phase 9 pure continuous geometric ZeroNN, ZERO pair-count tables!)
+    "PureGeometricConfig": "pure_geometric_substrate",
+    "PureGeometricReadout": "pure_geometric_substrate",
+    "PureGeometricZeroNNSubstrate": "pure_geometric_substrate",
+    "RUST_U7_FP_KERNEL_SPEC": "pure_geometric_substrate",
+    "audit_pure_geometric_substrate_purity": "pure_geometric_substrate",
+    "fp_clone_betti_onsager_probe": "pure_geometric_substrate",
+    "fp_clr_zerosum_step": "pure_geometric_substrate",
+    "fp_dot_norm": "pure_geometric_substrate",
+    "fp_gibbs_field_readout": "pure_geometric_substrate",
+    "fp_polar_orth_project": "pure_geometric_substrate",
+    "fp_sherman_morrison_burg": "pure_geometric_substrate",
+    "fp_sphere_exp_retract": "pure_geometric_substrate",
+    "fp_spmv_sym_skew": "pure_geometric_substrate",
 }
 
 __all__ = [
@@ -551,6 +565,19 @@ __all__ = [
     "unit_rows",
     "whiten_to_sphere",
     "zero_tax_excess_born",
+    "PureGeometricConfig",
+    "PureGeometricReadout",
+    "PureGeometricZeroNNSubstrate",
+    "RUST_U7_FP_KERNEL_SPEC",
+    "audit_pure_geometric_substrate_purity",
+    "fp_clone_betti_onsager_probe",
+    "fp_clr_zerosum_step",
+    "fp_dot_norm",
+    "fp_gibbs_field_readout",
+    "fp_polar_orth_project",
+    "fp_sherman_morrison_burg",
+    "fp_sphere_exp_retract",
+    "fp_spmv_sym_skew",
 ]
 
 
