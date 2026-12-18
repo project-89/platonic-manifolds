@@ -10,6 +10,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 STUDIES = ("domain", "literature", "crosswidth", "minimal_pairs", "wording", "text_only")
 L4, L5, L6, L7, L9, L10 = [ROOT / f"results/molecular_2d_{s}" for s in STUDIES]
+L11 = ROOT / "results/molecular_2d_llm_positions"
+L12 = ROOT / "results/molecular_2d_zeronn_true"
+L13 = ROOT / "results/molecular_2d_composition_cancellation"
 TOL = 1e-10
 METHODS = ("chemistry", "general", "scrambled", "counts")
 
@@ -442,11 +445,433 @@ def text_only():
     }
 
 
+def check_receipts(folder, optional_npz=False):
+    for line in (folder / "receipts.sha256").read_text().splitlines():
+        sha, path = line.split("  ", 1)
+        target = folder / path
+        if optional_npz and path.endswith(".npz") and not target.exists():
+            continue
+        checked(target, sha)
+
+
+def triple(entry):
+    return [float(entry["mean"]), float(entry["ci95"][0]), float(entry["ci95"][1])]
+
+
+def llm_positions():
+    """Frozen LLM depth audit, molecular alignment, and steering verdict summary (M2D-L11)."""
+    check_receipts(L11, optional_npz=True)
+    raw = json.loads((L11 / "summary.json").read_bytes())
+    out = {}
+    for model in ("qwen_7", "qwen_1.5"):
+        m = raw[model]
+        part_a = {}
+        for readout in ("last_L7", "last_L14", "last_L21", "mean_L14", "mean_L21"):
+            pa = m["part_a"][readout]
+            part_a[readout] = {
+                "raw": float(pa["primary_raw"]["individual_acc"]),
+                "raw_rank": int(pa["primary_raw"]["identity_rank_inclusive"]),
+                "centered": float(pa["primary_centered"]["individual_acc"]),
+                "centered_rank": int(pa["primary_centered"]["identity_rank_inclusive"]),
+                "centered_by_label": {k: float(v) for k, v in pa["primary_centered"]["by_label"].items()},
+                "l9_centered": float(pa["l9_centered"]["individual_acc"]),
+                "example_centered": float(pa["example_centered"]["individual_acc"]),
+            }
+        part_b = {}
+        for readout in ("last_L7", "last_L14", "last_L21"):
+            pb = m["part_b"][readout]
+            arms = {}
+            for arm in ("live", "fixed", "desc", "shuffle", "swap", "orig_order"):
+                a = pb["arms"][arm]
+                arms[arm] = {
+                    "familiar_ind": float(a["familiar"]["individual"]["mean"]),
+                    "familiar_ass": float(a["familiar"]["assigned"]["mean"]),
+                    "l9_ind": triple(a["l9_unfamiliar"]["individual"]),
+                    "l9_ass": float(a["l9_unfamiliar"]["assigned"]["mean"]),
+                    "l10_ind": float(a["l10_unfamiliar"]["individual"]["mean"]),
+                }
+            entry = {
+                "arms": arms,
+                "text_cos_full_l9": float(pb["text_cos_full_l9_mean"]),
+                "text_cos_proj_l9": float(pb["text_cos_proj_l9_mean"]),
+            }
+            if "perm_fam" in pb:
+                entry["perm_p"] = {
+                    "familiar": float(pb["perm_fam"]["p_one_sided"]),
+                    "l9_unfamiliar": float(pb["perm_l9"]["p_one_sided"]),
+                    "l10_unfamiliar": float(pb["perm_l10"]["p_one_sided"]),
+                }
+            part_b[readout] = entry
+        part_c_note = {}
+        for cut in ("cut14", "cut7"):
+            pc = m["part_c"][cut]["arms"]
+            part_c_note[cut] = {
+                arm: {
+                    "ind": float(pc[arm]["unfamiliar_pooled"]["prior_calibrated"]["individual"]["mean"]),
+                    "ass": float(pc[arm]["unfamiliar_pooled"]["prior_calibrated"]["assigned"]["mean"]),
+                }
+                for arm in ("oracle_familiar", "live", "swap")
+            }
+        out[model] = {
+            "commit": m["commit"],
+            "gates": {k: bool(v) for k, v in m["gates"].items()},
+            "part_a": part_a,
+            "part_b": part_b,
+            "part_c_note": part_c_note,
+        }
+    return out
+
+
+def zeronn_true():
+    """Pure-physics ZeroNN language manifold audit (M2D-L12)."""
+    check_receipts(L12, optional_npz=True)
+    raw = json.loads((L12 / "summary.json").read_bytes())
+    pooled_arms = (
+        "old_svd_bow",
+        "cc_dirjw_sif",
+        "cc_dirjw_frozen_bath",
+        "cc_dirjw_ordered_causal",
+        "cc_dirjw_ordered_uv",
+        "cc_fiber_bundle",
+        "cc_fiber_bundle_identity",
+        "cc_fiber_bundle_permuted",
+        "cc_procrustes_gauge_relax",
+    )
+    b1 = {}
+    for arm in pooled_arms:
+        r = raw["b1_chem_pooled"][arm]
+        b1[arm] = {
+            "cos_cat_dog": float(r["cos_cat_dog"]),
+            "cos_fig1": float(r["cos_fig1"]),
+            "fwd_ind": triple(r["fwd_ind"]),
+            "fwd_ass": float(r["fwd_ass"]["mean"]),
+            "rev_ind": triple(r["rev_ind"]),
+            "rev_ass": float(r["rev_ass"]["mean"]),
+        }
+    for tag, alias in (
+        ("baseline__weighted_counts", "weighted_counts"),
+        ("1b_cc_ordered_uv_phase", "1b_cc_ordered_uv_phase"),
+        ("1b_cc_ordered_causal", "1b_cc_ordered_causal"),
+    ):
+        r = raw["b1_per_tag"][tag]
+        b1[alias] = {
+            "cos_cat_dog": float(r["sanity"]["cos_cat_dog"]),
+            "cos_fig1": float(r["sanity"]["cos_fig1_fluorine_chlorine"]),
+            "fwd_ind": triple(r["fwd_live"]["individual"]),
+            "fwd_ass": float(r["fwd_live"]["assigned"]["mean"]),
+            "rev_ind": triple(r["rev_live"]["individual"]),
+            "rev_ass": float(r["rev_live"]["assigned"]["mean"]),
+        }
+
+    b2 = {}
+    for arm in pooled_arms:
+        r = raw["b2_chem_pooled"][arm]
+        entry = {
+            "fam_ind": float(r["fam_ind"]["mean"]),
+            "fam_ass": float(r["fam_ass"]["mean"]),
+            "l9_ind": triple(r["l9_unfam_ind"]),
+            "l9_swap_ind": float(r["l9_swap_ind"]["mean"]),
+            "l9_desc_ind": float(r["l9_desc_ind"]["mean"]),
+            "l9_by_group": {k: float(v) for k, v in r["l9_unfam_by_group"].items()},
+        }
+        if "perm_l9_pooled" in r:
+            entry["p_perm_pooled"] = float(r["perm_l9_pooled"]["p_one_sided"])
+        b2[arm] = entry
+    for tag, alias in (
+        ("baseline__weighted_counts", "weighted_counts"),
+        ("1b_cc_ordered_uv_phase", "1b_cc_ordered_uv_phase"),
+    ):
+        a = raw["b2_per_tag"][tag]["arms"]
+        b2[alias] = {
+            "fam_ind": float(a["live"]["familiar"]["individual"]["mean"]),
+            "fam_ass": float(a["live"]["familiar"]["assigned"]["mean"]),
+            "l9_ind": triple(a["live"]["l9_unfamiliar"]["individual"]),
+            "l9_swap_ind": float(a["swap"]["l9_unfamiliar"]["individual"]["mean"]),
+            "l9_desc_ind": float(a["desc"]["l9_unfamiliar"]["individual"]["mean"]),
+        }
+
+    b3 = {}
+    for arm in (
+        "old_svd_bow",
+        "cc_dirjw_sif",
+        "cc_dirjw_ordered_uv",
+        "cc_fiber_bundle",
+        "cc_procrustes_gauge_relax",
+    ):
+        r = raw["b3_chem_pooled"][arm]
+        b3[arm] = {
+            "raw": float(r["primary_raw"]["individual_acc"]),
+            "raw_rank": int(r["primary_raw"]["identity_rank_inclusive"]),
+            "raw_by_label": {k: float(v) for k, v in r["primary_raw"]["by_label"].items()},
+            "centered": float(r["primary_centered"]["individual_acc"]),
+            "centered_rank": int(r["primary_centered"]["identity_rank_inclusive"]),
+            "centered_by_label": {k: float(v) for k, v in r["primary_centered"]["by_label"].items()},
+            "supervised": float(r["supervised"]["individual_acc"]),
+        }
+    for tag, alias in (
+        ("baseline__weighted_counts", "weighted_counts"),
+        ("1b_cc_sif_consensus", "1b_cc_sif_consensus"),
+        ("100a_general__cc_fiber_bundle", "100a_general__cc_fiber_bundle"),
+    ):
+        r = raw["b3_per_tag"][tag]
+        b3[alias] = {
+            "raw": float(r["primary_raw"]["individual_acc"]),
+            "raw_rank": int(r["primary_raw"]["identity_rank_inclusive"]),
+            "raw_by_label": {k: float(v) for k, v in r["primary_raw"]["by_label"].items()},
+            "centered": float(r["primary_centered"]["individual_acc"]),
+            "centered_rank": int(r["primary_centered"]["identity_rank_inclusive"]),
+            "centered_by_label": {k: float(v) for k, v in r["primary_centered"]["by_label"].items()},
+            "supervised": float(r["supervised"]["individual_acc"]),
+        }
+
+    b4 = {
+        k: {
+            "d_ortho_meta": float(raw["mol_ring_metric"][k]["d_ortho_meta"]),
+            "d_meta_para": float(raw["mol_ring_metric"][k]["d_meta_para"]),
+            "d_ortho_para": float(raw["mol_ring_metric"][k]["d_ortho_para"]),
+            "meta_strictly_between": bool(raw["mol_ring_metric"][k]["meta_strictly_between"]),
+        }
+        for k in ("l9_live_512d", "l9_fixed_512d", "l9_desc_std")
+    }
+
+    b5 = {}
+    for draw in ("100a_chemistry", "100b_chemistry"):
+        r = raw["b5_context"][draw]
+        b5[draw] = {
+            "ring_hits": {k: int(v["ring_hits"]) for k, v in r["counts"].items()},
+            "clr_rel_motion_ring": float(r["clr_rel_motion_ring"]),
+            "ring_frozen_acc": float(r["ring_frozen_insertion"]["individual_acc"]),
+            "rand_frozen_mean_acc": float(r["rand_frozen_mean_acc"]),
+            "rand_frozen_std_acc": float(r["rand_frozen_std_acc"]),
+            "ring_clr_acc": float(r["ring_living_clr"]["individual_acc"]),
+            "rand_clr_mean_acc": float(r["rand_clr_mean_acc"]),
+            "rand_clr_std_acc": float(r["rand_clr_std_acc"]),
+            "ring_metric_frozen_between": bool(r["ring_metric_frozen"]["meta_strictly_between"]),
+            "ring_metric_clr_between": bool(r["ring_metric_clr"]["meta_strictly_between"]),
+        }
+
+    return {
+        "commit": raw["commit"],
+        "gates": {k: bool(v) for k, v in raw["gates"].items()},
+        "b1_raw_order": b1,
+        "b2_wording": b2,
+        "b2_diffs": {k: triple(v) for k, v in raw["b2_chem_diffs"].items()},
+        "b3_text_only": b3,
+        "b4_ring_metric": b4,
+        "b5_context_clr": b5,
+    }
+
+
+def composition_cancellation():
+    """Composition cancellation, topological ring geometry, and clause-local gauge (M2D-L13)."""
+    check_receipts(L13, optional_npz=True)
+    raw = json.loads((L13 / "summary.json").read_bytes())
+    topo_meta = json.loads((L13 / "topo_meta.json").read_bytes())
+    bundle_lock = json.loads((L13 / "bundle_lock.json").read_bytes())
+
+    def summarize_align_arm(v, include_l10=False, include_fam=False):
+        l9 = v["l9_unfamiliar"]
+        out = {
+            "l9_ind": triple(l9["individual"]),
+            "l9_ass": triple(l9["assigned"]),
+            "l9_by_group_ind": {g: float(l9["by_group"][g]["individual"]) for g in ("2-3", "2-4", "3-4")},
+        }
+        if include_l10 and "l10_unfamiliar" in v:
+            out["l10_ind"] = float(v["l10_unfamiliar"]["individual"]["mean"])
+            out["l10_ass"] = float(v["l10_unfamiliar"]["assigned"]["mean"])
+        if include_fam and "familiar" in v:
+            out["fam_ind"] = float(v["familiar"]["individual"]["mean"])
+            out["fam_ass"] = float(v["familiar"]["assigned"]["mean"])
+        return out
+
+    b4_raw = raw["zeronn"]["b4_v2_ring_metric"]
+    b4 = {
+        "pass": bool(b4_raw["pass"]),
+        "checks": {k: bool(v) for k, v in b4_raw["checks"].items()},
+        "metrics": {
+            k: {
+                mk: (bool(mv) if isinstance(mv, bool) else float(mv))
+                for mk, mv in b4_raw["metrics"][k].items()
+            }
+            for k in ("topo_256d_live", "topo_256d_fixed", "morgan_512d_live", "desc_15d_std")
+        },
+        "direct_structural": {
+            k: {
+                "individual_acc": float(b4_raw["metrics"][k]["individual_acc"]),
+                "paired_acc": float(b4_raw["metrics"][k]["paired_acc"]),
+            }
+            for k in (
+                "direct_structural_topo_256d_live",
+                "direct_structural_topo_256d_fixed",
+                "direct_structural_morgan_512d_live",
+            )
+        },
+    }
+
+    b1_raw = raw["zeronn"]["b1_v2_clause_gauge"]
+    b1 = {
+        "gates": {
+            "unsupervised_pass": bool(b1_raw["gates"]["gate_b1_v2_unsupervised_clause_local"]["pass"]),
+            "explicit_signed_neg_pass": bool(b1_raw["gates"]["gate_b1_v2_explicit_signed_neg"]["pass"]),
+            "signed_neg_vs_matched_permuted_fwd_ind": triple(
+                b1_raw["gates"]["gate_b1_v2_explicit_signed_neg"]["diff_vs_matched_permuted"]["fwd_ind"]
+            ),
+            "signed_neg_vs_signed_bow_fwd_ind": triple(
+                b1_raw["gates"]["gate_b1_v2_explicit_signed_neg"]["diff_vs_signed_bow"]["fwd_ind"]
+            ),
+        },
+        "pooled_chem": {
+            k: {
+                "cos_cat_dog": float(v["cos_cat_dog_mean"]),
+                "diff_cos": float(v["cos_fwd_vs_rev_diff_mean"]),
+                "fwd_ind": float(v["forward"]["individual"]["mean"]),
+                "fwd_ass": float(v["forward"]["assigned"]["mean"]),
+                "rev_ind": float(v["reversed"]["individual"]["mean"]),
+                "rev_ass": float(v["reversed"]["assigned"]["mean"]),
+            }
+            for k, v in b1_raw["pooled_chem"].items()
+        },
+    }
+
+    b2_raw = raw["zeronn"]["b2_v2_composition"]
+    b2_arm_keys = (
+        "baseline_full_prose_32d__native",
+        "matched_full_prose_whitened__native",
+        "recipe_subtracted_prose__native",
+        "stripped_pos_only_3__native",
+        "pair_diff_l8_960__native",
+        "pair_diff_l8_960__fixed_query__native",
+        "pair_diff_l8_960__static_full__native",
+        "pair_diff_l8_960__desc__native",
+        "pair_diff_l8_960__swap__native",
+        "pair_diff_l8_960__topo_live__native",
+        "pair_diff_l8_960__topo_static_full__native",
+    )
+    b2_pooled = {}
+    for lang in ("old_svd_bow", "cc_fiber_bundle", "cc_procrustes_gauge_relax"):
+        arms_src = b2_raw["pooled_chem"][lang]["arms"]
+        b2_pooled[lang] = {
+            k: summarize_align_arm(arms_src[k], include_l10=True)
+            for k in b2_arm_keys
+            if k in arms_src
+        }
+    gr_pd = b2_pooled["cc_procrustes_gauge_relax"]["pair_diff_l8_960__native"]
+    svd_pd = b2_pooled["old_svd_bow"]["pair_diff_l8_960__native"]
+    b2 = {
+        "gates": {
+            k: {
+                "pass": bool(v["pass"]),
+                "p_perm_ind": float(v["p_perm"]["individual"]),
+                "p_perm_ass": float(v["p_perm"]["assigned"]),
+            }
+            for k, v in b2_raw["gates"].items()
+        },
+        "same_arm_diff_gauge_relax_vs_old_svd": {
+            "individual": float(gr_pd["l9_ind"][0] - svd_pd["l9_ind"][0]),
+            "assigned": float(gr_pd["l9_ass"][0] - svd_pd["l9_ass"][0]),
+        },
+        "pooled_chem": b2_pooled,
+        "atlas_1b": {
+            k: summarize_align_arm(b2_raw["atlas_1b"]["arms"][k])
+            for k in (
+                "pair_diff_l8_960__native",
+                "pair_diff_l8_960__swap__native",
+                "pair_diff_l8_960__topo_live__native",
+            )
+        },
+    }
+
+    q7_l21 = raw["llm_models"]["qwen_7"]["alignment"]["L21"]
+    q7_keys = (
+        "baseline_full_prose_32d__native",
+        "matched_full_prose_whitened__native",
+        "recipe_subtracted_prose__native",
+        "recipe_subtracted_prose__topo_live__native",
+        "stripped_pos_prose_9__native",
+        "stripped_pos_only_3__native",
+        "stripped_pos_only_3__swap__native",
+        "stripped_pos_only_3__topo_live__native",
+        "pair_diff_l8_960__native",
+        "pair_diff_l8_960__fixed_query__native",
+        "pair_diff_l8_960__static_full__native",
+        "pair_diff_l8_960__pure_proc__native",
+        "pair_diff_l8_960__desc__native",
+        "pair_diff_l8_960__swap__native",
+        "pair_diff_l8_960__topo_live__native",
+        "pair_diff_l8_960__topo_static_full__native",
+        "oracle_familiar__native",
+    )
+    q15_l21 = raw["llm_models"]["qwen_1.5"]["alignment"]["L21"]
+    llm_align = {
+        "qwen_7_L21": {
+            "gates": {
+                k: {
+                    "pass": bool(v["pass"]),
+                    "p_perm_ind": float(v["p_perm"]["individual"]),
+                    "p_perm_ass": float(v["p_perm"]["assigned"]),
+                }
+                for k, v in q7_l21["gates"].items()
+            },
+            "arms": {k: summarize_align_arm(q7_l21["arms"][k], include_fam=True) for k in q7_keys},
+        },
+        "qwen_1.5_L21": {
+            "gates": {k: {"pass": bool(v["pass"])} for k, v in q15_l21["gates"].items()},
+            "arms": {
+                k: summarize_align_arm(q15_l21["arms"][k])
+                for k in (
+                    "baseline_full_prose_32d__native",
+                    "pair_diff_l8_960__native",
+                    "pair_diff_l8_960__topo_live__native",
+                    "oracle_familiar__native",
+                )
+            },
+        },
+    }
+
+    q7_c7 = raw["llm_models"]["qwen_7"]["steering"]["cut7"]
+    q7_c14 = raw["llm_models"]["qwen_7"]["steering"]["cut14"]
+    steering_note = {
+        "qwen_7_cut7_gates": {k: bool(v["pass"]) for k, v in q7_c7["gates"].items()},
+        "qwen_1.5_cut7_gates": {
+            k: bool(v["pass"]) for k, v in raw["llm_models"]["qwen_1.5"]["steering"]["cut7"]["gates"].items()
+        },
+        "qwen_7_cut7_pair_diff": {
+            "ind": float(q7_c7["arms"]["pair_diff_l8_960"]["unfamiliar_primary"]["prior_calibrated"]["individual"]["mean"]),
+            "ass": float(q7_c7["arms"]["pair_diff_l8_960"]["unfamiliar_primary"]["prior_calibrated"]["assigned"]["mean"]),
+            "same_choice": float(q7_c7["arms"]["pair_diff_l8_960"]["unfamiliar_primary"]["prior_calibrated"]["same_choice"]),
+        },
+        "qwen_7_cut14_pair_diff": {
+            "ind": float(q7_c14["arms"]["pair_diff_l8_960"]["unfamiliar_primary"]["prior_calibrated"]["individual"]["mean"]),
+            "ass": triple(q7_c14["arms"]["pair_diff_l8_960"]["unfamiliar_primary"]["prior_calibrated"]["assigned"]),
+            "same_choice": float(q7_c14["arms"]["pair_diff_l8_960"]["unfamiliar_primary"]["prior_calibrated"]["same_choice"]),
+            "swap_ass": float(q7_c14["arms"]["pair_diff_l8_960__swap"]["unfamiliar_primary"]["prior_calibrated"]["assigned"]["mean"]),
+        },
+    }
+
+    return {
+        "provenance": {
+            "bundle_lock_commit": bundle_lock["commit"],
+            "topo_dim": int(topo_meta["dim"]),
+            "topo_capital_init": float(topo_meta["anchor_info"]["capital_init"]),
+            "topo_capital_final": float(topo_meta["anchor_info"]["capital_final"]),
+            "topo_monotone_gain": bool(topo_meta["anchor_info"]["monotone_gain"]),
+            "topo_I_phi_final": float(topo_meta["anchor_info"]["I_phi_final"]),
+            "topo_pr_final": float(topo_meta["anchor_info"]["pr_final"]),
+            "topo_anchor_drift": float(topo_meta["anchor_drift"]),
+            "topo_l8_clr_motion": float(topo_meta["l8_pair_clr_motion"]),
+            "topo_l9_clr_motion": float(topo_meta["l9_pair_clr_motion"]),
+        },
+        "b4_v2_ring_metric": b4,
+        "b1_v2_clause_gauge": b1,
+        "b2_v2_zeronn": b2,
+        "a_llm_alignment": llm_align,
+        "c_steering_note": steering_note,
+    }
+
+
 def replay():
     for folder in (L4, L5, L6, L7, L9, L10):
-        for line in (folder / "receipts.sha256").read_text().splitlines():
-            sha, path = line.split("  ", 1)
-            checked(folder / path, sha)
+        check_receipts(folder, optional_npz=False)
     panels = {k: editorial(k) for k in ("ncit", "wiki")}
     p = np.array([v for panel in panels.values() for v in panel["permutation_p"].values()])
     order = np.argsort(p)
@@ -454,7 +879,9 @@ def replay():
     return {"tier": "PRELIMINARY / EXPLORATORY", "scaling": scaling(), "editorial": panels,
             "ncit_cluster": ncit_cluster(), "positions": positions(), "wording": wording(),
             "text_only": text_only(),
-            "holm_ncit_then_wiki": holm[np.argsort(order)].tolist(), "atoms": atoms()}
+            "holm_ncit_then_wiki": holm[np.argsort(order)].tolist(), "atoms": atoms(),
+            "llm_positions": llm_positions(), "zeronn_true": zeronn_true(),
+            "composition_cancellation": composition_cancellation()}
 
 
 if __name__ == "__main__":

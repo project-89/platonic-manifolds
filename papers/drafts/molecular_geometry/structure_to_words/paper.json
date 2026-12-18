@@ -2,8 +2,8 @@
   "schema_version": 1,
   "slug": "from-molecular-graphs-to-words",
   "title": "From Molecular Graphs to Words",
-  "version": "0.3.0",
-  "date": "2026-12-17",
+  "version": "0.4.0",
+  "date": "2026-12-18",
   "status": "draft",
   "evidence_tiers": [
     "PROVEN (Lean 4)",
@@ -14,7 +14,7 @@
   "subpath": "papers/drafts/molecular_geometry/structure_to_words",
   "license": "CC-BY-4.0",
   "plain_hook": "Can the bonds in a molecule help find its description and distinguish it from a close relative?",
-  "abstract": "Can the atoms and bonds of a molecule help find its description? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close relative. When the examples name an atom's position, the map can match structures to those labels. Exchanging the labels reverses nearly every assignment. Describing the same positions in new words removes the advantage. Even with the correct label supplied and the molecular map removed, the text representation fails to favor the right definition consistently.",
+  "abstract": "Can a molecule's bond graph find its description? A map fitted on paired structures and texts narrows search across sources, yet struggles against close relatives. Teaching ring positions lets a graph match unseen structures to those labels, and swapping labels reverses nearly every choice; yet rephrasing the same positions in new words initially erased the advantage, even within text alone. Auditing the baseline traced this collapse to a static word-bag table and to calibration prose filled with whole-molecule recipes that drowned out a one-atom shift. Upgrading to a pure-physics gauge-and-relaxation language geometry (without neural networks) or frozen inner layers of a seven-billion-parameter language model restored text-only matching, yet both stalled under full-prose calibration. Canceling composition onto the familiar position plane unlocked reliable transfer to unfamiliar descriptions in both systems while leaving the static word-bag at chance; a topological and resistance molecular manifold ordered the ring sites and raised descriptive transfer further. High-rank subtraction, clause-local gauge binding, a smaller frozen model, and companion steering failed.",
   "authors": [
     {
       "name": "Michael Sharpe",
@@ -47,7 +47,7 @@
   "receipts": [
     {
       "path": "papers/drafts/molecular_geometry/structure_to_words/evidence.json",
-      "sha256": "7596e1a026da32bc85819b3bb4373f26fdf557779499a396061898ba7626f5bc"
+      "sha256": "1f8c1802da546d76ad086285b6be59e92368f0067b92b0d444a36915439b9327"
     },
     {
       "path": "results/molecular_2d_domain/receipts.sha256",
@@ -132,6 +132,30 @@
     {
       "path": "results/molecular_2d_text_only/receipts.sha256",
       "sha256": "6a6d827118f9f335441f7e541d38fccb8f6c153498cf32fc1ad536de7daacc70"
+    },
+    {
+      "path": "experiments/molecular_2d_llm_positions/PROTOCOL.md",
+      "sha256": "0f1752d5f1856c2ca23b93542f68226411f29c926752d7e1c189031e098d4ec4"
+    },
+    {
+      "path": "results/molecular_2d_llm_positions/receipts.sha256",
+      "sha256": "82433cea21aeb5b7a570441f1ea632a3a28b7088754068825b711de865e3b86c"
+    },
+    {
+      "path": "experiments/molecular_2d_zeronn_true/PROTOCOL.md",
+      "sha256": "3d231f1ef0fefac5a32d6be61440d200f7070de82834218474adbcf5301ef4f2"
+    },
+    {
+      "path": "results/molecular_2d_zeronn_true/receipts.sha256",
+      "sha256": "ec37c1927d06204c60dbbf407dde14e5a7621b847fdf5eda5126f418315d0ad5"
+    },
+    {
+      "path": "experiments/molecular_2d_composition_cancellation/PROTOCOL.md",
+      "sha256": "dab7dba4ea1e3aa130d73ee83deb4d87a5c5f1282ee42ddb0e3502aca7794373"
+    },
+    {
+      "path": "results/molecular_2d_composition_cancellation/receipts.sha256",
+      "sha256": "3ffe353d8e2d4b4efabdb772392736b97e339e016cb7fbcf6fadd6c0a94c9678"
     }
   ],
   "audits": [],
@@ -142,8 +166,11 @@
     "The shortlist advantage largely vanished against the closest fingerprint rival. Projected test directions could not be superposed by a rigid map.",
     "The primary halogen assignment failed with English references. Systematic names were sensitive to vocabulary edits.",
     "Explicit position labels gave strong assignment. Replacing the answer words by digits reduced it to near chance. Ordered chemistry failed the joint specificity criterion.",
-    "On fresh scaffolds, individual accuracy fell from 71.67% with taught labels to 48.95% with independently authored descriptions. The two article draws fell on opposite sides of chance.",
-    "With molecules removed, a familiar label preferred the correct new definition in 47.22% of comparisons. Providing labeled definitions gave 56.11% for chemistry and 62.22% for weighted counts.",
-    "The molecular anchor solver stopped at the iteration limit before convergence. A benefit of adapting the incoming weights remains unestablished."
+    "Under the static SVD text baseline on fresh scaffolds, individual accuracy fell from 71.67% with taught labels to 48.95% with independently authored descriptions, and text-only direct definition matching scored 47.22%.",
+    "In M2D-L12, sequential pure-physics ZeroNN broke the raw bag-of-words tie forward (56.35-66.86% ind) yet flipped symmetrically under reversed clauses (mention-order tracking), missed Gate B2 under full-prose calibration (51.45%, p_perm = 0.130), failed raw Gate B3 (para < 50% despite 61.11% centered rank 1/6), and living CLR context disambiguation (B5) did not beat random occurrence subsamples.",
+    "In M2D-L11, all three pre-registered primary gates at locked halfway layer L14 failed on both Qwen2.5-7B and Qwen2.5-1.5B, with unfamiliar wording stalling at 50.31% (L14) and 51.90% (L21) under full-prose calibration.",
+    "In M2D-L13, high-rank contextual recipe subtraction (Gate A1) failed in both Qwen2.5-7B (52.67%/58.72% vs. 52.39%/58.24% matched whitened, 3-4 = 49.88%) and ZeroNN (51.09% vs. 51.11%); cc_fiber_bundle failed Gate B2-v2 (54.37%/55.03%, p_perm = 0.003/0.059); and Qwen2.5-1.5B failed every gate (50.00%/46.40% 512D, 45.97%/43.76% topo_live).",
+    "In M2D-L13, both clause-local gauge gates (Gates B1-v2) failed: unsupervised clause_local_pairwise achieved reversed-clause symmetry (+0.9994) yet scored 45.57%/34.11% fwd and 45.57%/33.53% rev (R_absent = I), while explicit -1 negation (71.52%/95.31% fwd) failed to outperform matched permuted signed operators (72.72%/95.05%, diff -1.20 pp [-2.28, -0.13]) or signed BOW (73.05%/95.05%).",
+    "End-to-end static molecular maps (static_full, topo_static_full) matched living query CLR on fixed isomer snapshots (and topo_live/topo_static_full share frozen anchors), descriptive topological transfer variants carry no separate archived permutation arrays, and all companion blank-prompt causal steering gates (M2D-L11 Part C and M2D-L13 Gates C1/C2/C2b) failed."
   ]
 }

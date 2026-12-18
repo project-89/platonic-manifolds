@@ -20,6 +20,7 @@
 \newcommand{\subhead}[1]{\par\vspace{5pt}{\sffamily\bfseries\large\color{petrol}#1\par}\nopagebreak}
 \newcommand{\note}[1]{\par{\small\color{graytext}#1\par}}
 \newcommand{\key}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\id}[1]{{\ttfamily\small #1}}
 \newcommand{\divider}{\par{\color{pale}\hrule height 1.05pt}\par}
 \pdfstringdefDisableCommands{\def\quad{ }}
 \newcommand{\rf}[1]{\unskip\nobreak\,{\color{petrol}\small[#1]}}
@@ -45,28 +46,29 @@ Michael Sharpe \enspace{\color{graytext}\small Project 89 \enspace / \enspace Gr
 \vspace{4pt}
 \divider
 
-\key{Abstract}\quad Can the atoms and bonds of a molecule help find its description? A map fitted on other molecules and their descriptions narrows the search across sources, yet often fails against a close relative. When the examples name an atom's position, the map can match structures to those labels. Exchanging the labels reverses nearly every assignment. Describing the same positions in new words removes the advantage. Even with the correct label supplied and the molecular map removed, the text representation fails to favor the right definition consistently.
+\key{Abstract}\quad Can a molecule's bond graph find its description? A map fitted on paired structures and texts narrows search across sources, yet struggles against close relatives. Teaching ring positions lets a graph match unseen structures to those labels, and swapping labels reverses nearly every choice; yet rephrasing the same positions in new words initially erased the advantage, even within text alone. Auditing the baseline traced this collapse to a static word-bag table and to calibration prose filled with whole-molecule recipes that drowned out a one-atom shift. Upgrading to a pure-physics gauge-and-relaxation language geometry (without neural networks) or frozen inner layers of a seven-billion-parameter language model restored text-only matching, yet both stalled under full-prose calibration. Canceling composition onto the familiar position plane unlocked reliable transfer to unfamiliar descriptions in both systems while leaving the static word-bag at chance; a topological and resistance molecular manifold ordered the ring sites and raised descriptive transfer further. High-rank subtraction, clause-local gauge binding, a smaller frozen model, and companion steering failed.
 
 \subhead{Technical Details \& Receipts}
+{\footnotesize\setlength\parskip{3.5pt}
+Across editorial sources (Sections~2--3), top-ten retrieval reached 31.25\% and 14.96\% (shuffled: 9.66\%, 8.03\%). On 723 halogen pairs (Sections~4--5), English references gave 47.16\% assignment and systematic names 74.34\%. On 768 positional-isomer pairs (Section~6), explicit site words gave 95.25\% assignment (73.01\% ind; 5.08\% swapped). Under static SVD on 900 fresh pairs (Sections~7--8), accuracy fell from 71.67\% on familiar labels to 48.95\% on unfamiliar wording ($p=.829$), with 47.22\% text-only matching.
 
-We fit an orthogonal map to paired structures and texts. Only a bond graph represents each new molecule. Across two changes of editorial source, the correct entry ranked among the first ten in 31.25\% and 14.96\% of queries, versus 9.66\% and 8.03\% with shuffled reference pairs.
+Replacing static SVD with pure-physics ZeroNN (Coherence Capital, $O(128)$ gauge operators, fiber-bundle separation, relaxation; 0 NNs) or frozen \id{Qwen2.5-7B}/\id{1.5B} layers (Sections~9--10) lifted centered text-only accuracy to 61.11\% and 70.00\% (both rank 1/6), yet full-prose unfamiliar transfer failed (51.45\%, $p=.130$; \id{7B} 50.31\% \id{L14}, 51.90\% \id{L21}). Canceling composition via rank-2 familiar-plane bridges (\id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960}, \id{stripped\_\allowbreak pos\_\allowbreak only\_\allowbreak 3}; Section~11) unlocked 512D unfamiliar transfer in pure-physics \id{cc\_\allowbreak procrustes\_\allowbreak gauge\_\allowbreak relax} (58.36\% ind / 62.62\% paired; swap 41.51\%/36.19\%; $p=.001$; $+8.63$/$+12.89$ pp over same-arm static SVD at 49.73\%/49.73\%) and \id{Qwen2.5-7B} \id{L21} (59.52\%/65.11\% and 59.33\%/64.93\%; $p=.001$). A 2D topological and resistance manifold satisfied both ring-ordering inequalities (99.22\% ind / 100.00\% paired) and raised descriptive transfer to 64.65\%/70.51\% in ZeroNN and 67.51\%/69.38\% in \id{7B}. High-rank subtraction, clause-local gauge, \id{1.5B}, and steering failed (Section~12).
+\par}
 
-On 723 pairs differing by one halogen, English descriptions gave 47.16\% correct assignments (chance 50\%). A separate set of reference molecules with systematic names gave 74.34\%.
-
-Moving an atom between sites preserved formula and mass. On 768 pairs, reference sentences naming the site gave 95.25\% assignment. Independent choices were correct 73.01\% of the time. Weighted token counts gave 94.79\% assignment. Exchanging the taught site words reduced assignment to 5.08\%. On 900 fresh pairs, individual accuracy was 71.67\% with those labels and 48.95\% with new descriptions (50\% chance). With only text, a sentence naming the site favored the correct definition in 47.22\% of comparisons. No neural model supplied retrieval features or predictions.
-
-\vspace{5pt}
+\vspace{1pt}
 \divider
+\vspace{-4pt}
 \begin{center}
 \begin{minipage}{.49\linewidth}\centering
-\includegraphics[width=.98\linewidth]{43663917.png}\\
+\includegraphics[width=.76\linewidth]{43663917.png}\\[-1pt]
 \small The molecule contains \textbf{fluorine}\\and lacks chlorine.
 \end{minipage}\hfill%
 \begin{minipage}{.49\linewidth}\centering
-\includegraphics[width=.98\linewidth]{43663914.png}\\
+\includegraphics[width=.76\linewidth]{43663914.png}\\[-1pt]
 \small The molecule contains \textbf{chlorine}\\and lacks fluorine.
 \end{minipage}
 \end{center}
+\vspace{-5pt}
 \note{\key{Figure 1}\enspace A held-out pair from PubChem (CIDs 43663917 and 43663914). The highlighted atom changes. The sentences use exactly the same words. A reader that adds a fixed vector for each word necessarily assigns the two sentences the same representation.}
 \newpage
 
@@ -84,7 +86,7 @@ Human-designed substructure keys, mass, estimated partition coefficients and dru
 
 The anchor graph keeps the 25 strongest neighbors, symmetrizes edges and normalizes by degree. The 512-dimensional unit vectors favor neighbor agreement while penalizing concentration in a few directions. The anchor solver stopped at its 12-step budget before reaching tolerance. For each query, we solve a local unit-sphere problem against these fixed coordinates. Eight updates change the 25 incoming weights by $\Delta w=(c I_1(w)/I_0(w)-2w/25)/8$, using the current cosine $c$ and modified Bessel functions $I_j$. We recompute the position after each update. A fixed-edge control skips all updates.
 
-\key{Text.} The spectral ZeroNN estimator uses a static table of token co-occurrences. We count the next five tokens with inverse-distance weights, shift pointwise mutual information by $-\log 5$, clip negative values and factor the table by randomized singular value decomposition \rf{5}. Both directions contribute equally to the retained width. We pool token vectors with weights $10^{-4}/(10^{-4}+p)$ for fixed token frequency $p$ and normalize the sum \rf{6}. The count control substitutes one-hot vectors. We use the GPT-2 tokenizer only for segmentation. No neural model supplies features or makes predictions.
+\key{Text.} In Sections~2--8, the baseline text estimator (\texttt{old\_svd\_bow}) uses a static table of token co-occurrences. We count the next five tokens with inverse-distance weights, shift pointwise mutual information by $-\log 5$, clip negative values and factor the table by randomized singular value decomposition \rf{5}. Both directions contribute equally to the retained width. We pool token vectors with weights $10^{-4}/(10^{-4}+p)$ for fixed token frequency $p$ and normalize the sum \rf{6}. The count control substitutes one-hot vectors. We use the GPT-2 tokenizer only for segmentation. No neural model supplies features or predictions in Sections~2--8 or in the pure-physics language manifolds introduced in Sections~9, 11 and 12; Sections~10--12 compare those pure-physics manifolds side by side against frozen transformer hidden states \rf{10}.
 
 \key{Paired references.} Other molecules paired with text provide the supervision. Center each view at its reference mean and fit principal axes $P_x,P_y$ separately. Row-normalize the projections to obtain reference matrices $X,Y$. If $X^\top Y=U\Sigma V^\top$, the orthogonal least-squares map is $Q=UV^\top$, allowing reflections \rf{7}. With $x,y$ denoting centered query and candidate rows, we score
 \[
@@ -291,7 +293,7 @@ Separate diagnostic & 44.86 [44.00, 45.75] & 32.61 & 84.83 & 2.44\\
 
 Suppose we already know the position is \emph{ortho}. Does the sentence ``The halogen is present at the \emph{ortho} position'' sit closer to a description of neighboring sites than to one of opposite sites? We removed the molecular graph and the fitted map and asked this question directly.
 
-\key{Design.} We used all 4,096 dimensions of the same ZeroNN text tables. Three AI writers from one model family each supplied five new sets of definitions. A separate AI reader recovered all 45 positions from the shuffled sentences. The definitions shared no token pieces with the position labels.
+\key{Design.} We used all 4,096 dimensions of the same static SVD text tables (audited in Section~9). Three AI writers from one model family each supplied five new sets of definitions. A separate AI reader recovered all 45 positions from the shuffled sentences. The definitions shared no token pieces with the position labels.
 
 For each of \emph{ortho}, \emph{meta} and \emph{para}, we compared the cosine of the correct definition with each rival separately. We averaged the six comparisons per set, then the sets and article draws. Ties within $10^{-10}$ earned half credit. As a check, we replaced the definitions with sentences repeating the labels. Chemistry then scored 100\% in both draws.
 
@@ -318,25 +320,186 @@ Random token vectors & 50.07 & 61.39\\
 \key{What examples add.} We replaced each query by the normalized mean of other definitions with the right label. We excluded the test writer and the entire style of description under test (site, route length or diagram). Performance improved, but even weighted counts scored higher than chemistry. Shared vocabulary can help even without article context.
 
 \newpage
-\head{9\quad Discussion}
+{\setlength\parskip{4.5pt plus 1pt}
+\head{9\quad Auditing the baseline: true pure-physics ZeroNN}
 
-A small structural change was readable in the molecular representation. Translating it into words worked best when the examples named the sites explicitly. The difficulty with new descriptions also appeared within text alone. The alignment may contribute to the loss on molecules. The text-only test shows a separate limitation in how these short sentences represent the sites.
+Code audit of L4--L10 showed that while molecules used Coherence Capital, the language side used static shifted-PMI SVD plus commutative word averaging (\id{old\_\allowbreak svd\_\allowbreak bow}). Protocol L12 replaced that stand-in with our true pure-physics ZeroNN language geometry---zero neural networks, zero SGD, zero LLM weights---on the same locked corpora and splits.
 
-\key{Pairing and identification.} In Section~6, exchanging position words reversed the assignment on 765 of 768 pairs in \emph{both} article draws. This post hoc recount also found that 754 of 1,463 original assignment wins had only one correct independent choice. A relative preference can distinguish a pair while leaving one member misidentified.
+\key{Construction.} Across all four 100M-token PMC draws (\id{100a/b} chemistry and broader science), we settled token states via monotone-legal Directed Jordan--Wielandt Coherence Capital ($p=1/2$, zero SVD, 128D speaking fiber $U_{\text{out}}$ + 128D listening fiber $W_{\text{in}}$, PR 97.5--98.3) and fitted 2,000 non-Abelian $O(128)$ trigram Procrustes gauge operators (orthogonality error $\le 3.93\times 10^{-14}$) plus Abelian, identity, and permuted controls. We compared directional pooling (\id{cc\_\allowbreak dirjw\_\allowbreak sif}, \id{cc\_\allowbreak dirjw\_\allowbreak frozen\_\allowbreak bath}), positional phase (\id{cc\_\allowbreak dirjw\_\allowbreak ordered\_\allowbreak uv}), causal rollout (\id{cc\_\allowbreak dirjw\_\allowbreak ordered\_\allowbreak causal}), gauge transport with spherical relaxation (\id{cc\_\allowbreak procrustes\_\allowbreak gauge\_\allowbreak relax}), Fiber-Bundle separation (\id{cc\_\allowbreak fiber\_\allowbreak bundle}, $B\oplus F$), and a 1B-token Coherence Capital atlas. Historical \id{old\_\allowbreak svd\_\allowbreak bow} replay reproduced L9 (71.67\%/94.22\%/48.95\%) and L10 (47.22\%/39.44\%/56.11\%) to four decimals.
 
-\key{Which ingredients mattered?} With the taught words, weighted counts reached 94.79\% assignment in Section~6. Chemistry led by 0.46 points $[0.07,0.98]$. Broader science and word-shuffled chemistry each reached 95.05\%, with both difference intervals touching zero. Fixed edges reached 95.18\%.
+{\footnotesize\setlength\tabcolsep{3.2pt}\renewcommand{\arraystretch}{1.04}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\key{Table 8}\quad Pure-physics ZeroNN (L12) & B1 Fwd & B1 Rev & B2 Unfam (Swap) & B3 Raw & B3 Cent\\
+\midrule
+Static SVD BOW (\texttt{old\_svd\_bow}) & 50.00 / 50.00 & 50.00 / 50.00 & 48.95 (51.04) & 47.22 (4) & 39.44 (5)\\
+Weighted token counts & 50.00 / 50.00 & 50.00 / 50.00 & 48.92 (51.00) & 50.00 (6) & 43.33 (6)\\
+\texttt{cc\_dirjw\_sif} (0 SVD, BOW) & 50.00 / 50.00 & 50.00 / 50.00 & 51.27 (49.30) & 51.11 (3) & 51.67 (3)\\
+\texttt{cc\_dirjw\_ordered\_uv} & 63.05 / 88.61 & 37.01 / 10.74 & 50.79 (49.02) & \textbf{55.00 (1)} & 55.00 (2)\\
+\texttt{cc\_dirjw\_ordered\_causal} & 30.27 / 5.60 & 69.86 / 94.53 & 51.63 (48.77) & 51.11 (4) & 54.44 (2)\\
+\textbf{\texttt{cc\_fiber\_bundle}} ($B\oplus F$) & \textbf{56.35 / 76.04} & 43.68 / 28.06 & \textbf{51.45} (48.95) & 49.44 (5) & 56.11 (3)\\
+\textbf{\texttt{cc\_procrustes\_gauge\_relax}} & \textbf{58.92 / 84.24} & 39.23 / 17.64 & 50.99 (48.65) & 50.00 (5) & \textbf{61.11 (1)}\\
+\texttt{1B} ordered UV / SIF consensus & 66.86 / 90.89 & 32.88 / 8.98 & 51.56 (48.39) & 54.44 (1) & 51.11 (3)\\
+\bottomrule
+\end{tabular*}\par}
+\note{Percentages pooled over both 100M chemistry draws (or 1B atlas). B1: 768 L8 pairs on raw same-multiset sentences (ind / ass, zero manual roles). B2: 900 fresh L9 unfamiliar pairs (swap in parentheses). B3: L10 text-only accuracy (rank of 6 in parentheses; 1B B3 uses \texttt{1b\_cc\_sif\_consensus}).}
 
-With new wording in Section~7, individual accuracy reached 48.93\% for counts, 50.46\% for broader science, 50.08\% for word-shuffled chemistry, 50.03\% for eight random token tables on average and 48.95\% for fixed edges. None of these tests established an advantage specific to chemistry text.
+\key{Gate B1 (passed, mention-order caveat).} Order-sensitive arms broke Figure~1's 50.00\% tie on raw same-multiset sentences (\id{cos(cat,dog)} $=0.961$--$0.997$ vs.\ $1.000$ for BOW). Reversing clause order (`absent from B and present at A') flipped every forward-preferring arm below 50\%, while recency-ramped \id{cc\_\allowbreak dirjw\_\allowbreak ordered\_\allowbreak causal} gave the mirror image (30.27\%/5.60\% fwd vs.\ 69.86\%/94.53\% rev), showing sequential transport tracks \emph{mention order} rather than clause-invariant negation.
 
-\key{Next test.} Would richer chemical context make the labels easier to interpret? We propose testing them in sentences about substituted rings, withholding words that give away the definition. Matched count, random-vector and shuffled-text controls would test how much simple word overlap explains.
+\key{Gates B2 and B3 (failed).} On full-prose L9 unfamiliar wording, \id{cc\_\allowbreak fiber\_\allowbreak bundle} reached 51.45\% $[51.12,51.78]$ (swap 48.95\%), beating \id{old\_\allowbreak svd\_\allowbreak bow} ($+2.50$ pp $[2.06,2.96]$) and counts ($+2.53$ pp $[2.12,2.94]$), yet missed 2--4 (48.33\% vs.\ 53.42\% 2--3, 52.60\% 3--4) and failed pooled permutation ($p=.130$; \id{cc\_\allowbreak procrustes\_\allowbreak gauge\_\allowbreak relax}: 50.99\%, $p=.205$). On L10 definitions, centering lifted \id{cc\_\allowbreak procrustes\_\allowbreak gauge\_\allowbreak relax} by $+21.67$ pp over static SVD to 61.11\% (rank 1/6; O/M/P $=58.3/65.0/60.0\%$), yet raw \emph{para} across the four B3 gate candidates stayed $<50\%$ (33.3--41.7\%; gauge relaxation 41.67\%), failing Gate~B3.
 
+\key{Diagnostics (B4 and B5).} Morgan 512D molecules failed $d_{OP}>\max(d_{OM},d_{MP})$ on L9 live ($d_{OM}=0.544$, $d_{OP}=0.492$, $d_{MP}=0.324$; fixed: $0.587,0.534,0.357$), making \emph{ortho} an outlier. Settling ring-filtered occurrences (cue spans masked, 0.0 drift) under living CLR ($dK/dt\neq 0$, motion 0.0339/0.0329) did not beat random subsamples on L10 (A: 50.00\% vs.\ $58.61\pm 5.38\%$; B: 54.44\% vs.\ $56.32\pm 4.11\%$; frozen: 51.11\% vs.\ $52.43\pm 3.81\%$, 47.78\% vs.\ $51.87\pm 4.19\%$).
+\par}
+
+\newpage
+\head{10\quad Frozen transformer inner layers}
+
+Did L12's ceiling reflect small-corpus language tables, or a broader bottleneck in full-prose alignment? Protocol L11 tested the exact same 4,095 L8 references, 900 fresh L9 pairs, and 15 L10 definition triplets against pinned BF16 inner layers of frozen \id{Qwen2.5-7B} and \id{Qwen2.5-1.5B} \rf{10} (28 layers; last-token readout primary to avoid the token-0 sink, plus sink-stripped mean pooling). Primary tests were locked at halfway depth (\id{L14}), with depth diagnostics at \id{L7} and \id{L21}.
+
+{\footnotesize\setlength\tabcolsep{3.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\key{Table 9}\quad Frozen LLM audit (L11) & L10 Raw (Rk) & L10 Cent (Rk) & Fam Ind / Ass & L9 Unfam [95\% CI] & Swap\\
+\midrule
+\texttt{Qwen2.5-7B} \texttt{last\_L7} & 51.11 (3) & 45.56 (6) & 60.61 / 83.67 & 48.44 [47.99, 48.89] & 51.60\\
+\textbf{\texttt{Qwen2.5-7B} \texttt{last\_L14}} (prim.) & 52.22 (1) & 57.78 (3) & \textbf{63.33 / 85.00} & \textbf{50.31} [49.88, 50.73] & 49.86\\
+\texttt{Qwen2.5-7B} \texttt{last\_L21} (diag.) & 52.22 (2) & \textbf{70.00 (1)} & 55.44 / 74.33 & 51.90 [51.49, 52.33] & 49.30\\
+\texttt{Qwen2.5-1.5B} \texttt{last\_L14} & 50.00 (4) & 47.78 (5) & 65.00 / 87.56 & 50.02 [49.63, 50.40] & 50.53\\
+\texttt{Qwen2.5-1.5B} \texttt{last\_L21} & 50.00 (6) & 43.33 (5) & 61.17 / 84.00 & 51.02 [50.60, 51.45] & 49.67\\
+\bottomrule
+\end{tabular*}\par}
+\note{Percentages on L10 text-only definitions (rank of 6 in parentheses) and on 900 fresh L9 pairs under 32D full-prose Procrustes calibration from 4,095 L8 references (live 512D queries). Swap exchanges \emph{ortho}, \emph{meta}, and \emph{para} in calibration prose.}
+
+\key{All three primary gates at \id{L14} failed} on both \id{Qwen2.5-7B} and \id{Qwen2.5-1.5B}. Yet depth diagnostics exposed three sharp clues:
+
+\key{1.\enspace Depth separates text-only meaning in the 7B model.} On primary last-token readouts in \id{Qwen2.5-7B}, centered L10 accuracy climbed from 45.56\% (rank 6/6) at \id{L7} to 57.78\% (3/6) at \id{L14} and 70.00\% (rank 1/6; O/M/P $=76.7/70.0/63.3\%$; L9 centered 64.58\%) at \id{L21}. The 1.5B model failed on late last-token readouts (47.78\% \id{L14}, 43.33\% \id{L21}), though \id{last\_L7} (62.22\%) and \id{mean\_L14} (66.67\%) reached first place.
+
+\key{2.\enspace Familiar labels rotate cleanly while unfamiliar wording stalls.} At \id{L14}, 512D molecules recovered familiar labels strongly in \id{Qwen2.5-7B} (63.33\% ind / 85.00\% ass, $p=.001$; swap 39.33\%/17.33\%) and \id{1.5B} (65.00\%/87.56\%, $p=.001$; swap 36.39\%/8.44\%). Unfamiliar L9 wording stalled at 50.31\% at \id{L14} ($p=.478$; fixed 50.24\%; 15D descriptors 50.08\%) and reached only 51.90\% ind (55.65\% ass; swap 49.30\%) at \id{L21}.
+
+\key{3.\enspace Companion steering failed at primary depth.} L11 also ran blank-prompt residual-stream steering (Part~C), where primary \id{cut14} gates failed in both models (\id{7B} live: 49.56\% ind / 50.94\% paired, \id{oracle\_\allowbreak familiar} 33.33\%; diagnostic \id{cut7}: \id{oracle\_\allowbreak familiar} 75.00\% vs.\ live 49.69\%). Live causal steering is analyzed separately in the companion paper \emph{A Molecule Without Its Name}.
+
+\key{Shared diagnosis.} Pure-physics ZeroNN (51.45\%/50.99\%) and frozen \id{Qwen2.5-7B} \id{L21} (51.90\%) hit the same ceiling under full-prose calibration despite exceeding 61--70\% on centered text-only definitions. Roughly 80\% of L8 calibration tokens recite whole-molecule composition, motivating direct tests of composition cancellation and topological ring geometry.
+
+\newpage
+{\setlength\parskip{4.5pt plus 1pt}
+\head{11\quad Composition cancellation and topological ring geometry}
+
+Protocol L13 tested both diagnoses on strictly disjoint splits (5,955 unique scaffolds, 7,815 unique connectivity keys across 4,095 L8 references, 960 L8 partner isomer pairs, and 900 fresh L9 pairs).
+
+\subhead{Topological and graph-resistance molecular manifold (Gate B4-v2: PASS)}
+
+To fix Morgan's \emph{ortho}-outlier distortion, we built a 256D pure-physics 2D manifold (\id{topo\_\allowbreak 256d\_\allowbreak live}) from 2D bond graphs alone (0 conformers, 0 NNs, 0 text) combining 2,048-bit AtomPair Tanimoto \rf{11} (0.50), a 12-bin halogen shortest-path histogram (0.30), and 10 graph-Laplacian effective-resistance and path moments \rf{12} (0.20), settled by Coherence Capital on 4,095 L8 anchors ($6.8325\to 7.2462$, $I_\phi=0.4781$, PR 229.73, drift 0.0). Queries entered statically (\id{topo\_\allowbreak 256d\_\allowbreak fixed}) and with eight CLR steps (\id{topo\_\allowbreak 256d\_\allowbreak live}, motion 0.1967/0.1997; shared frozen anchors). \id{Gate B4-v2} passed: on 900 unseen L9 pairs, \id{topo\_\allowbreak 256d\_\allowbreak live} satisfied $d_{OP}>\max(d_{OM},d_{MP})$ on centroids ($0.988>0.896,0.707$) and within-pair Euclidean distances ($1.401>1.308,1.157$; fixed: $0.986>0.884,0.695$, $1.399>1.299,1.148$), without claiming an exact 1D embedding, hitting 99.22\% ind / 100.00\% (900/900) paired structural accuracy (\id{topo\_\allowbreak 256d\_\allowbreak fixed}: 99.28\%/100.00\%, vs.\ 78.50\%/93.11\% Morgan 512D).
+
+\subhead{Rank-2 composition cancellation in pure-physics ZeroNN (Gate B2-v2: PASS)}
+
+We compared full 32D prose (\id{baseline\_\allowbreak full\_\allowbreak prose\_\allowbreak 32d}), whitened prose (\id{matched\_\allowbreak full\_\allowbreak prose\_\allowbreak whitened}), recipe subtraction (\id{recipe\_\allowbreak subtracted\_\allowbreak prose}), and two explicit \emph{rank-2 familiar-plane bridges}: \id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960} (fit on within-scaffold L8 differences, $\Delta\text{mass}=0$ Da, scored on \emph{single} unseen L9 molecules) and \id{stripped\_\allowbreak pos\_\allowbreak only\_\allowbreak 3} (three familiar prompts), using native cosine (\id{native\_\allowbreak cos}).
+
+{\footnotesize\setlength\tabcolsep{2.4pt}\renewcommand{\arraystretch}{1.03}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\key{Table 10}\quad Pure-physics ZeroNN (B2-v2) & L9 Ind [95\% CI] & L9 Ass [95\% CI] & 2--3/2--4/3--4 & L10 Ind/Ass\\
+\midrule
+\texttt{old\_svd\_bow} (\texttt{pair\_diff}) & 49.73 [49.36,50.10] & 49.73 [49.06,50.39] & 52.2/43.0/53.9 & 44.97/43.40\\
+\texttt{cc\_fiber\_bundle} (\texttt{pair\_diff}) & 54.37 [53.89,54.86] & 55.03 [54.35,55.71] & 62.8/45.3/55.0 & 53.10/54.97\\
+\texttt{gauge\_relax} \texttt{baseline\_full\_prose} & 51.14 [50.82,51.47] & 53.24 [52.39,54.10] & 52.6/48.8/51.9 & 51.68/55.75\\
+\texttt{gauge\_relax} \texttt{recipe\_subtracted} & 51.09 [50.76,51.42] & 54.67 [53.78,55.60] & 51.9/49.2/52.2 & 51.91/56.22\\
+\textbf{\texttt{gauge\_relax} \texttt{pair\_diff\_l8\_960}} & \textbf{58.36} [57.82,58.90] & \textbf{62.62} [61.64,63.53] & \textbf{64.4/54.2/56.4} & \textbf{57.08/61.54}\\
+\quad End-to-end static (\texttt{static\_full}) & 58.59 [58.03,59.14] & 63.11 [62.18,64.00] & 64.6/54.5/56.7 & 57.31/61.97\\
+\quad 15D descriptors (\texttt{desc\_15d}) & 50.21 [50.02,50.42] & 50.21 [50.02,50.42] & 50.0/49.8/50.8 & 50.15/50.15\\
+\quad Label swap (\texttt{swap}) & 41.51 [40.95,42.08] & 36.19 [35.35,37.06] & 33.8/49.0/41.8 & 42.60/37.24\\
+\quad Descriptive \texttt{topo\_live} (no perm.) & \textbf{64.65} [64.31,64.98] & \textbf{70.51} [70.22,70.78] & \textbf{71.7/56.5/65.8} & \textbf{60.93/68.53}\\
+\quad Descriptive \texttt{topo\_static\_full} & 64.65 [64.32,64.98] & 70.44 [70.17,70.71] & 71.5/56.7/65.8 & 60.95/68.51\\
+\bottomrule
+\end{tabular*}\par}
+\note{Pure-physics ZeroNN (0 NNs, 0 LLM weights) pooled across both 100M chemistry draws on 900 L9 pairs (\texttt{gauge\_relax} = \texttt{cc\_procrustes\_gauge\_relax}; \texttt{pair\_diff} = \texttt{pair\_diff\_l8\_960}). Permutations apply to primary 512D arms; \texttt{topo\_live} and \texttt{topo\_static\_full} are separate descriptive variants without archived permutation arrays and share frozen anchors.}
+
+\id{Gate B2-v2} passed for \id{cc\_\allowbreak procrustes\_\allowbreak gauge\_\allowbreak relax} + \id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960}: primary 512D hit 58.36\% $[57.82,58.90]$ ind / 62.62\% $[61.64,63.53]$ paired (contrasts 64.42 / 54.25 / 56.41\%; L10 57.08\% / 61.54\%), swapped to 41.51\% / 36.19\%, cleared pooled permutations ($p=.001/.001$; \id{stripped\_\allowbreak pos\_\allowbreak only\_\allowbreak 3}: 57.96\% / 63.56\%; 1B: 55.69\% / 57.54\%, \id{topo\_\allowbreak live} 56.29\% / 64.21\%), and beat same-arm \id{old\_\allowbreak svd\_\allowbreak bow} (49.73\% / 49.73\%) by $+8.63$ / $+12.89$ pp (without claiming order sensitivity alone is the sole necessary mechanism). \id{static\_\allowbreak full} (58.59\% / 63.11\%) matched live CLR; descriptive \id{topo\_\allowbreak live} (no perm.\ array) hit 64.65\% $[64.31,64.98]$ / 70.51\% (\id{topo\_\allowbreak static\_\allowbreak full} 64.65\% / 70.44\%).
+\par}
+
+\newpage
+\subhead{Rank-2 composition cancellation in frozen \id{Qwen2.5-7B} \id{L21} (Gates A2 and A2b: PASS)}
+
+Applying the same ladder at \id{Qwen2.5-7B} \id{L21} passed both \id{Gate A2} (\id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960}) and \id{Gate A2b} (\id{stripped\_\allowbreak pos\_\allowbreak only\_\allowbreak 3}) on single unseen molecules with zero partner access at test time.
+
+{\footnotesize\setlength\tabcolsep{2.4pt}\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\key{Table 11}\quad Frozen LLM (\texttt{L21}, \texttt{native\_cos}) & L9 Ind [95\% CI] & L9 Ass [95\% CI] & 2--3/2--4/3--4 & Fam Ind/Ass\\
+\midrule
+\texttt{7B} \texttt{baseline\_full\_prose\_32d} & 52.12 [51.74,52.52] & 58.35 [57.19,59.49] & 52.1/53.6/50.6 & 56.33/75.33\\
+\texttt{7B} \texttt{matched\_full\_prose\_whitened} & 52.39 [51.94,52.84] & 58.24 [57.11,59.36] & 51.7/54.2/51.3 & 57.61/79.11\\
+\texttt{7B} \texttt{recipe\_subtracted\_prose} (A1 fail) & 52.67 [52.19,53.16] & 58.72 [57.50,59.93] & 52.9/55.3/49.9 & 57.11/75.67\\
+\texttt{7B} \texttt{stripped\_pos\_prose\_9} (rank-8) & 50.73 [50.30,51.17] & 51.08 [50.08,52.07] & 49.3/53.7/49.2 & 67.44/94.22\\
+\textbf{\texttt{7B} \texttt{stripped\_pos\_only\_3}} (A2b pass) & \textbf{59.33} [58.76,59.90] & \textbf{64.93} [64.15,65.69] & 59.7/61.9/56.4 & 78.28/93.00\\
+\quad Label swap (\texttt{swap}) & 40.70 [40.08,41.31] & 35.10 [34.24,35.93] & 41.2/36.6/44.3 & 21.61/6.89\\
+\textbf{\texttt{7B} \texttt{pair\_diff\_l8\_960}} (A2 pass) & \textbf{59.52} [58.95,60.09] & \textbf{65.11} [64.29,65.89] & \textbf{61.3/60.9/56.3} & 79.78/91.67\\
+\quad End-to-end static (\texttt{static\_full}) & 59.91 [59.35,60.47] & 65.39 [64.58,66.17] & 61.8/61.5/56.5 & 81.06/91.89\\
+\quad Pure Procrustes (\texttt{pure\_proc}) & 59.40 [58.82,59.99] & 65.36 [64.58,66.11] & 60.3/61.9/56.0 & 79.17/92.11\\
+\quad 15D descriptors (\texttt{desc\_15d}) & 50.32 [50.14,50.53] & 50.32 [50.14,50.53] & 50.0/50.6/50.3 & 50.72/50.72\\
+\quad Label swap (\texttt{swap}) & 39.83 [39.23,40.41] & 35.46 [34.57,36.36] & 39.8/36.2/43.5 & 20.61/8.44\\
+\quad Descriptive \texttt{topo\_live} (no perm.) & \textbf{67.51} [67.25,67.76] & \textbf{69.38} [69.10,69.65] & \textbf{66.5/74.0/62.0} & 99.44/100.00\\
+\quad Descriptive \texttt{topo\_static\_full} & 67.49 [67.23,67.74] & 69.26 [68.99,69.54] & 66.5/74.0/62.0 & 99.50/100.00\\
+\texttt{7B} \texttt{oracle\_familiar} (ceiling) & 66.67 & 70.83 & 62.5/75.0/62.5 & 100.00/100.00\\
+\texttt{1.5B} \texttt{pair\_diff} (512D / \texttt{topo\_live}) & 50.00 / 45.97 & 46.40 / 43.76 & (oracle 43.75) & ---\\
+\bottomrule
+\end{tabular*}\par}
+\note{Percentages on 900 fresh L9 pairs at \texttt{L21} (\texttt{native\_cos}). Pre-registered permutations apply to primary 512D arms ($p=.001$ ind and paired for both \texttt{pair\_diff\_l8\_960} and \texttt{stripped\_pos\_only\_3}); \texttt{topo\_live} and \texttt{topo\_static\_full} are separate descriptive variants without archived permutation arrays and share frozen anchors.}
+
+On primary 512D coordinates, \id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960} reached 59.52\% $[58.95,60.09]$ ind / 65.11\% $[64.29,65.89]$ paired (swap 39.83\% / 35.46\%; $p=.001/.001$), and \id{stripped\_\allowbreak pos\_\allowbreak only\_\allowbreak 3} matched it at 59.33\% $[58.76,59.90]$ / 64.93\% (swap 40.70\% / 35.10\%; $p=.001/.001$). Pure Procrustes (\id{pure\_\allowbreak proc}: 59.40\% / 65.36\%) and end-to-end static coordinates (\id{static\_\allowbreak full}: 59.91\% / 65.39\%) matched live CLR, while 15D descriptors stayed at chance (50.32\%). On the separate descriptive \id{topo\_\allowbreak live} variant (no archived permutation array), \id{Qwen2.5-7B} reached 67.51\% $[67.25,67.76]$ / 69.38\% (\id{topo\_\allowbreak static\_\allowbreak full}: 67.49\% / 69.26\%; \id{stripped\_\allowbreak pos\_\allowbreak only\_\allowbreak 3} \id{topo\_\allowbreak live}: 67.30\% / 69.46\%), matching \id{oracle\_\allowbreak familiar} (66.67\% / 70.83\%). \id{Qwen2.5-1.5B} failed every gate (50.00\% / 46.40\% 512D; 45.97\% / 43.76\% \id{topo\_\allowbreak live}).
+
+\newpage
+\head{12\quad Boundaries: subtraction, local gauge, and steering}
+
+Four honest failures in protocol L13 bound the passing results of Section~11.
+
+\key{1.\enspace High-rank contextual subtraction failed (Gate A1 and ZeroNN).} Passing transfer required the \emph{rank-2 familiar position plane} (\id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960} or \id{stripped\_\allowbreak pos\_\allowbreak only\_\allowbreak 3}). Regressing recipe sentences out of 4,095 full three-sentence prompts (\id{recipe\_\allowbreak subtracted\_\allowbreak prose}, 32D) failed \id{Gate A1} in \id{Qwen2.5-7B} (52.67\% / 58.72\% vs.\ \id{matched\_\allowbreak full\_\allowbreak prose\_\allowbreak whitened} 52.39\% / 58.24\%, 3--4 contrast 49.88\%; descriptive \id{topo\_\allowbreak live} 56.12\% / 58.03\%) and in ZeroNN (51.09\% vs.\ 51.11\%). Rank-8 \id{stripped\_\allowbreak pos\_\allowbreak prose\_\allowbreak 9} stalled (50.73\% / 51.08\% in 7B), and \id{cc\_\allowbreak fiber\_\allowbreak bundle} failed \id{Gate B2-v2} even with \id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960} (54.37\% / 55.03\%, 2--4 contrast 45.26\%, $p=.003/.059$).
+
+\key{2.\enspace Clause-local non-Abelian gauge failed both gates (Gates B1-v2).} Splitting sentences at clause boundaries and computing local pairwise covariant gauge fields on the 768 held-out L8 test pairs compared unsupervised operators against explicit $-1$ negation on standard English negation tokens (\emph{absent}, \emph{not}, \emph{without}, \emph{no}, \emph{lacking}, \emph{neither}).
+
+{\footnotesize\setlength\tabcolsep{3.2pt}\renewcommand{\arraystretch}{1.05}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\key{Table 12}\quad Clause-local gauge L13 (B1-v2) & $\cos(\text{cat},\text{dog})$ & $\cos(\Delta_{\text{fwd}},\Delta_{\text{rev}})$ & Fwd Ind / Ass & Rev Ind / Ass\\
+\midrule
+\texttt{old\_svd\_bow} & 1.0000 & $+0.0000$ & 50.00 / 50.00 & 50.00 / 50.00\\
+\texttt{cc\_procrustes\_gauge\_relax} (L12 seq.) & 0.9459 & $-0.3822$ & 60.74 / 86.07 & 38.80 / 16.34\\
+\texttt{clause\_local\_pairwise} (unsupervised) & 0.4180 & $+0.9994$ & 45.57 / 34.11 & 45.57 / 33.53\\
+\texttt{clause\_local\_pairwise\_permuted} (null) & 0.4179 & $+0.9992$ & 46.68 / 36.85 & 46.09 / 35.55\\
+\texttt{clause\_local\_pairwise\_abelian} & 0.4233 & $+0.9999$ & 37.08 / 12.37 & 36.82 / 12.37\\
+\texttt{clause\_local\_pairwise\_signed\_neg} ($-1$) & 0.4180 & $+0.9867$ & 71.52 / 95.31 & 71.94 / 95.44\\
+\texttt{clause\_local\_pairwise\_permuted\_signed\_neg} & 0.4179 & $+0.9858$ & 72.72 / 95.05 & 72.40 / 95.18\\
+\texttt{clause\_bow\_signed\_neg} (BOW + $-1$) & 1.0000 & $+0.9655$ & 73.05 / 95.05 & 72.43 / 94.99\\
+\bottomrule
+\end{tabular*}\par}
+\note{768 held-out L8 test pairs pooled across both 100M chemistry draws (calibrated on 4,095 single L8 references). Both gates failed.}
+
+Unsupervised \id{clause\_\allowbreak local\_\allowbreak pairwise} made clause reversal nearly invariant ($\cos(\Delta_{\text{fwd}},\Delta_{\text{rev}})=+0.9994$, $\cos(\text{cat},\text{dog})=0.4180$), yet scored below chance (45.57\% / 34.11\% fwd; 45.57\% / 33.53\% rev) because \emph{absent} lay outside the top-2,000 operator bank ($R_{\text{absent}}=I$). Explicit $-1$ negation lifted \id{clause\_\allowbreak local\_\allowbreak pairwise\_\allowbreak signed\_\allowbreak neg} to 71.52\% / 95.31\% fwd and 71.94\% / 95.44\% rev, yet it \emph{failed to outperform} matched \id{clause\_\allowbreak local\_\allowbreak pairwise\_\allowbreak permuted\_\allowbreak signed\_\allowbreak neg} (72.72\% / 95.05\% fwd; diff $-1.20$ pp $[-2.28,-0.13]$) or \id{clause\_\allowbreak bow\_\allowbreak signed\_\allowbreak neg} (73.05\% / 95.05\%, diff $-1.53$ pp $[-2.70,-0.39]$), isolating the flip to the explicit negation sign.
+
+\key{3.\enspace Static molecular maps matched living query CLR.} End-to-end static maps (\id{static\_\allowbreak full}, \id{topo\_\allowbreak static\_\allowbreak full}) matched living query CLR (\id{live}, \id{topo\_\allowbreak live}, sharing frozen anchors on topological arms), showing the gains come from topological geometry, composition cancellation, and gauge-relaxed language physics rather than query-only plasticity.
+
+\key{4.\enspace Companion blank-prompt steering failed all primary gates (C1, C2, C2b).} Primary \id{cut7} gates failed in both models (\id{7B} \id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960}: 47.00\% / 46.89\%, 83.56\% same-choice). At diagnostic \id{cut14}, \id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960} gave a paired reversal (69.67\% $[66.67,72.56]$ vs.\ 28.56\% swap) locked at 100.00\% same-choice (50.00\% ind); causal steering belongs to \emph{A Molecule Without Its Name}.
+
+\newpage
+\head{13\quad Discussion}
+
+Across protocols L4--L13, the question narrowed from family retrieval to whether a two-dimensional bond graph can reach unfamiliar spatial language at fixed formula and mass. Under the original static SVD stand-in (Sections~2--8), small edits were readable in molecular coordinates and rotated onto taught labels (in Section~6, exchanging site words reversed 765 of 768 pairs in both draws, though 754 of 1,463 original wins had only one correct independent choice, and weighted counts at 94.79\%, broader science/shuffled chemistry at 95.05\%, and fixed edges at 95.18\% nearly matched chemistry's $+0.46$ pp $[0.07,0.98]$ margin; on L9 unfamiliar wording, controls stayed at 48.93--50.46\%), yet collapsed to chance on unfamiliar wording even within text alone.
+
+Auditing that failure exposed bottlenecks on \emph{both} sides. Upgrading from static SVD to pure-physics Coherence Capital plus non-Abelian Procrustes gauge transport and spherical relaxation (Section~9) broke the additive word-order wall on raw same-multiset sentences and restored centered text-only matching (61.11\%, rank 1/6), while late frozen \id{Qwen2.5-7B} layers (Section~10) reached 70.00\% (rank 1/6) on centered text-only definitions---yet both still stalled near 51--52\% under full-prose calibration because whole-molecule composition swamped the one-atom ring shift. On the molecular side, circular Morgan fingerprints made \emph{ortho} an outlier.
+
+Removing both bottlenecks via rank-2 familiar-plane composition cancellation (\id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960} and \id{stripped\_\allowbreak pos\_\allowbreak only\_\allowbreak 3}) and a pure-physics topological plus graph-resistance molecular manifold passed the preregistered unfamiliar-wording transfer gates in both pure-physics ZeroNN (58.36\%/62.62\% primary 512D, $p=.001$; 64.65\%/70.51\% descriptive topological variant---zero neural networks, zero LLM weights) and frozen \id{Qwen2.5-7B} \id{L21} (59.52\%/65.11\% primary 512D, $p=.001$; 67.51\%/69.38\% descriptive topological variant, matching the 66.67\% oracle), while same-arm static SVD stayed at 49.73\%/49.73\%.
+
+\key{What remains unestablished.} First, transfer required a rank-2 familiar-plane bridge; high-rank contextual recipe subtraction failed in both ZeroNN and \id{Qwen2.5-7B}. Second, unsupervised clause-local gauge binding failed to invert negation without an explicit $-1$ sign, and signed gauge operators did not beat permuted signed operators. Third, end-to-end static molecular maps matched living query CLR on these fixed isomer snapshots, and neither \id{Qwen2.5-1.5B} nor companion blank-prompt steering cleared primary gates.
+
+\key{Next tests.} Two clean follow-ups emerge: testing whether subspace-disentangled high-rank alignment recovers contextual transfer without collapsing targets to the three-prompt plane, and testing whether unsupervised negation operators emerge when negation tokens receive full operator coverage instead of defaulting to the identity.
+
+\newpage
 \subhead{Design, uncertainty and data availability}
 {\small
-\key{Samples.} We screened Common Pile PMC for duplicates and normalized five-word overlaps with the source descriptions. The later position probes were written after that screen. The rebuilt sample spans 42,602 articles. Each journal group supplied two disjoint draws of 100 million tokens. Shuffles preserve article membership and within-word pieces. Width varies by equal prefixes of both spectral halves within each fit.
+\key{Samples.} Protocols L4--L10 screened Common Pile PMC for duplicates and five-word source overlaps across 42,602 articles (two disjoint 100M-token draws per journal group). Protocols L11--L13 evaluated strictly disjoint splits verified across 5,955 unique multiring scaffolds and 7,815 unique connectivity keys (4,095 L8 references, 960 L8 partner pairs, 900 fresh L9 test pairs), with unfamiliar wording audited for zero token overlap with \emph{ortho}/\emph{meta}/\emph{para} or digits.
 
-\key{Uncertainty.} We report percentile 95\% intervals from 9,999 paired bootstrap resamples, averaging repeated measures within molecule or pair first. We stratify PubChem retrieval by panel and pairs by contrast, also by halogen in Section~7. Intervals condition on fits and candidates. Shared motifs and overlapping references limit extrapolation. Under complete reference exchangeability, all four text methods beat all 999 permutations on each editorial panel (Holm $p=.008$ over eight tests).
+\key{Uncertainty.} Percentile 95\% intervals use 9,999 paired bootstrap resamples, averaging repeated measures within molecule or pair first and stratifying by panel or contrast$\times$halogen cell. Randomization $p$-values use 999 draws: within-element reference permutations for single-reference arms (L9, L11, L12, and L13 \id{recipe\_\allowbreak subtracted\_\allowbreak prose} / \id{stripped\_\allowbreak pos\_\allowbreak only\_\allowbreak 3}) and independent calibration-pair sign flips over the 960 L8 partner pairs for \id{pair\_\allowbreak diff\_\allowbreak l8\_\allowbreak 960} (synchronized across both chemistry draws in pooled ZeroNN tests; Holm $p=.008$ over eight editorial tests in Section~2). Descriptive topological transfer variants in Section~11 have no separate archived randomization arrays.
 
-\key{Evidence.} The companion archive in \texttt{project-89/platonic-manifolds} indexes protocols L4--L10, scores, source credits and an offline replay. Lean verifies the stated algebra. All empirical results are exploratory.
+\key{Evidence and provenance.} The archive in \id{project-89/\allowbreak platonic-manifolds} indexes protocols L4--L13, summary JSON receipts, Lean~4 algebra checks, and an offline replay (\id{reproduce.py}). In L13, \id{raw\_\allowbreak llm/\allowbreak */\allowbreak run\_\allowbreak meta.json} embeds pre-run lock commit \id{2ed90a3168} while GPU execution ran on parity-fix commit \id{64f55a80a3} (verified diff limited solely to \id{check\_\allowbreak steering\_\allowbreak parity}); raw \id{.npz} arrays for L11--L13 are excluded from Git by \id{.gitignore} and archived alongside tracked JSON receipts and SHA-256 digests. All empirical results are exploratory.
 \par}
 \subhead{References}
 {\footnotesize\raggedright\setlength\parskip{1.4pt}
@@ -348,5 +511,8 @@ With new wording in Section~7, individual accuracy reached 48.93\% for counts, 5
 [6] S. Arora, Y. Liang and T. Ma. \href{https://mlanthology.org/iclr/2017/arora2017iclr-simple/}{A Simple but Tough-to-Beat Baseline for Sentence Embeddings}. ICLR, 2017.\par
 [7] P. H. Sch\"onemann. \href{https://web.stanford.edu/class/cs273/refs/procrustes.pdf}{A generalized solution of the orthogonal Procrustes problem}. Psychometrika 31, 1966.\par
 [8] S. Kim et al. \href{https://pubmed.ncbi.nlm.nih.gov/36305812/}{PubChem 2023 update}. Nucleic Acids Res. 51, 2023.\par
-[9] S. Kornblith, M. Norouzi, H. Lee and G. Hinton. \href{https://proceedings.mlr.press/v97/kornblith19a.html}{Similarity of Neural Network Representations Revisited}. ICML, 2019.\par}
+[9] S. Kornblith, M. Norouzi, H. Lee and G. Hinton. \href{https://proceedings.mlr.press/v97/kornblith19a.html}{Similarity of Neural Network Representations Revisited}. ICML, 2019.\par
+[10] Qwen Team. \href{https://arxiv.org/abs/2412.15115}{Qwen2.5 Technical Report}. arXiv:2412.15115, 2024.\par
+[11] R. E. Carhart, D. H. Smith and R. Venkataraghavan. \href{https://doi.org/10.1021/ci00046a002}{Atom pairs as molecular features in structure-activity studies: definition and applications}. J. Chem. Inf. Comput. Sci. 25, 1985.\par
+[12] D. J. Klein and M. Randi\'c. \href{https://doi.org/10.1007/BF01164627}{Resistance distance}. J. Math. Chem. 12, 1993.\par}
 \end{document}
