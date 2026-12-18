@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R-X10 · Faithful Crystals on a Living Gauge Lattice</title>
+<style>
+  :root {
+    --c-panel: var(--card, #f8fafc);
+    --c-tile: var(--secondary, #ffffff);
+    --c-border: var(--border, #e2e8f0);
+    --c-fg: var(--foreground, #0f172a);
+    --c-muted: var(--muted-foreground, #475569);
+    --c-live: #0d9488;
+    --c-fork: #2563eb;
+    --c-flow: #d97706;
+    --c-classic: #94a3b8;
+    --c-ablation: #64748b;
+    --c-scramble: #dc2626;
+    --c-collapse: #be123c;
+    --c-grid: var(--border, #e2e8f0);
+    --c-axis: var(--muted-foreground, #94a3b8);
+    --c-rad: var(--radius, 10px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --c-panel: var(--card, #111827);
+      --c-tile: var(--secondary, #0f172a);
+      --c-border: var(--border, #1e293b);
+      --c-fg: var(--foreground, #f1f5f9);
+      --c-muted: var(--muted-foreground, #94a3b8);
+      --c-live: #2dd4bf;
+      --c-fork: #60a5fa;
+      --c-flow: #fbbf24;
+      --c-classic: #64748b;
+      --c-ablation: #475569;
+      --c-scramble: #f87171;
+      --c-collapse: #fb7185;
+      --c-grid: var(--border, #1e293b);
+      --c-axis: var(--muted-foreground, #64748b);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font: 12px/1.42 var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    color: var(--c-fg);
+  }
+  .wrap { width: 100%; margin: 0 auto; }
+  .pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 10px;
+    font-size: 10.2px;
+  }
+  .badge {
+    padding: 2px 7.5px;
+    border-radius: 999px;
+    border: 1px solid var(--c-border);
+    background: var(--c-panel);
+    color: var(--c-muted);
+    font-weight: 600;
+  }
+  .badge-pass { border-color: var(--c-live); color: var(--c-live); }
+  .badge-fail { border-color: var(--c-flow); color: var(--c-flow); }
+  .grid-top {
+    display: grid;
+    grid-template-columns: 1.24fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .grid-bot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 620px) {
+    .grid-top, .grid-bot { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--c-panel);
+    border: 1px solid var(--c-border);
+    border-radius: var(--c-rad);
+    padding: 16px;
+    min-width: 0;
+  }
+  .card h2 { margin: 0 0 4px 0; font-size: 12.6px; line-height: 1.3; font-weight: 700; }
+  .card p.sub { margin: 0 0 8px 0; font-size: 10.7px; line-height: 1.38; color: var(--c-muted); }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .kpi {
+    background: var(--c-tile);
+    border: 1px solid var(--c-border);
+    border-radius: 7px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+  .kpi .big { font-size: 13.5px; font-weight: 700; color: var(--c-live); line-height: 1.2; }
+  .kpi .cap { font-size: 9.4px; color: var(--c-muted); line-height: 1.22; margin-top: 2px; }
+  .lbl { font-size: 10.7px; fill: var(--c-fg); }
+  .val { font-size: 10.5px; fill: var(--c-fg); }
+  .tick { font-size: 10px; fill: var(--c-muted); }
+  .tiny { font-size: 9.8px; fill: var(--c-muted); }
+  .tiny-strong { font-size: 9.8px; fill: var(--c-fg); font-weight: 700; }
+  .tiny-accent { font-size: 9.6px; fill: var(--c-live); font-weight: 700; }
+  .tiny-warn { font-size: 9.4px; fill: var(--c-collapse); font-weight: 700; }
+  .subhead { font-size: 11px; fill: var(--c-fg); font-weight: 700; }
+  .axis { stroke: var(--c-axis); stroke-width: 1; }
+  .grid { stroke: var(--c-grid); stroke-width: 1; stroke-dasharray: 2 3; }
+  .bar-live { fill: var(--c-live); }
+  .bar-fork { fill: var(--c-fork); }
+  .bar-flow { fill: var(--c-flow); }
+  .bar-classic { fill: var(--c-classic); }
+  .bar-ablation { fill: var(--c-ablation); }
+  .bar-scramble { fill: var(--c-scramble); }
+  .bar-collapse { fill: var(--c-collapse); }
+  footer {
+    margin-top: 8px;
+    font-size: 10px;
+    color: var(--c-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  code { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 9.8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="pill-bar">
+    <span class="badge badge-fail">Registered: FAIL (3/6 Gates)</span>
+    <span class="badge badge-pass">Gates 1, 4, 6 PASS</span>
+    <span class="badge">Gates 2, 3, 5 FAIL</span>
+    <span class="badge">33 Lean 4 Theorems (0 sorry)</span>
+    <span class="badge">Zero NNs · 184 Worlds</span>
+  </div>
+
+  <div class="grid-top">
+    <div class="card">
+      <h2>1A · Emergent 3D Symmetry (Split C: 20 A₄ + 20 S₄, 25% lies)</h2>
+      <p class="sub">Out-of-sample group accuracy (A₄ in SO(3): 100.0%; S₄ in SO(6): 94.3% with 3 imperfect worlds). Scrambling step-1250 bonds drops accuracy from 95.1% to 57.1% (p_holm 3e-5, Gate 6 PASS). Huber flow reaches 99.2% acc with 3.5× worse relation error.</p>
+      <svg viewBox="0 0 475 314" width="100%" style="display:block;height:268px" role="img" aria-label="Split C emergent 3D symmetry accuracy across 13 arms">
+        <line x1="176.0" y1="6" x2="176.0" y2="292" class="axis"/><line x1="283.0" y1="6" x2="283.0" y2="292" class="grid"/><line x1="390.0" y1="6" x2="390.0" y2="292" class="grid"/><text x="169" y="22.0" text-anchor="end" class="lbl">Huber flow + InfoNCE</text><rect x="176.0" y="12.5" width="212.4" height="12.5" rx="3" class="bar-flow"/><text x="393.4" y="22.0" class="val">99.2%</text><text x="169" y="43.5" text-anchor="end" class="lbl" font-weight="700">Living CLR + InfoNCE (live)</text><rect x="176.0" y="34.0" width="207.9" height="12.5" rx="3" class="bar-live"/><text x="388.9" y="43.5" class="val" font-weight="700">97.1%</text><text x="169" y="65.0" text-anchor="end" class="lbl">Matched pre-int fork (live)</text><rect x="176.0" y="55.5" width="205.2" height="12.5" rx="3" class="bar-fork"/><text x="386.2" y="65.0" class="val">95.9%</text><text x="169" y="86.5" text-anchor="end" class="lbl">Matched preserved K (held)</text><rect x="176.0" y="77.0" width="203.5" height="12.5" rx="3" class="bar-fork"/><text x="384.5" y="86.5" class="val">95.1%</text><text x="169" y="108.0" text-anchor="end" class="lbl">Tukey flow + InfoNCE</text><rect x="176.0" y="98.5" width="201.0" height="12.5" rx="3" class="bar-flow"/><text x="382.0" y="108.0" class="val">93.9%</text><text x="169" y="129.5" text-anchor="end" class="lbl">Living Nematic (R-X9)</text><rect x="176.0" y="120.0" width="184.1" height="12.5" rx="3" class="bar-collapse"/><text x="365.1" y="129.5" class="val">86.0%</text><text x="401.1" y="129.5" class="tiny-warn">95% sh</text><text x="169" y="151.0" text-anchor="end" class="lbl">Huber IRLS Procrustes</text><rect x="176.0" y="141.5" width="174.8" height="12.5" rx="3" class="bar-classic"/><text x="355.8" y="151.0" class="val">81.7%</text><text x="391.8" y="151.0" class="tiny-warn">93% sh</text><text x="169" y="172.5" text-anchor="end" class="lbl">Ungated CLR + InfoNCE</text><rect x="176.0" y="163.0" width="157.2" height="12.5" rx="3" class="bar-ablation"/><text x="338.2" y="172.5" class="val">73.5%</text><text x="169" y="194.0" text-anchor="end" class="lbl">Frozen K + InfoNCE</text><rect x="176.0" y="184.5" width="152.7" height="12.5" rx="3" class="bar-ablation"/><text x="333.7" y="194.0" class="val">71.4%</text><text x="169" y="215.5" text-anchor="end" class="lbl">Tukey IRLS Procrustes</text><rect x="176.0" y="206.0" width="150.7" height="12.5" rx="3" class="bar-classic"/><text x="331.7" y="215.5" class="val">70.4%</text><text x="367.7" y="215.5" class="tiny-warn">65% sh</text><text x="169" y="237.0" text-anchor="end" class="lbl" font-weight="700">Scrambled K (dist-matched)</text><rect x="176.0" y="227.5" width="122.1" height="12.5" rx="3" class="bar-scramble"/><text x="303.1" y="237.0" class="val" font-weight="700">57.1%</text><text x="169" y="258.5" text-anchor="end" class="lbl">Empirical transition table</text><rect x="176.0" y="249.0" width="42.7" height="12.5" rx="3" class="bar-classic"/><text x="223.7" y="258.5" class="val">19.9%</text><text x="169" y="280.0" text-anchor="end" class="lbl" font-weight="700">Abelian SO(2) + InfoNCE</text><rect x="176.0" y="270.5" width="42.6" height="12.5" rx="3" class="bar-collapse"/><text x="223.6" y="280.0" class="val" font-weight="700">19.9%</text><text x="176.0" y="306" class="tick" text-anchor="middle">0%</text><text x="283.0" y="306" class="tick" text-anchor="middle">50%</text><text x="390.0" y="306" class="tick" text-anchor="middle">100%</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h2>1B · Shadow-Collapse Elimination &amp; Fidelity Tradeoff</h2>
+      <p class="sub">InfoNCE self-distinguishability eliminates primary quotient shadows (0/40 vs 38/40 Nematic on 3D symmetry; 0/40 vs 3/40 on composites). Gate 5 failed Tukey acc (p 0.28) and Huber rel_err (37/40 wins, p_holm 0.031).</p>
+      <svg viewBox="0 0 384 130" width="100%" style="display:block;height:122px" role="img" aria-label="Primary shadow-collapse rates">
+        <text x="0" y="13" class="subhead">Primary Shadow-Collapse Rate</text><text x="382" y="13" text-anchor="end" class="tiny-accent">38/40 → 0/40 (p_holm 8.7e-11)</text><line x1="148.0" y1="22" x2="148.0" y2="122" class="axis"/><text x="142" y="35.0" text-anchor="end" class="tiny">3D Sym · Nematic (R-X9)</text><rect x="148.0" y="26.5" width="140.6" height="11" rx="2.5" class="bar-collapse"/><text x="293.6" y="35.0" class="tiny-strong">95.0% (38/40)</text><text x="142" y="54.5" text-anchor="end" class="tiny">3D Sym · Huber IRLS</text><rect x="148.0" y="46.0" width="136.9" height="11" rx="2.5" class="bar-classic"/><text x="289.9" y="54.5" class="tiny-strong">92.5% (37/40)</text><text x="142" y="74.0" text-anchor="end" class="tiny" font-weight="700">3D Sym · Live InfoNCE</text><rect x="148.0" y="65.5" width="2.5" height="11" rx="2.5" class="bar-live"/><text x="155.5" y="74.0" class="tiny-strong">0.0% (0/40)</text><text x="142" y="93.5" text-anchor="end" class="tiny">Comp · Nematic (R-X9)</text><rect x="148.0" y="85.0" width="11.1" height="11" rx="2.5" class="bar-collapse"/><text x="164.1" y="93.5" class="tiny-strong">7.5% (3/40)</text><text x="142" y="113.0" text-anchor="end" class="tiny" font-weight="700">Comp · Live InfoNCE</text><rect x="148.0" y="104.5" width="2.5" height="11" rx="2.5" class="bar-live"/><text x="155.5" y="113.0" class="tiny-strong">0.0% (0/40)</text>
+      </svg>
+      <svg viewBox="0 0 384 142" width="100%" style="display:block;height:132px;margin-top:6px" role="img" aria-label="3D symmetry relation error and lie retention">
+        <text x="0" y="13" class="subhead">3D Symmetry: Relation Error &amp; Lie Weight</text><text x="382" y="13" text-anchor="end" class="tiny-accent">3.5× rel · 12.8× lie</text><text x="0" y="31.0" class="lbl" font-weight="600">Live CLR + InfoNCE</text><rect x="0" y="36.0" width="45.3" height="8" rx="2" class="bar-live"/><text x="51.3" y="43.0" class="tiny-strong">rel_err 0.100</text><rect x="0" y="46.5" width="13.0" height="8" rx="2" class="bar-live" opacity="0.45"/><text x="19.0" y="53.5" class="tiny">W_lie/W_true 0.028</text><text x="0" y="68.0" class="lbl" font-weight="600">Huber flow + InfoNCE</text><rect x="0" y="73.0" width="159.3" height="8" rx="2" class="bar-flow"/><text x="165.3" y="80.0" class="tiny-strong">rel_err 0.350</text><rect x="0" y="83.5" width="165.9" height="8" rx="2" class="bar-flow" opacity="0.45"/><text x="171.9" y="90.5" class="tiny">W_lie/W_true 0.364</text><text x="0" y="105.0" class="lbl" font-weight="600">Tukey flow + InfoNCE</text><rect x="0" y="110.0" width="175.3" height="8" rx="2" class="bar-ablation"/><text x="181.3" y="117.0" class="tiny-strong">rel_err 0.385</text><rect x="0" y="120.5" width="174.6" height="8" rx="2" class="bar-ablation" opacity="0.45"/><text x="180.6" y="127.5" class="tiny">W_lie/W_true 0.383</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="grid-bot">
+    <div class="card">
+      <h2>2A · Online Perturbation &amp; Immune Cauterization (Gate 4 PASS)</h2>
+      <p class="sub">32 settled prime crystals (F₁₃+F₁₉). Violent curvature kick snaps back to 100% (comm 2e-6). Uniform 2-edge betrayal (pre-shock K≈1.10) cauterizes to W_bet/W_true 0.092 vs Huber 0.347 (8/8 tests PASS; F₁₃ w0 imperfect at 43.6%).</p>
+      <svg viewBox="0 0 412 220" width="100%" style="display:block;height:212px" role="img" aria-label="Gate 4 post-kick and post-shock recovery">
+        <text x="169" y="12" text-anchor="middle" class="tiny-strong">Post-Shock Accuracy</text><text x="323" y="12" text-anchor="middle" class="tiny-strong">Comm Err (↓)</text><text x="0" y="30" class="subhead">Curvature Kick (eps = 2.0)</text><line x1="112.0" y1="36" x2="112.0" y2="82" class="axis"/><line x1="286.0" y1="36" x2="286.0" y2="82" class="axis"/><text x="106" y="50.0" text-anchor="end" class="tiny" font-weight="700">Live snap-back</text><rect x="112.0" y="41.5" width="114.0" height="11" rx="2.5" class="bar-live"/><text x="231.0" y="50.0" class="tiny" font-weight="700">100.0%</text><rect x="286.0" y="41.5" width="3.0" height="11" rx="2.5" class="bar-live" opacity="0.78"/><text x="294.0" y="50.0" class="tiny" font-weight="700">2.0e-06</text><text x="106" y="74.0" text-anchor="end" class="tiny">Frozen-R control</text><rect x="112.0" y="65.5" width="90.1" height="11" rx="2.5" class="bar-collapse"/><text x="207.1" y="74.0" class="tiny">79.0%</text><rect x="286.0" y="65.5" width="66.9" height="11" rx="2.5" class="bar-collapse" opacity="0.78"/><text x="357.9" y="74.0" class="tiny">2.17</text><text x="0" y="108" class="subhead">Online Betrayal (2 edges / world)</text><line x1="112.0" y1="114" x2="112.0" y2="210" class="axis"/><line x1="286.0" y1="114" x2="286.0" y2="210" class="axis"/><text x="106" y="128.0" text-anchor="end" class="tiny" font-weight="700">Live CLR cauterize</text><rect x="112.0" y="119.5" width="111.9" height="11" rx="2.5" class="bar-live"/><text x="228.9" y="128.0" class="tiny" font-weight="700">98.2%</text><rect x="286.0" y="119.5" width="8.9" height="11" rx="2.5" class="bar-live" opacity="0.78"/><text x="299.9" y="128.0" class="tiny" font-weight="700">0.29</text><text x="106" y="152.0" text-anchor="end" class="tiny">Huber post-shock</text><rect x="112.0" y="143.5" width="111.9" height="11" rx="2.5" class="bar-flow"/><text x="228.9" y="152.0" class="tiny">98.1%</text><rect x="286.0" y="143.5" width="25.5" height="11" rx="2.5" class="bar-flow" opacity="0.78"/><text x="316.5" y="152.0" class="tiny">0.83</text><text x="106" y="176.0" text-anchor="end" class="tiny">Ungated CLR</text><rect x="112.0" y="167.5" width="102.6" height="11" rx="2.5" class="bar-ablation"/><text x="219.6" y="176.0" class="tiny">90.0%</text><rect x="286.0" y="167.5" width="53.9" height="11" rx="2.5" class="bar-ablation" opacity="0.78"/><text x="344.9" y="176.0" class="tiny">1.75</text><text x="106" y="200.0" text-anchor="end" class="tiny">Frozen-K (stuck)</text><rect x="112.0" y="191.5" width="99.1" height="11" rx="2.5" class="bar-scramble"/><text x="216.1" y="200.0" class="tiny">87.0%</text><rect x="286.0" y="191.5" width="56.8" height="11" rx="2.5" class="bar-scramble" opacity="0.78"/><text x="347.8" y="200.0" class="tiny">1.84</text>
+      </svg>
+    </div>
+
+    <div class="card">
+      <h2>2B · Corrupted Primes (Gate 3) &amp; Clean Composites (Gate 2)</h2>
+      <p class="sub">Gate 3: 32/32 perfect primes (100%, comm 0.076 vs Huber 0.848); missed only repaired Huber IRLS acc (7+/0-, p_holm 0.060). Gate 2: clean composites tied frozen-K (honest null, p=0.88); F₁₇ SO(9) 98.7% &gt; SO(6) 61.0%.</p>
+      <svg viewBox="0 0 398 208" width="100%" style="display:block;height:178px" role="img" aria-label="Gate 3 corrupted primes and Gate 2 clean composites">
+        <text x="0" y="14" class="subhead">Corrupted Primes (32 F₁₃+F₁₉)</text><line x1="132.0" y1="20" x2="132.0" y2="116" class="axis"/><text x="126" y="32.0" text-anchor="end" class="tiny" font-weight="700">Live InfoNCE (32/32)</text><rect x="132.0" y="24.0" width="128.0" height="10.5" rx="2.5" class="bar-live"/><text x="265.0" y="32.0" class="tiny-strong">100.0%</text><text x="394" y="32.0" text-anchor="end" class="tiny">comm 0.08</text><text x="126" y="51.0" text-anchor="end" class="tiny">Huber flow + InfoNCE</text><rect x="132.0" y="43.0" width="125.8" height="10.5" rx="2.5" class="bar-flow"/><text x="262.8" y="51.0" class="tiny-strong">98.3%</text><text x="394" y="51.0" text-anchor="end" class="tiny">comm 0.85</text><text x="126" y="70.0" text-anchor="end" class="tiny">Live Nematic (R-X9)</text><rect x="132.0" y="62.0" width="124.5" height="10.5" rx="2.5" class="bar-ablation"/><text x="261.5" y="70.0" class="tiny-strong">97.3%</text><text x="394" y="70.0" text-anchor="end" class="tiny">comm 0.36</text><text x="126" y="89.0" text-anchor="end" class="tiny">Huber IRLS (repaired)</text><rect x="132.0" y="81.0" width="119.4" height="10.5" rx="2.5" class="bar-classic"/><text x="256.4" y="89.0" class="tiny-strong">93.3%</text><text x="394" y="89.0" text-anchor="end" class="tiny">comm 1.05</text><text x="126" y="108.0" text-anchor="end" class="tiny">Frozen-K + InfoNCE</text><rect x="132.0" y="100.0" width="86.4" height="10.5" rx="2.5" class="bar-scramble"/><text x="223.4" y="108.0" class="tiny-strong">67.5%</text><text x="394" y="108.0" text-anchor="end" class="tiny">comm 2.18</text><text x="0" y="138" class="subhead">Clean Composites (40 Z₁₅+Z₂₁)</text><line x1="132.0" y1="144" x2="132.0" y2="202" class="axis"/><text x="126" y="156.0" text-anchor="end" class="tiny" font-weight="700">Live InfoNCE (0% sh)</text><rect x="132.0" y="148.0" width="121.8" height="10.5" rx="2.5" class="bar-live"/><text x="258.8" y="156.0" class="tiny-strong">95.2%</text><text x="394" y="156.0" text-anchor="end" class="tiny">tie frz-K</text><text x="126" y="175.0" text-anchor="end" class="tiny">Frozen-K (clean null)</text><rect x="132.0" y="167.0" width="121.7" height="10.5" rx="2.5" class="bar-fork"/><text x="258.7" y="175.0" class="tiny-strong">95.1%</text><text x="394" y="175.0" text-anchor="end" class="tiny">p = 0.88</text><text x="126" y="194.0" text-anchor="end" class="tiny">Live Nematic (7.5% sh)</text><rect x="132.0" y="186.0" width="117.8" height="10.5" rx="2.5" class="bar-collapse"/><text x="254.8" y="194.0" class="tiny-strong">92.0%</text><text x="394" y="194.0" text-anchor="end" class="tiny">3/40 sh</text>
+      </svg>
+      <div class="kpi-row">
+        <div class="kpi"><div class="big">32 / 32</div><div class="cap">Corrupted Primes (100%)</div></div>
+        <div class="kpi"><div class="big">0 / 80</div><div class="cap">Shadows (vs 41/80 Nem)</div></div>
+        <div class="kpi"><div class="big">0.998</div><div class="cap">3D Bond Memory AUROC</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>PIN <code>c1c5475</code> · Archive <code>eb32061</code> · Foundation <code>9cc45d69</code></span>
+    <span>Audit: <code>VERIFIED WITH CAVEATS</code> · Empirical tier: <code>PRELIMINARY / EXPLORATORY</code></span>
+  </footer>
+</div>
+</body>
+</html>

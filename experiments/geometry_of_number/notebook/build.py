@@ -19,6 +19,7 @@ CHAPTERS = {DOC / name: slug for name, slug in [
     ("README.md", "notebook"), ("RESPONSE.md", "response"),
     ("PROGRAM.md", "research"), ("LEAN.md", "proofs")]}
 FIGURES = {
+    DATA / "faithful_crystal/comparison.html": ("faithful-crystal", "When crystals refuse to collapse into shadows", 880, 1680),
     DATA / "arith_clash/comparison.html": ("arith-clash", "When addition and multiplication clash on a living gauge lattice", 960, 1420),
     DATA / "river_flood/comparison.html": ("river", "Can a living map survive a flood?", 900, 1080),
     DATA / "hidden_source/comparison.html": ("hidden", "Can the reader learn which absences matter?", 655, 850),
@@ -94,7 +95,7 @@ def checked_proofs():
                    "discover_acceleration", "unknown_rules_proof", "blind_rules_proof",
                    "sign_chain_proof", "small_sample_proof",
                    "exception_proof", "exception_likelihood", "exception_gap", "hidden_exposure", "hidden_mixture",
-                   "river_flood_proof", "arith_clash_proof"):
+                   "river_flood_proof", "arith_clash_proof", "faithful_crystal_proof"):
         folder = TRACK / prefix
         receipt = folder / "receipt.json"
         item = json.loads(receipt.read_bytes())
@@ -176,7 +177,8 @@ def chapter(source, references):
                      ("When is an absence a clue?", "exception"),
                      ("Can the reader learn which absences matter?", "hidden"),
                      ("Can a living map survive a flood?", "river"),
-                     ("When addition and multiplication clash", "arith-clash")],
+                     ("When addition and multiplication clash", "arith-clash"),
+                     ("When crystals refuse to collapse into shadows", "faithful-crystal")],
     }
     for title, fig in illustrations.get(prefix, []):
         pattern = re.compile('(<h3 id="' + prefix + '-' + slug(title) + '".*?)(?=<h3 |$)', re.S)
@@ -201,7 +203,7 @@ def build():
     sources = set(proof_files)
     for folder in ("offset_probe", "primes/depth", "role_blind", "compatibility", "compatibility_tie",
                    "ask_once", "ask_closure", "discover", "unknown_rules", "exception", "hidden_source",
-                   "river_flood", "arith_clash"):
+                   "river_flood", "arith_clash", "faithful_crystal"):
         sources.add(DATA / folder / "SHA256SUMS")
         for name in ("PROTOCOL.md", "REVIEW.md", "POST_RUN_REVIEW.md", "REPLAY.md"):
             sources.add(TRACK / folder / name)
