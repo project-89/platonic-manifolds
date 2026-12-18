@@ -301,41 +301,40 @@ def forward_with_last_prefix_patch(model, input_ids, attn_mask, cut: int, patch_
 
 
 def check_steering_parity(model, tok, neutral_prefix: str, cut: int, device: str) -> dict:
-    """Mandatory causal-injection parity check: noop=0, prefix=0, before=0, head=0, zero_change>0."""
+    """Exact M2D-L11 / ladder.py causal-injection parity check: noop=0, prefix=0, before=0, head=0, zero_change>0."""
     import torch
 
     prefix_ids = tok.encode(neutral_prefix, add_special_tokens=False)
-    cont_ids = tok.encode(" adjacent carbons on the ring.", add_special_tokens=False)
-    full_ids = torch.tensor([prefix_ids + cont_ids], dtype=torch.long, device=device)
-    attn = torch.ones_like(full_ids)
     patch_pos = len(prefix_ids) - 1
+    suffix_a = tok.encode(" adjacent carbons on the ring.", add_special_tokens=False)
+    suffix_b = tok.encode(" opposite carbons across the ring.", add_special_tokens=False)
+    m = min(len(suffix_a), len(suffix_b))
+    tokens = torch.tensor(
+        [prefix_ids + suffix_a[:m], prefix_ids + suffix_b[:m]],
+        dtype=torch.long,
+        device=device,
+    )
+    mask = torch.ones_like(tokens)
 
     with torch.inference_mode():
-        h_clean, h_cut = forward_with_last_prefix_patch(model, full_ids, attn, cut, patch_pos, None)
-        h_noop, _ = forward_with_last_prefix_patch(model, full_ids, attn, cut, patch_pos, h_cut)
-        h_zero, _ = forward_with_last_prefix_patch(model, full_ids, attn, cut, patch_pos, torch.zeros_like(h_cut))
-        logits_clean = model.lm_head(h_clean)
-        logits_noop = model.lm_head(h_noop)
-        logits_zero = model.lm_head(h_zero)
-        # Also verify prefix-only capture matches full-sequence capture at patch_pos
-        p_ids = torch.tensor([prefix_ids], dtype=torch.long, device=device)
-        _, h_cut_prefix = forward_with_last_prefix_patch(model, p_ids, torch.ones_like(p_ids), cut, patch_pos, None)
+        h_nat, native_vec = forward_with_last_prefix_patch(model, tokens, mask, cut, patch_pos, None)
+        h_noop, _ = forward_with_last_prefix_patch(model, tokens, mask, cut, patch_pos, native_vec)
+        h_zero, _ = forward_with_last_prefix_patch(
+            model, tokens, mask, cut, patch_pos, torch.zeros_like(native_vec)
+        )
+        ref_logits = model(input_ids=tokens, attention_mask=mask, use_cache=False, return_dict=True).logits
 
-        noop_diff = float((logits_noop - logits_clean).abs().max().item())
-        prefix_diff = float((h_cut_prefix - h_cut).abs().max().item())
-        before_diff = float((h_zero[:, :patch_pos, :] - h_clean[:, :patch_pos, :]).abs().max().item())
-        zero_change = float((logits_zero[:, patch_pos:, :] - logits_clean[:, patch_pos:, :]).abs().max().item())
-        head_direct = model(input_ids=full_ids, attention_mask=attn, use_cache=False).logits
-        head_diff = float((head_direct - logits_clean).abs().max().item())
+        def _err(a, b) -> float:
+            return float((a.float() - b.float()).abs().max().item())
 
-    out = {
-        "noop": noop_diff,
-        "prefix": prefix_diff,
-        "before": before_diff,
-        "head": head_diff,
-        "zero_change": zero_change,
-    }
-    if noop_diff != 0.0 or prefix_diff != 0.0 or before_diff != 0.0 or head_diff != 0.0 or zero_change <= 0.0:
+        out = {
+            "noop": _err(h_nat, h_noop),
+            "prefix": _err(h_nat[0, : len(prefix_ids)], h_nat[1, : len(prefix_ids)]),
+            "before": _err(h_nat[:, :patch_pos], h_zero[:, :patch_pos]),
+            "zero_change": _err(h_nat[:, patch_pos:], h_zero[:, patch_pos:]),
+            "head": _err(model.lm_head(h_nat), ref_logits),
+        }
+    if max(out[k] for k in ("noop", "prefix", "before", "head")) != 0.0 or out["zero_change"] <= 0.0:
         raise RuntimeError(f"Steering parity check FAILED at cut={cut}: {out}")
     return out
 
