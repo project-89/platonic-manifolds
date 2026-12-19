@@ -22,7 +22,7 @@ from .cavity_summary import (ALPHA, TRAP_WEIGHTS, _d1_arm_losses,
                              _d2_brier_and_balacc, _evaluate_iut_gate,
                              _holm_adjust, _invalid_contrast, _seed_from_tag,
                              paired_group_diff_stats)
-from .cavity_transfer import _gamma_matched_state
+from .cavity_transfer import _align_and_score_coords, _gamma_matched_state
 from .fullfield_transfer import fit_dual_target_chart
 
 
@@ -300,6 +300,21 @@ def test_statistical_exactness_and_sham_non_ensembling():
                                             "bad": _invalid_contrast("bad")})
     require(g_inv["invalid"] and g_inv["max_p_raw"] == 1.0 and g_inv["min_delta"] is None,
             "Invalid comparator failed to invalidate IUT gate")
+
+    # 5. Rank-deficient source coordinate graceful invalidation check (_align_and_score_coords)
+    rng_rk = np.random.default_rng(777)
+    y_tr_rk = rng_rk.standard_normal((24, 16))
+    y_te_rk = rng_rk.standard_normal((10, 16))
+    chart_rk = fit_dual_target_chart(y_tr_rk, y_te_rk, dim=8, post_proj_unit=False)
+    low_tr = rng_rk.standard_normal((24, 4)) @ rng_rk.standard_normal((4, 12))
+    low_te = rng_rk.standard_normal((10, 4)) @ rng_rk.standard_normal((4, 12))
+    full_tr = rng_rk.standard_normal((24, 12))
+    full_te = rng_rk.standard_normal((10, 12))
+    sc_rk, _, _, _, rks = _align_and_score_coords(
+        {"full_arm": (full_tr, full_te), "low_rank_arm": (low_tr, low_te)}, [], {}, chart_rk, width=8
+    )
+    require(sc_rk["full_arm"] is not None and sc_rk["low_rank_arm"] is None and rks["low_rank_arm"] == 4,
+            f"Rank-deficient graceful invalidation failed: rks={rks}")
 
 
 def test_cohort_seals_and_outcome_blind_geometry():

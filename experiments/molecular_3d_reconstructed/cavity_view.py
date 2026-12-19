@@ -167,7 +167,7 @@ def render_comparison_html(summary):
 
     gate_rows = []
     for gkey, g in decs.items():
-        badge_cls = "pass" if g["verdict"] == "PASS" else "null"
+        badge_cls = "pass" if g["verdict"] == "PASS" else ("invalid" if g["verdict"] == "INVALID" else "null")
         gate_rows.append(
             f"<tr><td><code>{_esc(gkey)}</code></td>"
             f"<td>{g['n_raw_sig']}/{g['n_contrasts']} (pos: {g['n_positive']}/{g['n_contrasts']})</td>"
@@ -199,6 +199,9 @@ def render_comparison_html(summary):
         "static_kridge_full_g001", "static_kridge_full_g01", "static_kridge_full_g1", "static_kridge_full_g10",
         "static_nw_full", "spelling",
     )
+    def _fmt_pct(v, digits=2):
+        return "—" if v is None else f"{float(v):.{digits}f}%"
+
     d3_rows = []
     for arm in d3_order:
         if arm not in d3_sb:
@@ -207,8 +210,8 @@ def render_comparison_html(summary):
         z = d3_z.get(arm, {})
         d3_rows.append(
             f"<tr><td><code>{_esc(arm)}</code></td>"
-            f"<td>{_fmt(q['mol_top10_pct'], 2)}%</td><td>{_fmt(q['comp_top10_pct'], 2)}%</td><td>{_fmt(q['mol_cos'], 4)}</td>"
-            f"<td>{_fmt(z.get('mol_top10_pct'), 2)}%</td><td>{_fmt(z.get('mol_cos'), 4)}</td></tr>"
+            f"<td>{_fmt_pct(q['mol_top10_pct'], 2)}</td><td>{_fmt_pct(q['comp_top10_pct'], 2)}</td><td>{_fmt(q['mol_cos'], 4)}</td>"
+            f"<td>{_fmt_pct(z.get('mol_top10_pct'), 2)}</td><td>{_fmt(z.get('mol_cos'), 4)}</td></tr>"
         )
 
     chan_svg = _render_channel_svg(summary["living_physics"])
@@ -229,6 +232,7 @@ def render_comparison_html(summary):
   .badge {{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }}
   .badge.pass {{ background: #dcfce7; color: #166534; }}
   .badge.null {{ background: #f1f5f9; color: #475569; }}
+  .badge.invalid {{ background: #fee2e2; color: #991b1b; }}
   .badge.tier {{ background: #fef3c7; color: #92400e; }}
   table {{ width: 100%; border-collapse: collapse; font-size: 12.5px; }}
   th, td {{ border-bottom: 1px solid #e2e8f0; padding: 6px 8px; text-align: left; }}

@@ -487,8 +487,13 @@ def _align_and_score_coords(coord_map, sham_coords, direct_preds, target_chart, 
                 scores_extra[arm] = None
             continue
         x_tr, x_te = pair
-        a_tr, a_te, rk = dual_pca_align(x_tr, x_te, width=width, strict_rank=True)
+        a_tr, a_te, rk = dual_pca_align(x_tr, x_te, width=width, strict_rank=False)
         ranks[arm] = int(rk)
+        if a_tr is None:
+            scores[arm] = None
+            if extra_target is not None:
+                scores_extra[arm] = None
+            continue
         pred = a_te @ rotate(a_tr, target_chart["c_tr"])
         scores[arm] = score_language_predictions(pred, target_chart["q_target"])
         if extra_target is not None:

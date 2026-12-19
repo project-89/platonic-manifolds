@@ -619,14 +619,15 @@ def summarize_m3d21(d1_fixed, d1_sec, d2_rec, d3_rec, cohort_meta, custody_meta)
         },
         qwen_256_gen465_h4={
             comp: _gain_contrast(
-                q256_t10["pauli_e7c_frozen"][gen_mask_d3], q256_t10[comp][gen_mask_d3],
+                None if q256_t10["pauli_e7c_frozen"] is None else q256_t10["pauli_e7c_frozen"][gen_mask_d3],
+                None if q256_t10[comp] is None else q256_t10[comp][gen_mask_d3],
                 g_d3[gen_mask_d3], tag=f"D3:gen465_h4:{comp}", weights_by_size=True
             )
             for comp in H4_COMPARATORS
         },
         qwen_256_gen465_h5={
             comp: _gain_contrast(
-                q256_t10["cav_live"][gen_mask_d3],
+                None if q256_t10["cav_live"] is None else q256_t10["cav_live"][gen_mask_d3],
                 None if q256_t10[comp] is None else q256_t10[comp][gen_mask_d3],
                 g_d3[gen_mask_d3], tag=f"D3:gen465_h5:{comp}", weights_by_size=True
             )
