@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment R-X14 — Squarefree Composite-Ladder Collapse-Phase Diagram &amp; Tail-Powered Closure</title>
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground, #111827);
+    line-height: 1.45;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 100%;
+  }
+  .header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border, #d1d5db);
+    background: var(--secondary, #f3f4f6);
+    color: var(--foreground, #111827);
+    white-space: nowrap;
+  }
+  .badge.pass {
+    background: var(--accent-surface, rgba(16, 185, 129, 0.14));
+    color: var(--success, #047857);
+    border-color: var(--success, #10b981);
+  }
+  .badge.mixed {
+    background: var(--warning-surface, rgba(245, 158, 11, 0.16));
+    color: var(--warning, #b45309);
+    border-color: var(--warning, #f59e0b);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 600px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted-foreground, #94a3b8);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .kpi-val {
+    font-size: 18px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    margin-top: 2px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #94a3b8);
+    margin-top: 2px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid var(--border, #d1d5db);
+    background: var(--secondary, #f3f4f6);
+    color: var(--foreground, #111827);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+  }
+  .tab-btn.active {
+    background: var(--primary, #2563eb);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #2563eb);
+  }
+  .panel {
+    display: none;
+  }
+  .panel.active {
+    display: block;
+  }
+  .card {
+    background: var(--card, #ffffff);
+    border: 1px solid var(--border, #e5e7eb);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--muted-foreground, #94a3b8);
+    margin: 0 0 10px 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  svg.chart {
+    width: 100%;
+    height: 230px;
+    display: block;
+    overflow: visible;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground, #94a3b8);
+    margin-top: 6px;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin-top: 8px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 5px 5px;
+    border-bottom: 1px solid var(--border, #e5e7eb);
+    white-space: nowrap;
+  }
+  th {
+    color: var(--muted-foreground, #94a3b8);
+    font-weight: 600;
+    font-size: 10.5px;
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--font-mono);
+  }
+  .tag-pass { color: var(--success, #10b981); font-weight: 700; }
+  .tag-fail { color: var(--destructive, #ef4444); font-weight: 700; }
+  .note {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #94a3b8);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header-row">
+    <h1 class="title">R-X14 · Squarefree Composite-Ladder Collapse-Phase Diagram &amp; Tail-Powered Closure</h1>
+    <div class="badges">
+      <span class="badge pass">Lean 4: 21 decls · 0 sorry</span>
+      <span class="badge mixed">Audited: 90/93 checks · 3/5 strict gates</span>
+      <span class="badge pass">0/184 live collapses (α=0.25)</span>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Live Collapses (G2–G5)</div>
+      <div class="kpi-val" style="color:var(--success,#059669)">0 / 184</div>
+      <div class="kpi-sub">0.0% at α=0.25 (max_cos ≤ 0.917)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Fixed-Floor Ladder Cliff</div>
+      <div class="kpi-val" style="color:var(--destructive,#dc2626)">44→88%</div>
+      <div class="kpi-sub">Z₃₀→Z₄₂→Z₆₆→Z₇₀ (46/64 collapsed)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Adelic Cross-Place Rescue</div>
+      <div class="kpi-val" style="color:var(--primary,#2563eb)">+9.93 pp</div>
+      <div class="kpi-sub">94.7% vs 84.8% (n=48, p=8.6e−6)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Z₇₀ Exploratory Finding</div>
+      <div class="kpi-val" style="color:var(--warning,#d97706)">×3 Pruned</div>
+      <div class="kpi-sub">82.9% comp despite 0/16 collapses</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="t1" role="tab" aria-selected="true">1 · Collapse Cliff</button>
+    <button class="tab-btn" data-tab="t2" role="tab" aria-selected="false">2 · α-Phase Curve</button>
+    <button class="tab-btn" data-tab="t3" role="tab" aria-selected="false">3 · 48-World Closures</button>
+    <button class="tab-btn" data-tab="t4" role="tab" aria-selected="false">4 · Z₇₀ ×3 Diagnosis</button>
+  </div>
+
+  <!-- TAB 1 -->
+  <div id="t1" class="panel active">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Operational Collapse Rate Along Composite Ladder (Gate 3, n=16/rung)</div>
+        <div class="card-sub">Fixed floor (γd=0.50) climbs strictly with c*(N) — even across D=14 (Z₆₆) → D=12 (Z₇₀)</div>
+        <svg id="svg-cliff" class="chart" viewBox="0 0 340 230"></svg>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--success,#10b981)"></span>Live Equilibrium (α=0.25): 0/64</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--destructive,#ef4444)"></span>Fixed Floor (γd=0.50): 46/64</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Held-Out vs Unseen Composition Accuracy (Gate 3, n=16/rung)</div>
+        <div class="card-sub">Live held accuracy ≥ 94.8% everywhere; Z₇₀ unseen ×33 dips to 82.9% (4/16 ×3-pruned worlds)</div>
+        <svg id="svg-acc" class="chart" viewBox="0 0 340 230"></svg>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-1,#10b981)"></span>Live Held</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-2,#3b82f6)"></span>Live Unseen Comp</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--destructive,#ef4444)"></span>Fixed γd=0.50 Held</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modulus</th><th>Group</th><th class="num">c*(N)</th><th class="num">β_min</th>
+              <th class="num">Live Col</th><th class="num">Fixed Col</th>
+              <th class="num">Held</th><th class="num">Comp</th><th class="num">Fix Held</th><th class="num">W_r</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1 · Z₃₀ (2·3·5)</td><td>SO(8)</td><td class="num">0.4915</td><td class="num">6.62</td><td class="num tag-pass">0/16</td><td class="num tag-fail">7/16 (43.8%)</td><td class="num">98.8%</td><td class="num">97.1%</td><td class="num">74.2%</td><td class="num">0.0145</td></tr>
+            <tr><td>2 · Z₄₂ (2·3·7)</td><td>SO(10)</td><td class="num">0.5059</td><td class="num">7.52</td><td class="num tag-pass">0/16</td><td class="num tag-fail">12/16 (75.0%)</td><td class="num">98.5%</td><td class="num">95.2%</td><td class="num">47.3%</td><td class="num">0.0111</td></tr>
+            <tr><td>3 · Z₆₆ (2·3·11)</td><td>SO(14)</td><td class="num">0.5182</td><td class="num">8.67</td><td class="num tag-pass">0/16</td><td class="num tag-fail">13/16 (81.2%)</td><td class="num">95.7%</td><td class="num">94.3%</td><td class="num">36.1%</td><td class="num">0.0106</td></tr>
+            <tr><td>4 · Z₇₀ (2·5·7)</td><td>SO(12)</td><td class="num">0.5364</td><td class="num">9.13</td><td class="num tag-pass">0/16</td><td class="num tag-fail">14/16 (87.5%)</td><td class="num">94.8%</td><td class="num tag-fail">82.9%</td><td class="num">31.1%</td><td class="num">0.0060</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">Pooled Gate 3 (n=64, 12/12 Holm contrasts PASS): Live vs Fixed +49.8 pp (p=1.3e−13), vs Abelian +36.2 pp (p=6.5e−19), vs Nematic +93.9 pp (p=6.5e−19), vs Frozen-K cos +0.070 (p=2.6e−13).</div>
+    </div>
+  </div>
+
+  <!-- TAB 2 -->
+  <div id="t2" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Collapse Rate Across α-Sweep (Gate 4, n=12/modulus)</div>
+        <div class="card-sub">Empirical collapse knee shifts upward from Z₄₂ (0% by α=0.15) to Z₇₀ (0% by α=0.25)</div>
+        <svg id="svg-phase-col" class="chart" viewBox="0 0 340 230"></svg>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-2,#3b82f6)"></span>Z₄₂ (SO(10), α_crit=0.407)</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-4,#f59e0b)"></span>Z₇₀ (SO(12), α_crit=0.525)</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Maximum Off-Diagonal Site Cosine vs α (Lower = Better Separation)</div>
+        <div class="card-sub">α=0.45 sharpens separation over α=0.08 by 0.129 (19/24 wins; p_sign=0.0033 missed &lt;0.001 cutoff)</div>
+        <svg id="svg-phase-mcos" class="chart" viewBox="0 0 340 230"></svg>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-2,#3b82f6)"></span>Z₄₂ max_cos</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-4,#f59e0b)"></span>Z₇₀ max_cos</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--muted-foreground,#94a3b8)"></span>Dashed: 0.95 collapse proxy</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>α</th>
+              <th class="num">Z₄₂ Col</th><th class="num">Z₄₂ Held</th><th class="num">Z₄₂ max_cos</th><th class="num">Z₄₂ W_r</th>
+              <th class="num">Z₇₀ Col</th><th class="num">Z₇₀ Held</th><th class="num">Z₇₀ max_cos</th><th class="num">Z₇₀ W_r</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>0.03</td><td class="num tag-fail">8/12 (66.7%)</td><td class="num">50.3%</td><td class="num">0.920</td><td class="num">0.1187</td><td class="num tag-fail">9/12 (75.0%)</td><td class="num">38.8%</td><td class="num">0.904</td><td class="num">0.1008</td></tr>
+            <tr><td>0.08</td><td class="num">1/12 (8.3%)</td><td class="num">98.3%</td><td class="num">0.611</td><td class="num">0.0273</td><td class="num">2/12 (16.7%)</td><td class="num">91.7%</td><td class="num">0.643</td><td class="num">0.0191</td></tr>
+            <tr><td>0.15</td><td class="num tag-pass">0/12 (0.0%)</td><td class="num">100.0%</td><td class="num">0.519</td><td class="num">0.0092</td><td class="num">1/12 (8.3%)</td><td class="num">97.1%</td><td class="num">0.578</td><td class="num">0.0083</td></tr>
+            <tr><td>0.25</td><td class="num tag-pass">0/12 (0.0%)</td><td class="num">99.2%</td><td class="num">0.510</td><td class="num">0.0080</td><td class="num tag-pass">0/12 (0.0%)</td><td class="num">98.3%</td><td class="num">0.535</td><td class="num">0.0064</td></tr>
+            <tr><td>0.45</td><td class="num tag-pass">0/12 (0.0%)</td><td class="num">99.2%</td><td class="num">0.502</td><td class="num">0.0075</td><td class="num tag-pass">0/12 (0.0%)</td><td class="num">98.3%</td><td class="num">0.494</td><td class="num">0.0048</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">Gate 4 passed 14/15 checks. Exploratory α=0.45 vs α=0.25 held accuracy difference is exactly 0.00 pp (22 ties, 1W/1L); both regimes remain strictly empirical for dynamical collapse.</div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div id="t3" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Gate 2 — Tail-Powered High-Degree Z₃₀ (n=48, 9/9 PASS)</div>
+        <div class="card-sub">Live eq (α=0.25) clears 0/48 collapses vs 19/48 (39.6%) for Fixed γd=0.50</div>
+        <svg id="svg-g2" class="chart" viewBox="0 0 340 230"></svg>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-1,#10b981)"></span>Held-Out Accuracy</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-2,#3b82f6)"></span>Held Cosine</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Gate 5 — Coupled Adelic Aff⁺(ℝ)×SO(8) (n=48, 14/14 PASS)</div>
+        <div class="card-sub">Closes R-X13 Gate 6 (+12.6 pp Fin vs R-X12) &amp; confirms +9.93 pp Arch cross-place rescue</div>
+        <svg id="svg-g5" class="chart" viewBox="0 0 340 230"></svg>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-1,#10b981)"></span>Finite Place Held</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-2,#3b82f6)"></span>Archimedean Held</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Gate · Confirmatory Contrast (n=48)</th><th class="num">Live</th><th class="num">Control</th><th class="num">Gain</th><th class="num">95% CI</th><th class="num">Holm p</th><th>Verdict</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>G2 · Z₃₀ Held vs Fixed γd=0.50</td><td class="num">98.3%</td><td class="num">76.5%</td><td class="num">+21.8 pp</td><td class="num">[+13.5, +30.5]</td><td class="num">1.9e−6</td><td class="tag-pass">PASS</td></tr>
+            <tr><td>G2 · Z₃₀ max_cos vs Fixed γd=0.50</td><td class="num">0.542</td><td class="num">0.715</td><td class="num">−0.173</td><td class="num">[0.111, 0.240]</td><td class="num">6.2e−7</td><td class="tag-pass">PASS</td></tr>
+            <tr><td>G2 · Z₃₀ Held Cos vs Frozen-K</td><td class="num">0.990</td><td class="num">0.899</td><td class="num">+0.091</td><td class="num">[0.078, 0.105]</td><td class="num">1.3e−11</td><td class="tag-pass">PASS</td></tr>
+            <tr><td>G5 · Adelic Fin Held vs R-X12 Anneal</td><td class="num">98.8%</td><td class="num">86.1%</td><td class="num">+12.6 pp</td><td class="num">[+5.3, +21.1]</td><td class="num">0.0059</td><td class="tag-pass">PASS</td></tr>
+            <tr><td>G5 · Adelic Fin Collapse vs R-X12</td><td class="num">0/48</td><td class="num">10/48</td><td class="num">−20.8 pp</td><td class="num">[+10.4, +33.3]</td><td class="num">0.0020</td><td class="tag-pass">PASS</td></tr>
+            <tr><td>G5 · Adelic Arch Rescue vs Decoupled</td><td class="num">94.7%</td><td class="num">84.8%</td><td class="num">+9.93 pp</td><td class="num">[+6.3, +13.9]</td><td class="num">8.6e−6</td><td class="tag-pass">PASS</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">Exploratory Adelic tradeoffs preserved explicitly: Live Arch vs R-X12 was −2.57 pp (94.7% vs 97.3%); Live Fin vs Decoupled was −0.21 pp (98.8% vs 99.0%); shared lie weight W_sh dropped 380× (0.00013 vs 0.0498 decoupled, p=1.7e−13).</div>
+    </div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div id="t4" class="panel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Exploratory Diagnosis: Selective ×3 Bond Pruning on Z₇₀ (Seed 700110)</div>
+        <div class="card-sub">Auditor checkpoint replay: fast ×11 (order 3) locks in while slow ×3 (order 12) is pruned with lies</div>
+        <svg id="svg-pruning" class="chart" viewBox="0 0 340 230"></svg>
+        <div class="legend">
+          <span class="legend-item"><span class="swatch" style="background:var(--chart-1,#10b981)"></span>Genuine ×11 Bonds</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--warning,#f59e0b)"></span>Genuine ×3 Bonds</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--destructive,#ef4444)"></span>Planted Lies</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Program Arc: R-X11 → R-X12 → R-X13 → R-X14</div>
+        <div class="card-sub">Audited progression on pinned Foundation 18f6765b3 (all negative gates preserved)</div>
+        <div class="table-wrap" style="margin-top:4px">
+          <table>
+            <thead>
+              <tr><th>Exp</th><th class="num">Lean</th><th class="num">Worlds</th><th class="num">Checks</th><th>Strict</th><th>Key Breakthrough / Honest Limit</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>R-X11</td><td class="num">32</td><td class="num">106</td><td class="num">51/56</td><td class="tag-fail">3/6</td><td>Open SL(2,ℝ) logs &amp; fork; compact shadows</td></tr>
+              <tr><td>R-X12</td><td class="num">17</td><td class="num">111</td><td class="num">79/83</td><td class="tag-fail">4/6</td><td>D=4→9 spawn &amp; open cooling; cold-floor collapse</td></tr>
+              <tr><td>R-X13</td><td class="num">15</td><td class="num">137</td><td class="num">89/91</td><td class="tag-fail">4/6</td><td>α=0.25 degree law; 100% Z₃₀/Z₄₂; 2 tie-sparse misses</td></tr>
+              <tr><td><strong>R-X14</strong></td><td class="num"><strong>21</strong></td><td class="num"><strong>193</strong></td><td class="num"><strong>90/93</strong></td><td class="tag-fail"><strong>3/5</strong></td><td><strong>0/184 collapses, G2 &amp; G5 closed; Z₇₀ ×3 pruning</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note">Next frontier (R-X15): operator-balanced living CLR / warm positive mobility ramp so fast short-orbit operators cannot prematurely starve slow full-orbit multipliers.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function txt(text, attrs, parent) {
+    const n = el("text", attrs, parent);
+    n.textContent = text;
+    return n;
+  }
+  const C = {
+    fg: "var(--foreground, #111827)",
+    muted: "var(--muted-foreground, #94a3b8)",
+    grid: "var(--border, #e5e7eb)",
+    success: "var(--success, #10b981)",
+    green: "var(--chart-1, #10b981)",
+    blue: "var(--chart-2, #3b82f6)",
+    amber: "var(--chart-4, #f59e0b)",
+    red: "var(--destructive, #ef4444)",
+  };
+
+  function drawAxes(svg, W, H, pad, yTicks, yFmt) {
+    const x0 = pad.l, x1 = W - pad.r, y0 = H - pad.b, y1 = pad.t;
+    for (const t of yTicks) {
+      const y = y0 - t * (y0 - y1);
+      el("line", { x1: x0, x2: x1, y1: y, y2: y, stroke: C.grid, "stroke-width": 1 }, svg);
+      txt(yFmt(t), { x: x0 - 6, y: y + 3.5, "text-anchor": "end", "font-size": 10, fill: C.muted, "font-family": "var(--font-mono)" }, svg);
+    }
+    el("line", { x1: x0, x2: x1, y1: y0, y2: y0, stroke: C.muted, "stroke-width": 1 }, svg);
+    return { x0, x1, y0, y1, w: x1 - x0, h: y0 - y1 };
+  }
+
+  // 1a. Collapse Cliff Bar Chart
+  (function() {
+    const svg = document.getElementById("svg-cliff");
+    const pad = { l: 38, r: 10, t: 18, b: 42 };
+    const ax = drawAxes(svg, 340, 230, pad, [0, 0.25, 0.5, 0.75, 1.0], v => Math.round(v * 100) + "%");
+    const items = [
+      { lbl: "Z₃₀", sub: "D=8", live: 0, fix: 0.4375 },
+      { lbl: "Z₄₂", sub: "D=10", live: 0, fix: 0.75 },
+      { lbl: "Z₆₆", sub: "D=14", live: 0, fix: 0.8125 },
+      { lbl: "Z₇₀", sub: "D=12", live: 0, fix: 0.875 },
+    ];
+    const step = ax.w / items.length;
+    items.forEach((d, i) => {
+      const cx = ax.x0 + step * (i + 0.5);
+      const bw = 22;
+      // live bar (zero baseline marker)
+      el("rect", { x: cx - bw - 2, y: ax.y0 - 3, width: bw, height: 3, fill: C.success, rx: 1 }, svg);
+      txt("0%", { x: cx - bw / 2 - 2, y: ax.y0 - 7, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: C.success }, svg);
+      // fixed bar
+      const fh = d.fix * ax.h;
+      el("rect", { x: cx + 2, y: ax.y0 - fh, width: bw, height: fh, fill: C.red, rx: 3 }, svg);
+      txt((d.fix * 100).toFixed(0) + "%", { x: cx + bw / 2 + 2, y: ax.y0 - fh - 5, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: C.red }, svg);
+      txt(d.lbl, { x: cx, y: ax.y0 + 15, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: C.fg }, svg);
+      txt(d.sub, { x: cx, y: ax.y0 + 28, "text-anchor": "middle", "font-size": 9.5, fill: C.muted }, svg);
+    });
+  })();
+
+  // 1b. Ladder Accuracy Bar Chart
+  (function() {
+    const svg = document.getElementById("svg-acc");
+    const pad = { l: 38, r: 10, t: 18, b: 42 };
+    const ax = drawAxes(svg, 340, 230, pad, [0, 0.25, 0.5, 0.75, 1.0], v => Math.round(v * 100) + "%");
+    // 90% threshold line
+    const y90 = ax.y0 - 0.90 * ax.h;
+    el("line", { x1: ax.x0, x2: ax.x1, y1: y90, y2: y90, stroke: C.muted, "stroke-dasharray": "4,3", "stroke-width": 1 }, svg);
+    const items = [
+      { lbl: "Z₃₀", lh: 0.9875, lc: 0.9708, fh: 0.7425 },
+      { lbl: "Z₄₂", lh: 0.9854, lc: 0.9524, fh: 0.4729 },
+      { lbl: "Z₆₆", lh: 0.9571, lc: 0.9432, fh: 0.3607 },
+      { lbl: "Z₇₀", lh: 0.9482, lc: 0.8286, fh: 0.3107 },
+    ];
+    const step = ax.w / items.length;
+    items.forEach((d, i) => {
+      const cx = ax.x0 + step * (i + 0.5);
+      const bw = 16;
+      const vals = [
+        { v: d.lh, c: C.green, dx: -bw - 2 },
+        { v: d.lc, c: C.blue, dx: 0 },
+        { v: d.fh, c: C.red, dx: bw + 2 },
+      ];
+      vals.forEach(b => {
+        const h = b.v * ax.h;
+        el("rect", { x: cx + b.dx - bw / 2, y: ax.y0 - h, width: bw, height: h, fill: b.c, rx: 2 }, svg);
+      });
+      txt((d.lc * 100).toFixed(0) + "%", { x: cx, y: ax.y0 - d.lc * ax.h - 4, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: d.lc < 0.90 ? C.red : C.blue }, svg);
+      txt(d.lbl, { x: cx, y: ax.y0 + 15, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: C.fg }, svg);
+    });
+  })();
+
+  // 2a & 2b. Phase curves
+  function drawPhase(svgId, series, yTicks, yFmt, refY) {
+    const svg = document.getElementById(svgId);
+    const pad = { l: 40, r: 16, t: 18, b: 36 };
+    const ax = drawAxes(svg, 340, 230, pad, yTicks, yFmt);
+    const xs = [0.03, 0.08, 0.15, 0.25, 0.45];
+    const xPos = idx => ax.x0 + 18 + (idx / (xs.length - 1)) * (ax.w - 36);
+    if (refY !== null) {
+      const yr = ax.y0 - refY * ax.h;
+      el("line", { x1: ax.x0, x2: ax.x1, y1: yr, y2: yr, stroke: C.muted, "stroke-dasharray": "4,3", "stroke-width": 1 }, svg);
+    }
+    xs.forEach((a, i) => {
+      txt(a.toFixed(2), { x: xPos(i), y: ax.y0 + 16, "text-anchor": "middle", "font-size": 10, "font-family": "var(--font-mono)", fill: C.fg }, svg);
+    });
+    txt("Repulsion α", { x: ax.x0 + ax.w / 2, y: ax.y0 + 30, "text-anchor": "middle", "font-size": 10, fill: C.muted }, svg);
+    series.forEach(s => {
+      const pts = s.vals.map((v, i) => `${xPos(i)},${ax.y0 - v * ax.h}`).join(" ");
+      el("polyline", { points: pts, fill: "none", stroke: s.color, "stroke-width": 2.4 }, svg);
+      s.vals.forEach((v, i) => {
+        el("circle", { cx: xPos(i), cy: ax.y0 - v * ax.h, r: 4, fill: s.color }, svg);
+      });
+    });
+  }
+  drawPhase("svg-phase-col", [
+    { color: C.blue, vals: [0.6667, 0.0833, 0.0, 0.0, 0.0] },
+    { color: C.amber, vals: [0.75, 0.1667, 0.0833, 0.0, 0.0] },
+  ], [0, 0.25, 0.5, 0.75, 1.0], v => Math.round(v * 100) + "%", null);
+  drawPhase("svg-phase-mcos", [
+    { color: C.blue, vals: [0.9195, 0.6106, 0.5189, 0.5104, 0.5021] },
+    { color: C.amber, vals: [0.9041, 0.6425, 0.5782, 0.5351, 0.4936] },
+  ], [0, 0.25, 0.5, 0.75, 1.0], v => v.toFixed(2), 0.95);
+
+  // 3a. Gate 2 Bars
+  (function() {
+    const svg = document.getElementById("svg-g2");
+    const pad = { l: 38, r: 10, t: 18, b: 36 };
+    const ax = drawAxes(svg, 340, 230, pad, [0, 0.25, 0.5, 0.75, 1.0], v => Math.round(v * 100) + "%");
+    const items = [
+      { lbl: "Live Eq", a: 0.9833, b: 0.9903 },
+      { lbl: "Frozen K", a: 0.9192, b: 0.8991 },
+      { lbl: "Fixed 0.5", a: 0.7650, b: 0.7650 },
+      { lbl: "Abelian", a: 0.6650, b: 0.6650 },
+    ];
+    const step = ax.w / items.length;
+    items.forEach((d, i) => {
+      const cx = ax.x0 + step * (i + 0.5);
+      const bw = 20;
+      const ha = d.a * ax.h;
+      if (i < 2) {
+        el("rect", { x: cx - bw - 1, y: ax.y0 - ha, width: bw, height: ha, fill: C.green, rx: 2 }, svg);
+        txt((d.a * 100).toFixed(1), { x: cx - bw / 2 - 1, y: ax.y0 - ha - 4, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: C.fg }, svg);
+        const hb = d.b * ax.h;
+        el("rect", { x: cx + 1, y: ax.y0 - hb, width: bw, height: hb, fill: C.blue, rx: 2 }, svg);
+        txt((d.b * 100).toFixed(1), { x: cx + bw / 2 + 1, y: ax.y0 - hb - 4, "text-anchor": "middle", "font-size": 8.5, fill: C.blue }, svg);
+      } else {
+        el("rect", { x: cx - bw / 2, y: ax.y0 - ha, width: bw, height: ha, fill: C.green, rx: 2 }, svg);
+        txt((d.a * 100).toFixed(1), { x: cx, y: ax.y0 - ha - 4, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: C.fg }, svg);
+      }
+      txt(d.lbl, { x: cx, y: ax.y0 + 16, "text-anchor": "middle", "font-size": 10, "font-weight": 600, fill: C.fg }, svg);
+    });
+  })();
+
+  // 3b. Gate 5 Bars
+  (function() {
+    const svg = document.getElementById("svg-g5");
+    const pad = { l: 38, r: 10, t: 18, b: 36 };
+    const ax = drawAxes(svg, 340, 230, pad, [0, 0.25, 0.5, 0.75, 1.0], v => Math.round(v * 100) + "%");
+    const items = [
+      { lbl: "Live Eq", fin: 0.9875, arch: 0.9473 },
+      { lbl: "R-X12", fin: 0.8615, arch: 0.9730 },
+      { lbl: "Decoupled", fin: 0.9896, arch: 0.8480 },
+      { lbl: "Frozen K", fin: 0.9031, arch: 0.4326 },
+    ];
+    const step = ax.w / items.length;
+    items.forEach((d, i) => {
+      const cx = ax.x0 + step * (i + 0.5);
+      const bw = 20;
+      const hf = d.fin * ax.h;
+      const ha = d.arch * ax.h;
+      el("rect", { x: cx - bw - 1, y: ax.y0 - hf, width: bw, height: hf, fill: C.green, rx: 2 }, svg);
+      el("rect", { x: cx + 1, y: ax.y0 - ha, width: bw, height: ha, fill: C.blue, rx: 2 }, svg);
+      txt((d.fin * 100).toFixed(0), { x: cx - bw / 2 - 1, y: ax.y0 - hf - 4, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: C.green }, svg);
+      txt((d.arch * 100).toFixed(0), { x: cx + bw / 2 + 1, y: ax.y0 - ha - 4, "text-anchor": "middle", "font-size": 8.5, "font-weight": 700, fill: C.blue }, svg);
+      txt(d.lbl, { x: cx, y: ax.y0 + 16, "text-anchor": "middle", "font-size": 10, "font-weight": 600, fill: C.fg }, svg);
+    });
+  })();
+
+  // 4. Pruning Time Course (Seed 700110)
+  (function() {
+    const svg = document.getElementById("svg-pruning");
+    const pad = { l: 38, r: 16, t: 18, b: 36 };
+    const ax = drawAxes(svg, 340, 230, pad, [0, 0.25, 0.5, 0.75, 1.0], v => (v * 1.2).toFixed(1));
+    const steps = [0, 400, 1600, 3200];
+    const xPos = s => ax.x0 + 14 + (s / 3200) * (ax.w - 28);
+    const yPos = v => ax.y0 - (v / 1.2) * ax.h;
+    steps.forEach(s => {
+      txt(String(s), { x: xPos(s), y: ax.y0 + 16, "text-anchor": "middle", "font-size": 10, "font-family": "var(--font-mono)", fill: C.fg }, svg);
+    });
+    txt("ODE Step (Seed 700110)", { x: ax.x0 + ax.w / 2, y: ax.y0 + 30, "text-anchor": "middle", "font-size": 10, fill: C.muted }, svg);
+    const curves = [
+      { color: C.green, vals: [0.8000, 0.6178, 0.6943, 1.0683] },
+      { color: C.amber, vals: [0.8000, 0.5825, 0.2635, 0.1423] },
+      { color: C.red, vals: [0.8000, 0.4966, 0.0879, 0.0104] },
+    ];
+    curves.forEach(c => {
+      const pts = c.vals.map((v, i) => `${xPos(steps[i])},${yPos(v)}`).join(" ");
+      el("polyline", { points: pts, fill: "none", stroke: c.color, "stroke-width": 2.4 }, svg);
+      c.vals.forEach((v, i) => {
+        el("circle", { cx: xPos(steps[i]), cy: yPos(v), r: 4, fill: c.color }, svg);
+      });
+    });
+  })();
+
+  // Tab switching
+  const btns = document.querySelectorAll(".tab-btn");
+  const panels = document.querySelectorAll(".panel");
+  btns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-tab");
+      btns.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+      panels.forEach(p => p.classList.toggle("active", p.id === id));
+    });
+  });
+})();
+</script>
+</body>
+</html>
