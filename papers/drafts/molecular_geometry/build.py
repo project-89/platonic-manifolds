@@ -365,9 +365,149 @@ def prefix_branch(c):
         label(c, W, y - 3, f"{b_ind:.1%}", 8.8, "Label", color, "right")
 
 
+def cross_family(c):
+    l16 = DATA["isomer_steering"]["l16"]
+    o_b1 = l16["olmo2_cut24"]["l16_block1"]
+    curve = o_b1["decay_curve"]
+    ctrl = o_b1["controls"]
+    o_b3 = l16["olmo2_cut24"]["l16_block3"]
+    o_b2_colon = l16["olmo2_cut24"]["l16_block2"]["colon_single"]["ind"]
+    q_b3 = l16["qwen_cut21_l16"]["block3"]
+
+    # Panel A: OLMo-2-1124-7B Block 1 prefix-length decay & fixed-K=0 survival (L16_FRESH)
+    label(c, 0, 202, "A    OLMO-2 BLOCK 1 DECAY (L16_FRESH)", 8.8, "Label", DARK)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(5, 189, 3.0, fill=1, stroke=0)
+    label(c, 12, 186, "Pos-matched single", 8.0, "Label", TEAL)
+    c.setStrokeColor(HexColor(DARK))
+    c.setLineWidth(1.1)
+    c.setFillColor(HexColor("#FFFFFF"))
+    c.circle(115, 189, 2.8, fill=1, stroke=1)
+    label(c, 122, 186, "Fixed K=0 vec", 8.0, "Label", DARK)
+    bar(c, 2.5, 173.5, 5.2, 5.2, RUST)
+    label(c, 12, 173, "Stream K=0,10 (α=1)", 8.0, "Label", RUST)
+    c.setDash([2, 2])
+    line(c, 126, 176, 140, 176, RUST, 1.0)
+    c.setDash()
+    label(c, 144, 173, "Chance 50%", 8.0, "Label", RUST)
+
+    def px(k):
+        return 36 + (k / 10.0) * 172
+
+    def py(f):
+        return 30 + ((f - 0.40) / 0.50) * 130
+
+    for pct in range(40, 95, 10):
+        y = py(pct / 100.0)
+        if pct == 50:
+            c.setDash([2, 2])
+            line(c, 31, y, 216, y, RUST, 0.95)
+            c.setDash()
+        else:
+            line(c, 31, y, 216, y)
+        label(c, 27, y - 3, f"{pct}%", 8.1, "Sans", MUTED, "right")
+    for pt in curve:
+        x = px(pt["k"])
+        line(c, x, 30, x, 26, MUTED, 0.65)
+        label(c, x, 16, str(pt["k"]), 8.4, "Sans", MUTED, "center")
+    label(c, 122, 3, "Shared tokens K before branch", 8.2, "Sans", MUTED, "center")
+
+    def draw_series(key, color, width, dashed=False, marker="circle"):
+        pts = [(px(pt["k"]), py(pt[key]["ind"]), py(pt[key]["ind_ci"][0]), py(pt[key]["ind_ci"][1])) for pt in curve]
+        if dashed:
+            c.setDash([3, 2])
+        for (x1, y1, _, _), (x2, y2, _, _) in zip(pts, pts[1:]):
+            line(c, x1, y1, x2, y2, color, width)
+        if dashed:
+            c.setDash()
+        for x, y, ylo, yhi in pts:
+            line(c, x, ylo, x, yhi, color, 1.0)
+            if marker == "open":
+                c.setStrokeColor(HexColor(color))
+                c.setLineWidth(1.15)
+                c.setFillColor(HexColor("#FFFFFF"))
+                c.circle(x, y, 3.0, fill=1, stroke=1)
+            else:
+                c.setFillColor(HexColor(color))
+                c.circle(x, y, 3.4, fill=1, stroke=0)
+
+    draw_series("fixed_k0", DARK, 1.25, dashed=True, marker="open")
+    draw_series("single", TEAL, 1.8, dashed=False, marker="circle")
+
+    for k_val, item in ((0, ctrl["k0_stream_a1"]), (10, ctrl["k10_stream_a1"])):
+        x, y = px(k_val), py(item["ind"])
+        line(c, x, py(item["ind_ci"][0]), x, py(item["ind_ci"][1]), RUST, 1.0)
+        bar(c, x - 2.6, y - 2.6, 5.2, 5.2, RUST)
+
+    label(c, px(0) + 6, py(ctrl["k0_stream_a1"]["ind"]) + 2, f"{ctrl['k0_stream_a1']['ind']:.1%}", 8.0, "Label", RUST)
+    label(c, px(1) + 7, py(curve[1]["fixed_k0"]["ind"]) + 1, f"{curve[1]['fixed_k0']['ind']:.1%}", 8.0, "Label", DARK)
+    label(c, px(1), py(0.435), f"{curve[1]['single']['ind']:.1%}", 8.0, "Label", TEAL, "center")
+    label(c, px(10) + 4, py(0.61), f"{curve[-1]['single']['ind']:.1%}", 8.0, "Label", TEAL, "right")
+    label(c, px(10) - 7, py(ctrl["k10_stream_a1"]["ind"]) - 3, f"{ctrl['k10_stream_a1']['ind']:.1%}", 8.0, "Label", RUST, "right")
+
+    # Panel B: L16_FRESH full sentences across both model families (OLMo-2 cut24 vs Qwen2.5 cut21)
+    label(c, 244, 202, "B    L16_FRESH SETS: OLMO-2 vs QWEN", 8.8, "Label", DARK)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(248, 189, 3.1, fill=1, stroke=0)
+    label(c, 254, 186, "OLMo-2 PASS", 7.8, "Label", TEAL)
+    c.setFillColor(HexColor(RUST))
+    c.circle(320, 189, 3.1, fill=1, stroke=0)
+    label(c, 326, 186, "Invert", 7.8, "Label", RUST)
+    c.setStrokeColor(HexColor(DARK))
+    c.setLineWidth(1.1)
+    c.setFillColor(HexColor("#FFFFFF"))
+    c.rect(361, 186.5, 5.0, 5.0, fill=1, stroke=1)
+    label(c, 369, 186, "Qwen2.5", 7.8, "Label", DARK)
+    c.setFillColor(HexColor(MUTED))
+    c.circle(416, 189, 2.2, fill=1, stroke=0)
+    label(c, 421, 186, "OLMo colon", 7.8, "Sans", MUTED)
+
+    def rx(f):
+        return 314 + ((f - 0.25) / 0.75) * 136
+
+    for pct in (30, 50, 70, 90):
+        x = rx(pct / 100.0)
+        if pct == 50:
+            c.setDash([2, 2])
+            line(c, x, 30, x, 176, RUST, 0.95)
+            c.setDash()
+        else:
+            line(c, x, 30, x, 176)
+        label(c, x, 16, f"{pct}%", 8.4, "Sans", MUTED, "center")
+    label(c, 382, 3, "Individual accuracy (OLMo-2 % at right)", 8.0, "Sans", MUTED, "center")
+
+    set_order = sorted(("a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4"),
+                       key=lambda s: o_b3["by_set"][s]["b3_live"]["ind"], reverse=True)
+    rows = [("Pooled a1..b4", o_b2_colon, o_b3["branch_single"]["ind"], o_b3["branch_single"]["ind_ci"],
+             q_b3["branch_single"]["ind"], TEAL, True, 168)]
+    line(c, 244, 158, W, 158, DARK, 0.7)
+    for sn, y in zip(set_order, [147, 132, 117, 102, 87, 72, 57, 42]):
+        item = o_b3["by_set"][sn]
+        q_ind = q_b3["by_set"][sn]["b3_live"]["ind"]
+        star = "*" if sn in ("a2", "b1") else ""
+        color = TEAL if item["breadth_pass"] else RUST
+        rows.append((f"{sn} (K={item['k_shared']}{star})", item["b2_single_ind"],
+                     item["b3_live"]["ind"], item["b3_live"]["ind_ci"], q_ind, color, bool(item["breadth_pass"]), y))
+
+    for title, c_ind, o_ind, o_ci, q_ind, color, bold, y in rows:
+        label(c, 244, y - 3, title, 8.7, "Label" if bold else "Sans", color if bold else INK)
+        line(c, rx(c_ind), y, rx(o_ind), y, color, 1.25)
+        c.setFillColor(HexColor(MUTED))
+        c.circle(rx(c_ind), y, 2.3, fill=1, stroke=0)
+        line(c, rx(o_ci[0]), y, rx(o_ci[1]), y, color, 1.7)
+        c.setFillColor(HexColor(color))
+        c.circle(rx(o_ind), y, 3.4, fill=1, stroke=0)
+        qx = rx(q_ind)
+        c.setStrokeColor(HexColor(DARK))
+        c.setLineWidth(1.1)
+        c.setFillColor(HexColor("#FFFFFF"))
+        c.rect(qx - 2.5, y - 2.5, 5.0, 5.0, fill=1, stroke=1)
+        label(c, W, y - 3, f"{o_ind:.1%}", 8.8, "Label", color, "right")
+
+
 PLOTS = {"transfer": (transfer, 138), "classes": (classes, 143), "triple": (triple, 226),
          "states": (states, 193), "choices": (choices, 99), "isomer_steering": (isomer_steering, 226),
-         "prefix_branch": (prefix_branch, 212)}
+         "prefix_branch": (prefix_branch, 212), "cross_family": (cross_family, 212)}
 
 
 def export_plots():
@@ -509,7 +649,7 @@ def main():
         for factor in range(101, 89, -1):
             scale = factor/100
             probe = Canvas(BytesIO(), (WIDTH, HEIGHT))
-            if layout(probe, page, num, scale) >= 54:
+            if layout(probe, page, num, scale) >= 55:
                 break
         bottom = layout(c, page, num, scale)
         print(f"{num:2d}  {scale:4.2f}  bottom {bottom:3.0f}  {heading}")

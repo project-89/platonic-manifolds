@@ -22,6 +22,9 @@ L13 = ROOT / "results/molecular_2d_composition_cancellation"
 L14 = ROOT / "results/molecular_2d_zero_mean_steering"
 L15 = ROOT / "results/molecular_2d_prefix_ablation"
 L15_PROTO = ROOT / "experiments/molecular_2d_prefix_ablation/PROTOCOL.md"
+L16 = ROOT / "results/molecular_2d_cross_generalization"
+L16_PROTO = ROOT / "experiments/molecular_2d_cross_generalization/PROTOCOL.md"
+L16_SOURCES = ROOT / "experiments/molecular_2d_cross_generalization/sources.json"
 L9_PAIRS = ROOT / "results/molecular_2d_wording/panel/pairs.json"
 PINS = {
     GRID / "receipts.sha256": "d5d8ea43ec243e3115f8e1015c328618c88ab1c7487ca0dbaa3c06bb8a91bb76",
@@ -36,6 +39,11 @@ PINS = {
     L15 / "receipts.sha256": "828a759f5bc862314048a2b1c8ac4ef2eb016bbe9e46ccda7583b4c58eec009a",
     L9_PAIRS: "62d29fba6715039e34d12e41f77cb5e3ad0089171cb61404d7eff428ae3661b7",
 }
+L16_PINS = {
+    L16_PROTO: "d3c5a519c22810db57e6eae7b6ac795d6c4215b19743020020952cbdc4dd7978",
+    L16_SOURCES: "35d70edcb1e7826614caec6f6fbcdbaf53d83ca7c80ce71f9723a5679dc92c66",
+    L16 / "receipts.sha256": "c2c71ef1c093cf55f48c93b10d4b4e104a26f36cfed5c12ab8d352aba631f88a",
+}
 
 # The original E7c script imports its GPU harness as a sibling module.
 sys.path[:0] = [str(ROOT), str(E7)]
@@ -47,6 +55,7 @@ import reproduce_e7c
 from experiments.molecular_2d_replication_gpu import bridge, independent, report
 from experiments.molecular_2d_zero_mean_steering import analyze as l14_analyze
 from experiments.molecular_2d_prefix_ablation import analyze as l15_analyze
+from experiments.molecular_2d_cross_generalization import analyze as l16_analyze
 
 
 def verify_digest(path, expected):
@@ -80,6 +89,17 @@ def inputs():
             verify_digest(path, digest)
             if path.suffix == ".json":
                 pins[path] = digest
+    for path, digest in L16_PINS.items():
+        verify_digest(path, digest)
+        pins[path] = digest
+    for line in (L16 / "receipts.sha256").read_text().splitlines():
+        digest, name = line.split("  ", 1)
+        path = L16 / name
+        if path.suffix == ".npz" and not path.exists():
+            continue
+        verify_digest(path, digest)
+        if path.suffix == ".json":
+            pins[path] = digest
     return [{"path": str(path.relative_to(ROOT)), "sha256": digest} for path, digest in pins.items()]
 
 
@@ -574,14 +594,322 @@ def verify_l15_raw(summary):
     return True
 
 
+def verify_l16_raw(summary):
+    """Verify M2D-L16 panel/lock integrity, and when raw part_cross_gen.npz is present, replay all 6 gates, arms, oracles, and L15 parity."""
+    bundle_lock = json.loads((L16 / "bundle_lock.json").read_bytes())
+    meta = json.loads((L16 / "raw/run_meta.json").read_bytes())
+    if bundle_lock != meta["bundle_lock"] or bundle_lock != summary["meta"]["bundle_lock"]:
+        raise ValueError("M2D-L16 bundle_lock.json mismatch vs run_meta.json / summary.json")
+
+    fresh_pairs = json.loads((L16 / "fresh_pairs.json").read_bytes())
+    l9_pairs = json.loads(L9_PAIRS.read_bytes())
+    groups = ("2-3", "2-4", "3-4")
+    elems_l16 = ("Br", "Cl", "F")
+    elems_l9 = ("F", "Cl", "Br")
+    l16_group = np.array([groups.index(p["group"]) for p in fresh_pairs], dtype=np.int32)
+    l16_cell = np.array([3 * groups.index(p["group"]) + elems_l16.index(p["element"]) for p in fresh_pairs], dtype=np.int32)
+    l9_group = np.array([groups.index(p["group"]) for p in l9_pairs], dtype=np.int32)
+    l9_cell = np.array([3 * groups.index(p["group"]) + elems_l9.index(p["element"]) for p in l9_pairs], dtype=np.int32)
+    if len(fresh_pairs) != 900 or not np.all(np.bincount(l16_cell, minlength=9) == 100):
+        raise ValueError("Unexpected L16_FRESH panel stratification")
+    if len(l9_pairs) != 900 or not np.all(np.bincount(l9_cell, minlength=9) == 100):
+        raise ValueError("Unexpected L9 panel stratification in M2D-L16 verification")
+    fresh_scafs = {p["scaffold"] for p in fresh_pairs}
+    fresh_keys = {k for p in fresh_pairs for k in p["key"]}
+    l9_scafs = {p["scaffold"] for p in l9_pairs}
+    l9_keys = {k for p in l9_pairs for k in p["key"]}
+    if len(fresh_scafs) != 900 or len(fresh_keys) != 1800:
+        raise ValueError("L16_FRESH internal scaffold/key uniqueness violation")
+    if (fresh_scafs & l9_scafs) or (fresh_keys & l9_keys):
+        raise ValueError("L16_FRESH overlaps with locked L9 panel")
+
+    raw_npz = L16 / "raw/part_cross_gen.npz"
+    if not raw_npz.exists():
+        return False
+
+    # Optional full end-to-end replay via M2D_L16_MOL_NPZ environment variable (portable; zero hardcoded paths).
+    mol_env = os.environ.get("M2D_L16_MOL_NPZ")
+    if mol_env:
+        mol_path = Path(mol_env)
+        if not mol_path.exists():
+            raise ValueError("M2D_L16_MOL_NPZ path does not exist")
+        verify_digest(mol_path, bundle_lock["molecular_l16_sha256"])
+        full_replay = l16_analyze.analyze_run(L16 / "raw", mol_path, n_boot=l16_analyze.N_BOOT)
+        if full_replay != summary:
+            raise ValueError("M2D-L16 full analyze_run replay mismatch against summary.json")
+
+    arrs = dict(np.load(raw_npz))
+    if len(arrs) != 192:
+        raise ValueError(f"Expected 192 arrays in M2D-L16 part_cross_gen.npz, got {len(arrs)}")
+    for k, v in arrs.items():
+        if not np.all(np.isfinite(v)):
+            raise ValueError(f"Non-finite values in M2D-L16 part_cross_gen.npz[{k}]")
+    if float(meta.get("max_tile_copy_spread", 0.0)) != 0.0:
+        raise ValueError(f"Unexpected M2D-L16 max_tile_copy_spread: {meta.get('max_tile_copy_spread')}")
+
+    grp_map = {"l16": l16_group, "l9": l9_group}
+    boot_ws = {
+        "l16": l16_analyze.stratified_boot_weights(l16_cell, n_boot=l16_analyze.N_BOOT, seed=l16_analyze.SEED),
+        "l9": l16_analyze.stratified_boot_weights(l9_cell, n_boot=l16_analyze.N_BOOT, seed=l16_analyze.SEED),
+    }
+
+    def smap_for(mkey, blk):
+        ti = meta["models"][mkey]["token_info"]
+        raw = ti["block1_set_slices"] if blk == "block1" else ti["block2_set_slices"]
+        return {k: tuple(v) for k, v in raw.items()}
+
+    def pair_scores(mkey, panel, blk, cut, arm, slices, metric="tail_mean_lp"):
+        idx = meta["models"][mkey]["arms"][cut][f"{panel}__{blk}"].index(arm)
+        return l16_analyze.score_triplets_per_pair(
+            arrs[f"{mkey}__{panel}__{blk}__{cut}__{metric}"][idx],
+            arrs[f"{mkey}__{blk}__unpatched__{metric}"][0],
+            slices,
+            grp_map[panel],
+        )
+
+    def check_arm(mkey, panel, blk, cut, arm, slices, ref, metric="tail_mean_lp"):
+        got = l16_analyze.summarize_pair_scores(
+            *pair_scores(mkey, panel, blk, cut, arm, slices, metric),
+            grp_map[panel], boot_ws[panel], alpha=0.05,
+        )
+        if got != ref:
+            raise ValueError(f"M2D-L16 raw arm replay mismatch for {mkey}/{panel}/{blk}/{cut}/{arm}/{metric}")
+
+    def check_oracle(mkey, blk, cut, oname, slices, ref, metric="tail_mean_lp"):
+        got = l16_analyze.score_oracle_3(
+            arrs[f"{mkey}__{blk}__{cut}__oracle_{oname}__{metric}"],
+            arrs[f"{mkey}__{blk}__unpatched__{metric}"][0],
+            slices,
+        )
+        if got != ref:
+            raise ValueError(f"M2D-L16 raw oracle replay mismatch for {mkey}/{blk}/{cut}/{oname}")
+
+    def eval_branch(mkey, panel, cut, ind_lb, ass_lb, dswap_lb, full_gain_lb, min_breadth):
+        smap = smap_for(mkey, "block3")
+        prim = [smap[s] for s in l16_analyze.L9_PRIMARY_SETS]
+        live_full = pair_scores(mkey, panel, "block3", cut, "topo_live__branch_single", prim, "full_mean_lp")
+        b2_full = pair_scores(mkey, panel, "block2", cut, "topo_live__single", prim, "full_mean_lp")
+        d_full = l16_analyze.paired_diff_summary(live_full[0], b2_full[0], boot_ws[panel], alpha=0.05)
+        passing = []
+        for sn in l16_analyze.L9_PRIMARY_SETS:
+            lv_s = pair_scores(mkey, panel, "block3", cut, "topo_live__branch_single", [smap[sn]])[0].mean()
+            sw_s = pair_scores(mkey, panel, "block3", cut, "topo_live__branch_single_swap", [smap[sn]])[0].mean()
+            if float(lv_s) > 0.55 and float(sw_s) < 0.45:
+                passing.append(sn)
+        return l16_analyze.eval_standard_gate(
+            live_p=pair_scores(mkey, panel, "block3", cut, "topo_live__branch_single", prim),
+            swap_p=pair_scores(mkey, panel, "block3", cut, "topo_live__branch_single_swap", prim),
+            shuf_ps=[pair_scores(mkey, panel, "block3", cut, f"topo_live__branch_single_shuf_{i}", prim) for i in range(4)],
+            desc_p=pair_scores(mkey, panel, "block3", cut, "desc_15d__branch_single", prim),
+            group=grp_map[panel], boot_w=boot_ws[panel],
+            ind_lb=ind_lb, ass_lb=ass_lb, same_max=0.75,
+            swap_ind_max=0.45, swap_ass_max=0.45, live_minus_swap_lb=dswap_lb,
+            extra_checks={
+                "matched_full_branch_minus_colon_single_ci_lb": d_full["ci"][0] > full_gain_lb,
+                f"breadth_ge_{min_breadth}_of_8": len(passing) >= min_breadth,
+            },
+            extra_meta={
+                "matched_full_window_branch_minus_colon_single_ind": d_full,
+                "matched_full_branch_ind": float(live_full[0].mean()),
+                "matched_full_colon_single_ind": float(b2_full[0].mean()),
+                "breadth_count": len(passing),
+                "breadth_passing_sets": passing,
+            },
+        )
+
+    # Replay all 6 pre-registered gates (all 65 checks) directly from raw NPZ arrays.
+    q_b1_map = smap_for("qwen", "block1")
+    q_b1_prim = [q_b1_map[s] for s in l16_analyze.BLOCK1_PRIMARY_SETS]
+    g1 = l16_analyze.eval_standard_gate(
+        live_p=pair_scores("qwen", "l16", "block1", "cut21", "k0__topo_live__single", q_b1_prim),
+        swap_p=pair_scores("qwen", "l16", "block1", "cut21", "k0__topo_live__single_swap", q_b1_prim),
+        shuf_ps=[pair_scores("qwen", "l16", "block1", "cut21", f"k0__topo_live__single_shuf_{i}", q_b1_prim) for i in range(4)],
+        desc_p=pair_scores("qwen", "l16", "block1", "cut21", "k0__desc_15d__single", q_b1_prim),
+        group=l16_group, boot_w=boot_ws["l16"],
+        ind_lb=0.60, ass_lb=0.65, same_max=0.70, swap_ind_max=0.45, swap_ass_max=0.45, live_minus_swap_lb=0.15,
+    )
+    if g1 != summary["gates"]["G1"]:
+        raise ValueError("M2D-L16 raw gate replay mismatch for G1")
+
+    g2 = eval_branch("qwen", "l16", "cut21", 0.58, 0.63, 0.12, 0.05, 6)
+    if g2 != summary["gates"]["G2"]:
+        raise ValueError("M2D-L16 raw gate replay mismatch for G2")
+
+    o_b1_map = smap_for("olmo2", "block1")
+    o_b1_prim = [o_b1_map[s] for s in l16_analyze.BLOCK1_PRIMARY_SETS]
+    o_k0 = pair_scores("olmo2", "l16", "block1", "cut24", "k0__topo_live__single", o_b1_prim)
+    g3 = l16_analyze.eval_standard_gate(
+        live_p=o_k0,
+        swap_p=pair_scores("olmo2", "l16", "block1", "cut24", "k0__topo_live__single_swap", o_b1_prim),
+        shuf_ps=[pair_scores("olmo2", "l16", "block1", "cut24", f"k0__topo_live__single_shuf_{i}", o_b1_prim) for i in range(4)],
+        desc_p=pair_scores("olmo2", "l16", "block1", "cut24", "k0__desc_15d__single", o_b1_prim),
+        group=l16_group, boot_w=boot_ws["l16"],
+        ind_lb=0.58, ass_lb=0.63, same_max=0.75, swap_ind_max=0.45, swap_ass_max=0.45, live_minus_swap_lb=0.12,
+    )
+    if g3 != summary["gates"]["G3"]:
+        raise ValueError("M2D-L16 raw gate replay mismatch for G3")
+
+    o_k10 = pair_scores("olmo2", "l16", "block1", "cut24", "k10__topo_live__single", o_b1_prim)
+    o_curve_ps = [pair_scores("olmo2", "l16", "block1", "cut24", f"k{k}__topo_live__single", o_b1_prim) for k in l16_analyze.K_VALUES]
+    o_curve_ind = np.array([float(p[0].mean()) for p in o_curve_ps], dtype=np.float64)
+    o_curve_ass = np.array([float(p[1].mean()) for p in o_curve_ps], dtype=np.float64)
+    d_o_ind = l16_analyze.paired_diff_summary(o_k0[0], o_k10[0], boot_ws["l16"], alpha=0.05)
+    d_o_ass = l16_analyze.paired_diff_summary(o_k0[1], o_k10[1], boot_ws["l16"], alpha=0.05)
+    rho_o = l16_analyze.spearman_rho(np.array(l16_analyze.K_VALUES, dtype=np.float64), o_curve_ind)
+    g4_checks = {
+        "gate_g3_pass": g3["pass"],
+        "ind_k0_minus_k10_ci_lb_gt_05": d_o_ind["ci"][0] > 0.05,
+        "ass_k0_minus_k10_ci_lb_gt_05": d_o_ass["ci"][0] > 0.05,
+        "spearman_rho_lt_0": rho_o < 0.0,
+    }
+    g4 = {
+        "pass": bool(all(g4_checks.values())),
+        "checks": g4_checks,
+        "k_values": list(l16_analyze.K_VALUES),
+        "curve_ind": [float(v) for v in o_curve_ind],
+        "curve_ass": [float(v) for v in o_curve_ass],
+        "spearman_rho_ind": rho_o,
+        "k0_minus_k10_ind": d_o_ind,
+        "k0_minus_k10_ass": d_o_ass,
+    }
+    if g4 != summary["gates"]["G4"]:
+        raise ValueError("M2D-L16 raw gate replay mismatch for G4")
+
+    g5 = eval_branch("olmo2", "l16", "cut24", 0.56, 0.61, 0.10, 0.04, 5)
+    if g5 != summary["gates"]["G5"]:
+        raise ValueError("M2D-L16 raw gate replay mismatch for G5")
+
+    g6 = eval_branch("olmo2", "l9", "cut24", 0.56, 0.61, 0.10, 0.04, 5)
+    if g6 != summary["gates"]["G6"]:
+        raise ValueError("M2D-L16 raw gate replay mismatch for G6")
+
+    total_checks = sum(len(g["checks"]) for g in (g1, g2, g3, g4, g5, g6))
+    passed_checks = sum(sum(g["checks"].values()) for g in (g1, g2, g3, g4, g5, g6))
+    if total_checks != 65 or passed_checks != 65:
+        raise ValueError(f"Expected 65/65 M2D-L16 gate checks PASS, got {passed_checks}/{total_checks}")
+
+    # Replay all Block 1 decay, fixed-K=0, streaming, and 2x2 factorial arms (Qwen cut21 + OLMo-2 cut24).
+    qb1_ref = summary["models"]["qwen"]["cuts"]["cut21"]["panels"]["l16"]["block1"]
+    for arm in (
+        "k0__topo_live__single", "k0__topo_static_full__single", "k0__desc_15d__single",
+        "k0__topo_live__stream_a1.0", "k0__topo_live__stream_a1.0_swap",
+        "k1__topo_live__single", "fixed_k0_at_k1__topo_live__single",
+        "k10__topo_live__single", "k10__topo_live__single_swap",
+        "k10__topo_live__stream_a1.0", "k10__topo_live__stream_a1.0_swap",
+        "cross_k10_at_k0__topo_live__single", "cross_k10_at_k0__topo_live__single_swap",
+        "cross_k0_at_k10__topo_live__single", "cross_k0_at_k10__topo_live__single_swap",
+    ):
+        check_arm("qwen", "l16", "block1", "cut21", arm, q_b1_prim, qb1_ref[arm]["pooled_3_unfamiliar"])
+    for sn in l16_analyze.BLOCK1_ALL_SETS:
+        check_arm("qwen", "l16", "block1", "cut21", "k0__topo_live__single", [q_b1_map[sn]],
+                  qb1_ref["k0__topo_live__single"]["by_set"][sn])
+
+    ob1_ref = summary["models"]["olmo2"]["cuts"]["cut24"]["panels"]["l16"]["block1"]
+    for arm in (
+        "k0__topo_live__single", "k0__topo_static_full__single", "k0__desc_15d__single",
+        "k0__topo_live__stream_a1.0", "k0__topo_live__stream_a1.0_swap",
+        "k1__topo_live__single", "fixed_k0_at_k1__topo_live__single",
+        "k3__topo_live__single", "fixed_k0_at_k3__topo_live__single",
+        "k6__topo_live__single", "fixed_k0_at_k6__topo_live__single",
+        "k10__topo_live__single", "k10__topo_live__single_swap",
+        "k10__topo_live__stream_a1.0", "k10__topo_live__stream_a1.0_swap",
+        "k10__desc_15d__stream_a1.0",
+        "cross_k10_at_k0__topo_live__single", "cross_k10_at_k0__topo_live__single_swap",
+        "cross_k0_at_k10__topo_live__single", "cross_k0_at_k10__topo_live__single_swap",
+    ):
+        check_arm("olmo2", "l16", "block1", "cut24", arm, o_b1_prim, ob1_ref[arm]["pooled_3_unfamiliar"])
+    for sn in l16_analyze.BLOCK1_ALL_SETS:
+        check_arm("olmo2", "l16", "block1", "cut24", "k0__topo_live__single", [o_b1_map[sn]],
+                  ob1_ref["k0__topo_live__single"]["by_set"][sn])
+
+    # Replay all Block 2 and Block 3 arms (pooled + matched full_mean_lp + all a1..b4, example, familiar sets)
+    # across Qwen cut21 L16, OLMo-2 cut24 L16, OLMo-2 cut24 L9, and OLMo-2 cut20 L16 diagnostic.
+    for mkey, cut, panel in (("qwen", "cut21", "l16"), ("olmo2", "cut24", "l16"), ("olmo2", "cut24", "l9")):
+        smap = smap_for(mkey, "block2")
+        prim = [smap[s] for s in l16_analyze.L9_PRIMARY_SETS]
+        b2_ref = summary["models"][mkey]["cuts"][cut]["panels"][panel]["block2"]
+        for arm in meta["models"][mkey]["arms"][cut][f"{panel}__block2"]:
+            check_arm(mkey, panel, "block2", cut, arm, prim, b2_ref[arm]["pooled_8_unfamiliar"])
+            check_arm(mkey, panel, "block2", cut, arm, prim, b2_ref[arm]["pooled_8_unfamiliar_full_mean_lp"], metric="full_mean_lp")
+        for sn in l16_analyze.L9_ALL_SETS:
+            check_arm(mkey, panel, "block2", cut, "topo_live__single", [smap[sn]], b2_ref["topo_live__single"]["by_set"][sn])
+        b3_ref = summary["models"][mkey]["cuts"][cut]["panels"][panel]["block3"]
+        for arm in ("topo_live__branch_single", "topo_live__branch_single_swap",
+                    "topo_static_full__branch_single", "desc_15d__branch_single"):
+            check_arm(mkey, panel, "block3", cut, arm, prim, b3_ref[arm]["pooled_8_unfamiliar"])
+        check_arm(mkey, panel, "block3", cut, "topo_live__branch_single", prim,
+                  b3_ref["topo_live__branch_single"]["pooled_8_unfamiliar_full_mean_lp"], metric="full_mean_lp")
+        for arm in ("topo_live__branch_single", "topo_live__branch_single_swap"):
+            for sn in l16_analyze.L9_ALL_SETS:
+                check_arm(mkey, panel, "block3", cut, arm, [smap[sn]], b3_ref[arm]["by_set"][sn])
+
+    o20_smap = smap_for("olmo2", "block3")
+    o20_prim = [o20_smap[s] for s in l16_analyze.L9_PRIMARY_SETS]
+    o20_ref = summary["models"]["olmo2"]["cuts"]["cut20"]["panels"]["l16"]["block3"]
+    for arm in meta["models"]["olmo2"]["arms"]["cut20"]["l16__block3"]:
+        check_arm("olmo2", "l16", "block3", "cut20", arm, o20_prim, o20_ref[arm]["pooled_8_unfamiliar"])
+    for arm in ("topo_live__branch_single", "topo_live__branch_single_swap"):
+        check_arm("olmo2", "l16", "block3", "cut20", arm, o20_prim,
+                  o20_ref[arm]["pooled_8_unfamiliar_full_mean_lp"], metric="full_mean_lp")
+        for sn in l16_analyze.L9_ALL_SETS:
+            check_arm("olmo2", "l16", "block3", "cut20", arm, [o20_smap[sn]], o20_ref[arm]["by_set"][sn])
+
+    # Replay every batch-60 oracle across both models and all cuts.
+    for mkey, mmeta in meta["models"].items():
+        b1_map = smap_for(mkey, "block1")
+        b2_map = smap_for(mkey, "block2")
+        b1_prim = [b1_map[s] for s in l16_analyze.BLOCK1_PRIMARY_SETS]
+        l9_prim = [b2_map[s] for s in l16_analyze.L9_PRIMARY_SETS]
+        for cut in [f"cut{L}" for L in mmeta["layers"]]:
+            orc_ref = summary["models"][mkey]["cuts"][cut]["oracles"]
+            for blk in ("block1", "block2", "block3"):
+                prim = b1_prim if blk == "block1" else l9_prim
+                pkey = "pooled_3_unfamiliar" if blk == "block1" else "pooled_8_unfamiliar"
+                for oname in mmeta["oracles"][cut][blk]:
+                    check_oracle(mkey, blk, cut, oname, prim, orc_ref[blk][oname][pkey])
+
+    # Verify exact 0.0 Block 2 vs Block 3 b4 self-consistency on all three (model, panel, cut) conditions.
+    expected_b4_keys = {"qwen__l16__cut21", "olmo2__l16__cut24", "olmo2__l9__cut24"}
+    if set(summary["meta"]["block2_vs_block3_b4_single_max_diffs"].keys()) != expected_b4_keys:
+        raise ValueError("Unexpected M2D-L16 b4 self-consistency keys")
+    for mkey, panel, cut in (("qwen", "l16", "cut21"), ("olmo2", "l16", "cut24"), ("olmo2", "l9", "cut24")):
+        i2 = meta["models"][mkey]["arms"][cut][f"{panel}__block2"].index("topo_live__single")
+        i3 = meta["models"][mkey]["arms"][cut][f"{panel}__block3"].index("topo_live__branch_single")
+        s0, s1 = smap_for(mkey, "block2")["b4"]
+        diff = float(np.max(np.abs(
+            arrs[f"{mkey}__{panel}__block2__{cut}__tail_mean_lp"][i2, :, s0:s1]
+            - arrs[f"{mkey}__{panel}__block3__{cut}__tail_mean_lp"][i3, :, s0:s1]
+        )))
+        if diff != 0.0 or summary["meta"]["block2_vs_block3_b4_single_max_diffs"][f"{mkey}__{panel}__{cut}"] != 0.0:
+            raise ValueError(f"Non-zero M2D-L16 b2_vs_b3_b4 diff on {mkey}__{panel}__{cut}: {diff}")
+
+    # Cross-experiment bit-exact parity: 60/60 shared Qwen2.5-7B unpatched/oracle arrays vs archived M2D-L15.
+    l15_raw_npz = L15 / "raw/part_prefix_ablation.npz"
+    if l15_raw_npz.exists():
+        a15 = np.load(l15_raw_npz)
+        shared_checked = 0
+        for k in sorted(arrs.keys()):
+            if k.startswith("qwen__"):
+                k15 = k[len("qwen__"):]
+                if k15 in a15.files:
+                    if not np.array_equal(arrs[k], a15[k15]):
+                        raise ValueError(f"M2D-L16 vs M2D-L15 bit-exact mismatch on shared Qwen array {k}")
+                    shared_checked += 1
+        if shared_checked != 60:
+            raise ValueError(f"Expected 60 shared Qwen arrays vs M2D-L15, checked {shared_checked}")
+    return True
+
+
 def isomer_steering():
     """Positional-isomer causal steering progression (M2D-L11, M2D-L13, M2D-L14, M2D-L15) in frozen Qwen2.5-7B."""
     s11 = json.loads((L11 / "summary.json").read_bytes())
     s13 = json.loads((L13 / "summary.json").read_bytes())
     s14 = json.loads((L14 / "summary.json").read_bytes())
     s15 = json.loads((L15 / "summary.json").read_bytes())
+    s16 = json.loads((L16 / "summary.json").read_bytes())
     verify_l14_raw(s14)
     verify_l15_raw(s15)
+    verify_l16_raw(s16)
 
     def pack_l11(cut, arm, sub):
         entry = s11["qwen_7"]["part_c"][cut]["arms"][arm][sub]
@@ -792,6 +1120,335 @@ def isomer_steering():
     if parity_zero_ok != 18:
         raise ValueError(f"Expected 18 exact 0.0 parity checks in M2D-L15, got {parity_zero_ok}")
 
+    # ---- Pack M2D-L16 (L16_FRESH unseen panel + OLMo-2-1124-7B cross-family generalization) ----
+    l16_zero_ok = sum(
+        int(float(s16["models"][mkey]["parity"][cut][k]) == 0.0)
+        for mkey, cut in (("qwen", "cut21"), ("olmo2", "cut24"), ("olmo2", "cut20"))
+        for k in zero_keys
+    )
+    if l16_zero_ok != 27:
+        raise ValueError(f"Expected 27 exact 0.0 parity checks in M2D-L16, got {l16_zero_ok}")
+
+    g16 = s16["gates"]
+
+    def pack_l16_branch_gate(g):
+        ex = g["extra"]
+        out = pack_l15_std_gate(g)
+        out.update(
+            matched_full_branch_ind=float(ex["matched_full_branch_ind"]),
+            matched_full_colon_single_ind=float(ex["matched_full_colon_single_ind"]),
+            matched_full_branch_minus_colon_single_ind=dict(
+                diff=float(ex["matched_full_window_branch_minus_colon_single_ind"]["diff"]),
+                ci=[float(x) for x in ex["matched_full_window_branch_minus_colon_single_ind"]["ci"]],
+            ),
+            breadth_count=int(ex["breadth_count"]),
+            breadth_passing_sets=list(ex["breadth_passing_sets"]),
+        )
+        return out
+
+    def pack_l16_b3_sets(mkey, cut, panel, breadth_passing=None):
+        m_meta = json.loads((L16 / "raw/run_meta.json").read_bytes())["models"][mkey]
+        b3_arms = s16["models"][mkey]["cuts"][cut]["panels"][panel]["block3"]
+        b2_arms = s16["models"][mkey]["cuts"][cut]["panels"][panel].get("block2")
+        out = {}
+        for sn in l16_analyze.L9_ALL_SETS:
+            item = dict(
+                k_shared=int(m_meta["token_info"]["block3_set_info"][sn]["k_shared"]),
+                b3_live=pack_l15_arm(b3_arms["topo_live__branch_single"]["by_set"][sn]),
+                b3_swap_ind=float(b3_arms["topo_live__branch_single_swap"]["by_set"][sn]["ind"]),
+            )
+            if b2_arms is not None:
+                item["b2_single_ind"] = float(b2_arms["topo_live__single"]["by_set"][sn]["ind"])
+            if breadth_passing is not None:
+                item["breadth_pass"] = (sn in breadth_passing) if sn in l16_analyze.L9_PRIMARY_SETS else None
+            out[sn] = item
+        return out
+
+    def pack_l16_fact(b1_arms, b1_orcs, arm, swap_arm, oname):
+        return dict(
+            live=pack_l15_arm(b1_arms[arm]["pooled_3_unfamiliar"]),
+            swap_ind=float(b1_arms[swap_arm]["pooled_3_unfamiliar"]["ind"]),
+            oracle_ind=float(b1_orcs[oname]["pooled_3_unfamiliar"]["ind"]),
+            oracle_ass=float(b1_orcs[oname]["pooled_3_unfamiliar"]["ass"]),
+        )
+
+    def pack_l16_angles(pa):
+        return dict(
+            block1_k0_vs_k={
+                k: dict(
+                    principal_angles_deg=[float(x) for x in v["principal_angles_deg"]],
+                    mean_site_cos=float(v["mean_site_cos"]),
+                )
+                for k, v in pa["block1_k0_vs_k"].items()
+            },
+            block3_stem_vs_colon={
+                k: dict(
+                    principal_angles_deg=[float(x) for x in v["principal_angles_deg"]],
+                    mean_site_cos=float(v["mean_site_cos"]),
+                )
+                for k, v in pa["block3_stem_vs_colon"].items()
+            },
+        )
+
+    l16_meta = json.loads((L16 / "raw/run_meta.json").read_bytes())
+    l16_bl = s16["meta"]["bundle_lock"]
+    qb1_16 = s16["models"]["qwen"]["cuts"]["cut21"]["panels"]["l16"]["block1"]
+    qb2_16 = s16["models"]["qwen"]["cuts"]["cut21"]["panels"]["l16"]["block2"]
+    qb3_16 = s16["models"]["qwen"]["cuts"]["cut21"]["panels"]["l16"]["block3"]
+    qorc_16 = s16["models"]["qwen"]["cuts"]["cut21"]["oracles"]
+
+    ob1_24 = s16["models"]["olmo2"]["cuts"]["cut24"]["panels"]["l16"]["block1"]
+    ob2_24_l16 = s16["models"]["olmo2"]["cuts"]["cut24"]["panels"]["l16"]["block2"]
+    ob3_24_l16 = s16["models"]["olmo2"]["cuts"]["cut24"]["panels"]["l16"]["block3"]
+    ob2_24_l9 = s16["models"]["olmo2"]["cuts"]["cut24"]["panels"]["l9"]["block2"]
+    ob3_24_l9 = s16["models"]["olmo2"]["cuts"]["cut24"]["panels"]["l9"]["block3"]
+    oorc_24 = s16["models"]["olmo2"]["cuts"]["cut24"]["oracles"]
+
+    ob3_20 = s16["models"]["olmo2"]["cuts"]["cut20"]["panels"]["l16"]["block3"]
+    oorc_20 = s16["models"]["olmo2"]["cuts"]["cut20"]["oracles"]
+
+    olmo2_decay_curve = []
+    for k in (0, 1, 3, 6, 10):
+        fk_arm = "k0__topo_live__single" if k == 0 else (
+            "cross_k0_at_k10__topo_live__single" if k == 10 else f"fixed_k0_at_k{k}__topo_live__single"
+        )
+        fk_orc = "k0__single" if k == 0 else ("cross_k0_at_k10" if k == 10 else f"fixed_k0_at_k{k}")
+        olmo2_decay_curve.append(dict(
+            k=k,
+            patch_pos=int(l16_meta["models"]["olmo2"]["token_info"]["block1_patch_pos_by_k"][str(k)]),
+            cal_rad=float(s16["models"]["olmo2"]["cal_geom"]["cut24"]["block1"][str(k)]["rad"]),
+            single=pack_l15_arm(ob1_24[f"k{k}__topo_live__single"]["pooled_3_unfamiliar"]),
+            fixed_k0=pack_l15_arm(ob1_24[fk_arm]["pooled_3_unfamiliar"]),
+            oracle_single_ind=float(oorc_24["block1"][f"k{k}__single"]["pooled_3_unfamiliar"]["ind"]),
+            oracle_fixed_k0_ind=float(oorc_24["block1"][fk_orc]["pooled_3_unfamiliar"]["ind"]),
+        ))
+
+    l16_out = dict(
+        tier=s16["tier"],
+        scope="Fresh unseen 900-pair L16_FRESH isomer panel & cross-family allenai/OLMo-2-1124-7B generalization "
+              "(6/6 preregistered gates PASS, 65/65 checks) plus direct 2D inter-plane principal angle measurements. "
+              "Replays all 6 gates, Block 1/2/3 arms, batch-60 oracles, OLMo-2 cut20 diagnostic, exact 0.0 b4 checks, "
+              "and 60/60 shared Qwen2.5-7B M2D-L15 arrays directly from locally archived raw/part_cross_gen.npz when present.",
+        bundle_lock_commit=l16_bl["commit"],
+        execution_commit=s16["meta"]["execution_commit"],
+        execution_dirty=bool(s16["meta"]["execution_dirty"]),
+        elapsed_s=float(s16["meta"]["elapsed_s"]),
+        batch_size=int(s16["meta"]["batch_size"]),
+        lam_diff=float(s16["meta"]["lam_diff"]),
+        seed=int(s16["seed"]),
+        n_boot=int(s16["n_boot"]),
+        gates_passed=int(s16["gate_summary"]["passed"]),
+        gates_total=int(s16["gate_summary"]["total"]),
+        checks_passed=int(sum(sum(g["checks"].values()) for g in g16.values())),
+        checks_total=int(sum(len(g["checks"]) for g in g16.values())),
+        fresh_panel=dict(
+            n_pairs=int(l16_bl["n_l16_pairs"]),
+            n_molecules=2 * int(l16_bl["n_l16_pairs"]),
+            n_scaffolds=int(l16_bl["n_l16_pairs"]),
+            n_shards=len(json.loads(L16_SOURCES.read_bytes())["shards"]),
+            excluded_historical_keys=int(l16_bl["excluded_historical_keys"]),
+            excluded_historical_scaffolds=int(l16_bl["excluded_historical_scaffolds"]),
+            anchor_drift=float(l16_bl["embedding_diagnostics"]["anchor_drift"]),
+            l9_topo_live_selfcheck_max_err=float(l16_bl["embedding_diagnostics"]["l9_topo_live_selfcheck_max_err"]),
+            l9_topo_fixed_selfcheck_max_err=float(l16_bl["embedding_diagnostics"]["l9_topo_fixed_selfcheck_max_err"]),
+            l9_desc_selfcheck_max_err=float(l16_bl["embedding_diagnostics"]["l9_desc_selfcheck_max_err"]),
+            l16_clr_motion=float(l16_bl["embedding_diagnostics"]["l16_clr_motion"]),
+            l9_clr_motion=float(l16_bl["embedding_diagnostics"]["l9_clr_motion"]),
+        ),
+        models=dict(
+            qwen=dict(
+                repo=l16_bl["models"]["qwen"]["repo"],
+                revision=l16_bl["models"]["qwen"]["revision"],
+                layers=int(l16_bl["models"]["qwen"]["layers"]),
+                hidden=int(l16_bl["models"]["qwen"]["hidden"]),
+                primary_cut="cut21",
+                elapsed_s=float(l16_meta["models"]["qwen"]["elapsed_s"]),
+            ),
+            olmo2=dict(
+                repo=l16_bl["models"]["olmo2"]["repo"],
+                revision=l16_bl["models"]["olmo2"]["revision"],
+                layers=int(l16_bl["models"]["olmo2"]["layers"]),
+                hidden=int(l16_bl["models"]["olmo2"]["hidden"]),
+                primary_cut="cut24",
+                diagnostic_cut="cut20",
+                elapsed_s=float(l16_meta["models"]["olmo2"]["elapsed_s"]),
+            ),
+        ),
+        parity=dict(
+            zero_checks_exact_zero=l16_zero_ok,
+            zero_checks_total=27,
+            max_tile_copy_spread=float(s16["meta"]["max_tile_copy_spread"]),
+            block2_vs_block3_b4_single_max_diffs={
+                k: float(v) for k, v in s16["meta"]["block2_vs_block3_b4_single_max_diffs"].items()
+            },
+        ),
+        gates=dict(
+            G1=pack_l15_std_gate(g16["G1"]),
+            G2=pack_l16_branch_gate(g16["G2"]),
+            G3=pack_l15_std_gate(g16["G3"]),
+            G4=dict(
+                passed=bool(g16["G4"]["pass"]),
+                checks_passed=int(sum(g16["G4"]["checks"].values())),
+                checks_total=int(len(g16["G4"]["checks"])),
+                k_values=list(g16["G4"]["k_values"]),
+                curve_ind=[float(v) for v in g16["G4"]["curve_ind"]],
+                curve_ass=[float(v) for v in g16["G4"]["curve_ass"]],
+                spearman_rho_ind=float(g16["G4"]["spearman_rho_ind"]),
+                k0_minus_k10_ind=dict(diff=float(g16["G4"]["k0_minus_k10_ind"]["diff"]),
+                                      ci=[float(x) for x in g16["G4"]["k0_minus_k10_ind"]["ci"]]),
+                k0_minus_k10_ass=dict(diff=float(g16["G4"]["k0_minus_k10_ass"]["diff"]),
+                                      ci=[float(x) for x in g16["G4"]["k0_minus_k10_ass"]["ci"]]),
+            ),
+            G5=pack_l16_branch_gate(g16["G5"]),
+            G6=pack_l16_branch_gate(g16["G6"]),
+        ),
+        qwen_cut21_l16=dict(
+            block1=dict(
+                k0_single=pack_l15_arm(qb1_16["k0__topo_live__single"]["pooled_3_unfamiliar"]),
+                k0_static_full=pack_l15_arm(qb1_16["k0__topo_static_full__single"]["pooled_3_unfamiliar"]),
+                k0_stream_a1=pack_l15_arm(qb1_16["k0__topo_live__stream_a1.0"]["pooled_3_unfamiliar"]),
+                k0_stream_a1_swap_ind=float(qb1_16["k0__topo_live__stream_a1.0_swap"]["pooled_3_unfamiliar"]["ind"]),
+                k1_single=pack_l15_arm(qb1_16["k1__topo_live__single"]["pooled_3_unfamiliar"]),
+                fixed_k0_at_k1=pack_l15_arm(qb1_16["fixed_k0_at_k1__topo_live__single"]["pooled_3_unfamiliar"]),
+                k10_single=pack_l15_arm(qb1_16["k10__topo_live__single"]["pooled_3_unfamiliar"]),
+                k10_single_swap_ind=float(qb1_16["k10__topo_live__single_swap"]["pooled_3_unfamiliar"]["ind"]),
+                k10_stream_a1=pack_l15_arm(qb1_16["k10__topo_live__stream_a1.0"]["pooled_3_unfamiliar"]),
+                k10_stream_a1_swap_ind=float(qb1_16["k10__topo_live__stream_a1.0_swap"]["pooled_3_unfamiliar"]["ind"]),
+                k0_by_set_ind={sn: float(qb1_16["k0__topo_live__single"]["by_set"][sn]["ind"]) for sn in l16_analyze.BLOCK1_ALL_SETS},
+                factorial_2x2=dict(
+                    cal0_inj0=pack_l16_fact(qb1_16, qorc_16["block1"], "k0__topo_live__single", "k0__topo_live__single_swap", "k0__single"),
+                    cal10_inj0=pack_l16_fact(qb1_16, qorc_16["block1"], "cross_k10_at_k0__topo_live__single", "cross_k10_at_k0__topo_live__single_swap", "cross_k10_at_k0"),
+                    cal0_inj10=pack_l16_fact(qb1_16, qorc_16["block1"], "cross_k0_at_k10__topo_live__single", "cross_k0_at_k10__topo_live__single_swap", "cross_k0_at_k10"),
+                    cal10_inj10=pack_l16_fact(qb1_16, qorc_16["block1"], "k10__topo_live__single", "k10__topo_live__single_swap", "k10__single"),
+                ),
+                oracles={
+                    k: dict(ind=float(v["pooled_3_unfamiliar"]["ind"]), ass=float(v["pooled_3_unfamiliar"]["ass"]))
+                    for k, v in qorc_16["block1"].items()
+                },
+            ),
+            block2=dict(
+                colon_single=pack_l15_arm(qb2_16["topo_live__single"]["pooled_8_unfamiliar"]),
+                oracle_single=dict(
+                    ind=float(qorc_16["block2"]["single"]["pooled_8_unfamiliar"]["ind"]),
+                    ass=float(qorc_16["block2"]["single"]["pooled_8_unfamiliar"]["ass"]),
+                ),
+                oracle_stream_a1=dict(
+                    ind=float(qorc_16["block2"]["stream_a1.0"]["pooled_8_unfamiliar"]["ind"]),
+                    ass=float(qorc_16["block2"]["stream_a1.0"]["pooled_8_unfamiliar"]["ass"]),
+                ),
+            ),
+            block3=dict(
+                branch_single=pack_l15_arm(qb3_16["topo_live__branch_single"]["pooled_8_unfamiliar"]),
+                branch_single_full=pack_l15_arm(qb3_16["topo_live__branch_single"]["pooled_8_unfamiliar_full_mean_lp"]),
+                branch_single_swap=pack_l15_arm(qb3_16["topo_live__branch_single_swap"]["pooled_8_unfamiliar"]),
+                topo_static_full=pack_l15_arm(qb3_16["topo_static_full__branch_single"]["pooled_8_unfamiliar"]),
+                desc_15d=pack_l15_arm(qb3_16["desc_15d__branch_single"]["pooled_8_unfamiliar"]),
+                oracle_branch_single=dict(
+                    ind=float(qorc_16["block3"]["branch_single"]["pooled_8_unfamiliar"]["ind"]),
+                    ass=float(qorc_16["block3"]["branch_single"]["pooled_8_unfamiliar"]["ass"]),
+                ),
+                by_set=pack_l16_b3_sets("qwen", "cut21", "l16", g16["G2"]["extra"]["breadth_passing_sets"]),
+            ),
+        ),
+        olmo2_cut24=dict(
+            l16_block1=dict(
+                decay_curve=olmo2_decay_curve,
+                factorial_2x2=dict(
+                    cal0_inj0=pack_l16_fact(ob1_24, oorc_24["block1"], "k0__topo_live__single", "k0__topo_live__single_swap", "k0__single"),
+                    cal10_inj0=pack_l16_fact(ob1_24, oorc_24["block1"], "cross_k10_at_k0__topo_live__single", "cross_k10_at_k0__topo_live__single_swap", "cross_k10_at_k0"),
+                    cal0_inj10=pack_l16_fact(ob1_24, oorc_24["block1"], "cross_k0_at_k10__topo_live__single", "cross_k0_at_k10__topo_live__single_swap", "cross_k0_at_k10"),
+                    cal10_inj10=pack_l16_fact(ob1_24, oorc_24["block1"], "k10__topo_live__single", "k10__topo_live__single_swap", "k10__single"),
+                ),
+                controls=dict(
+                    k0_topo_static_full=pack_l15_arm(ob1_24["k0__topo_static_full__single"]["pooled_3_unfamiliar"]),
+                    k0_desc_15d=pack_l15_arm(ob1_24["k0__desc_15d__single"]["pooled_3_unfamiliar"]),
+                    k0_stream_a1=pack_l15_arm(ob1_24["k0__topo_live__stream_a1.0"]["pooled_3_unfamiliar"]),
+                    k0_stream_a1_swap_ind=float(ob1_24["k0__topo_live__stream_a1.0_swap"]["pooled_3_unfamiliar"]["ind"]),
+                    k10_stream_a1=pack_l15_arm(ob1_24["k10__topo_live__stream_a1.0"]["pooled_3_unfamiliar"]),
+                    k10_stream_a1_swap_ind=float(ob1_24["k10__topo_live__stream_a1.0_swap"]["pooled_3_unfamiliar"]["ind"]),
+                    k0_by_set_ind={sn: float(ob1_24["k0__topo_live__single"]["by_set"][sn]["ind"]) for sn in l16_analyze.BLOCK1_ALL_SETS},
+                    k0_oracle_stream_a1=dict(
+                        ind=float(oorc_24["block1"]["k0__stream_a1.0"]["pooled_3_unfamiliar"]["ind"]),
+                        ass=float(oorc_24["block1"]["k0__stream_a1.0"]["pooled_3_unfamiliar"]["ass"]),
+                    ),
+                    k10_oracle_stream_a1=dict(
+                        ind=float(oorc_24["block1"]["k10__stream_a1.0"]["pooled_3_unfamiliar"]["ind"]),
+                        ass=float(oorc_24["block1"]["k10__stream_a1.0"]["pooled_3_unfamiliar"]["ass"]),
+                    ),
+                ),
+            ),
+            l16_block2=dict(
+                colon_single=pack_l15_arm(ob2_24_l16["topo_live__single"]["pooled_8_unfamiliar"]),
+                stream_a1=pack_l15_arm(ob2_24_l16["topo_live__stream_a1.0"]["pooled_8_unfamiliar"]),
+                stream_a1_swap=pack_l15_arm(ob2_24_l16["topo_live__stream_a1.0_swap"]["pooled_8_unfamiliar"]),
+                oracle_single=dict(
+                    ind=float(oorc_24["block2"]["single"]["pooled_8_unfamiliar"]["ind"]),
+                    ass=float(oorc_24["block2"]["single"]["pooled_8_unfamiliar"]["ass"]),
+                ),
+                oracle_stream_a05=dict(
+                    ind=float(oorc_24["block2"]["stream_a0.5"]["pooled_8_unfamiliar"]["ind"]),
+                    ass=float(oorc_24["block2"]["stream_a0.5"]["pooled_8_unfamiliar"]["ass"]),
+                ),
+                oracle_stream_a1=dict(
+                    ind=float(oorc_24["block2"]["stream_a1.0"]["pooled_8_unfamiliar"]["ind"]),
+                    ass=float(oorc_24["block2"]["stream_a1.0"]["pooled_8_unfamiliar"]["ass"]),
+                ),
+            ),
+            l16_block3=dict(
+                branch_single=pack_l15_arm(ob3_24_l16["topo_live__branch_single"]["pooled_8_unfamiliar"]),
+                branch_single_full=pack_l15_arm(ob3_24_l16["topo_live__branch_single"]["pooled_8_unfamiliar_full_mean_lp"]),
+                branch_single_swap=pack_l15_arm(ob3_24_l16["topo_live__branch_single_swap"]["pooled_8_unfamiliar"]),
+                topo_static_full=pack_l15_arm(ob3_24_l16["topo_static_full__branch_single"]["pooled_8_unfamiliar"]),
+                desc_15d=pack_l15_arm(ob3_24_l16["desc_15d__branch_single"]["pooled_8_unfamiliar"]),
+                oracle_branch_single=dict(
+                    ind=float(oorc_24["block3"]["branch_single"]["pooled_8_unfamiliar"]["ind"]),
+                    ass=float(oorc_24["block3"]["branch_single"]["pooled_8_unfamiliar"]["ass"]),
+                ),
+                by_set=pack_l16_b3_sets("olmo2", "cut24", "l16", g16["G5"]["extra"]["breadth_passing_sets"]),
+            ),
+            l9_block2=dict(
+                colon_single=pack_l15_arm(ob2_24_l9["topo_live__single"]["pooled_8_unfamiliar"]),
+            ),
+            l9_block3=dict(
+                branch_single=pack_l15_arm(ob3_24_l9["topo_live__branch_single"]["pooled_8_unfamiliar"]),
+                branch_single_full=pack_l15_arm(ob3_24_l9["topo_live__branch_single"]["pooled_8_unfamiliar_full_mean_lp"]),
+                branch_single_swap=pack_l15_arm(ob3_24_l9["topo_live__branch_single_swap"]["pooled_8_unfamiliar"]),
+                topo_static_full=pack_l15_arm(ob3_24_l9["topo_static_full__branch_single"]["pooled_8_unfamiliar"]),
+                desc_15d=pack_l15_arm(ob3_24_l9["desc_15d__branch_single"]["pooled_8_unfamiliar"]),
+                oracle_branch_single=dict(
+                    ind=float(oorc_24["block3"]["branch_single"]["pooled_8_unfamiliar"]["ind"]),
+                    ass=float(oorc_24["block3"]["branch_single"]["pooled_8_unfamiliar"]["ass"]),
+                ),
+                by_set=pack_l16_b3_sets("olmo2", "cut24", "l9", g16["G6"]["extra"]["breadth_passing_sets"]),
+            ),
+        ),
+        olmo2_cut20_l16=dict(
+            block3=dict(
+                branch_single=pack_l15_arm(ob3_20["topo_live__branch_single"]["pooled_8_unfamiliar"]),
+                branch_single_full=pack_l15_arm(ob3_20["topo_live__branch_single"]["pooled_8_unfamiliar_full_mean_lp"]),
+                branch_single_swap=pack_l15_arm(ob3_20["topo_live__branch_single_swap"]["pooled_8_unfamiliar"]),
+                branch_single_swap_full=pack_l15_arm(ob3_20["topo_live__branch_single_swap"]["pooled_8_unfamiliar_full_mean_lp"]),
+                shuf_0=pack_l15_arm(ob3_20["topo_live__branch_single_shuf_0"]["pooled_8_unfamiliar"]),
+                shuf_1=pack_l15_arm(ob3_20["topo_live__branch_single_shuf_1"]["pooled_8_unfamiliar"]),
+                desc_15d=pack_l15_arm(ob3_20["desc_15d__branch_single"]["pooled_8_unfamiliar"]),
+                oracle_k0_single=dict(
+                    ind=float(oorc_20["block1"]["k0__single"]["pooled_3_unfamiliar"]["ind"]),
+                    ass=float(oorc_20["block1"]["k0__single"]["pooled_3_unfamiliar"]["ass"]),
+                ),
+                oracle_branch_single=dict(
+                    ind=float(oorc_20["block3"]["branch_single"]["pooled_8_unfamiliar"]["ind"]),
+                    ass=float(oorc_20["block3"]["branch_single"]["pooled_8_unfamiliar"]["ass"]),
+                ),
+                by_set=pack_l16_b3_sets("olmo2", "cut20", "l16"),
+            ),
+        ),
+        plane_angles=dict(
+            qwen_cut21=pack_l16_angles(s16["models"]["qwen"]["plane_angles"]["cut21"]),
+            olmo2_cut24=pack_l16_angles(s16["models"]["olmo2"]["plane_angles"]["cut24"]),
+            olmo2_cut20=pack_l16_angles(s16["models"]["olmo2"]["plane_angles"]["cut20"]),
+        ),
+    )
+
     return dict(
         tier="PRELIMINARY / EXPLORATORY",
         scope="Positional-isomer causal steering progression (M2D-L11, M2D-L13, M2D-L14, M2D-L15) on 900 locked "
@@ -983,6 +1640,7 @@ def isomer_steering():
                 by_set=b3_by_set,
             ),
         ),
+        l16=l16_out,
     )
 
 
@@ -999,7 +1657,7 @@ def main():
     elif (HERE / "evidence.json").read_bytes() != encoded.encode():
         raise SystemExit("Draft evidence differs from the recomputed tables.")
     else:
-        print("Draft evidence verified. E7c, I5 7B, first triple, scaling, language chart and M2D-L11/L13/L14/L15 replayed. 14B unmeasured.")
+        print("Draft evidence verified. E7c, I5 7B, first triple, scaling, language chart and M2D-L11/L13/L14/L15/L16 replayed. 14B unmeasured.")
 
 
 if __name__ == "__main__":

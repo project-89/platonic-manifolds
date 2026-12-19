@@ -2,8 +2,8 @@
   "schema_version": 1,
   "slug": "a-molecule-without-its-name",
   "title": "A Molecule Without Its Name",
-  "version": "0.3.0",
-  "date": "2026-12-18",
+  "version": "0.4.0",
+  "date": "2026-12-19",
   "status": "draft",
   "evidence_tiers": [
     "PROVEN (Lean 4)",
@@ -15,7 +15,7 @@
   "subpath": "papers/drafts/molecular_geometry",
   "license": "CC-BY-4.0",
   "plain_hook": "Can a two-dimensional molecular graph steer a language model?",
-  "abstract": "Can a language model recognize or act on a molecule from a vector built without words? We build each vector from a two-dimensional bond graph, withholding the query's name, description and class, and calibrate a linear map into a frozen model on other molecules. Across five models, injecting this vector elicited the donor drug's class in 34.68% of trials (wrong-class 2.03%, names 30.89%, class prototypes 41.01%). On 822 held-out drugs, it matched Qwen2.5-7B's name state in 44.65% of three-way trials (chance 33.33%, shuffled 33.97%, fingerprints 40.88%), but subtracting a spelling prediction erased the gain and choices rose by 15 net decisions. Removing names altogether, we held formula fixed and moved one halogen around a benzene ring across 900 locked isomer pairs in Qwen2.5-7B on unfamiliar spatial continuations. In M2D-L14, 2/9 halfway-depth gates passed on Format A's primary triplet (61.83% additive; 76.67% origin-subtracted replacement), while its alternate triplet reversed (44.72%–45.00%) and all six full-sentence Format B gates failed (48.57%–51.76%). A controlled prefix-length ablation (M2D-L15, 4/6 gates passed across both depths, all four at layer 21) identified a position-dependent limitation: single-token steering attenuated sharply after one shared token (79.11% to 51.37%, reaching 47.20% at ten tokens; ρ = −0.90) and failed cross-position transfer (51.17% individual, 50.85% paired). Persistent-stream broadcasting rescued ten-token shared frames (62.93%) but failed wording-blind on Format B (53.30%), whereas branch placement with position-matched recalibration brought five additional sets above threshold (6/8 passing overall, including b4 which already passed at the colon; 70.94% individual, 81.19% paired; +18.72 points matched), while halfway depth failed (53.04%–53.25%) and static topology matched live insertion in the three passing conditions with static controls. Molecular graphs can causally steer unfamiliar full sentences when origin, composition and branch position are controlled.",
+  "abstract": "Can a language model recognize or act on a molecule from a vector built without words? We build each vector from a two-dimensional bond graph, withholding the query's name, description and class, and calibrate a linear map into a frozen model on other molecules. Across five models, injecting this vector elicited the donor drug's class in 34.68% of trials (wrong-class 2.03%, names 30.89%, class prototypes 41.01%). On 822 held-out drugs, it matched Qwen2.5-7B's name state in 44.65% of trials (chance 33.33%, shuffled 33.97%, fingerprints 40.88%), yet subtracting spelling erased the gain and choices rose by 15 net decisions. Removing names altogether, we moved one halogen around a fixed-formula benzene ring across 900 locked isomer pairs in Qwen2.5-7B: M2D-L14 passed 2/9 halfway-depth gates on Format A's primary triplet (61.83% additive; 76.67% origin-subtracted) while its alternate reversed (44.72%–45.00%) and all six Format B full-sentence gates failed (48.57%–51.76%). A prefix-length ablation (M2D-L15, 4/6 gates at layer 21) showed single-token steering attenuated after one shared token (79.11% to 51.37%, ρ = −0.90) and failed cross-position transfer (51.17%), whereas branch placement rescued 6/8 sets (70.94% / 81.19%; +18.72 points matched) while layer 14 failed (53.04%–53.25%). In M2D-L16 (6/6 gates, zero anchor refitting), 900 fresh unseen pairs gave fresh-panel replication with comparable performance in Qwen2.5-7B (80.54% immediate; 70.44% / 80.33% branch-aligned, 6/8 sets) and generalized to OLMo-2-1124-7B at layer 24 (79.56% immediate; 69.62% / 73.54% fresh, 69.41% / 73.60% locked, complementary 6/8 sets; 69.26% at layer 20) while directly measuring ~68°–76° inter-plane rotation across token positions; wording-blind colon steering stayed weak, a4 failed in both families, and static topology matched live insertion. Molecular graphs can causally steer unfamiliar full sentences across fresh molecules and a second model family when origin, composition and branch position are controlled.",
   "authors": [
     {
       "name": "Michael Sharpe",
@@ -38,7 +38,7 @@
   "receipts": [
     {
       "path": "papers/drafts/molecular_geometry/evidence.json",
-      "sha256": "f7413727184739f5e48ec3f9f998e4697f614763d1e0cd31795ce34efbef2564"
+      "sha256": "e3aa060e40a956b24f097ae651b04ed530f7a9f460e7b06f6bb20f1d5f9e1c8d"
     },
     {
       "path": "results/molecular_2d_matrix/receipts.sha256",
@@ -95,6 +95,22 @@
     {
       "path": "results/molecular_2d_wording/panel/pairs.json",
       "sha256": "62d29fba6715039e34d12e41f77cb5e3ad0089171cb61404d7eff428ae3661b7"
+    },
+    {
+      "path": "experiments/molecular_2d_cross_generalization/PROTOCOL.md",
+      "sha256": "d3c5a519c22810db57e6eae7b6ac795d6c4215b19743020020952cbdc4dd7978"
+    },
+    {
+      "path": "experiments/molecular_2d_cross_generalization/sources.json",
+      "sha256": "35d70edcb1e7826614caec6f6fbcdbaf53d83ca7c80ce71f9723a5679dc92c66"
+    },
+    {
+      "path": "results/molecular_2d_cross_generalization/fresh_pairs.json",
+      "sha256": "7cfa9aaa03ba914fedbf6f78938a2b79c73882341a18907cbecbd9dedb070d2c"
+    },
+    {
+      "path": "results/molecular_2d_cross_generalization/receipts.sha256",
+      "sha256": "c2c71ef1c093cf55f48c93b10d4b4e104a26f36cfed5c12ab8d352aba631f88a"
     }
   ],
   "audits": [
@@ -123,6 +139,9 @@
     "In M2D-L14, static topological geometry sharing frozen L8 anchors matched live query insertion (63.78% vs 61.83% at cut14; 88.89% vs 87.33% exploratory at cut21; no static replacement control ran for S4-A); calibration shuffles are independent +/-1 calibration-pair sign flips rather than full reference permutations; 3-row text-only oracles carry a batch-shape caveat (up to 0.066 nat BF16 drift on unpatched baselines) and serve only as qualitative ceilings; and M2D-L11/L13/L14 reuse the same locked 900-pair L9 evaluation panel.",
     "In M2D-L15, two of six pre-registered gates failed: wording-blind colon-calibrated persistent streaming across heterogeneous Format B full sentences (Gate P4: 53.30% [52.80, 53.80] individual / 56.90% [55.94, 57.86] paired, swap 47.08% / 44.88%, +1.54 pp over colon single, matched batch-60 text oracle 50.00%, reversing a1 45.1%, a2 45.2% and b3 46.1%), and historical halfway-depth cut14 continuity (Gate P6, 0/2 at Bonferroni 97.5% CI: P6a Block 1 K=0 53.04% with K0-K10 +1.61 pp; P6b Block 3 a1..b4 53.25% / 58.43%).",
     "Even inside passing M2D-L15 gates, single-token steering failed cross-position transfer (2x2 endpoint factorial cal K=10 at inj K=0: 51.17% [50.06, 52.28] individual, 50.85% [49.19, 52.52] paired, oracle 50.0%; cal K=0 at inj K=10: 50.55%, oracle 50.0%), d_prim reversed to 40.33% inside Gate P3 (driven by d_alt 70.94% and d_num 77.50%), and two of eight unmodified L9 full-sentence sets missed Gate P5's breadth threshold (a2 53.7%, retaining K=2 ' share a' on 2-3 at 50.0%; a4 51.1%, reversing 3-4 to 31.0%), while P5 brought five additional sets above threshold (6/8 passing overall, including b4 which already passed at the colon) and combines branch placement with position-matched recalibration rather than moving a fixed colon vector.",
-    "In the three passing M2D-L15 conditions with static controls (P1, P3 and P5; no static decay sweep ran for P2), static topological geometry sharing frozen L8 anchors matched live query insertion descriptively (79.69% on P1, 62.61% on P3, 70.46% on P5; partner and query rows differ under insertion), archived calibration metadata stores radii and singular values rather than inter-plane angles, and M2D-L15 still reuses the locked 900-pair L9 evaluation panel in a single frozen model (Qwen2.5-7B)."
+    "In the three passing M2D-L15 conditions with static controls (P1, P3 and P5; no static decay sweep ran for P2), static topological geometry sharing frozen L8 anchors matched live query insertion descriptively (79.69% on P1, 62.61% on P3, 70.46% on P5; partner and query rows differ under insertion), archived calibration metadata stores radii and singular values rather than inter-plane angles, and M2D-L15 still reuses the locked 900-pair L9 evaluation panel in a single frozen model (Qwen2.5-7B).",
+    "In M2D-L16 (6/6 gates PASS, 65/65 checks), fresh-panel L16_FRESH replication provides fresh-panel replication with comparable performance rather than a formal equivalence proof of zero overfitting, and allenai/OLMo-2-1124-7B (Olmo2ForCausalLM, post-norm + QK-norm, cl100k BPE, 4T-token OLMo-mix-1124 + Dolmino-mix-1124 open training mix) does not prove zero-overlap web-corpus independence from Qwen2.5-7B.",
+    "Across all five passing M2D-L16 conditions with static controls (G1, G2, G3, G5 and G6), descriptive static topology (topo_static_full, sharing frozen L8 anchors while partner and query rows differ under insertion) matched live query insertion (80.78% vs 80.54%, 70.66% vs 70.44%, 79.44% vs 79.56%, 70.26% vs 69.62%, and 69.86% vs 69.41%).",
+    "In M2D-L16, OLMo-2-1124-7B K=10 persistent streaming reversed below chance (43.48% [42.69, 44.26] individual / 41.48% paired, swap 51.81%), fixed-K=0 dipped slightly below chance at K=6 (48.77% [47.61, 49.94]), Gate G4's position-matched curve rebounded nonmonotonically at K=10 (55.54% vs 50.33% at K=6), wording-blind colon steering remained weak, inconsistent or below threshold in both models (52.08% Qwen single; 44.94% OLMo-2 single; 55.07% / 56.93% OLMo-2 colon stream, swap 45.96%), and set a4 failed in both families (48.67% Qwen; 31.61%, swap 64.39% inverted in OLMo-2, alongside empty-stem b4 inverting to 40.22%, swap 55.39% in OLMo-2). Directly measured 2D inter-plane principal angles confirm steep ~68–76 deg rotation between K=0 and K=10 (70.42/75.52 deg Qwen cut21, mean centered 3-site cosine +0.298; 67.89/74.39 deg OLMo-2 cut24, +0.315) and 58–85 deg across primary nonempty Block 3 stems (a1..b3); branch-aligned position-matched recalibration remains the successful full-sentence method tested so far."
   ]
 }
