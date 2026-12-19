@@ -17,23 +17,23 @@ We define a **spectrally saturating free-capital functional** (a mathematical Pa
 
 $$\Psi_\gamma(G, K) \;=\; \mathrm{Tr}(K G) \;+\; \gamma\Big[\mathrm{Tr}(G) + \log\det(I - G)\Big], \qquad 0 \preceq G \prec I.$$
 
-**Core mathematical properties (to be formally verified in `lean/PauliScreenedLattice.lean`, `0 sorry`, axiom allowlist `[propext, Classical.choice, Quot.sound]`):**
-1. **Strict concavity & unique global maximizer (`scalar_screened_max`, `screened_global_max`):** For every symmetric $K$ (including indefinite $K$) and $\gamma > 0$, $\Psi_\gamma(\cdot, K)$ is strictly concave on $0 \preceq G \prec I$ (negative Hessian $\ge \gamma \|D\|_F^2$) with unique global maximizer
+**Core mathematical properties (formally verified in `lean/PauliScreenedLattice.lean`, `0 sorry`, axiom allowlist `[propext, Classical.choice, Quot.sound]`):**
+1. **Unique global maximizer (`scalar_screened_max`, `screened_global_max`):** For every symmetric $K$ (including indefinite $K$) and $\gamma > 0$, $\Psi_\gamma(\cdot, K)$ achieves its unique global maximum on $0 \preceq G \prec I$ at
    $$G^*(K) \;=\; K_+(K_+ + \gamma I)^{-1} \;=\; I - \gamma(K_+ + \gamma I)^{-1} \;\in\; [0, I),$$
-   where $K_+ = Q\,\mathrm{diag}(\max(\lambda_m, 0))\,Q^\top$ is the positive spectral part of $K$.
-2. **Smooth convex envelope & Lipschitz gradient (`screened_gradient_lipschitz`):** The reduced equilibrium potential
+   where $K_+ = Q\,\mathrm{diag}(\max(\lambda_m, 0))\,Q^\top$ is the positive spectral part of $K$. (The scalar and matrix proofs establish strict optimality and uniqueness directly via positive-definite congruence and log-determinant bounds without separately formalizing a global Hessian bound.)
+2. **Supporting inequality, cocoercivity & Lipschitz gradient (`screened_gradient_lipschitz`):** The reduced equilibrium potential
    $$\Phi^*_\gamma(K) \;=\; \max_{0 \preceq G \prec I} \Psi_\gamma(G, K) \;=\; \sum_{\lambda_m > 0}\!\left[\lambda_m - \gamma\log\!\left(1 + \frac{\lambda_m}{\gamma}\right)\right]$$
-   is convex and $C^1$-smooth everywhere on $\mathrm{Sym}(N)$ (including across zero-eigenvalue crossings), with exact gradient $\nabla_K \Phi^*_\gamma(K) = G^*(K)$ that is globally $(1/\gamma)$-Lipschitz in Frobenius norm.
+   satisfies the exact convex supporting inequality $\Phi^*_\gamma(K_2) - \Phi^*_\gamma(K_1) \ge \mathrm{Tr}(G^*(K_1)(K_2 - K_1))$ and global $(1/\gamma)$-Lipschitz cocoercivity of $G^*(K)$ in Frobenius norm across arbitrary Hermitian pairs (including across zero-eigenvalue crossings).
 3. **Zero-eigendecomposition lateral-inhibition oscillator dynamics (`charge_energy_decay`, `charge_ridge_identity`):** For PSD $K \succeq 0$ and any query similarity vector $k_q \in \mathbb{R}^N$, the induced screening charge $u_q^* = (K + \gamma I)^{-1} k_q$ is the unique global minimizer of the strictly convex inhibitory free energy $E_q(u) = \frac{1}{2}u^\top (K + \gamma I) u - k_q^\top u$ and the unique exponential attractor of the overdamped linear coupled-oscillator relaxation
    $$\dot{u}_q \;=\; -(K + \gamma I)\,u_q + k_q, \qquad \frac{d E_q}{dt} = -\|\dot{u}_q\|_2^2 \le 0.$$
-   Reference sites obey the identical equation $U_{\mathrm{ref}} = (K + \gamma I)^{-1} K = G^*(K)$. Under matched centering and intercept conventions, linear target readout on induced charge reproduces classical kernel ridge exactly.
+   Reference sites obey the identical equation $U_{\mathrm{ref}} = (K + \gamma I)^{-1} K = G^*(K)$. Under positive-definite $K \succ 0$ (`charge_ridge_identity`), exact charge/whitened Gram identities and ridge equivalence hold; for singular double-centered $C_{tt}$ (which has an exact constant null mode), linear target readout with training-mean intercept reproduces centered kernel ridge on the active subspace (verified numerically in `test_pauli.py`).
 4. **Stronger off-diagonal half-bound (`screened_entry_half_bound`):** Because $0 \preceq G^* \prec I$, applying $(e_i \pm e_j)^\top G^* (e_i \pm e_j) \ge 0$ and $(e_i \pm e_j)^\top (I - G^*)(e_i \pm e_j) > 0$ yields the strict off-diagonal bound
    $$|G^*_{ij}(K)| \;<\; \frac{1}{2} \qquad (\forall\, i \neq j).$$
 5. **Living Pauli-CLR Joint Coherence Ascent (`screened_clr_positive`, `screened_clr_ascent`):** Parametrizing symmetric edge couplings $K_{ii} = 1$, $K_{ij}(x) = a_e x_e$ ($a_e = S_{ij} > 0$, $x_e(0) = 1$, each unordered pair $e=(i,j)$ counted once) under continuous-time CLR driven by the instantaneous screened equilibrium $G^*_{ij}(K(x))$,
    $$\dot{x}_e \;=\; \eta\left[R_0(x_e)\,G^*_{ij}(K(x)) - \frac{2 x_e}{r}\right],$$
    the reduced free coherence capital $F^*_{\mathrm{PS}}(x) = \frac{1}{2}\Phi^*_\gamma(K(x)) - \sum_e a_e U_r(x_e)$ (with $U_r(1)=0$, $U'_r(x) = 2x / (r R_0(x))$) satisfies:
    $$\frac{d F^*_{\mathrm{PS}}}{dt} \;=\; \eta\sum_e a_e R_0(x_e)\Big(G^*_{ij}(K(x)) - U'_r(x_e)\Big)^2 \;\ge\; 0,$$
-   strict positivity $x_e(t) \ge x_e(0)\exp\!\big(-\eta(\tfrac{1}{4} + \tfrac{2}{r})t\big) > 0$ (using $|G^*_{ij}| < 1/2$ and $R_0(x) < x/2$), and the **exact zero-quadrature convexity step certificate**:
+   strict positivity $x_e(t) \ge x_e(0)\exp\!\big(-\eta(\tfrac{1}{4} + \tfrac{2}{r})t\big) > 0$ proved purely from $x_e(0) > 0$ via first-zero exclusion + Grönwall (using $|G^*_{ij}| < 1/2$ and $R_0(x) < x/2$), and the **exact zero-quadrature convexity step certificate**:
    $$F^*_{\mathrm{PS}}(x^{t+1}) - F^*_{\mathrm{PS}}(x^t) \;\ge\; \sum_e a_e\Big[G^*_{ij}(K_t) - U'_r(x_e^{t+1})\Big]\big(x_e^{t+1} - x_e^t\big).$$
 
 ### 1.2 Explicit Mathematical Qualifications (Recorded Up Front)
@@ -74,7 +74,7 @@ $$S \;=\; 0.45\,T_4 + 0.25\,T_6 + 0.20\,T_{\mathrm{MACCS}} + 0.10\,R_{\mathrm{RB
   3. `pauli_gain_ctrl`: uniform scalar gain $x_e = \bar{g}_T$ matched to the live off-diagonal Frobenius norm $\|W_T^{\mathrm{off}}\|_F / \|W_0^{\mathrm{off}}\|_F$.
   4. `pauli_rank0_ctrl`: live final bond multiset $\{w_{e,T}\}$ assigned by initial edge rank $w_{e,0}$ (deterministic tie-break marks).
   5. `pauli_frozrank_ctrl` (+ `pauli_frozrank_tieavg`): live final bond multiset assigned by shadow final edge rank $w_{e,T}^{\mathrm{shad}}$ (deterministic marks and exact tie-averaged variant).
-- **Exploratory secondary living arm (`pauli_subkernel_live`, non-primary):** PSD-preserving sub-kernel mixture $K(x) = \sum_{\ell=1}^4 a_\ell x_\ell B_\ell$ over the four PSD `E7c` channels ($T_4, T_6, T_{\mathrm{MACCS}}, R_{\mathrm{RBF}}$) with exact drive $c_\ell = \frac{1}{2}\mathrm{Tr}(G^*(K) B_\ell)$ and matching frozen-channel baseline.
+- **Exploratory secondary living arm (`pauli_subkernel_live`, non-primary):** PSD-preserving sub-kernel mixture $K(x) = \sum_{\ell=1}^4 a_\ell x_\ell B_\ell$ over the four PSD `E7c` channels ($T_4, T_6, T_{\mathrm{MACCS}}, R_{\mathrm{RBF}}$) with exact per-node drive $c_\ell = \frac{1}{2N}\mathrm{Tr}(G^*(K) B_\ell)$, $\eta = 0.5$, median-drive critical scale $r_{\mathrm{sub}} = 2 / (R_0(1)\,\mathrm{median}(c_0))$, and identical fixed-original-drive external probe $U_T^{\mathrm{probe}} = K_0 (K_T + \gamma_0 I)^{-1}$, $u_q^{\mathrm{probe}} = (K_T + \gamma_0 I)^{-1} k_q^0$.
 - **Logged living physics diagnostics:** Exact certification status, bisection count, $\Delta F^*_{\mathrm{PS}}$, $\min x_e(T)$ vs. analytical floor $\exp(-\eta(1/4 + 2/r)T)$, negative spectral mass $\sum_{\lambda < 0} |\lambda|$, positive-projection displacement $\|K_T - K_T^+\|_F / \|K_T\|_F$, post-gain bond displacement, live–shadow edge Spearman $\rho$, and probe-Gram relative displacement $\|U_T^{\mathrm{probe}} (U_T^{\mathrm{probe}})^\top - (G^*_0)^2\|_F / \|(G^*_0)^2\|_F$.
 
 ### 2.3 Complete Baseline Arms
@@ -104,7 +104,7 @@ All three confirmation cohorts (`C1`, `C2`, `C3`) have **zero `ik14` connectivit
 
 ### 3.2 Cohort C2 — Corrected Untouched ChEMBL Phase-4 Clinical Pharmacology (`n = 228`, `13` ATC-1 Classes)
 - **Construction (exact `fullfield_cohort.py` standardized-parent protocol):**
-  - Parse all records across `chembl_drugs_p0..p3.json` passing historical organic chemistry filters (RDKit standardized parent, `<= 120` heavy atoms, organic elements `{H,C,N,O,F,P,S,Cl,Br,I}`, neutralizable/valid SMILES).
+  - Parse all records across `chembl_drugs_p0..p3.json` passing historical `fullfield_cohort.py` organic chemistry filters (RDKit standardized parent, `4–50` heavy atoms with carbon, organic elements `{H,C,N,O,F,P,S,Cl,Br,I}`, neutralizable/valid SMILES).
   - Group all records by standardized parent `ik14`, take the **union of all ATC-1 first-letter prefixes** across all records sharing that parent, retain strictly single-ATC1 parents, and exclude every standardized parent `ik14` appearing in the expanded excluded union (`Part A ∪ Part B1 ∪ Part B2 ∪ C1 ∪ C3`).
   - Select one deterministic representative per parent (identical preference tie-breaker to `fullfield_cohort.py`), apply minimum-10-parents-per-class floor, and assign 5 balanced structure-component folds (`seed = 20261214`, largest-component-first).
 - **Locked geometry (outcome-blind pre-verified with Astra):** Exactly **`228` distinct parents** across **`13` ATC-1 classes**, **`172` structure components** (largest `8`), balanced folds `46 / 46 / 46 / 45 / 45`, `>= 5` training references per class in every fold, `0` standardized parent overlap with any prior or sibling cohort, sorted-key digest **`6d97f445f60a5c7443276f7eaf4a77645b29139b129bb0fc695c9604570ae652`**.
@@ -137,7 +137,7 @@ All four primary gates are evaluated **strictly on the unseen confirmation cohor
 ### 4.1 Resampling & Statistical Qualifications
 
 - **Paired group inference:** Every contrast computes a 95% group-bootstrap confidence interval (`4,000` resamples over intact structure components, preserving `C1` equal component weights and `C2`/`C3` group blocks) and a one-sided paired component sign-flip $p$-value (`10,000` random sign flips, exact `(1 + count) / (1 + 10000)` floor `9.999e-5`), using fixed deterministic RNG streams keyed to cohort + contrast name.
-- **Inference qualification (explicit):** On **C1** (`H1`, `H4`), the 338-molecule FreeSolv reference bath is completely fixed and disjoint from the 234 external queries, so component-level sign-flip inference is exact conditional on the fitted reference bath. On **C2** (`H2`) and **C3** (`H3`), 5-fold cross-fitting induces overlapping training folds and shared test galleries; group sign-flip and bootstrap intervals are explicitly labeled **approximate conditional cross-fit inference**.
+- **Inference qualification (explicit):** On **C1** (`H1`, `H4`), the 338-molecule FreeSolv reference bath is completely fixed and disjoint from the 234 external queries, removing cross-fitting dependence; exact finite-sample sign-flip validity still requires conditional sign-symmetry (exchangeability) of paired component-level error differences under the null, and without that symmetry assumption `H1`/`H4` intervals and $p$-values are **approximate conditional inference** on the fixed reference bath. On **C2** (`H2`) and **C3** (`H3`), 5-fold cross-fitting induces overlapping training folds and shared test galleries; group sign-flip and bootstrap intervals are explicitly labeled **approximate conditional cross-fit inference**. All sign-flip comparisons use a shared scale-aware tie tolerance $\max(10^{-12}, 10^{-12}\sum_g |d_g|)$ to prevent floating-point rounding drift from discarding mathematically tied permutations.
 
 ### 4.2 Hard Kill Conditions & Honesty Rules
 
