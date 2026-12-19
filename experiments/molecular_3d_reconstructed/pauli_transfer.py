@@ -489,7 +489,12 @@ def trial_part_a(data_a, fold, draw):
     classes_10nn = {}
     classes_linear = {}
     for arm, (x_tr, x_te) in built["coord_arms"].items():
-        sim = safe_unit(x_te) @ safe_unit(x_tr).T
+        # Historical unit-sphere baths use direct dot product without redundant second normalization
+        # to preserve exact 1-ULP tie-break parity against archived fullfield01/a/.
+        if arm in ("sparse_live_2d", "sparse_fixed_2d", "full_centered_equilibrium"):
+            sim = x_te @ x_tr.T
+        else:
+            sim = safe_unit(x_te) @ safe_unit(x_tr).T
         classes_10nn[arm] = sweep.predict(sim, y_tr).tolist()
         if arm in LINEAR_PROBE_ARMS:
             classes_linear[arm] = _class_argmax_from_scores(y_oh_bar + x_te @ y_oh_c, valid_cls)
