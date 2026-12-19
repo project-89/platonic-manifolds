@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment R-X15 — Ramanujan-Cyclotomic Horizon &amp; Causal Dimension Expansion</title>
+<style>
+  :root {
+    --r-card: var(--card, rgba(148, 163, 184, 0.08));
+    --r-border: var(--border, rgba(148, 163, 184, 0.22));
+    --r-fg: var(--foreground, #e2e8f0);
+    --r-muted: var(--muted-foreground, #94a3b8);
+    --r-c1: var(--chart-1, #38bdf8);
+    --r-c2: var(--chart-2, #a78bfa);
+    --r-c3: var(--chart-3, #34d399);
+    --r-c4: var(--chart-4, #fbbf24);
+    --r-c5: var(--chart-5, #f87171);
+    --r-ok: var(--success, #22c55e);
+    --r-warn: var(--warning, #f59e0b);
+    --r-bad: var(--destructive, #ef4444);
+    --r-rad: var(--radius, 10px);
+    --r-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    --r-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--r-sans);
+    color: var(--r-fg);
+    line-height: 1.4;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--r-card);
+    border: 1px solid var(--r-border);
+    border-radius: var(--r-rad);
+    padding: 14px 16px;
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--r-muted);
+    margin-bottom: 4px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--r-muted);
+    margin-top: 3px;
+  }
+  .sec-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .sec-note {
+    font-size: 11.5px;
+    color: var(--r-muted);
+    margin: 2px 0 0 0;
+  }
+  .tabs {
+    display: inline-flex;
+    gap: 4px;
+    border: 1px solid var(--r-border);
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .tab-btn {
+    appearance: none;
+    background: transparent;
+    border: none;
+    color: var(--r-muted);
+    font-family: var(--r-sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--r-c1);
+    color: #ffffff;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11.5px;
+    color: var(--r-muted);
+    margin-bottom: 8px;
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .svg-box { width: 100%; overflow: hidden; }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--r-border);
+    vertical-align: top;
+  }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--r-muted);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .b-pass { background: rgba(34, 197, 94, 0.16); color: var(--r-ok); }
+  .b-fail { background: rgba(245, 158, 11, 0.18); color: var(--r-warn); }
+  .mono { font-family: var(--r-mono); font-size: 11px; }
+  .foot {
+    font-size: 11px;
+    color: var(--r-muted);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="kpi-lbl">Pre-Registered Checks</div>
+      <div class="kpi-val" style="color: var(--r-warn);">80 / 83</div>
+      <div class="kpi-sub">2/5 gates PASS · mixed</div>
+    </div>
+    <div class="card">
+      <div class="kpi-lbl">Z₂₁₀ SO(48) Capture</div>
+      <div class="kpi-val" style="color: var(--r-c1);">98.4%</div>
+      <div class="kpi-sub">63/64 reps vs 3.1% SO(14)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-lbl">Causal Fork Lift</div>
+      <div class="kpi-val" style="color: var(--r-c3);">+18.0 pp</div>
+      <div class="kpi-sub">vs matched SO(12) kick</div>
+    </div>
+    <div class="card">
+      <div class="kpi-lbl">Lean 4 + Collapses</div>
+      <div class="kpi-val">14 / 0</div>
+      <div class="kpi-sub">14 decls · 0/76 collapses</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Ambient Dimension Breakthrough Across Composite Moduli (Gates 2, 4, 5)</h2>
+        <p class="sec-note">Unrestricted high-dimension spheres vs direct-sum-dimension spheres &amp; fixed-repulsion / Abelian controls (n = 24 / 16 / 16)</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-metric="perf" onclick="setMetric('perf')">Perfect Reps (%)</button>
+        <button class="tab-btn" data-metric="comp" onclick="setMetric('comp')">Unseen Comp (%)</button>
+        <button class="tab-btn" data-metric="mcos" onclick="setMetric('mcos')">Crowding (max cos)</button>
+      </div>
+    </div>
+    <div class="legend" id="chart1-legend"></div>
+    <div class="svg-box">
+      <svg id="chart1" viewBox="0 0 696 225" width="100%" height="225" aria-label="Ambient dimension breakthrough bar chart"></svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Gate 3 Causal Fork on Z₇₀: Dimension Expansion vs Matched Angular Kick (n = 20)</h2>
+        <p class="sec-note">Mean unseen composition across all 8 replicates after step-1200 intervention (spawn+reawaken vs matched kick: +18.0 pp, p = 7.6e-5; min ΔK = 0.0)</p>
+      </div>
+    </div>
+    <div class="svg-box">
+      <svg id="chart2" viewBox="0 0 696 220" width="100%" height="220" aria-label="Gate 3 five-arm causal fork horizontal bar chart"></svg>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-head">
+      <div>
+        <h2 class="sec-title">Honest 5-Gate Confirmatory Scoreboard (85 Production Worlds · 80 / 83 Checks)</h2>
+        <p class="sec-note">Overall conjunction = FAIL (mixed): every primary breakthrough passed; 3 narrow misses preserved verbatim with zero threshold edits</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate</th>
+            <th>n</th>
+            <th>Checks</th>
+            <th>Status</th>
+            <th>Key Audited Finding &amp; Exact Misses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1 · First Laws</strong></td>
+            <td>9</td>
+            <td>29/29</td>
+            <td><span class="badge b-pass">PASS</span></td>
+            <td>Zero compact work, RK2 ratio ≤ 0.260, exact zero-padded SO(12)→SO(32) lift (ΔF = 0, ΔG = 0).</td>
+          </tr>
+          <tr>
+            <td><strong>2 · Z₇₀ Dissoc.</strong></td>
+            <td>24</td>
+            <td>15/16</td>
+            <td><span class="badge b-fail">FAIL (1)</span></td>
+            <td>SO(32) 100% held/comp, 84.9% perf reps (+70.3 pp vs SO(12)); small-orbit SO(12) 29.2% (2×). <strong>Miss:</strong> <span class="mono">so32_held_vs_fixed</span> (4/0/20 ties, p = 0.0625).</td>
+          </tr>
+          <tr>
+            <td><strong>3 · Causal Fork</strong></td>
+            <td>20</td>
+            <td>13/14</td>
+            <td><span class="badge b-fail">FAIL (1)</span></td>
+            <td>SO(12)→SO(32)+reawaken 65.9% beats stay (+19.9 pp), matched SO(12) kick (+18.0 pp, p = 7.6e-5), dead-K spawn (+12.0 pp). <strong>Miss:</strong> <span class="mono">trigger_full_gt_small</span> (51.3% vs 21.3%, p = 0.00221 ≥ 0.001).</td>
+          </tr>
+          <tr>
+            <td><strong>4 · Z₁₀₅ Odd 3-P</strong></td>
+            <td>16</td>
+            <td>11/11</td>
+            <td><span class="badge b-pass">PASS</span></td>
+            <td>SO(48) 100% held/comp, 89.1% perf reps vs 21.9% SO(14) (+67.2 pp, p = 9.2e-5), max cos 0.427, 0/16 collapses.</td>
+          </tr>
+          <tr>
+            <td><strong>5 · Z₂₁₀ 4-Prime</strong></td>
+            <td>16</td>
+            <td>12/13</td>
+            <td><span class="badge b-fail">FAIL (1)</span></td>
+            <td>SO(48) 100% held/comp, 98.4% perf reps vs 3.1% SO(14) (+95.3 pp, p = 1.1e-4), max cos 0.502 (beats 0.646 direct-sum bound). <strong>Miss:</strong> <span class="mono">z210_so48_held_vs_fixed</span> (3/0/13 ties, p = 0.125).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>PROVEN (Lean 4): 14 decls, 0 sorry (Foundation 18f6765b) · MEASURED (Audited): 85 disjoint worlds (800001..800085)</span>
+    <span class="mono">PIN 4435d60b · ARCHIVE 39c85bf0 · -B -O Replay PASS</span>
+  </div>
+</div>
+
+<script>
+const C1_DATA = {
+  perf: {
+    yMax: 100,
+    unit: "%",
+    refLine: null,
+    series: [
+      { key: "high",  label: "Cyclotomic Dim SO(32)/SO(48)", color: "var(--r-c1)", vals: [84.9, 89.1, 98.4] },
+      { key: "so24",  label: "SO(24) Full-Orbit (Z₇₀)", color: "var(--r-c2)", vals: [41.7, null, null] },
+      { key: "small", label: "Small-Orbit SO(12) (×29,×11)", color: "var(--r-c3)", vals: [29.2, null, null] },
+      { key: "low",   label: "Unrestricted SO(12) / SO(14)", color: "var(--r-c4)", vals: [14.6, 21.9, 3.1] }
+    ]
+  },
+  comp: {
+    yMax: 100,
+    unit: "%",
+    refLine: null,
+    series: [
+      { key: "high", label: "Cyclotomic Dim SO(32)/SO(48)", color: "var(--r-c1)", vals: [100.0, 100.0, 100.0] },
+      { key: "low",  label: "Unrestricted SO(12) / SO(14)", color: "var(--r-c4)", vals: [86.9, 88.0, 64.9] },
+      { key: "abel", label: "Abelian SO(2) Control (Z₁₀₅/Z₂₁₀)", color: "var(--r-c5)", vals: [null, 9.3, 1.9] }
+    ]
+  },
+  mcos: {
+    yMax: 0.85,
+    unit: "",
+    refLine: { val: 0.6459, label: "Z₂₁₀ direct-sum horizon (0.646)" },
+    series: [
+      { key: "high", label: "Cyclotomic Dim SO(32)/SO(48) [lower = less crowded]", color: "var(--r-c3)", vals: [0.274, 0.427, 0.502] },
+      { key: "low",  label: "Unrestricted SO(12) / SO(14)", color: "var(--r-c4)", vals: [0.499, 0.651, 0.708] },
+      { key: "fix",  label: "Fixed Repulsion (γd = 0.50)", color: "var(--r-c5)", vals: [0.408, 0.680, 0.676] }
+    ]
+  }
+};
+const GROUPS = ["Z₇₀ (2·5·7)\nSO(32) vs SO(12)", "Z₁₀₅ (3·5·7)\nSO(48) vs SO(14)", "Z₂₁₀ (2·3·5·7)\nSO(48) vs SO(14)"];
+
+function setMetric(m) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.metric === m));
+  const cfg = C1_DATA[m];
+  const leg = document.getElementById("chart1-legend");
+  leg.innerHTML = cfg.series.map(s => `<span class="leg-item"><span class="dot" style="background:${s.color}"></span>${s.label}</span>`).join("");
+  const svg = document.getElementById("chart1");
+  const W = 696, H = 225, ml = 46, mr = 14, mt = 18, mb = 42;
+  const pw = W - ml - mr, ph = H - mt - mb;
+  let out = "";
+  const ticks = m === "mcos" ? [0, 0.2, 0.4, 0.6, 0.8] : [0, 25, 50, 75, 100];
+  ticks.forEach(t => {
+    const y = mt + ph * (1 - t / cfg.yMax);
+    out += `<line x1="${ml}" y1="${y.toFixed(1)}" x2="${W - mr}" y2="${y.toFixed(1)}" stroke="var(--r-border)" stroke-dasharray="3,3" />`;
+    out += `<text x="${ml - 7}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--r-muted)" font-size="10.5">${m === "mcos" ? t.toFixed(1) : t + "%"}</text>`;
+  });
+  if (cfg.refLine) {
+    const ry = mt + ph * (1 - cfg.refLine.val / cfg.yMax);
+    out += `<line x1="${ml}" y1="${ry.toFixed(1)}" x2="${W - mr}" y2="${ry.toFixed(1)}" stroke="var(--r-c5)" stroke-width="1.5" stroke-dasharray="6,4" />`;
+    out += `<text x="${W - mr - 4}" y="${(ry - 5).toFixed(1)}" text-anchor="end" fill="var(--r-c5)" font-size="10.5" font-weight="600">${cfg.refLine.label}</text>`;
+  }
+  const gw = pw / 3;
+  GROUPS.forEach((g, gi) => {
+    const active = cfg.series.map((s, si) => ({ ...s, v: s.vals[gi] })).filter(x => x.v !== null);
+    const gap = active.length > 3 ? 5 : 8;
+    const bw = Math.min(44, (gw - 28 - (active.length - 1) * gap) / active.length);
+    const totalW = active.length * bw + (active.length - 1) * gap;
+    const x0 = ml + gi * gw + (gw - totalW) / 2;
+    active.forEach((item, ai) => {
+      const h = (item.v / cfg.yMax) * ph;
+      const x = x0 + ai * (bw + gap);
+      const y = mt + ph - h;
+      out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="4" fill="${item.color}" opacity="0.92" />`;
+      const lbl = m === "mcos" ? item.v.toFixed(3) : item.v.toFixed(1) + "%";
+      out += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="var(--r-fg)" font-size="10.5" font-weight="700">${lbl}</text>`;
+    });
+    const lines = g.split("\n");
+    const cx = ml + gi * gw + gw / 2;
+    out += `<text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" fill="var(--r-fg)" font-size="11.5" font-weight="700">${lines[0]}</text>`;
+    out += `<text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="var(--r-muted)" font-size="10.5">${lines[1]}</text>`;
+  });
+  svg.innerHTML = out;
+}
+
+function drawChart2() {
+  const arms = [
+    { name: "stay SO(12) (no intervention)", val: 46.0, note: "perf 15.6% · frust 0.280", color: "var(--r-muted)" },
+    { name: "stay + re-awaken depleted K", val: 48.2, note: "+2.2 pp · perf 15.6%", color: "var(--r-c4)" },
+    { name: "stay + matched 1/√2 kick + re-awaken", val: 47.9, note: "+1.9 pp · ΔF = −146.4", color: "var(--r-c5)" },
+    { name: "spawn SO(32) only (dead K kept)", val: 53.9, note: "+7.9 pp · ΔF = −126.2", color: "var(--r-c2)" },
+    { name: "spawn SO(32) + re-awaken depleted K", val: 65.9, note: "+19.9 pp · ΔF = −146.1", color: "var(--r-c3)" },
+    { name: "cold SO(32) reference (3200 steps)", val: 97.9, note: "matched-horizon ceiling", color: "var(--r-c1)" }
+  ];
+  const svg = document.getElementById("chart2");
+  const W = 696, H = 220, ml = 216, mr = 16, mt = 10, mb = 24;
+  const pw = W - ml - mr, ph = H - mt - mb;
+  const rowH = ph / arms.length;
+  let out = "";
+  [0, 25, 50, 75, 100].forEach(t => {
+    const x = ml + (t / 100) * pw;
+    out += `<line x1="${x.toFixed(1)}" y1="${mt}" x2="${x.toFixed(1)}" y2="${H - mb}" stroke="var(--r-border)" stroke-dasharray="3,3" />`;
+    out += `<text x="${x.toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="var(--r-muted)" font-size="10.5">${t}%</text>`;
+  });
+  arms.forEach((a, i) => {
+    const y = mt + i * rowH + 5;
+    const bh = rowH - 10;
+    const bw = (a.val / 100) * pw;
+    const isHero = i === 4;
+    out += `<text x="${ml - 10}" y="${(y + bh / 2 + 4).toFixed(1)}" text-anchor="end" fill="${isHero ? 'var(--r-fg)' : 'var(--r-muted)'}" font-size="10.8" font-weight="${isHero ? '700' : '500'}">${a.name}</text>`;
+    out += `<rect x="${ml}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${a.color}" opacity="${isHero ? '0.96' : '0.84'}" />`;
+    const tx = a.val > 72 ? ml + bw - 8 : ml + bw + 7;
+    const anchor = a.val > 72 ? "end" : "start";
+    const tfill = a.val > 72 ? "#ffffff" : "var(--r-fg)";
+    out += `<text x="${tx.toFixed(1)}" y="${(y + bh / 2 + 4).toFixed(1)}" text-anchor="${anchor}" fill="${tfill}" font-size="10.5" font-weight="700">${a.val.toFixed(1)}% · ${a.note}</text>`;
+  });
+  svg.innerHTML = out;
+}
+
+setMetric("perf");
+drawChart2();
+</script>
+</body>
+</html>
