@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>M3D-20 · Pauli-Screened Coherence Capital (pauli01)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; color: #24292f; max-width: 960px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
+  h1, h2 { border-bottom: 1px solid #d0d7de; padding-bottom: 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 13px; }
+  th, td { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; }
+  th { background: #f6f8fa; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  .meta { font-size: 12px; color: #57606a; background: #f6f8fa; padding: 10px 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h1>M3D-20 · Pauli-Screened Coherence Capital &amp; Living Pauli-CLR (<code>pauli01</code>)</h1>
+<div class="meta">
+  <b>Holm-4 Passed:</b> 0 / 4 &nbsp;|&nbsp;
+  <b>Study Git Rev:</b> <code>b449d7255dbffa84cee461fe2aeb85b8fe35e3cb</code> &nbsp;|&nbsp;
+  <b>Pre-Run Bundle SHA-256:</b> <code>7c457a6945a00aa47186ecc6ec4852ce3c12bf5d593183b21878654eab254ccb</code><br />
+  <b>Inference &amp; Provenance Qualifications:</b> C1 (H1, H4) uses a fixed disjoint FreeSolv reference bath (exact sign-flip only under paired component sign-symmetry; otherwise approximate conditional inference). C2 (H2) and C3 (H3) use 5-fold cross-fitting (approximate conditional cross-fit inference). All three cohorts are pairwise disjoint and unseen in M3D-01..M3D-19; 250/430 C3 rows reuse archived <code>molecular_2d_contrasts</code> Qwen2.5-7B/ZeroNN targets.
+</div>
+
+<h2>1. Four Preregistered Holm-Bonferroni Primary Decisions (α = 0.05)</h2>
+<table>
+  <thead><tr><th>Gate</th><th>Cohort</th><th>Primary Arm</th><th>Min Δ</th><th>Min 95% CI Low</th><th>Raw p</th><th>Holm-4 p</th><th>Verdict</th></tr></thead>
+  <tbody><tr><td><b>H1</b></td><td>c1_hydration</td><td>pauli_charge_g1 (10-NN)</td><td style='text-align:right;font-family:monospace'>+0.1274</td><td style='text-align:right;font-family:monospace'>-0.1284</td><td style='text-align:right;font-family:monospace'>0.16618</td><td style='text-align:right;font-family:monospace'>0.4986</td><td style='font-weight:700;color:#57606a'>HONEST NULL</td></tr><tr><td><b>H2</b></td><td>c2_chembl_atc1</td><td>pauli_charge_g1 (10-NN)</td><td style='text-align:right;font-family:monospace'>+1.0614</td><td style='text-align:right;font-family:monospace'>-2.6928</td><td style='text-align:right;font-family:monospace'>0.28577</td><td style='text-align:right;font-family:monospace'>0.5715</td><td style='font-weight:700;color:#57606a'>HONEST NULL</td></tr><tr><td><b>H3</b></td><td>c3_contrasts</td><td>pauli_charge_g1 (rigid 128D)</td><td style='text-align:right;font-family:monospace'>+5.3488</td><td style='text-align:right;font-family:monospace'>+0.4648</td><td style='text-align:right;font-family:monospace'>0.02070</td><td style='text-align:right;font-family:monospace'>0.0828</td><td style='font-weight:700;color:#57606a'>HONEST NULL</td></tr><tr><td><b>H4</b></td><td>c1_hydration</td><td>pauli_live_clr (fixed-drive linear)</td><td style='text-align:right;font-family:monospace'>-0.0316</td><td style='text-align:right;font-family:monospace'>-0.0488</td><td style='text-align:right;font-family:monospace'>0.99970</td><td style='text-align:right;font-family:monospace'>0.9997</td><td style='font-weight:700;color:#57606a'>HONEST NULL</td></tr></tbody>
+</table>
+
+<h2>2. C1 · Experimental Hydration Free Energy Transfer (338 FreeSolv → 234 External, Comp-Balanced MAE ↓)</h2>
+<svg viewBox="0 0 660 248" width="100%" height="248" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;font-size:11px">
+<line x1="185.0" y1="6" x2="185.0" y2="224" stroke="#d0d7de" stroke-width="1" stroke-dasharray="" />
+<text x="185.0" y="238" text-anchor="start" fill="#57606a" font-family="monospace" font-size="10">0.00 kcal</text>
+<line x1="393.5" y1="6" x2="393.5" y2="224" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2,2" />
+<text x="393.5" y="238" text-anchor="middle" fill="#57606a" font-family="monospace" font-size="10">1.23 kcal</text>
+<line x1="602.0" y1="6" x2="602.0" y2="224" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2,2" />
+<text x="602.0" y="238" text-anchor="end" fill="#57606a" font-family="monospace" font-size="10">2.45 kcal</text>
+<text x="177" y="21" text-anchor="end" fill="#24292f" font-weight="700">pauli_charge_g1 (10NN)</text>
+<rect x="185" y="11" width="318.6" height="13" rx="3" fill="#0969da" opacity="0.88" />
+<text x="509.6" y="21" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="700">1.872 kcal</text>
+<text x="177" y="43" text-anchor="end" fill="#24292f" font-weight="700">pauli_whitened (10NN)</text>
+<rect x="185" y="33" width="338.8" height="13" rx="3" fill="#0969da" opacity="0.88" />
+<text x="529.8" y="43" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="700">1.991 kcal</text>
+<text x="177" y="65" text-anchor="end" fill="#24292f" font-weight="400">pauli_sparse_g1 (10NN)</text>
+<rect x="185" y="55" width="331.5" height="13" rx="3" fill="#8250df" opacity="0.88" />
+<text x="522.5" y="65" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">1.948 kcal</text>
+<text x="177" y="87" text-anchor="end" fill="#24292f" font-weight="400">sparse_live_2d (10NN)</text>
+<rect x="185" y="77" width="340.3" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="531.3" y="87" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">2.000 kcal</text>
+<text x="177" y="109" text-anchor="end" fill="#24292f" font-weight="400">raw_sim_10nn</text>
+<rect x="185" y="99" width="350.6" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="541.6" y="109" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">2.060 kcal</text>
+<text x="177" y="131" text-anchor="end" fill="#24292f" font-weight="400">unscreened_profile (10NN)</text>
+<rect x="185" y="121" width="367.0" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="558.0" y="131" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">2.156 kcal</text>
+<text x="177" y="153" text-anchor="end" fill="#24292f" font-weight="400">full_centered_eq (10NN)</text>
+<rect x="185" y="143" width="372.3" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="563.3" y="153" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">2.188 kcal</text>
+<text x="177" y="175" text-anchor="end" fill="#24292f" font-weight="700">pauli_live_clr (linear)</text>
+<rect x="185" y="165" width="288.5" height="13" rx="3" fill="#1a7f37" opacity="0.88" />
+<text x="479.5" y="175" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="700">1.695 kcal</text>
+<text x="177" y="197" text-anchor="end" fill="#24292f" font-weight="400">pauli_frozen (linear)</text>
+<rect x="185" y="187" width="287.4" height="13" rx="3" fill="#8250df" opacity="0.88" />
+<text x="478.4" y="197" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">1.689 kcal</text>
+<text x="177" y="219" text-anchor="end" fill="#24292f" font-weight="400">static_kridge_g01</text>
+<rect x="185" y="209" width="258.8" height="13" rx="3" fill="#bf8700" opacity="0.88" />
+<text x="449.8" y="219" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">1.521 kcal</text>
+</svg>
+
+<h2>3. C2 · Untouched ChEMBL Phase-4 ATC-1 Pharmacology (n=228, 13 Classes, Macro Recall ↑)</h2>
+<svg viewBox="0 0 660 226" width="100%" height="226" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;font-size:11px">
+<line x1="185.0" y1="6" x2="185.0" y2="202" stroke="#d0d7de" stroke-width="1" stroke-dasharray="" />
+<text x="185.0" y="216" text-anchor="start" fill="#57606a" font-family="monospace" font-size="10">0%</text>
+<line x1="393.5" y1="6" x2="393.5" y2="202" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2,2" />
+<text x="393.5" y="216" text-anchor="middle" fill="#57606a" font-family="monospace" font-size="10">16%</text>
+<line x1="602.0" y1="6" x2="602.0" y2="202" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2,2" />
+<text x="602.0" y="216" text-anchor="end" fill="#57606a" font-family="monospace" font-size="10">32%</text>
+<text x="177" y="21" text-anchor="end" fill="#24292f" font-weight="700">pauli_charge_g1 (10NN)</text>
+<rect x="185" y="11" width="327.5" height="13" rx="3" fill="#0969da" opacity="0.88" />
+<text x="518.5" y="21" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="700">24.78%</text>
+<text x="177" y="43" text-anchor="end" fill="#24292f" font-weight="700">pauli_whitened (10NN)</text>
+<rect x="185" y="33" width="359.9" height="13" rx="3" fill="#0969da" opacity="0.88" />
+<text x="550.9" y="43" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="700">27.23%</text>
+<text x="177" y="65" text-anchor="end" fill="#24292f" font-weight="700">pauli_live_clr (10NN)</text>
+<rect x="185" y="55" width="341.4" height="13" rx="3" fill="#1a7f37" opacity="0.88" />
+<text x="532.4" y="65" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="700">25.83%</text>
+<text x="177" y="87" text-anchor="end" fill="#24292f" font-weight="400">pauli_sparse_g1 (10NN)</text>
+<rect x="185" y="77" width="303.4" height="13" rx="3" fill="#8250df" opacity="0.88" />
+<text x="494.4" y="87" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">22.96%</text>
+<text x="177" y="109" text-anchor="end" fill="#24292f" font-weight="400">sparse_live_2d (10NN)</text>
+<rect x="185" y="99" width="258.0" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="449.0" y="109" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">19.52%</text>
+<text x="177" y="131" text-anchor="end" fill="#24292f" font-weight="400">raw_sim_10nn</text>
+<rect x="185" y="121" width="313.5" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="504.5" y="131" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">23.72%</text>
+<text x="177" y="153" text-anchor="end" fill="#24292f" font-weight="400">unscreened_profile</text>
+<rect x="185" y="143" width="212.4" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="403.4" y="153" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">16.07%</text>
+<text x="177" y="175" text-anchor="end" fill="#24292f" font-weight="400">full_centered_eq</text>
+<rect x="185" y="165" width="156.3" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="347.3" y="175" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">11.83%</text>
+<text x="177" y="197" text-anchor="end" fill="#24292f" font-weight="400">static_kridge_g001</text>
+<rect x="185" y="187" width="365.3" height="13" rx="3" fill="#bf8700" opacity="0.88" />
+<text x="556.3" y="197" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">27.64%</text>
+</svg>
+
+<h2>4. C3 · Untouched Contrasts Qwen2.5-7B Retrieval (n=430, Rigid 128D, Top-10 ↑)</h2>
+<svg viewBox="0 0 660 226" width="100%" height="226" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif;font-size:11px">
+<line x1="185.0" y1="6" x2="185.0" y2="202" stroke="#d0d7de" stroke-width="1" stroke-dasharray="" />
+<text x="185.0" y="216" text-anchor="start" fill="#57606a" font-family="monospace" font-size="10">0%</text>
+<line x1="393.5" y1="6" x2="393.5" y2="202" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2,2" />
+<text x="393.5" y="216" text-anchor="middle" fill="#57606a" font-family="monospace" font-size="10">22%</text>
+<line x1="602.0" y1="6" x2="602.0" y2="202" stroke="#d0d7de" stroke-width="1" stroke-dasharray="2,2" />
+<text x="602.0" y="216" text-anchor="end" fill="#57606a" font-family="monospace" font-size="10">45%</text>
+<text x="177" y="21" text-anchor="end" fill="#24292f" font-weight="700">pauli_charge_g1 (128D)</text>
+<rect x="185" y="11" width="368.0" height="13" rx="3" fill="#0969da" opacity="0.88" />
+<text x="559.0" y="21" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="700">39.30%</text>
+<text x="177" y="43" text-anchor="end" fill="#24292f" font-weight="700">pauli_whitened (128D)</text>
+<rect x="185" y="33" width="368.0" height="13" rx="3" fill="#0969da" opacity="0.88" />
+<text x="559.0" y="43" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="700">39.30%</text>
+<text x="177" y="65" text-anchor="end" fill="#24292f" font-weight="700">pauli_live_clr (128D)</text>
+<rect x="185" y="55" width="363.6" height="13" rx="3" fill="#1a7f37" opacity="0.88" />
+<text x="554.6" y="65" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="700">38.84%</text>
+<text x="177" y="87" text-anchor="end" fill="#24292f" font-weight="400">pauli_sparse_g1 (128D)</text>
+<rect x="185" y="77" width="315.7" height="13" rx="3" fill="#8250df" opacity="0.88" />
+<text x="506.7" y="87" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">33.72%</text>
+<text x="177" y="109" text-anchor="end" fill="#24292f" font-weight="400">sparse_live_2d (128D)</text>
+<rect x="185" y="99" width="307.0" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="498.0" y="109" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">32.79%</text>
+<text x="177" y="131" text-anchor="end" fill="#24292f" font-weight="400">unscreened_profile (128D)</text>
+<rect x="185" y="121" width="317.9" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="508.9" y="131" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">33.95%</text>
+<text x="177" y="153" text-anchor="end" fill="#24292f" font-weight="400">full_centered_eq (128D)</text>
+<rect x="185" y="143" width="241.7" height="13" rx="3" fill="#6e7781" opacity="0.88" />
+<text x="432.7" y="153" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">25.81%</text>
+<text x="177" y="175" text-anchor="end" fill="#24292f" font-weight="400">static_kridge_g01</text>
+<rect x="185" y="165" width="307.0" height="13" rx="3" fill="#bf8700" opacity="0.88" />
+<text x="498.0" y="175" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">32.79%</text>
+<text x="177" y="197" text-anchor="end" fill="#24292f" font-weight="400">static_kridge_g1</text>
+<rect x="185" y="187" width="313.5" height="13" rx="3" fill="#bf8700" opacity="0.88" />
+<text x="504.5" y="197" text-anchor="start" fill="#24292f" font-family="monospace" font-size="10.5" font-weight="400">33.49%</text>
+</svg>
+
+<h2>5. Historical Part A Bridge (1,011 FDA Drugs, 15 Splits · Exploratory)</h2>
+<table>
+  <thead><tr><th>Arm</th><th>R768 Macro Recall</th><th>Qwen Top-10</th><th>ZeroNN Top-10</th></tr></thead>
+  <tbody><tr><td><code>pauli_charge_g1</code></td><td style='text-align:right;font-family:monospace'>31.92%</td><td style='text-align:right;font-family:monospace'>36.80%</td><td style='text-align:right;font-family:monospace'>25.55%</td></tr><tr><td><code>pauli_charge_centered</code></td><td style='text-align:right;font-family:monospace'>31.93%</td><td style='text-align:right;font-family:monospace'>36.89%</td><td style='text-align:right;font-family:monospace'>26.11%</td></tr><tr><td><code>pauli_whitened</code></td><td style='text-align:right;font-family:monospace'>34.15%</td><td style='text-align:right;font-family:monospace'>37.03%</td><td style='text-align:right;font-family:monospace'>26.08%</td></tr><tr><td><code>pauli_whitened_centered</code></td><td style='text-align:right;font-family:monospace'>34.04%</td><td style='text-align:right;font-family:monospace'>37.39%</td><td style='text-align:right;font-family:monospace'>26.24%</td></tr><tr><td><code>pauli_sparse_g1</code></td><td style='text-align:right;font-family:monospace'>30.11%</td><td style='text-align:right;font-family:monospace'>35.67%</td><td style='text-align:right;font-family:monospace'>21.66%</td></tr><tr><td><code>pauli_live_clr</code></td><td style='text-align:right;font-family:monospace'>31.01%</td><td style='text-align:right;font-family:monospace'>36.27%</td><td style='text-align:right;font-family:monospace'>25.52%</td></tr><tr><td><code>pauli_frozen</code></td><td style='text-align:right;font-family:monospace'>31.92%</td><td style='text-align:right;font-family:monospace'>36.80%</td><td style='text-align:right;font-family:monospace'>25.55%</td></tr><tr><td><code>sparse_live_2d</code></td><td style='text-align:right;font-family:monospace'>24.26%</td><td style='text-align:right;font-family:monospace'>31.26%</td><td style='text-align:right;font-family:monospace'>21.56%</td></tr><tr><td><code>full_centered_equilibrium</code></td><td style='text-align:right;font-family:monospace'>23.34%</td><td style='text-align:right;font-family:monospace'>28.85%</td><td style='text-align:right;font-family:monospace'>20.21%</td></tr><tr><td><code>static_kridge_full_g001</code></td><td style='text-align:right;font-family:monospace'>33.09%</td><td style='text-align:right;font-family:monospace'>26.97%</td><td style='text-align:right;font-family:monospace'>24.50%</td></tr><tr><td><code>static_kridge_full_g01</code></td><td style='text-align:right;font-family:monospace'>32.22%</td><td style='text-align:right;font-family:monospace'>27.60%</td><td style='text-align:right;font-family:monospace'>24.56%</td></tr><tr><td><code>spelling</code></td><td style='text-align:right;font-family:monospace'>—</td><td style='text-align:right;font-family:monospace'>87.54%</td><td style='text-align:right;font-family:monospace'>95.25%</td></tr></tbody>
+</table>
+</body>
+</html>
