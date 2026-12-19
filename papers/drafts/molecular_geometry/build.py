@@ -239,8 +239,135 @@ def isomer_steering(c):
         label(c, W, y - 3, f"{entry['ind']:.2%}", 9.8, "Label", color, "right")
 
 
+def prefix_branch(c):
+    l15 = DATA["isomer_steering"]["l15"]
+    curve = l15["block1_cut21"]["decay_curve"]
+    b3 = l15["block3_cut21"]
+    b2_colon = l15["block2"]["cut21_colon_single"]["ind"]
+
+    # Panel A: Prefix-length decay & persistent stream (Block 1, cut21)
+    label(c, 0, 202, "A    PREFIX-LENGTH DECAY (BLOCK 1)", 9.0, "Label", DARK)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(5, 189, 3.0, fill=1, stroke=0)
+    label(c, 12, 186, "Pos-matched single", 8.1, "Label", TEAL)
+    c.setStrokeColor(HexColor(MUTED))
+    c.setLineWidth(1.1)
+    c.setFillColor(HexColor("#FFFFFF"))
+    c.circle(116, 189, 2.8, fill=1, stroke=1)
+    label(c, 123, 186, "Fixed K=0 vec", 8.1, "Sans", MUTED)
+    bar(c, 2.5, 173.5, 5.2, 5.2, DARK)
+    label(c, 12, 173, "Persistent stream (α=1)", 8.1, "Label", DARK)
+    c.setDash([2, 2])
+    line(c, 127, 176, 141, 176, RUST, 1.0)
+    c.setDash()
+    label(c, 145, 173, "Chance 50%", 8.1, "Label", RUST)
+
+    def px(k):
+        return 36 + (k / 10.0) * 172
+
+    def py(f):
+        return 30 + ((f - 0.40) / 0.55) * 131
+
+    for pct in range(40, 95, 10):
+        y = py(pct / 100.0)
+        if pct == 50:
+            c.setDash([2, 2])
+            line(c, 31, y, 216, y, RUST, 0.95)
+            c.setDash()
+        else:
+            line(c, 31, y, 216, y)
+        label(c, 27, y - 3, f"{pct}%", 8.1, "Sans", MUTED, "right")
+    for pt in curve:
+        x = px(pt["k"])
+        line(c, x, 30, x, 26, MUTED, 0.65)
+        label(c, x, 16, str(pt["k"]), 8.4, "Sans", MUTED, "center")
+    label(c, 122, 3, "Shared tokens K before branch", 8.2, "Sans", MUTED, "center")
+
+    def draw_series(key, color, width, dashed=False, marker="circle"):
+        pts = [(px(pt["k"]), py(pt[key]["ind"]), py(pt[key]["ind_ci"][0]), py(pt[key]["ind_ci"][1])) for pt in curve]
+        if dashed:
+            c.setDash([3, 2])
+        for (x1, y1, _, _), (x2, y2, _, _) in zip(pts, pts[1:]):
+            line(c, x1, y1, x2, y2, color, width)
+        if dashed:
+            c.setDash()
+        for x, y, ylo, yhi in pts:
+            line(c, x, ylo, x, yhi, color, 1.0)
+            if marker == "square":
+                bar(c, x - 2.6, y - 2.6, 5.2, 5.2, color)
+            elif marker == "open":
+                c.setStrokeColor(HexColor(color))
+                c.setLineWidth(1.1)
+                c.setFillColor(HexColor("#FFFFFF"))
+                c.circle(x, y, 2.9, fill=1, stroke=1)
+            else:
+                c.setFillColor(HexColor(color))
+                c.circle(x, y, 3.4, fill=1, stroke=0)
+
+    draw_series("fixed_k0", MUTED, 1.1, dashed=True, marker="open")
+    draw_series("stream_a1", DARK, 1.4, dashed=False, marker="square")
+    draw_series("single", TEAL, 1.8, dashed=False, marker="circle")
+
+    y0_st = curve[0]["stream_a1"]["ind"]
+    y0_sg = curve[0]["single"]["ind"]
+    y1_sg = curve[1]["single"]["ind"]
+    y10_st = curve[-1]["stream_a1"]["ind"]
+    y10_sg = curve[-1]["single"]["ind"]
+    label(c, px(0) + 6, py(0.90) + 3, f"{y0_st:.1%}", 8.0, "Label", DARK)
+    label(c, px(0) + 8, py(0.715), f"{y0_sg:.1%}", 8.0, "Label", TEAL)
+    label(c, px(1), py(0.43), f"{y1_sg:.1%}", 8.0, "Label", TEAL, "center")
+    label(c, px(10) + 5, py(y10_st) + 6, f"{y10_st:.1%}", 8.0, "Label", DARK, "right")
+    label(c, px(10) + 5, py(y10_sg) - 12, f"{y10_sg:.1%}", 8.0, "Label", TEAL, "right")
+
+    # Panel B: Locked L9 full-sentence sets (Block 2 colon single -> Block 3 branch single)
+    label(c, 244, 202, "B    LOCKED L9 SETS: COLON TO BRANCH", 9.0, "Label", DARK)
+    c.setFillColor(HexColor(MUTED))
+    c.circle(248, 189, 2.5, fill=1, stroke=0)
+    label(c, 254, 186, "Colon", 8.0, "Sans", MUTED)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(290, 189, 3.2, fill=1, stroke=0)
+    label(c, 297, 186, "Branch PASS (6/8)", 8.0, "Label", TEAL)
+    c.setFillColor(HexColor(RUST))
+    c.circle(394, 189, 3.2, fill=1, stroke=0)
+    label(c, 401, 186, "Miss (2/8)", 8.0, "Label", RUST)
+
+    def rx(f):
+        return 314 + ((f - 0.40) / 0.60) * 140
+
+    for pct in (40, 60, 80, 100):
+        x = rx(pct / 100.0)
+        line(c, x, 30, x, 176)
+        label(c, x, 16, f"{pct}%", 8.4, "Sans", MUTED, "center")
+    c.setDash([2, 2])
+    line(c, rx(0.50), 30, rx(0.50), 176, RUST, 0.95)
+    c.setDash()
+    label(c, 384, 3, "Individual accuracy (*2–3 retains K=2)", 8.0, "Sans", MUTED, "center")
+
+    set_order = sorted(("a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4"),
+                       key=lambda s: b3["by_set"][s]["b3_live"]["ind"], reverse=True)
+    rows = [("Pooled a1..b4", b2_colon, b3["branch_single"]["ind"], b3["branch_single"]["ind_ci"], TEAL, True, 168)]
+    line(c, 244, 158, W, 158, DARK, 0.7)
+    for sn, y in zip(set_order, [147, 132, 117, 102, 87, 72, 57, 42]):
+        item = b3["by_set"][sn]
+        star = "*" if item["pair_k_after_stem"]["2-3"] > 0 else ""
+        color = TEAL if item["breadth_pass"] else RUST
+        rows.append((f"{sn} (K={item['k_shared']}{star})", item["b2_single_ind"],
+                     item["b3_live"]["ind"], item["b3_live"]["ind_ci"], color, bool(item["breadth_pass"]), y))
+
+    for title, c_ind, b_ind, b_ci, color, bold, y in rows:
+        label(c, 244, y - 3, title, 8.7, "Label" if bold else "Sans", color if bold else INK)
+        line(c, rx(c_ind), y, rx(b_ind), y, color, 1.3)
+        c.setFillColor(HexColor(MUTED))
+        c.circle(rx(c_ind), y, 2.5, fill=1, stroke=0)
+        line(c, rx(b_ci[0]), y, rx(b_ci[1]), y, color, 1.7)
+        c.setFillColor(HexColor(color))
+        c.circle(rx(b_ind), y, 3.5, fill=1, stroke=0)
+        label(c, W, y - 3, f"{b_ind:.1%}", 8.8, "Label", color, "right")
+
+
 PLOTS = {"transfer": (transfer, 138), "classes": (classes, 143), "triple": (triple, 226),
-         "states": (states, 193), "choices": (choices, 99), "isomer_steering": (isomer_steering, 226)}
+         "states": (states, 193), "choices": (choices, 99), "isomer_steering": (isomer_steering, 226),
+         "prefix_branch": (prefix_branch, 212)}
 
 
 def export_plots():
