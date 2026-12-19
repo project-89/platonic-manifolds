@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment R-X13: Degree-Scaled Autonomous Equilibrium Law</title>
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground, #e8ecf1);
+    line-height: 1.45;
+  }
+  .wrap { width: 100%; }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    background: var(--secondary, rgba(148,163,184,0.14));
+    color: var(--foreground, #e8ecf1);
+    border: 1px solid var(--border, rgba(148,163,184,0.24));
+    border-radius: 999px;
+    padding: 6px 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn.active {
+    background: var(--primary, #3b82f6);
+    color: var(--primary-foreground, #ffffff);
+    border-color: var(--primary, #3b82f6);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi {
+    background: var(--card, rgba(30,41,59,0.55));
+    border: 1px solid var(--border, rgba(148,163,184,0.2));
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #94a3b8);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 21px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #94a3b8);
+    margin-top: 3px;
+  }
+  .card {
+    background: var(--card, rgba(30,41,59,0.55));
+    border: 1px solid var(--border, rgba(148,163,184,0.2));
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card h3 {
+    margin: 0 0 4px 0;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .card .sub {
+    margin: 0 0 12px 0;
+    font-size: 12.2px;
+    color: var(--muted-foreground, #94a3b8);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--muted-foreground, #94a3b8);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .svg-box { width: 100%; overflow-x: auto; }
+  svg { display: block; width: 100%; }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 9px;
+    border-bottom: 1px solid var(--border, rgba(148,163,184,0.18));
+    white-space: nowrap;
+  }
+  th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #94a3b8);
+  }
+  .num { font-family: var(--font-mono); text-align: right; }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+  .pill-pass { background: var(--accent-surface, rgba(34,197,94,0.16)); color: var(--success, #22c55e); }
+  .pill-fail { background: var(--warning-surface, rgba(245,158,11,0.18)); color: var(--warning, #f59e0b); }
+  .tip {
+    position: fixed;
+    pointer-events: none;
+    background: var(--popover, #0f172a);
+    color: var(--popover-foreground, #f8fafc);
+    border: 1px solid var(--border, rgba(148,163,184,0.35));
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 11.8px;
+    font-family: var(--font-mono);
+    z-index: 99;
+    display: none;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+    max-width: 280px;
+    white-space: pre-line;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 12px;
+  }
+  .note {
+    font-size: 11.8px;
+    color: var(--muted-foreground, #94a3b8);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Audited Checks</div>
+      <div class="kpi-val" style="color:var(--chart-1,#3b82f6)">89 / 91</div>
+      <div class="kpi-sub">4/6 strict gates · 137 worlds</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">High-Deg Z₃₀ &amp; Z₄₂</div>
+      <div class="kpi-val" style="color:var(--success,#22c55e)">100.0%</div>
+      <div class="kpi-sub">32/32 perfect · 0 collapses</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Adelic Finite Place</div>
+      <div class="kpi-val" style="color:var(--chart-2,#10b981)">98.0%</div>
+      <div class="kpi-sub">+17.5 pp vs R-X12 (80.5%)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Causal Bond Fork</div>
+      <div class="kpi-val" style="color:var(--chart-3,#a855f7);font-size:17.5px">100% vs 8.5%</div>
+      <div class="kpi-sub">20/20 wins · p = 7.6e-6</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="t1">1. Scaling &amp; Collapse Cliff</button>
+    <button class="tab-btn" data-tab="t2">2. Growth &amp; Bond Memory</button>
+    <button class="tab-btn" data-tab="t3">3. Per-World Audit (2 Misses)</button>
+    <button class="tab-btn" data-tab="t4">4. R-X11 → R-X12 → R-X13</button>
+  </div>
+
+  <div id="t1" class="panel active">
+    <div class="card">
+      <h3>Autonomous Degree-Scaled Law vs Shallow-Floor, R-X12 &amp; Frozen-Bond Controls</h3>
+      <p class="sub">Held-out transition accuracy (%) across Gates 2, 3, and 6 — one constant autonomous rule (γ_d = 0.25·d̄·K*, β = 12, Ẇ ≡ 0) across all compact spaces.</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--chart-1,#3b82f6)"></span>Autonomous Law (live_eq)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--chart-4,#f59e0b)"></span>Fixed Shallow (gd = 0.50)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--chart-3,#a855f7)"></span>Historical R-X12 Cooling</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--chart-2,#10b981)"></span>Decoupled Places</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--chart-5,#ef4444)"></span>Frozen Bonds (dK/dt = 0)</span>
+      </div>
+      <div class="svg-box"><svg id="svg-main" viewBox="0 0 680 265" height="265"></svg></div>
+      <div class="note">Gate 3a/3b R-X12 cooling received hand-retuned hot repulsion (5.50 → 0.50, external work Ẇ ≠ 0); in Gate 6 coupled selection its shallow 0.50 floor collapsed 6/20 times (80.5%), whereas autonomous live_eq collapsed 0/52 times across Gates 3 and 6.</div>
+    </div>
+
+    <div class="card">
+      <h3>Collapse Rate &amp; Worst Distinct-Site Overlap (max_cos)</h3>
+      <p class="sub">Collapsed crystals push distinct numbers together (max_cos → 1.000). Lean minimax witnesses sit at 0.492 (Z₃₀) and 0.506 (Z₄₂), well below the 0.800 CLR lie-cauterization threshold.</p>
+      <div class="svg-box"><svg id="svg-cos" viewBox="0 0 680 175" height="175"></svg></div>
+    </div>
+  </div>
+
+  <div id="t2" class="panel">
+    <div class="two-col">
+      <div class="card">
+        <h3>Gate 4: Online Growth (Z₆ D=4 → Z₃₀ D=9)</h3>
+        <p class="sub">Held-out accuracy vs inherited Z₆ retention (n = 20). Product-bundle spawning holds 96.5% memory with only a 1.67 pp gap to cold start.</p>
+        <div class="svg-box"><svg id="svg-g4" viewBox="0 0 320 225" height="225"></svg></div>
+      </div>
+      <div class="card">
+        <h3>Gate 5: Causal Bond-Memory Fork (Open {1..30})</h3>
+        <p class="sub">Fresh random sites started with frozen settled bonds (100.0%) vs scrambled bonds (8.53%), p_holm = 7.6e-6 (20/20).</p>
+        <div class="svg-box"><svg id="svg-g5" viewBox="0 0 320 225" height="225"></svg></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Gate 6 Directional Cross-Place Rescue (Shared Living Bonds)</h3>
+      <p class="sub">Coupling Archimedean Aff⁺(ℝ) and finite SO(8) through shared living bonds lifted Archimedean accuracy from 84.12% (decoupled) to 96.47% (+12.35 pp, 10 wins / 0 losses / 10 ties, exploratory p = 0.00098).</p>
+      <div class="svg-box"><svg id="svg-g6c" viewBox="0 0 680 125" height="125"></svg></div>
+    </div>
+  </div>
+
+  <div id="t3" class="panel">
+    <div class="card">
+      <h3>Honest Audit of the Only Two Missed Checks (89 / 91 Passed)</h3>
+      <p class="sub">Each column is one independent production world. Hover any point for seed, accuracy, and max_cos.</p>
+      <div class="two-col">
+        <div>
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Gate 3a: High-Deg Z₃₀ vs Fixed gd=0.50 (n=16)</div>
+          <div style="font-size:11.5px;color:var(--muted-foreground,#94a3b8);margin-bottom:6px;">2 wins / 0 losses / 14 ties · +9.5 pp · p_sign = 0.25</div>
+          <svg id="svg-pw3" viewBox="0 0 320 185" height="185"></svg>
+        </div>
+        <div>
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:4px;">Gate 6: Adelic Finite Place vs R-X12 (n=20)</div>
+          <div style="font-size:11.5px;color:var(--muted-foreground,#94a3b8);margin-bottom:6px;">6 wins / 1 loss / 13 ties · +17.5 pp · p_sign = 0.0625 (Wilcoxon 0.0156)</div>
+          <svg id="svg-pw6" viewBox="0 0 320 185" height="185"></svg>
+        </div>
+      </div>
+      <div class="note">In both missed checks, the preregistered exact binomial sign test saw heavy 100%-ceiling ties (14/16 in Gate 3a; 13/20 in Gate 6). On composite Z₄₂ (introducing prime factor 7), fixed gd=0.50 collapsed on 10/16 worlds (54.0% vs 100.0%, p_holm &lt; 0.001).</div>
+    </div>
+  </div>
+
+  <div id="t4" class="panel">
+    <div class="card">
+      <h3>Multi-Wave Program Progression (R-X11 → R-X12 → R-X13)</h3>
+      <p class="sub">Audited results across disjoint production splits (106 → 111 → 137 worlds) with full -B -O bit-exact deterministic replay.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability / Gate</th>
+              <th class="num">R-X11</th>
+              <th class="num">R-X12</th>
+              <th class="num">R-X13</th>
+              <th>R-X13 Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Lean 4 Formal Proof Packet (0 sorry)</td><td class="num">32 decls</td><td class="num">17 decls</td><td class="num">15 decls</td><td><span class="pill pill-pass">PROVEN</span></td></tr>
+            <tr><td>Gate 1 — Physics, Balance, Restore &amp; RK2</td><td class="num">15/15</td><td class="num">24/24</td><td class="num">26/26 (Ẇ≡0)</td><td><span class="pill pill-pass">PASS</span></td></tr>
+            <tr><td>Gate 2 — Compact Z₃₀ (Clean / Corrupt)</td><td class="num">89.6 / 83.3%</td><td class="num">97.2 / 85.6%</td><td class="num">98.3 / 97.2%</td><td><span class="pill pill-pass">PASS (11/11)</span></td></tr>
+            <tr><td>Gate 3 — OOD High-Deg Z₃₀ &amp; Composite Z₄₂</td><td class="num">—</td><td class="num">—</td><td class="num">100.0 / 100.0%</td><td><span class="pill pill-fail">15/16 (Z₃₀ sign p)</span></td></tr>
+            <tr><td>Gate 4 — Online Spawn (Held / Z₆ Retain / Gap)</td><td class="num">57.2 / 95.4% / 40pp</td><td class="num">92.2 / 97.0% / 4.4pp</td><td class="num">95.3 / 96.5% / 1.7pp</td><td><span class="pill pill-pass">PASS (11/11)</span></td></tr>
+            <tr><td>Gate 5 — Open {1..30} &amp; Causal Bond Fork</td><td class="num">90.3% · 93.8 vs 15.6</td><td class="num">97.1% · 97.7 vs 9.1</td><td class="num">98.8% · 100 vs 8.5</td><td><span class="pill pill-pass">PASS (16/16)</span></td></tr>
+            <tr><td>Gate 6 — Joint Adelic (Arch / Fin / max_cos)</td><td class="num">94.5 / 75.3%</td><td class="num">98.5 / 80.3%</td><td class="num">96.5 / 98.0% / 0.561</td><td><span class="pill pill-fail">10/11 (p=0.0625)</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="tip" class="tip"></div>
+
+<script>
+const tip = document.getElementById('tip');
+function showTip(e, text) {
+  tip.textContent = text;
+  tip.style.display = 'block';
+  const x = Math.min(window.innerWidth - 290, e.clientX + 12);
+  const y = Math.min(window.innerHeight - 90, e.clientY + 12);
+  tip.style.left = Math.max(8, x) + 'px';
+  tip.style.top = Math.max(8, y) + 'px';
+}
+function hideTip() { tip.style.display = 'none'; }
+
+function el(tag, attrs, parent) {
+  const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+
+const C1 = 'var(--chart-1, #3b82f6)';
+const C2 = 'var(--chart-2, #10b981)';
+const C3 = 'var(--chart-3, #a855f7)';
+const C4 = 'var(--chart-4, #f59e0b)';
+const C5 = 'var(--chart-5, #ef4444)';
+const FG = 'var(--foreground, #e8ecf1)';
+const MUTED = 'var(--muted-foreground, #94a3b8)';
+const GRID = 'var(--border, rgba(148,163,184,0.22))';
+
+// Tab 1: Main grouped bar chart
+(function() {
+  const svg = document.getElementById('svg-main');
+  const groups = [
+    { name: 'G2 Corrupt Z₃₀', sub: '3 ops, d̄=5.7', vals: [['live_eq', 97.2, C1], ['fixed 0.5', 95.8, C4], ['R-X12', 95.6, C3], ['frozen K', 68.1, C5]] },
+    { name: 'G3a High-Deg Z₃₀', sub: '5 ops, SO(8)', vals: [['live_eq', 100.0, C1], ['fixed 0.5', 90.5, C4], ['R-X12*', 100.0, C3], ['frozen K', 91.8, C5]] },
+    { name: 'G3b Composite Z₄₂', sub: '5 ops, SO(10)', vals: [['live_eq', 100.0, C1], ['fixed 0.5', 54.0, C4], ['R-X12*', 100.0, C3], ['frozen K', 97.7, C5]] },
+    { name: 'G6 Adelic Finite', sub: 'SO(8) coupled', vals: [['live_eq', 98.0, C1], ['R-X12', 80.5, C3], ['frozen K', 80.3, C5]] },
+    { name: 'G6 Adelic Arch.', sub: 'Aff⁺(ℝ) coupled', vals: [['live_eq', 96.5, C1], ['decoupled', 84.1, C2], ['frozen K', 38.2, C5]] },
+  ];
+  const L = 42, R = 668, T = 16, B = 216;
+  for (let yv = 0; yv <= 100; yv += 25) {
+    const y = B - (yv / 100) * (B - T);
+    el('line', { x1: L, x2: R, y1: y, y2: y, stroke: GRID, 'stroke-dasharray': yv === 0 ? '' : '3,3' }, svg);
+    const t = el('text', { x: L - 7, y: y + 4, 'text-anchor': 'end', fill: MUTED, 'font-size': '10.5', 'font-family': 'var(--font-mono)' }, svg);
+    t.textContent = yv + '%';
+  }
+  const gw = (R - L) / groups.length;
+  groups.forEach((g, gi) => {
+    const cx = L + gi * gw + gw / 2;
+    const bw = 20, gap = 4;
+    const totalW = g.vals.length * bw + (g.vals.length - 1) * gap;
+    const x0 = cx - totalW / 2;
+    g.vals.forEach(([lbl, v, col], bi) => {
+      const h = (v / 100) * (B - T);
+      const x = x0 + bi * (bw + gap);
+      const y = B - h;
+      const r = el('rect', { x, y, width: bw, height: h, rx: 3, fill: col, opacity: '0.92', style: 'cursor:pointer' }, svg);
+      r.addEventListener('mousemove', e => showTip(e, `${g.name}\n${lbl}: ${v.toFixed(1)}%`));
+      r.addEventListener('mouseleave', hideTip);
+      const vt = el('text', { x: x + bw / 2, y: y - 4, 'text-anchor': 'middle', fill: FG, 'font-size': '9.5', 'font-weight': '600', 'font-family': 'var(--font-mono)' }, svg);
+      vt.textContent = v >= 99.95 ? '100' : v.toFixed(0);
+    });
+    const l1 = el('text', { x: cx, y: B + 17, 'text-anchor': 'middle', fill: FG, 'font-size': '11', 'font-weight': '600' }, svg);
+    l1.textContent = g.name;
+    const l2 = el('text', { x: cx, y: B + 31, 'text-anchor': 'middle', fill: MUTED, 'font-size': '10' }, svg);
+    l2.textContent = g.sub;
+  });
+})();
+
+// Tab 1b: max_cos strip
+(function() {
+  const svg = document.getElementById('svg-cos');
+  const rows = [
+    { lbl: 'G2 Corrupt Z₃₀', live: 0.606, cmp: 0.709, cmpLbl: 'fixed 0.5', col: '0/20 vs 3/20' },
+    { lbl: 'G3a High-Deg Z₃₀', live: 0.505, cmp: 0.572, cmpLbl: 'fixed 0.5', col: '0/16 vs 2/16' },
+    { lbl: 'G3b Composite Z₄₂', live: 0.521, cmp: 0.905, cmpLbl: 'fixed 0.5', col: '0/16 vs 10/16' },
+    { lbl: 'G6 Adelic Finite', live: 0.561, cmp: 0.689, cmpLbl: 'R-X12 0.5', col: '0/20 vs 6/20' },
+  ];
+  const L = 132, R = 540, T = 18, H = 33;
+  const xOf = v => L + ((v - 0.35) / 0.68) * (R - L);
+  // 4/5 cauterization threshold line
+  const x80 = xOf(0.80);
+  el('line', { x1: x80, x2: x80, y1: 10, y2: T + rows.length * H + 4, stroke: C5, 'stroke-dasharray': '4,3', 'stroke-width': '1.2' }, svg);
+  const t80 = el('text', { x: x80, y: 10, 'text-anchor': 'middle', fill: C5, 'font-size': '10', 'font-family': 'var(--font-mono)' }, svg);
+  t80.textContent = '4/r = 0.80';
+  [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach(v => {
+    const xv = xOf(v);
+    el('line', { x1: xv, x2: xv, y1: T, y2: T + rows.length * H, stroke: GRID, 'stroke-width': '0.8' }, svg);
+    const tx = el('text', { x: xv, y: T + rows.length * H + 15, 'text-anchor': 'middle', fill: MUTED, 'font-size': '10', 'font-family': 'var(--font-mono)' }, svg);
+    tx.textContent = v.toFixed(1);
+  });
+  rows.forEach((r, i) => {
+    const cy = T + i * H + 16;
+    const t = el('text', { x: L - 8, y: cy + 4, 'text-anchor': 'end', fill: FG, 'font-size': '11.2', 'font-weight': '600' }, svg);
+    t.textContent = r.lbl;
+    const xL = xOf(r.live), xC = xOf(r.cmp);
+    el('line', { x1: xL, x2: xC, y1: cy, y2: cy, stroke: MUTED, 'stroke-width': '2', opacity: '0.55' }, svg);
+    const c1 = el('circle', { cx: xL, cy, r: 6, fill: C1, style: 'cursor:pointer' }, svg);
+    c1.addEventListener('mousemove', e => showTip(e, `${r.lbl}\nlive_eq max_cos: ${r.live.toFixed(3)}`));
+    c1.addEventListener('mouseleave', hideTip);
+    const c2 = el('circle', { cx: xC, cy, r: 6, fill: C4, style: 'cursor:pointer' }, svg);
+    c2.addEventListener('mousemove', e => showTip(e, `${r.lbl}\n${r.cmpLbl} max_cos: ${r.cmp.toFixed(3)}`));
+    c2.addEventListener('mouseleave', hideTip);
+    const badge = el('text', { x: R + 12, y: cy + 4, fill: MUTED, 'font-size': '10.2', 'font-family': 'var(--font-mono)' }, svg);
+    badge.textContent = r.col + ' col.';
+  });
+})();
+
+// Tab 2a: Gate 4
+(function() {
+  const svg = document.getElementById('svg-g4');
+  const items = [
+    { lbl: 'Product D=9', held: 95.3, ret: 96.5 },
+    { lbl: 'Direct D=9', held: 96.7, ret: 71.4 },
+    { lbl: 'Cold D=9', held: 96.9, ret: 7.4 },
+    { lbl: 'R-X11 D=8', held: 65.8, ret: 90.0 },
+    { lbl: 'Frozen D=4', held: 27.5, ret: 99.0 },
+  ];
+  const L = 76, R = 305, T = 12, H = 38;
+  items.forEach((it, i) => {
+    const y0 = T + i * H;
+    const t = el('text', { x: L - 6, y: y0 + 18, 'text-anchor': 'end', fill: FG, 'font-size': '10.8', 'font-weight': '600' }, svg);
+    t.textContent = it.lbl;
+    const w1 = (it.held / 100) * (R - L - 36);
+    const w2 = (it.ret / 100) * (R - L - 36);
+    const r1 = el('rect', { x: L, y: y0 + 2, width: w1, height: 11, rx: 3, fill: C1 }, svg);
+    r1.addEventListener('mousemove', e => showTip(e, `${it.lbl}\nHeld-out Z₃₀: ${it.held.toFixed(1)}%`));
+    r1.addEventListener('mouseleave', hideTip);
+    const t1 = el('text', { x: L + w1 + 4, y: y0 + 11, fill: FG, 'font-size': '9.5', 'font-family': 'var(--font-mono)' }, svg);
+    t1.textContent = it.held.toFixed(1) + '%';
+    const r2 = el('rect', { x: L, y: y0 + 16, width: w2, height: 11, rx: 3, fill: C2, opacity: '0.85' }, svg);
+    r2.addEventListener('mousemove', e => showTip(e, `${it.lbl}\nZ₆ retention r: ${it.ret.toFixed(1)}%`));
+    r2.addEventListener('mouseleave', hideTip);
+    const t2 = el('text', { x: L + w2 + 4, y: y0 + 25, fill: MUTED, 'font-size': '9.5', 'font-family': 'var(--font-mono)' }, svg);
+    t2.textContent = it.ret.toFixed(1) + '%';
+  });
+  const lg = el('text', { x: L, y: 216, fill: MUTED, 'font-size': '10' }, svg);
+  lg.textContent = 'Blue = Z₃₀ held-out · Green = inherited Z₆ retention';
+})();
+
+// Tab 2b: Gate 5
+(function() {
+  const svg = document.getElementById('svg-g5');
+  const bars = [
+    ['Preserved K (frozen)', 100.0, C2],
+    ['Live Open {1..30}', 98.8, C1],
+    ['Live Fork (evolving)', 95.3, C3],
+    ['Frozen K (cold)', 35.9, C4],
+    ['Ungated CLR', 22.6, C4],
+    ['Scrambled K (frozen)', 8.5, C5],
+    ['Classical IRLS', 7.9, C5],
+  ];
+  const L = 126, R = 272, T = 10, H = 29;
+  bars.forEach(([lbl, v, col], i) => {
+    const y = T + i * H;
+    const t = el('text', { x: L - 6, y: y + 14, 'text-anchor': 'end', fill: FG, 'font-size': '10.5' }, svg);
+    t.textContent = lbl;
+    const w = (v / 100) * (R - L);
+    const r = el('rect', { x: L, y: y + 3, width: Math.max(2, w), height: 15, rx: 3, fill: col }, svg);
+    r.addEventListener('mousemove', e => showTip(e, `${lbl}: ${v.toFixed(1)}%`));
+    r.addEventListener('mouseleave', hideTip);
+    const vt = el('text', { x: L + w + 5, y: y + 14, fill: FG, 'font-size': '10', 'font-family': 'var(--font-mono)' }, svg);
+    vt.textContent = v.toFixed(1) + '%';
+  });
+})();
+
+// Tab 2c: Gate 6 cross-place
+(function() {
+  const svg = document.getElementById('svg-g6c');
+  const bars = [
+    ['Coupled Adelic (shared K_sh)', 96.47, 98.00, C1, C2],
+    ['Decoupled Places (separate K)', 84.12, 98.50, C4, C2],
+    ['Frozen Bonds (dK/dt = 0)', 38.24, 80.25, C5, C5],
+  ];
+  const L = 192, R = 620, T = 10, H = 34;
+  bars.forEach(([lbl, ar, fi, ca, cf], i) => {
+    const y = T + i * H;
+    const t = el('text', { x: L - 8, y: y + 16, 'text-anchor': 'end', fill: FG, 'font-size': '11.2', 'font-weight': '600' }, svg);
+    t.textContent = lbl;
+    const wa = (ar / 100) * (R - L), wf = (fi / 100) * (R - L);
+    el('rect', { x: L, y: y + 2, width: wa, height: 11, rx: 3, fill: ca }, svg);
+    el('rect', { x: L, y: y + 15, width: wf, height: 11, rx: 3, fill: cf, opacity: '0.68' }, svg);
+    const ta = el('text', { x: L + wa + 6, y: y + 11, fill: FG, 'font-size': '10', 'font-family': 'var(--font-mono)' }, svg);
+    ta.textContent = `Arch ${ar.toFixed(1)}%`;
+    const tf = el('text', { x: L + wf + 6, y: y + 24, fill: MUTED, 'font-size': '10', 'font-family': 'var(--font-mono)' }, svg);
+    tf.textContent = `Fin ${fi.toFixed(1)}%`;
+  });
+})();
+
+// Tab 3: Per-world plots
+function drawPerWorld(svgId, data, cmpName) {
+  const svg = document.getElementById(svgId);
+  const L = 34, R = 310, T = 14, B = 158;
+  for (let yv = 0; yv <= 100; yv += 25) {
+    const y = B - (yv / 100) * (B - T);
+    el('line', { x1: L, x2: R, y1: y, y2: y, stroke: GRID, 'stroke-dasharray': yv === 0 ? '' : '2,3' }, svg);
+    const t = el('text', { x: L - 5, y: y + 3.5, 'text-anchor': 'end', fill: MUTED, 'font-size': '9.5', 'font-family': 'var(--font-mono)' }, svg);
+    t.textContent = yv + '%';
+  }
+  const dx = (R - L) / Math.max(1, data.length - 1);
+  data.forEach(([seed, live, cmp, mcL, mcC], i) => {
+    const x = L + i * dx;
+    const yL = B - (live / 100) * (B - T);
+    const yC = B - (cmp / 100) * (B - T);
+    if (Math.abs(live - cmp) > 0.1) {
+      el('line', { x1: x, x2: x, y1: yL, y2: yC, stroke: live > cmp ? C2 : C5, 'stroke-width': '2' }, svg);
+    }
+    const cC = el('circle', { cx: x, cy: yC, r: 4, fill: C4, style: 'cursor:pointer' }, svg);
+    cC.addEventListener('mousemove', e => showTip(e, `Seed ${seed}\n${cmpName}: ${cmp.toFixed(1)}% (max_cos ${mcC})\nlive_eq: ${live.toFixed(1)}% (max_cos ${mcL})`));
+    cC.addEventListener('mouseleave', hideTip);
+    const cL = el('circle', { cx: x, cy: yL, r: 4, fill: C1, style: 'cursor:pointer' }, svg);
+    cL.addEventListener('mousemove', e => showTip(e, `Seed ${seed}\nlive_eq: ${live.toFixed(1)}% (max_cos ${mcL})\n${cmpName}: ${cmp.toFixed(1)}% (max_cos ${mcC})`));
+    cL.addEventListener('mouseleave', hideTip);
+  });
+  const ft = el('text', { x: (L + R) / 2, y: B + 18, 'text-anchor': 'middle', fill: MUTED, 'font-size': '10' }, svg);
+  ft.textContent = `Blue = live_eq · Amber = ${cmpName} (each column = 1 world)`;
+}
+drawPerWorld('svg-pw3', [
+  [600046,100,100,0.505,0.507],[600047,100,100,0.511,0.508],[600048,100,100,0.504,0.505],[600049,100,100,0.508,0.509],
+  [600050,100,100,0.511,0.513],[600051,100,100,0.508,0.512],[600052,100,100,0.506,0.506],[600053,100,100,0.508,0.509],
+  [600054,100,100,0.520,0.523],[600055,100,32,0.365,1.000],[600056,100,16,0.595,1.000],[600057,100,100,0.504,0.504],
+  [600058,100,100,0.510,0.512],[600059,100,100,0.509,0.511],[600060,100,100,0.505,0.506],[600061,100,100,0.517,0.522]
+], 'fixed_gd05');
+drawPerWorld('svg-pw6', [
+  [600118,100,100,0.696,0.745],[600119,100,45,0.415,1.000],[600120,85,60,0.630,1.000],[600121,100,100,0.694,0.738],
+  [600122,100,100,0.466,0.491],[600123,100,100,0.416,0.594],[600124,100,100,0.467,0.500],[600125,100,100,0.500,0.500],
+  [600126,100,100,0.500,0.500],[600127,100,100,0.500,0.500],[600128,85,100,0.784,0.715],[600129,100,0,0.694,1.000],
+  [600130,100,100,0.500,0.500],[600131,90,45,0.871,1.000],[600132,100,45,0.696,1.000],[600133,100,100,0.500,0.500],
+  [600134,100,100,0.502,0.503],[600135,100,15,0.415,1.000],[600136,100,100,0.500,0.500],[600137,100,100,0.466,0.488]
+], 'rx12_anneal');
+
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
