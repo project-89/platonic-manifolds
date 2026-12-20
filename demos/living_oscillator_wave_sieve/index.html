@@ -1,0 +1,4088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wave Sieve ↔ Living Oscillator Lattice</title>
+<style>
+  :root {
+    --bg: #060a12;
+    --bg-elev: #0b1220;
+    --bg-card: #0d1628;
+    --bg-ctrl: #111c33;
+    --border: #1e293b;
+    --border-hi: #2d3f5e;
+    --text: #e2e8f0;
+    --text-dim: #94a3b8;
+    --text-muted: #64748b;
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.16);
+    --gold: #f5b942;
+    --gold-soft: rgba(245, 185, 66, 0.16);
+    --coral: #f43f5e;
+    --coral-soft: rgba(244, 63, 94, 0.16);
+    --sky: #38bdf8;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: radial-gradient(ellipse at 50% 0%, #0d172a 0%, var(--bg) 68%);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 16px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ---- HEADER ---- */
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(11, 18, 32, 0.92));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #f8fafc;
+  }
+
+  .brand-title .accent-gold { color: var(--gold); }
+  .brand-title .accent-teal { color: var(--teal); }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.01em;
+  }
+
+  .header-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .phase-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hi);
+    background: rgba(15, 23, 42, 0.85);
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--teal);
+    white-space: nowrap;
+  }
+
+  .phase-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+  }
+  .phase-dot.paused { background: var(--text-muted); box-shadow: none; }
+  .phase-dot.warn { background: var(--coral); box-shadow: 0 0 8px var(--coral); }
+  .phase-dot.gold { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+  /* ---- SEGMENTED CONTROLS & BUTTONS ---- */
+  .seg {
+    display: inline-flex;
+    background: #070d19;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .seg button {
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+
+  .seg button:hover { color: #f8fafc; }
+  .seg button.active {
+    background: #172540;
+    color: #f8fafc;
+    box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.35);
+  }
+  .seg button.active.gold-act {
+    background: rgba(245, 185, 66, 0.18);
+    color: var(--gold);
+    box-shadow: inset 0 0 0 1px rgba(245, 185, 66, 0.45);
+  }
+  .seg button.active.coral-act {
+    background: rgba(244, 63, 94, 0.18);
+    color: #fda4af;
+    box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.48);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--border-hi);
+    background: var(--bg-ctrl);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.08s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #182644; border-color: #3e547a; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary {
+    border-color: rgba(45, 212, 191, 0.45);
+    background: rgba(45, 212, 191, 0.14);
+    color: var(--teal);
+  }
+  .btn.primary:hover { background: rgba(45, 212, 191, 0.22); }
+  .btn.gold {
+    border-color: rgba(245, 185, 66, 0.5);
+    background: rgba(245, 185, 66, 0.14);
+    color: var(--gold);
+  }
+  .btn.gold:hover { background: rgba(245, 185, 66, 0.24); }
+  .btn.gold.sweeping {
+    background: rgba(245, 185, 66, 0.28);
+    box-shadow: 0 0 14px rgba(245, 185, 66, 0.28);
+  }
+  .btn.active-toggle {
+    border-color: rgba(245, 185, 66, 0.55);
+    background: rgba(245, 185, 66, 0.16);
+    color: var(--gold);
+  }
+  .btn.sound-on {
+    border-color: rgba(45, 212, 191, 0.55);
+    background: rgba(45, 212, 191, 0.16);
+    color: var(--teal);
+  }
+
+  /* ---- CONTROL BAR ---- */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 10px 14px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .ctrl-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .ctrl-divider {
+    width: 1px;
+    height: 22px;
+    background: var(--border);
+  }
+
+  .slider-wrap {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 88px;
+    height: 4px;
+    border-radius: 4px;
+    background: #1e293b;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--teal);
+    border: 2px solid #060a12;
+    box-shadow: 0 0 6px rgba(45, 212, 191, 0.6);
+  }
+  input[type="range"].coral-range::-webkit-slider-thumb {
+    background: var(--coral);
+    box-shadow: 0 0 6px rgba(244, 63, 94, 0.6);
+  }
+
+  .slider-val {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    min-width: 34px;
+    text-align: right;
+  }
+
+  /* ---- 2x2 MAIN GRID ---- */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: linear-gradient(180deg, rgba(13, 22, 40, 0.96), rgba(9, 15, 28, 0.96));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(30, 41, 59, 0.8);
+    background: rgba(11, 18, 32, 0.65);
+  }
+
+  .panel-title-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .panel-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background: rgba(45, 212, 191, 0.14);
+    border: 1px solid rgba(45, 212, 191, 0.32);
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .panel-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .panel-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: #070d19;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+  .chip.teal { color: var(--teal); border-color: rgba(45, 212, 191, 0.32); }
+  .chip.gold { color: var(--gold); border-color: rgba(245, 185, 66, 0.38); }
+  .chip.coral { color: #fda4af; border-color: rgba(244, 63, 94, 0.4); }
+
+  .plane-tabs {
+    display: inline-flex;
+    gap: 3px;
+  }
+  .plane-tab {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background: #070d19;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .plane-tab:hover { color: #f8fafc; border-color: var(--border-hi); }
+  .plane-tab.active {
+    background: rgba(45, 212, 191, 0.16);
+    border-color: rgba(45, 212, 191, 0.45);
+    color: var(--teal);
+  }
+
+  .canvas-box {
+    position: relative;
+    width: 100%;
+    height: 332px;
+    background: #060a12;
+  }
+
+  .canvas-box.tall { height: 356px; }
+  .canvas-box.telem { height: 222px; }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+
+  .legend-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 14px;
+    border-top: 1px solid rgba(30, 41, 59, 0.65);
+    background: rgba(7, 11, 20, 0.72);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .leg-swatch {
+    width: 10px;
+    height: 3px;
+    border-radius: 2px;
+  }
+  .leg-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  /* ---- TELEMETRY KPI TILES ---- */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 10px 14px 12px;
+    border-top: 1px solid rgba(30, 41, 59, 0.75);
+    background: rgba(7, 11, 20, 0.7);
+  }
+
+  @media (max-width: 640px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .kpi {
+    background: #09101f;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .kpi-lbl {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.055em;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: #f8fafc;
+  }
+  .kpi-val.teal { color: var(--teal); }
+  .kpi-val.gold { color: var(--gold); }
+  .kpi-val.coral { color: #fda4af; }
+
+  .kpi-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---- BOTTOM GUIDE ---- */
+  .guide {
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 16px;
+  }
+
+  .guide-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .guide-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--gold);
+  }
+
+  .guide-note {
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+  }
+
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) {
+    .guide-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .guide-grid { grid-template-columns: 1fr; }
+  }
+
+  .guide-card {
+    background: #080e1b;
+    border: 1px solid rgba(30, 41, 59, 0.85);
+    border-radius: 9px;
+    padding: 10px 12px;
+  }
+
+  .guide-card h3 {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin-bottom: 4px;
+  }
+
+  .guide-card p {
+    font-size: 12px;
+    color: var(--text-dim);
+    line-height: 1.48;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">
+        <span class="accent-gold">Wave Sieve</span>
+        <span style="color:var(--text-muted);font-weight:400;">↔</span>
+        <span class="accent-teal">Living Oscillator Lattice</span>
+      </div>
+      <div class="brand-sub">
+        Pure Coupled-Oscillator Physics · Exact Foundation CLR (dK/dt ≠ 0, threshold 4/r = 0.80) · Zero Neural Networks · Zero Labels
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="seg" id="presetSeg" role="group" aria-label="Crystal preset">
+        <button data-preset="Z12" class="active">Z₁₂ Living Crystal (12)</button>
+        <button data-preset="Z30">Z₃₀ Prime Tower (30)</button>
+      </div>
+      <div class="phase-pill" id="phasePill">
+        <span class="phase-dot" id="phaseDot"></span>
+        <span id="phaseText">Initializing…</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- INTERACTIVE PHYSICS CONTROLS -->
+  <section class="controls" aria-label="Living physics controls">
+    <div class="ctrl-group">
+      <button class="btn primary" id="btnPlayPause">Pause</button>
+      <button class="btn" id="btnScramble">Scramble Fresh World</button>
+    </div>
+
+    <div class="ctrl-divider"></div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Planted Lies</span>
+      <div class="slider-wrap">
+        <input type="range" id="liesSlider" class="coral-range" min="0" max="30" step="1" value="20">
+        <span class="slider-val" id="liesVal">20%</span>
+      </div>
+    </div>
+
+    <div class="ctrl-divider"></div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">Springs</span>
+      <div class="seg" id="springsSeg">
+        <button data-living="1" class="active">Living CLR (dK/dt ≠ 0)</button>
+        <button data-living="0">Frozen (dK/dt = 0)</button>
+      </div>
+    </div>
+
+    <div class="ctrl-divider"></div>
+
+    <div class="ctrl-group">
+      <span class="ctrl-label">One-Wave Bridge</span>
+      <div class="seg" id="waveSeg">
+        <button data-wave="off">Off</button>
+        <button data-wave="live" class="active gold-act">Live Carrier Wave</button>
+        <button data-wave="sham">Shuffled Sham</button>
+      </div>
+    </div>
+
+    <div class="ctrl-divider"></div>
+
+    <div class="ctrl-group">
+      <button class="btn" id="btnReveal">Reveal True Numbers</button>
+      <button class="btn gold" id="btnSweep">▶ Play Wave Sieve Sweep (1 → N)</button>
+    </div>
+
+    <div class="ctrl-divider"></div>
+
+    <div class="ctrl-group">
+      <button class="btn" id="btnSound">Sound Off</button>
+      <input type="range" id="volSlider" min="0" max="100" step="1" value="55" style="width:66px;" title="Master Volume">
+    </div>
+  </section>
+
+  <!-- 4 SYNCHRONIZED PANELS -->
+  <main class="grid">
+    <!-- PANEL 1: MODULAR WATCH FACE -->
+    <article class="panel">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <div class="panel-title">
+            <span class="panel-num">1</span>
+            <span id="p1Title">Modular Watch Face · SO(4) Eigenplane</span>
+          </div>
+          <div class="panel-sub" id="p1Sub">Anonymous unit arrows settling into a cyclic clock under living springs</div>
+        </div>
+        <div class="panel-meta">
+          <div class="plane-tabs" id="planeTabs"></div>
+        </div>
+      </div>
+      <div class="canvas-box">
+        <canvas id="canvasWatch"></canvas>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--teal);"></span>True springs</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--coral);"></span>Planted lies</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--gold);"></span>Selected / Prime</span>
+        </div>
+        <span class="chip teal" id="p1Chip">Clock held-out: —</span>
+      </div>
+    </article>
+
+    <!-- PANEL 2: OPEN NUMBER LINE -->
+    <article class="panel">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <div class="panel-title">
+            <span class="panel-num">2</span>
+            <span>Open Number Line · Aff⁺(ℝ) Cloud → 1D Ruler</span>
+          </div>
+          <div class="panel-sub">2D cloud flattens to a straight ruler, pins hidden 0, and recovers exact log p</div>
+        </div>
+        <div class="panel-meta" id="lamChips"></div>
+      </div>
+      <div class="canvas-box">
+        <canvas id="canvasLine"></canvas>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--teal);"></span>Shift &amp; scale springs</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--coral);"></span>Lies starving</span>
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--gold);height:2px;"></span>Emergent zero anchor</span>
+        </div>
+        <span class="chip teal" id="p2Chip">Order: —</span>
+      </div>
+    </article>
+
+    <!-- PANEL 3: ONE-WAVE BRIDGE & WAVE-SIEVE INTERFERENCE -->
+    <article class="panel">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <div class="panel-title">
+            <span class="panel-num">3</span>
+            <span>One-Wave Bridge &amp; Wave-Sieve Interference</span>
+          </div>
+          <div class="panel-sub">Top: live carrier resonance ⟨Q, exp(x Ω) q₀⟩ · Bottom: subharmonic divisor sieve F/d</div>
+        </div>
+        <div class="panel-meta">
+          <span class="chip gold" id="selChip">Symbol: —</span>
+          <span class="chip teal" id="waveLockChip">c_wave: —</span>
+        </div>
+      </div>
+      <div class="canvas-box tall">
+        <canvas id="canvasSieve"></canvas>
+      </div>
+      <div class="legend-bar">
+        <div class="legend-items">
+          <span class="leg-item"><span class="leg-swatch" style="background:var(--teal);"></span>Live carrier wave ⟨Q, exp(xΩ)q₀⟩</span>
+          <span class="leg-item"><span class="leg-dot" style="background:var(--gold);"></span>Divisor resonance crest (quiet = Prime)</span>
+        </div>
+        <span class="chip" id="sieveStatusChip">Hover or click any bead to pluck</span>
+      </div>
+    </article>
+
+    <!-- PANEL 4: LIVING-LATTICE TELEMETRY -->
+    <article class="panel">
+      <div class="panel-head">
+        <div class="panel-title-wrap">
+          <div class="panel-title">
+            <span class="panel-num">4</span>
+            <span>Living-Lattice Telemetry &amp; Free Coherence Capital</span>
+          </div>
+          <div class="panel-sub">Real-time capital ascent F(t), lie starvation w_r, and wave-bridge ignition vs sham</div>
+        </div>
+        <div class="panel-meta">
+          <span class="chip" id="timeChip">t = 0.0</span>
+          <span class="chip" id="ensChip">Ensemble F-select</span>
+        </div>
+      </div>
+      <div class="canvas-box telem">
+        <canvas id="canvasTelem"></canvas>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="kpi-lbl">Ruler / Clock</span>
+          <span class="kpi-val teal" id="kpiOrdFin">—</span>
+          <span class="kpi-sub" id="kpiArchSub">open held: —</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-lbl">Lie / Truth w_r</span>
+          <span class="kpi-val coral" id="kpiWr">—</span>
+          <span class="kpi-sub" id="kpiLamSub">max |Δ log p|: —</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-lbl">Bridge K_wave</span>
+          <span class="kpi-val gold" id="kpiKw">—</span>
+          <span class="kpi-sub" id="kpiTransSub">x→Q: — · Q→x: —</span>
+        </div>
+        <div class="kpi">
+          <span class="kpi-lbl">Watch Planes</span>
+          <span class="kpi-val" id="kpiAngles" style="font-size:12px;">—</span>
+          <span class="kpi-sub" id="kpiTargetSub">target: —</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- PLAIN-ENGLISH HOW TO READ THIS GUIDE -->
+  <section class="guide">
+    <div class="guide-head">
+      <span class="guide-title">How to Read This Living Experiment</span>
+      <span class="guide-note">Every dot, arrow, spring &amp; curve integrates live continuous-time ODEs in your browser — zero precomputed animations.</span>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-card">
+        <h3>1. Anonymous Clues + 20% Lies</h3>
+        <p>The lattice has no idea what numbers are. It starts from scrambled anonymous glyphs and separate relationship cards for a wraparound clock and an open line, with deliberate lies mixed in.</p>
+      </div>
+      <div class="guide-card">
+        <h3>2. Living Springs Starve Lies</h3>
+        <p>Every spring obeys Foundation CLR (dK/dt ≠ 0). True bonds agree and grow strong (teal); lies clash below the 80% immune threshold and starve away (coral). Toggle <strong>Frozen Springs</strong> to watch lies warp the crystal.</p>
+      </div>
+      <div class="guide-card">
+        <h3>3. One Wave Bridges Both Worlds</h3>
+        <p>With zero shared bond ties, a single spinning wave discovers the clock's exact watch speeds and straightens the ruler. Switch to <strong>Shuffled Sham</strong> to watch living springs detect fake pairings and starve K_wave to zero.</p>
+      </div>
+      <div class="guide-card">
+        <h3>4. Hear the Wave Sieve</h3>
+        <p>Turn <strong>Sound On</strong> and hover any bead or click <strong>Play Wave Sieve Sweep</strong>. As lies starve, rough dissonance melts into pure harmony. Composites chime with divisor undertone chords (F/2, F/3…); primes ring pure and solitary.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- =========================================================================
+     PURE-JS CONTINUOUS-TIME LIVING OSCILLATOR PHYSICS ENGINE
+     (Directly extracted & quantitatively audited in verify_js_physics.mjs)
+     ========================================================================= -->
+<script id="physics-engine">
+(function (globalScope) {
+  "use strict";
+
+  // =========================================================================
+  // 1. DETERMINISTIC PRNG (Mulberry32 + Box-Muller Gaussian)
+  // =========================================================================
+  function createRng(seed) {
+    let a = (seed >>> 0) || 1;
+    function next() {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    }
+    let spare = null;
+    function normal(mean = 0, std = 1) {
+      if (spare !== null) {
+        const v = spare;
+        spare = null;
+        return mean + std * v;
+      }
+      let u = 0, v = 0, s = 0;
+      do {
+        u = 2 * next() - 1;
+        v = 2 * next() - 1;
+        s = u * u + v * v;
+      } while (s === 0 || s >= 1);
+      const m = Math.sqrt((-2 * Math.log(s)) / s);
+      spare = v * m;
+      return mean + std * (u * m);
+    }
+    function randInt(n) {
+      return Math.floor(next() * n);
+    }
+    function permutation(n) {
+      const arr = new Int32Array(n);
+      for (let i = 0; i < n; i++) arr[i] = i;
+      for (let i = n - 1; i > 0; i--) {
+        const j = randInt(i + 1);
+        const tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    }
+    return { next, normal, randInt, permutation };
+  }
+
+  // =========================================================================
+  // 2. EXACT FOUNDATION CLR PRIMITIVES: R_0(K) = I_1(K)/I_0(K), Phi_r(K)
+  // =========================================================================
+  function besselR0(k) {
+    if (k <= 0) return 0;
+    if (k < 1e-4) {
+      const k2 = k * k;
+      return 0.5 * k * (1 - k2 / 8 + (k2 * k2) / 48);
+    }
+    if (k <= 28.0) {
+      const hk = 0.5 * k;
+      const hk2 = hk * hk;
+      let i0 = 1.0;
+      let i1 = hk;
+      let term0 = 1.0;
+      let term1 = hk;
+      for (let m = 1; m <= 60; m++) {
+        const invm = 1.0 / m;
+        term0 *= hk2 * invm * invm;
+        term1 *= hk2 * invm / (m + 1);
+        i0 += term0;
+        i1 += term1;
+        if (term0 < 1e-16 * i0 && term1 < 1e-16 * i1) break;
+      }
+      return i1 / i0;
+    }
+    const invK = 1.0 / k;
+    let s0 = 1.0, s1 = 1.0;
+    let t0 = 1.0, t1 = 1.0;
+    for (let m = 1; m <= 16; m++) {
+      const odd = 2 * m - 1;
+      const odd2 = odd * odd;
+      t0 *= (odd2 * invK) / (8 * m);
+      t1 *= ((odd2 - 4) * invK) / (8 * m);
+      s0 += t0;
+      s1 += t1;
+    }
+    return s1 / s0;
+  }
+
+  function clrCostSlope(k, r) {
+    if (k < 1e-4) {
+      const k2 = k * k;
+      return (4.0 / r) * (1.0 + k2 / 8.0 - (k2 * k2) / 192.0);
+    }
+    return (2.0 * k) / (r * besselR0(k));
+  }
+
+  const GL8_X = [
+    -0.9602898564975363, -0.7966664774136267, -0.5255324099163290, -0.1834346424956498,
+     0.1834346424956498,  0.5255324099163290,  0.7966664774136267,  0.9602898564975363
+  ];
+  const GL8_W = [
+    0.1012285362903763, 0.2223810344533745, 0.3137066458778873, 0.3626837833783620,
+    0.3626837833783620, 0.3137066458778873, 0.2223810344533745, 0.1012285362903763
+  ];
+
+  function clrCostExact(k, r) {
+    if (k <= 0) return 0;
+    const half = 0.5 * k;
+    let acc = 0;
+    for (let i = 0; i < 8; i++) {
+      const s = half * (GL8_X[i] + 1.0);
+      acc += GL8_W[i] * clrCostSlope(s, r);
+    }
+    return half * acc;
+  }
+
+  function kStarExact(r) {
+    let lo = 1e-9, hi = r;
+    for (let i = 0; i < 70; i++) {
+      const mid = 0.5 * (lo + hi);
+      if (besselR0(mid) > (2.0 * mid) / r) lo = mid;
+      else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  function degreeScaledGd(N, E, r, alpha = 0.25) {
+    return alpha * ((2.0 * E) / N) * kStarExact(r);
+  }
+
+  function cosineCool(t, T) {
+    if (T <= 0 || t >= T) return 0.0;
+    if (t <= 0) return 1.0;
+    return 0.5 * (1.0 + Math.cos(Math.PI * (t / T)));
+  }
+
+  function smoothStep(t, t0, t1) {
+    if (t <= t0) return 0.0;
+    if (t >= t1 || t1 <= t0) return 1.0;
+    return 0.5 * (1.0 - Math.cos(Math.PI * ((t - t0) / (t1 - t0))));
+  }
+
+  function universalEllShort(W, ellMult = 0.95) {
+    return ellMult * Math.sqrt(12.0 / Math.max(1.0, W * W - 1.0));
+  }
+
+  // =========================================================================
+  // 3. LINEAR ALGEBRA: SO(D) CAYLEY, SYMMETRIC & HERMITIAN JACOBI
+  // =========================================================================
+  function solveLinearMatInPlace(A, B, D, X_out) {
+    for (let col = 0; col < D; col++) {
+      let piv = col;
+      let maxAbs = Math.abs(A[col * D + col]);
+      for (let r = col + 1; r < D; r++) {
+        const v = Math.abs(A[r * D + col]);
+        if (v > maxAbs) { maxAbs = v; piv = r; }
+      }
+      if (piv !== col) {
+        for (let c = col; c < D; c++) {
+          const t = A[col * D + c]; A[col * D + c] = A[piv * D + c]; A[piv * D + c] = t;
+        }
+        for (let c = 0; c < D; c++) {
+          const t = B[col * D + c]; B[col * D + c] = B[piv * D + c]; B[piv * D + c] = t;
+        }
+      }
+      const invDiag = 1.0 / A[col * D + col];
+      for (let r = col + 1; r < D; r++) {
+        const f = A[r * D + col] * invDiag;
+        if (f === 0) continue;
+        const rD = r * D, colD = col * D;
+        for (let c = col + 1; c < D; c++) A[rD + c] -= f * A[colD + c];
+        for (let c = 0; c < D; c++) B[rD + c] -= f * B[colD + c];
+      }
+    }
+    for (let r = D - 1; r >= 0; r--) {
+      const rD = r * D;
+      const invDiag = 1.0 / A[rD + r];
+      for (let c = 0; c < D; c++) {
+        let s = B[rD + c];
+        for (let k = r + 1; k < D; k++) s -= A[rD + k] * X_out[k * D + c];
+        X_out[rD + c] = s * invDiag;
+      }
+    }
+  }
+
+  function cayleyStepScaled(O, scale, R, D, R_out, scratchA, scratchB) {
+    const hs = 0.5 * scale;
+    for (let i = 0; i < D; i++) {
+      const iD = i * D;
+      for (let j = 0; j < D; j++) {
+        scratchA[iD + j] = (i === j ? 1.0 : 0.0) - hs * O[iD + j];
+      }
+    }
+    for (let i = 0; i < D; i++) {
+      const iD = i * D;
+      for (let j = 0; j < D; j++) {
+        let s = R[iD + j];
+        for (let k = 0; k < D; k++) s += hs * O[iD + k] * R[k * D + j];
+        scratchB[iD + j] = s;
+      }
+    }
+    solveLinearMatInPlace(scratchA, scratchB, D, R_out);
+  }
+
+  function randomSO(rng, D) {
+    const M = new Float64Array(D * D);
+    for (let i = 0; i < D * D; i++) M[i] = rng.normal();
+    for (let j = 0; j < D; j++) {
+      for (let k = 0; k < j; k++) {
+        let dot = 0;
+        for (let i = 0; i < D; i++) dot += M[i * D + j] * M[i * D + k];
+        for (let i = 0; i < D; i++) M[i * D + j] -= dot * M[i * D + k];
+      }
+      let nrm = 0;
+      for (let i = 0; i < D; i++) nrm += M[i * D + j] * M[i * D + j];
+      nrm = 1.0 / Math.sqrt(Math.max(1e-24, nrm));
+      for (let i = 0; i < D; i++) M[i * D + j] *= nrm;
+    }
+    const A = new Float64Array(M);
+    let det = 1.0;
+    for (let col = 0; col < D; col++) {
+      let piv = col, mx = Math.abs(A[col * D + col]);
+      for (let r = col + 1; r < D; r++) {
+        const v = Math.abs(A[r * D + col]);
+        if (v > mx) { mx = v; piv = r; }
+      }
+      if (piv !== col) {
+        det = -det;
+        for (let c = col; c < D; c++) {
+          const t = A[col * D + c]; A[col * D + c] = A[piv * D + c]; A[piv * D + c] = t;
+        }
+      }
+      const d = A[col * D + col];
+      det *= d;
+      for (let r = col + 1; r < D; r++) {
+        const f = A[r * D + col] / d;
+        for (let c = col + 1; c < D; c++) A[r * D + c] -= f * A[col * D + c];
+      }
+    }
+    if (det < 0) {
+      for (let i = 0; i < D; i++) M[i * D] = -M[i * D];
+    }
+    return M;
+  }
+
+  function skewEigh(Omega, D, outBuf) {
+    const DD = D * D;
+    const Hr = outBuf ? outBuf.Hr : new Float64Array(DD);
+    const Hi = outBuf ? outBuf.Hi : new Float64Array(DD);
+    const Vr = outBuf ? outBuf.Vr : new Float64Array(DD);
+    const Vi = outBuf ? outBuf.Vi : new Float64Array(DD);
+    const evals = outBuf ? outBuf.evals : new Float64Array(D);
+    Hr.fill(0); Vr.fill(0); Vi.fill(0);
+    for (let i = 0; i < D; i++) {
+      Vr[i * D + i] = 1.0;
+      Hi[i * D + i] = 0.0;
+      for (let j = i + 1; j < D; j++) {
+        const v = -0.5 * (Omega[i * D + j] - Omega[j * D + i]);
+        Hi[i * D + j] = v;
+        Hi[j * D + i] = -v;
+      }
+    }
+
+    for (let sweep = 0; sweep < 22; sweep++) {
+      let offNorm = 0;
+      for (let p = 0; p < D - 1; p++) {
+        const pD = p * D;
+        for (let q = p + 1; q < D; q++) {
+          const a = Hr[pD + q], b = Hi[pD + q];
+          offNorm += a * a + b * b;
+        }
+      }
+      if (offNorm < 1e-26) break;
+
+      for (let p = 0; p < D - 1; p++) {
+        const pD = p * D;
+        for (let q = p + 1; q < D; q++) {
+          const pq = pD + q;
+          const a = Hr[pq], b = Hi[pq];
+          const mag = Math.hypot(a, b);
+          if (mag < 1e-15) continue;
+
+          const invMag = 1.0 / mag;
+          const cPhi = a * invMag;
+          const sPhi = b * invMag;
+          const hpp = Hr[pD + p];
+          const hqq = Hr[q * D + q];
+          const tau = (hqq - hpp) / (2.0 * mag);
+          const signTau = tau >= 0 ? 1.0 : -1.0;
+          const t = -signTau / (Math.abs(tau) + Math.sqrt(1.0 + tau * tau));
+          const c = 1.0 / Math.sqrt(1.0 + t * t);
+          const s = t * c;
+          const zr = s * cPhi;
+          const zi = s * sPhi;
+
+          Hr[pD + p] = hpp + t * mag;
+          Hi[pD + p] = 0.0;
+          Hr[q * D + q] = hqq - t * mag;
+          Hi[q * D + q] = 0.0;
+          Hr[pq] = 0.0; Hi[pq] = 0.0;
+          Hr[q * D + p] = 0.0; Hi[q * D + p] = 0.0;
+
+          for (let k = 0; k < D; k++) {
+            const kD = k * D;
+            const kp = kD + p, kq = kD + q;
+            if (k !== p && k !== q) {
+              const hkp_r = Hr[kp], hkp_i = Hi[kp];
+              const hkq_r = Hr[kq], hkq_i = Hi[kq];
+              const np_r = c * hkp_r + (zr * hkq_r + zi * hkq_i);
+              const np_i = c * hkp_i + (zr * hkq_i - zi * hkq_r);
+              const nq_r = c * hkq_r - (zr * hkp_r - zi * hkp_i);
+              const nq_i = c * hkq_i - (zr * hkp_i + zi * hkp_r);
+              Hr[kp] = np_r; Hi[kp] = np_i;
+              Hr[pD + k] = np_r; Hi[pD + k] = -np_i;
+              Hr[kq] = nq_r; Hi[kq] = nq_i;
+              Hr[q * D + k] = nq_r; Hi[q * D + k] = -nq_i;
+            }
+            const vkp_r = Vr[kp], vkp_i = Vi[kp];
+            const vkq_r = Vr[kq], vkq_i = Vi[kq];
+            Vr[kp] = c * vkp_r + (zr * vkq_r + zi * vkq_i);
+            Vi[kp] = c * vkp_i + (zr * vkq_i - zi * vkq_r);
+            Vr[kq] = c * vkq_r - (zr * vkp_r - zi * vkp_i);
+            Vi[kq] = c * vkq_i - (zr * vkp_i + zi * vkp_r);
+          }
+        }
+      }
+    }
+    for (let i = 0; i < D; i++) evals[i] = Hr[i * D + i];
+    return { evals, Vr, Vi };
+  }
+
+  function symEigh(S_in, D) {
+    const A = new Float64Array(S_in);
+    const V = new Float64Array(D * D);
+    for (let i = 0; i < D; i++) V[i * D + i] = 1.0;
+    for (let sweep = 0; sweep < 20; sweep++) {
+      let off = 0;
+      for (let p = 0; p < D - 1; p++)
+        for (let q = p + 1; q < D; q++) off += A[p * D + q] * A[p * D + q];
+      if (off < 1e-24) break;
+      for (let p = 0; p < D - 1; p++) {
+        for (let q = p + 1; q < D; q++) {
+          const apq = A[p * D + q];
+          if (Math.abs(apq) < 1e-15) continue;
+          const app = A[p * D + p], aqq = A[q * D + q];
+          const tau = (aqq - app) / (2.0 * apq);
+          const sgn = tau >= 0 ? 1.0 : -1.0;
+          const t = -sgn / (Math.abs(tau) + Math.sqrt(1.0 + tau * tau));
+          const c = 1.0 / Math.sqrt(1.0 + t * t);
+          const s = t * c;
+          A[p * D + p] = app + t * apq;
+          A[q * D + q] = aqq - t * apq;
+          A[p * D + q] = 0; A[q * D + p] = 0;
+          for (let k = 0; k < D; k++) {
+            if (k !== p && k !== q) {
+              const akp = A[k * D + p], akq = A[k * D + q];
+              const np = c * akp + s * akq;
+              const nq = -s * akp + c * akq;
+              A[k * D + p] = np; A[p * D + k] = np;
+              A[k * D + q] = nq; A[q * D + k] = nq;
+            }
+            const vkp = V[k * D + p], vkq = V[k * D + q];
+            V[k * D + p] = c * vkp + s * vkq;
+            V[k * D + q] = -s * vkp + c * vkq;
+          }
+        }
+      }
+    }
+    const evals = new Float64Array(D);
+    for (let i = 0; i < D; i++) evals[i] = A[i * D + i];
+    return { evals, V };
+  }
+
+  function extractWatchPlanes(R0, D) {
+    const C = new Float64Array(D * D);
+    for (let i = 0; i < D; i++)
+      for (let j = 0; j < D; j++) C[i * D + j] = 0.5 * (R0[i * D + j] + R0[j * D + i]);
+    const { evals, V } = symEigh(C, D);
+    const order = Array.from({ length: D }, (_, i) => i).sort((a, b) => evals[b] - evals[a]);
+    const planes = [];
+    for (let p = 0; p < D; p += 2) {
+      const i0 = order[p], i1 = order[p + 1];
+      const e1 = new Float64Array(D), e2 = new Float64Array(D);
+      for (let r = 0; r < D; r++) { e1[r] = V[r * D + i0]; e2[r] = V[r * D + i1]; }
+      let cs = 0, sn = 0;
+      for (let r = 0; r < D; r++) {
+        let r0e1 = 0;
+        for (let c = 0; c < D; c++) r0e1 += R0[r * D + c] * e1[c];
+        cs += e1[r] * r0e1;
+        sn += e2[r] * r0e1;
+      }
+      if (sn < 0) {
+        for (let r = 0; r < D; r++) e2[r] = -e2[r];
+        sn = -sn;
+      }
+      planes.push({ e1, e2, angleDeg: Math.atan2(sn, cs) * (180.0 / Math.PI) });
+    }
+    planes.sort((a, b) => a.angleDeg - b.angleDeg);
+    return planes;
+  }
+
+  // =========================================================================
+  // 4. FAST EXACT DEMODULATION & FRECHET GRADIENT (SEPARABLE TRIG, ZERO GC)
+  // =========================================================================
+  function createWaveScratch(W, D) {
+    return {
+      Hr: new Float64Array(D * D), Hi: new Float64Array(D * D),
+      Vr: new Float64Array(D * D), Vi: new Float64Array(D * D),
+      evals: new Float64Array(D),
+      Qt_r: new Float64Array(W * D), Qt_i: new Float64Array(W * D),
+      halfC: new Float64Array(W * D), halfS: new Float64Array(W * D),
+      phC: new Float64Array(W * D), phS: new Float64Array(W * D),
+      Ut_r: new Float64Array(D), Ut_i: new Float64Array(D),
+      U: new Float64Array(W * D),
+      c_wave: new Float64Array(W * W),
+      M: new Float64Array(W * D),
+      Mt_r: new Float64Array(W * D), Mt_i: new Float64Array(W * D),
+      gQ: new Float64Array(W * D), gx: new Float64Array(W),
+      Cr: new Float64Array(D * D), Ci: new Float64Array(D * D),
+      Tr: new Float64Array(D * D), Ti: new Float64Array(D * D),
+      Graw: new Float64Array(D * D), gOm: new Float64Array(D * D)
+    };
+  }
+
+  function demodulateAndGrad(x, Q, Omega, W_pair, W, D, needGrad, sc) {
+    const buf = sc || createWaveScratch(W, D);
+    const { evals, Vr, Vi } = skewEigh(Omega, D, buf);
+    const { Qt_r, Qt_i, halfC, halfS, phC, phS, Ut_r, Ut_i, U, c_wave } = buf;
+
+    for (let i = 0; i < W; i++) {
+      const xi = x[i], hxi = -0.5 * xi;
+      const iD = i * D;
+      for (let a = 0; a < D; a++) {
+        let sr = 0, si = 0;
+        for (let d = 0; d < D; d++) {
+          const q = Q[iD + d], da = d * D + a;
+          sr += Vr[da] * q;
+          si -= Vi[da] * q;
+        }
+        Qt_r[iD + a] = sr;
+        Qt_i[iD + a] = si;
+        const hang = hxi * evals[a];
+        const hc = Math.cos(hang), hs = Math.sin(hang);
+        halfC[iD + a] = hc;
+        halfS[iD + a] = hs;
+        const ca = hc * hc - hs * hs;
+        const sa = 2.0 * hc * hs;
+        phC[iD + a] = ca;
+        phS[iD + a] = sa;
+        Ut_r[a] = ca * sr - sa * si;
+        Ut_i[a] = ca * si + sa * sr;
+      }
+      for (let d = 0; d < D; d++) {
+        let sr = 0;
+        const dD = d * D;
+        for (let a = 0; a < D; a++) sr += Vr[dD + a] * Ut_r[a] - Vi[dD + a] * Ut_i[a];
+        U[iD + d] = sr;
+      }
+    }
+
+    for (let i = 0; i < W; i++) {
+      c_wave[i * W + i] = 1.0;
+      const iD = i * D;
+      for (let j = i + 1; j < W; j++) {
+        const jD = j * D;
+        let dot = 0;
+        for (let d = 0; d < D; d++) dot += U[iD + d] * U[jD + d];
+        c_wave[i * W + j] = dot;
+        c_wave[j * W + i] = dot;
+      }
+    }
+
+    if (!needGrad) {
+      return { U, c_wave, evals, Vr, Vi, gQ: null, gx: null, gOm: null };
+    }
+
+    const { M, Mt_r, Mt_i, gQ, gx, Cr, Ci, Tr, Ti, Graw, gOm } = buf;
+    M.fill(0);
+    for (let i = 0; i < W; i++) {
+      const iW = i * W, iD = i * D;
+      for (let j = 0; j < W; j++) {
+        const w = W_pair[iW + j];
+        if (w === 0) continue;
+        const jD = j * D;
+        for (let d = 0; d < D; d++) M[iD + d] += w * U[jD + d];
+      }
+    }
+
+    for (let i = 0; i < W; i++) {
+      const iD = i * D;
+      let gxi = 0;
+      for (let d = 0; d < D; d++) {
+        let omu = 0;
+        const dD = d * D;
+        for (let e = 0; e < D; e++) omu += Omega[dD + e] * U[iD + e];
+        gxi -= M[iD + d] * omu;
+      }
+      gx[i] = gxi;
+
+      for (let a = 0; a < D; a++) {
+        let sr = 0, si = 0;
+        for (let d = 0; d < D; d++) {
+          const m = M[iD + d], da = d * D + a;
+          sr += Vr[da] * m;
+          si -= Vi[da] * m;
+        }
+        Mt_r[iD + a] = sr;
+        Mt_i[iD + a] = si;
+        const ca = phC[iD + a], sa = -phS[iD + a];
+        Ut_r[a] = ca * sr - sa * si;
+        Ut_i[a] = ca * si + sa * sr;
+      }
+      for (let d = 0; d < D; d++) {
+        let sr = 0;
+        const dD = d * D;
+        for (let a = 0; a < D; a++) sr += Vr[dD + a] * Ut_r[a] - Vi[dD + a] * Ut_i[a];
+        gQ[iD + d] = sr;
+      }
+    }
+
+    for (let a = 0; a < D; a++) {
+      const eva = evals[a];
+      for (let c = 0; c < D; c++) {
+        const diffL = 0.5 * (eva - evals[c]);
+        let ar = 0, ai = 0;
+        for (let i = 0; i < W; i++) {
+          const xi = x[i], iD = i * D;
+          const hca = halfC[iD + a], hsa = halfS[iD + a];
+          const hcc = halfC[iD + c], hsc = halfS[iD + c];
+          const u = xi * diffL;
+          const au = Math.abs(u);
+          let scVal;
+          if (au < 1e-5) {
+            const u2 = u * u;
+            scVal = -xi * (1.0 - u2 / 6.0 + (u2 * u2) / 120.0);
+          } else {
+            scVal = -xi * (hca * hsc - hsa * hcc) / u;
+          }
+          const kr = scVal * (hca * hcc - hsa * hsc);
+          const ki = scVal * (hsa * hcc + hca * hsc);
+          const mr = Mt_r[iD + a], mi = Mt_i[iD + a];
+          const qr = Qt_r[iD + c], qi = Qt_i[iD + c];
+          const pr = mr * qr + mi * qi;
+          const pi = mr * qi - mi * qr;
+          ar += pr * kr - pi * ki;
+          ai += pr * ki + pi * kr;
+        }
+        Cr[a * D + c] = ar;
+        Ci[a * D + c] = ai;
+      }
+    }
+
+    for (let a = 0; a < D; a++) {
+      const aD = a * D;
+      for (let q = 0; q < D; q++) {
+        const qD = q * D;
+        let sr = 0, si = 0;
+        for (let c = 0; c < D; c++) {
+          const cr = Cr[aD + c], ci = Ci[aD + c];
+          const vr = Vr[qD + c], vi = Vi[qD + c];
+          sr += cr * vr - ci * vi;
+          si += cr * vi + ci * vr;
+        }
+        Tr[aD + q] = sr;
+        Ti[aD + q] = si;
+      }
+    }
+    for (let p = 0; p < D; p++) {
+      const pD = p * D;
+      for (let q = 0; q < D; q++) {
+        let sr = 0;
+        for (let a = 0; a < D; a++) sr += Vr[pD + a] * Tr[a * D + q] + Vi[pD + a] * Ti[a * D + q];
+        Graw[pD + q] = sr;
+      }
+    }
+    gOm.fill(0);
+    for (let p = 0; p < D; p++) {
+      for (let q = p + 1; q < D; q++) {
+        const v = 0.5 * (Graw[p * D + q] - Graw[q * D + p]);
+        gOm[p * D + q] = v;
+        gOm[q * D + p] = -v;
+      }
+    }
+    return { U, c_wave, evals, Vr, Vi, gQ, gx, gOm };
+  }
+
+  // =========================================================================
+  // 5. PRESET DEFINITIONS: Z_12 (SO(4)) AND Z_30 (SO(8))
+  // =========================================================================
+  const PRESETS = {
+    Z12: {
+      id: "Z12",
+      name: "Z₁₂ Living Crystal",
+      W: 12,
+      D: 4,
+      arOps: [
+        { label: "+1", type: "add", val: 1 },
+        { label: "+2", type: "add", val: 2 },
+        { label: "×2", type: "mul", val: 2 },
+        { label: "×3", type: "mul", val: 3 }
+      ],
+      fiOps: [
+        { label: "+1", type: "add", val: 1 },
+        { label: "+2", type: "add", val: 2 },
+        { label: "×5", type: "mul", val: 5 },
+        { label: "×7", type: "mul", val: 7 }
+      ],
+      targetAnglesDeg: [30.0, 150.0],
+      subharmonics: [2, 3, 4, 5, 6],
+      holdPerOpAr: 1,
+      holdPerOpFi: 1,
+      ensembleSizeAr: 6,
+      ensembleSizeFi: 12,
+      T_scout: 24.0,
+      omegaInitStd: 0.45,
+      params: {
+        r: 5.0,
+        sigma_hot: 1.90,
+        sigma_cold: 0.25,
+        tau_a: 0.20,
+        beta_a: 45.0,
+        g1_a: 0.20,
+        gv_a: 3.0,
+        gy_a: 1.6,
+        g1_f: 0.05,
+        g2_f: 0.25,
+        alpha_eq: 0.16,
+        beta_f: 12.0,
+        eta_u: 0.14,
+        eta_l: 0.14,
+        eta_b: 0.14,
+        eta_Q: 3.0,
+        eta_R: 1.8,
+        eta_k: 1.45,
+        k0_ar: 0.55,
+        k0_fi: 0.55,
+        dt: 0.015,
+        T_cool: 18.0,
+        T_k_fi_start: 15.0,
+        T_k_fi_span: 7.0,
+        T_k_ar_start: 17.0,
+        T_k_ar_span: 7.0,
+        w_scale: 0.036,
+        r_wave: 5.0,
+        k0_wave: 0.45,
+        eta_Om_global: 2.0,
+        local_mob_coeff: 110.0,
+        eta_k_wave: 2.20,
+        ell_mult: 0.95,
+        w_lock_gate: 0.06,
+        T_wave_on: 28.0,
+        T_lock_end: 35.0,
+        T_win_open_end: 40.0,
+        T_kw_start: 35.0,
+        T_kw_span: 4.5,
+        T_total: 58.0,
+        stepsPerFrame: 14
+      }
+    },
+    Z30: {
+      id: "Z30",
+      name: "Z₃₀ Prime Tower",
+      W: 30,
+      D: 8,
+      arOps: [
+        { label: "+1", type: "add", val: 1 },
+        { label: "+2", type: "add", val: 2 },
+        { label: "+3", type: "add", val: 3 },
+        { label: "×2", type: "mul", val: 2 },
+        { label: "×3", type: "mul", val: 3 },
+        { label: "×5", type: "mul", val: 5 }
+      ],
+      fiOps: [
+        { label: "+1", type: "add", val: 1 },
+        { label: "+2", type: "add", val: 2 },
+        { label: "+3", type: "add", val: 3 },
+        { label: "×7", type: "mul", val: 7 },
+        { label: "×11", type: "mul", val: 11 }
+      ],
+      targetAnglesDeg: [12.0, 84.0, 132.0, 156.0],
+      subharmonics: [2, 3, 4, 5, 6, 7],
+      holdFracAr: 0.15,
+      holdFracFi: 0.15,
+      ensembleSizeAr: 6,
+      ensembleSizeFi: 12,
+      T_scout: 30.0,
+      omegaInitStd: 0.95,
+      params: {
+        r: 5.0,
+        sigma_hot: 1.45,
+        sigma_cold: 0.30,
+        tau_a: 0.40,
+        beta_a: 350.0,
+        g1_a: 0.20,
+        gv_a: 8.0,
+        gy_a: 1.8,
+        g1_f: 0.05,
+        g2_f: 0.25,
+        alpha_eq: 0.25,
+        beta_f: 12.0,
+        eta_u: 0.10,
+        eta_l: 0.10,
+        eta_b: 0.10,
+        eta_Q: 3.0,
+        eta_R: 1.5,
+        eta_k: 1.35,
+        k0_ar: 0.48,
+        k0_fi: 0.45,
+        dt: 0.012,
+        T_cool: 20.0,
+        T_k_fi_start: 15.0,
+        T_k_fi_span: 8.0,
+        T_k_ar_start: 24.0,
+        T_k_ar_span: 8.0,
+        w_scale: 0.018,
+        r_wave: 5.0,
+        k0_wave: 0.45,
+        eta_Om_global: 2.0,
+        local_mob_coeff: 130.0,
+        eta_k_wave: 1.80,
+        ell_mult: 0.95,
+        w_lock_gate: 0.05,
+        T_wave_on: 38.0,
+        T_lock_end: 46.0,
+        T_win_open_end: 52.0,
+        T_kw_start: 46.0,
+        T_kw_span: 5.0,
+        T_total: 70.0,
+        stepsPerFrame: 16
+      }
+    }
+  };
+
+  function makeWorld(presetId, seed, fracLie) {
+    const cfg = PRESETS[presetId];
+    const W = cfg.W;
+    const rng = createRng(seed);
+    const perm = rng.permutation(W);
+    const invPerm = new Int32Array(W);
+    for (let i = 0; i < W; i++) invPerm[perm[i]] = i;
+
+    function buildAndSplit(trueList, nOps, holdSpec) {
+      const obsTrue = [];
+      const heldTrue = [];
+      for (let o = 0; o < nOps; o++) {
+        const oe = trueList.filter(e => e[2] === o);
+        const idx = rng.permutation(oe.length);
+        const nh = holdSpec.perOp !== undefined
+          ? Math.min(holdSpec.perOp, Math.max(0, oe.length - 2))
+          : (oe.length >= 4 ? Math.max(1, Math.round(oe.length * holdSpec.frac)) : 0);
+        for (let j = 0; j < oe.length; j++) {
+          if (j < nh) heldTrue.push(oe[idx[j]]);
+          else obsTrue.push(oe[idx[j]]);
+        }
+      }
+      const nLies = Math.round(obsTrue.length * fracLie);
+      const lies = [];
+      for (let k = 0; k < nLies; k++) {
+        const [s, dTrue, o] = obsTrue[rng.randInt(obsTrue.length)];
+        let w = rng.randInt(W - 1);
+        if (w >= dTrue) w += 1;
+        lies.push([s, w, o]);
+      }
+      const all = obsTrue.concat(lies);
+      const isLie = new Uint8Array(all.length);
+      for (let k = obsTrue.length; k < all.length; k++) isLie[k] = 1;
+      const shuf = rng.permutation(all.length);
+      const src = new Int32Array(all.length);
+      const dst = new Int32Array(all.length);
+      const op = new Int32Array(all.length);
+      const lieMask = new Uint8Array(all.length);
+      for (let k = 0; k < all.length; k++) {
+        const e = all[shuf[k]];
+        src[k] = e[0]; dst[k] = e[1]; op[k] = e[2];
+        lieMask[k] = isLie[shuf[k]];
+      }
+      return { src, dst, op, isLie: lieMask, held: heldTrue, E: all.length };
+    }
+
+    const arTrue = [];
+    const lamTargets = new Float64Array(cfg.arOps.length);
+    cfg.arOps.forEach((opDef, o) => {
+      if (opDef.type === "add") {
+        lamTargets[o] = 0.0;
+        for (let n = 1; n <= W - opDef.val; n++) arTrue.push([perm[n - 1], perm[n + opDef.val - 1], o]);
+      } else {
+        lamTargets[o] = Math.log(opDef.val);
+        for (let n = 1; n <= Math.floor(W / opDef.val); n++) arTrue.push([perm[n - 1], perm[opDef.val * n - 1], o]);
+      }
+    });
+
+    const fiTrue = [];
+    cfg.fiOps.forEach((opDef, o) => {
+      if (opDef.type === "add") {
+        for (let n = 1; n <= W; n++) {
+          const m = ((n - 1 + opDef.val) % W) + 1;
+          fiTrue.push([perm[n - 1], perm[m - 1], o]);
+        }
+      } else {
+        for (let n = 1; n <= W; n++) {
+          const m = (((opDef.val * n - 1) % W) + W) % W + 1;
+          fiTrue.push([perm[n - 1], perm[m - 1], o]);
+        }
+      }
+    });
+
+    const ar = buildAndSplit(arTrue, cfg.arOps.length,
+      cfg.holdPerOpAr !== undefined ? { perOp: cfg.holdPerOpAr } : { frac: cfg.holdFracAr });
+    const fi = buildAndSplit(fiTrue, cfg.fiOps.length,
+      cfg.holdPerOpFi !== undefined ? { perOp: cfg.holdPerOpFi } : { frac: cfg.holdFracFi });
+
+    return { presetId, cfg, seed, fracLie, W, D: cfg.D, perm, invPerm, lamTargets, ar, fi };
+  }
+
+  // =========================================================================
+  // 6. LIVING LATTICE SIMULATOR (ZERO-ALLOC RK2 + ANONYMOUS F-ENSEMBLE)
+  // =========================================================================
+  class LivingWaveCrystal {
+    constructor(presetId = "Z12", seed = 101, fracLie = 0.20, options = {}) {
+      this.presetId = presetId;
+      this.seed = seed >>> 0;
+      this.fracLie = fracLie;
+      this.livingK = options.livingK !== undefined ? !!options.livingK : true;
+      this.waveMode = options.waveMode || "live";
+      this.useEnsemble = options.useEnsemble !== undefined ? !!options.useEnsemble : true;
+      this.world = options.world || makeWorld(presetId, this.seed, fracLie);
+      this.cfg = this.world.cfg;
+      this.p = this.cfg.params;
+      this.W = this.world.W;
+      this.D = this.world.D;
+      this.M_ar = this.cfg.arOps.length;
+      this.M_fi = this.cfg.fiOps.length;
+      this.E_ar = this.world.ar.E;
+      this.E_fi = this.world.fi.E;
+      this.gd_f = degreeScaledGd(this.W, this.E_fi, this.p.r, this.p.alpha_eq);
+      this.gd_a = this.p.tau_a * this.p.beta_a;
+      this.ell_unit = universalEllShort(this.W, this.p.ell_mult);
+      this.eta_Om_local_unit = this.p.local_mob_coeff / Math.max(1e-6, this.p.w_scale);
+      this.kStar = kStarExact(this.p.r);
+
+      const rngShuf = createRng((this.seed ^ 0x5A5A5A5A) >>> 0);
+      this.permWave = rngShuf.permutation(this.W);
+      this.invPermWave = new Int32Array(this.W);
+      for (let i = 0; i < this.W; i++) this.invPermWave[this.permWave[i]] = i;
+
+      this._allocBuffers();
+      this.waveT0 = this.p.T_wave_on;
+
+      let seedAr = (this.seed + 10007) >>> 0;
+      let seedFi = (this.seed + 20011) >>> 0;
+      this.ensembleInfo = { nAr: 1, nFi: 1, scoutMs: 0 };
+
+      if (this.useEnsemble && !options._isScout) {
+        const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
+        const chosen = this._scoutBestFreeCapitalSeeds();
+        seedAr = chosen.seedAr;
+        seedFi = chosen.seedFi;
+        this.ensembleInfo = {
+          nAr: this.cfg.ensembleSizeAr,
+          nFi: this.cfg.ensembleSizeFi,
+          scoutMs: (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0
+        };
+      } else if (options.seedAr !== undefined || options.seedFi !== undefined) {
+        seedAr = options.seedAr !== undefined ? options.seedAr : seedAr;
+        seedFi = options.seedFi !== undefined ? options.seedFi : seedFi;
+      }
+
+      this._initState(seedAr, seedFi);
+    }
+
+    _allocBuffers() {
+      const W = this.W, D = this.D, E_ar = this.E_ar, E_fi = this.E_fi;
+      this._cA = new Float64Array(D * D);
+      this._cB = new Float64Array(D * D);
+      this._tmpO = new Float64Array(D * D);
+      this._epOp = new Float64Array(this.M_ar);
+      this._emOp = new Float64Array(this.M_ar);
+      this._P_ar = new Float64Array(W * W);
+      this._G = new Float64Array(W * W);
+      this._Pf = new Float64Array(W * W);
+      this._sumQ = new Float64Array(D);
+      this._rq = new Float64Array(D);
+      this._rtq = new Float64Array(D);
+      this._mrt = new Float64Array(D * D);
+      this._MaList = Array.from({ length: this.M_fi }, () => new Float64Array(D * D));
+      this._Qeff = new Float64Array(W * D);
+      this._Wpair = new Float64Array(W * W);
+      this._env = new Float64Array(W * W);
+      this._gauss = new Float64Array(W * W);
+      this._waveBuf = createWaveScratch(W, D);
+
+      const mkDeriv = () => ({
+        gx: new Float64Array(W), gy: new Float64Array(W),
+        gl: new Float64Array(this.M_ar), gb: new Float64Array(this.M_ar),
+        gQ: new Float64Array(W * D), vQ: new Float64Array(W * D),
+        OmegaR: Array.from({ length: this.M_fi }, () => new Float64Array(D * D)),
+        dOm: new Float64Array(D * D),
+        dKar: new Float64Array(E_ar), dKfi: new Float64Array(E_fi),
+        dKw: new Float64Array(W),
+        c_ar: new Float64Array(E_ar), c_fi: new Float64Array(E_fi)
+      });
+      this._k1 = mkDeriv();
+      this._k2 = mkDeriv();
+
+      this._xm = new Float64Array(W); this._ym = new Float64Array(W);
+      this._lm = new Float64Array(this.M_ar); this._bm = new Float64Array(this.M_ar);
+      this._Qm = new Float64Array(W * D);
+      this._Rm = Array.from({ length: this.M_fi }, () => new Float64Array(D * D));
+      this._Rtmp = Array.from({ length: this.M_fi }, () => new Float64Array(D * D));
+      this._Omm = new Float64Array(D * D);
+      this._Karm = new Float64Array(E_ar); this._Kfim = new Float64Array(E_fi);
+      this._Kwm = new Float64Array(W);
+    }
+
+    _scoutBestFreeCapitalSeeds() {
+      const nAr = this.cfg.ensembleSizeAr;
+      const nFi = this.cfg.ensembleSizeFi;
+      const dtAr = this.W > 16 ? 0.018 : 0.028;
+      const dtFi = 0.034;
+      const stepsAr = Math.round(this.cfg.T_scout / dtAr);
+      const stepsFi = Math.round(this.cfg.T_scout / dtFi);
+
+      const scout = new LivingWaveCrystal(this.presetId, this.seed, this.fracLie, {
+        livingK: this.livingK,
+        waveMode: "off",
+        useEnsemble: false,
+        world: this.world,
+        _isScout: true
+      });
+
+      let bestFAr = -Infinity, bestSeedAr = (this.seed + 10007) >>> 0;
+      for (let b = 0; b < nAr; b++) {
+        const sAr = (this.seed + 10007 + b * 7919) >>> 0;
+        scout._initState(sAr, this.seed + 20011);
+        scout._stepDecoupledEuler(stepsAr, dtAr, true, false);
+        const far = scout.evalFArOnly();
+        if (far > bestFAr) { bestFAr = far; bestSeedAr = sAr; }
+      }
+
+      let bestFFi = -Infinity, bestSeedFi = (this.seed + 20011) >>> 0;
+      for (let b = 0; b < nFi; b++) {
+        const sFi = (this.seed + 20011 + b * 104729) >>> 0;
+        scout._initState(this.seed + 10007, sFi);
+        scout._stepDecoupledEuler(stepsFi, dtFi, false, true);
+        const ffi = scout.evalFFiOnly();
+        if (ffi > bestFFi) { bestFFi = ffi; bestSeedFi = sFi; }
+      }
+      return { seedAr: bestSeedAr, seedFi: bestSeedFi };
+    }
+
+    _stepDecoupledEuler(nSteps, dt, runAr, runFi) {
+      const W = this.W, D = this.D, p = this.p;
+      for (let s = 0; s < nSteps; s++) {
+        const sc = this.schedule(this.t);
+        this._derivsInto(this.x, this.y, this.lam, this.bt, this.Q, this.R, this.Omega,
+          this.K_ar, this.K_fi, this.K_wave, sc, this._k1, runAr, runFi, false);
+        const k1 = this._k1;
+        if (runAr) {
+          for (let i = 0; i < W; i++) {
+            this.x[i] += dt * p.eta_u * k1.gx[i];
+            this.y[i] += dt * p.eta_u * k1.gy[i];
+          }
+          for (let a = 0; a < this.M_ar; a++) {
+            this.lam[a] += dt * p.eta_l * k1.gl[a];
+            this.bt[a] += dt * p.eta_b * k1.gb[a];
+          }
+          for (let e = 0; e < this.E_ar; e++) this.K_ar[e] = Math.max(1e-9, this.K_ar[e] + dt * k1.dKar[e]);
+        }
+        if (runFi) {
+          for (let i = 0; i < W; i++) {
+            const iD = i * D; let n2 = 0;
+            for (let d = 0; d < D; d++) { const v = this.Q[iD + d] + dt * p.eta_Q * k1.vQ[iD + d]; this.Q[iD + d] = v; n2 += v * v; }
+            const inv = 1.0 / Math.sqrt(Math.max(1e-24, n2));
+            for (let d = 0; d < D; d++) this.Q[iD + d] *= inv;
+          }
+          for (let a = 0; a < this.M_fi; a++) {
+            cayleyStepScaled(k1.OmegaR[a], dt * p.eta_R, this.R[a], D, this._Rtmp[a], this._cA, this._cB);
+            this.R[a].set(this._Rtmp[a]);
+          }
+          for (let e = 0; e < this.E_fi; e++) this.K_fi[e] = Math.max(1e-9, this.K_fi[e] + dt * k1.dKfi[e]);
+        }
+        this.t += dt;
+      }
+    }
+
+    _initState(seedAr, seedFi) {
+      const rngAr = createRng(seedAr);
+      const rngFi = createRng(seedFi);
+      const rngOm = createRng((this.seed + 30013) >>> 0);
+      const W = this.W, D = this.D;
+
+      this.t = 0.0;
+      this.stepCount = 0;
+      this.waveT0 = this.p.T_wave_on;
+
+      this.x = new Float64Array(W);
+      this.y = new Float64Array(W);
+      let mx = 0;
+      for (let i = 0; i < W; i++) { this.x[i] = rngAr.normal(); mx += this.x[i]; }
+      mx /= W;
+      let vx = 0;
+      for (let i = 0; i < W; i++) { this.x[i] -= mx; vx += this.x[i] * this.x[i]; }
+      const sx = Math.sqrt(Math.max(1e-12, vx / W));
+      for (let i = 0; i < W; i++) {
+        this.x[i] /= sx;
+        this.y[i] = rngAr.normal(0, 0.5);
+      }
+      this.lam = new Float64Array(this.M_ar);
+      this.bt = new Float64Array(this.M_ar);
+      for (let a = 0; a < this.M_ar; a++) {
+        this.lam[a] = -0.1 + 1.6 * rngAr.next();
+        this.bt[a] = rngAr.normal(0, 0.2);
+      }
+
+      this.Q = new Float64Array(W * D);
+      for (let i = 0; i < W; i++) {
+        let n2 = 0;
+        for (let d = 0; d < D; d++) {
+          const v = rngFi.normal();
+          this.Q[i * D + d] = v;
+          n2 += v * v;
+        }
+        const inv = 1.0 / Math.sqrt(Math.max(1e-24, n2));
+        for (let d = 0; d < D; d++) this.Q[i * D + d] *= inv;
+      }
+      this.R = [];
+      for (let a = 0; a < this.M_fi; a++) this.R.push(randomSO(rngFi, D));
+
+      this.K_ar = new Float64Array(this.E_ar);
+      this.K_fi = new Float64Array(this.E_fi);
+      this.K_ar.fill(this.p.k0_ar);
+      this.K_fi.fill(this.p.k0_fi);
+
+      this.Omega = new Float64Array(D * D);
+      this._scrambleOmega(rngOm);
+      this.K_wave = new Float64Array(W);
+      this.K_wave.fill(this.p.k0_wave);
+
+      this.c_ar = new Float64Array(this.E_ar);
+      this.c_fi = new Float64Array(this.E_fi);
+      this.c_wave = new Float64Array(W * W);
+      this.history = [];
+    }
+
+    _scrambleOmega(rng) {
+      const D = this.D;
+      const std = this.cfg.omegaInitStd || 0.5;
+      this.Omega.fill(0);
+      for (let i = 0; i < D; i++) {
+        for (let j = i + 1; j < D; j++) {
+          const v = rng.normal(0, std);
+          this.Omega[i * D + j] = v;
+          this.Omega[j * D + i] = -v;
+        }
+      }
+    }
+
+    setLivingK(flag) {
+      const next = !!flag;
+      if (next === this.livingK) return;
+      this.livingK = next;
+      if (!this.livingK) {
+        this.K_ar.fill(this.p.k0_ar);
+        this.K_fi.fill(this.p.k0_fi);
+        this.K_wave.fill(this.p.k0_wave);
+      }
+    }
+
+    setWaveMode(mode) {
+      if (mode === this.waveMode) return;
+      this.waveMode = mode;
+      const rng = createRng(((this.seed + this.stepCount * 31) ^ 0x13579BDF) >>> 0);
+      this._scrambleOmega(rng);
+      this.K_wave.fill(this.p.k0_wave);
+      this.waveT0 = Math.max(this.p.T_wave_on, this.t);
+    }
+
+    schedule(tPhys) {
+      const p = this.p;
+      const wCool = cosineCool(tPhys, p.T_cool);
+      const sigT = p.sigma_cold + (p.sigma_hot - p.sigma_cold) * wCool;
+      const rampFi = tPhys < p.T_k_fi_start ? 0.0 : Math.min(1.0, (tPhys - p.T_k_fi_start) / p.T_k_fi_span);
+      const ekFi = this.livingK ? p.eta_k * (0.002 + 0.998 * rampFi) : 0.0;
+      const rampAr = tPhys < p.T_k_ar_start ? 0.0 : Math.min(1.0, (tPhys - p.T_k_ar_start) / p.T_k_ar_span);
+      const ekAr = this.livingK ? p.eta_k * (0.002 + 0.998 * rampAr) : 0.0;
+
+      if (this.waveMode === "off" || tPhys < this.waveT0) {
+        return { sigT, ekAr, ekFi, wGate: 0.0, winAlpha: 1.0, etaOmT: 0.0, ekwT: 0.0 };
+      }
+      const dtLock = p.T_lock_end - p.T_wave_on;
+      const dtOpen = p.T_win_open_end - p.T_lock_end;
+      const tLockEnd = this.waveT0 + dtLock;
+      const tWinEnd = tLockEnd + dtOpen;
+      const tKwStart = this.waveT0 + (p.T_kw_start - p.T_wave_on);
+
+      const openFrac = smoothStep(tPhys, tLockEnd, tWinEnd);
+      const winAlpha = 1.0 - openFrac;
+      let wGate;
+      if (tPhys < this.waveT0 + 1.0) {
+        wGate = p.w_lock_gate * smoothStep(tPhys, this.waveT0, this.waveT0 + 1.0);
+      } else {
+        wGate = p.w_lock_gate + (1.0 - p.w_lock_gate) * openFrac;
+      }
+      let etaOmT = 0.0;
+      if (wGate > 0) {
+        const invEta = wGate * (winAlpha / this.eta_Om_local_unit + (1.0 - winAlpha) / p.eta_Om_global);
+        etaOmT = 1.0 / Math.max(1e-9, invEta);
+      }
+      const rampKw = tPhys < tKwStart ? 0.0 : Math.min(1.0, (tPhys - tKwStart) / p.T_kw_span);
+      const ekwT = this.livingK ? p.eta_k_wave * (0.002 + 0.998 * rampKw) : 0.0;
+      return { sigT, ekAr, ekFi, wGate, winAlpha, etaOmT, ekwT };
+    }
+
+    _derivsInto(x, y, lam, bt, Q, R, Omega, K_ar, K_fi, K_wave, sc, out, doAr, doFi, doWave) {
+      const W = this.W, D = this.D, p = this.p;
+      const { ar, fi } = this.world;
+      const E_ar = this.E_ar, E_fi = this.E_fi;
+      const { gx, gy, gl, gb, gQ, vQ, OmegaR, dOm, dKar, dKfi, dKw, c_ar, c_fi } = out;
+
+      if (doAr) {
+        gx.fill(0); gy.fill(0); gl.fill(0); gb.fill(0);
+        const s2 = sc.sigT * sc.sigT;
+        for (let a = 0; a < this.M_ar; a++) {
+          const cl = Math.max(-12, Math.min(12, lam[a]));
+          this._epOp[a] = Math.exp(0.5 * cl);
+          this._emOp[a] = Math.exp(-0.5 * cl);
+        }
+        for (let e = 0; e < E_ar; e++) {
+          const s = ar.src[e], d = ar.dst[e], o = ar.op[e];
+          const ep = this._epOp[o], em = this._emOp[o];
+          const xs = x[s], xd = x[d], ys = y[s], yd = y[d];
+          const dx = em * xd - ep * xs - bt[o];
+          const dy = em * yd - ep * ys;
+          const d2 = dx * dx + dy * dy;
+          const denom = s2 + d2;
+          c_ar[e] = (s2 - d2) / denom;
+          const fac = -(4.0 * s2) / (denom * denom);
+          const kfx = K_ar[e] * fac * dx;
+          const kfy = K_ar[e] * fac * dy;
+          gx[d] += kfx * em; gx[s] -= kfx * ep;
+          gy[d] += kfy * em; gy[s] -= kfy * ep;
+          gl[o] += -0.5 * (kfx * (em * xd + ep * xs) + kfy * (em * yd + ep * ys));
+          gb[o] += -kfx;
+        }
+        let sumX = 0, sumX2 = 0;
+        for (let i = 0; i < W; i++) { sumX += x[i]; sumX2 += x[i] * x[i]; }
+        const varDiff = (sumX2 / W) - 1.0;
+        for (let i = 0; i < W; i++) {
+          gx[i] -= p.g1_a * sumX + (p.gv_a / W) * varDiff * x[i];
+          gy[i] -= p.gy_a * y[i];
+        }
+        const P_ar = this._P_ar;
+        for (let i = 0; i < W; i++) {
+          const iW = i * W, xi = x[i], yi = y[i];
+          let mx = -Infinity;
+          for (let j = 0; j < W; j++) {
+            const dx = xi - x[j], dy = yi - y[j];
+            const l = -p.beta_a * (dx * dx + dy * dy);
+            P_ar[iW + j] = l;
+            if (l > mx) mx = l;
+          }
+          let sEx = 0;
+          for (let j = 0; j < W; j++) {
+            const dv = P_ar[iW + j] - mx;
+            const ex = dv > -36 ? Math.exp(dv) : 0.0;
+            P_ar[iW + j] = ex; sEx += ex;
+          }
+          const inv = 1.0 / sEx;
+          for (let j = 0; j < W; j++) P_ar[iW + j] *= inv;
+        }
+        const twoGdA = 2.0 * this.gd_a;
+        for (let i = 0; i < W; i++) {
+          let rx = 0, ry = 0;
+          const iW = i * W, xi = x[i], yi = y[i];
+          for (let j = 0; j < W; j++) {
+            const ps = P_ar[iW + j] + P_ar[j * W + i];
+            if (ps === 0) continue;
+            rx += ps * (xi - x[j]);
+            ry += ps * (yi - y[j]);
+          }
+          gx[i] += twoGdA * rx;
+          gy[i] += twoGdA * ry;
+        }
+      }
+
+      if (doFi) {
+        gQ.fill(0);
+        for (let a = 0; a < this.M_fi; a++) this._MaList[a].fill(0);
+        const rq = this._rq, rtq = this._rtq;
+
+        for (let e = 0; e < E_fi; e++) {
+          const s = fi.src[e], d = fi.dst[e], o = fi.op[e];
+          const Ra = R[o], Ma = this._MaList[o];
+          const sD = s * D, dD = d * D;
+          const ke = K_fi[e];
+          let ce = 0;
+          for (let r = 0; r < D; r++) {
+            let sr = 0, tr = 0;
+            const rD = r * D;
+            for (let c = 0; c < D; c++) {
+              sr += Ra[rD + c] * Q[sD + c];
+              tr += Ra[c * D + r] * Q[dD + c];
+            }
+            rq[r] = sr; rtq[r] = tr;
+            ce += Q[dD + r] * sr;
+          }
+          c_fi[e] = ce;
+          for (let r = 0; r < D; r++) {
+            gQ[dD + r] += ke * rq[r];
+            gQ[sD + r] += ke * rtq[r];
+            const qdr = ke * Q[dD + r], rD = r * D;
+            for (let c = 0; c < D; c++) Ma[rD + c] += qdr * Q[sD + c];
+          }
+        }
+
+        const sumQ = this._sumQ; sumQ.fill(0);
+        for (let i = 0; i < W; i++) {
+          const iD = i * D;
+          for (let d = 0; d < D; d++) sumQ[d] += Q[iD + d];
+        }
+        const G = this._G, Pf = this._Pf;
+        for (let i = 0; i < W; i++) {
+          G[i * W + i] = 1.0;
+          const iD = i * D;
+          for (let j = i + 1; j < W; j++) {
+            const jD = j * D;
+            let dot = 0;
+            for (let d = 0; d < D; d++) dot += Q[iD + d] * Q[jD + d];
+            G[i * W + j] = dot; G[j * W + i] = dot;
+          }
+        }
+        for (let i = 0; i < W; i++) {
+          const iW = i * W;
+          let mx = -Infinity;
+          for (let j = 0; j < W; j++) {
+            const l = p.beta_f * G[iW + j];
+            Pf[iW + j] = l;
+            if (l > mx) mx = l;
+          }
+          let sEx = 0;
+          for (let j = 0; j < W; j++) {
+            const dv = Pf[iW + j] - mx;
+            const ex = dv > -36 ? Math.exp(dv) : 0.0;
+            Pf[iW + j] = ex; sEx += ex;
+          }
+          const inv = 1.0 / sEx;
+          for (let j = 0; j < W; j++) Pf[iW + j] *= inv;
+        }
+        const g2W = p.g2_f / W;
+        for (let i = 0; i < W; i++) {
+          const iD = i * D, iW = i * W;
+          for (let d = 0; d < D; d++) gQ[iD + d] -= p.g1_f * sumQ[d];
+          for (let j = 0; j < W; j++) {
+            const coeff = g2W * G[iW + j] + this.gd_f * (Pf[iW + j] + Pf[j * W + i]);
+            const jD = j * D;
+            for (let d = 0; d < D; d++) gQ[iD + d] -= coeff * Q[jD + d];
+          }
+        }
+
+        const mrt = this._mrt;
+        for (let a = 0; a < this.M_fi; a++) {
+          const Ma = this._MaList[a], Ra = R[a], om = OmegaR[a];
+          om.fill(0);
+          for (let r = 0; r < D; r++) {
+            const rD = r * D;
+            for (let c = 0; c < D; c++) {
+              const cD = c * D;
+              let s = 0;
+              for (let k = 0; k < D; k++) s += Ma[rD + k] * Ra[cD + k];
+              mrt[rD + c] = s;
+            }
+          }
+          for (let r = 0; r < D; r++) {
+            for (let c = r + 1; c < D; c++) {
+              const v = 0.5 * (mrt[r * D + c] - mrt[c * D + r]);
+              om[r * D + c] = v; om[c * D + r] = -v;
+            }
+          }
+        }
+      }
+
+      dOm.fill(0);
+      let hasWave = false;
+      if (doWave && sc.wGate > 0) {
+        hasWave = true;
+        const isSham = this.waveMode === "sham";
+        let Q_eff = Q;
+        if (isSham) {
+          Q_eff = this._Qeff;
+          for (let i = 0; i < W; i++) {
+            const srcI = this.permWave[i] * D, dstI = i * D;
+            for (let d = 0; d < D; d++) Q_eff[dstI + d] = Q[srcI + d];
+          }
+        }
+
+        let meanX = 0;
+        for (let i = 0; i < W; i++) meanX += x[i];
+        meanX /= W;
+        let varX = 0;
+        for (let i = 0; i < W; i++) { const dx0 = x[i] - meanX; varX += dx0 * dx0; }
+        const sx = Math.max(Math.sqrt(varX / W), 1e-3);
+        const ell = sx * this.ell_unit;
+        const inv2Ell2 = 0.5 / (ell * ell);
+        const invEll2 = 1.0 / (ell * ell);
+
+        const coeff = p.w_scale * sc.wGate;
+        const W_pair = this._Wpair, env = this._env, gauss = this._gauss;
+        for (let i = 0; i < W; i++) {
+          const iW = i * W;
+          const ki = K_wave[i];
+          W_pair[iW + i] = 0; env[iW + i] = 0;
+          for (let j = i + 1; j < W; j++) {
+            let eij = 1.0;
+            if (sc.winAlpha > 0) {
+              const dx = x[i] - x[j];
+              const gij = Math.exp(-inv2Ell2 * dx * dx);
+              gauss[iW + j] = gij; gauss[j * W + i] = gij;
+              eij = (1.0 - sc.winAlpha) + sc.winAlpha * gij;
+            }
+            env[iW + j] = eij; env[j * W + i] = eij;
+            const wp = coeff * 0.5 * (ki + K_wave[j]) * eij;
+            W_pair[iW + j] = wp; W_pair[j * W + i] = wp;
+          }
+        }
+
+        const resW = demodulateAndGrad(x, Q_eff, Omega, W_pair, W, D, true, this._waveBuf);
+        const cw = resW.c_wave;
+
+        for (let i = 0; i < W; i++) {
+          gx[i] += resW.gx[i];
+          if (sc.winAlpha > 0) {
+            const iW = i * W, wfScale = coeff * sc.winAlpha * invEll2, ki = K_wave[i];
+            let wf = 0;
+            for (let j = 0; j < W; j++) {
+              if (i === j) continue;
+              wf += wfScale * 0.5 * (ki + K_wave[j]) * gauss[iW + j] * cw[iW + j] * (-(x[i] - x[j]));
+            }
+            gx[i] += wf;
+          }
+        }
+
+        if (!isSham) {
+          for (let k = 0; k < W * D; k++) gQ[k] += resW.gQ[k];
+        } else {
+          for (let i = 0; i < W; i++) {
+            const srcI = this.invPermWave[i] * D, dstI = i * D;
+            for (let d = 0; d < D; d++) gQ[dstI + d] += resW.gQ[srcI + d];
+          }
+        }
+
+        let mobOm = sc.etaOmT;
+        if (sc.winAlpha > 0) {
+          const sxCl = Math.max(sx, 0.1), sx2 = sxCl * sxCl;
+          const invEtaB = sc.wGate * (
+            sc.winAlpha * sx2 / this.eta_Om_local_unit +
+            (1.0 - sc.winAlpha) * Math.max(sx2, 0.25) / p.eta_Om_global
+          );
+          mobOm = 1.0 / Math.max(1e-9, invEtaB);
+        }
+        for (let k = 0; k < D * D; k++) dOm[k] = mobOm * resW.gOm[k];
+
+        if (this.livingK && sc.ekwT > 0) {
+          const rate = sc.ekwT * sc.wGate, invRw = 2.0 / p.r_wave;
+          const invWm1 = 1.0 / (W - 1);
+          for (let i = 0; i < W; i++) {
+            const iW = i * W;
+            let sumEnvC = 0;
+            for (let j = 0; j < W; j++) {
+              if (i === j) continue;
+              sumEnvC += env[iW + j] * cw[iW + j];
+            }
+            const cBeamI = sumEnvC * invWm1;
+            const ki = K_wave[i];
+            dKw[i] = rate * (besselR0(ki) * cBeamI - invRw * ki);
+          }
+        } else {
+          dKw.fill(0);
+        }
+      } else {
+        dKw.fill(0);
+      }
+
+      if (doFi) {
+        for (let i = 0; i < W; i++) {
+          const iD = i * D;
+          let dot = 0;
+          for (let d = 0; d < D; d++) dot += Q[iD + d] * gQ[iD + d];
+          for (let d = 0; d < D; d++) vQ[iD + d] = gQ[iD + d] - dot * Q[iD + d];
+        }
+      }
+
+      const invR = 2.0 / p.r;
+      if (doAr) {
+        if (this.livingK && sc.ekAr > 0) {
+          for (let e = 0; e < E_ar; e++) {
+            const k = K_ar[e];
+            dKar[e] = sc.ekAr * (besselR0(k) * c_ar[e] - invR * k);
+          }
+        } else dKar.fill(0);
+      }
+      if (doFi) {
+        if (this.livingK && sc.ekFi > 0) {
+          for (let e = 0; e < E_fi; e++) {
+            const k = K_fi[e];
+            dKfi[e] = sc.ekFi * (besselR0(k) * c_fi[e] - invR * k);
+          }
+        } else dKfi.fill(0);
+      }
+      return hasWave;
+    }
+
+    step(nSteps = 1) {
+      const W = this.W, D = this.D, p = this.p;
+      const dt = p.dt, h = 0.5 * dt;
+
+      for (let s = 0; s < nSteps; s++) {
+        const sc1 = this.schedule(this.t);
+        const sc2 = this.schedule(this.t + h);
+        this._derivsInto(this.x, this.y, this.lam, this.bt, this.Q, this.R, this.Omega,
+          this.K_ar, this.K_fi, this.K_wave, sc1, this._k1, true, true, true);
+        const k1 = this._k1;
+
+        for (let i = 0; i < W; i++) {
+          this._xm[i] = this.x[i] + h * p.eta_u * k1.gx[i];
+          this._ym[i] = this.y[i] + h * p.eta_u * k1.gy[i];
+        }
+        for (let a = 0; a < this.M_ar; a++) {
+          this._lm[a] = this.lam[a] + h * p.eta_l * k1.gl[a];
+          this._bm[a] = this.bt[a] + h * p.eta_b * k1.gb[a];
+        }
+        for (let i = 0; i < W; i++) {
+          const iD = i * D; let n2 = 0;
+          for (let d = 0; d < D; d++) { const v = this.Q[iD + d] + h * p.eta_Q * k1.vQ[iD + d]; this._Qm[iD + d] = v; n2 += v * v; }
+          const inv = 1.0 / Math.sqrt(Math.max(1e-24, n2));
+          for (let d = 0; d < D; d++) this._Qm[iD + d] *= inv;
+        }
+        for (let a = 0; a < this.M_fi; a++) {
+          cayleyStepScaled(k1.OmegaR[a], h * p.eta_R, this.R[a], D, this._Rm[a], this._cA, this._cB);
+        }
+        this._Omm.fill(0);
+        for (let i = 0; i < D; i++) {
+          for (let j = i + 1; j < D; j++) {
+            const v = this.Omega[i * D + j] + h * k1.dOm[i * D + j];
+            this._Omm[i * D + j] = v; this._Omm[j * D + i] = -v;
+          }
+        }
+        for (let e = 0; e < this.E_ar; e++) this._Karm[e] = Math.max(1e-9, this.K_ar[e] + h * k1.dKar[e]);
+        for (let e = 0; e < this.E_fi; e++) this._Kfim[e] = Math.max(1e-9, this.K_fi[e] + h * k1.dKfi[e]);
+        for (let i = 0; i < W; i++) this._Kwm[i] = Math.max(1e-9, this.K_wave[i] + h * k1.dKw[i]);
+
+        const hasWave = this._derivsInto(this._xm, this._ym, this._lm, this._bm, this._Qm, this._Rm, this._Omm,
+          this._Karm, this._Kfim, this._Kwm, sc2, this._k2, true, true, true);
+        const k2 = this._k2;
+
+        for (let i = 0; i < W; i++) {
+          this.x[i] += dt * p.eta_u * k2.gx[i];
+          this.y[i] += dt * p.eta_u * k2.gy[i];
+        }
+        for (let a = 0; a < this.M_ar; a++) {
+          this.lam[a] += dt * p.eta_l * k2.gl[a];
+          this.bt[a] += dt * p.eta_b * k2.gb[a];
+        }
+        for (let i = 0; i < W; i++) {
+          const iD = i * D; let n2 = 0;
+          for (let d = 0; d < D; d++) { const v = this.Q[iD + d] + dt * p.eta_Q * k2.vQ[iD + d]; this.Q[iD + d] = v; n2 += v * v; }
+          const inv = 1.0 / Math.sqrt(Math.max(1e-24, n2));
+          for (let d = 0; d < D; d++) this.Q[iD + d] *= inv;
+        }
+        for (let a = 0; a < this.M_fi; a++) {
+          cayleyStepScaled(k2.OmegaR[a], dt * p.eta_R, this.R[a], D, this._Rtmp[a], this._cA, this._cB);
+          this.R[a].set(this._Rtmp[a]);
+        }
+        for (let i = 0; i < D; i++) {
+          for (let j = i + 1; j < D; j++) {
+            const v = this.Omega[i * D + j] + dt * k2.dOm[i * D + j];
+            this.Omega[i * D + j] = v; this.Omega[j * D + i] = -v;
+          }
+        }
+        for (let e = 0; e < this.E_ar; e++) this.K_ar[e] = Math.max(1e-9, this.K_ar[e] + dt * k2.dKar[e]);
+        for (let e = 0; e < this.E_fi; e++) this.K_fi[e] = Math.max(1e-9, this.K_fi[e] + dt * k2.dKfi[e]);
+        for (let i = 0; i < W; i++) this.K_wave[i] = Math.max(1e-9, this.K_wave[i] + dt * k2.dKw[i]);
+
+        this.c_ar.set(k2.c_ar);
+        this.c_fi.set(k2.c_fi);
+        if (hasWave) this.c_wave.set(this._waveBuf.c_wave);
+        this.t += dt;
+        this.stepCount += 1;
+      }
+    }
+
+    evalFArOnly() {
+      const W = this.W, p = this.p, ar = this.world.ar;
+      const sc = this.schedule(this.t), s2 = sc.sigT * sc.sigT;
+      let F_ar = 0;
+      for (let e = 0; e < this.E_ar; e++) {
+        const s = ar.src[e], d = ar.dst[e], o = ar.op[e];
+        const ep = Math.exp(0.5 * this.lam[o]), em = Math.exp(-0.5 * this.lam[o]);
+        const dx = em * this.x[d] - ep * this.x[s] - this.bt[o];
+        const dy = em * this.y[d] - ep * this.y[s];
+        const d2 = dx * dx + dy * dy;
+        F_ar += this.K_ar[e] * ((s2 - d2) / (s2 + d2)) - clrCostExact(this.K_ar[e], p.r);
+      }
+      let sumX = 0, sumX2 = 0, sumY2 = 0;
+      for (let i = 0; i < W; i++) { sumX += this.x[i]; sumX2 += this.x[i] * this.x[i]; sumY2 += this.y[i] * this.y[i]; }
+      F_ar -= 0.5 * p.g1_a * sumX * sumX + 0.25 * p.gv_a * Math.pow(sumX2 / W - 1.0, 2) + 0.5 * p.gy_a * sumY2;
+      let sumLseA = 0;
+      for (let i = 0; i < W; i++) {
+        let mx = -Infinity;
+        for (let j = 0; j < W; j++) {
+          const dx = this.x[i] - this.x[j], dy = this.y[i] - this.y[j];
+          const v = -p.beta_a * (dx * dx + dy * dy);
+          this._P_ar[j] = v; if (v > mx) mx = v;
+        }
+        let sEx = 0;
+        for (let j = 0; j < W; j++) sEx += Math.exp(this._P_ar[j] - mx);
+        sumLseA += mx + Math.log(sEx / W);
+      }
+      return F_ar - p.tau_a * sumLseA;
+    }
+
+    evalFFiOnly() {
+      const W = this.W, D = this.D, p = this.p, fi = this.world.fi;
+      let F_fi = 0;
+      for (let e = 0; e < this.E_fi; e++) {
+        const s = fi.src[e], d = fi.dst[e], o = fi.op[e];
+        const Ra = this.R[o], sD = s * D, dD = d * D;
+        let ce = 0;
+        for (let r = 0; r < D; r++) {
+          let sr = 0;
+          for (let c = 0; c < D; c++) sr += Ra[r * D + c] * this.Q[sD + c];
+          ce += this.Q[dD + r] * sr;
+        }
+        F_fi += this.K_fi[e] * ce - clrCostExact(this.K_fi[e], p.r);
+      }
+      this._sumQ.fill(0);
+      for (let i = 0; i < W; i++) for (let d = 0; d < D; d++) this._sumQ[d] += this.Q[i * D + d];
+      let sumQ2 = 0;
+      for (let d = 0; d < D; d++) sumQ2 += this._sumQ[d] * this._sumQ[d];
+      F_fi -= 0.5 * p.g1_f * sumQ2;
+      let sumG2 = 0, sumLseF = 0;
+      for (let i = 0; i < W; i++) {
+        let mx = -Infinity;
+        for (let j = 0; j < W; j++) {
+          let dot = 0;
+          for (let d = 0; d < D; d++) dot += this.Q[i * D + d] * this.Q[j * D + d];
+          sumG2 += dot * dot;
+          const v = p.beta_f * dot;
+          this._Pf[j] = v; if (v > mx) mx = v;
+        }
+        let sEx = 0;
+        for (let j = 0; j < W; j++) sEx += Math.exp(this._Pf[j] - mx);
+        sumLseF += mx + Math.log(sEx / W);
+      }
+      return F_fi - 0.25 * (p.g2_f / W) * sumG2 - (this.gd_f / p.beta_f) * sumLseF;
+    }
+
+    evalF() {
+      const W = this.W, D = this.D, p = this.p;
+      const sc = this.schedule(this.t);
+      const F_ar = this.evalFArOnly();
+      const F_fi = this.evalFFiOnly();
+      let F_w = 0;
+      if (sc.wGate > 0) {
+        const Q_eff = this._getQEff();
+        const resW = demodulateAndGrad(this.x, Q_eff, this.Omega, null, W, D, false, this._waveBuf);
+        let meanX = 0;
+        for (let i = 0; i < W; i++) meanX += this.x[i];
+        meanX /= W;
+        let varX = 0;
+        for (let i = 0; i < W; i++) { const dx0 = this.x[i] - meanX; varX += dx0 * dx0; }
+        const ell = Math.max(Math.sqrt(varX / W), 1e-3) * this.ell_unit;
+        const inv2Ell2 = 0.5 / (ell * ell);
+        for (let i = 0; i < W; i++) {
+          let sumEnvC = 0;
+          for (let j = 0; j < W; j++) {
+            if (i === j) continue;
+            let eij = 1.0;
+            if (sc.winAlpha > 0) {
+              const dx = this.x[i] - this.x[j];
+              eij = (1.0 - sc.winAlpha) + sc.winAlpha * Math.exp(-inv2Ell2 * dx * dx);
+            }
+            sumEnvC += eij * resW.c_wave[i * W + j];
+          }
+          F_w += this.K_wave[i] * sumEnvC - (W - 1) * clrCostExact(this.K_wave[i], p.r_wave);
+        }
+        F_w *= 0.5 * p.w_scale * sc.wGate;
+      }
+      return { F: F_ar + F_fi + F_w, F_ar, F_fi, F_w };
+    }
+
+    _getQEff() {
+      if (this.waveMode !== "sham") return this.Q;
+      const W = this.W, D = this.D;
+      for (let i = 0; i < W; i++) {
+        const srcI = this.permWave[i] * D, dstI = i * D;
+        for (let d = 0; d < D; d++) this._Qeff[dstI + d] = this.Q[srcI + d];
+      }
+      return this._Qeff;
+    }
+
+    getRulerCalibration() {
+      const bPhys = new Float64Array(this.M_ar);
+      for (let a = 0; a < this.M_ar; a++) bPhys[a] = Math.exp(0.5 * this.lam[a]) * this.bt[a];
+      const u0s = [];
+      for (let a = 0; a < this.M_ar; a++) {
+        if (this.cfg.arOps[a].type === "mul") {
+          const el = Math.exp(this.lam[a]) - 1.0;
+          if (Math.abs(el) > 1e-2) u0s.push(-bPhys[a] / el);
+        }
+      }
+      u0s.sort((a, b) => a - b);
+      const u0 = u0s.length ? u0s[Math.floor(u0s.length / 2)] : 0.0;
+      const stepB = Math.abs(bPhys[0]) > 1e-6 ? bPhys[0] : 1.0;
+      const nHatBySym = new Float64Array(this.W);
+      for (let i = 0; i < this.W; i++) nHatBySym[i] = (this.x[i] - u0) / stepB;
+      return { bPhys, u0, stepB, nHatBySym };
+    }
+
+    evaluate() {
+      const W = this.W, D = this.D;
+      const { ar, fi, perm, lamTargets } = this.world;
+      const { bPhys, u0, stepB, nHatBySym } = this.getRulerCalibration();
+
+      let arOk = 0;
+      for (const [s, d, o] of ar.held) {
+        const pred = Math.exp(this.lam[o]) * this.x[s] + bPhys[o];
+        let best = 0, bestDist = Infinity;
+        for (let i = 0; i < W; i++) {
+          const dist = Math.abs(this.x[i] - pred);
+          if (dist < bestDist) { bestDist = dist; best = i; }
+        }
+        if (best === d) arOk++;
+      }
+      const arch_held = ar.held.length ? arOk / ar.held.length : 1.0;
+
+      let ordOk = 0, pairs = (W * (W - 1)) / 2;
+      for (let i = 0; i < W; i++) {
+        const ni = nHatBySym[perm[i]];
+        for (let j = i + 1; j < W; j++) {
+          if (ni < nHatBySym[perm[j]]) ordOk++;
+        }
+      }
+      const ord = ordOk / pairs;
+
+      let lam_err = 0;
+      for (let a = 0; a < this.M_ar; a++) lam_err = Math.max(lam_err, Math.abs(this.lam[a] - lamTargets[a]));
+
+      let fiOk = 0;
+      for (const [s, d, o] of fi.held) {
+        const Ra = this.R[o];
+        const pred = new Float64Array(D);
+        for (let r = 0; r < D; r++) {
+          let sum = 0;
+          for (let c = 0; c < D; c++) sum += Ra[r * D + c] * this.Q[s * D + c];
+          pred[r] = sum;
+        }
+        let best = 0, bestDot = -Infinity;
+        for (let i = 0; i < W; i++) {
+          let dot = 0;
+          for (let r = 0; r < D; r++) dot += this.Q[i * D + r] * pred[r];
+          if (dot > bestDot) { bestDot = dot; best = i; }
+        }
+        if (best === d) fiOk++;
+      }
+      const fin_held = fi.held.length ? fiOk / fi.held.length : 1.0;
+
+      function calcWr(K, isLie) {
+        let st = 0, nt = 0, sl = 0, nl = 0;
+        for (let e = 0; e < K.length; e++) {
+          if (isLie[e]) { sl += K[e]; nl++; } else { st += K[e]; nt++; }
+        }
+        const mt = nt ? st / nt : 1e-12;
+        const ml = nl ? sl / nl : 0;
+        return { wr: nl ? ml / Math.max(1e-12, mt) : 0, mTrue: mt, mLie: ml };
+      }
+      const statAr = calcWr(this.K_ar, ar.isLie);
+      const statFi = calcWr(this.K_fi, fi.isLie);
+      const wr = 0.5 * (statAr.wr + statFi.wr);
+
+      const Q_eff = this._getQEff();
+      const resW = demodulateAndGrad(this.x, Q_eff, this.Omega, null, W, D, false, this._waveBuf);
+      let sumCw = 0, sumKw = 0, nOff = W * (W - 1);
+      for (let i = 0; i < W; i++) {
+        sumKw += this.K_wave[i];
+        for (let j = 0; j < W; j++) {
+          if (i === j) continue;
+          sumCw += resW.c_wave[i * W + j];
+        }
+      }
+      const mean_c_wave = sumCw / nOff;
+      const mean_K_wave = sumKw / W;
+
+      const { U, evals, Vr, Vi } = resW;
+      const qSum = new Float64Array(D);
+      for (let i = 0; i < W; i++) for (let d = 0; d < D; d++) qSum[d] += U[i * D + d];
+
+      const phPosC = new Float64Array(W * D), phPosS = new Float64Array(W * D);
+      for (let k = 0; k < W; k++) {
+        for (let a = 0; a < D; a++) {
+          const ang = this.x[k] * evals[a];
+          phPosC[k * D + a] = Math.cos(ang); phPosS[k * D + a] = Math.sin(ang);
+        }
+      }
+
+      let x2qOk = 0, q2xOk = 0;
+      const qh = new Float64Array(D), qhtR = new Float64Array(D), qhtI = new Float64Array(D);
+      const psi = new Float64Array(W * D);
+
+      for (let i = 0; i < W; i++) {
+        let n2 = 0;
+        for (let d = 0; d < D; d++) { const v = qSum[d] - U[i * D + d]; qh[d] = v; n2 += v * v; }
+        const inv = 1.0 / Math.sqrt(Math.max(1e-24, n2));
+        for (let d = 0; d < D; d++) qh[d] *= inv;
+        for (let a = 0; a < D; a++) {
+          let sr = 0, si = 0;
+          for (let d = 0; d < D; d++) { const da = d * D + a; sr += Vr[da] * qh[d]; si -= Vi[da] * qh[d]; }
+          qhtR[a] = sr; qhtI[a] = si;
+        }
+        for (let k = 0; k < W; k++) {
+          const kD = k * D;
+          for (let d = 0; d < D; d++) {
+            let sr = 0; const dD = d * D;
+            for (let a = 0; a < D; a++) {
+              const ca = phPosC[kD + a], sa = phPosS[kD + a];
+              sr += Vr[dD + a] * (ca * qhtR[a] - sa * qhtI[a]) - Vi[dD + a] * (ca * qhtI[a] + sa * qhtR[a]);
+            }
+            psi[kD + d] = sr;
+          }
+        }
+        let bestQ = 0, bestQDot = -Infinity, bestX = 0, bestXDot = -Infinity;
+        for (let j = 0; j < W; j++) {
+          let dotQ = 0, dotX = 0;
+          for (let d = 0; d < D; d++) {
+            dotQ += this.Q[j * D + d] * psi[i * D + d];
+            dotX += psi[j * D + d] * this.Q[i * D + d];
+          }
+          if (dotQ > bestQDot) { bestQDot = dotQ; bestQ = j; }
+          if (dotX > bestXDot) { bestXDot = dotX; bestX = j; }
+        }
+        if (bestQ === i) x2qOk++;
+        if (bestX === i) q2xOk++;
+      }
+
+      const waveAnglesDeg = [];
+      for (let a = 0; a < D; a++) {
+        if (evals[a] > 1e-6) {
+          const raw = (Math.abs(evals[a] * stepB) * 180.0) / Math.PI;
+          const mod = ((raw % 360.0) + 360.0) % 360.0;
+          waveAnglesDeg.push(Math.min(mod, 360.0 - mod));
+        }
+      }
+      waveAnglesDeg.sort((a, b) => a - b);
+
+      const watchPlanes = extractWatchPlanes(this.R[0], D);
+      const clockAnglesDeg = watchPlanes.map(pl => pl.angleDeg);
+      const { F, F_ar, F_fi, F_w } = this.evalF();
+
+      return {
+        t: this.t, F, F_ar, F_fi, F_w,
+        arch_held, ord, lam_err, fin_held,
+        wr, wr_ar: statAr.wr, wr_fi: statFi.wr,
+        mTrueAr: statAr.mTrue, mLieAr: statAr.mLie,
+        mTrueFi: statFi.mTrue, mLieFi: statFi.mLie,
+        mean_c_wave, mean_K_wave,
+        x2q: x2qOk / W, q2x: q2xOk / W,
+        waveAnglesDeg, clockAnglesDeg,
+        u0, stepB, nHatBySym, watchPlanes
+      };
+    }
+
+    computeWaveSieveCurve(symIdx, nPoints = 260) {
+      const W = this.W, D = this.D;
+      const { u0, stepB } = this.getRulerCalibration();
+      const Q_eff = this._getQEff();
+      const { U, evals, Vr, Vi } = demodulateAndGrad(this.x, Q_eff, this.Omega, null, W, D, false, this._waveBuf);
+
+      const qh = new Float64Array(D);
+      for (let i = 0; i < W; i++) {
+        if (i === symIdx) continue;
+        for (let d = 0; d < D; d++) qh[d] += U[i * D + d];
+      }
+      let n2 = 0;
+      for (let d = 0; d < D; d++) n2 += qh[d] * qh[d];
+      const inv = 1.0 / Math.sqrt(Math.max(1e-24, n2));
+      for (let d = 0; d < D; d++) qh[d] *= inv;
+
+      const qhtR = new Float64Array(D), qhtI = new Float64Array(D);
+      for (let a = 0; a < D; a++) {
+        let sr = 0, si = 0;
+        for (let d = 0; d < D; d++) { const da = d * D + a; sr += Vr[da] * qh[d]; si -= Vi[da] * qh[d]; }
+        qhtR[a] = sr; qhtI[a] = si;
+      }
+
+      const nGrid = new Float64Array(nPoints);
+      const curve = new Float64Array(nPoints);
+      const qTarget = this.Q.subarray(symIdx * D, (symIdx + 1) * D);
+      const nMin = 0.5, nMax = W + 0.5;
+      for (let p = 0; p < nPoints; p++) {
+        const nVal = nMin + (nMax - nMin) * (p / (nPoints - 1));
+        nGrid[p] = nVal;
+        const xv = u0 + stepB * nVal;
+        let dot = 0;
+        for (let d = 0; d < D; d++) {
+          let psiD = 0; const dD = d * D;
+          for (let a = 0; a < D; a++) {
+            const ang = xv * evals[a];
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            psiD += Vr[dD + a] * (ca * qhtR[a] - sa * qhtI[a]) - Vi[dD + a] * (ca * qhtI[a] + sa * qhtR[a]);
+          }
+          dot += psiD * qTarget[d];
+        }
+        curve[p] = dot;
+      }
+      return { nGrid, curve };
+    }
+  }
+
+  globalScope.WaveSievePhysics = {
+    PRESETS, createRng, besselR0, clrCostSlope, clrCostExact, kStarExact,
+    degreeScaledGd, skewEigh, symEigh, extractWatchPlanes,
+    demodulateAndGrad, makeWorld, LivingWaveCrystal
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+
+<!-- =========================================================================
+     INTERACTIVE CANVAS RENDERER + WEB AUDIO WAVE-SIEVE SYNTHESIZER + UI
+     ========================================================================= -->
+<script>
+(function () {
+  "use strict";
+  const P = window.WaveSievePhysics;
+
+  // 30 distinct crisp non-emoji anonymous glyphs (Greek letters)
+  const GLYPHS = [
+    "α","β","γ","δ","ε","ζ","η","θ","κ","λ","μ","ν",
+    "ξ","π","ρ","σ","τ","υ","φ","χ","ψ","ω","Γ","Δ",
+    "Θ","Λ","Ξ","Π","Σ","Ω"
+  ];
+
+  function isPrime(n) {
+    if (n < 2) return false;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
+    return true;
+  }
+
+  function getDivisors(n) {
+    const out = [];
+    for (let d = 2; d < n; d++) if (n % d === 0) out.push(d);
+    return out;
+  }
+
+  // =========================================================================
+  // REAL WEB AUDIO API SONIFICATION ENGINE (ZERO-CLICK ENVELOPES)
+  // =========================================================================
+  class WaveSieveAudio {
+    constructor() {
+      this.ctx = null;
+      this.enabled = false;
+      this.volume = 0.55;
+      this.master = null;
+      this.drone = null;
+      this.lockChimeArmed = true;
+    }
+
+    _ensureInit() {
+      if (this.ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+
+      const comp = this.ctx.createDynamicsCompressor();
+      comp.threshold.value = -16;
+      comp.knee.value = 18;
+      comp.ratio.value = 4;
+      comp.attack.value = 0.008;
+      comp.release.value = 0.16;
+
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.0;
+      this.master.connect(comp);
+      comp.connect(this.ctx.destination);
+
+      // Build continuous settling soundscape drone
+      const now = this.ctx.currentTime;
+
+      // 1. Warm consonant harmonic bed (C3, G3, C4, G4)
+      const consGain = this.ctx.createGain();
+      consGain.gain.value = 0.0;
+      const consFilter = this.ctx.createBiquadFilter();
+      consFilter.type = "lowpass";
+      consFilter.frequency.value = 920;
+      consGain.connect(consFilter);
+      consFilter.connect(this.master);
+
+      const consFreqs = [130.81, 196.00, 261.63, 392.00];
+      const consAmps  = [0.34, 0.24, 0.22, 0.10];
+      const consOscs = consFreqs.map((f, idx) => {
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = idx === 0 ? "triangle" : "sine";
+        o.frequency.value = f;
+        g.gain.value = consAmps[idx];
+        o.connect(g); g.connect(consGain);
+        o.start(now);
+        return o;
+      });
+
+      // 2. Subtle dissonant lie-bond roughness (detuned beating pair, soft lowpass)
+      const dissGain = this.ctx.createGain();
+      dissGain.gain.value = 0.0;
+      const dissFilter = this.ctx.createBiquadFilter();
+      dissFilter.type = "lowpass";
+      dissFilter.frequency.value = 540;
+      dissGain.connect(dissFilter);
+      dissFilter.connect(this.master);
+
+      const dissFreqs = [130.81 * 1.074, 196.00 * 1.059, 277.18];
+      const dissAmps  = [0.28, 0.22, 0.14];
+      const dissOscs = dissFreqs.map((f, idx) => {
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = "sawtooth";
+        o.frequency.value = f;
+        g.gain.value = dissAmps[idx];
+        o.connect(g); g.connect(dissGain);
+        o.start(now);
+        return o;
+      });
+
+      // 3. Luminous wave-lock shimmer pad (E5 + B5)
+      const waveGain = this.ctx.createGain();
+      waveGain.gain.value = 0.0;
+      waveGain.connect(this.master);
+      const waveFreqs = [659.25, 987.77];
+      const waveAmps  = [0.10, 0.055];
+      waveFreqs.forEach((f, idx) => {
+        const o = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        o.type = "sine";
+        o.frequency.value = f;
+        g.gain.value = waveAmps[idx];
+        o.connect(g); g.connect(waveGain);
+        o.start(now);
+      });
+
+      this.drone = { consGain, consFilter, dissGain, waveGain, consOscs, dissOscs };
+    }
+
+    setEnabled(flag) {
+      this.enabled = !!flag;
+      if (this.enabled) {
+        this._ensureInit();
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+      }
+      if (this.ctx && this.master) {
+        const now = this.ctx.currentTime;
+        this.master.gain.setTargetAtTime(this.enabled ? this.volume * 0.42 : 0.0, now, 0.05);
+      }
+    }
+
+    setVolume(v01) {
+      this.volume = Math.max(0, Math.min(1, v01));
+      if (this.ctx && this.master && this.enabled) {
+        this.master.gain.setTargetAtTime(this.volume * 0.42, this.ctx.currentTime, 0.04);
+      }
+    }
+
+    armLockChime() {
+      this.lockChimeArmed = true;
+    }
+
+    updateDrone(ev, kStar, running, waveMode) {
+      if (!this.ctx || !this.drone || !this.enabled) return;
+      const now = this.ctx.currentTime;
+      const activeMul = running ? 1.0 : 0.28;
+
+      const trueNorm = Math.min(1.0, (0.5 * (ev.mTrueAr + ev.mTrueFi)) / kStar);
+      const lieNorm  = Math.min(1.0, (0.5 * (ev.mLieAr + ev.mLieFi)) / kStar);
+
+      // Consonant chord blooms as true springs strengthen & order improves
+      const consTarget = activeMul * (0.045 + 0.125 * trueNorm * (0.35 + 0.65 * ev.ord));
+      this.drone.consGain.gain.setTargetAtTime(consTarget, now, 0.09);
+      this.drone.consFilter.frequency.setTargetAtTime(520 + 780 * trueNorm, now, 0.12);
+
+      // Dissonance scales directly with living lie bond strength (melts away as wr -> 0!)
+      const dissTarget = activeMul * 0.115 * Math.pow(lieNorm, 0.85);
+      this.drone.dissGain.gain.setTargetAtTime(dissTarget, now, 0.09);
+
+      // Carrier-wave luminous shimmer scales with live wave lock & K_wave
+      const kwNorm = Math.min(1.0, ev.mean_K_wave / kStar);
+      const cwGate = waveMode === "off" ? 0.0 : Math.max(0, (ev.mean_c_wave - 0.68) / 0.32);
+      const waveTarget = activeMul * 0.10 * cwGate * kwNorm;
+      this.drone.waveGain.gain.setTargetAtTime(waveTarget, now, 0.12);
+
+      // One-shot luminous harmonic chime when One-Wave Bridge locks!
+      if (this.lockChimeArmed && waveMode === "live" && ev.mean_c_wave > 0.86 && kwNorm > 0.45) {
+        this.lockChimeArmed = false;
+        this._playLockBloom();
+      }
+    }
+
+    _playLockBloom() {
+      if (!this.ctx || !this.enabled) return;
+      const now = this.ctx.currentTime;
+      [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        const t0 = now + idx * 0.055;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.065 / (1 + 0.25 * idx), t0 + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.35);
+        osc.connect(g); g.connect(this.master);
+        osc.start(t0);
+        osc.stop(t0 + 1.42);
+      });
+    }
+
+    // Wave-Sieve Pluck:
+    //   Uses the crystal's LIVE recovered continuous coordinate nHat!
+    //   Composites chime with resonant divisor undertones F0/d (d = 2, 3, ...);
+    //   Primes ring with a pure, clear, solitary crystalline fundamental!
+    pluckWaveSieve(nHat, subharmonics, W) {
+      if (!this.ctx || !this.enabled) return;
+      if (this.ctx.state === "suspended") this.ctx.resume();
+      const now = this.ctx.currentTime;
+
+      const F0 = 523.25; // C5 reference Wave-Sieve fundamental
+      // Measure live subharmonic divisor resonances directly from recovered nHat
+      const hits = [];
+      const nSafe = Math.max(1.0, nHat);
+      for (const d of subharmonics) {
+        if (nSafe > d + 0.35) {
+          const c = 0.5 * (1.0 + Math.cos((2.0 * Math.PI * nSafe) / d));
+          const res = Math.pow(c, 12);
+          if (res > 0.22) hits.push({ d, res });
+        }
+      }
+      // Also check higher divisors up to floor(W/2) so e.g. 22 = 2*11 still sounds rich
+      const isPurePrimeGap = hits.length === 0 && nSafe >= 1.5;
+
+      // Fundamental bell: pure crystalline chime for primes, warm soft root for composites
+      const fundFreq = isPurePrimeGap
+        ? F0 * Math.pow(2, (Math.log2(Math.max(1.5, nSafe)) / Math.log2(W + 1)) * 0.75)
+        : F0;
+      const oscF = this.ctx.createOscillator();
+      const gF = this.ctx.createGain();
+      oscF.type = "sine";
+      oscF.frequency.setValueAtTime(fundFreq, now);
+      gF.gain.setValueAtTime(0.0001, now);
+      gF.gain.exponentialRampToValueAtTime(isPurePrimeGap ? 0.24 : 0.14, now + 0.009);
+      gF.gain.exponentialRampToValueAtTime(0.0001, now + (isPurePrimeGap ? 0.62 : 0.42));
+      oscF.connect(gF); gF.connect(this.master);
+      oscF.start(now);
+      oscF.stop(now + 0.68);
+
+      if (isPurePrimeGap) {
+        // Pure crystalline octave shimmer (zero lower divisor undertones — indivisible!)
+        const oscH = this.ctx.createOscillator();
+        const gH = this.ctx.createGain();
+        oscH.type = "sine";
+        oscH.frequency.setValueAtTime(fundFreq * 2.0, now);
+        gH.gain.setValueAtTime(0.0001, now);
+        gH.gain.exponentialRampToValueAtTime(0.065, now + 0.006);
+        gH.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+        oscH.connect(gH); gH.connect(this.master);
+        oscH.start(now);
+        oscH.stop(now + 0.42);
+      } else {
+        // Composite: rich multi-note subharmonic divisor chord F0/d!
+        const norm = Math.sqrt(Math.max(1, hits.length));
+        hits.forEach(({ d, res }) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(F0 / d, now);
+          const amp = (0.19 * res) / norm;
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.001, amp), now + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.56);
+          osc.connect(g); g.connect(this.master);
+          osc.start(now);
+          osc.stop(now + 0.60);
+        });
+      }
+    }
+  }
+
+  // =========================================================================
+  // APPLICATION STATE & SMOOTH CAMERA TRACKING
+  // =========================================================================
+  const audio = new WaveSieveAudio();
+  const state = {
+    presetId: "Z12",
+    seed: 101,
+    fracLie: 0.20,
+    livingK: true,
+    waveMode: "live",
+    revealNumbers: false,
+    running: true,
+    selectedPlane: 0,
+    selectedSym: 0,
+    hoveredSym: -1,
+    sim: null,
+    lastEval: null,
+    lastCurve: null,
+    frameCount: 0,
+    // Smooth 2D Procrustes camera basis for Panel 1 (prevents frame-to-frame flips!)
+    camE1: null,
+    camE2: null,
+    // Screen positions for interactive hit-testing
+    watchPts: [],
+    linePts: [],
+    sieveBounds: null,
+    // Telemetry history
+    hist: { t: [], F: [], wr: [], cw: [], Kw: [] },
+    fastUntilT: 0,
+    // Wave Sieve Sweep animation (1 -> N)
+    sweepActive: false,
+    sweepOrder: [],
+    sweepIdx: 0,
+    sweepNextTime: 0,
+    sweepPosN: -1
+  };
+
+  // DOM References
+  const dom = {
+    presetSeg: document.getElementById("presetSeg"),
+    springsSeg: document.getElementById("springsSeg"),
+    waveSeg: document.getElementById("waveSeg"),
+    btnPlayPause: document.getElementById("btnPlayPause"),
+    btnScramble: document.getElementById("btnScramble"),
+    btnReveal: document.getElementById("btnReveal"),
+    btnSweep: document.getElementById("btnSweep"),
+    btnSound: document.getElementById("btnSound"),
+    liesSlider: document.getElementById("liesSlider"),
+    liesVal: document.getElementById("liesVal"),
+    volSlider: document.getElementById("volSlider"),
+    phaseDot: document.getElementById("phaseDot"),
+    phaseText: document.getElementById("phaseText"),
+    p1Title: document.getElementById("p1Title"),
+    p1Chip: document.getElementById("p1Chip"),
+    p2Chip: document.getElementById("p2Chip"),
+    planeTabs: document.getElementById("planeTabs"),
+    lamChips: document.getElementById("lamChips"),
+    selChip: document.getElementById("selChip"),
+    waveLockChip: document.getElementById("waveLockChip"),
+    sieveStatusChip: document.getElementById("sieveStatusChip"),
+    timeChip: document.getElementById("timeChip"),
+    ensChip: document.getElementById("ensChip"),
+    kpiOrdFin: document.getElementById("kpiOrdFin"),
+    kpiArchSub: document.getElementById("kpiArchSub"),
+    kpiWr: document.getElementById("kpiWr"),
+    kpiLamSub: document.getElementById("kpiLamSub"),
+    kpiKw: document.getElementById("kpiKw"),
+    kpiTransSub: document.getElementById("kpiTransSub"),
+    kpiAngles: document.getElementById("kpiAngles"),
+    kpiTargetSub: document.getElementById("kpiTargetSub"),
+    canvasWatch: document.getElementById("canvasWatch"),
+    canvasLine: document.getElementById("canvasLine"),
+    canvasSieve: document.getElementById("canvasSieve"),
+    canvasTelem: document.getElementById("canvasTelem")
+  };
+
+  function labelForSym(symIdx) {
+    if (!state.sim) return "?";
+    const trueN = state.sim.world.invPerm[symIdx] + 1;
+    if (state.revealNumbers) return String(trueN);
+    return GLYPHS[symIdx % GLYPHS.length];
+  }
+
+  function trueNumForSym(symIdx) {
+    return state.sim.world.invPerm[symIdx] + 1;
+  }
+
+  function initSimulation(newSeed) {
+    stopSweep();
+    if (newSeed !== undefined) state.seed = newSeed >>> 0;
+    state.sim = new P.LivingWaveCrystal(state.presetId, state.seed, state.fracLie, {
+      livingK: state.livingK,
+      waveMode: state.waveMode,
+      useEnsemble: true
+    });
+    const D = state.sim.D;
+    state.selectedPlane = 0;
+    // Pick an iconic prime as default selected symbol (7 on Z12, 17 on Z30)
+    const defaultPrime = state.presetId === "Z12" ? 7 : 17;
+    state.selectedSym = state.sim.world.perm[defaultPrime - 1];
+    state.hoveredSym = -1;
+    state.camE1 = new Float64Array(D); state.camE1[0] = 1.0;
+    state.camE2 = new Float64Array(D); state.camE2[1] = 1.0;
+    state.hist = { t: [], F: [], wr: [], cw: [], Kw: [] };
+    state.fastUntilT = state.sim.p.T_total + 10.0;
+    state.frameCount = 0;
+    audio.armLockChime();
+
+    dom.p1Title.textContent = `Modular Watch Face · SO(${D}) Eigenplane`;
+    const ens = state.sim.ensembleInfo;
+    dom.ensChip.textContent = `F-select (${ens.nFi}× clock, ${ens.nAr}× line)`;
+    buildPlaneTabs();
+    refreshEvaluation(true);
+  }
+
+  function buildPlaneTabs() {
+    const nPlanes = state.sim.D / 2;
+    dom.planeTabs.innerHTML = "";
+    for (let k = 0; k < nPlanes; k++) {
+      const btn = document.createElement("button");
+      btn.className = "plane-tab" + (k === state.selectedPlane ? " active" : "");
+      btn.dataset.plane = String(k);
+      btn.textContent = `P${k + 1}`;
+      btn.addEventListener("click", () => {
+        state.selectedPlane = k;
+        Array.from(dom.planeTabs.children).forEach((el, idx) => el.classList.toggle("active", idx === k));
+      });
+      dom.planeTabs.appendChild(btn);
+    }
+  }
+
+  // Smoothly align Panel 1 camera basis (camE1, camE2) toward target eigenplane (e1, e2)
+  function updateSmoothCamera(targetPlane, alpha = 0.14) {
+    const D = state.sim.D;
+    const t1 = targetPlane.e1, t2 = targetPlane.e2;
+    const c1 = state.camE1, c2 = state.camE2;
+
+    // 2x2 Procrustes alignment of (t1, t2) to current (c1, c2) so angle never jumps
+    let m11 = 0, m12 = 0, m21 = 0, m22 = 0;
+    for (let d = 0; d < D; d++) {
+      m11 += c1[d] * t1[d]; m12 += c1[d] * t2[d];
+      m21 += c2[d] * t1[d]; m22 += c2[d] * t2[d];
+    }
+    const det2 = m11 * m22 - m12 * m21;
+    const sgn = det2 >= 0 ? 1.0 : -1.0;
+    // Optimal 2D rotation angle maximizing trace
+    const ang = Math.atan2(sgn * m21 - m12, m11 + sgn * m22);
+    const cs = Math.cos(ang), sn = Math.sin(ang);
+
+    const a1 = new Float64Array(D), a2 = new Float64Array(D);
+    for (let d = 0; d < D; d++) {
+      a1[d] = cs * t1[d] - sn * (sgn * t2[d]);
+      a2[d] = sn * t1[d] + cs * (sgn * t2[d]);
+    }
+    for (let d = 0; d < D; d++) {
+      c1[d] = (1 - alpha) * c1[d] + alpha * a1[d];
+      c2[d] = (1 - alpha) * c2[d] + alpha * a2[d];
+    }
+    // Gram-Schmidt orthonormalize
+    let n1 = 0;
+    for (let d = 0; d < D; d++) n1 += c1[d] * c1[d];
+    n1 = 1.0 / Math.sqrt(Math.max(1e-24, n1));
+    for (let d = 0; d < D; d++) c1[d] *= n1;
+    let dot = 0;
+    for (let d = 0; d < D; d++) dot += c1[d] * c2[d];
+    let n2 = 0;
+    for (let d = 0; d < D; d++) { c2[d] -= dot * c1[d]; n2 += c2[d] * c2[d]; }
+    n2 = 1.0 / Math.sqrt(Math.max(1e-24, n2));
+    for (let d = 0; d < D; d++) c2[d] *= n2;
+  }
+
+  function refreshEvaluation(recordHistory) {
+    const sim = state.sim;
+    const ev = sim.evaluate();
+    state.lastEval = ev;
+    const activeSym = state.hoveredSym >= 0 ? state.hoveredSym : state.selectedSym;
+    state.lastCurve = sim.computeWaveSieveCurve(activeSym, 240);
+
+    if (recordHistory) {
+      const h = state.hist;
+      h.t.push(ev.t);
+      h.F.push(ev.F);
+      h.wr.push(ev.wr);
+      h.cw.push(ev.mean_c_wave);
+      h.Kw.push(ev.mean_K_wave / sim.kStar);
+      if (h.t.length > 260) {
+        h.t.shift(); h.F.shift(); h.wr.shift(); h.cw.shift(); h.Kw.shift();
+      }
+    }
+    updateHeaderAndKPIs(ev);
+    audio.updateDrone(ev, sim.kStar, state.running, state.waveMode);
+  }
+
+  function updateHeaderAndKPIs(ev) {
+    const sim = state.sim;
+    const p = sim.p;
+
+    // Phase indicator
+    let phaseLabel = "Autonomous Equilibrium";
+    let dotCls = "phase-dot";
+    if (!state.running) {
+      phaseLabel = `Paused (t = ${ev.t.toFixed(1)})`;
+      dotCls = "phase-dot paused";
+    } else if (!state.livingK) {
+      phaseLabel = "Frozen Springs (dK/dt = 0) · Lies Active";
+      dotCls = "phase-dot warn";
+    } else if (ev.t < p.T_k_fi_start) {
+      phaseLabel = "Phase 1 · Geometric Cooling & Ordering";
+    } else if (ev.t < sim.waveT0) {
+      phaseLabel = "Phase 2 · Living CLR Starving Lies";
+    } else if (state.waveMode === "off") {
+      phaseLabel = "Decoupled Living Equilibrium (Wave Off)";
+    } else if (ev.t < sim.waveT0 + (p.T_win_open_end - p.T_wave_on)) {
+      phaseLabel = state.waveMode === "sham"
+        ? "Phase 3 · Testing Shuffled Sham Bridge"
+        : "Phase 3 · One-Wave Carrier Locking";
+      dotCls = "phase-dot gold";
+    } else if (state.waveMode === "sham") {
+      phaseLabel = "Shuffled Sham · Living K_wave Starved";
+      dotCls = "phase-dot warn";
+    } else {
+      phaseLabel = "Locked Living Crystal · Autonomous Ascent";
+      dotCls = "phase-dot gold";
+    }
+    dom.phaseDot.className = dotCls;
+    dom.phaseText.textContent = phaseLabel;
+
+    // Plane tab angles
+    Array.from(dom.planeTabs.children).forEach((el, idx) => {
+      const ang = ev.clockAnglesDeg[idx];
+      el.textContent = ang !== undefined ? `P${idx + 1} ${ang.toFixed(0)}°` : `P${idx + 1}`;
+    });
+
+    // Panel 1 & 2 chips
+    dom.p1Chip.textContent = `Clock held-out: ${(ev.fin_held * 100).toFixed(0)}%`;
+    dom.p1Chip.className = "chip " + (ev.fin_held >= 0.95 ? "teal" : "coral");
+    dom.p2Chip.textContent = `Ruler order: ${(ev.ord * 100).toFixed(1)}%`;
+    dom.p2Chip.className = "chip " + (ev.ord >= 0.98 ? "teal" : "coral");
+
+    // Recovered log p chips in Panel 2 header
+    const mulOps = sim.cfg.arOps.map((op, i) => ({ op, i })).filter(o => o.op.type === "mul");
+    dom.lamChips.innerHTML = mulOps.map(({ op, i }) => {
+      const est = sim.lam[i];
+      const tgt = Math.log(op.val);
+      const err = Math.abs(est - tgt);
+      const cls = err < 0.05 ? "chip teal" : (err < 0.15 ? "chip gold" : "chip coral");
+      return `<span class="${cls}">log ${op.val}: ${est.toFixed(3)}</span>`;
+    }).join("");
+
+    // Panel 3 chips
+    const activeSym = state.hoveredSym >= 0 ? state.hoveredSym : state.selectedSym;
+    const nHat = ev.nHatBySym[activeSym];
+    const trueN = trueNumForSym(activeSym);
+    const glyph = GLYPHS[activeSym % GLYPHS.length];
+    const primeFlag = isPrime(trueN);
+    const divs = getDivisors(trueN);
+
+    if (state.revealNumbers) {
+      dom.selChip.textContent = primeFlag
+        ? `n = ${trueN} · PRIME`
+        : (trueN === 1 ? `n = 1 · UNIT` : `n = ${trueN} · ÷ ${divs.join(",")}`);
+    } else {
+      dom.selChip.textContent = `Glyph ${glyph} · n̂ = ${nHat.toFixed(2)}`;
+    }
+    dom.selChip.className = "chip " + (primeFlag ? "gold" : "teal");
+
+    if (state.waveMode === "off") {
+      dom.waveLockChip.textContent = "Bridge: Off";
+      dom.waveLockChip.className = "chip";
+    } else {
+      dom.waveLockChip.textContent = `c_wave: ${ev.mean_c_wave.toFixed(2)}`;
+      dom.waveLockChip.className = "chip " + (ev.mean_c_wave >= 0.85 ? "teal" : "coral");
+    }
+
+    // Subharmonic live verdict for status chip
+    const liveHits = [];
+    for (const d of sim.cfg.subharmonics) {
+      if (nHat > d + 0.35) {
+        const res = Math.pow(0.5 * (1 + Math.cos((2 * Math.PI * nHat) / d)), 10);
+        if (res > 0.35) liveHits.push(`F/${d}`);
+      }
+    }
+    if (ev.ord < 0.90) {
+      dom.sieveStatusChip.textContent = "Settling open ruler…";
+      dom.sieveStatusChip.className = "chip";
+    } else if (nHat < 1.5) {
+      dom.sieveStatusChip.textContent = "Unit anchor (1)";
+      dom.sieveStatusChip.className = "chip";
+    } else if (liveHits.length === 0) {
+      dom.sieveStatusChip.textContent = "Quiet across F/d → Indivisible Prime!";
+      dom.sieveStatusChip.className = "chip gold";
+    } else {
+      dom.sieveStatusChip.textContent = `Divisor chord: ${liveHits.join(" + ")}`;
+      dom.sieveStatusChip.className = "chip teal";
+    }
+
+    // Panel 4 telemetry KPIs
+    dom.timeChip.textContent = `t = ${ev.t.toFixed(1)}`;
+    dom.kpiOrdFin.textContent = `${(ev.ord * 100).toFixed(0)}% / ${(ev.fin_held * 100).toFixed(0)}%`;
+    dom.kpiOrdFin.className = "kpi-val " + (ev.ord >= 0.98 && ev.fin_held >= 0.95 ? "teal" : "coral");
+    dom.kpiArchSub.textContent = `open held-out: ${(ev.arch_held * 100).toFixed(0)}%`;
+
+    dom.kpiWr.textContent = `${(ev.wr * 100).toFixed(1)}%`;
+    dom.kpiWr.className = "kpi-val " + (ev.wr < 0.10 ? "teal" : "coral");
+    dom.kpiLamSub.textContent = `max |Δ log p|: ${ev.lam_err.toFixed(4)}`;
+
+    const kwPct = (ev.mean_K_wave / sim.kStar) * 100;
+    dom.kpiKw.textContent = state.waveMode === "off" ? "OFF" : `${ev.mean_K_wave.toFixed(2)} (${kwPct.toFixed(0)}%)`;
+    dom.kpiKw.className = "kpi-val " + (state.waveMode === "off" ? "" : (ev.mean_K_wave > 0.8 ? "gold" : "coral"));
+    dom.kpiTransSub.textContent = `x→Q: ${(ev.x2q * 100).toFixed(0)}% · Q→x: ${(ev.q2x * 100).toFixed(0)}%`;
+
+    dom.kpiAngles.textContent = ev.clockAnglesDeg.map(a => `${a.toFixed(0)}°`).join(" · ");
+    dom.kpiTargetSub.textContent = `theory: ${sim.cfg.targetAnglesDeg.map(a => `${a.toFixed(0)}°`).join(" · ")}`;
+  }
+
+  // =========================================================================
+  // RETINA CANVAS HELPER
+  // =========================================================================
+  function prepCanvas(canvas) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(100, Math.round(rect.width));
+    const h = Math.max(100, Math.round(rect.height));
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w, h };
+  }
+
+  // =========================================================================
+  // PANEL 1 RENDER: MODULAR WATCH FACE (SO(D) 2D EIGENPLANE)
+  // =========================================================================
+  function renderWatchFace() {
+    const { ctx, w, h } = prepCanvas(dom.canvasWatch);
+    const sim = state.sim, ev = state.lastEval;
+    if (!sim || !ev) return;
+
+    ctx.fillStyle = "#060a12";
+    ctx.fillRect(0, 0, w, h);
+
+    const cx = w * 0.5, cy = h * 0.52;
+    const R = Math.min(w, h) * 0.39;
+
+    // Subtle astronomical oscilloscope rings & crosshairs
+    ctx.strokeStyle = "rgba(30, 41, 59, 0.7)";
+    ctx.lineWidth = 1;
+    [0.33, 0.66, 1.0].forEach((f, idx) => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * f, 0, Math.PI * 2);
+      ctx.strokeStyle = idx === 2 ? "rgba(45, 212, 191, 0.22)" : "rgba(30, 41, 59, 0.55)";
+      ctx.stroke();
+    });
+    ctx.strokeStyle = "rgba(30, 41, 59, 0.45)";
+    ctx.beginPath();
+    ctx.moveTo(cx - R * 1.12, cy); ctx.lineTo(cx + R * 1.12, cy);
+    ctx.moveTo(cx, cy - R * 1.12); ctx.lineTo(cx, cy + R * 1.12);
+    ctx.stroke();
+
+    // Update smooth eigenplane camera
+    const plane = ev.watchPlanes[Math.min(state.selectedPlane, ev.watchPlanes.length - 1)];
+    updateSmoothCamera(plane, 0.14);
+    const e1 = state.camE1, e2 = state.camE2;
+    const scaleProj = Math.sqrt(sim.D / 2.0); // settled unit vector on D/2 planes has norm 1/sqrt(D/2) per plane
+
+    const pts = [];
+    for (let i = 0; i < sim.W; i++) {
+      const iD = i * sim.D;
+      let u = 0, v = 0;
+      for (let d = 0; d < sim.D; d++) {
+        u += sim.Q[iD + d] * e1[d];
+        v += sim.Q[iD + d] * e2[d];
+      }
+      // Clamp visual radius gently at 1.08*R so early transient norms never clip outside
+      const px = cx + Math.max(-1.08, Math.min(1.08, u * scaleProj)) * R;
+      const py = cy - Math.max(-1.08, Math.min(1.08, v * scaleProj)) * R;
+      pts.push({ x: px, y: py, sym: i });
+    }
+    state.watchPts = pts;
+
+    // Draw living springs (lies first, then true springs on top)
+    const fi = sim.world.fi;
+    const kStar = sim.kStar;
+    for (let pass = 0; pass < 2; pass++) {
+      for (let e = 0; e < fi.E; e++) {
+        const isLie = fi.isLie[e] === 1;
+        if ((pass === 0 && !isLie) || (pass === 1 && isLie)) continue;
+        // For clean clarity on Z30, emphasize +1/+2/+3 bonds and soften dense multiplier chords slightly
+        const opIdx = fi.op[e];
+        const kNorm = Math.min(1.15, sim.K_fi[e] / kStar);
+        if (kNorm < 0.015) continue;
+
+        const a = pts[fi.src[e]], b = pts[fi.dst[e]];
+        if (isLie) {
+          ctx.strokeStyle = `rgba(244, 63, 94, ${(0.08 + 0.58 * kNorm).toFixed(3)})`;
+          ctx.lineWidth = 0.7 + 1.9 * kNorm;
+        } else {
+          const opWeight = opIdx === 0 ? 1.0 : (opIdx === 1 ? 0.52 : 0.24);
+          ctx.strokeStyle = `rgba(45, 212, 191, ${(opWeight * (0.12 + 0.62 * kNorm)).toFixed(3)})`;
+          ctx.lineWidth = opIdx === 0 ? (0.9 + 1.8 * kNorm) : (0.5 + 0.9 * kNorm);
+        }
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+
+    // Draw subtle radial spokes from center to each arrow
+    const activeSym = state.hoveredSym >= 0 ? state.hoveredSym : state.selectedSym;
+    for (let i = 0; i < sim.W; i++) {
+      const pt = pts[i];
+      const isSel = i === activeSym;
+      ctx.strokeStyle = isSel ? "rgba(245, 185, 66, 0.72)" : "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = isSel ? 1.8 : 0.8;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+    }
+
+    // Draw beads
+    const rad = sim.W <= 12 ? 12.5 : 8.8;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < sim.W; i++) {
+      const pt = pts[i];
+      const isSel = i === activeSym;
+      const trueN = trueNumForSym(i);
+      const primeFlag = state.revealNumbers && isPrime(trueN);
+
+      if (isSel) {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, rad + 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(245, 185, 66, 0.20)";
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, isSel ? rad + 1.5 : rad, 0, Math.PI * 2);
+      ctx.fillStyle = isSel ? "#241b0a" : (primeFlag ? "#1e1608" : "#0c172a");
+      ctx.fill();
+      ctx.lineWidth = isSel ? 2.4 : (primeFlag ? 1.9 : 1.3);
+      ctx.strokeStyle = isSel ? "#f5b942" : (primeFlag ? "#f5b942" : "#2dd4bf");
+      ctx.stroke();
+
+      ctx.font = `700 ${sim.W <= 12 ? 11.5 : 9.2}px ui-monospace, Menlo, monospace`;
+      ctx.fillStyle = isSel || primeFlag ? "#fde68a" : "#e2e8f0";
+      ctx.fillText(labelForSym(i), pt.x, pt.y + 0.5);
+    }
+
+    // Corner plane angle annotation
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    ctx.font = "600 11px ui-monospace, Menlo, monospace";
+    ctx.fillStyle = "rgba(148, 163, 184, 0.78)";
+    ctx.fillText(`Plane ${state.selectedPlane + 1}: θ(+1) = ${plane.angleDeg.toFixed(1)}°`, 12, 10);
+  }
+
+  // =========================================================================
+  // PANEL 2 RENDER: OPEN NUMBER LINE (Aff+(R) 2D CLOUD -> 1D RULER)
+  // =========================================================================
+  function renderOpenLine() {
+    const { ctx, w, h } = prepCanvas(dom.canvasLine);
+    const sim = state.sim, ev = state.lastEval;
+    if (!sim || !ev) return;
+
+    ctx.fillStyle = "#060a12";
+    ctx.fillRect(0, 0, w, h);
+
+    const padL = 32, padR = 26, padT = 32, padB = 34;
+    const plotW = w - padL - padR;
+    const plotH = h - padT - padB;
+    const cy = padT + plotH * 0.52;
+
+    // Orient visual x-axis along sign(stepB) so emergent ruler always reads left -> right!
+    const dir = ev.stepB >= 0 ? 1.0 : -1.0;
+    let xMin = Infinity, xMax = -Infinity, yMax = 0.65;
+    for (let i = 0; i < sim.W; i++) {
+      const xv = dir * sim.x[i];
+      if (xv < xMin) xMin = xv;
+      if (xv > xMax) xMax = xv;
+      yMax = Math.max(yMax, Math.abs(sim.y[i]));
+    }
+    const u0Vis = dir * ev.u0;
+    // Include emergent zero anchor gently if reasonable
+    const spanRaw = Math.max(1.5, xMax - xMin);
+    if (u0Vis > xMin - 0.55 * spanRaw && u0Vis < xMax + 0.35 * spanRaw) {
+      xMin = Math.min(xMin, u0Vis);
+      xMax = Math.max(xMax, u0Vis);
+    }
+    const padX = (xMax - xMin) * 0.08 + 0.05;
+    xMin -= padX; xMax += padX;
+
+    const toX = (xv) => padL + ((xv - xMin) / (xMax - xMin)) * plotW;
+    const toY = (yv) => cy - (yv / (yMax * 1.25)) * (plotH * 0.44);
+
+    // Subtle horizontal ruler axis
+    ctx.strokeStyle = "rgba(45, 212, 191, 0.22)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(padL, cy); ctx.lineTo(w - padR, cy);
+    ctx.stroke();
+
+    // Subtle vertical grid for recovered integer ticks 1..W when stepB is stable
+    if (Math.abs(ev.stepB) > 0.02 && Math.abs(ev.stepB) < 2.0) {
+      ctx.strokeStyle = "rgba(30, 41, 59, 0.5)";
+      ctx.lineWidth = 1;
+      for (let n = 1; n <= sim.W; n++) {
+        const tx = toX(dir * (ev.u0 + ev.stepB * n));
+        if (tx < padL || tx > w - padR) continue;
+        ctx.beginPath();
+        ctx.moveTo(tx, cy - 6); ctx.lineTo(tx, cy + 6);
+        ctx.stroke();
+      }
+    }
+
+    // Emergent zero anchor line u_0
+    const xZero = toX(u0Vis);
+    if (xZero >= padL - 6 && xZero <= w - padR + 6) {
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = "rgba(245, 185, 66, 0.72)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(xZero, padT - 4); ctx.lineTo(xZero, h - padB + 4);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = "rgba(245, 185, 66, 0.92)";
+      ctx.font = "700 10.5px ui-monospace, Menlo, monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText("0 (pinned)", xZero, padT - 7);
+    }
+
+    // Compute screen positions
+    const pts = [];
+    for (let i = 0; i < sim.W; i++) {
+      pts.push({ x: toX(dir * sim.x[i]), y: toY(sim.y[i]), sym: i });
+    }
+    state.linePts = pts;
+
+    // Draw living open-line springs as graceful arcs (lies coral, shifts teal above, dilations sky/teal below)
+    const ar = sim.world.ar, kStar = sim.kStar;
+    for (let pass = 0; pass < 2; pass++) {
+      for (let e = 0; e < ar.E; e++) {
+        const isLie = ar.isLie[e] === 1;
+        if ((pass === 0 && !isLie) || (pass === 1 && isLie)) continue;
+        const kNorm = Math.min(1.15, sim.K_ar[e] / kStar);
+        if (kNorm < 0.015) continue;
+
+        const a = pts[ar.src[e]], b = pts[ar.dst[e]];
+        const isMul = sim.cfg.arOps[ar.op[e]].type === "mul";
+        const span = Math.abs(b.x - a.x);
+        const archH = Math.min(plotH * 0.42, 12 + span * (isMul ? 0.34 : 0.22));
+        const mx = 0.5 * (a.x + b.x);
+        const my = 0.5 * (a.y + b.y) + (isMul ? archH : -archH);
+
+        if (isLie) {
+          ctx.strokeStyle = `rgba(244, 63, 94, ${(0.08 + 0.56 * kNorm).toFixed(3)})`;
+          ctx.lineWidth = 0.7 + 1.8 * kNorm;
+        } else {
+          ctx.strokeStyle = isMul
+            ? `rgba(56, 189, 248, ${(0.12 + 0.48 * kNorm).toFixed(3)})`
+            : `rgba(45, 212, 191, ${(0.12 + 0.52 * kNorm).toFixed(3)})`;
+          ctx.lineWidth = isMul ? (0.7 + 1.1 * kNorm) : (0.7 + 1.2 * kNorm);
+        }
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.quadraticCurveTo(mx, my, b.x, b.y);
+        ctx.stroke();
+      }
+    }
+
+    // Golden Wave-Sieve Sweep scanline if active
+    if (state.sweepActive && state.sweepPosN > 0) {
+      const sx = toX(dir * (ev.u0 + ev.stepB * state.sweepPosN));
+      if (sx >= padL && sx <= w - padR) {
+        const grad = ctx.createLinearGradient(sx - 18, 0, sx + 18, 0);
+        grad.addColorStop(0, "rgba(245, 185, 66, 0)");
+        grad.addColorStop(0.5, "rgba(245, 185, 66, 0.28)");
+        grad.addColorStop(1, "rgba(245, 185, 66, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(sx - 18, padT, 36, plotH);
+        ctx.strokeStyle = "rgba(245, 185, 66, 0.85)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(sx, padT); ctx.lineTo(sx, h - padB);
+        ctx.stroke();
+      }
+    }
+
+    // Draw beads
+    const activeSym = state.hoveredSym >= 0 ? state.hoveredSym : state.selectedSym;
+    const rad = sim.W <= 12 ? 12 : 7.8;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < sim.W; i++) {
+      const pt = pts[i];
+      const isSel = i === activeSym;
+      const trueN = trueNumForSym(i);
+      const primeFlag = state.revealNumbers && isPrime(trueN);
+
+      if (isSel) {
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, rad + 6, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(245, 185, 66, 0.22)";
+        ctx.fill();
+      }
+
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, isSel ? rad + 1.5 : rad, 0, Math.PI * 2);
+      ctx.fillStyle = isSel ? "#241b0a" : (primeFlag ? "#1e1608" : "#0c172a");
+      ctx.fill();
+      ctx.lineWidth = isSel ? 2.4 : (primeFlag ? 1.8 : 1.25);
+      ctx.strokeStyle = isSel ? "#f5b942" : (primeFlag ? "#f5b942" : "#2dd4bf");
+      ctx.stroke();
+
+      ctx.font = `700 ${sim.W <= 12 ? 11 : 8.6}px ui-monospace, Menlo, monospace`;
+      ctx.fillStyle = isSel || primeFlag ? "#fde68a" : "#e2e8f0";
+      ctx.fillText(labelForSym(i), pt.x, pt.y + 0.5);
+    }
+
+    // Axis captions
+    ctx.font = "600 10.5px ui-monospace, Menlo, monospace";
+    ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "bottom";
+    ctx.fillText("Above: shifts (+1,+2…) · Below: dilations (×2,×3…)", padL, h - 7);
+  }
+
+  // =========================================================================
+  // PANEL 3 RENDER: ONE-WAVE BRIDGE RESONANCE + SUBHARMONIC WAVE-SIEVE STRIP
+  // =========================================================================
+  function renderWaveSieve() {
+    const { ctx, w, h } = prepCanvas(dom.canvasSieve);
+    const sim = state.sim, ev = state.lastEval, cv = state.lastCurve;
+    if (!sim || !ev || !cv) return;
+
+    ctx.fillStyle = "#060a12";
+    ctx.fillRect(0, 0, w, h);
+
+    const padL = 44, padR = 16, padT = 16, padB = 22;
+    const plotW = w - padL - padR;
+    const topH = Math.round((h - padT - padB) * 0.44);
+    const gapH = 14;
+    const botY = padT + topH + gapH;
+    const botH = (h - padB) - botY;
+
+    const W = sim.W;
+    const nMin = 0.5, nMax = W + 0.5;
+    const toX = (nVal) => padL + ((nVal - nMin) / (nMax - nMin)) * plotW;
+    state.sieveBounds = { padL, plotW, nMin, nMax, w, h };
+
+    const activeSym = state.hoveredSym >= 0 ? state.hoveredSym : state.selectedSym;
+    const activeNHat = ev.nHatBySym[activeSym];
+    const activeX = toX(Math.max(nMin, Math.min(nMax, activeNHat)));
+
+    // --- UPPER SUBPANEL: CONTINUOUS CARRIER-WAVE RESONANCE CURVE ---
+    const yTop = padT, yBot = padT + topH;
+    const toCurveY = (val) => yBot - ((val + 1.05) / 2.20) * (yBot - yTop);
+    const yZero = toCurveY(0.0);
+    const yThresh = toCurveY(0.80);
+
+    // Subtle background box
+    ctx.fillStyle = "rgba(11, 18, 32, 0.55)";
+    ctx.fillRect(padL, yTop, plotW, yBot - yTop);
+    ctx.strokeStyle = "rgba(30, 41, 59, 0.8)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(padL, yTop, plotW, yBot - yTop);
+
+    // Zero line & CLR 0.80 immune threshold
+    ctx.strokeStyle = "rgba(100, 116, 139, 0.35)";
+    ctx.beginPath(); ctx.moveTo(padL, yZero); ctx.lineTo(padL + plotW, yZero); ctx.stroke();
+
+    ctx.save();
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = "rgba(245, 185, 66, 0.40)";
+    ctx.beginPath(); ctx.moveTo(padL, yThresh); ctx.lineTo(padL + plotW, yThresh); ctx.stroke();
+    ctx.restore();
+
+    ctx.font = "600 9.5px ui-monospace, Menlo, monospace";
+    ctx.fillStyle = "rgba(148, 163, 184, 0.75)";
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    ctx.fillText("+1.0", padL - 5, toCurveY(1.0));
+    ctx.fillStyle = "rgba(245, 185, 66, 0.72)";
+    ctx.fillText("0.80", padL - 5, yThresh);
+    ctx.fillStyle = "rgba(148, 163, 184, 0.65)";
+    ctx.fillText("0.0", padL - 5, yZero);
+    ctx.fillText("-1.0", padL - 5, toCurveY(-1.0));
+
+    // Plot continuous resonance curve <Q_sel, exp(x Omega) q_0>
+    if (state.waveMode === "off") {
+      ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = "600 12px -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("One-Wave Bridge is Off — switch to Live Carrier Wave to watch interference focus", padL + plotW / 2, (yTop + yBot) / 2);
+    } else {
+      const strokeCol = state.waveMode === "sham" ? "#f43f5e" : "#2dd4bf";
+      const fillCol   = state.waveMode === "sham" ? "rgba(244, 63, 94, 0.14)" : "rgba(45, 212, 191, 0.15)";
+
+      ctx.beginPath();
+      for (let i = 0; i < cv.nGrid.length; i++) {
+        const px = toX(cv.nGrid[i]);
+        const py = toCurveY(Math.max(-1.05, Math.min(1.12, cv.curve[i])));
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2.0;
+      ctx.stroke();
+
+      // Subtle area fill to zero line
+      ctx.lineTo(toX(cv.nGrid[cv.nGrid.length - 1]), yZero);
+      ctx.lineTo(toX(cv.nGrid[0]), yZero);
+      ctx.closePath();
+      ctx.fillStyle = fillCol;
+      ctx.fill();
+
+      // Find peak of live curve
+      let peakVal = -Infinity, peakN = activeNHat;
+      for (let i = 0; i < cv.curve.length; i++) {
+        if (cv.curve[i] > peakVal) { peakVal = cv.curve[i]; peakN = cv.nGrid[i]; }
+      }
+      const peakX = toX(peakN), peakY = toCurveY(peakVal);
+      if (peakVal > 0.72) {
+        ctx.beginPath();
+        ctx.arc(peakX, peakY, 4.8, 0, Math.PI * 2);
+        ctx.fillStyle = "#f5b942";
+        ctx.fill();
+        ctx.strokeStyle = "#060a12";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+
+    // Selected vertical cursor spanning both upper and lower panels
+    ctx.save();
+    ctx.setLineDash([3, 3]);
+    ctx.strokeStyle = "rgba(245, 185, 66, 0.78)";
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(activeX, yTop);
+    ctx.lineTo(activeX, botY + botH);
+    ctx.stroke();
+    ctx.restore();
+
+    // --- LOWER SUBPANEL: @SYNTONATE SUBHARMONIC DIVISOR WAVE-SIEVE ROWS ---
+    const subs = sim.cfg.subharmonics;
+    const rowH = botH / subs.length;
+
+    subs.forEach((d, rIdx) => {
+      const ryTop = botY + rIdx * rowH;
+      const ryMid = ryTop + rowH * 0.5;
+      const amp = rowH * 0.34;
+
+      // Subtle row divider
+      ctx.fillStyle = rIdx % 2 === 0 ? "rgba(11, 18, 32, 0.45)" : "rgba(8, 13, 24, 0.45)";
+      ctx.fillRect(padL, ryTop, plotW, rowH - 1);
+
+      // Check if active symbol resonates on this divisor row (strictly d < nHat - 0.35)
+      let activeRes = 0;
+      if (activeNHat > d + 0.35) {
+        activeRes = Math.pow(0.5 * (1.0 + Math.cos((2.0 * Math.PI * activeNHat) / d)), 10);
+      }
+      const isLit = activeRes > 0.35;
+
+      // Row label F/d
+      ctx.font = "700 10px ui-monospace, Menlo, monospace";
+      ctx.textAlign = "right"; ctx.textBaseline = "middle";
+      ctx.fillStyle = isLit ? "#f5b942" : "rgba(148, 163, 184, 0.72)";
+      ctx.fillText(`F/${d}`, padL - 7, ryMid);
+
+      // Standing subharmonic wave 0.5*(1 + cos(2pi n / d)) across continuous ruler
+      ctx.beginPath();
+      const samples = 200;
+      for (let s = 0; s <= samples; s++) {
+        const nVal = nMin + (nMax - nMin) * (s / samples);
+        const wv = Math.cos((2.0 * Math.PI * nVal) / d);
+        const px = toX(nVal);
+        const py = ryMid - wv * amp;
+        if (s === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = isLit ? "rgba(245, 185, 66, 0.62)" : "rgba(56, 189, 248, 0.25)";
+      ctx.lineWidth = isLit ? 1.5 : 1.0;
+      ctx.stroke();
+
+      // Highlight divisor crests at the crystal's LIVE recovered bead positions nHatBySym!
+      for (let i = 0; i < W; i++) {
+        const nh = ev.nHatBySym[i];
+        if (nh < d + 0.35 || nh > W + 0.5) continue;
+        const crest = Math.pow(0.5 * (1.0 + Math.cos((2.0 * Math.PI * nh) / d)), 12);
+        if (crest < 0.32) continue;
+        const bx = toX(nh);
+        const isSel = i === activeSym;
+        ctx.beginPath();
+        ctx.arc(bx, ryMid - amp * 0.9, isSel ? 4.8 : 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = isSel ? "#f5b942" : `rgba(245, 185, 66, ${(0.28 + 0.50 * crest).toFixed(2)})`;
+        ctx.fill();
+        if (isSel) {
+          ctx.beginPath();
+          ctx.arc(bx, ryMid - amp * 0.9, 8.5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(245, 185, 66, 0.25)";
+          ctx.fill();
+        }
+      }
+    });
+
+    // Bottom integer ruler ticks (showing anonymous glyph or revealed number, gold for primes!)
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    const sortedSyms = Array.from({ length: W }, (_, i) => i).sort((a, b) => ev.nHatBySym[a] - ev.nHatBySym[b]);
+    const stepLbl = W <= 12 ? 1 : 2;
+    sortedSyms.forEach((sym, rank) => {
+      const nh = ev.nHatBySym[sym];
+      if (nh < nMin || nh > nMax) return;
+      const isSel = sym === activeSym;
+      if (!isSel && rank % stepLbl !== 0 && rank !== W - 1) return;
+      const bx = toX(nh);
+      const trueN = trueNumForSym(sym);
+      const primeFlag = state.revealNumbers && isPrime(trueN);
+      ctx.font = `${isSel ? "700" : "600"} ${W <= 12 ? 10.5 : 9.2}px ui-monospace, Menlo, monospace`;
+      ctx.fillStyle = isSel ? "#f5b942" : (primeFlag ? "#fbbf24" : "rgba(148, 163, 184, 0.75)");
+      ctx.fillText(labelForSym(sym), bx, botY + botH + 5);
+    });
+  }
+
+  // =========================================================================
+  // PANEL 4 RENDER: LIVE TELEMETRY SPARKLINES (F(t), w_r, c_wave, K_wave)
+  // =========================================================================
+  function renderTelemetry() {
+    const { ctx, w, h } = prepCanvas(dom.canvasTelem);
+    const hist = state.hist;
+    ctx.fillStyle = "#060a12";
+    ctx.fillRect(0, 0, w, h);
+
+    const padL = 12, padR = 12, padT = 10, padB = 10;
+    const gap = 10;
+    const colW = (w - padL - padR - gap * 2) / 3;
+    const boxH = h - padT - padB;
+
+    const specs = [
+      {
+        title: "Free Capital F(t)",
+        color: "#2dd4bf",
+        fill: "rgba(45, 212, 191, 0.14)",
+        vals: hist.F,
+        autoScale: true,
+        fmt: (v) => v.toFixed(1)
+      },
+      {
+        title: "Lie Ratio w_r (%)",
+        color: "#f43f5e",
+        fill: "rgba(244, 63, 94, 0.14)",
+        vals: hist.wr.map(v => Math.min(1.2, v) * 100),
+        yMin: 0, yMax: 110,
+        fmt: (v) => `${v.toFixed(1)}%`
+      },
+      {
+        title: "Wave c_w · K_w/K*",
+        color: "#f5b942",
+        fill: "rgba(245, 185, 66, 0.13)",
+        vals: hist.Kw.map(v => Math.min(1.1, v) * 100),
+        vals2: hist.cw.map(v => Math.max(-0.2, Math.min(1.05, v)) * 100),
+        color2: "#38bdf8",
+        yMin: 0, yMax: 108,
+        fmt: (v) => `${v.toFixed(0)}%`
+      }
+    ];
+
+    specs.forEach((sp, idx) => {
+      const bx = padL + idx * (colW + gap);
+      const by = padT;
+      ctx.fillStyle = "#09101f";
+      ctx.fillRect(bx, by, colW, boxH);
+      ctx.strokeStyle = "rgba(30, 41, 59, 0.9)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(bx, by, colW, boxH);
+
+      // Header inside sparkline card
+      ctx.font = "700 10.5px -apple-system, sans-serif";
+      ctx.fillStyle = "rgba(148, 163, 184, 0.9)";
+      ctx.textAlign = "left"; ctx.textBaseline = "top";
+      ctx.fillText(sp.title, bx + 9, by + 8);
+
+      const n = sp.vals.length;
+      if (n < 2) return;
+      const lastV = sp.vals[n - 1];
+      ctx.font = "700 11px ui-monospace, Menlo, monospace";
+      ctx.fillStyle = sp.color;
+      ctx.textAlign = "right";
+      ctx.fillText(sp.fmt(lastV), bx + colW - 9, by + 8);
+
+      const gx = bx + 8, gy = by + 28;
+      const gw = colW - 16, gh = boxH - 38;
+
+      let yMin = sp.yMin, yMax = sp.yMax;
+      if (sp.autoScale) {
+        yMin = Infinity; yMax = -Infinity;
+        for (let i = 0; i < n; i++) {
+          if (sp.vals[i] < yMin) yMin = sp.vals[i];
+          if (sp.vals[i] > yMax) yMax = sp.vals[i];
+        }
+        const span = Math.max(1.0, yMax - yMin);
+        yMin -= span * 0.08; yMax += span * 0.08;
+      }
+
+      // Subtle midline grid
+      ctx.strokeStyle = "rgba(30, 41, 59, 0.55)";
+      ctx.beginPath();
+      ctx.moveTo(gx, gy + gh * 0.5); ctx.lineTo(gx + gw, gy + gh * 0.5);
+      ctx.stroke();
+
+      // Optional 80% immune line on Wave panel
+      if (idx === 2) {
+        const y80 = gy + gh * (1 - (80 - yMin) / (yMax - yMin));
+        ctx.save(); ctx.setLineDash([2, 3]);
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+        ctx.beginPath(); ctx.moveTo(gx, y80); ctx.lineTo(gx + gw, y80); ctx.stroke();
+        ctx.restore();
+      }
+
+      const drawSeries = (arr, col, fillCol) => {
+        ctx.beginPath();
+        for (let i = 0; i < arr.length; i++) {
+          const px = gx + (i / Math.max(1, arr.length - 1)) * gw;
+          const norm = Math.max(0, Math.min(1, (arr[i] - yMin) / Math.max(1e-9, yMax - yMin)));
+          const py = gy + gh * (1 - norm);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.9;
+        ctx.stroke();
+        if (fillCol) {
+          ctx.lineTo(gx + gw, gy + gh);
+          ctx.lineTo(gx, gy + gh);
+          ctx.closePath();
+          ctx.fillStyle = fillCol;
+          ctx.fill();
+        }
+      };
+
+      if (sp.vals2) drawSeries(sp.vals2, sp.color2, null);
+      drawSeries(sp.vals, sp.color, sp.fill);
+    });
+  }
+
+  // =========================================================================
+  // WAVE-SIEVE SWEEP (1 -> N SONG)
+  // =========================================================================
+  function startSweep() {
+    if (!state.sim || !state.lastEval) return;
+    // Enable sound automatically if user explicitly asks to Play Wave Sieve Sweep!
+    if (!audio.enabled) {
+      audio.setEnabled(true);
+      dom.btnSound.textContent = "Sound On";
+      dom.btnSound.classList.add("sound-on");
+    }
+    const ev = state.lastEval;
+    // Order beads strictly by the crystal's LIVE recovered ruler coordinate nHat!
+    const order = Array.from({ length: state.sim.W }, (_, i) => i)
+      .sort((a, b) => ev.nHatBySym[a] - ev.nHatBySym[b]);
+    state.sweepActive = true;
+    state.sweepOrder = order;
+    state.sweepIdx = 0;
+    state.sweepNextTime = performance.now();
+    dom.btnSweep.classList.add("sweeping");
+    dom.btnSweep.textContent = "■ Stop Wave Sieve Sweep";
+  }
+
+  function stopSweep() {
+    state.sweepActive = false;
+    state.sweepPosN = -1;
+    dom.btnSweep.classList.remove("sweeping");
+    dom.btnSweep.textContent = "▶ Play Wave Sieve Sweep (1 → N)";
+  }
+
+  function tickSweep(now) {
+    if (!state.sweepActive || !state.lastEval) return;
+    const stepMs = state.presetId === "Z12" ? 390 : 250;
+    if (now >= state.sweepNextTime) {
+      if (state.sweepIdx >= state.sweepOrder.length) {
+        stopSweep();
+        return;
+      }
+      const sym = state.sweepOrder[state.sweepIdx];
+      state.selectedSym = sym;
+      state.hoveredSym = -1;
+      const nHat = state.lastEval.nHatBySym[sym];
+      state.sweepPosN = nHat;
+      state.lastCurve = state.sim.computeWaveSieveCurve(sym, 240);
+      updateHeaderAndKPIs(state.lastEval);
+      audio.pluckWaveSieve(nHat, state.sim.cfg.subharmonics, state.sim.W);
+      state.sweepIdx += 1;
+      state.sweepNextTime = now + stepMs;
+    }
+  }
+
+  // =========================================================================
+  // INTERACTIVE POINTER HIT-TESTING (WATCH, LINE, SIEVE)
+  // =========================================================================
+  function selectAndPluck(symIdx, isHover) {
+    if (symIdx < 0 || !state.sim || !state.lastEval) return;
+    if (isHover) {
+      if (state.hoveredSym === symIdx) return;
+      state.hoveredSym = symIdx;
+    } else {
+      stopSweep();
+      state.selectedSym = symIdx;
+      state.hoveredSym = -1;
+    }
+    state.lastCurve = state.sim.computeWaveSieveCurve(symIdx, 240);
+    updateHeaderAndKPIs(state.lastEval);
+    audio.pluckWaveSieve(state.lastEval.nHatBySym[symIdx], state.sim.cfg.subharmonics, state.sim.W);
+  }
+
+  function hitTestPts(pts, x, y, maxDist) {
+    let best = -1, bestD = maxDist;
+    for (let i = 0; i < pts.length; i++) {
+      const d = Math.hypot(pts[i].x - x, pts[i].y - y);
+      if (d < bestD) { bestD = d; best = pts[i].sym; }
+    }
+    return best;
+  }
+
+  function bindPointCanvas(canvas, getPts) {
+    canvas.addEventListener("mousemove", (e) => {
+      if (state.sweepActive) return;
+      const r = canvas.getBoundingClientRect();
+      const sym = hitTestPts(getPts(), e.clientX - r.left, e.clientY - r.top, 20);
+      if (sym >= 0) selectAndPluck(sym, true);
+      else if (state.hoveredSym >= 0) {
+        state.hoveredSym = -1;
+        state.lastCurve = state.sim.computeWaveSieveCurve(state.selectedSym, 240);
+        updateHeaderAndKPIs(state.lastEval);
+      }
+    });
+    canvas.addEventListener("mouseleave", () => {
+      if (state.hoveredSym >= 0) {
+        state.hoveredSym = -1;
+        state.lastCurve = state.sim.computeWaveSieveCurve(state.selectedSym, 240);
+        updateHeaderAndKPIs(state.lastEval);
+      }
+    });
+    canvas.addEventListener("click", (e) => {
+      const r = canvas.getBoundingClientRect();
+      const sym = hitTestPts(getPts(), e.clientX - r.left, e.clientY - r.top, 26);
+      if (sym >= 0) selectAndPluck(sym, false);
+    });
+  }
+
+  bindPointCanvas(dom.canvasWatch, () => state.watchPts);
+  bindPointCanvas(dom.canvasLine, () => state.linePts);
+
+  function symFromSieveX(clientX) {
+    if (!state.sieveBounds || !state.lastEval) return -1;
+    const r = dom.canvasSieve.getBoundingClientRect();
+    const x = clientX - r.left;
+    const { padL, plotW, nMin, nMax } = state.sieveBounds;
+    if (x < padL || x > padL + plotW) return -1;
+    const nVal = nMin + ((x - padL) / plotW) * (nMax - nMin);
+    let best = -1, bestD = 0.85;
+    for (let i = 0; i < state.sim.W; i++) {
+      const d = Math.abs(state.lastEval.nHatBySym[i] - nVal);
+      if (d < bestD) { bestD = d; best = i; }
+    }
+    return best;
+  }
+
+  dom.canvasSieve.addEventListener("mousemove", (e) => {
+    if (state.sweepActive) return;
+    const sym = symFromSieveX(e.clientX);
+    if (sym >= 0) selectAndPluck(sym, true);
+  });
+  dom.canvasSieve.addEventListener("mouseleave", () => {
+    if (state.hoveredSym >= 0) {
+      state.hoveredSym = -1;
+      state.lastCurve = state.sim.computeWaveSieveCurve(state.selectedSym, 240);
+      updateHeaderAndKPIs(state.lastEval);
+    }
+  });
+  dom.canvasSieve.addEventListener("click", (e) => {
+    const sym = symFromSieveX(e.clientX);
+    if (sym >= 0) selectAndPluck(sym, false);
+  });
+
+  // =========================================================================
+  // UI CONTROL BINDINGS
+  // =========================================================================
+  dom.presetSeg.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-preset]");
+    if (!btn || btn.dataset.preset === state.presetId) return;
+    state.presetId = btn.dataset.preset;
+    Array.from(dom.presetSeg.children).forEach(b => b.classList.toggle("active", b === btn));
+    initSimulation(state.seed);
+  });
+
+  dom.btnPlayPause.addEventListener("click", () => {
+    state.running = !state.running;
+    dom.btnPlayPause.textContent = state.running ? "Pause" : "Play";
+    updateHeaderAndKPIs(state.lastEval);
+  });
+
+  dom.btnScramble.addEventListener("click", () => {
+    const nextSeed = ((state.seed * 1664525 + 1013904223) >>> 0) % 900000 + 100;
+    state.running = true;
+    dom.btnPlayPause.textContent = "Pause";
+    initSimulation(nextSeed);
+  });
+
+  dom.liesSlider.addEventListener("input", () => {
+    dom.liesVal.textContent = `${dom.liesSlider.value}%`;
+  });
+  dom.liesSlider.addEventListener("change", () => {
+    state.fracLie = Number(dom.liesSlider.value) / 100;
+    state.running = true;
+    dom.btnPlayPause.textContent = "Pause";
+    initSimulation(state.seed);
+  });
+
+  dom.springsSeg.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-living]");
+    if (!btn) return;
+    const living = btn.dataset.living === "1";
+    if (living === state.livingK) return;
+    state.livingK = living;
+    Array.from(dom.springsSeg.children).forEach(b => {
+      const isAct = b === btn;
+      b.classList.toggle("active", isAct);
+      b.classList.toggle("coral-act", isAct && !living);
+    });
+    state.sim.setLivingK(living);
+    state.fastUntilT = Math.max(state.fastUntilT, state.sim.t + 26.0);
+    refreshEvaluation(true);
+  });
+
+  dom.waveSeg.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-wave]");
+    if (!btn) return;
+    const mode = btn.dataset.wave;
+    if (mode === state.waveMode) return;
+    state.waveMode = mode;
+    Array.from(dom.waveSeg.children).forEach(b => {
+      const isAct = b === btn;
+      b.classList.toggle("active", isAct);
+      b.classList.toggle("gold-act", isAct && mode === "live");
+      b.classList.toggle("coral-act", isAct && mode === "sham");
+    });
+    audio.armLockChime();
+    state.sim.setWaveMode(mode);
+    state.fastUntilT = Math.max(state.fastUntilT, state.sim.t + 30.0);
+    refreshEvaluation(true);
+  });
+
+  dom.btnReveal.addEventListener("click", () => {
+    state.revealNumbers = !state.revealNumbers;
+    dom.btnReveal.classList.toggle("active-toggle", state.revealNumbers);
+    dom.btnReveal.textContent = state.revealNumbers ? "Hide Numbers (Glyphs)" : "Reveal True Numbers";
+    updateHeaderAndKPIs(state.lastEval);
+  });
+
+  dom.btnSweep.addEventListener("click", () => {
+    if (state.sweepActive) stopSweep();
+    else startSweep();
+  });
+
+  dom.btnSound.addEventListener("click", () => {
+    const next = !audio.enabled;
+    audio.setEnabled(next);
+    dom.btnSound.textContent = next ? "Sound On" : "Sound Off";
+    dom.btnSound.classList.toggle("sound-on", next);
+  });
+
+  dom.volSlider.addEventListener("input", () => {
+    audio.setVolume(Number(dom.volSlider.value) / 100);
+  });
+
+  // =========================================================================
+  // MAIN 60 FPS ANIMATION LOOP
+  // =========================================================================
+  function loop(now) {
+    if (state.running && state.sim) {
+      const settled = state.sim.t > state.fastUntilT;
+      const nSub = settled ? 2 : state.sim.p.stepsPerFrame;
+      state.sim.step(nSub);
+      state.frameCount += 1;
+      // Record telemetry every 3rd frame while settling, every 12th when settled
+      const evalStride = settled ? 6 : 3;
+      if (state.frameCount % evalStride === 0) {
+        refreshEvaluation(state.frameCount % (settled ? 18 : 3) === 0);
+      }
+    }
+    tickSweep(now);
+    renderWatchFace();
+    renderOpenLine();
+    renderWaveSieve();
+    renderTelemetry();
+    requestAnimationFrame(loop);
+  }
+
+  // Boot default Z_12 Living Crystal immediately!
+  initSimulation(101);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
