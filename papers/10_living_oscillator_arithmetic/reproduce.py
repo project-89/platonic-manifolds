@@ -326,10 +326,67 @@ def verify_pinned_receipts_and_headlines() -> Dict[str, Any]:
     _check(abs(s15["gates"]["gate4"]["so48_perf_rep"] - 0.890625) < 1e-6, "R-X15 Gate 4 mismatch")
     _check(abs(s15["gates"]["gate5"]["so48_perf_rep"] - 0.984375) < 1e-6 and abs(s15["gates"]["gate5"]["so14_perf_rep"] - 0.03125) < 1e-6, "R-X15 Gate 5 mismatch")
 
+    # Verify pooled world total (916) and degree-scaled collapse counts (0/312 core, 1/348 all) from archived JSONs
+    m12 = json.loads((PM_ROOT / "results/geometry_of_number/prime_tower_anneal/manifest.json").read_text())
+    m13 = json.loads((PM_ROOT / "results/geometry_of_number/prime_tower_equilibrium/manifest.json").read_text())
+    m14 = json.loads((PM_ROOT / "results/geometry_of_number/prime_ladder_phase/manifest.json").read_text())
+    m15 = json.loads((PM_ROOT / "results/geometry_of_number/prime_cyclotomic_horizon/manifest.json").read_text())
+    raw11 = json.loads((PM_ROOT / "results/geometry_of_number/prime_tower/raw_results.json").read_text())
+    r11_seeds = set()
+    def _walk_seeds(x: Any) -> None:
+        if isinstance(x, dict):
+            if "seed" in x and isinstance(x["seed"], int):
+                r11_seeds.add(x["seed"])
+            for v in x.values():
+                _walk_seeds(v)
+        elif isinstance(x, list):
+            for it in x:
+                _walk_seeds(it)
+    _walk_seeds(raw11)
+    n9 = sum(sum(v.values()) for k, v in r9["splits"].items() if k != "dev")
+    n10 = sum(sum(v.values()) for k, v in r10["splits"].items() if k != "dev")
+    world_total = n9 + n10 + len(r11_seeds) + m12["production_seed_count"] + m13["production_seed_count"] + m14["production_seed_count"] + m15["production_seed_count"]
+    _check(world_total == 916, f"Confirmatory/production world total mismatch: {world_total} != 916")
+
+    raw13 = json.loads((PM_ROOT / "results/geometry_of_number/prime_tower_equilibrium/raw_results.json").read_text())
+    raw14 = json.loads((PM_ROOT / "results/geometry_of_number/prime_ladder_phase/raw_results.json").read_text())
+    raw15 = json.loads((PM_ROOT / "results/geometry_of_number/prime_cyclotomic_horizon/raw_results.json").read_text())
+    core_cohorts = [
+        (raw13["gate3_highdeg_z30"], "live_eq_max_cos"),
+        (raw13["gate3_highdeg_z42"], "live_eq_max_cos"),
+        (raw13["gate6_adelic"], "live_max_cos"),
+        (raw14["gate2_z30_tail"], "live_eq_max_cos"),
+        (raw14["gate3_ladder_z30"], "live_eq_max_cos"),
+        (raw14["gate3_ladder_z42"], "live_eq_max_cos"),
+        (raw14["gate3_ladder_z66"], "live_eq_max_cos"),
+        (raw14["gate3_ladder_z70"], "live_eq_max_cos"),
+        (raw14["gate4_phase_z42"], "a025_max_cos"),
+        (raw14["gate4_phase_z70"], "a025_max_cos"),
+        (raw14["gate5_adelic_tail"], "live_max_cos"),
+        (raw15["gate2"], "so32_mcos"),
+        (raw15["gate3"], "spawn_reaw_mcos"),
+        (raw15["gate4"], "so48_mcos"),
+        (raw15["gate5"], "so48_mcos"),
+    ]
+    g2_13_cohorts = [
+        (raw13["gate2_clean"], "live_eq_max_cos"),
+        (raw13["gate2_corrupt"], "live_eq_max_cos"),
+    ]
+    n_core = sum(len(rows) for rows, _ in core_cohorts)
+    n_all = n_core + sum(len(rows) for rows, _ in g2_13_cohorts)
+    c_core = sum(1 for rows, k in core_cohorts for r in rows if r[k] >= 0.95)
+    c_g2_13 = sum(1 for rows, k in g2_13_cohorts for r in rows if r[k] >= 0.95)
+    _check(n_core == 312 and n_all == 348, f"Cohort denominator mismatch: {n_core}/{n_all}")
+    _check(c_core == 0, f"Core collapse count mismatch: {c_core} != 0")
+    _check(c_core + c_g2_13 == 1, f"All-cohort collapse count mismatch: {c_core + c_g2_13} != 1")
+
     return {
         "verified_receipts_count": len(PINNED_RECEIPTS_SHA256),
         "local_lean_declarations": local_decls,
         "total_lean_declarations_with_foundation": local_decls + 8,
+        "verified_world_total": world_total,
+        "verified_core_collapses_of_312": c_core,
+        "verified_all_collapses_of_348": c_core + c_g2_13,
     }
 
 
@@ -358,9 +415,10 @@ def verify_paper_artifacts_and_hygiene() -> Dict[str, Any]:
     m_abs = re.search(r"## Abstract\n\n(.*?)\n\n---", ms_txt, re.S)
     _check(m_abs is not None and len(m_abs.group(1).strip()) <= 1920, "MANUSCRIPT.md abstract missing or > 1920 chars")
 
-    # Check figures (4 PNG + 4 SVG)
+    # Check figures (5 PNG + 5 SVG)
     stems = [
         "fig1_living_lattice_mechanism",
+        "fig1b_settled_lattice_before_after",
         "fig2_collapse_and_adelic_healing",
         "fig3_ramanujan_horizon_and_fork",
         "fig4_program_scoreboard_and_boundaries",

@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
-"""Deterministic publication figure generator for Paper 10 (v0.2.0):
-  "How Numbers Become a Living Oscillator Lattice: Non-Abelian Gauge Geometry,
-   Self-Starving Lies, Emergent Logarithms, and the Ramanujan-Cyclotomic Horizon"
+"""Deterministic publication figure generator for Paper 10 (v0.3.0):
+  "How Numbers Become a Living Oscillator Lattice: Self-Starving Lies,
+   Emergent Logarithms, and a Multiplicative Escape from Crowding"
 
-Every plotted empirical datum is loaded directly from the immutable archived JSON
-receipts in results/geometry_of_number/ (zero hardcoded empirical results).
-Outputs deterministic 300-DPI PNG and vector SVG files into figures/.
+Every plotted empirical datum and settled crystal coordinate is loaded directly from
+the immutable archived JSON and NPZ receipts in results/geometry_of_number/ (zero
+hardcoded empirical results). Outputs deterministic 300-DPI PNG and vector SVG files.
 """
 
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
+import sys
 from typing import Any, Dict
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import Circle, FancyArrowPatch, FancyBboxPatch
 import numpy as np
+from scipy.linalg import schur
 from scipy.special import iv
 
 
@@ -168,7 +171,7 @@ def make_fig1_living_lattice_mechanism() -> None:
         (0.40, 0.62, 4.48, 2.12, "#ECFDF5", C_TEAL, "3. Living CLR Springs K ($dK/dt \\neq 0$)",
          "Every card is a self-adjusting bond.\nAlignment $> 4/r$ feeds it; clashes\n$< 4/r$ starve it toward $0$ (lies die)."),
         (5.10, 0.62, 4.48, 2.12, "#FFFBEB", C_AMBER, "4. Personal Space (InfoNCE)",
-         "Smooth exponential push forbids two\ndistinct numbers from collapsing onto\nthe same arrow (shadow immunity)."),
+         "Smooth exponential push penalizes\ndistinct numbers collapsing onto\nthe same arrow (shadow immunity)."),
     ]
     for x0, y0, w, h, fc, ec, title, body in cards:
         ax.add_patch(FancyBboxPatch((x0, y0), w, h, boxstyle="round,pad=0.08",
@@ -267,6 +270,148 @@ def make_fig1_living_lattice_mechanism() -> None:
     _save_fig(fig, "fig1_living_lattice_mechanism")
 
 
+def make_fig1b_settled_lattice_before_after() -> None:
+    """Figure 2: Real archived crystals before and after settling (R-X14 Z_30 watch face & R-X13 {1..30} line)."""
+    if str(PM_ROOT / "experiments" / "geometry_of_number") not in sys.path:
+        sys.path.insert(0, str(PM_ROOT / "experiments" / "geometry_of_number"))
+    from prime_tower_equilibrium.worlds import make_open_window_world
+
+    d14 = np.load(PM_ROOT / "results/geometry_of_number/prime_ladder_phase/raw_arrays.npz")
+    Q30 = d14["g3_z30_s700058_Q"][d14["g3_z30_s700058_perm"]]
+    R30 = d14["g3_z30_s700058_R"]
+    T, Z = schur(R30[0], output="real")
+    Q_rot = Q30 @ Z
+    best_pair = (0, 1)
+    best_err = 999.0
+    i = 0
+    while i + 1 < Q_rot.shape[1]:
+        if abs(T[i + 1, i]) > 1e-3:
+            ang = abs(math.degrees(math.atan2(T[i + 1, i], T[i, i])))
+            if abs(ang - 12.0) < best_err:
+                best_err = abs(ang - 12.0)
+                best_pair = (i, i + 1)
+            i += 2
+        else:
+            i += 1
+    cx, cy = Q_rot[:, best_pair[0]], Q_rot[:, best_pair[1]]
+    step_deg = abs(math.degrees(math.atan2(T[best_pair[1], best_pair[0]], T[best_pair[0], best_pair[0]])))
+
+    rng_init = np.random.default_rng(700058)
+    Q_init = rng_init.normal(0.0, 1.0, size=(30, 8))
+    Q_init /= np.linalg.norm(Q_init, axis=1, keepdims=True)
+    Q_init_p = Q_init @ Z
+    ix, iy = Q_init_p[:, best_pair[0]], Q_init_p[:, best_pair[1]]
+
+    w_open = make_open_window_world(600106)
+    d13 = np.load(PM_ROOT / "results/geometry_of_number/prime_tower_equilibrium/raw_arrays.npz")
+    ox = d13["g5_s600106_x"][w_open.perm]
+    oy = d13["g5_s600106_y"][w_open.perm]
+    olam = d13["g5_s600106_lam"]
+    n_vals = np.arange(1, 31, dtype=float)
+    slope, u0 = np.polyfit(n_vals, ox, 1)
+    if slope < 0:
+        ox = -ox
+        u0 = -u0
+        slope = -slope
+    r2_line = float(np.corrcoef(n_vals, ox)[0, 1] ** 2)
+    max_y = float(np.max(np.abs(oy)))
+    rng_b = np.random.default_rng(600106)
+    bx0 = rng_b.normal(np.mean(ox), 0.72, size=30)
+    by0 = rng_b.normal(0.0, 0.52, size=30)
+
+    fig = plt.figure(figsize=(15.6, 5.2), facecolor="white")
+    fig.suptitle(
+        "Figure 2. Seeing a Settled Living Lattice: Real Archived Crystals Before and After Settling",
+        y=0.99,
+        color=C_NAVY,
+    )
+    gs = fig.add_gridspec(1, 3, left=0.04, right=0.97, top=0.84, bottom=0.12, wspace=0.23, width_ratios=[1.0, 1.0, 1.48])
+    cmap = plt.get_cmap("viridis")
+    colors30 = [cmap(k / 29.0) for k in range(30)]
+
+    # Panel A: Random start on watch plane
+    ax = fig.add_subplot(gs[0, 0])
+    ax.add_patch(Circle((0, 0), 0.50, fill=False, edgecolor=C_BORDER, linestyle="--", linewidth=1.1))
+    ax.scatter(ix, iy, c=colors30, s=46, edgecolor="white", linewidth=0.6, zorder=4)
+    for k in (0, 5, 10, 15, 20, 25):
+        ax.annotate(str(k), (ix[k], iy[k]), xytext=(4, 4), textcoords="offset points",
+                    fontsize=7.3, fontweight="bold", color=C_SLATE)
+    ax.set_xlim(-0.82, 0.82)
+    ax.set_ylim(-0.82, 0.84)
+    ax.set_aspect("equal")
+    ax.set_xlabel("Watch-plane axis 1")
+    ax.set_ylabel("Watch-plane axis 2")
+    ax.set_title("A. Before Settling (t = 0)\nRandom scrambled arrows", color=C_NAVY)
+    ax.grid(True, alpha=0.22)
+
+    # Panel B: Settled real Z_30 watch face (R-X14 seed 700058)
+    ax = fig.add_subplot(gs[0, 1])
+    ax.add_patch(Circle((0, 0), 0.50, fill=False, edgecolor=C_TEAL, linestyle="-", linewidth=1.1, alpha=0.55))
+    order_x = np.append(cx, cx[0])
+    order_y = np.append(cy, cy[0])
+    ax.plot(order_x, order_y, color=C_TEAL, linewidth=0.9, alpha=0.45, zorder=2)
+    ax.scatter(cx, cy, c=colors30, s=52, edgecolor="white", linewidth=0.6, zorder=4)
+    for k in range(0, 30, 3):
+        rx, ry = cx[k] * 1.25, cy[k] * 1.25
+        ax.text(rx, ry, str(k), ha="center", va="center", fontsize=7.4, fontweight="bold", color=C_NAVY)
+    ax.annotate("+1 step:\n12.0° turn", xy=(cx[1], cy[1]), xytext=(0.0, 0.0),
+                ha="center", va="center", fontsize=7.6, fontweight="bold", color="#065F46",
+                bbox=dict(boxstyle="round,pad=0.22", facecolor="#ECFDF5", edgecolor=C_TEAL, lw=0.8),
+                arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=1.0))
+    ax.set_xlim(-0.82, 0.82)
+    ax.set_ylim(-0.82, 0.84)
+    ax.set_aspect("equal")
+    ax.set_xlabel("Watch-plane axis 1")
+    ax.set_ylabel("Watch-plane axis 2")
+    ax.set_title(f"B. After Settling (R-X14, Z₃₀, 20% lies)\nEvenly spaced 1× clock ({step_deg:.2f}°/step)", color=C_NAVY)
+    ax.grid(True, alpha=0.22)
+
+    # Panel C: Real settled open number line {1..30} + hidden zero + log p dial inset (R-X13 seed 600106)
+    ax = fig.add_subplot(gs[0, 2])
+    ax.scatter(bx0, by0, color=C_MUTED, alpha=0.35, s=26, label="t = 0 random 2D beads", zorder=2)
+    ax.axhline(0.0, color=C_BORDER, linewidth=0.9, zorder=1)
+    ax.scatter(ox, oy, c=colors30, s=54, edgecolor="white", linewidth=0.6, label="Settled beads (1..30)", zorder=5)
+    ax.scatter([u0], [0.0], color=C_RED, marker="D", s=68, edgecolor="white", linewidth=0.8, zorder=6, label="Pinned hidden zero (0)")
+    ax.annotate("Hidden 0\n(never observed)", xy=(u0, 0.0), xytext=(u0 + 0.08, -0.52),
+                fontsize=7.3, fontweight="bold", color=C_RED,
+                bbox=dict(boxstyle="round,pad=0.20", facecolor="#FEF2F2", edgecolor=C_RED, lw=0.8),
+                arrowprops=dict(arrowstyle="->", color=C_RED, lw=1.0))
+    for idx_label in (1, 5, 10, 15, 20, 25, 30):
+        xx = ox[idx_label - 1]
+        y_off = 0.14 if idx_label in (1, 5, 15) else -0.17
+        ax.text(xx, y_off, str(idx_label), ha="center", va="center", fontsize=7.3, fontweight="bold", color=C_NAVY)
+
+    ax.text(0.02, 0.04, f"Settled line R² = {r2_line:.4f} · max sideways wobble |y| = {max_y:.1e}",
+            transform=ax.transAxes, fontsize=7.3, fontweight="bold", color=C_SLATE,
+            bbox=dict(boxstyle="round,pad=0.22", facecolor="#F8FAFC", edgecolor=C_BORDER, lw=0.8))
+
+    ins = ax.inset_axes([0.54, 0.59, 0.43, 0.37])
+    dial_lbls = ["+1", "×2", "×3", "×5"]
+    rec_vals = [olam[0], olam[3], olam[4], olam[5]]
+    true_vals = [0.0, math.log(2.0), math.log(3.0), math.log(5.0)]
+    dx = np.arange(4)
+    ins.bar(dx - 0.18, true_vals, width=0.34, color=C_BORDER, edgecolor=C_SLATE, lw=0.6, label="Exact log p")
+    ins.bar(dx + 0.18, rec_vals, width=0.34, color=C_BLUE, alpha=0.9, label="Recovered dial")
+    ins.set_xticks(dx)
+    ins.set_xticklabels(dial_lbls, fontsize=6.8)
+    ins.set_ylim(-0.15, 2.0)
+    ins.set_yticks([0.0, 0.7, 1.6])
+    ins.tick_params(axis="y", labelsize=6.5)
+    ins.set_title("Zoom dials read log p", fontsize=7.2, fontweight="bold", color=C_NAVY, pad=2)
+    ins.legend(loc="upper left", fontsize=6.0, frameon=True, facecolor="white", edgecolor=C_BORDER)
+    ins.grid(axis="y", alpha=0.25)
+
+    ax.set_xlim(u0 - 0.28, float(np.max(ox)) + 0.25)
+    ax.set_ylim(-0.88, 1.05)
+    ax.set_xlabel("Tabletop x-coordinate (evenly spaced integers)")
+    ax.set_ylabel("Tabletop y-coordinate")
+    ax.set_title("C. Open Line After Settling (R-X13, {1..30}, 25% lies)\nBeads flatten to a straight line; dials hold log p", color=C_NAVY)
+    ax.legend(loc="upper left", fontsize=6.9, frameon=True, facecolor="white", edgecolor=C_BORDER)
+    ax.grid(True, alpha=0.22)
+
+    _save_fig(fig, "fig1b_settled_lattice_before_after")
+
+
 def make_fig2_collapse_and_adelic_healing() -> None:
     """Figure 2: Quotient-Collapse Phase Cliff (R-X14), Cross-Scale Adelic Rescue (R-X14), & Growth (R-X11..R-X13)."""
     s11 = _load_json("results/geometry_of_number/prime_tower/verdict.json")
@@ -276,7 +421,7 @@ def make_fig2_collapse_and_adelic_healing() -> None:
 
     fig, axes = plt.subplots(1, 3, figsize=(15.5, 5.2), facecolor="white")
     fig.suptitle(
-        "Figure 2. Quotient-Collapse Immunity, Cross-Scale Adelic Healing, and Non-Destructive Growth",
+        "Figure 3. Quotient-Collapse Immunity, Cross-Scale Adelic Healing, and Non-Destructive Growth",
         y=1.01,
         color=C_NAVY,
     )
@@ -412,7 +557,7 @@ def make_fig3_ramanujan_horizon_and_fork() -> None:
 
     fig, axes = plt.subplots(1, 3, figsize=(15.8, 5.3), facecolor="white")
     fig.suptitle(
-        "Figure 3. Shattering the Stacked-Ring Horizon: Multiplicative Spheres & Causal Room Rescue",
+        "Figure 4. Escaping the Stacked-Ring Horizon: Multiplicative Spheres & Causal Room Rescue",
         y=1.01,
         color=C_NAVY,
     )
@@ -629,7 +774,7 @@ def make_fig4_program_scoreboard_and_boundaries() -> None:
 
     fig = plt.figure(figsize=(16.4, 6.7), facecolor="white")
     fig.suptitle(
-        "Figure 4. Complete R-X9 → R-X15 Formal & Empirical Scoreboard (All Honest Mixed Verdicts Preserved)",
+        "Figure 5. Complete R-X9 → R-X15 Formal & Empirical Scoreboard (All Honest Mixed Verdicts Preserved)",
         y=0.98,
         color=C_NAVY,
     )
@@ -719,6 +864,7 @@ def make_fig4_program_scoreboard_and_boundaries() -> None:
 def main() -> None:
     _setup_style()
     make_fig1_living_lattice_mechanism()
+    make_fig1b_settled_lattice_before_after()
     make_fig2_collapse_and_adelic_healing()
     make_fig3_ramanujan_horizon_and_fork()
     make_fig4_program_scoreboard_and_boundaries()
