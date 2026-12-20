@@ -1,12 +1,81 @@
-# Experiment R-X16 — The One-Wave Bridge (Intrinsic Gauge-Wave Adelic Coupling, Closing Gap 4 / `R-G6`)
+# Experiment R-X16 — The One-Wave Bridge (Intrinsic Gauge-Wave Adelic Coupling)
 
-**Status:** Pre-run specification & formal Lean 4 proof packet ready (pending bounded pre-run audit, clean Git `PIN` lock, confirmatory production execution, full `-B -O` bit-exact replay, and cold post-run independent audit).
+## Story Emerging from the Data
 
-## Documents
-- **Pre-Registered Protocol:** [PROTOCOL.md](PROTOCOL.md)
-- **Bit-Exact Replay Guide:** [REPLAY.md](REPLAY.md)
-- **Lean 4 Formal Proof Packet (`PROVEN (Lean 4)`, `13` declarations, `0 sorry`):** [OneWaveBridge.lean](../one_wave_bridge_proof/OneWaveBridge.lean) · [Proof README](../one_wave_bridge_proof/README.md) · [Proof Receipt](../one_wave_bridge_proof/receipt.json)
+### 1. What hypothesis were we testing?
+In our earlier multi-place experiments, we could only connect a continuous number line to a finite modular clock by hand-wiring shared connections between the two worlds from the start. That left our deepest open gap untouched: could a living coupled-oscillator lattice *discover* the bridge between a straight number line and a wrapping modular clock completely on its own — with zero shared arithmetic clues, zero hand-wired ties, zero labels, and zero neural networks?
 
-## Explicit Scope & Non-Claims
-- Closes **Gap 4 / `R-G6`** by replacing `R-X14`'s hand-wired shared-bond tie (`K_sh`) with a single intrinsic continuous skew-symmetric gauge-wave connection $\Omega \in \mathfrak{so}(D)$ governed by the living-lattice Mother Primitive + Foundation CLR ($dK/dt \neq 0$, zero neural networks, zero clamps, zero operator or symbol labels).
-- Makes **zero claim** toward the Prime Number Theorem, the Riemann Hypothesis, nontrivial zeros of $\zeta(s)$, or a global adelic product formula across all places.
+Inspired by the optical and musical idea of a single carrier wave that harmonizes across all integers at once, we replaced the hand-wired bridge with one smooth, continuous, self-tuning wave connection governed purely by the living lattice's own forces and adaptive springs. The open number line received only ordinary small steps and prime scalings; the wrapping clock received only completely separate, non-overlapping long leaps — not a single pair of numbers appeared in both clue sets, even after false clues were planted. On top of that, we hid a dedicated group of numbers from the wave throughout its entire lifetime so we could test whether the wave could translate brand-new numbers from line to clock and clock to line that it had never coupled before. We tested this mechanism across five strict hurdles: basic conservation and numerical stability, clean and heavily corrupted thirty-site clocks, a much harder forty-two-site clock in twelve dimensions, and a direct head-to-head against our previous hand-wired experiment.
+
+### 2. Did it pass, fail, or come back mixed?
+Under our strict pre-registered rules, **the experiment failed** — none of the five strict gates cleared every one of its required checks, so **Gap 4 remains open** and we do not claim to have closed it.
+
+At the same time, the archived record is clean, bit-exact, independently verified, and splits sharply between a genuine discovery on the thirty-site clock and clear physical limits under heavier corruption and higher modulus:
+- **Where the wave genuinely worked:** On both the zero-shared-clues thirty-site clock and the head-to-head legacy benchmark, the living wave decisively beat every scrambled-pairing control in world after world. Its living springs amplified the real carrier wave while starving the scrambled decoy wave nearly to zero, and the wave translated completely unseen held-out numbers back and forth between the straight line and the wrapping clock with high accuracy while scrambled controls sat near zero. On the clean zero-shared-clues clock, the wave also sharply improved how accurately the open line recovered its hidden prime scales compared to keeping the two worlds separate.
+- **Where it fell short:** Three strict checks narrowly missed on the thirty-site zero-shared-clues test (one outlier clock world dragged the clock average just below its target, while two comparisons won on most worlds yet fell shy of the strict sign-test cutoffs). On the legacy head-to-head benchmark, two of twelve worlds locked only partway, pulling unseen line-to-clock translation just below its target and widening the uncertainty on scale sharpening across zero. Under heavy false-clue corruption, nearly half the worlds failed to lock, and reviving depleted springs barely moved the needle. Most importantly, on the harder forty-two-site twelve-dimensional clock, only a quarter of the worlds locked cleanly, the remaining worlds stalled partway or failed to lock, and **the partially locked wave actually made the open line's prime-scale accuracy worse than having no wave at all**. Even basic numerical energy conservation broke down late in the autonomous settling window on two of the three forty-two-site physics-check worlds.
+
+### 3. Mechanically, why did the system behave that way?
+Four clear physical lessons stand out from the trajectories:
+- **A single smooth wave really can discover an unseen arithmetic bridge — when both sides are clean enough to lock:** On the thirty-site clock with moderate noise, both worlds settle into clean individual rhythms first, and as the wave's reach gently widens across the number line, the single continuous wave locks onto the exact rotational frequencies matching the clock without ever seeing shared arithmetic facts or the held-out sites. When the pairing is scrambled, no smooth wave can reconcile the mismatch, so the living spring rule naturally starves the false bridge down toward zero.
+- **Half-locked waves hurt instead of helping:** On the harder forty-two-site twelve-dimensional system (and under heavy corruption), the wave has to lock many independent rotation planes at once. When only some planes align before the wave's reach finishes widening, the bridge stalls in a partly locked state — and instead of sharpening the open number line, that miscalibrated pull drags the open line's scale off target. Crossing the half-turn aliasing boundary showed up on two of the nine failed forty-two-site worlds, but the other seven stalled well below that boundary, pointing to genuine multi-plane basin trapping rather than aliasing alone.
+- **Bigger multipliers create stiffer late-time dynamics:** On the forty-two-site basic-physics checks, two worlds that included the larger seven-fold multiplier drifted off exact energy balance late in the autonomous settling period while keeping clean second-order step convergence early on, whereas a third world with gentler alignment kept exact energy balance yet flipped several discrete answers when the step size was halved. That suggests — as an exploratory hypothesis to test directly — that the current explicit time step is too coarse for the steeper forces created by larger prime scales and wider spans.
+- **Coarse held-out resolution magnifies single stuck worlds:** Holding out only a handful of sites per world means each missed site drops a world's score by a full quarter, letting just two partly locked worlds pull an entire batch below its cutoff.
+
+### 4. What does this tell us to try next?
+Because the core wave bridge clearly works on the thirty-site clock while exposing clean, localized failure modes at higher noise and higher modulus, four targeted exploratory follow-ups on fresh seeds are immediately actionable before designing a successor study:
+1. **Test the stiffness hypothesis directly:** Rerun the forty-two-site energy-balance worlds at smaller time steps (or with an integrator built for stiff dynamics) and extend the step-halving check across the entire autonomous settling window rather than just its opening slice.
+2. **Untangle basin trapping from aliasing on the forty-two-site clock:** Test gentler multi-stage wave annealing or multi-start wave initialization to see whether the seven sub-aliasing stalled worlds can reliably reach the clean locked state that three worlds already achieved.
+3. **Protect the open line from half-locked waves:** Test whether gating or scaling the wave's back-action on the open line by its own coherence keeps partly locked waves from corrupting open-line prime scales while preserving full sharpening once locked.
+4. **Sharpen evaluation resolution:** Reserve more held-out correspondence sites per world so unseen translation accuracy is measured smoothly rather than in coarse quarter-point jumps.
+
+---
+
+## Technical Details & Receipts
+
+- **Pre-Registered Protocol & Replay Guide:** [PROTOCOL.md](PROTOCOL.md) · [REPLAY.md](REPLAY.md)
+- **Independent Reviews:** [Pre-Run Audit (Codex R1–R3, `APPROVED FOR PIN`)](REVIEW.md) · [Cold Post-Run Audit (Claude Opus 5.5, `POST-RUN SIGN-OFF`, `0 P0 / 0 P1 / 4 P2`)](POST_RUN_REVIEW.md)
+- **Lean 4 Proof Packet (`PROVEN (Lean 4)`, `13` declarations, `0 sorry`):** [OneWaveBridge.lean](../one_wave_bridge_proof/OneWaveBridge.lean) · [Proof README](../one_wave_bridge_proof/README.md) · [Proof Receipt](../one_wave_bridge_proof/receipt.json)
+
+### 1. Provenance & Custody
+
+| Field | Verified Value |
+|---|---|
+| Evidence Tiers | `PROVEN (Lean 4)` (`13` declarations, continuous-time & conditional) + `MEASURED (Audited)` (honest pre-registered **FAILURE**: `overall_pass = False`, `0/5` gates, `63/96` checks) |
+| Locked Pre-Run `PIN` | `8a082485a9bd98125331c6a954d966df9d03c7d5` |
+| Immutable Raw `ARCHIVE` | `94c56a1cae65fb482b288cef54b07232240d31d3` (`ARCHIVE^ == PIN`, exact `7` added result files, `0` code edits) |
+| Pinned Foundation Commit | `18f6765b378fb3f6eda61cf53f9e10a4984bac7b` (`Lean v4.31.0-rc1`, `0 sorry`, axioms $\subseteq$ `[propext, Classical.choice, Quot.sound]`) |
+| `pre_run_bundle_sha256` (`14` files) | `cbd637815fb9722a31ef4aeab0788625673ca425ed717f5764578dea79d8696d` |
+| Production Suite | `58` strictly disjoint worlds (`900001..900058`; disjoint from R-X11–R-X15 and pilots), `3608.7s` |
+| Full `-B -O` Replay (author) | `REPLAY PASS (100% BIT-EXACT across all artifacts)` in `4961.6s` |
+| Cold Audit Spot-Check Replay (`-B -O`) | `8` worlds across all `5` gates (`900001, 900005, 900007, 900023, 900024, 900035, 900039, 900047`): `100%` field-for-field & `55/55` `.npy` arrays byte-exact |
+| `raw_results.json` SHA-256 | `f750526cc2b33afe6162af73468c276736cc8df380fb9f7ca1c83cb086f971fe` |
+| `verdict.json` SHA-256 | `3002cd2b5b040e701ab0574c6a07923b55b779c98e2bc7666262914de164b2e1` |
+| `summary.json` SHA-256 | `56f45ca934e7f220796f98c7a2f84f59f9c937e8c58c8e88ecb4921724fbd7d4` |
+| `raw_arrays.npz` SHA-256 | `6a6bb442d0bcbaa99f8ee6dafc4851f8353bc5b71a6012e17865b2427b6146f6` |
+| `manifest.json` SHA-256 | `d6aafccb567c762ffdb0896457293f01638ccea41813fce9c0650882739dd979` |
+| `receipts.sha256` SHA-256 | `f06bd995f0537008bd953dc2092b7ca31dfcbf5cc7e22b897c29a6c6b1443241` |
+
+### 2. Formal Lean 4 Summary (`PROVEN (Lean 4)`)
+
+`OneWaveBridge.lean` (`13` declarations, `0 sorry`, standard axioms only, verified under both `-B` and `-B -O` against Foundation `18f6765b378fb3f6eda61cf53f9e10a4984bac7b`) proves:
+- **Exact Crystal Lock & Global Capital Upper Bound:** For any faithful `SO(D)` clock crystal $Q_n = \exp(n\Omega) Q_0$ with skew-symmetric $\Omega \in \mathfrak{so}(D)$, the pairwise wave coherence hits $c_{ij} = +1$ identically (`exact_crystal_lock`), saturating the exact global free-capital ceiling (`capital_global_upper_bound`) and producing strict interference peaks on true integer matches (`sieve_strict_peak`).
+- **Four-Symmetry Gauge Invariance & Non-Aliasing Principal Ball:** Wave coherence is invariant under global $O(D)$ rotation, line shift, simultaneous `(x, Ω)` dilation, and global sign flip, with injective principal-ball recovery below the $\pi$ Nyquist boundary (`principal_ball_no_aliasing`).
+- **Trivial-Wave CLR Starvation & Conditional Continuous-Time Autonomous Ascent:** Under zero/uncorrelated wave alignment, Foundation CLR drives $K_{\mathrm{wave}}$ downward toward starvation (`trivial_wave_clr_starvation`); under the stated continuous-time derivative decomposition and zero external work, joint free capital ascends monotonically (`autonomous_joint_ascent`). The discrete RK2 failures observed in Gate 1 `Z_42` do not contradict this continuous-time conditional theorem.
+
+### 3. Five-Gate Audited Empirical Scoreboard (`MEASURED (Audited)`)
+
+**Pre-registered overall conjunction:** `overall_pass = False` (`0/5` strict gates `PASS`, `63/96` literal checks `PASS`).
+
+| Gate | Worlds | Checks | Status | Audited Highlights & Exact Misses |
+|---|---:|---:|---|---|
+| **Gate 1 — First Laws & Invariance** | `6` (`3 Z_30 + 3 Z_42`) | `21/24` | **FAIL (3)** | Fréchet max err `9.11e-10`, 4-symmetry max err `5.38e-15`. All `13/13` `Z_30` checks **PASS** (`bal <= 6.69e-8`, `min_dF_post >= +4.36e-5`, `refine_ratio <= 0.2495`, `pred_agree >= 0.9756`, `work_auto = 0.0`). **Exact `Z_42` misses (`3`):** (1) `z42_rk2_refine` failed on `s=900004` (`|λ| = 1.791`, `bal = 6.8e-8`, `refine_ratio = 0.2496`) because `pred_agree = 0.8704 < 0.95` (`7/54` predictions changed on half-step rerun); (2–3) `z42_work_balance` (`2.227, 0.266`) and `z42_monotone_auto` (`min_dF_post = -0.0295, -0.0059`) failed deterministically on `s=900005` & `s=900006` (`|λ| ≈ 1.93 ≈ ln 7`; `refine_ratio = 0.2498–0.2499`). |
+| **Gate 2 — `Z_30` Zero-Shared-Clues Bridge (`15%` lies)** | `16` | `18/21` | **FAIL (3)** | `one_wave`: `c_wave = 0.9734`, `K_wave = 1.3002` vs `shuffled` `0.0810 / 0.0177` (`16/0`, `p_holm = 1.22e-4`), out-of-sample held-site translation `x2q_held = 89.1%`, `q2x_held = 95.3%` vs `0.0% / 0.0%` shuffled (`16/0`, `p_holm = 1.22e-4`; LOO `96.9% / 98.6%`), `arch_held = 95.6%`, `ord = 98.8%`, `lam_err = 0.0092` vs `decoupled` `0.0391` (`15/1`, `p_holm = 7.78e-4`) and `shuffled` `0.0466` (`16/0`, `p_holm = 1.22e-4`). **Exact misses (`3`):** (1) `z30_one_wave_fin_ge_0.95` = `0.9406` (identical across `decoupled` & `shuffled`, driven by outlier `0.45` on `s=900009`, `15/16 >= 0.80`); (2) `one_wave_med_ae_vs_decoupled` (`0.0718 vs 0.2282`, `11/5`, `CI [+0.066, +0.250]`, `p_holm = 0.105 >= 0.05`); (3) `shuffled_lam_err_vs_frozen_sham` (`0.0466 vs 0.0845`, `13/3`, `CI [+0.018, +0.059]`, `p_holm = 0.0213 >= 0.01`). |
+| **Gate 3 — `Z_30` Heavy Lies (`35%` lies)** | `12` | `4/16` | **FAIL (12)** | Passed `arch >= 0.85` (`89.2%`), `ord >= 0.96` (`97.1%`), `shuffled K_wave <= 0.10` (`0.0166`), and `q2x_held vs shuffled` (`79.2% vs 0.0%`, `10/0/2`, `p_holm = 0.00586`). Heavy noise prevented wave locking in ~`5/12` worlds (`4/12` hit `c_wave >= 0.99`, `100%` held translation; overall `c_wave = 0.726`, `K_wave = 0.820`, `x2q_held = 66.7%`, `fin_held = 88.3%`); `c_wave vs shuffled` (`11/1`, `p_holm = 0.0127 >= 0.01`), `x2q_held vs shuffled` (`+0.667 < 0.70`), `lam_err` vs `decoupled`/`shuffled` (`8/4`, `9/3`), and `arch vs no_reaw` (`89.2% vs 82.4%`, `4/3/5`, `p_holm = 0.50`) all failed. |
+| **Gate 4 — `Z_42` in `SO(12)` (`15%` lies)** | `12` | `4/17` | **FAIL (13)** | Passed `arch >= 0.75` (`90.3%`), `fin >= 0.90` (`93.3%`), `ord >= 0.93` (`99.1%`), and `shuffled K_wave <= 0.10` (`0.0028`). Only `3/12` worlds (`900039, 900042, 900044`) locked (`c_wave >= 0.99`, `100%` held translation, `lam_err <= 0.026`); `7/12` stalled at `c_wave = 0.43–0.79` (`max_angle = 126°–161°` except `900041` at `183.1°`) and `2/12` collapsed (`0.021` at `197.0°`, `0.229` at `153.7°`). Overall `c_wave = 0.601`, `K_wave = 0.643`, `x2q_held = 62.5%`, `q2x_held = 60.4%` (all beat shuffled `12/0` or `9/0/3` but missed effect-size/absolute floors). Crucially, **`one_wave` degraded open-line `lam_err` relative to `decoupled` (`0.202 vs 0.111`, `5` wins / `7` losses, `p_holm = 0.806`)**. |
+| **Gate 5 — `R-X14` Legacy Benchmark (`W = 30`)** | `12` | `16/18` | **FAIL (2)** | `one_wave`: `c_wave = 0.912`, `K_wave = 1.144`, `arch = 96.1%`, `fin = 94.6%`, `ord = 99.4%`, `q2x_held = 89.6%` (`12/0` vs shuffled `0.0%`), `x2q_held vs shuffled` (`83.3% vs 8.3%`, `11/0/1`, `p_holm = 0.00146`), LOO `93.3% / 92.6%`; beat `decoupled_rx14` on `lam_err` (`0.0276 vs 0.2114`, `12/0`, `p_holm = 0.00146`) and `mae` (`0.337 vs 1.883`, `11/1`, `p_holm = 0.00635`); matched `hand_wired` (`g5_desc_noninferior_hand_wired = True`; exploratory `lam_err` `0.0276 vs 0.0864`, `11/1`, `p = 0.0032`). **Exact misses (`2`):** (1) `g5_one_wave_x2q_held_ge_0.85` = `0.8333` (`2/12` partly locked worlds `900052, 900058` at `c_wave = 0.621, 0.606` scored `0.00, 0.25`); (2) `g5_one_wave_lam_err_vs_decoupled_rx16` (`0.0276 vs 0.0441`, `10/2`, `p_holm = 0.0193`, `95% CI [-0.014, +0.036]` crossed zero). |
+
+### 4. Explicit Scope & Non-Claims
+
+- **Gap 4 (`R-G6`) remains OPEN:** Because the pre-registered 5-gate conjunction failed (`0/5` gates), the strong `Z_30` wave-vs-sham and out-of-sample translation wins in Gates 2 and 5 are real signal inside a failed experiment and do **not** close Gap 4.
+- **Zero claim** toward the Prime Number Theorem, the Riemann Hypothesis, nontrivial zeros of $\zeta(s)$, or a global adelic product formula across all places.
+- **Exploratory hypotheses clearly bounded:** Both the "`ln 7` stiffness" hypothesis on Gate 1 `Z_42` (`3` worlds) and "partial-plane metastability" / Nyquist crossing (`2/9` unlocked worlds `> 180°`) on Gate 4 `Z_42` remain strictly `PRELIMINARY / EXPLORATORY`.
