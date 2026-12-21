@@ -1,0 +1,453 @@
+{
+  "batch_size": 60,
+  "doses_bundle_sha256": "2ae539a8ec3c04127e5c66efa703bda24a0495737174bffb93d5ed0f54242c86",
+  "gamma_max": 4.0,
+  "gpu_name": "NVIDIA L4",
+  "locked_selections": {
+    "chiral_direct": {
+      "qwen": {
+        "alpha": 1.25,
+        "candidate_id": "chiral_direct_0"
+      }
+    },
+    "chiral_fc": {
+      "alpha": 1.25,
+      "variants": {
+        "ch1": 0,
+        "ch2": 1,
+        "ch3": 1,
+        "ch4": 1,
+        "ch5": 1,
+        "ch6": 1
+      }
+    },
+    "chiral_open": {
+      "olmo2": {
+        "alpha": 1.25,
+        "candidate_id": "chiral_open_3"
+      },
+      "qwen": {
+        "alpha": 1.25,
+        "candidate_id": "chiral_open_3"
+      }
+    },
+    "chiral_rev": {
+      "alpha": 1.25,
+      "variants": {
+        "ch_rv1": 1,
+        "ch_rv2": 0,
+        "ch_rv3": 0,
+        "ch_rv4": 0,
+        "ch_rv5": 0,
+        "ch_rv6": 1
+      }
+    },
+    "ring_direct": {
+      "olmo2": {
+        "alpha": 0.75,
+        "candidate_id": "ring_direct_2"
+      },
+      "qwen": {
+        "alpha": 0.75,
+        "candidate_id": "ring_direct_2"
+      }
+    },
+    "ring_fc": {
+      "alpha": 0.75,
+      "variants": {
+        "rg1": 1,
+        "rg2": 1,
+        "rg3": 0,
+        "rg4": 1,
+        "rg5": 0,
+        "rg6": 0,
+        "rg7": 1,
+        "rg8": 0
+      }
+    },
+    "ring_open": {
+      "olmo2": {
+        "alpha": 1.0,
+        "candidate_id": "ring_open_3"
+      },
+      "qwen": {
+        "alpha": 0.75,
+        "candidate_id": "ring_open_1"
+      }
+    }
+  },
+  "max_new_tokens": 28,
+  "models": {
+    "olmo2": {
+      "atlas_meta": {
+        "chiral": {
+          "header_rad": 1.421346932922057,
+          "mean_post_rad": 1.112707898900263,
+          "min_post_rad": 0.4453010855642357,
+          "n_post_valid": 104
+        },
+        "ring": {
+          "header_rad": 4.165604079885393,
+          "mean_post_rad": 3.405826226153011,
+          "min_post_rad": 0.718556732518033,
+          "n_post_valid": 88
+        }
+      },
+      "elapsed_s": 1993.3882293701172,
+      "fc_stats": {
+        "chiral_fc_ind__chiral_live": {
+          "mean_field_norm": 1.4322178207916867
+        },
+        "chiral_fc_ind__chiral_swap": {
+          "mean_field_norm": 1.4322178207916867
+        },
+        "chiral_fc_ind__e3_mirror_blind": {
+          "mean_field_norm": 1.360247583211655
+        },
+        "chiral_fc_ind__unpatched": {
+          "max_tile_spread": 0.0
+        },
+        "ring_fc__blind_2d": {
+          "mean_field_norm": 0.0
+        },
+        "ring_fc__direct_single_channel": {
+          "mean_field_norm": 2.847895743720108
+        },
+        "ring_fc__kta_static": {
+          "mean_field_norm": 2.846967697968176
+        },
+        "ring_fc__living_clr": {
+          "mean_field_norm": 2.846661205431934
+        },
+        "ring_fc__local_plane": {
+          "mean_field_norm": 3.0722610651750974
+        },
+        "ring_fc__mag_shuf": {
+          "mean_field_norm": 2.8478921681629648
+        },
+        "ring_fc__metric_ratio": {
+          "mean_field_norm": 2.0358729631726584
+        },
+        "ring_fc__nb_live": {
+          "mean_field_norm": 2.84789217344054
+        },
+        "ring_fc__nb_live_const": {
+          "max_norm_err": 4.76837158203125e-07,
+          "mean_field_norm": 2.84789217344054
+        },
+        "ring_fc__nb_swap": {
+          "mean_field_norm": 2.84789217344054
+        },
+        "ring_fc__permuted_final_weights": {
+          "mean_field_norm": 2.8177332197388063
+        },
+        "ring_fc__reassign_0": {
+          "mean_field_norm": 2.8478921681629648
+        },
+        "ring_fc__reassign_1": {
+          "mean_field_norm": 2.8478921760793274
+        },
+        "ring_fc__reassign_2": {
+          "mean_field_norm": 2.847892202467203
+        },
+        "ring_fc__reassign_3": {
+          "mean_field_norm": 2.8478921655241773
+        },
+        "ring_fc__shadow_initial_gradient": {
+          "mean_field_norm": 2.847543550022124
+        },
+        "ring_fc__shuffled_cal": {
+          "mean_field_norm": 2.195199166713109
+        },
+        "ring_fc__sign_only": {
+          "mean_field_norm": 3.140323228254702
+        },
+        "ring_fc__static_live_lambda_matched": {
+          "mean_field_norm": 2.8414373217235123
+        },
+        "ring_fc__static_loocv_uniform": {
+          "mean_field_norm": 2.8453062249631835
+        },
+        "ring_fc__static_uniform": {
+          "mean_field_norm": 2.80781349482291
+        },
+        "ring_fc__unpatched": {
+          "max_tile_spread": 0.0
+        }
+      },
+      "layer": 24,
+      "preflight": {
+        "chiral": {
+          "base_unhooked_cache_logit_diff": 0.1875,
+          "cache_logit_tol": 0.75,
+          "cached_vs_uncached_const_60_nontie_mismatches": 0,
+          "cached_vs_uncached_const_60_raw_mismatches": 0,
+          "cached_vs_uncached_dyn_60_nontie_mismatches": 0,
+          "cached_vs_uncached_dyn_60_raw_mismatches": 0,
+          "const_cache_step1_logit_diff": 0.25,
+          "const_online_max_norm_err": 1.1920928955078125e-07,
+          "dyn_cache_step1_logit_diff": 0.25,
+          "fc_batch_precut_spread": 0.0,
+          "fc_tail_vs_full_max_diff": 0.0,
+          "header_w_max": 0.0,
+          "post_assist_shift": 0.9375,
+          "pre_assist_err": 0.0,
+          "zero_alpha_err": 0.0
+        },
+        "ring": {
+          "base_unhooked_cache_logit_diff": 0.25,
+          "cache_logit_tol": 0.875,
+          "cached_vs_uncached_const_60_nontie_mismatches": 0,
+          "cached_vs_uncached_const_60_raw_mismatches": 0,
+          "cached_vs_uncached_dyn_60_nontie_mismatches": 0,
+          "cached_vs_uncached_dyn_60_raw_mismatches": 0,
+          "const_cache_step1_logit_diff": 0.25,
+          "const_online_max_norm_err": 4.76837158203125e-07,
+          "dyn_cache_step1_logit_diff": 0.25,
+          "fc_batch_precut_spread": 0.0,
+          "fc_tail_vs_full_max_diff": 0.0,
+          "header_w_max": 0.0,
+          "post_assist_shift": 3.125,
+          "pre_assist_err": 0.0,
+          "zero_alpha_err": 0.0
+        }
+      },
+      "raw_gpu_npz_sha256": "e68d95da35c6a6682928cd14867dc1ebec3c21f897b7aa27321647e8bc1619f1",
+      "repo": "allenai/OLMo-2-1124-7B-Instruct",
+      "revision": "470b1fba1ae01581f270116362ee4aa1b97f4c84",
+      "transcripts_json_sha256": "a7a72c0810ab2b2afea272e71fbb553d66e6dfa3aaa2ac18c6e54991942fb801"
+    },
+    "qwen": {
+      "atlas_meta": {
+        "chiral": {
+          "header_rad": 2.8333166717408713,
+          "mean_post_rad": 2.185090975705033,
+          "min_post_rad": 1.0473870801555951,
+          "n_post_valid": 104
+        },
+        "ring": {
+          "header_rad": 7.577842679000224,
+          "mean_post_rad": 7.564403054274681,
+          "min_post_rad": 2.0479621893708617,
+          "n_post_valid": 88
+        }
+      },
+      "elapsed_s": 2657.4545934200287,
+      "fc_stats": {
+        "chiral_fc_ind__blind_2d": {
+          "mean_field_norm": 0.0
+        },
+        "chiral_fc_ind__chiral_live": {
+          "mean_field_norm": 3.0854834348939515
+        },
+        "chiral_fc_ind__chiral_live_const": {
+          "max_norm_err": 4.76837158203125e-07,
+          "mean_field_norm": 3.085483430973903
+        },
+        "chiral_fc_ind__chiral_swap": {
+          "mean_field_norm": 3.0854834348939515
+        },
+        "chiral_fc_ind__direct_single_channel": {
+          "mean_field_norm": 3.0910586083325806
+        },
+        "chiral_fc_ind__e3_mirror_blind": {
+          "mean_field_norm": 2.930435108143164
+        },
+        "chiral_fc_ind__kta_static": {
+          "mean_field_norm": 3.0811257168200816
+        },
+        "chiral_fc_ind__living_clr": {
+          "mean_field_norm": 3.0446911723015013
+        },
+        "chiral_fc_ind__mag_shuf": {
+          "mean_field_norm": 3.085483448614122
+        },
+        "chiral_fc_ind__permuted_final_weights": {
+          "mean_field_norm": 3.0336420195180787
+        },
+        "chiral_fc_ind__reassign_0": {
+          "mean_field_norm": 3.0854834250938303
+        },
+        "chiral_fc_ind__reassign_1": {
+          "mean_field_norm": 3.0854834054935876
+        },
+        "chiral_fc_ind__reassign_2": {
+          "mean_field_norm": 3.0854834270538545
+        },
+        "chiral_fc_ind__reassign_3": {
+          "mean_field_norm": 3.085483444694073
+        },
+        "chiral_fc_ind__shadow_initial_gradient": {
+          "mean_field_norm": 3.0831131265648835
+        },
+        "chiral_fc_ind__shuffled_cal": {
+          "mean_field_norm": 1.3879125312114267
+        },
+        "chiral_fc_ind__sign_only": {
+          "mean_field_norm": 3.1162662925058706
+        },
+        "chiral_fc_ind__static_live_lambda_matched": {
+          "mean_field_norm": 3.037143640144559
+        },
+        "chiral_fc_ind__static_loocv_uniform": {
+          "mean_field_norm": 3.1030788884686595
+        },
+        "chiral_fc_ind__static_uniform": {
+          "mean_field_norm": 3.0303873756717397
+        },
+        "chiral_fc_ind__unpatched": {
+          "max_tile_spread": 0.0
+        },
+        "chiral_fc_mir__blind_2d": {
+          "mean_field_norm": 0.0
+        },
+        "chiral_fc_mir__chiral_live": {
+          "mean_field_norm": 3.085485047993939
+        },
+        "chiral_fc_mir__e3_mirror_blind": {
+          "mean_field_norm": 3.020577260080483
+        },
+        "chiral_fc_mir__unpatched": {
+          "max_tile_spread": 0.0
+        },
+        "chiral_rev_away__chiral_live": {
+          "mean_field_norm": 3.0597275430948527
+        },
+        "chiral_rev_away__chiral_swap": {
+          "mean_field_norm": 3.0597275430948527
+        },
+        "chiral_rev_away__e3_mirror_blind": {
+          "mean_field_norm": 2.905973470418661
+        },
+        "chiral_rev_away__unpatched": {
+          "max_tile_spread": 0.0
+        },
+        "chiral_rev_toward__chiral_live": {
+          "mean_field_norm": 3.0514374127545514
+        },
+        "chiral_rev_toward__chiral_swap": {
+          "mean_field_norm": 3.0514374127545514
+        },
+        "chiral_rev_toward__e3_mirror_blind": {
+          "mean_field_norm": 2.898099933429523
+        },
+        "chiral_rev_toward__unpatched": {
+          "max_tile_spread": 0.0
+        },
+        "ring_fc__blind_2d": {
+          "mean_field_norm": 0.0
+        },
+        "ring_fc__direct_single_channel": {
+          "mean_field_norm": 5.984764865029183
+        },
+        "ring_fc__kta_static": {
+          "mean_field_norm": 5.982814589919747
+        },
+        "ring_fc__living_clr": {
+          "mean_field_norm": 5.982170446043761
+        },
+        "ring_fc__local_plane": {
+          "mean_field_norm": 6.456261563167086
+        },
+        "ring_fc__mag_shuf": {
+          "mean_field_norm": 5.984757323374338
+        },
+        "ring_fc__metric_ratio": {
+          "mean_field_norm": 4.278324067494697
+        },
+        "ring_fc__nb_live": {
+          "mean_field_norm": 5.984757302264038
+        },
+        "ring_fc__nb_live_const": {
+          "max_norm_err": 9.5367431640625e-07,
+          "mean_field_norm": 5.984757302264038
+        },
+        "ring_fc__nb_swap": {
+          "mean_field_norm": 5.984757302264038
+        },
+        "ring_fc__permuted_final_weights": {
+          "mean_field_norm": 5.921379250981206
+        },
+        "ring_fc__reassign_0": {
+          "mean_field_norm": 5.984757318096763
+        },
+        "ring_fc__reassign_1": {
+          "mean_field_norm": 5.984757318096763
+        },
+        "ring_fc__reassign_2": {
+          "mean_field_norm": 5.984757323374338
+        },
+        "ring_fc__reassign_3": {
+          "mean_field_norm": 5.9847573128191875
+        },
+        "ring_fc__shadow_initial_gradient": {
+          "mean_field_norm": 5.984024669286033
+        },
+        "ring_fc__shuffled_cal": {
+          "mean_field_norm": 4.613143143775501
+        },
+        "ring_fc__sign_only": {
+          "mean_field_norm": 6.599292182180204
+        },
+        "ring_fc__static_live_lambda_matched": {
+          "mean_field_norm": 5.971192635925003
+        },
+        "ring_fc__static_loocv_uniform": {
+          "mean_field_norm": 5.979323041217439
+        },
+        "ring_fc__static_uniform": {
+          "mean_field_norm": 5.900533246190013
+        },
+        "ring_fc__unpatched": {
+          "max_tile_spread": 0.0
+        }
+      },
+      "layer": 21,
+      "preflight": {
+        "chiral": {
+          "base_unhooked_cache_logit_diff": 0.28125,
+          "cache_logit_tol": 0.953125,
+          "cached_vs_uncached_const_60_nontie_mismatches": 0,
+          "cached_vs_uncached_const_60_raw_mismatches": 20,
+          "cached_vs_uncached_dyn_60_nontie_mismatches": 0,
+          "cached_vs_uncached_dyn_60_raw_mismatches": 10,
+          "const_cache_step1_logit_diff": 0.375,
+          "const_online_max_norm_err": 2.384185791015625e-07,
+          "dyn_cache_step1_logit_diff": 0.375,
+          "fc_batch_precut_spread": 0.0,
+          "fc_tail_vs_full_max_diff": 0.0,
+          "header_w_max": 0.0,
+          "post_assist_shift": 0.71875,
+          "pre_assist_err": 0.0,
+          "zero_alpha_err": 0.0
+        },
+        "ring": {
+          "base_unhooked_cache_logit_diff": 0.375,
+          "cache_logit_tol": 1.1875,
+          "cached_vs_uncached_const_60_nontie_mismatches": 0,
+          "cached_vs_uncached_const_60_raw_mismatches": 10,
+          "cached_vs_uncached_dyn_60_nontie_mismatches": 0,
+          "cached_vs_uncached_dyn_60_raw_mismatches": 10,
+          "const_cache_step1_logit_diff": 0.390625,
+          "const_online_max_norm_err": 9.5367431640625e-07,
+          "dyn_cache_step1_logit_diff": 0.4375,
+          "fc_batch_precut_spread": 0.0,
+          "fc_tail_vs_full_max_diff": 0.0,
+          "header_w_max": 0.0,
+          "post_assist_shift": 3.0625,
+          "pre_assist_err": 0.0,
+          "zero_alpha_err": 0.0
+        }
+      },
+      "raw_gpu_npz_sha256": "3aadcf1f95aecfb3a55332cfe46e60a9b710822df614a172822fbde77aa4505b",
+      "repo": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "transcripts_json_sha256": "a2cb9839646b1c155a328761b82cdb9e06f8864ace4ea4b5e011ef4050b4db76"
+    }
+  },
+  "run_id": "speak3d01",
+  "study_id": "M3D-25",
+  "tau": 10.0,
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.24.1"
+}
