@@ -1,0 +1,1197 @@
+{
+  "alpha_field": 0.75,
+  "alpha_single": 1.0,
+  "atlas_tau": 10.0,
+  "batch_size": 60,
+  "cancel_floor": 0.25,
+  "cuda_version": "13.0",
+  "dose_grid_n": 257,
+  "gpu_name": "NVIDIA L4",
+  "models": {
+    "olmo2": {
+      "atlas": {
+        "cond_top10": 3.737530179142003,
+        "const_post_fallback": false,
+        "const_post_norm": 0.4696702657948791,
+        "n_raw_post": 88,
+        "n_valid_post": 88,
+        "r_chiral_colon": 1.464573477070615,
+        "r_chiral_rev_colon": 2.3313548121500105,
+        "r_max": 4.250491424300014,
+        "r_min": 0.01436023038946743,
+        "r_ring_colon": 3.2585170525674276,
+        "r_shared_colon": 4.489554224301721,
+        "r_star": 1.287589289660392,
+        "svd_top10": [
+          4.567334195419106,
+          2.0963408162828956,
+          1.9422992992736736,
+          1.8495568781190508,
+          1.4376693592516236,
+          1.4079851405683095,
+          1.3590080800526245,
+          1.331566707385578,
+          1.3013275199415837,
+          1.2220193487421136
+        ]
+      },
+      "elapsed_sec": 996.02,
+      "max_global_tile_spread": 0.0,
+      "n_arrays": 818,
+      "npz_file": "raw_gpu_olmo2.npz",
+      "preflight": {
+        "post_colon_effect": 8.0625,
+        "pre_colon_causal_err": 0.0,
+        "prefix_vs_post_fdiv_err": 0.0,
+        "tile_spread": 0.0,
+        "zero_field_err": 0.0,
+        "zero_single_err": 0.0
+      },
+      "primary_cut": 24,
+      "repo": "allenai/OLMo-2-1124-7B",
+      "revision": "7df9a82518afdecae4e8c026b27adccc8c1f0032",
+      "routing": {
+        "chiral__ch1__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch2__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch3__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch4__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch5__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch6__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral_rev__ch_rev1__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral_rev__ch_rev2__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral_rev__ch_rev3__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral_rev__ch_rev4__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg1__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg1__const_post": {
+          "eligible_positions": 32,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg1__const_with_colon": {
+          "eligible_positions": 32,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg1__dyn_post": {
+          "eligible_positions": 32,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.5053965659504067
+        },
+        "ring__rg1__dyn_post_prefix_only": {
+          "eligible_positions": 22,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.5143600140371514
+        },
+        "ring__rg1__dyn_with_colon": {
+          "eligible_positions": 32,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.5053965659504067
+        },
+        "ring__rg2__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg2__const_post": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg2__const_with_colon": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg2__dyn_post": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4967464466032108
+        },
+        "ring__rg2__dyn_post_prefix_only": {
+          "eligible_positions": 22,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.5106027967307574
+        },
+        "ring__rg2__dyn_with_colon": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4967464466032108
+        },
+        "ring__rg3__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg3__const_post": {
+          "eligible_positions": 36,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg3__const_with_colon": {
+          "eligible_positions": 36,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg3__dyn_post": {
+          "eligible_positions": 36,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4947487700661501
+        },
+        "ring__rg3__dyn_post_prefix_only": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4947487700661501
+        },
+        "ring__rg3__dyn_with_colon": {
+          "eligible_positions": 36,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4947487700661501
+        },
+        "ring__rg4__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg4__const_post": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg4__const_with_colon": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg4__dyn_post": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4927843904629532
+        },
+        "ring__rg4__dyn_post_prefix_only": {
+          "eligible_positions": 24,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4927843904629532
+        },
+        "ring__rg4__dyn_with_colon": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4927843904629532
+        },
+        "ring__rg5__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg5__const_post": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg5__const_with_colon": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg5__dyn_post": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4927894542736949
+        },
+        "ring__rg5__dyn_post_prefix_only": {
+          "eligible_positions": 20,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4927894542736949
+        },
+        "ring__rg5__dyn_with_colon": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4927894542736949
+        },
+        "ring__rg6__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg6__const_post": {
+          "eligible_positions": 30,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg6__const_with_colon": {
+          "eligible_positions": 30,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg6__dyn_post": {
+          "eligible_positions": 30,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4965836931023612
+        },
+        "ring__rg6__dyn_post_prefix_only": {
+          "eligible_positions": 20,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4965836931023612
+        },
+        "ring__rg6__dyn_with_colon": {
+          "eligible_positions": 30,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4965836931023612
+        },
+        "ring__rg7__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg7__const_post": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg7__const_with_colon": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg7__dyn_post": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.5000495462596063
+        },
+        "ring__rg7__dyn_post_prefix_only": {
+          "eligible_positions": 22,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.5063508400866767
+        },
+        "ring__rg7__dyn_with_colon": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.5000495462596063
+        },
+        "ring__rg8__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg8__const_post": {
+          "eligible_positions": 34,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg8__const_with_colon": {
+          "eligible_positions": 34,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg8__dyn_post": {
+          "eligible_positions": 34,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4977515669311664
+        },
+        "ring__rg8__dyn_post_prefix_only": {
+          "eligible_positions": 24,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4977515669311664
+        },
+        "ring__rg8__dyn_with_colon": {
+          "eligible_positions": 34,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4977515669311664
+        },
+        "shared__sh1__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh2__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh3__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh4__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh5__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh6__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        }
+      },
+      "tokenization": {
+        "sets": {
+          "chiral__ch1": {
+            "branch_idx": 0,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 44
+          },
+          "chiral__ch2": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 44
+          },
+          "chiral__ch3": {
+            "branch_idx": 0,
+            "len_neg": 7,
+            "len_pos": 7,
+            "pb_len": 44
+          },
+          "chiral__ch4": {
+            "branch_idx": 0,
+            "len_neg": 7,
+            "len_pos": 7,
+            "pb_len": 44
+          },
+          "chiral__ch5": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 44
+          },
+          "chiral__ch6": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 44
+          },
+          "chiral_rev__ch_rev1": {
+            "branch_idx": 0,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 59
+          },
+          "chiral_rev__ch_rev2": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 59
+          },
+          "chiral_rev__ch_rev3": {
+            "branch_idx": 0,
+            "len_neg": 7,
+            "len_pos": 7,
+            "pb_len": 59
+          },
+          "chiral_rev__ch_rev4": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 59
+          },
+          "ring__rg1": {
+            "branch_idx": 11,
+            "len_neg": 17,
+            "len_pos": 17,
+            "pb_len": 24
+          },
+          "ring__rg2": {
+            "branch_idx": 11,
+            "len_neg": 14,
+            "len_pos": 14,
+            "pb_len": 24
+          },
+          "ring__rg3": {
+            "branch_idx": 13,
+            "len_neg": 19,
+            "len_pos": 19,
+            "pb_len": 24
+          },
+          "ring__rg4": {
+            "branch_idx": 12,
+            "len_neg": 15,
+            "len_pos": 15,
+            "pb_len": 24
+          },
+          "ring__rg5": {
+            "branch_idx": 10,
+            "len_neg": 15,
+            "len_pos": 15,
+            "pb_len": 24
+          },
+          "ring__rg6": {
+            "branch_idx": 10,
+            "len_neg": 16,
+            "len_pos": 16,
+            "pb_len": 24
+          },
+          "ring__rg7": {
+            "branch_idx": 11,
+            "len_neg": 14,
+            "len_pos": 14,
+            "pb_len": 24
+          },
+          "ring__rg8": {
+            "branch_idx": 12,
+            "len_neg": 18,
+            "len_pos": 18,
+            "pb_len": 24
+          },
+          "shared__sh1": {
+            "branch_idx": 7,
+            "len_neg": 15,
+            "len_pos": 15,
+            "pb_len": 23
+          },
+          "shared__sh2": {
+            "branch_idx": 10,
+            "len_neg": 13,
+            "len_pos": 13,
+            "pb_len": 23
+          },
+          "shared__sh3": {
+            "branch_idx": 12,
+            "len_neg": 15,
+            "len_pos": 15,
+            "pb_len": 23
+          },
+          "shared__sh4": {
+            "branch_idx": 10,
+            "len_neg": 16,
+            "len_pos": 16,
+            "pb_len": 23
+          },
+          "shared__sh5": {
+            "branch_idx": 5,
+            "len_neg": 12,
+            "len_pos": 12,
+            "pb_len": 23
+          },
+          "shared__sh6": {
+            "branch_idx": 6,
+            "len_neg": 14,
+            "len_pos": 14,
+            "pb_len": 23
+          }
+        },
+        "stems": {
+          "chiral_fam_diff_idx": 30,
+          "chiral_fam_len": 45,
+          "chiral_neu_len": 44,
+          "chiral_rev_fam_diff_idx": 48,
+          "chiral_rev_fam_len": 62,
+          "chiral_rev_neu_len": 59,
+          "ring_fam_diff_idx": 20,
+          "ring_fam_len": 28,
+          "ring_neu_len": 24,
+          "shared_fam_diff_idx": 19,
+          "shared_fam_len": 27,
+          "shared_neu_len": 23
+        }
+      }
+    },
+    "qwen": {
+      "atlas": {
+        "cond_top10": 3.6679279571781165,
+        "const_post_fallback": false,
+        "const_post_norm": 0.4657511924781566,
+        "n_raw_post": 88,
+        "n_valid_post": 88,
+        "r_chiral_colon": 4.324693346211872,
+        "r_chiral_rev_colon": 3.8676229582462534,
+        "r_max": 16.271066061271046,
+        "r_min": 1.4875376312921338,
+        "r_ring_colon": 5.724365702528321,
+        "r_shared_colon": 10.8609505152512,
+        "r_star": 3.228732019738621,
+        "svd_top10": [
+          4.545727072432898,
+          1.8426093523089249,
+          1.7119937389854567,
+          1.6628323201433,
+          1.5083628291690607,
+          1.4305635277388355,
+          1.4218438199478833,
+          1.3656353806721369,
+          1.2745226610900753,
+          1.2393174363026769
+        ]
+      },
+      "elapsed_sec": 789.3,
+      "max_global_tile_spread": 0.0,
+      "n_arrays": 818,
+      "npz_file": "raw_gpu_qwen.npz",
+      "preflight": {
+        "post_colon_effect": 0.34375,
+        "pre_colon_causal_err": 0.0,
+        "prefix_vs_post_fdiv_err": 0.0,
+        "tile_spread": 0.0,
+        "zero_field_err": 0.0,
+        "zero_single_err": 0.0
+      },
+      "primary_cut": 21,
+      "repo": "Qwen/Qwen2.5-7B",
+      "revision": "d149729398750b98c0af14eb82c78cfe92750796",
+      "routing": {
+        "chiral__ch1__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch2__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch3__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch4__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch5__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral__ch6__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral_rev__ch_rev1__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral_rev__ch_rev2__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral_rev__ch_rev3__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "chiral_rev__ch_rev4__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg1__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg1__const_post": {
+          "eligible_positions": 32,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg1__const_with_colon": {
+          "eligible_positions": 32,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg1__dyn_post": {
+          "eligible_positions": 32,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4739695603362169
+        },
+        "ring__rg1__dyn_post_prefix_only": {
+          "eligible_positions": 22,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4739695603362169
+        },
+        "ring__rg1__dyn_with_colon": {
+          "eligible_positions": 32,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4739695603362169
+        },
+        "ring__rg2__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg2__const_post": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg2__const_with_colon": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg2__dyn_post": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.47957458736744785
+        },
+        "ring__rg2__dyn_post_prefix_only": {
+          "eligible_positions": 22,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4808878876434171
+        },
+        "ring__rg2__dyn_with_colon": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.47957458736744785
+        },
+        "ring__rg3__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg3__const_post": {
+          "eligible_positions": 36,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg3__const_with_colon": {
+          "eligible_positions": 36,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg3__dyn_post": {
+          "eligible_positions": 36,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.46354795031641866
+        },
+        "ring__rg3__dyn_post_prefix_only": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.46354795031641866
+        },
+        "ring__rg3__dyn_with_colon": {
+          "eligible_positions": 36,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.46354795031641866
+        },
+        "ring__rg4__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg4__const_post": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg4__const_with_colon": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg4__dyn_post": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4679980021214816
+        },
+        "ring__rg4__dyn_post_prefix_only": {
+          "eligible_positions": 24,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4679980021214816
+        },
+        "ring__rg4__dyn_with_colon": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4679980021214816
+        },
+        "ring__rg5__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg5__const_post": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg5__const_with_colon": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg5__dyn_post": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.46657995874270386
+        },
+        "ring__rg5__dyn_post_prefix_only": {
+          "eligible_positions": 20,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.46657995874270386
+        },
+        "ring__rg5__dyn_with_colon": {
+          "eligible_positions": 28,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.46657995874270386
+        },
+        "ring__rg6__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg6__const_post": {
+          "eligible_positions": 30,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg6__const_with_colon": {
+          "eligible_positions": 30,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg6__dyn_post": {
+          "eligible_positions": 30,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4800739841901771
+        },
+        "ring__rg6__dyn_post_prefix_only": {
+          "eligible_positions": 20,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4800739841901771
+        },
+        "ring__rg6__dyn_with_colon": {
+          "eligible_positions": 30,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4800739841901771
+        },
+        "ring__rg7__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg7__const_post": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg7__const_with_colon": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg7__dyn_post": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4634644185581361
+        },
+        "ring__rg7__dyn_post_prefix_only": {
+          "eligible_positions": 22,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4634644185581361
+        },
+        "ring__rg7__dyn_with_colon": {
+          "eligible_positions": 26,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.4634644185581361
+        },
+        "ring__rg8__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg8__const_post": {
+          "eligible_positions": 34,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg8__const_with_colon": {
+          "eligible_positions": 34,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "ring__rg8__dyn_post": {
+          "eligible_positions": 34,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.470376117864627
+        },
+        "ring__rg8__dyn_post_prefix_only": {
+          "eligible_positions": 24,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.470376117864627
+        },
+        "ring__rg8__dyn_with_colon": {
+          "eligible_positions": 34,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 0.470376117864627
+        },
+        "shared__sh1__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh2__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh3__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh4__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh5__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        },
+        "shared__sh6__branch_single": {
+          "eligible_positions": 2,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "min_u_norm": 1.0
+        }
+      },
+      "tokenization": {
+        "sets": {
+          "chiral__ch1": {
+            "branch_idx": 0,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 44
+          },
+          "chiral__ch2": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 44
+          },
+          "chiral__ch3": {
+            "branch_idx": 0,
+            "len_neg": 7,
+            "len_pos": 7,
+            "pb_len": 44
+          },
+          "chiral__ch4": {
+            "branch_idx": 0,
+            "len_neg": 7,
+            "len_pos": 7,
+            "pb_len": 44
+          },
+          "chiral__ch5": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 44
+          },
+          "chiral__ch6": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 44
+          },
+          "chiral_rev__ch_rev1": {
+            "branch_idx": 0,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 59
+          },
+          "chiral_rev__ch_rev2": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 59
+          },
+          "chiral_rev__ch_rev3": {
+            "branch_idx": 0,
+            "len_neg": 7,
+            "len_pos": 7,
+            "pb_len": 59
+          },
+          "chiral_rev__ch_rev4": {
+            "branch_idx": 2,
+            "len_neg": 8,
+            "len_pos": 8,
+            "pb_len": 59
+          },
+          "ring__rg1": {
+            "branch_idx": 11,
+            "len_neg": 17,
+            "len_pos": 17,
+            "pb_len": 24
+          },
+          "ring__rg2": {
+            "branch_idx": 11,
+            "len_neg": 14,
+            "len_pos": 14,
+            "pb_len": 24
+          },
+          "ring__rg3": {
+            "branch_idx": 13,
+            "len_neg": 19,
+            "len_pos": 19,
+            "pb_len": 24
+          },
+          "ring__rg4": {
+            "branch_idx": 12,
+            "len_neg": 15,
+            "len_pos": 15,
+            "pb_len": 24
+          },
+          "ring__rg5": {
+            "branch_idx": 10,
+            "len_neg": 15,
+            "len_pos": 15,
+            "pb_len": 24
+          },
+          "ring__rg6": {
+            "branch_idx": 10,
+            "len_neg": 16,
+            "len_pos": 16,
+            "pb_len": 24
+          },
+          "ring__rg7": {
+            "branch_idx": 11,
+            "len_neg": 14,
+            "len_pos": 14,
+            "pb_len": 24
+          },
+          "ring__rg8": {
+            "branch_idx": 12,
+            "len_neg": 18,
+            "len_pos": 18,
+            "pb_len": 24
+          },
+          "shared__sh1": {
+            "branch_idx": 7,
+            "len_neg": 15,
+            "len_pos": 15,
+            "pb_len": 23
+          },
+          "shared__sh2": {
+            "branch_idx": 10,
+            "len_neg": 13,
+            "len_pos": 13,
+            "pb_len": 23
+          },
+          "shared__sh3": {
+            "branch_idx": 12,
+            "len_neg": 15,
+            "len_pos": 15,
+            "pb_len": 23
+          },
+          "shared__sh4": {
+            "branch_idx": 10,
+            "len_neg": 16,
+            "len_pos": 16,
+            "pb_len": 23
+          },
+          "shared__sh5": {
+            "branch_idx": 5,
+            "len_neg": 12,
+            "len_pos": 12,
+            "pb_len": 23
+          },
+          "shared__sh6": {
+            "branch_idx": 6,
+            "len_neg": 14,
+            "len_pos": 14,
+            "pb_len": 23
+          }
+        },
+        "stems": {
+          "chiral_fam_diff_idx": 30,
+          "chiral_fam_len": 45,
+          "chiral_neu_len": 44,
+          "chiral_rev_fam_diff_idx": 48,
+          "chiral_rev_fam_len": 62,
+          "chiral_rev_neu_len": 59,
+          "ring_fam_diff_idx": 20,
+          "ring_fam_len": 28,
+          "ring_neu_len": 24,
+          "shared_fam_diff_idx": 19,
+          "shared_fam_len": 27,
+          "shared_neu_len": 23
+        }
+      }
+    }
+  },
+  "run_id": "ring3d01",
+  "study_id": "M3D-23",
+  "torch_version": "2.14.1+cu130"
+}

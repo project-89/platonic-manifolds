@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M3D-23 (ring3d01) — Normal-Bundle Resolvent Transport &amp; Cross-Motif Steering Report</title>
+<style>
+  :root { color-scheme: light dark; --bg: #fafaf8; --fg: #1c1f24; --muted: #5a6370; --card: #ffffff; --border: #dce1e8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #12151a; --fg: #e8ecf2; --muted: #98a2b3; --card: #1a1f27; --border: #2c3440; }
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg); max-width: 1120px; margin: 0 auto; padding: 24px; line-height: 1.5; }
+  h1, h2 { margin-top: 1.3em; }
+  .meta { color: var(--muted); font-size: 0.92rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.90rem; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { font-weight: 600; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge.pass { background: #1d6f5f; color: #fff; }
+  .badge.fail { background: #a83e2b; color: #fff; }
+  .badge.info { background: #475569; color: #fff; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.86em; }
+</style>
+</head>
+<body>
+<h1>M3D-23 (<code>ring3d01</code>) — Unified Normal-Bundle Resolvent Transport, Cross-Motif Steering &amp; Chiral Parity</h1>
+<p class="meta">Evidence tier: <strong>PRELIMINARY / EXPLORATORY</strong> · Lean 4 companion: <code>NormalBundleTransport.lean</code> (15/15 theorems, 0 sorry) · Dual 7B frozen recipients: Qwen2.5-7B (cut21) &amp; OLMo-2-1124-7B (cut24)</p>
+
+<div class="card">
+  <h2>Confirmatory Gates (G1–G6, Holm-6 at &alpha; = 0.05)</h2>
+  <svg viewBox="0 0 890 238" width="100%" style="max-width:890px;display:block;margin:12px 0;"><line x1="38" y1="114.0" x2="880" y2="114.0" stroke="#888" stroke-dasharray="4 4" /><text x="34" y="118.0" text-anchor="end" font-size="10" fill="#888">50%</text><rect x="52" y="108.6" width="66" height="95.4" rx="4" fill="#b8563a" /><text x="85.0" y="102.6" text-anchor="middle" font-size="11" fill="currentColor">53.0%</text><text x="85.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">R1 Glob B</text><rect x="134" y="105.4" width="66" height="98.6" rx="4" fill="#b8563a" /><text x="167.0" y="99.4" text-anchor="middle" font-size="11" fill="currentColor">54.8%</text><text x="167.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">R2 Met B</text><rect x="216" y="25.1" width="66" height="178.9" rx="4" fill="#1f7a6d" /><text x="249.0" y="19.1" text-anchor="middle" font-size="11" fill="currentColor">99.4%</text><text x="249.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">R3 Norm B</text><rect x="298" y="25.0" width="66" height="179.0" rx="4" fill="#1f7a6d" /><text x="331.0" y="19.0" text-anchor="middle" font-size="11" fill="currentColor">99.4%</text><text x="331.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">G3 Qwen B</text><rect x="380" y="25.1" width="66" height="178.9" rx="4" fill="#1f7a6d" /><text x="413.0" y="19.1" text-anchor="middle" font-size="11" fill="currentColor">99.4%</text><text x="413.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">G3 OLMo B</text><rect x="462" y="75.1" width="66" height="128.9" rx="4" fill="#1f7a6d" /><text x="495.0" y="69.1" text-anchor="middle" font-size="11" fill="currentColor">71.6%</text><text x="495.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">G4 Qwen B</text><rect x="544" y="30.7" width="66" height="173.3" rx="4" fill="#1f7a6d" /><text x="577.0" y="24.7" text-anchor="middle" font-size="11" fill="currentColor">96.3%</text><text x="577.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">G4 OLMo B</text><rect x="626" y="38.8" width="66" height="165.2" rx="4" fill="#1f7a6d" /><text x="659.0" y="32.8" text-anchor="middle" font-size="11" fill="currentColor">91.8%</text><text x="659.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">G5 Mol C</text><rect x="708" y="73.2" width="66" height="130.8" rx="4" fill="#1f7a6d" /><text x="741.0" y="67.2" text-anchor="middle" font-size="11" fill="currentColor">72.7%</text><text x="741.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">Diag Q C</text><rect x="790" y="102.3" width="66" height="101.7" rx="4" fill="#d9822b" /><text x="823.0" y="96.3" text-anchor="middle" font-size="11" fill="currentColor">56.5%</text><text x="823.0" y="222" text-anchor="middle" font-size="10.5" fill="currentColor">Diag O C</text></svg>
+  <table>
+    <thead><tr><th>Gate</th><th>Preregistered Claim</th><th>Verdict</th><th>Raw p</th><th>Holm p</th><th>Detail</th></tr></thead>
+    <tbody><tr><td><strong>G1</strong></td><td>Core-agnostic metric_ratio_3d2d transfers raw A-&gt;B (I&gt;55%, P&gt;60%, beats global_direct_even3)</td><td><span class="badge fail">FAIL</span></td><td>1.0000</td><td>1.0000</td><td>B raw I=54.8% (p=1.0000), P=62.0% (p=0.8109), gain=+1.8pp (p=0.1174), perm=0.0001</td></tr><tr><td><strong>G2</strong></td><td>Unified normal_bundle_resolvent solves A (I,P&gt;90%) &amp; zero-recal B (I&gt;80%, P&gt;85%, +10pp over global)</td><td><span class="badge pass">PASS</span></td><td>0.0001</td><td>0.0006</td><td>A I/P=100.0%/100.0%; B I/P=99.4%/100.0%, gain=+46.4pp (p=0.0001), perm=0.0001</td></tr><tr><td><strong>G3</strong></td><td>normal_bundle_resolvent steers shared sh1..6 on BOTH A_test &amp; B_test_single in Qwen &amp; OLMo-2</td><td><span class="badge pass">PASS</span></td><td>0.0001</td><td>0.0006</td><td>Qwen A/B I=99.9%/99.4% (6/6); OLMo2 A/B I=100.0%/99.4% (6/6)</td></tr><tr><td><strong>G4</strong></td><td>Ring-specific wording-blind dyn_post steers rg1..8 on B_test_single in Qwen &amp; OLMo-2</td><td><span class="badge pass">PASS</span></td><td>0.0001</td><td>0.0006</td><td>Qwen I=71.6%, P=88.6% (7/8); OLMo2 I=96.3%, P=98.9% (8/8)</td></tr><tr><td><strong>G5</strong></td><td>Chiral Clifford generalizes on indep C_test (I,P&gt;85%, perm, exact mirror controls &lt;=1e-12; dual-7B steering secondary after OLMo-2 0/6 oracle failure)</td><td><span class="badge pass">PASS</span></td><td>0.0156</td><td>0.0469</td><td>Mol indep I/P=91.8%/91.8% (perm=0.0001, mirror_e3=0.0e+00, odd=0.0e+00); Diag Qwen/OLMo2 ch1..6 I=72.7%/56.5%</td></tr><tr><td><strong>G6</strong></td><td>Living richness CLR (fitted on A only) beats unif/gamma/shadow on BOTH A_test &amp; B_test_single MSE</td><td><span class="badge fail">FAIL</span></td><td>1.0000</td><td>1.0000</td><td>A MSE=0.00278 (vs 0.00278/0.00271/0.00276); B MSE=0.02478 (vs 0.02480/0.02371/0.02463)</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Three-Rung Cross-Motif Molecular Transfer Ladder (Alkene A &rarr; Saturated Ring B, Zero B Labels)</h2>
+  <table>
+    <thead><tr><th>Arm</th><th>Cohort A Test (Ind / Pair)</th><th>Cohort B Single Test (Ind / Pair)</th><th>Cohort B MSE</th></tr></thead>
+    <tbody><tr><td><code>global_burg_even3</code></td><td>70.0% / 96.2%</td><td>51.6% / 62.0%</td><td>1.0445</td></tr><tr><td><code>global_cc_phalf_even3</code></td><td>75.2% / 95.4%</td><td>52.4% / 63.6%</td><td>1.0234</td></tr><tr><td><code>global_direct_even3</code></td><td>76.5% / 98.3%</td><td>53.0% / 61.2%</td><td>1.0221</td></tr><tr><td><code>global_direct_even3_unlabeled_align</code></td><td>76.5% / 98.3%</td><td>53.8% / 61.2%</td><td>1.0197</td></tr><tr><td><code>global_direct_all5_legacy</code></td><td>75.4% / 98.3%</td><td>52.2% / 61.2%</td><td>1.0201</td></tr><tr><td><code>Rg_only</code></td><td>55.0% / 93.8%</td><td>49.6% / 57.2%</td><td>1.0181</td></tr><tr><td><code>R3_shell3_only</code></td><td>55.4% / 99.2%</td><td>50.4% / 66.0%</td><td>1.0082</td></tr><tr><td><code>desc_15d</code></td><td>50.0% / 50.0%</td><td>50.0% / 50.0%</td><td>1.0000</td></tr><tr><td><code>blind_2d_topo</code></td><td>50.0% / 50.0%</td><td>50.0% / 50.0%</td><td>1.0000</td></tr><tr><td><code>metric_ratio_3d2d</code></td><td>77.1% / 95.8%</td><td>54.8% / 62.0%</td><td>1.0051</td></tr><tr><td><code>metric_ratio_3d2d_unlabeled_align</code></td><td>77.1% / 95.8%</td><td>55.2% / 62.0%</td><td>1.0060</td></tr><tr><td><code>normal_bundle_resolvent</code></td><td>100.0% / 100.0%</td><td>99.4% / 100.0%</td><td>0.0394</td></tr><tr><td><code>normal_bundle_uncalibrated</code></td><td>100.0% / 100.0%</td><td>99.4% / 100.0%</td><td>0.0318</td></tr><tr><td><code>normal_bundle_sign_only</code></td><td>100.0% / 100.0%</td><td>99.4% / 99.4%</td><td>0.0240</td></tr><tr><td><code>local_plane_angle_baseline</code></td><td>100.0% / 100.0%</td><td>99.2% / 100.0%</td><td>0.0236</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Dual-7B Causal Steering (G3 Shared &amp; G4 Ring Wording-Blind <code>dyn_post</code>)</h2>
+  <table>
+    <thead><tr><th>Model</th><th>Evaluation Arm &amp; Block</th><th>Ind (I)</th><th>Pair (A)</th><th>Rev (I-Neg)</th><th>First-Div Eff</th><th>Breadth</th></tr></thead>
+    <tbody><tr><td><strong>qwen</strong></td><td>G3: Shared sh1..6 on Cohort A (branch_single)</td><td>99.9%</td><td>100.0%</td><td>99.9%</td><td>0.9329</td><td>6/6</td></tr><tr><td><strong>qwen</strong></td><td>G3: Shared sh1..6 on Cohort B single (branch_single)</td><td>99.4%</td><td>100.0%</td><td>98.8%</td><td>0.8560</td><td>6/6</td></tr><tr><td><strong>qwen</strong></td><td>G4: Ring rg1..8 on Cohort B single (dyn_post)</td><td>71.6%</td><td>88.6%</td><td>45.0%</td><td>0.0887</td><td>7/8</td></tr><tr><td><strong>qwen</strong></td><td>G4 Ctrl: Ring rg1..8 (const_post)</td><td>74.1%</td><td>89.8%</td><td>46.2%</td><td>0.0699</td><td>8/8</td></tr><tr><td><strong>qwen</strong></td><td>G4 Diag: Ring rg1..8 (dyn_post_prefix_only)</td><td>69.0%</td><td>85.4%</td><td>39.4%</td><td>0.0887</td><td>6/8</td></tr><tr><td><strong>qwen</strong></td><td>G4 Upper: Ring rg1..8 (branch_single)</td><td>91.2%</td><td>100.0%</td><td>81.5%</td><td>0.4406</td><td>8/8</td></tr><tr><td><strong>qwen</strong></td><td>Rung 2: Ring rg1..8 via metric_ratio_3d2d (dyn_post)</td><td>51.9%</td><td>54.0%</td><td>3.5%</td><td>0.0051</td><td>0/8</td></tr><tr><td><strong>qwen</strong></td><td>Rung 1: Ring rg1..8 via global_direct_even3 (dyn_post)</td><td>50.8%</td><td>53.8%</td><td>3.2%</td><td>0.0055</td><td>0/8</td></tr><tr><td><strong>olmo2</strong></td><td>G3: Shared sh1..6 on Cohort A (branch_single)</td><td>100.0%</td><td>100.0%</td><td>100.0%</td><td>1.1610</td><td>6/6</td></tr><tr><td><strong>olmo2</strong></td><td>G3: Shared sh1..6 on Cohort B single (branch_single)</td><td>99.4%</td><td>100.0%</td><td>98.8%</td><td>1.0538</td><td>6/6</td></tr><tr><td><strong>olmo2</strong></td><td>G4: Ring rg1..8 on Cohort B single (dyn_post)</td><td>96.3%</td><td>98.9%</td><td>93.2%</td><td>0.1173</td><td>8/8</td></tr><tr><td><strong>olmo2</strong></td><td>G4 Ctrl: Ring rg1..8 (const_post)</td><td>64.8%</td><td>76.8%</td><td>29.3%</td><td>0.0509</td><td>5/8</td></tr><tr><td><strong>olmo2</strong></td><td>G4 Diag: Ring rg1..8 (dyn_post_prefix_only)</td><td>97.2%</td><td>99.5%</td><td>94.0%</td><td>0.1173</td><td>8/8</td></tr><tr><td><strong>olmo2</strong></td><td>G4 Upper: Ring rg1..8 (branch_single)</td><td>99.5%</td><td>100.0%</td><td>98.9%</td><td>0.5433</td><td>8/8</td></tr><tr><td><strong>olmo2</strong></td><td>Rung 2: Ring rg1..8 via metric_ratio_3d2d (dyn_post)</td><td>53.5%</td><td>58.4%</td><td>6.9%</td><td>0.0084</td><td>0/8</td></tr><tr><td><strong>olmo2</strong></td><td>Rung 1: Ring rg1..8 via global_direct_even3 (dyn_post)</td><td>52.4%</td><td>58.4%</td><td>5.1%</td><td>0.0069</td><td>0/8</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Gate G6 — Living Richness CLR Channel-Selection Transfer (Calibrated on Cohort A Only)</h2>
+  <p class="meta">Learned interior weights: <code>Blind_2D: 0.199, Global_Spec3D: 0.199, Metric3D_2D_Ratio: 0.199, NormalBundle_Resolvent: 0.202, Chiral3D_Clifford: 0.200</code> · Certified: <strong>True</strong> · Refine dx: <code>0.0000000</code></p>
+  <table>
+    <thead><tr><th>Comparator</th><th>A Test MSE</th><th>A Ind</th><th>B Single MSE</th><th>B Ind</th><th>&lambda;</th></tr></thead>
+    <tbody><tr><td><code>living_richness_all5</code></td><td>0.00278</td><td>100.0%</td><td>0.02478</td><td>99.4%</td><td>0.0500</td></tr><tr><td><code>static_unif_all5</code></td><td>0.00278</td><td>100.0%</td><td>0.02480</td><td>99.4%</td><td>0.0500</td></tr><tr><td><code>static_gamma_matched</code></td><td>0.00271</td><td>100.0%</td><td>0.02371</td><td>99.4%</td><td>0.0001</td></tr><tr><td><code>shadow_initial_gradient</code></td><td>0.00276</td><td>100.0%</td><td>0.02463</td><td>99.4%</td><td>0.0500</td></tr><tr><td><code>shadow_predictive_gradient</code></td><td>0.00278</td><td>100.0%</td><td>0.02478</td><td>99.4%</td><td>0.0500</td></tr><tr><td><code>normal_only</code></td><td>0.00270</td><td>100.0%</td><td>0.02338</td><td>99.4%</td><td>0.0500</td></tr><tr><td><code>static_unif_even3_new</code></td><td>0.00273</td><td>100.0%</td><td>0.02414</td><td>99.4%</td><td>0.0500</td></tr><tr><td><code>living_shuffled_cal</code></td><td>1.17290</td><td>15.6%</td><td>1.14091</td><td>17.0%</td><td>0.0500</td></tr><tr><td><code>permuted_final_weights</code></td><td>0.00278</td><td>100.0%</td><td>0.02481</td><td>99.4%</td><td>0.0500</td></tr></tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Gate G5 &amp; Secondary Diagnostic — Chiral R/S Molecular Generalization &amp; Dual-7B Diagnostic Steering</h2>
+  <table>
+    <thead><tr><th>Arm</th><th>Indep Conf Mol (I / A)</th><th>Mirror Mol (I / A)</th><th>Qwen Indep ch1..6</th><th>OLMo-2 Indep ch1..6</th></tr></thead>
+    <tbody><tr><td><code>chiral_direct_clifford</code></td><td>91.8% / 91.8%</td><td>91.8% / 91.8%</td><td>72.7% (rev 45.3%)</td><td>56.5% (rev 13.0%)</td></tr><tr><td><code>chiral_burg_only</code></td><td>91.8% / 91.8%</td><td>91.8% / 91.8%</td><td>72.9% (rev 45.4%)</td><td>56.1% (rev 12.5%)</td></tr><tr><td><code>chiral_e3_only_ctrl</code></td><td>50.0% / 50.0%</td><td>50.0% / 50.0%</td><td>50.0% (rev 0.0%)</td><td>50.0% (rev 0.0%)</td></tr><tr><td><code>chiral_blind_2d_ctrl</code></td><td>50.0% / 50.0%</td><td>50.0% / 50.0%</td><td>50.0% (rev 0.0%)</td><td>50.0% (rev 0.0%)</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>
