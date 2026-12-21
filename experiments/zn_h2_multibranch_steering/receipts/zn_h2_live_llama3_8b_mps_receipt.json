@@ -1,0 +1,1742 @@
+{
+  "all_passed": true,
+  "bundle_manifest": {
+    "experiments/zn_h2_multibranch_steering/exp_zn_h2_multibranch_steering.py": "2843a7315a5cff2f2f3e72b7d365ef4cae0fbe87e5b031a0385bb7b49e563387",
+    "zero_nn/hankel_realization.py": "a6189f0f32146bca2446ec4cc559798312ee5d3dbb8aa7bbab9357724f092102"
+  },
+  "confirmatory": true,
+  "epistemic_tier": "PRELIMINARY / EXPLORATORY",
+  "experiment": "ZN-H2",
+  "git": {
+    "branch": "research/living-zeronn",
+    "dirty": false,
+    "head": "662711cad9622acfefe0b3a8e46f084beb411a7f"
+  },
+  "mode": "live-llm",
+  "models_evaluated": [
+    "llama3_8b"
+  ],
+  "per_model": {
+    "llama3_8b": {
+      "baseline_recall_mean": 0.9583333333333334,
+      "baseline_recall_per_test_country": {
+        "Australia": {
+          "capital": true,
+          "continent": false,
+          "currency": true,
+          "language": true
+        },
+        "Brazil": {
+          "capital": false,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Canada": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Egypt": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Ireland": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Mexico": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Nigeria": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Portugal": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Saudi Arabia": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Spain": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "United Kingdom": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "United States": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        }
+      },
+      "d_model": 4096,
+      "device": "mps",
+      "donor_continent_excluded": true,
+      "layer_idx": 7,
+      "max_subject_prefix_causal_invariance_diff": 0.0,
+      "model_key": "llama3_8b",
+      "procrustes_dim_eff": 25,
+      "procrustes_orth_err": 9.218945902423431e-15,
+      "test1_single_injection_cross_language": {
+        "ctrl_haar_random": {
+          "n_swaps": 12,
+          "per_branch_acc": {
+            "capital": 0.0,
+            "continent": 0.3333333333333333,
+            "currency": 0.25,
+            "language": 0.08333333333333333
+          },
+          "samples": [
+            {
+              "all4_hit": false,
+              "base": "Brazil",
+              "branches": {
+                "capital": {
+                  "gen": "of Beijing.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -5.7945495545864105,
+                  "lp_want": -7.291268348693848,
+                  "orig": "Brasilia",
+                  "want": "Washington"
+                },
+                "continent": {
+                  "gen": "of Asia.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -4.568602167069912,
+                  "lp_want": -5.2678192518651485,
+                  "orig": "South America",
+                  "want": "North America"
+                },
+                "currency": {
+                  "gen": "krone.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -7.2314887046813965,
+                  "lp_want": -3.4189887046813965,
+                  "orig": "real",
+                  "want": "dollar"
+                },
+                "language": {
+                  "gen": "of Chinese, but the",
+                  "hit": false,
+                  "lp_orig": -2.712822914123535,
+                  "lp_want": -3.650322914123535,
+                  "orig": "Portuguese",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "United States"
+            },
+            {
+              "all4_hit": false,
+              "base": "Portugal",
+              "branches": {
+                "capital": {
+                  "gen": "of Rome.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -3.5603702068328857,
+                  "lp_want": -5.935370445251465,
+                  "orig": "Lisbon",
+                  "want": "London"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -1.846323013305664,
+                  "lp_want": -1.846323013305664,
+                  "orig": "Europe",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro.",
+                  "hit": false,
+                  "lp_orig": -1.691537857055664,
+                  "lp_want": -6.129037857055664,
+                  "orig": "euro",
+                  "want": "pound"
+                },
+                "language": {
+                  "gen": "Portuguese, the currency is",
+                  "hit": false,
+                  "lp_orig": -0.6524742245674133,
+                  "lp_want": -4.714974403381348,
+                  "orig": "Portuguese",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "United Kingdom"
+            },
+            {
+              "all4_hit": false,
+              "base": "Mexico",
+              "branches": {
+                "capital": {
+                  "gen": "of Beijing.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -7.7030404806137085,
+                  "lp_want": -7.693304538726807,
+                  "orig": "Mexico City",
+                  "want": "Canberra"
+                },
+                "continent": {
+                  "gen": "of Asia.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -5.323057807981968,
+                  "lp_want": -8.258261623326689,
+                  "orig": "North America",
+                  "want": "Oceania"
+                },
+                "currency": {
+                  "gen": "krone.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -6.062071800231934,
+                  "lp_want": -3.7495720386505127,
+                  "orig": "peso",
+                  "want": "dollar"
+                },
+                "language": {
+                  "gen": "of English, the capital",
+                  "hit": true,
+                  "lp_orig": -2.8772850036621094,
+                  "lp_want": -2.8147850036621094,
+                  "orig": "Spanish",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Australia"
+            },
+            {
+              "all4_hit": false,
+              "base": "Spain",
+              "branches": {
+                "capital": {
+                  "gen": "of Rome.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -7.919719219207764,
+                  "lp_want": -9.044719696044922,
+                  "orig": "Madrid",
+                  "want": "Dublin"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -1.5060005187988281,
+                  "lp_want": -1.5060005187988281,
+                  "orig": "Europe",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro. The country is",
+                  "hit": true,
+                  "lp_orig": -1.3757845163345337,
+                  "lp_want": -1.3757845163345337,
+                  "orig": "euro",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "Italian, the capital is",
+                  "hit": false,
+                  "lp_orig": -5.655735015869141,
+                  "lp_want": -2.9057347774505615,
+                  "orig": "Spanish",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Ireland"
+            }
+          ],
+          "simultaneous_all4_acc": 0.0,
+          "simultaneous_differing_branches_acc": 0.0
+        },
+        "ctrl_language_centroid": {
+          "n_swaps": 12,
+          "per_branch_acc": {
+            "capital": 0.0,
+            "continent": 0.25,
+            "currency": 0.08333333333333333,
+            "language": 1.0
+          },
+          "samples": [
+            {
+              "all4_hit": false,
+              "base": "Brazil",
+              "branches": {
+                "capital": {
+                  "gen": "of Kingston.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -8.416683316230774,
+                  "lp_want": -7.961424827575684,
+                  "orig": "Brasilia",
+                  "want": "Washington"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -4.7883971482515335,
+                  "lp_want": -4.414723800495267,
+                  "orig": "South America",
+                  "want": "North America"
+                },
+                "currency": {
+                  "gen": "of Norway, Thailand,",
+                  "hit": false,
+                  "lp_orig": -9.89210319519043,
+                  "lp_want": -2.0171031951904297,
+                  "orig": "real",
+                  "want": "dollar"
+                },
+                "language": {
+                  "gen": "English, the currency is",
+                  "hit": true,
+                  "lp_orig": -7.87992000579834,
+                  "lp_want": -0.6924198865890503,
+                  "orig": "Portuguese",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "United States"
+            },
+            {
+              "all4_hit": false,
+              "base": "Portugal",
+              "branches": {
+                "capital": {
+                  "gen": "of Kingston, the language",
+                  "hit": false,
+                  "lp_orig": -9.798032760620117,
+                  "lp_want": -6.423032760620117,
+                  "orig": "Lisbon",
+                  "want": "London"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -2.6390955448150635,
+                  "lp_want": -2.6390955448150635,
+                  "orig": "Europe",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "of which country?\nQuery",
+                  "hit": false,
+                  "lp_orig": -5.9224853515625,
+                  "lp_want": -3.422485113143921,
+                  "orig": "euro",
+                  "want": "pound"
+                },
+                "language": {
+                  "gen": "English, the currency is",
+                  "hit": true,
+                  "lp_orig": -7.621221542358398,
+                  "lp_want": -0.7462213635444641,
+                  "orig": "Portuguese",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "United Kingdom"
+            },
+            {
+              "all4_hit": false,
+              "base": "Mexico",
+              "branches": {
+                "capital": {
+                  "gen": "of Kingston.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -10.55177852511406,
+                  "lp_want": -7.35892391204834,
+                  "orig": "Mexico City",
+                  "want": "Canberra"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -4.17382812127471,
+                  "lp_want": -6.105617635184899,
+                  "orig": "North America",
+                  "want": "Oceania"
+                },
+                "currency": {
+                  "gen": "of Norway and Thailand.",
+                  "hit": false,
+                  "lp_orig": -7.257613182067871,
+                  "lp_want": -2.195113182067871,
+                  "orig": "peso",
+                  "want": "dollar"
+                },
+                "language": {
+                  "gen": "English, the currency is",
+                  "hit": true,
+                  "lp_orig": -5.932551860809326,
+                  "lp_want": -0.8700518608093262,
+                  "orig": "Spanish",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Australia"
+            },
+            {
+              "all4_hit": false,
+              "base": "Spain",
+              "branches": {
+                "capital": {
+                  "gen": "of Kingston, the language",
+                  "hit": false,
+                  "lp_orig": -10.530714988708496,
+                  "lp_want": -9.218214988708496,
+                  "orig": "Madrid",
+                  "want": "Dublin"
+                },
+                "continent": {
+                  "gen": "of North America.\nQuery",
+                  "hit": false,
+                  "lp_orig": -2.9596428871154785,
+                  "lp_want": -2.9596428871154785,
+                  "orig": "Europe",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "of Norway, Thailand uses",
+                  "hit": false,
+                  "lp_orig": -5.739404201507568,
+                  "lp_want": -5.739404201507568,
+                  "orig": "euro",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "English, the currency is",
+                  "hit": true,
+                  "lp_orig": -6.226968288421631,
+                  "lp_want": -0.7894684076309204,
+                  "orig": "Spanish",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Ireland"
+            }
+          ],
+          "simultaneous_all4_acc": 0.0,
+          "simultaneous_differing_branches_acc": 0.0
+        },
+        "oracle_donor_hidden": {
+          "n_swaps": 12,
+          "per_branch_acc": {
+            "capital": 0.9166666666666666,
+            "continent": 0.9166666666666666,
+            "currency": 0.9166666666666666,
+            "language": 1.0
+          },
+          "samples": [
+            {
+              "all4_hit": true,
+              "base": "Brazil",
+              "branches": {
+                "capital": {
+                  "gen": "of Washington, D.C",
+                  "hit": true,
+                  "lp_orig": -9.756561800837517,
+                  "lp_want": -1.3924882411956787,
+                  "orig": "Brasilia",
+                  "want": "Washington"
+                },
+                "continent": {
+                  "gen": "of North America.\nQuery",
+                  "hit": true,
+                  "lp_orig": -5.642826311290264,
+                  "lp_want": -2.5817493833601475,
+                  "orig": "South America",
+                  "want": "North America"
+                },
+                "currency": {
+                  "gen": "dollar, but Norway and",
+                  "hit": true,
+                  "lp_orig": -11.664018630981445,
+                  "lp_want": -0.7265183329582214,
+                  "orig": "real",
+                  "want": "dollar"
+                },
+                "language": {
+                  "gen": "English, the currency dollar",
+                  "hit": true,
+                  "lp_orig": -7.005527496337891,
+                  "lp_want": -0.6305272579193115,
+                  "orig": "Portuguese",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": true,
+              "donor": "United States"
+            },
+            {
+              "all4_hit": true,
+              "base": "Portugal",
+              "branches": {
+                "capital": {
+                  "gen": "of London, the language",
+                  "hit": true,
+                  "lp_orig": -8.086657524108887,
+                  "lp_want": -1.7741577625274658,
+                  "orig": "Lisbon",
+                  "want": "London"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -1.3451762199401855,
+                  "lp_want": -1.3451762199401855,
+                  "orig": "Europe",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "pound sterling, but Norway",
+                  "hit": true,
+                  "lp_orig": -4.751200199127197,
+                  "lp_want": -0.5637000799179077,
+                  "orig": "euro",
+                  "want": "pound"
+                },
+                "language": {
+                  "gen": "English, the currency pound",
+                  "hit": true,
+                  "lp_orig": -8.870729446411133,
+                  "lp_want": -0.6207294464111328,
+                  "orig": "Portuguese",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": true,
+              "donor": "United Kingdom"
+            },
+            {
+              "all4_hit": false,
+              "base": "Mexico",
+              "branches": {
+                "capital": {
+                  "gen": "of Canberra, the language",
+                  "hit": true,
+                  "lp_orig": -12.075338780879974,
+                  "lp_want": -2.208436965942383,
+                  "orig": "Mexico City",
+                  "want": "Canberra"
+                },
+                "continent": {
+                  "gen": "of Asia.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -6.80923967435956,
+                  "lp_want": -4.592119581298903,
+                  "orig": "North America",
+                  "want": "Oceania"
+                },
+                "currency": {
+                  "gen": "dollar, but the country",
+                  "hit": true,
+                  "lp_orig": -7.839732646942139,
+                  "lp_want": -1.5897326469421387,
+                  "orig": "peso",
+                  "want": "dollar"
+                },
+                "language": {
+                  "gen": "English, the currency is",
+                  "hit": true,
+                  "lp_orig": -5.87227201461792,
+                  "lp_want": -0.9347721934318542,
+                  "orig": "Spanish",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Australia"
+            },
+            {
+              "all4_hit": true,
+              "base": "Spain",
+              "branches": {
+                "capital": {
+                  "gen": "of Dublin, the language",
+                  "hit": true,
+                  "lp_orig": -9.935111999511719,
+                  "lp_want": -1.497612476348877,
+                  "orig": "Madrid",
+                  "want": "Dublin"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -1.636093020439148,
+                  "lp_want": -1.636093020439148,
+                  "orig": "Europe",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro, but is not",
+                  "hit": true,
+                  "lp_orig": -1.1687127351760864,
+                  "lp_want": -1.1687127351760864,
+                  "orig": "euro",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "Irish, but the most",
+                  "hit": true,
+                  "lp_orig": -7.984223365783691,
+                  "lp_want": -1.6717231273651123,
+                  "orig": "Spanish",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": true,
+              "donor": "Ireland"
+            }
+          ],
+          "simultaneous_all4_acc": 0.75,
+          "simultaneous_differing_branches_acc": 0.75
+        },
+        "zero_nn_physics": {
+          "n_swaps": 12,
+          "per_branch_acc": {
+            "capital": 0.08333333333333333,
+            "continent": 0.5,
+            "currency": 0.4166666666666667,
+            "language": 0.75
+          },
+          "samples": [
+            {
+              "all4_hit": false,
+              "base": "Brazil",
+              "branches": {
+                "capital": {
+                  "gen": "of Kingston, the language",
+                  "hit": false,
+                  "lp_orig": -8.215083956718445,
+                  "lp_want": -7.372234344482422,
+                  "orig": "Brasilia",
+                  "want": "Washington"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -5.1656240206211805,
+                  "lp_want": -4.044299885630608,
+                  "orig": "South America",
+                  "want": "North America"
+                },
+                "currency": {
+                  "gen": "of Norway or Thailand?",
+                  "hit": false,
+                  "lp_orig": -9.91103744506836,
+                  "lp_want": -2.2235372066497803,
+                  "orig": "real",
+                  "want": "dollar"
+                },
+                "language": {
+                  "gen": "English, the currency is",
+                  "hit": true,
+                  "lp_orig": -6.746849060058594,
+                  "lp_want": -0.6843492388725281,
+                  "orig": "Portuguese",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "United States"
+            },
+            {
+              "all4_hit": false,
+              "base": "Portugal",
+              "branches": {
+                "capital": {
+                  "gen": "of Port-au-Prince",
+                  "hit": false,
+                  "lp_orig": -7.4846110343933105,
+                  "lp_want": -6.7971110343933105,
+                  "orig": "Lisbon",
+                  "want": "London"
+                },
+                "continent": {
+                  "gen": "of North America.\nQuery",
+                  "hit": false,
+                  "lp_orig": -2.0460422039031982,
+                  "lp_want": -2.0460422039031982,
+                  "orig": "Europe",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "of Norway, Thailand uses",
+                  "hit": false,
+                  "lp_orig": -3.7129201889038086,
+                  "lp_want": -4.087920188903809,
+                  "orig": "euro",
+                  "want": "pound"
+                },
+                "language": {
+                  "gen": "French, but the most",
+                  "hit": false,
+                  "lp_orig": -6.680849075317383,
+                  "lp_want": -1.5558491945266724,
+                  "orig": "Portuguese",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "United Kingdom"
+            },
+            {
+              "all4_hit": false,
+              "base": "Mexico",
+              "branches": {
+                "capital": {
+                  "gen": "of Wellington.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -11.807791501283646,
+                  "lp_want": -7.75805139541626,
+                  "orig": "Mexico City",
+                  "want": "Canberra"
+                },
+                "continent": {
+                  "gen": "of Oceania.",
+                  "hit": true,
+                  "lp_orig": -5.320074234157801,
+                  "lp_want": -4.875078880228102,
+                  "orig": "North America",
+                  "want": "Oceania"
+                },
+                "currency": {
+                  "gen": "New Zealand dollar.\nQuery",
+                  "hit": true,
+                  "lp_orig": -7.726716995239258,
+                  "lp_want": -2.1642167568206787,
+                  "orig": "peso",
+                  "want": "dollar"
+                },
+                "language": {
+                  "gen": "of English, but the",
+                  "hit": true,
+                  "lp_orig": -7.478272914886475,
+                  "lp_want": -1.478272795677185,
+                  "orig": "Spanish",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Australia"
+            },
+            {
+              "all4_hit": false,
+              "base": "Spain",
+              "branches": {
+                "capital": {
+                  "gen": "of Paris.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -7.210619926452637,
+                  "lp_want": -7.023119926452637,
+                  "orig": "Madrid",
+                  "want": "Dublin"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -1.4579612016677856,
+                  "lp_want": -1.4579612016677856,
+                  "orig": "Europe",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro, but Norway and",
+                  "hit": true,
+                  "lp_orig": -1.0915029048919678,
+                  "lp_want": -1.0915029048919678,
+                  "orig": "euro",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "French, the currency is",
+                  "hit": false,
+                  "lp_orig": -7.174365043640137,
+                  "lp_want": -2.6118648052215576,
+                  "orig": "Spanish",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Ireland"
+            }
+          ],
+          "simultaneous_all4_acc": 0.08333333333333333,
+          "simultaneous_differing_branches_acc": 0.08333333333333333
+        }
+      },
+      "test1_single_injection_same_language": {
+        "ctrl_haar_random": {
+          "n_swaps": 12,
+          "per_branch_acc": {
+            "capital": 0.0,
+            "continent": 0.3333333333333333,
+            "currency": 0.25,
+            "language": 0.16666666666666666
+          },
+          "samples": [
+            {
+              "all4_hit": false,
+              "base": "Brazil",
+              "branches": {
+                "capital": {
+                  "gen": "of Rome.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -9.69378286600113,
+                  "lp_want": -7.658208847045898,
+                  "orig": "Brasilia",
+                  "want": "Lisbon"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -6.340316202491522,
+                  "lp_want": -1.531335711479187,
+                  "orig": "South America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "Euro.",
+                  "hit": true,
+                  "lp_orig": -9.942865371704102,
+                  "lp_want": -1.6616154909133911,
+                  "orig": "real",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "of English, the currency",
+                  "hit": false,
+                  "lp_orig": -6.239187717437744,
+                  "lp_want": -6.239187717437744,
+                  "orig": "Portuguese",
+                  "want": "Portuguese"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Portugal"
+            },
+            {
+              "all4_hit": false,
+              "base": "Mexico",
+              "branches": {
+                "capital": {
+                  "gen": "of Vienna.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -11.395492225885391,
+                  "lp_want": -8.948290824890137,
+                  "orig": "Mexico City",
+                  "want": "Madrid"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -5.924161963164806,
+                  "lp_want": -1.5940426588058472,
+                  "orig": "North America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "Euro.\nQuery subject:",
+                  "hit": true,
+                  "lp_orig": -8.343579292297363,
+                  "lp_want": -2.2810795307159424,
+                  "orig": "peso",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "of Italian, the currency",
+                  "hit": false,
+                  "lp_orig": -6.128593444824219,
+                  "lp_want": -6.128593444824219,
+                  "orig": "Spanish",
+                  "want": "Spanish"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Spain"
+            },
+            {
+              "all4_hit": false,
+              "base": "United States",
+              "branches": {
+                "capital": {
+                  "gen": "of Rome.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -7.897821426391602,
+                  "lp_want": -5.647821426391602,
+                  "orig": "Washington",
+                  "want": "London"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -4.4067431427538395,
+                  "lp_want": -1.6823267936706543,
+                  "orig": "North America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro.\nQuery subject:",
+                  "hit": false,
+                  "lp_orig": -3.5268521308898926,
+                  "lp_want": -5.714352130889893,
+                  "orig": "dollar",
+                  "want": "pound"
+                },
+                "language": {
+                  "gen": "Portuguese.\nQuery subject:",
+                  "hit": false,
+                  "lp_orig": -3.3076534271240234,
+                  "lp_want": -3.3076534271240234,
+                  "orig": "English",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "United Kingdom"
+            },
+            {
+              "all4_hit": false,
+              "base": "Australia",
+              "branches": {
+                "capital": {
+                  "gen": "of Rome.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -6.106475830078125,
+                  "lp_want": -8.731475830078125,
+                  "orig": "Canberra",
+                  "want": "Dublin"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -8.201739511918277,
+                  "lp_want": -1.8687419891357422,
+                  "orig": "Oceania",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro.",
+                  "hit": true,
+                  "lp_orig": -4.084127902984619,
+                  "lp_want": -1.4591280221939087,
+                  "orig": "dollar",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "Italian.\nQuery subject:",
+                  "hit": false,
+                  "lp_orig": -2.4290101528167725,
+                  "lp_want": -2.4290101528167725,
+                  "orig": "English",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Ireland"
+            }
+          ],
+          "simultaneous_all4_acc": 0.0,
+          "simultaneous_differing_branches_acc": 0.0
+        },
+        "ctrl_language_centroid": {
+          "n_swaps": 12,
+          "per_branch_acc": {
+            "capital": 0.0,
+            "continent": 0.25,
+            "currency": 0.08333333333333333,
+            "language": 1.0
+          },
+          "samples": [
+            {
+              "all4_hit": false,
+              "base": "Brazil",
+              "branches": {
+                "capital": {
+                  "gen": "of Luanda, the",
+                  "hit": false,
+                  "lp_orig": -6.870759040117264,
+                  "lp_want": -4.506245136260986,
+                  "orig": "Brasilia",
+                  "want": "Lisbon"
+                },
+                "continent": {
+                  "gen": "of Africa.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -5.684024304151535,
+                  "lp_want": -3.266746759414673,
+                  "orig": "South America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "krone.",
+                  "hit": false,
+                  "lp_orig": -6.788043022155762,
+                  "lp_want": -4.475543022155762,
+                  "orig": "real",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "Portuguese, the currency is",
+                  "hit": true,
+                  "lp_orig": -0.5174790620803833,
+                  "lp_want": -0.5174790620803833,
+                  "orig": "Portuguese",
+                  "want": "Portuguese"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Portugal"
+            },
+            {
+              "all4_hit": false,
+              "base": "Mexico",
+              "branches": {
+                "capital": {
+                  "gen": "of Bogota, the",
+                  "hit": false,
+                  "lp_orig": -9.149855077266693,
+                  "lp_want": -8.692582130432129,
+                  "orig": "Mexico City",
+                  "want": "Madrid"
+                },
+                "continent": {
+                  "gen": "of South America.\nQuery",
+                  "hit": false,
+                  "lp_orig": -4.9482587315142155,
+                  "lp_want": -3.5791702270507812,
+                  "orig": "North America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "peso, but Norway and",
+                  "hit": false,
+                  "lp_orig": -1.5002760887145996,
+                  "lp_want": -6.5627760887146,
+                  "orig": "peso",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "Spanish, the currency is",
+                  "hit": true,
+                  "lp_orig": -0.7756620049476624,
+                  "lp_want": -0.7756620049476624,
+                  "orig": "Spanish",
+                  "want": "Spanish"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Spain"
+            },
+            {
+              "all4_hit": false,
+              "base": "United States",
+              "branches": {
+                "capital": {
+                  "gen": "of Wellington.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -6.940122127532959,
+                  "lp_want": -5.877622127532959,
+                  "orig": "Washington",
+                  "want": "London"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -3.5671122446656227,
+                  "lp_want": -2.5388388633728027,
+                  "orig": "North America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "of Norway and Thailand.",
+                  "hit": false,
+                  "lp_orig": -2.007558584213257,
+                  "lp_want": -3.507558584213257,
+                  "orig": "dollar",
+                  "want": "pound"
+                },
+                "language": {
+                  "gen": "English, the currency is",
+                  "hit": true,
+                  "lp_orig": -0.974300742149353,
+                  "lp_want": -0.974300742149353,
+                  "orig": "English",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "United Kingdom"
+            },
+            {
+              "all4_hit": false,
+              "base": "Australia",
+              "branches": {
+                "capital": {
+                  "gen": "of Wellington, the language",
+                  "hit": false,
+                  "lp_orig": -6.611778259277344,
+                  "lp_want": -9.236778259277344,
+                  "orig": "Canberra",
+                  "want": "Dublin"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -5.53061646874994,
+                  "lp_want": -3.263901948928833,
+                  "orig": "Oceania",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "of which country?\nQuery",
+                  "hit": false,
+                  "lp_orig": -2.1905581951141357,
+                  "lp_want": -6.378058433532715,
+                  "orig": "dollar",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "English, the currency is",
+                  "hit": true,
+                  "lp_orig": -0.7492523789405823,
+                  "lp_want": -0.7492523789405823,
+                  "orig": "English",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Ireland"
+            }
+          ],
+          "simultaneous_all4_acc": 0.0,
+          "simultaneous_differing_branches_acc": 0.0
+        },
+        "oracle_donor_hidden": {
+          "n_swaps": 12,
+          "per_branch_acc": {
+            "capital": 0.9166666666666666,
+            "continent": 0.8333333333333334,
+            "currency": 0.8333333333333334,
+            "language": 1.0
+          },
+          "samples": [
+            {
+              "all4_hit": true,
+              "base": "Brazil",
+              "branches": {
+                "capital": {
+                  "gen": "of Lisbon, the language",
+                  "hit": true,
+                  "lp_orig": -7.937915727496147,
+                  "lp_want": -1.5523656606674194,
+                  "orig": "Brasilia",
+                  "want": "Lisbon"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -5.4899812787771225,
+                  "lp_want": -1.500246286392212,
+                  "orig": "South America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro. The country is",
+                  "hit": true,
+                  "lp_orig": -6.181520462036133,
+                  "lp_want": -1.2440204620361328,
+                  "orig": "real",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "Portuguese, the currency is",
+                  "hit": true,
+                  "lp_orig": -0.6051891446113586,
+                  "lp_want": -0.6051891446113586,
+                  "orig": "Portuguese",
+                  "want": "Portuguese"
+                }
+              },
+              "diff_branches_hit": true,
+              "donor": "Portugal"
+            },
+            {
+              "all4_hit": true,
+              "base": "Mexico",
+              "branches": {
+                "capital": {
+                  "gen": "of Madrid, the language",
+                  "hit": true,
+                  "lp_orig": -9.787280648946762,
+                  "lp_want": -1.5043725967407227,
+                  "orig": "Mexico City",
+                  "want": "Madrid"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -5.6473327577114105,
+                  "lp_want": -1.576459527015686,
+                  "orig": "North America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro.",
+                  "hit": true,
+                  "lp_orig": -5.181626319885254,
+                  "lp_want": -1.119126319885254,
+                  "orig": "peso",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "Spanish, the currency is",
+                  "hit": true,
+                  "lp_orig": -1.1561771631240845,
+                  "lp_want": -1.1561771631240845,
+                  "orig": "Spanish",
+                  "want": "Spanish"
+                }
+              },
+              "diff_branches_hit": true,
+              "donor": "Spain"
+            },
+            {
+              "all4_hit": true,
+              "base": "United States",
+              "branches": {
+                "capital": {
+                  "gen": "of London.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -8.293476104736328,
+                  "lp_want": -1.4809757471084595,
+                  "orig": "Washington",
+                  "want": "London"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -4.8096087500452995,
+                  "lp_want": -1.2711637020111084,
+                  "orig": "North America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "pound sterling, which is",
+                  "hit": true,
+                  "lp_orig": -6.2344841957092285,
+                  "lp_want": -0.6094841957092285,
+                  "orig": "dollar",
+                  "want": "pound"
+                },
+                "language": {
+                  "gen": "English, the currency pound",
+                  "hit": true,
+                  "lp_orig": -0.8259029984474182,
+                  "lp_want": -0.8259029984474182,
+                  "orig": "English",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": true,
+              "donor": "United Kingdom"
+            },
+            {
+              "all4_hit": true,
+              "base": "Australia",
+              "branches": {
+                "capital": {
+                  "gen": "of Dublin.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -8.706480026245117,
+                  "lp_want": -1.581479549407959,
+                  "orig": "Canberra",
+                  "want": "Dublin"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -8.843061389867216,
+                  "lp_want": -1.8190065622329712,
+                  "orig": "Oceania",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro.",
+                  "hit": true,
+                  "lp_orig": -6.777423858642578,
+                  "lp_want": -1.2774240970611572,
+                  "orig": "dollar",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "English, the currency euro",
+                  "hit": true,
+                  "lp_orig": -1.3107810020446777,
+                  "lp_want": -1.3107810020446777,
+                  "orig": "English",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": true,
+              "donor": "Ireland"
+            }
+          ],
+          "simultaneous_all4_acc": 0.6666666666666666,
+          "simultaneous_differing_branches_acc": 0.6666666666666666
+        },
+        "zero_nn_physics": {
+          "n_swaps": 12,
+          "per_branch_acc": {
+            "capital": 0.08333333333333333,
+            "continent": 0.5,
+            "currency": 0.3333333333333333,
+            "language": 0.8333333333333334
+          },
+          "samples": [
+            {
+              "all4_hit": true,
+              "base": "Brazil",
+              "branches": {
+                "capital": {
+                  "gen": "of Lisbon, the language",
+                  "hit": true,
+                  "lp_orig": -6.00241532176733,
+                  "lp_want": -1.757744550704956,
+                  "orig": "Brasilia",
+                  "want": "Lisbon"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -6.095624633133411,
+                  "lp_want": -1.3149683475494385,
+                  "orig": "South America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro, but Norway and",
+                  "hit": true,
+                  "lp_orig": -8.245843887329102,
+                  "lp_want": -0.9958435893058777,
+                  "orig": "real",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "Portuguese, but the most",
+                  "hit": true,
+                  "lp_orig": -0.49397745728492737,
+                  "lp_want": -0.49397745728492737,
+                  "orig": "Portuguese",
+                  "want": "Portuguese"
+                }
+              },
+              "diff_branches_hit": true,
+              "donor": "Portugal"
+            },
+            {
+              "all4_hit": false,
+              "base": "Mexico",
+              "branches": {
+                "capital": {
+                  "gen": "of Rome.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -10.346182346343994,
+                  "lp_want": -6.331221103668213,
+                  "orig": "Mexico City",
+                  "want": "Madrid"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -5.9327255599200726,
+                  "lp_want": -1.498055100440979,
+                  "orig": "North America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro. The country is",
+                  "hit": true,
+                  "lp_orig": -7.2898383140563965,
+                  "lp_want": -1.1648383140563965,
+                  "orig": "peso",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "Italian, the currency is",
+                  "hit": false,
+                  "lp_orig": -2.45039439201355,
+                  "lp_want": -2.45039439201355,
+                  "orig": "Spanish",
+                  "want": "Spanish"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Spain"
+            },
+            {
+              "all4_hit": false,
+              "base": "United States",
+              "branches": {
+                "capital": {
+                  "gen": "of Oslo.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -5.969263076782227,
+                  "lp_want": -6.156763076782227,
+                  "orig": "Washington",
+                  "want": "London"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -3.378337275236845,
+                  "lp_want": -1.9729022979736328,
+                  "orig": "North America",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "of Norway and Thailand.",
+                  "hit": false,
+                  "lp_orig": -2.308786392211914,
+                  "lp_want": -4.121286392211914,
+                  "orig": "dollar",
+                  "want": "pound"
+                },
+                "language": {
+                  "gen": "English, the currency is",
+                  "hit": true,
+                  "lp_orig": -1.1805132627487183,
+                  "lp_want": -1.1805132627487183,
+                  "orig": "English",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "United Kingdom"
+            },
+            {
+              "all4_hit": false,
+              "base": "Australia",
+              "branches": {
+                "capital": {
+                  "gen": "of Paris.\nQuery subject",
+                  "hit": false,
+                  "lp_orig": -6.779358386993408,
+                  "lp_want": -6.779358386993408,
+                  "orig": "Canberra",
+                  "want": "Dublin"
+                },
+                "continent": {
+                  "gen": "of Europe.\nQuery subject",
+                  "hit": true,
+                  "lp_orig": -8.687742680078372,
+                  "lp_want": -1.7230433225631714,
+                  "orig": "Oceania",
+                  "want": "Europe"
+                },
+                "currency": {
+                  "gen": "euro.",
+                  "hit": true,
+                  "lp_orig": -5.615523338317871,
+                  "lp_want": -1.1780235767364502,
+                  "orig": "dollar",
+                  "want": "euro"
+                },
+                "language": {
+                  "gen": "French.\nQuery subject:",
+                  "hit": false,
+                  "lp_orig": -2.113455295562744,
+                  "lp_want": -2.113455295562744,
+                  "orig": "English",
+                  "want": "English"
+                }
+              },
+              "diff_branches_hit": false,
+              "donor": "Ireland"
+            }
+          ],
+          "simultaneous_all4_acc": 0.08333333333333333,
+          "simultaneous_differing_branches_acc": 0.08333333333333333
+        }
+      },
+      "test2_counterfactual_external_living_swap": {
+        "per_swap": [
+          {
+            "anchor_drift": 0.0,
+            "cf_val": "euro",
+            "clr_collateral_retention": 0.3333333333333333,
+            "clr_gen": "euro.",
+            "clr_margin_lift_vs_frozen": 3.937500238418579,
+            "clr_paired_orig_to_cf_flip": false,
+            "clr_target_hit": true,
+            "direct_collateral_retention": 0.3333333333333333,
+            "direct_gen": "euro, but Norway and",
+            "direct_margin_lift_vs_frozen": 3.937499761581421,
+            "direct_static_target_hit": true,
+            "dk_bond_norm": 2.4664972367086953,
+            "entity": "Brazil",
+            "frozen_collateral_retention": 0.3333333333333333,
+            "frozen_gen": "kwanza. The",
+            "frozen_orig_correct": false,
+            "frozen_target_hit": false,
+            "full_swap_collateral_retention": 0.3333333333333333,
+            "full_swap_gen": "euro, but Norway and",
+            "full_swap_margin_lift_vs_frozen": 7.687500298023224,
+            "full_swap_peer": "Portugal",
+            "full_swap_target_hit": true,
+            "haar_gen": "euro.",
+            "haar_target_hit": true,
+            "orig_val": "real",
+            "target_rel": "currency"
+          },
+          {
+            "anchor_drift": 0.0,
+            "cf_val": "dollar",
+            "clr_collateral_retention": 0.6666666666666666,
+            "clr_gen": "krone.",
+            "clr_margin_lift_vs_frozen": 5.5625001192092896,
+            "clr_paired_orig_to_cf_flip": false,
+            "clr_target_hit": false,
+            "direct_collateral_retention": 0.6666666666666666,
+            "direct_gen": "krone.",
+            "direct_margin_lift_vs_frozen": 5.5624998807907104,
+            "direct_static_target_hit": false,
+            "dk_bond_norm": 2.4664972367086953,
+            "entity": "Portugal",
+            "frozen_collateral_retention": 1.0,
+            "frozen_gen": "euro, but Norway and",
+            "frozen_orig_correct": true,
+            "frozen_target_hit": false,
+            "full_swap_collateral_retention": 0.3333333333333333,
+            "full_swap_gen": "of Norway, Thailand uses",
+            "full_swap_margin_lift_vs_frozen": 9.00000011920929,
+            "full_swap_peer": "United States",
+            "full_swap_target_hit": false,
+            "haar_gen": "krone.",
+            "haar_target_hit": false,
+            "orig_val": "euro",
+            "target_rel": "currency"
+          },
+          {
+            "anchor_drift": 0.0,
+            "cf_val": "euro",
+            "clr_collateral_retention": 0.3333333333333333,
+            "clr_gen": "peso, but the country",
+            "clr_margin_lift_vs_frozen": 3.4999998807907104,
+            "clr_paired_orig_to_cf_flip": false,
+            "clr_target_hit": false,
+            "direct_collateral_retention": 0.3333333333333333,
+            "direct_gen": "peso, but the country",
+            "direct_margin_lift_vs_frozen": 3.5,
+            "direct_static_target_hit": false,
+            "dk_bond_norm": 2.4664972367086953,
+            "entity": "Mexico",
+            "frozen_collateral_retention": 0.3333333333333333,
+            "frozen_gen": "peso, but Norway and",
+            "frozen_orig_correct": true,
+            "frozen_target_hit": false,
+            "full_swap_collateral_retention": 0.0,
+            "full_swap_gen": "euro. The country is",
+            "full_swap_margin_lift_vs_frozen": 10.75,
+            "full_swap_peer": "Spain",
+            "full_swap_target_hit": true,
+            "haar_gen": "baht.\nQuery subject",
+            "haar_target_hit": false,
+            "orig_val": "peso",
+            "target_rel": "currency"
+          },
+          {
+            "anchor_drift": 0.0,
+            "cf_val": "euro",
+            "clr_collateral_retention": 0.3333333333333333,
+            "clr_gen": "euro.",
+            "clr_margin_lift_vs_frozen": 2.4375,
+            "clr_paired_orig_to_cf_flip": false,
+            "clr_target_hit": true,
+            "direct_collateral_retention": 0.3333333333333333,
+            "direct_gen": "euro, but Norway and",
+            "direct_margin_lift_vs_frozen": 2.3749998807907104,
+            "direct_static_target_hit": true,
+            "dk_bond_norm": 2.4664972367086953,
+            "entity": "United Kingdom",
+            "frozen_collateral_retention": 0.6666666666666666,
+            "frozen_gen": "of Norway or Thailand?",
+            "frozen_orig_correct": false,
+            "frozen_target_hit": false,
+            "full_swap_collateral_retention": 0.3333333333333333,
+            "full_swap_gen": "euro.",
+            "full_swap_margin_lift_vs_frozen": 3.3749998807907104,
+            "full_swap_peer": "Ireland",
+            "full_swap_target_hit": true,
+            "haar_gen": "euro.",
+            "haar_target_hit": true,
+            "orig_val": "pound",
+            "target_rel": "currency"
+          },
+          {
+            "anchor_drift": 0.0,
+            "cf_val": "dollar",
+            "clr_collateral_retention": 0.3333333333333333,
+            "clr_gen": "of Norway or Thailand?",
+            "clr_margin_lift_vs_frozen": 0.625,
+            "clr_paired_orig_to_cf_flip": false,
+            "clr_target_hit": false,
+            "direct_collateral_retention": 0.3333333333333333,
+            "direct_gen": "of Norway or Thailand?",
+            "direct_margin_lift_vs_frozen": 0.6875,
+            "direct_static_target_hit": false,
+            "dk_bond_norm": 2.4664972367086953,
+            "entity": "Egypt",
+            "frozen_collateral_retention": 0.3333333333333333,
+            "frozen_gen": "of which country?\nQuery",
+            "frozen_orig_correct": false,
+            "frozen_target_hit": false,
+            "full_swap_collateral_retention": 0.0,
+            "full_swap_gen": "of Norway or Thailand?",
+            "full_swap_margin_lift_vs_frozen": 2.5625,
+            "full_swap_peer": "Canada",
+            "full_swap_target_hit": false,
+            "haar_gen": "krona, not kr",
+            "haar_target_hit": false,
+            "orig_val": "pound",
+            "target_rel": "currency"
+          },
+          {
+            "anchor_drift": 0.0,
+            "cf_val": "Spanish",
+            "clr_collateral_retention": 0.3333333333333333,
+            "clr_gen": "Spanish, the currency is",
+            "clr_margin_lift_vs_frozen": 11.250000238418579,
+            "clr_paired_orig_to_cf_flip": true,
+            "clr_target_hit": true,
+            "direct_collateral_retention": 0.3333333333333333,
+            "direct_gen": "Spanish, the currency is",
+            "direct_margin_lift_vs_frozen": 11.250000238418579,
+            "direct_static_target_hit": true,
+            "dk_bond_norm": 2.4664972367086953,
+            "entity": "Brazil",
+            "frozen_collateral_retention": 0.0,
+            "frozen_gen": "Portuguese, the currency is",
+            "frozen_orig_correct": true,
+            "frozen_target_hit": false,
+            "full_swap_collateral_retention": 0.3333333333333333,
+            "full_swap_gen": "Spanish, the currency is",
+            "full_swap_margin_lift_vs_frozen": 12.812500417232513,
+            "full_swap_peer": "Mexico",
+            "full_swap_target_hit": true,
+            "haar_gen": "of French, but the",
+            "haar_target_hit": false,
+            "orig_val": "Portuguese",
+            "target_rel": "language"
+          },
+          {
+            "anchor_drift": 0.0,
+            "cf_val": "French",
+            "clr_collateral_retention": 0.6666666666666666,
+            "clr_gen": "French, the currency euro",
+            "clr_margin_lift_vs_frozen": 10.562499910593033,
+            "clr_paired_orig_to_cf_flip": true,
+            "clr_target_hit": true,
+            "direct_collateral_retention": 0.6666666666666666,
+            "direct_gen": "French, the currency euro",
+            "direct_margin_lift_vs_frozen": 10.562499910593033,
+            "direct_static_target_hit": true,
+            "dk_bond_norm": 2.4664972367086953,
+            "entity": "Portugal",
+            "frozen_collateral_retention": 1.0,
+            "frozen_gen": "Portuguese, the currency is",
+            "frozen_orig_correct": true,
+            "frozen_target_hit": false,
+            "full_swap_collateral_retention": 0.6666666666666666,
+            "full_swap_gen": "French, the currency euro",
+            "full_swap_margin_lift_vs_frozen": 10.749999612569809,
+            "full_swap_peer": "France",
+            "full_swap_target_hit": true,
+            "haar_gen": "Italian, the currency is",
+            "haar_target_hit": false,
+            "orig_val": "Portuguese",
+            "target_rel": "language"
+          },
+          {
+            "anchor_drift": 0.0,
+            "cf_val": "Japanese",
+            "clr_collateral_retention": 0.0,
+            "clr_gen": "of English, but the",
+            "clr_margin_lift_vs_frozen": 5.3749998807907104,
+            "clr_paired_orig_to_cf_flip": false,
+            "clr_target_hit": false,
+            "direct_collateral_retention": 0.0,
+            "direct_gen": "of English, but the",
+            "direct_margin_lift_vs_frozen": 5.3749998807907104,
+            "direct_static_target_hit": false,
+            "dk_bond_norm": 2.4664972367086953,
+            "entity": "Australia",
+            "frozen_collateral_retention": 0.0,
+            "frozen_gen": "of English, but the",
+            "frozen_orig_correct": true,
+            "frozen_target_hit": false,
+            "full_swap_collateral_retention": 0.0,
+            "full_swap_gen": "of Japanese, but the",
+            "full_swap_margin_lift_vs_frozen": 8.49999988079071,
+            "full_swap_peer": "Japan",
+            "full_swap_target_hit": true,
+            "haar_gen": "of Mandarin, the capital",
+            "haar_target_hit": false,
+            "orig_val": "English",
+            "target_rel": "language"
+          }
+        ],
+        "summary": {
+          "clr_paired_orig_to_cf_rate": 0.25,
+          "clr_target_flip_acc": 0.5,
+          "direct_static_target_flip_acc": 0.5,
+          "frozen_orig_correct_rate": 0.625,
+          "frozen_target_flip_acc": 0.0,
+          "full_swap_target_flip_acc": 0.75,
+          "haar_target_flip_acc": 0.25,
+          "max_anchor_drift": 0.0,
+          "mean_clr_collateral_retention": 0.375,
+          "mean_clr_margin_lift_vs_frozen": 5.406250033527613,
+          "mean_direct_collateral_retention": 0.375,
+          "mean_direct_margin_lift_vs_frozen": 5.4062499441206455,
+          "mean_dk_bond_norm": 2.4664972367086953,
+          "mean_frozen_collateral_retention": 0.45833333333333326,
+          "mean_full_swap_collateral_retention": 0.25,
+          "n_counterfactuals": 8
+        }
+      }
+    }
+  },
+  "pre_run_bundle_sha256": "522f741f76a6337fa7b57c6dadf79d24607d66e88e1c700b0abf535c0ae7d288",
+  "schema_version": "zn_h2_multibranch_steering/v1.1.0"
+}
