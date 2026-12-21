@@ -319,6 +319,24 @@ _LAZY_EXPORTS: dict[str, str] = {
     "fp_abelian_torus_project": "living_nonabelian_gauge_substrate",
     "fp_clone_holonomy_commutator_probe": "living_nonabelian_gauge_substrate",
     "fp_gauge_centered_hankel_step": "living_nonabelian_gauge_substrate",
+    # .hankel_realization (Past-Future Hankel Realization, Born-QMPS & Living CliffordCLR)
+    "AmplitudeHankelResult": "hankel_realization",
+    "JordanWielandtCheckResult": "hankel_realization",
+    "LivingCliffordCLRConfig": "hankel_realization",
+    "LivingCliffordCLRHankel": "hankel_realization",
+    "OperatorIntertwiningResult": "hankel_realization",
+    "StaticBalancedHankelWFA": "hankel_realization",
+    "StaticBornQMPSHankel": "hankel_realization",
+    "StaticPairwiseWPMISVD": "hankel_realization",
+    "build_stinespring_dilation": "hankel_realization",
+    "evaluate_3bit_parity_separation": "hankel_realization",
+    "evaluate_reset_forgetting_gate": "hankel_realization",
+    "fit_orthogonal_procrustes_anchors": "hankel_realization",
+    "run_two_path_commutation_test": "hankel_realization",
+    "sample_haar_orthogonal": "hankel_realization",
+    "solve_operator_intertwining_orthogonal": "hankel_realization",
+    "verify_jordan_wielandt_coherence_capital": "hankel_realization",
+    "weighted_amplitude_hankel": "hankel_realization",
 }
 
 __all__ = [
@@ -595,6 +613,23 @@ __all__ = [
     "fp_abelian_torus_project",
     "fp_clone_holonomy_commutator_probe",
     "fp_gauge_centered_hankel_step",
+    "AmplitudeHankelResult",
+    "JordanWielandtCheckResult",
+    "LivingCliffordCLRConfig",
+    "LivingCliffordCLRHankel",
+    "OperatorIntertwiningResult",
+    "StaticBalancedHankelWFA",
+    "StaticBornQMPSHankel",
+    "StaticPairwiseWPMISVD",
+    "build_stinespring_dilation",
+    "evaluate_3bit_parity_separation",
+    "evaluate_reset_forgetting_gate",
+    "fit_orthogonal_procrustes_anchors",
+    "run_two_path_commutation_test",
+    "sample_haar_orthogonal",
+    "solve_operator_intertwining_orthogonal",
+    "verify_jordan_wielandt_coherence_capital",
+    "weighted_amplitude_hankel",
 ]
 
 
