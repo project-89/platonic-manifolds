@@ -1,0 +1,648 @@
+{
+  "all_passed": true,
+  "bundle_manifest": {
+    "experiments/zn_h2_multibranch_steering/exp_zn_h2_multibranch_steering.py": "2843a7315a5cff2f2f3e72b7d365ef4cae0fbe87e5b031a0385bb7b49e563387",
+    "zero_nn/hankel_realization.py": "a6189f0f32146bca2446ec4cc559798312ee5d3dbb8aa7bbab9357724f092102"
+  },
+  "confirmatory": true,
+  "dryrun_verification": {
+    "donor_core": {
+      "dim_eff": 25,
+      "donor_continent_excluded": true,
+      "entanglement_identity_residual": 4.440892098500626e-16,
+      "entanglement_pr": 12.741015734227949,
+      "entanglement_s2": 2.5448263749272892,
+      "n_branch_features": 67,
+      "n_test_entities": 12,
+      "n_train_entities": 26,
+      "procrustes_orth_err": 7.867879009841174e-15
+    },
+    "mode": "dry_run_synthetic_donor_decoding_verification",
+    "passed": true,
+    "recipient_baseline_recall": 1.0,
+    "test1_single_injection_cross_language": {
+      "ctrl_haar_random": {
+        "n_swaps": 12,
+        "per_branch_acc": {
+          "capital": 0.0,
+          "continent": 0.16666666666666666,
+          "currency": 0.3333333333333333,
+          "language": 0.25
+        },
+        "sample_first_pair": {
+          "all4_hit": false,
+          "base": "Brazil",
+          "branches": {
+            "capital": {
+              "hit": false,
+              "orig": "brasilia",
+              "p_want": 0.017791720114177234,
+              "pred": "beijing",
+              "want": "washington"
+            },
+            "continent": {
+              "hit": false,
+              "orig": "south america",
+              "p_want": 0.07497228981841371,
+              "pred": "south america",
+              "want": "north america"
+            },
+            "currency": {
+              "hit": false,
+              "orig": "real",
+              "p_want": 0.159766691892872,
+              "pred": "yuan",
+              "want": "dollar"
+            },
+            "language": {
+              "hit": false,
+              "orig": "portuguese",
+              "p_want": 0.19968429688923994,
+              "pred": "mandarin",
+              "want": "english"
+            }
+          },
+          "donor": "United States"
+        },
+        "simultaneous_all4_acc": 0.0,
+        "simultaneous_differing_branches_acc": 0.0
+      },
+      "ctrl_language_centroid": {
+        "n_swaps": 12,
+        "per_branch_acc": {
+          "capital": 0.0,
+          "continent": 0.08333333333333333,
+          "currency": 0.3333333333333333,
+          "language": 1.0
+        },
+        "sample_first_pair": {
+          "all4_hit": false,
+          "base": "Brazil",
+          "branches": {
+            "capital": {
+              "hit": false,
+              "orig": "brasilia",
+              "p_want": 0.08736869109531865,
+              "pred": "wellington",
+              "want": "washington"
+            },
+            "continent": {
+              "hit": false,
+              "orig": "south america",
+              "p_want": 0.4405181236444479,
+              "pred": "oceania",
+              "want": "north america"
+            },
+            "currency": {
+              "hit": true,
+              "orig": "real",
+              "p_want": 0.9897856566977319,
+              "pred": "dollar",
+              "want": "dollar"
+            },
+            "language": {
+              "hit": true,
+              "orig": "portuguese",
+              "p_want": 0.9915907510307075,
+              "pred": "english",
+              "want": "english"
+            }
+          },
+          "donor": "United States"
+        },
+        "simultaneous_all4_acc": 0.0,
+        "simultaneous_differing_branches_acc": 0.0
+      },
+      "oracle_donor_hidden": {
+        "n_swaps": 12,
+        "per_branch_acc": {
+          "capital": 1.0,
+          "continent": 1.0,
+          "currency": 1.0,
+          "language": 1.0
+        },
+        "sample_first_pair": {
+          "all4_hit": true,
+          "base": "Brazil",
+          "branches": {
+            "capital": {
+              "hit": true,
+              "orig": "brasilia",
+              "p_want": 0.5607003816956729,
+              "pred": "washington",
+              "want": "washington"
+            },
+            "continent": {
+              "hit": true,
+              "orig": "south america",
+              "p_want": 0.992226935545964,
+              "pred": "north america",
+              "want": "north america"
+            },
+            "currency": {
+              "hit": true,
+              "orig": "real",
+              "p_want": 0.9767368228318878,
+              "pred": "dollar",
+              "want": "dollar"
+            },
+            "language": {
+              "hit": true,
+              "orig": "portuguese",
+              "p_want": 0.9808404785983708,
+              "pred": "english",
+              "want": "english"
+            }
+          },
+          "donor": "United States"
+        },
+        "simultaneous_all4_acc": 1.0,
+        "simultaneous_differing_branches_acc": 1.0
+      },
+      "zero_nn_physics": {
+        "n_swaps": 12,
+        "per_branch_acc": {
+          "capital": 0.3333333333333333,
+          "continent": 0.5833333333333334,
+          "currency": 0.75,
+          "language": 1.0
+        },
+        "sample_first_pair": {
+          "all4_hit": true,
+          "base": "Brazil",
+          "branches": {
+            "capital": {
+              "hit": true,
+              "orig": "brasilia",
+              "p_want": 0.31741149974486216,
+              "pred": "washington",
+              "want": "washington"
+            },
+            "continent": {
+              "hit": true,
+              "orig": "south america",
+              "p_want": 0.43677904015392033,
+              "pred": "north america",
+              "want": "north america"
+            },
+            "currency": {
+              "hit": true,
+              "orig": "real",
+              "p_want": 0.9836709474309288,
+              "pred": "dollar",
+              "want": "dollar"
+            },
+            "language": {
+              "hit": true,
+              "orig": "portuguese",
+              "p_want": 0.9866864918544273,
+              "pred": "english",
+              "want": "english"
+            }
+          },
+          "donor": "United States"
+        },
+        "simultaneous_all4_acc": 0.3333333333333333,
+        "simultaneous_differing_branches_acc": 0.3333333333333333
+      }
+    },
+    "test1_single_injection_same_language": {
+      "ctrl_haar_random": {
+        "n_swaps": 12,
+        "per_branch_acc": {
+          "capital": 0.0,
+          "continent": 0.16666666666666666,
+          "currency": 0.25,
+          "language": 0.5
+        },
+        "sample_first_pair": {
+          "all4_hit": false,
+          "base": "Brazil",
+          "branches": {
+            "capital": {
+              "hit": false,
+              "orig": "brasilia",
+              "p_want": 0.0010726252346349742,
+              "pred": "bogota",
+              "want": "lisbon"
+            },
+            "continent": {
+              "hit": false,
+              "orig": "south america",
+              "p_want": 0.0016510255079590025,
+              "pred": "south america",
+              "want": "europe"
+            },
+            "currency": {
+              "hit": false,
+              "orig": "real",
+              "p_want": 0.03156457191630089,
+              "pred": "dollar",
+              "want": "euro"
+            },
+            "language": {
+              "hit": false,
+              "orig": "portuguese",
+              "p_want": 0.02876401968924121,
+              "pred": "english",
+              "want": "portuguese"
+            }
+          },
+          "donor": "Portugal"
+        },
+        "simultaneous_all4_acc": 0.0,
+        "simultaneous_differing_branches_acc": 0.0
+      },
+      "ctrl_language_centroid": {
+        "n_swaps": 12,
+        "per_branch_acc": {
+          "capital": 0.0,
+          "continent": 0.16666666666666666,
+          "currency": 0.3333333333333333,
+          "language": 1.0
+        },
+        "sample_first_pair": {
+          "all4_hit": false,
+          "base": "Brazil",
+          "branches": {
+            "capital": {
+              "hit": false,
+              "orig": "brasilia",
+              "p_want": 0.0006215003645619058,
+              "pred": "luanda",
+              "want": "lisbon"
+            },
+            "continent": {
+              "hit": false,
+              "orig": "south america",
+              "p_want": 0.0024304965667554957,
+              "pred": "africa",
+              "want": "europe"
+            },
+            "currency": {
+              "hit": false,
+              "orig": "real",
+              "p_want": 0.01207663959272515,
+              "pred": "kwanza",
+              "want": "euro"
+            },
+            "language": {
+              "hit": true,
+              "orig": "portuguese",
+              "p_want": 0.9969815670257343,
+              "pred": "portuguese",
+              "want": "portuguese"
+            }
+          },
+          "donor": "Portugal"
+        },
+        "simultaneous_all4_acc": 0.0,
+        "simultaneous_differing_branches_acc": 0.0
+      },
+      "oracle_donor_hidden": {
+        "n_swaps": 12,
+        "per_branch_acc": {
+          "capital": 1.0,
+          "continent": 1.0,
+          "currency": 1.0,
+          "language": 1.0
+        },
+        "sample_first_pair": {
+          "all4_hit": true,
+          "base": "Brazil",
+          "branches": {
+            "capital": {
+              "hit": true,
+              "orig": "brasilia",
+              "p_want": 0.96475701643448,
+              "pred": "lisbon",
+              "want": "lisbon"
+            },
+            "continent": {
+              "hit": true,
+              "orig": "south america",
+              "p_want": 0.989507591754097,
+              "pred": "europe",
+              "want": "europe"
+            },
+            "currency": {
+              "hit": true,
+              "orig": "real",
+              "p_want": 0.9682303187555985,
+              "pred": "euro",
+              "want": "euro"
+            },
+            "language": {
+              "hit": true,
+              "orig": "portuguese",
+              "p_want": 0.9925428356930865,
+              "pred": "portuguese",
+              "want": "portuguese"
+            }
+          },
+          "donor": "Portugal"
+        },
+        "simultaneous_all4_acc": 1.0,
+        "simultaneous_differing_branches_acc": 1.0
+      },
+      "zero_nn_physics": {
+        "n_swaps": 12,
+        "per_branch_acc": {
+          "capital": 0.3333333333333333,
+          "continent": 0.5833333333333334,
+          "currency": 0.75,
+          "language": 1.0
+        },
+        "sample_first_pair": {
+          "all4_hit": true,
+          "base": "Brazil",
+          "branches": {
+            "capital": {
+              "hit": true,
+              "orig": "brasilia",
+              "p_want": 0.7900369911249029,
+              "pred": "lisbon",
+              "want": "lisbon"
+            },
+            "continent": {
+              "hit": true,
+              "orig": "south america",
+              "p_want": 0.8318572878385357,
+              "pred": "europe",
+              "want": "europe"
+            },
+            "currency": {
+              "hit": true,
+              "orig": "real",
+              "p_want": 0.9035298763408122,
+              "pred": "euro",
+              "want": "euro"
+            },
+            "language": {
+              "hit": true,
+              "orig": "portuguese",
+              "p_want": 0.9419904586963211,
+              "pred": "portuguese",
+              "want": "portuguese"
+            }
+          },
+          "donor": "Portugal"
+        },
+        "simultaneous_all4_acc": 0.3333333333333333,
+        "simultaneous_differing_branches_acc": 0.3333333333333333
+      }
+    },
+    "test2_counterfactual_external_living_swap": {
+      "per_swap": [
+        {
+          "anchor_drift": 0.0,
+          "cf_val": "euro",
+          "clr_collateral_retention": 0.3333333333333333,
+          "clr_margin_lift_vs_frozen": 5.174617616408256,
+          "clr_paired_orig_to_cf_flip": false,
+          "clr_shared_collateral_retention": 0.5,
+          "clr_target_hit": true,
+          "cos_clr_direct": 0.9999993885997274,
+          "direct_collateral_retention": 0.3333333333333333,
+          "direct_margin_lift_vs_frozen": 5.183318259365384,
+          "direct_shared_collateral_retention": 0.5,
+          "direct_static_target_hit": true,
+          "dk_bond_norm": 2.4664972367086953,
+          "entity": "Brazil",
+          "frozen_orig_correct": false,
+          "frozen_target_hit": false,
+          "full_swap_collateral_retention": 0.3333333333333333,
+          "full_swap_peer": "Portugal",
+          "full_swap_shared_collateral_retention": 0.5,
+          "full_swap_target_hit": true,
+          "haar_collateral_retention": 0.3333333333333333,
+          "haar_shared_collateral_retention": 0.5,
+          "haar_target_hit": false,
+          "orig_val": "real",
+          "target_rel": "currency"
+        },
+        {
+          "anchor_drift": 0.0,
+          "cf_val": "dollar",
+          "clr_collateral_retention": 0.6666666666666666,
+          "clr_margin_lift_vs_frozen": 8.3688719888729,
+          "clr_paired_orig_to_cf_flip": true,
+          "clr_shared_collateral_retention": 0.5,
+          "clr_target_hit": true,
+          "cos_clr_direct": 0.9999994508933745,
+          "direct_collateral_retention": 0.6666666666666666,
+          "direct_margin_lift_vs_frozen": 8.378695902913305,
+          "direct_shared_collateral_retention": 0.5,
+          "direct_static_target_hit": true,
+          "dk_bond_norm": 2.4664972367086953,
+          "entity": "Portugal",
+          "frozen_orig_correct": true,
+          "frozen_target_hit": false,
+          "full_swap_collateral_retention": 0.0,
+          "full_swap_peer": "United States",
+          "full_swap_shared_collateral_retention": 0.0,
+          "full_swap_target_hit": true,
+          "haar_collateral_retention": 0.0,
+          "haar_shared_collateral_retention": 0.0,
+          "haar_target_hit": true,
+          "orig_val": "euro",
+          "target_rel": "currency"
+        },
+        {
+          "anchor_drift": 0.0,
+          "cf_val": "euro",
+          "clr_collateral_retention": 0.6666666666666666,
+          "clr_margin_lift_vs_frozen": 8.989068620813255,
+          "clr_paired_orig_to_cf_flip": true,
+          "clr_shared_collateral_retention": 0.5,
+          "clr_target_hit": true,
+          "cos_clr_direct": 0.9999993785693806,
+          "direct_collateral_retention": 0.6666666666666666,
+          "direct_margin_lift_vs_frozen": 9.001870586769163,
+          "direct_shared_collateral_retention": 0.5,
+          "direct_static_target_hit": true,
+          "dk_bond_norm": 2.4664972367086953,
+          "entity": "Mexico",
+          "frozen_orig_correct": true,
+          "frozen_target_hit": false,
+          "full_swap_collateral_retention": 0.3333333333333333,
+          "full_swap_peer": "Spain",
+          "full_swap_shared_collateral_retention": 0.5,
+          "full_swap_target_hit": true,
+          "haar_collateral_retention": 0.3333333333333333,
+          "haar_shared_collateral_retention": 0.5,
+          "haar_target_hit": false,
+          "orig_val": "peso",
+          "target_rel": "currency"
+        },
+        {
+          "anchor_drift": 0.0,
+          "cf_val": "euro",
+          "clr_collateral_retention": 0.6666666666666666,
+          "clr_margin_lift_vs_frozen": 11.456633714095048,
+          "clr_paired_orig_to_cf_flip": true,
+          "clr_shared_collateral_retention": 1.0,
+          "clr_target_hit": true,
+          "cos_clr_direct": 0.9999994893778736,
+          "direct_collateral_retention": 0.6666666666666666,
+          "direct_margin_lift_vs_frozen": 11.465913997689277,
+          "direct_shared_collateral_retention": 1.0,
+          "direct_static_target_hit": true,
+          "dk_bond_norm": 2.4664972367086953,
+          "entity": "United Kingdom",
+          "frozen_orig_correct": true,
+          "frozen_target_hit": false,
+          "full_swap_collateral_retention": 0.6666666666666666,
+          "full_swap_peer": "Ireland",
+          "full_swap_shared_collateral_retention": 1.0,
+          "full_swap_target_hit": true,
+          "haar_collateral_retention": 0.3333333333333333,
+          "haar_shared_collateral_retention": 0.5,
+          "haar_target_hit": false,
+          "orig_val": "pound",
+          "target_rel": "currency"
+        },
+        {
+          "anchor_drift": 0.0,
+          "cf_val": "dollar",
+          "clr_collateral_retention": 0.3333333333333333,
+          "clr_margin_lift_vs_frozen": 7.780592382946386,
+          "clr_paired_orig_to_cf_flip": false,
+          "clr_shared_collateral_retention": 0.5,
+          "clr_target_hit": false,
+          "cos_clr_direct": 0.9999994594274701,
+          "direct_collateral_retention": 0.3333333333333333,
+          "direct_margin_lift_vs_frozen": 7.790676047459046,
+          "direct_shared_collateral_retention": 0.5,
+          "direct_static_target_hit": false,
+          "dk_bond_norm": 2.4664972367086953,
+          "entity": "Egypt",
+          "frozen_orig_correct": true,
+          "frozen_target_hit": false,
+          "full_swap_collateral_retention": 0.0,
+          "full_swap_peer": "Canada",
+          "full_swap_shared_collateral_retention": 0.0,
+          "full_swap_target_hit": true,
+          "haar_collateral_retention": 0.0,
+          "haar_shared_collateral_retention": 0.0,
+          "haar_target_hit": false,
+          "orig_val": "pound",
+          "target_rel": "currency"
+        },
+        {
+          "anchor_drift": 0.0,
+          "cf_val": "spanish",
+          "clr_collateral_retention": 0.3333333333333333,
+          "clr_margin_lift_vs_frozen": 10.523102807757695,
+          "clr_paired_orig_to_cf_flip": true,
+          "clr_shared_collateral_retention": 0.5,
+          "clr_target_hit": true,
+          "cos_clr_direct": 0.9999996016885877,
+          "direct_collateral_retention": 0.3333333333333333,
+          "direct_margin_lift_vs_frozen": 10.532118515823404,
+          "direct_shared_collateral_retention": 0.5,
+          "direct_static_target_hit": true,
+          "dk_bond_norm": 2.4664972367086953,
+          "entity": "Brazil",
+          "frozen_orig_correct": true,
+          "frozen_target_hit": false,
+          "full_swap_collateral_retention": 0.3333333333333333,
+          "full_swap_peer": "Mexico",
+          "full_swap_shared_collateral_retention": 0.5,
+          "full_swap_target_hit": true,
+          "haar_collateral_retention": 0.0,
+          "haar_shared_collateral_retention": 0.0,
+          "haar_target_hit": false,
+          "orig_val": "portuguese",
+          "target_rel": "language"
+        },
+        {
+          "anchor_drift": 0.0,
+          "cf_val": "french",
+          "clr_collateral_retention": 0.6666666666666666,
+          "clr_margin_lift_vs_frozen": 9.031185486588653,
+          "clr_paired_orig_to_cf_flip": true,
+          "clr_shared_collateral_retention": 1.0,
+          "clr_target_hit": true,
+          "cos_clr_direct": 0.9999995330307185,
+          "direct_collateral_retention": 0.6666666666666666,
+          "direct_margin_lift_vs_frozen": 9.039307058504907,
+          "direct_shared_collateral_retention": 1.0,
+          "direct_static_target_hit": true,
+          "dk_bond_norm": 2.4664972367086953,
+          "entity": "Portugal",
+          "frozen_orig_correct": true,
+          "frozen_target_hit": false,
+          "full_swap_collateral_retention": 0.6666666666666666,
+          "full_swap_peer": "France",
+          "full_swap_shared_collateral_retention": 1.0,
+          "full_swap_target_hit": true,
+          "haar_collateral_retention": 0.0,
+          "haar_shared_collateral_retention": 0.0,
+          "haar_target_hit": false,
+          "orig_val": "portuguese",
+          "target_rel": "language"
+        },
+        {
+          "anchor_drift": 0.0,
+          "cf_val": "japanese",
+          "clr_collateral_retention": 1.0,
+          "clr_margin_lift_vs_frozen": 5.3387703590803435,
+          "clr_paired_orig_to_cf_flip": false,
+          "clr_shared_collateral_retention": 1.0,
+          "clr_target_hit": false,
+          "cos_clr_direct": 0.999999490126159,
+          "direct_collateral_retention": 1.0,
+          "direct_margin_lift_vs_frozen": 5.349018219039416,
+          "direct_shared_collateral_retention": 1.0,
+          "direct_static_target_hit": false,
+          "dk_bond_norm": 2.4664972367086953,
+          "entity": "Australia",
+          "frozen_orig_correct": true,
+          "frozen_target_hit": false,
+          "full_swap_collateral_retention": 0.0,
+          "full_swap_peer": "Japan",
+          "full_swap_shared_collateral_retention": 0.0,
+          "full_swap_target_hit": true,
+          "haar_collateral_retention": 0.3333333333333333,
+          "haar_shared_collateral_retention": 0.5,
+          "haar_target_hit": false,
+          "orig_val": "english",
+          "target_rel": "language"
+        }
+      ],
+      "summary": {
+        "clr_paired_orig_to_cf_rate": 0.625,
+        "clr_target_flip_acc": 0.75,
+        "direct_static_target_flip_acc": 0.75,
+        "frozen_orig_correct_rate": 0.875,
+        "frozen_target_flip_acc": 0.0,
+        "full_swap_target_flip_acc": 1.0,
+        "haar_target_flip_acc": 0.125,
+        "max_anchor_drift": 0.0,
+        "mean_clr_collateral_retention": 0.5833333333333333,
+        "mean_clr_margin_lift_vs_frozen": 8.332855372070316,
+        "mean_clr_shared_collateral_retention": 0.6875,
+        "mean_cos_clr_direct": 0.9999994739641614,
+        "mean_direct_collateral_retention": 0.5833333333333333,
+        "mean_direct_margin_lift_vs_frozen": 8.342614823445487,
+        "mean_dk_bond_norm": 2.4664972367086953,
+        "mean_full_swap_collateral_retention": 0.29166666666666663,
+        "mean_full_swap_shared_collateral_retention": 0.4375,
+        "mean_haar_collateral_retention": 0.16666666666666666,
+        "n_counterfactuals": 8,
+        "scope_note": "Tests external physics-core attribute editing behind frozen R in O(D) against direct-static, full-entity-swap, frozen, and Haar controls."
+      }
+    }
+  },
+  "epistemic_tier": "PRELIMINARY / EXPLORATORY",
+  "experiment": "ZN-H2",
+  "git": {
+    "branch": "research/living-zeronn",
+    "dirty": false,
+    "head": "498f5eaca6677523f3ce861b35f3985ae6280b08"
+  },
+  "mode": "dry-run",
+  "pre_run_bundle_sha256": "522f741f76a6337fa7b57c6dadf79d24607d66e88e1c700b0abf535c0ae7d288",
+  "schema_version": "zn_h2_multibranch_steering/v1.1.0"
+}
