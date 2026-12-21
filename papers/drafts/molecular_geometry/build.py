@@ -505,9 +505,405 @@ def cross_family(c):
         label(c, W, y - 3, f"{o_ind:.1%}", 8.8, "Label", color, "right")
 
 
+def _open_sq(c, x, y, color=DARK, half=2.6):
+    c.setStrokeColor(HexColor(color))
+    c.setLineWidth(1.1)
+    c.setFillColor(HexColor("#FFFFFF"))
+    c.rect(x - half, y - half, 2 * half, 2 * half, fill=1, stroke=1)
+
+
+def wording_blind_transport(c):
+    l17 = DATA["isomer_steering"]["l17"]
+    l18 = DATA["isomer_steering"]["l18"]
+    q17, o17 = l17["models"]["qwen"]["arms"], l17["models"]["olmo2"]["arms"]
+    q18, o18 = l18["models"]["qwen"]["l16_fresh"], l18["models"]["olmo2"]["l16_fresh"]
+
+    # Panel A: Wording-blind full-sentence progression (L17 -> L18, L16_FRESH)
+    label(c, 0, 206, "A    WORDING-BLIND TRANSPORT (L17→L18)", 8.5, "Label", DARK)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(5, 194, 2.9, fill=1, stroke=0)
+    label(c, 11, 191, "OLMo-2 cut24", 7.7, "Label", TEAL)
+    _open_sq(c, 84, 194, DARK, 2.4)
+    label(c, 90, 191, "Qwen2.5 cut21", 7.7, "Label", DARK)
+    c.setDash([2, 2])
+    line(c, 164, 194, 176, 194, RUST, 1.0)
+    c.setDash()
+    label(c, 180, 191, "Chance 50%", 7.7, "Label", RUST)
+
+    def px(f):
+        return 86 + ((f - 0.25) / 0.50) * 140
+
+    for pct in (30, 40, 50, 60, 70):
+        x = px(pct / 100.0)
+        if pct == 50:
+            c.setDash([2, 2])
+            line(c, x, 28, x, 185, RUST, 0.95)
+            c.setDash()
+        else:
+            line(c, x, 28, x, 185)
+        label(c, x, 15, f"{pct}%", 8.0, "Sans", MUTED, "center")
+    label(c, 156, 3, "Individual accuracy (L16_FRESH, full)", 7.8, "Sans", MUTED, "center")
+
+    rows_a = [
+        ("Colon single", o17["colon_single"], q17["colon_single"], False),
+        ("Colon cascade", o17["colon_cascade"], q17["colon_cascade"], False),
+        ("Raw ft α=0.5", o17["frame_transport_a05"], q17["frame_transport_a05"], False),
+        ("Norm ft α=0.5", o18["dyn_wc_a05"], q18["dyn_wc_a05"], False),
+        ("Const post-only", o18["const_post_only"], q18["const_post_only"], False),
+        ("Dyn post-only", o18["dyn_post_only"], q18["dyn_post_only"], True),
+        ("Dyn w/ colon (N)", o18["dyn_with_colon"], q18["dyn_with_colon"], True),
+        ("Label swap (N)", o18["dyn_with_colon_swap"], q18["dyn_with_colon_swap"], False),
+    ]
+    for (title, o_arm, q_arm, bold), y in zip(rows_a, [175, 156, 137, 118, 99, 80, 61, 42]):
+        is_swap = title.startswith("Label")
+        oc = RUST if is_swap else TEAL
+        qc = RUST if is_swap else DARK
+        label(c, 0, y - 3, title, 8.1, "Label" if bold else "Sans", oc if bold else INK)
+        line(c, px(o_arm["ind_ci"][0]), y + 3.2, px(o_arm["ind_ci"][1]), y + 3.2, oc, 1.5)
+        c.setFillColor(HexColor(oc))
+        c.circle(px(o_arm["ind"]), y + 3.2, 3.0, fill=1, stroke=0)
+        line(c, px(q_arm["ind_ci"][0]), y - 3.2, px(q_arm["ind_ci"][1]), y - 3.2, qc, 1.3)
+        _open_sq(c, px(q_arm["ind"]), y - 3.2, qc, 2.5)
+        if y > 45:
+            line(c, 0, y - 9.5, 228, y - 9.5, "#E2ECEE", 0.5)
+
+    # Panel B: Deconfounded paired-difference effects (pp, 95% CIs)
+    label(c, 246, 206, "B    DECONFOUNDED EFFECTS (95% CI, pp)", 8.5, "Label", DARK)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(251, 194, 2.9, fill=1, stroke=0)
+    label(c, 257, 191, "OLMo-2", 7.7, "Label", TEAL)
+    _open_sq(c, 304, 194, DARK, 2.4)
+    label(c, 310, 191, "Qwen2.5", 7.7, "Label", DARK)
+    c.setDash([2, 2])
+    line(c, 360, 194, 372, 194, RUST, 1.0)
+    c.setDash()
+    label(c, 376, 191, "0 pp (values at right)", 7.7, "Sans", MUTED)
+
+    def rx(pp_val):
+        return 342 + ((pp_val - (-4.5)) / 15.0) * 110
+
+    for pp_tick in (-4, 0, 4, 8):
+        x = rx(pp_tick)
+        if pp_tick == 0:
+            c.setDash([2, 2])
+            line(c, x, 28, x, 185, RUST, 0.95)
+            c.setDash()
+        else:
+            line(c, x, 28, x, 185)
+        lbl = f"+{pp_tick}" if pp_tick > 0 else str(pp_tick)
+        label(c, x, 15, lbl, 8.0, "Sans", MUTED, "center")
+    label(c, 397, 3, "Paired difference (percentage points)", 7.8, "Sans", MUTED, "center")
+
+    qc18, oc18 = q18["contrasts"], o18["contrasts"]
+    rows_b = [
+        ("Norm α=0.5 (ind)", oc18["norm_restore_at_a0.5_ind"], qc18["norm_restore_at_a0.5_ind"]),
+        ("Routing (ind, R)", oc18["routing_post_only_ind"], qc18["routing_post_only_ind"]),
+        ("Routing (ass, R)", oc18["routing_post_only_ass"], qc18["routing_post_only_ass"]),
+        ("Colon toggle (ind)", oc18["pure_colon_cov_ind"], qc18["pure_colon_cov_ind"]),
+        ("Colon toggle (ass)", oc18["pure_colon_cov_ass"], qc18["pure_colon_cov_ass"]),
+        ("Live−Stat (W5/6)", l17["gates"]["W6"]["live_minus_static_e2e_ind"], l17["gates"]["W5"]["live_minus_static_e2e_ind"]),
+    ]
+    for (title, od, qd), y in zip(rows_b, [171, 146, 121, 96, 71, 46]):
+        label(c, 246, y - 3, title, 8.1, "Label" if "Routing" in title or "Norm" in title else "Sans", INK)
+        ov, olo, ohi = od["diff"] * 100, od["ci"][0] * 100, od["ci"][1] * 100
+        qv, qlo, qhi = qd["diff"] * 100, qd["ci"][0] * 100, qd["ci"][1] * 100
+        oc = TEAL if olo > 0 else (RUST if ohi < 0 else MUTED)
+        qc = DARK if qlo > 0 else (RUST if qhi < 0 else MUTED)
+        line(c, rx(olo), y + 4.3, rx(ohi), y + 4.3, oc, 1.5)
+        c.setFillColor(HexColor(oc))
+        c.circle(rx(ov), y + 4.3, 2.9, fill=1, stroke=0)
+        label(c, W, y + 1.5, f"{ov:+.2f}", 7.5, "Label", oc, "right")
+        line(c, rx(qlo), y - 4.3, rx(qhi), y - 4.3, qc, 1.3)
+        _open_sq(c, rx(qv), y - 4.3, qc, 2.4)
+        label(c, W, y - 7.1, f"{qv:+.2f}", 7.5, "Sans", qc, "right")
+        if y > 50:
+            line(c, 246, y - 12.5, W, y - 12.5, "#E2ECEE", 0.5)
+
+
+def broader_scaffolds(c):
+    l19b = DATA["isomer_steering"]["l19b"]
+    qm, om = l19b["models"]["qwen"], l19b["models"]["olmo2"]
+    qa, oa = qm["l19_fresh"], om["l19_fresh"]
+    q2, o2 = qm["attribution_2x2"]["l19_fresh"], om["attribution_2x2"]["l19_fresh"]
+
+    # Panel A: 2x2 ablation + ring-free decomposition on strictly unseen L19_BROADER_FRESH
+    label(c, 0, 206, "A    ZERO-HALOGEN ABLATION (L19_FRESH)", 8.5, "Label", DARK)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(5, 194, 2.9, fill=1, stroke=0)
+    label(c, 11, 191, "OLMo-2 cut24", 7.7, "Label", TEAL)
+    _open_sq(c, 84, 194, DARK, 2.4)
+    label(c, 90, 191, "Qwen2.5 cut21", 7.7, "Label", DARK)
+    c.setDash([2, 2])
+    line(c, 164, 194, 176, 194, RUST, 1.0)
+    c.setDash()
+    label(c, 180, 191, "50%", 7.7, "Label", RUST)
+
+    def px(f):
+        return 86 + ((f - 0.30) / 0.40) * 112
+
+    for pct in (30, 40, 50, 60, 70):
+        x = px(pct / 100.0)
+        if pct == 50:
+            c.setDash([2, 2])
+            line(c, x, 28, x, 185, RUST, 0.95)
+            c.setDash()
+        else:
+            line(c, x, 28, x, 185)
+        label(c, x, 15, f"{pct}%", 8.0, "Sans", MUTED, "center")
+    label(c, 142, 3, "Individual accuracy (900 fresh pairs)", 7.8, "Sans", MUTED, "center")
+
+    rows_a = [
+        ("oldW + oldK (L18)", o2["cells"]["old_wording__old_kernel"], q2["cells"]["old_wording__old_kernel"], False),
+        ("oldW + newK", o2["cells"]["old_wording__new_kernel"], q2["cells"]["old_wording__new_kernel"], False),
+        ("newW + oldK", o2["cells"]["new_wording__old_kernel"], q2["cells"]["new_wording__old_kernel"], False),
+        ("Ring-free count", oa["count_glob_live"], qa["count_glob_live"], False),
+        ("Ring-spec (T2)", oa["primary_ring_live"], qa["primary_ring_live"], True),
+        ("Const post-only", oa["const_post_only"], qa["const_post_only"], False),
+        ("Static e2e", oa["ring_static_e2e"], qa["ring_static_e2e"], False),
+        ("Label swap (T2)", oa["primary_ring_swap"], qa["primary_ring_swap"], False),
+    ]
+    for (title, o_arm, q_arm, bold), y in zip(rows_a, [175, 156, 137, 118, 99, 80, 61, 42]):
+        is_swap = title.startswith("Label")
+        oc = RUST if is_swap else TEAL
+        qc = RUST if is_swap else DARK
+        label(c, 0, y - 3, title, 8.0, "Label" if bold else "Sans", oc if bold else INK)
+        line(c, px(o_arm["ind_ci"][0]), y + 3.4, px(o_arm["ind_ci"][1]), y + 3.4, oc, 1.5)
+        c.setFillColor(HexColor(oc))
+        c.circle(px(o_arm["ind"]), y + 3.4, 2.9, fill=1, stroke=0)
+        label(c, 232, y + 0.8, f"{o_arm['ind']:.1%}", 7.6, "Label", oc, "right")
+        line(c, px(q_arm["ind_ci"][0]), y - 3.4, px(q_arm["ind_ci"][1]), y - 3.4, qc, 1.3)
+        _open_sq(c, px(q_arm["ind"]), y - 3.4, qc, 2.4)
+        label(c, 232, y - 6.0, f"{q_arm['ind']:.1%}", 7.6, "Sans", qc, "right")
+        if y > 45:
+            line(c, 0, y - 9.5, 232, y - 9.5, "#E2ECEE", 0.5)
+
+    # Panel B Top: 3 zero-halogen families (oldW+oldK -> newW+newK + swap)
+    label(c, 248, 206, "B    3 FAMILIES & 2×2 SYNERGY (L19_FRESH)", 8.5, "Label", DARK)
+    c.setFillColor(HexColor(MUTED))
+    c.circle(253, 194, 2.2, fill=1, stroke=0)
+    label(c, 259, 191, "L18 base", 7.5, "Sans", MUTED)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(306, 194, 2.8, fill=1, stroke=0)
+    label(c, 312, 191, "OLMo-2", 7.5, "Label", TEAL)
+    _open_sq(c, 355, 194, DARK, 2.3)
+    label(c, 361, 191, "Qwen", 7.5, "Label", DARK)
+    c.setFillColor(HexColor(RUST))
+    c.circle(398, 194, 2.4, fill=1, stroke=0)
+    label(c, 404, 191, "Swap", 7.5, "Label", RUST)
+
+    def fx(f):
+        return 304 + ((f - 0.30) / 0.40) * 144
+
+    for pct in (30, 50, 70):
+        x = fx(pct / 100.0)
+        if pct == 50:
+            c.setDash([2, 2])
+            line(c, x, 127, x, 184, RUST, 0.9)
+            c.setDash()
+        else:
+            line(c, x, 127, x, 184)
+        label(c, x, 117, f"{pct}%", 7.6, "Sans", MUTED, "center")
+
+    fam_rows = [("Pyridyl", "pyridyl", 174), ("Methyl", "methyl", 155), ("Methoxy", "methoxy", 136)]
+    for flabel, fk, y in fam_rows:
+        label(c, 248, y - 3, flabel, 8.2, "Label", INK)
+        o_old = o2["cells"]["old_wording__old_kernel"]["by_family"][fk]["ind"]
+        o_new = oa["primary_ring_live"]["by_family"][fk]["ind"]
+        o_sw = oa["primary_ring_swap"]["by_family"][fk]["ind"]
+        q_old = q2["cells"]["old_wording__old_kernel"]["by_family"][fk]["ind"]
+        q_new = qa["primary_ring_live"]["by_family"][fk]["ind"]
+        q_sw = qa["primary_ring_swap"]["by_family"][fk]["ind"]
+        line(c, fx(o_old), y + 3.4, fx(o_new), y + 3.4, TEAL, 1.3)
+        c.setFillColor(HexColor(MUTED))
+        c.circle(fx(o_old), y + 3.4, 2.1, fill=1, stroke=0)
+        c.setFillColor(HexColor(TEAL))
+        c.circle(fx(o_new), y + 3.4, 2.9, fill=1, stroke=0)
+        c.setFillColor(HexColor(RUST))
+        c.circle(fx(o_sw), y + 3.4, 2.3, fill=1, stroke=0)
+        label(c, W, y + 0.8, f"{o_new:.1%}", 7.6, "Label", TEAL, "right")
+        line(c, fx(q_old), y - 3.4, fx(q_new), y - 3.4, DARK, 1.1)
+        c.setFillColor(HexColor(MUTED))
+        c.circle(fx(q_old), y - 3.4, 2.1, fill=1, stroke=0)
+        _open_sq(c, fx(q_new), y - 3.4, DARK, 2.4)
+        _open_sq(c, fx(q_sw), y - 3.4, RUST, 2.1)
+        label(c, W, y - 6.0, f"{q_new:.1%}", 7.6, "Sans", DARK, "right")
+
+    # Panel B Bottom: 2x2 interaction synergy (pp, 95% CIs)
+    line(c, 248, 111, W, 111, DARK, 0.7)
+    label(c, 248, 100, "2×2 INTERACTION SYNERGY (pp, 95% CI)", 8.0, "Label", DARK)
+
+    def sx(p):
+        return 304 + ((p - (-0.5)) / 10.0) * 144
+
+    for tick in (0, 4, 8):
+        x = sx(tick)
+        if tick == 0:
+            c.setDash([2, 2])
+            line(c, x, 26, x, 95, RUST, 0.9)
+            c.setDash()
+        else:
+            line(c, x, 26, x, 95)
+        label(c, x, 14, f"+{tick}" if tick > 0 else "0", 7.8, "Sans", MUTED, "center")
+    label(c, 376, 3, "Positive synergy across all 6/6 fresh families (pp)", 7.5, "Sans", MUTED, "center")
+
+    syn_rows = [
+        ("Pooled", o2["diffs_ind"]["interaction_synergy"], q2["diffs_ind"]["interaction_synergy"], 86),
+        ("Methyl", o2["by_family"]["methyl"]["synergy_ind"], q2["by_family"]["methyl"]["synergy_ind"], 69),
+        ("Methoxy", o2["by_family"]["methoxy"]["synergy_ind"], q2["by_family"]["methoxy"]["synergy_ind"], 52),
+        ("Pyridyl", o2["by_family"]["pyridyl"]["synergy_ind"], q2["by_family"]["pyridyl"]["synergy_ind"], 35),
+    ]
+    for slabel, od, qd, y in syn_rows:
+        label(c, 248, y - 3, slabel, 8.0, "Label" if slabel == "Pooled" else "Sans", INK)
+        ov, olo, ohi = od["diff"] * 100, od["ci"][0] * 100, od["ci"][1] * 100
+        qv, qlo, qhi = qd["diff"] * 100, qd["ci"][0] * 100, qd["ci"][1] * 100
+        line(c, sx(olo), y + 3.2, sx(ohi), y + 3.2, TEAL, 1.4)
+        c.setFillColor(HexColor(TEAL))
+        c.circle(sx(ov), y + 3.2, 2.7, fill=1, stroke=0)
+        label(c, W, y + 0.6, f"{ov:+.2f}", 7.4, "Label", TEAL, "right")
+        line(c, sx(qlo), y - 3.2, sx(qhi), y - 3.2, DARK, 1.2)
+        _open_sq(c, sx(qv), y - 3.2, DARK, 2.3)
+        label(c, W, y - 5.8, f"{qv:+.2f}", 7.4, "Sans", DARK, "right")
+
+
+def instruct_free_gen(c):
+    l18 = DATA["isomer_steering"]["l18"]
+    l19a = DATA["isomer_steering"]["l19a"]
+    g19a = l19a["gates"]
+    qm, om = l19a["models"]["qwen"], l19a["models"]["olmo2"]
+
+    # Panel A: Base (L18) -> Instruct (L19A) Forced-Choice transfer & per-set a1..b4
+    label(c, 0, 206, "A    INSTRUCT FORCED CHOICE (L16_FRESH)", 8.5, "Label", DARK)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(5, 194, 2.9, fill=1, stroke=0)
+    label(c, 11, 191, "Qwen-Inst (FC1)", 7.6, "Label", TEAL)
+    _open_sq(c, 89, 194, DARK, 2.3)
+    label(c, 95, 191, "OLMo2-Inst", 7.6, "Label", DARK)
+    c.setFillColor(HexColor(MUTED))
+    c.circle(152, 194, 2.2, fill=1, stroke=0)
+    label(c, 158, 191, "Base (L18)", 7.6, "Sans", MUTED)
+
+    def px(f):
+        return 66 + ((f - 0.25) / 0.75) * 130
+
+    for pct in (30, 50, 70, 90):
+        x = px(pct / 100.0)
+        if pct == 50:
+            c.setDash([2, 2])
+            line(c, x, 28, x, 185, RUST, 0.95)
+            c.setDash()
+        else:
+            line(c, x, 28, x, 185)
+        label(c, x, 15, f"{pct}%", 8.0, "Sans", MUTED, "center")
+    label(c, 134, 3, "Individual accuracy (right: pooled; sets show Qwen-Inst)", 7.4, "Sans", MUTED, "center")
+
+    # Top pooled base -> instruct rows
+    q_base = l18["models"]["qwen"]["l16_fresh"]["dyn_post_only"]["ind"]
+    o_base = l18["models"]["olmo2"]["l16_fresh"]["dyn_post_only"]["ind"]
+    q_inst = g19a["FC1"]["dyn_post_only"]["ind"]
+    o_inst = g19a["FC2"]["dyn_post_only"]["ind"]
+    label(c, 0, 174, "Qwen pooled", 8.1, "Label", TEAL)
+    line(c, px(q_base), 177, px(q_inst), 177, TEAL, 1.5)
+    c.setFillColor(HexColor(MUTED))
+    c.circle(px(q_base), 177, 2.4, fill=1, stroke=0)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(px(q_inst), 177, 3.2, fill=1, stroke=0)
+    label(c, 232, 174, f"{q_inst:.1%}", 8.0, "Label", TEAL, "right")
+
+    label(c, 0, 159, "OLMo2 pooled", 8.1, "Label", DARK)
+    line(c, px(o_base), 162, px(o_inst), 162, DARK, 1.3)
+    c.setFillColor(HexColor(MUTED))
+    c.circle(px(o_base), 162, 2.4, fill=1, stroke=0)
+    _open_sq(c, px(o_inst), 162, DARK, 2.6)
+    label(c, 232, 159, f"{o_inst:.1%}", 8.0, "Label", DARK, "right")
+    line(c, 0, 151, 232, 151, DARK, 0.7)
+
+    set_order = sorted(("a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4"),
+                       key=lambda s: qm["fc_by_set"][s]["live"], reverse=True)
+    q_pass = set(g19a["FC1"]["breadth_passing_sets"])
+    for sn, y in zip(set_order, [140, 126, 112, 98, 84, 70, 56, 42]):
+        qv = qm["fc_by_set"][sn]["live"]
+        ov = om["fc_by_set"][sn]["live"]
+        qc = TEAL if sn in q_pass else RUST
+        label(c, 0, y - 3, f"Set {sn}", 8.2, "Label" if sn in q_pass else "Sans", qc if sn in q_pass else INK)
+        line(c, px(min(qv, ov)), y, px(max(qv, ov)), y, RULE, 1.0)
+        _open_sq(c, px(ov), y, RUST if ov < 0.45 else DARK, 2.4)
+        c.setFillColor(HexColor(qc))
+        c.circle(px(qv), y, 3.1, fill=1, stroke=0)
+        label(c, 232, y - 3, f"{qv:.1%}", 8.0, "Label", qc, "right")
+
+    # Panel B: Closed-loop free generation (primary alpha=0.75 vs diagnostic alpha=1.0)
+    label(c, 248, 206, "B    CLOSED-LOOP FREE GEN (180 PAIRS)", 8.5, "Label", DARK)
+    c.setFillColor(HexColor(TEAL))
+    c.circle(253, 194, 2.9, fill=1, stroke=0)
+    label(c, 259, 191, "pair_disc", 7.6, "Label", TEAL)
+    _open_sq(c, 308, 194, DARK, 2.3)
+    label(c, 314, 191, "exact3", 7.6, "Label", DARK)
+    c.setFillColor(HexColor(RUST))
+    c.circle(353, 194, 2.4, fill=1, stroke=0)
+    label(c, 359, 191, "swap pd", 7.6, "Label", RUST)
+    label(c, W, 191, "pd / ex3", 7.5, "Sans", MUTED, "right")
+
+    def rx(f):
+        return 338 + ((f - 0.25) / 0.55) * 106
+
+    for pct in (30, 50, 70):
+        x = rx(pct / 100.0)
+        if pct == 50:
+            c.setDash([2, 2])
+            line(c, x, 102, x, 185, RUST, 0.95)
+            line(c, x, 28, x, 82, RUST, 0.95)
+            c.setDash()
+        else:
+            line(c, x, 102, x, 185)
+            line(c, x, 28, x, 82)
+        label(c, x, 15, f"{pct}%", 8.0, "Sans", MUTED, "center")
+    c.setDash([1.5, 2.5])
+    line(c, rx(1 / 3), 102, rx(1 / 3), 185, MUTED, 0.7)
+    line(c, rx(1 / 3), 28, rx(1 / 3), 82, MUTED, 0.7)
+    c.setDash()
+    label(c, 391, 3, "First-sentence accuracy (dashed 33.3% / 50%)", 7.5, "Sans", MUTED, "center")
+
+    fg_prim = [
+        ("FG1 Qwen open*", g19a["FG1"]["dyn_post_only"], g19a["FG1"]["label_swap"]["pair_disc"], True, 172),
+        ("FG3 Qwen direct", g19a["FG3"]["dyn_post_only"], g19a["FG3"]["label_swap"]["pair_disc"], True, 152),
+        ("FG2 OLMo2 open", g19a["FG2"]["dyn_post_only"], g19a["FG2"]["label_swap"]["pair_disc"], False, 132),
+        ("FG4 OLMo2 dir.", g19a["FG4"]["dyn_post_only"], g19a["FG4"]["label_swap"]["pair_disc"], False, 112),
+    ]
+    for title, arm, sw_pd, passed, y in fg_prim:
+        col = TEAL if passed else MUTED
+        label(c, 248, y - 3, title, 8.0, "Label" if passed else "Sans", col if passed else INK)
+        line(c, rx(arm["pair_disc_ci"][0]), y + 3.0, rx(arm["pair_disc_ci"][1]), y + 3.0, col, 1.5)
+        c.setFillColor(HexColor(col))
+        c.circle(rx(arm["pair_disc"]), y + 3.0, 3.0, fill=1, stroke=0)
+        c.setFillColor(HexColor(RUST))
+        c.circle(rx(sw_pd), y + 3.0, 2.3, fill=1, stroke=0)
+        line(c, rx(arm["exact3_ci"][0]), y - 3.2, rx(arm["exact3_ci"][1]), y - 3.2, DARK, 1.2)
+        _open_sq(c, rx(arm["exact3"]), y - 3.2, DARK, 2.3)
+        label(c, W, y - 3, f"{arm['pair_disc']:.1%}/{arm['exact3']:.0%}", 7.5, "Label" if passed else "Sans", col, "right")
+
+    line(c, 248, 98, W, 98, DARK, 0.7)
+    label(c, 248, 88, "DIAGNOSTIC α=1.0 (NON-GATING)", 7.9, "Label", DARK)
+    fg_diag = [
+        ("Qwen direct α=1", qm["fg_diag_a10"]["gen_term_direct"], 73),
+        ("OLMo2 dir. α=1", om["fg_diag_a10"]["gen_term_direct"], 55),
+        ("OLMo2 open α=1", om["fg_diag_a10"]["gen_spatial_open"], 37),
+    ]
+    for title, arm, y in fg_diag:
+        label(c, 248, y - 3, title, 8.0, "Label", INK)
+        line(c, rx(arm["pair_disc_ci"][0]), y + 3.0, rx(arm["pair_disc_ci"][1]), y + 3.0, TEAL, 1.5)
+        c.setFillColor(HexColor(TEAL))
+        c.circle(rx(arm["pair_disc"]), y + 3.0, 3.0, fill=1, stroke=0)
+        line(c, rx(arm["exact3_ci"][0]), y - 3.2, rx(arm["exact3_ci"][1]), y - 3.2, DARK, 1.2)
+        _open_sq(c, rx(arm["exact3"]), y - 3.2, DARK, 2.3)
+        label(c, W, y - 3, f"{arm['pair_disc']:.1%}/{arm['exact3']:.0%}", 7.5, "Label", TEAL, "right")
+
+
 PLOTS = {"transfer": (transfer, 138), "classes": (classes, 143), "triple": (triple, 226),
          "states": (states, 193), "choices": (choices, 99), "isomer_steering": (isomer_steering, 226),
-         "prefix_branch": (prefix_branch, 212), "cross_family": (cross_family, 212)}
+         "prefix_branch": (prefix_branch, 212), "cross_family": (cross_family, 212),
+         "wording_blind_transport": (wording_blind_transport, 218),
+         "broader_scaffolds": (broader_scaffolds, 218),
+         "instruct_free_gen": (instruct_free_gen, 218)}
 
 
 def export_plots():

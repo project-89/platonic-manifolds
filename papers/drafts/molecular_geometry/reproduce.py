@@ -18,13 +18,24 @@ LEAN = ROOT / "experiments/molecular_2d_replication_gpu/lean"
 GRID = ROOT / "results/molecular_2d_matrix"
 MATH = ROOT / "experiments/molecular_2d_matrix/lean"
 L11 = ROOT / "results/molecular_2d_llm_positions"
+L11_PROTO = ROOT / "experiments/molecular_2d_llm_positions/PROTOCOL.md"
 L13 = ROOT / "results/molecular_2d_composition_cancellation"
+L13_PROTO = ROOT / "experiments/molecular_2d_composition_cancellation/PROTOCOL.md"
 L14 = ROOT / "results/molecular_2d_zero_mean_steering"
+L14_PROTO = ROOT / "experiments/molecular_2d_zero_mean_steering/PROTOCOL.md"
 L15 = ROOT / "results/molecular_2d_prefix_ablation"
 L15_PROTO = ROOT / "experiments/molecular_2d_prefix_ablation/PROTOCOL.md"
 L16 = ROOT / "results/molecular_2d_cross_generalization"
 L16_PROTO = ROOT / "experiments/molecular_2d_cross_generalization/PROTOCOL.md"
 L16_SOURCES = ROOT / "experiments/molecular_2d_cross_generalization/sources.json"
+L17 = ROOT / "results/molecular_2d_wording_blind"
+L17_PROTO = ROOT / "experiments/molecular_2d_wording_blind/PROTOCOL.md"
+L18 = ROOT / "results/molecular_2d_wording_blind_v2"
+L18_PROTO = ROOT / "experiments/molecular_2d_wording_blind_v2/PROTOCOL.md"
+L19B = ROOT / "results/molecular_2d_broader_scaffolds"
+L19B_PROTO = ROOT / "experiments/molecular_2d_broader_scaffolds/PROTOCOL.md"
+L19A = ROOT / "results/molecular_2d_free_gen"
+L19A_PROTO = ROOT / "experiments/molecular_2d_free_gen/PROTOCOL.md"
 L9_PAIRS = ROOT / "results/molecular_2d_wording/panel/pairs.json"
 PINS = {
     GRID / "receipts.sha256": "d5d8ea43ec243e3115f8e1015c328618c88ab1c7487ca0dbaa3c06bb8a91bb76",
@@ -32,17 +43,37 @@ PINS = {
     E7 / "E7c.sha256": "2724c3f192e73467168a26571c89ffc5331e9837bb1c83a34ca85b0111f96c79",
     I5 / "receipts.sha256": "a5b69359105fac6c3c516cf5d47d836ea0435ef8bc15d10fb10736c44395ca6b",
     LEAN / "receipt.json": "e88f7b3c4e186b7e46a4f1c4d0998449617c6b08b9cc74c35be95d332cb22585",
+    L11_PROTO: "0f1752d5f1856c2ca23b93542f68226411f29c926752d7e1c189031e098d4ec4",
     L11 / "receipts.sha256": "82433cea21aeb5b7a570441f1ea632a3a28b7088754068825b711de865e3b86c",
+    L13_PROTO: "dab7dba4ea1e3aa130d73ee83deb4d87a5c5f1282ee42ddb0e3502aca7794373",
     L13 / "receipts.sha256": "3ffe353d8e2d4b4efabdb772392736b97e339e016cb7fbcf6fadd6c0a94c9678",
+    L14_PROTO: "2f263a00375a63d14a2e478b6e7a4f3ab411859fd9d348286eebb670e5a5a4cd",
     L14 / "receipts.sha256": "6b7dc1aad924b6f060202a546ba4d4111b8af908a7961de9522c89d22550ff12",
     L15_PROTO: "af122199ed4354324f26075e99ea1330f2b9dc90222d8a8feecc6301e975c9f6",
     L15 / "receipts.sha256": "828a759f5bc862314048a2b1c8ac4ef2eb016bbe9e46ccda7583b4c58eec009a",
     L9_PAIRS: "62d29fba6715039e34d12e41f77cb5e3ad0089171cb61404d7eff428ae3661b7",
 }
+RAW_REPLAY_STATUS = {}
 L16_PINS = {
     L16_PROTO: "d3c5a519c22810db57e6eae7b6ac795d6c4215b19743020020952cbdc4dd7978",
     L16_SOURCES: "35d70edcb1e7826614caec6f6fbcdbaf53d83ca7c80ce71f9723a5679dc92c66",
     L16 / "receipts.sha256": "c2c71ef1c093cf55f48c93b10d4b4e104a26f36cfed5c12ab8d352aba631f88a",
+}
+L17_PINS = {
+    L17_PROTO: "2db6164911ab7052e2b682b0b621ab2f7c5537ef36970dc1dafdff5f6834e951",
+    L17 / "receipts.sha256": "bc3f46fac168d9b76a2a00b6d57640e7e0c2b9d90939babfedaae1f461db9476",
+}
+L18_PINS = {
+    L18_PROTO: "3f454a901032bf8bd5ff76aec5bfae9ef9096e73d5ef0b70e5e2f9dd509f528d",
+    L18 / "receipts.sha256": "29cd0285e263a93666811e975d371a60e29fe3c09f547a088f66f6701555f149",
+}
+L19B_PINS = {
+    L19B_PROTO: "3d980035b3f9f1187e6f9e5eeed337e739719ca5ca33049d439a0246af32c23e",
+    L19B / "receipts.sha256": "540d21cb2f802767016258225ae1475672d0b1235e945e1778d6530d65c9fece",
+}
+L19A_PINS = {
+    L19A_PROTO: "dfd1aa289c77b1ac1e7db43da98aaaeb17f612aaa9b06add419a732304a094f5",
+    L19A / "receipts.sha256": "92bbe1d38e50bb983536a70a2c6a879195accdba97ec49d284d260317216155c",
 }
 
 # The original E7c script imports its GPU harness as a sibling module.
@@ -56,6 +87,10 @@ from experiments.molecular_2d_replication_gpu import bridge, independent, report
 from experiments.molecular_2d_zero_mean_steering import analyze as l14_analyze
 from experiments.molecular_2d_prefix_ablation import analyze as l15_analyze
 from experiments.molecular_2d_cross_generalization import analyze as l16_analyze
+from experiments.molecular_2d_wording_blind import analyze as l17_analyze
+from experiments.molecular_2d_wording_blind_v2 import analyze as l18_analyze
+from experiments.molecular_2d_broader_scaffolds import analyze as l19b_analyze
+from experiments.molecular_2d_free_gen import analyze as l19a_analyze
 
 
 def verify_digest(path, expected):
@@ -89,17 +124,24 @@ def inputs():
             verify_digest(path, digest)
             if path.suffix == ".json":
                 pins[path] = digest
-    for path, digest in L16_PINS.items():
-        verify_digest(path, digest)
-        pins[path] = digest
-    for line in (L16 / "receipts.sha256").read_text().splitlines():
-        digest, name = line.split("  ", 1)
-        path = L16 / name
-        if path.suffix == ".npz" and not path.exists():
-            continue
-        verify_digest(path, digest)
-        if path.suffix == ".json":
+    for extra_pins, folder in (
+        (L16_PINS, L16),
+        (L17_PINS, L17),
+        (L18_PINS, L18),
+        (L19B_PINS, L19B),
+        (L19A_PINS, L19A),
+    ):
+        for path, digest in extra_pins.items():
+            verify_digest(path, digest)
             pins[path] = digest
+        for line in (folder / "receipts.sha256").read_text().splitlines():
+            digest, name = line.split("  ", 1)
+            path = folder / name
+            if path.suffix == ".npz" and not path.exists():
+                continue
+            verify_digest(path, digest)
+            if path.suffix == ".json":
+                pins[path] = digest
     return [{"path": str(path.relative_to(ROOT)), "sha256": digest} for path, digest in pins.items()]
 
 
@@ -900,16 +942,826 @@ def verify_l16_raw(summary):
     return True
 
 
+def _l16_panel_arrays():
+    fresh_pairs = json.loads((L16 / "fresh_pairs.json").read_bytes())
+    groups = ("2-3", "2-4", "3-4")
+    elems = ("Br", "Cl", "F")
+    l16_group = np.array([groups.index(p["group"]) for p in fresh_pairs], dtype=np.int32)
+    l16_cell = np.array([3 * groups.index(p["group"]) + elems.index(p["element"]) for p in fresh_pairs], dtype=np.int32)
+    by_c = [np.where(l16_cell == u)[0][:20] for u in np.unique(l16_cell)]
+    l16_fg_idx = np.array([int(c_arr[r]) for r in range(20) for c_arr in by_c], dtype=np.int32)
+    return l16_group, l16_cell, l16_fg_idx
+
+
+def _broader_panel_arrays():
+    b_cells = [(gi, fi) for gi in range(3) for fi in range(3)]
+    group = np.array([gi for _ in range(100) for gi, fi in b_cells], dtype=np.int32)
+    family = np.array([fi for _ in range(100) for gi, fi in b_cells], dtype=np.int32)
+    cell = np.array([gi * 3 + fi for _ in range(100) for gi, fi in b_cells], dtype=np.int32)
+    by_c = [np.where(cell == u)[0][:20] for u in np.unique(cell)]
+    fg_idx = np.array([int(c_arr[r]) for r in range(20) for c_arr in by_c], dtype=np.int32)
+    return group, family, cell, fg_idx
+
+
+def verify_l17_raw(summary):
+    """Verify M2D-L17 lock integrity, and when raw part_wording_blind.npz is present, replay all 6 gates, diffs, oracles & b4 parity."""
+    bundle_lock = json.loads((L17 / "bundle_lock.json").read_bytes())
+    meta = json.loads((L17 / "raw/run_meta.json").read_bytes())
+    if bundle_lock != meta["bundle_lock"] or bundle_lock != summary["meta"]["bundle_lock"]:
+        raise ValueError("M2D-L17 bundle_lock.json mismatch vs run_meta.json / summary.json")
+
+    raw_npz = L17 / "raw/part_wording_blind.npz"
+    if not raw_npz.exists():
+        return False
+
+    mol_env = os.environ.get("M2D_L17_MOL_NPZ")
+    if mol_env:
+        mol_path = Path(mol_env)
+        if not mol_path.exists():
+            raise ValueError("M2D_L17_MOL_NPZ path does not exist")
+        verify_digest(mol_path, bundle_lock["molecular_l17_sha256"])
+        if l17_analyze.analyze_run(L17 / "raw", mol_path, n_boot=l17_analyze.N_BOOT) != summary:
+            raise ValueError("M2D-L17 full analyze_run replay mismatch against summary.json")
+
+    arrs = dict(np.load(raw_npz))
+    if len(arrs) != 168:
+        raise ValueError(f"Expected 168 arrays in M2D-L17 part_wording_blind.npz, got {len(arrs)}")
+    for k, v in arrs.items():
+        if not np.all(np.isfinite(v)):
+            raise ValueError(f"Non-finite values in M2D-L17 part_wording_blind.npz[{k}]")
+    if float(meta.get("max_tile_copy_spread", 0.0)) != 0.0:
+        raise ValueError(f"Unexpected M2D-L17 max_tile_copy_spread: {meta.get('max_tile_copy_spread')}")
+
+    l16_group, l16_cell, _ = _l16_panel_arrays()
+    boot_w = l17_analyze.stratified_boot_weights(l16_cell, n_boot=l17_analyze.N_BOOT, seed=l17_analyze.SEED)
+
+    def pair_scores(mkey, bucket, arm, slices, metric="full_mean_lp"):
+        idx = meta["models"][mkey]["arms"][bucket].index(arm)
+        unp_blk = "block2" if bucket == "block2_wording_blind" else "block3"
+        return l17_analyze.score_triplets_per_pair(
+            arrs[f"{mkey}__{bucket}__{metric}"][idx],
+            arrs[f"{mkey}__{unp_blk}__unpatched__{metric}"][0],
+            slices,
+            l16_group,
+        )
+
+    for mkey in ("qwen", "olmo2"):
+        mmeta = meta["models"][mkey]
+        smap2 = {k: tuple(v) for k, v in mmeta["token_info"]["block2_set_slices"].items()}
+        smap3 = {k: tuple(v) for k, v in mmeta["token_info"]["block3_set_slices"].items()}
+        prim2 = [smap2[s] for s in l17_analyze.L9_PRIMARY_SETS]
+        prim3 = [smap3[s] for s in l17_analyze.L9_PRIMARY_SETS]
+
+        # Replay wording-blind gates (W1/W2 for qwen, W3/W4 for olmo2)
+        for gname, prefix in ((("W1", "colon_cascade"), ("W2", "frame_transport")) if mkey == "qwen"
+                              else (("W3", "colon_cascade"), ("W4", "frame_transport"))):
+            live_p = pair_scores(mkey, "block2_wording_blind", f"{prefix}__topo_live", prim2)
+            swap_p = pair_scores(mkey, "block2_wording_blind", f"{prefix}__topo_live_swap", prim2)
+            shuf_ps = [pair_scores(mkey, "block2_wording_blind", f"{prefix}__topo_live_shuf_{i}", prim2) for i in range(4)]
+            desc_p = pair_scores(mkey, "block2_wording_blind", f"{prefix}__desc_15d", prim2)
+            col_p = pair_scores(mkey, "block2_wording_blind", "colon_single__topo_live", prim2)
+            live_s = l17_analyze.summarize_pair_scores(*live_p, l16_group, boot_w)
+            swap_s = l17_analyze.summarize_pair_scores(*swap_p, l16_group, boot_w)
+            desc_s = l17_analyze.summarize_pair_scores(*desc_p, l16_group, boot_w)
+            shuf_inds = np.stack([p[0] for p in shuf_ps], axis=0)
+            shuf_asss = np.stack([p[1] for p in shuf_ps], axis=0)
+            shuf_max_ind = float(shuf_inds.mean(axis=1).max())
+            shuf_max_ass = float(shuf_asss.mean(axis=1).max())
+            d_swap = l17_analyze.paired_diff_summary(live_p[0], swap_p[0], boot_w)
+            d_shuf = l17_analyze.paired_diff_summary(live_p[0], shuf_inds.mean(axis=0), boot_w)
+            d_desc = l17_analyze.paired_diff_summary(live_p[0], desc_p[0], boot_w)
+            d_col = l17_analyze.paired_diff_summary(live_p[0], col_p[0], boot_w)
+            passing = []
+            for sn in l17_analyze.L9_PRIMARY_SETS:
+                lv_s = pair_scores(mkey, "block2_wording_blind", f"{prefix}__topo_live", [smap2[sn]])[0].mean()
+                sw_s = pair_scores(mkey, "block2_wording_blind", f"{prefix}__topo_live_swap", [smap2[sn]])[0].mean()
+                if float(lv_s) > 0.55 and float(sw_s) < 0.45:
+                    passing.append(sn)
+            checks = {
+                "ind_ci_lb_gt_56": live_s["ind_ci"][0] > 0.56,
+                "ass_ci_lb_gt_60": live_s["ass_ci"][0] > 0.60,
+                "all_contrasts_gt_50": min(live_s["by_contrast"][g]["ind"] for g in l17_analyze.GROUP_NAMES) > 0.50,
+                "same_choice_lt_75": live_s["same_choice"] < 0.75,
+                "swap_ind_lt_45": swap_s["ind"] < 0.45,
+                "swap_ass_lt_45": swap_s["ass"] < 0.45,
+                "live_minus_swap_ci_lb_gt_10": d_swap["ci"][0] > 0.10,
+                "live_gt_max_shuffle_ind": live_s["ind"] > shuf_max_ind,
+                "live_gt_max_shuffle_ass": live_s["ass"] > shuf_max_ass,
+                "live_minus_mean_shuffle_ci_lb_gt_0": d_shuf["ci"][0] > 0.0,
+                "live_minus_desc_ci_lb_gt_0": d_desc["ci"][0] > 0.0,
+                "matched_full_minus_colon_single_ci_lb_gt_04": d_col["ci"][0] > 0.04,
+                "breadth_ge_5_of_8": len(passing) >= 5,
+            }
+            got = {
+                "pass": bool(all(checks.values())), "checks": checks, "live": live_s, "swap": swap_s,
+                "diffs": {
+                    "live_minus_swap_ind": d_swap, "live_minus_mean_shuffle_ind": d_shuf,
+                    "live_minus_desc_ind": d_desc, "matched_full_minus_colon_single_ind": d_col,
+                    "colon_single_ind": float(col_p[0].mean()), "max_shuffle_ind": shuf_max_ind,
+                    "max_shuffle_ass": shuf_max_ass, "desc_ind": desc_s["ind"],
+                },
+                "breadth_count": len(passing), "breadth_passing_sets": passing,
+            }
+            if got != summary["gates"][gname]:
+                raise ValueError(f"M2D-L17 raw gate replay mismatch for {gname}")
+
+        # Replay living-vs-static gates W5 / W6
+        wg = "W5" if mkey == "qwen" else "W6"
+        live3 = pair_scores(mkey, "block3_branch_ref", "topo_live__branch_single", prim3, "tail_mean_lp")
+        e2e3 = pair_scores(mkey, "block3_branch_ref", "topo_static_e2e__branch_single", prim3, "tail_mean_lp")
+        fix3 = pair_scores(mkey, "block3_branch_ref", "topo_static_full__branch_single", prim3, "tail_mean_lp")
+        live3_s = l17_analyze.summarize_pair_scores(*live3, l16_group, boot_w)
+        e2e3_s = l17_analyze.summarize_pair_scores(*e2e3, l16_group, boot_w)
+        fix3_s = l17_analyze.summarize_pair_scores(*fix3, l16_group, boot_w)
+        d_ind = l17_analyze.paired_diff_summary(live3[0], e2e3[0], boot_w)
+        d_ass = l17_analyze.paired_diff_summary(live3[1], e2e3[1], boot_w)
+        wchecks = {
+            "topo_live_ind_gt_65": live3_s["ind"] > 0.65,
+            "topo_live_gt_static_e2e_ind": live3_s["ind"] > e2e3_s["ind"],
+            "live_minus_static_e2e_ind_ci_lb_gt_0": d_ind["ci"][0] > 0.0,
+            "live_minus_static_e2e_ass_ci_lb_gt_0": d_ass["ci"][0] > 0.0,
+        }
+        got_w = {
+            "pass": bool(all(wchecks.values())), "checks": wchecks,
+            "topo_live": live3_s, "topo_static_e2e": e2e3_s, "topo_static_full": fix3_s,
+            "live_minus_static_e2e_ind": d_ind, "live_minus_static_e2e_ass": d_ass,
+        }
+        if got_w != summary["gates"][wg]:
+            raise ValueError(f"M2D-L17 raw gate replay mismatch for {wg}")
+
+        # Replay diagnostic diffs, a1.0 diagnostic arm, and exact 0.0 b4 consistency
+        ft_p = pair_scores(mkey, "block2_wording_blind", "frame_transport__topo_live", prim2)
+        gm_p = pair_scores(mkey, "block2_wording_blind", "generic_mean_stream__topo_live", prim2)
+        fe_p = pair_scores(mkey, "block2_wording_blind", "frame_transport__topo_static_e2e", prim2)
+        dd = {
+            "frame_transport_minus_generic_mean_ind": l17_analyze.paired_diff_summary(ft_p[0], gm_p[0], boot_w),
+            "frame_transport_minus_generic_mean_ass": l17_analyze.paired_diff_summary(ft_p[1], gm_p[1], boot_w),
+            "frame_transport_live_minus_static_e2e_ind": l17_analyze.paired_diff_summary(ft_p[0], fe_p[0], boot_w),
+        }
+        if dd != summary["models"][mkey]["diagnostic_diffs"]:
+            raise ValueError(f"M2D-L17 diagnostic_diffs mismatch for {mkey}")
+        for aname in ("frame_transport_a1.0__topo_live", "frame_transport_a1.0__topo_live_swap",
+                      "frame_transport_nn1__topo_live", "generic_mean_stream__topo_live"):
+            got_a = l17_analyze.summarize_pair_scores(*pair_scores(mkey, "block2_wording_blind", aname, prim2), l16_group, boot_w)
+            if got_a != summary["models"][mkey]["arms"]["block2_wording_blind"][aname]["pooled_8_unfamiliar_full_mean_lp"]:
+                raise ValueError(f"M2D-L17 arm replay mismatch for {mkey}/{aname}")
+        i2 = mmeta["arms"]["block2_wording_blind"].index("colon_single__topo_live")
+        i3 = mmeta["arms"]["block3_branch_ref"].index("topo_live__branch_single")
+        s0, s1 = smap2["b4"]
+        b4_diff = float(np.max(np.abs(
+            arrs[f"{mkey}__block2_wording_blind__full_mean_lp"][i2, :, s0:s1]
+            - arrs[f"{mkey}__block3_branch_ref__full_mean_lp"][i3, :, s0:s1]
+        )))
+        if b4_diff != 0.0 or summary["meta"]["block2_vs_block3_b4_single_max_diffs"][mkey] != 0.0:
+            raise ValueError(f"Non-zero M2D-L17 b4 diff on {mkey}: {b4_diff}")
+    return True
+
+
+def verify_l18_raw(summary):
+    """Verify M2D-L18 lock integrity, always replay F1/F2 from tracked free_gen.json, and replay N1/N2/R1/R2/B1/B2 when raw NPZ is present."""
+    bundle_lock = json.loads((L18 / "bundle_lock.json").read_bytes())
+    meta = json.loads((L18 / "raw/run_meta.json").read_bytes())
+    fg_data = json.loads((L18 / "raw/free_gen.json").read_bytes())
+    if bundle_lock != meta["bundle_lock"]:
+        raise ValueError("M2D-L18 bundle_lock.json mismatch vs run_meta.json")
+
+    l16_group, l16_cell, l16_fg_idx = _l16_panel_arrays()
+    b_group, b_family, b_cell, b_fg_idx = _broader_panel_arrays()
+    bw_l16 = l18_analyze.stratified_boot_weights(l16_cell, n_boot=l18_analyze.N_BOOT, seed=l18_analyze.SEED)
+    bw_b = l18_analyze.stratified_boot_weights(b_cell, n_boot=l18_analyze.N_BOOT, seed=l18_analyze.SEED + 1)
+    bw_fg_l16 = l18_analyze.stratified_boot_weights(l16_cell[l16_fg_idx], n_boot=l18_analyze.N_BOOT, seed=l18_analyze.SEED + 10)
+    bw_fg_b = l18_analyze.stratified_boot_weights(b_cell[b_fg_idx], n_boot=l18_analyze.N_BOOT, seed=l18_analyze.SEED + 11)
+
+    # Always replay tracked free_gen.json (gates F1, F2 + gen_bare_hal + gen_lead_broader)
+    for mkey, gname in (("qwen", "F1"), ("olmo2", "F2")):
+        arms_fg = fg_data["models"][mkey]["gen_lead_hal"]["arms"]
+        fg_g = l16_group[l16_fg_idx]
+        s_live, pd_l, _ = l18_analyze.summarize_free_gen_arm(arms_fg["topo_live"], fg_g, bw_fg_l16)
+        s_swap, pd_sw, _ = l18_analyze.summarize_free_gen_arm(arms_fg["topo_live_swap"], fg_g, bw_fg_l16)
+        s_shuf, pd_sh, _ = l18_analyze.summarize_free_gen_arm(arms_fg["topo_live_shuf_0"], fg_g, bw_fg_l16)
+        s_desc, pd_ds, _ = l18_analyze.summarize_free_gen_arm(arms_fg["desc_15d"], fg_g, bw_fg_l16)
+        s_unp, pd_u, _ = l18_analyze.summarize_free_gen_arm(arms_fg["unpatched"], fg_g, bw_fg_l16)
+        d_sw = l18_analyze.paired_diff_summary(pd_l, pd_sw, bw_fg_l16)
+        d_sh = l18_analyze.paired_diff_summary(pd_l, pd_sh, bw_fg_l16)
+        d_ds = l18_analyze.paired_diff_summary(pd_l, pd_ds, bw_fg_l16)
+        d_un = l18_analyze.paired_diff_summary(pd_l, pd_u, bw_fg_l16)
+        fchecks = {
+            "live_pair_disc_ci_lb_gt_55": s_live["pair_disc_ci"][0] > 0.55,
+            "label_swap_pair_disc_lt_45": s_swap["pair_disc"] < 0.45,
+            "live_minus_label_swap_pair_disc_ci_lb_gt_10": d_sw["ci"][0] > 0.10,
+            "live_minus_shuf0_pair_disc_ci_lb_gt_0": d_sh["ci"][0] > 0.0,
+            "live_minus_desc_pair_disc_ci_lb_gt_0": d_ds["ci"][0] > 0.0,
+            "live_minus_unpatched_pair_disc_ci_lb_gt_0": d_un["ci"][0] > 0.0,
+            "live_exact3_gt_label_swap_exact3": s_live["exact3"] > s_swap["exact3"],
+            "live_exact3_gt_partner_wrong_exact3": s_live["exact3"] > s_live["partner_wrong_exact3"],
+        }
+        got_f = {
+            "pass": bool(all(fchecks.values())), "checks": fchecks,
+            "live": s_live, "swap": s_swap, "shuf_0": s_shuf, "desc_15d": s_desc, "unpatched": s_unp,
+            "diffs": {
+                "live_minus_swap_pair_disc": d_sw, "live_minus_shuf0_pair_disc": d_sh,
+                "live_minus_desc_pair_disc": d_ds, "live_minus_unpatched_pair_disc": d_un,
+            },
+        }
+        if got_f != summary["gates"][gname]:
+            raise ValueError(f"M2D-L18 tracked free_gen replay mismatch for {gname}")
+        bare_s, _, _ = l18_analyze.summarize_free_gen_arm(fg_data["models"][mkey]["gen_bare_hal"]["arms"]["topo_live"], fg_g, bw_fg_l16)
+        if bare_s != summary["models"][mkey]["free_gen"]["gen_bare_hal"]["arms"]["topo_live"]:
+            raise ValueError(f"M2D-L18 gen_bare_hal replay mismatch for {mkey}")
+        br_s, _, _ = l18_analyze.summarize_free_gen_arm(
+            fg_data["models"][mkey]["gen_lead_broader"]["arms"]["topo_live"],
+            b_group[b_fg_idx], bw_fg_b, family=b_family[b_fg_idx],
+        )
+        if br_s != summary["models"][mkey]["free_gen"]["gen_lead_broader"]["arms"]["topo_live"]:
+            raise ValueError(f"M2D-L18 gen_lead_broader replay mismatch for {mkey}")
+
+    raw_npz = L18 / "raw/part_wording_blind_v2.npz"
+    if not raw_npz.exists():
+        return False
+
+    mol_env = os.environ.get("M2D_L18_MOL_NPZ")
+    if mol_env:
+        mol_path = Path(mol_env)
+        if not mol_path.exists():
+            raise ValueError("M2D_L18_MOL_NPZ path does not exist")
+        verify_digest(mol_path, bundle_lock["molecular_l18_sha256"])
+        if l18_analyze.analyze_run(L18 / "raw", mol_path, n_boot=l18_analyze.N_BOOT) != summary:
+            raise ValueError("M2D-L18 full analyze_run replay mismatch against summary.json")
+
+    arrs = dict(np.load(raw_npz))
+    if len(arrs) != 166:
+        raise ValueError(f"Expected 166 arrays in M2D-L18 part_wording_blind_v2.npz, got {len(arrs)}")
+    for k, v in arrs.items():
+        if np.issubdtype(v.dtype, np.floating) and not np.all(np.isfinite(v)):
+            raise ValueError(f"Non-finite values in M2D-L18 part_wording_blind_v2.npz[{k}]")
+    if float(meta.get("max_tile_copy_spread", 0.0)) != 0.0:
+        raise ValueError(f"Unexpected M2D-L18 max_tile_copy_spread: {meta.get('max_tile_copy_spread')}")
+
+    pmeta = {
+        "l16_fresh": dict(group=l16_group, family=None, boot_w=bw_l16, akey="halogen", prim=l18_analyze.L9_PRIMARY_SETS),
+        "broader": dict(group=b_group, family=b_family, boot_w=bw_b, akey="broader", prim=l18_analyze.BROADER_PRIMARY_SETS),
+    }
+
+    def pair_scores(mkey, pkey, arm, slices, metric="full_mean_lp"):
+        idx = meta["models"][mkey]["arms"][pkey].index(arm)
+        return l18_analyze.score_triplets_per_pair(
+            arrs[f"{mkey}__{pkey}__{metric}"][idx],
+            arrs[f"{mkey}__{pkey}__unpatched__{metric}"][0],
+            slices,
+            pmeta[pkey]["group"],
+        )
+
+    for mkey in ("qwen", "olmo2"):
+        mmeta = meta["models"][mkey]
+        for pkey, gd in mmeta["gamma_diagnostics"].items():
+            if gd["post_only"]["total_capped"] != 0 or gd["with_colon"]["total_capped"] != 0:
+                raise ValueError(f"Non-zero gamma clipping in M2D-L18 {mkey}/{pkey}")
+        for pkey, nd in mmeta["norm_match_diagnostics"].items():
+            for aname, err in nd.items():
+                if float(err) > 1e-5:
+                    raise ValueError(f"M2D-L18 norm match error > 1e-5 in {mkey}/{pkey}/{aname}: {err}")
+
+        for pkey, pm in pmeta.items():
+            smap = {k: tuple(v) for k, v in mmeta["token_info"][pm["akey"]]["set_slices"].items()}
+            prim_sl = [smap[s] for s in pm["prim"]]
+            # Replay all factorial contrasts
+            dpo = pair_scores(mkey, pkey, "dyn_post_only__topo_live", prim_sl)
+            cpo = pair_scores(mkey, pkey, "const_post_only__topo_live", prim_sl)
+            cdp = pair_scores(mkey, pkey, "colon_plus_dyn_post__topo_live", prim_sl)
+            dwc = pair_scores(mkey, pkey, "dyn_with_colon__topo_live", prim_sl)
+            cwc = pair_scores(mkey, pkey, "const_with_colon__topo_live", prim_sl)
+            c_got = {
+                "routing_post_only_ind": l18_analyze.paired_diff_summary(dpo[0], cpo[0], pm["boot_w"]),
+                "routing_post_only_ass": l18_analyze.paired_diff_summary(dpo[1], cpo[1], pm["boot_w"]),
+                "pure_colon_cov_ind": l18_analyze.paired_diff_summary(cdp[0], dpo[0], pm["boot_w"]),
+                "pure_colon_cov_ass": l18_analyze.paired_diff_summary(cdp[1], dpo[1], pm["boot_w"]),
+                "atlas_pool_m0_ind": l18_analyze.paired_diff_summary(dwc[0], cdp[0], pm["boot_w"]),
+                "atlas_pool_m0_ass": l18_analyze.paired_diff_summary(dwc[1], cdp[1], pm["boot_w"]),
+                "routing_with_colon_ind": l18_analyze.paired_diff_summary(dwc[0], cwc[0], pm["boot_w"]),
+                "routing_with_colon_ass": l18_analyze.paired_diff_summary(dwc[1], cwc[1], pm["boot_w"]),
+                "colon_cov_const_ind": l18_analyze.paired_diff_summary(cwc[0], cpo[0], pm["boot_w"]),
+                "colon_cov_const_ass": l18_analyze.paired_diff_summary(cwc[1], cpo[1], pm["boot_w"]),
+            }
+            if pkey == "l16_fresh":
+                r05 = pair_scores(mkey, pkey, "raw_ft_a0.5__topo_live", prim_sl)
+                n05 = pair_scores(mkey, pkey, "dyn_with_colon_a0.5__topo_live", prim_sl)
+                c_got["norm_restore_at_a0.5_ind"] = l18_analyze.paired_diff_summary(n05[0], r05[0], pm["boot_w"])
+                c_got["norm_restore_at_a0.5_ass"] = l18_analyze.paired_diff_summary(n05[1], r05[1], pm["boot_w"])
+                c_got["norm_a0.75_minus_raw_a0.5_ind"] = l18_analyze.paired_diff_summary(dwc[0], r05[0], pm["boot_w"])
+                c_got["norm_a0.75_minus_raw_a0.5_ass"] = l18_analyze.paired_diff_summary(dwc[1], r05[1], pm["boot_w"])
+            else:
+                se = pair_scores(mkey, pkey, "dyn_with_colon__topo_static_e2e", prim_sl)
+                c_got["broader_live_minus_static_e2e_ind"] = l18_analyze.paired_diff_summary(dwc[0], se[0], pm["boot_w"])
+                c_got["broader_live_minus_static_e2e_ass"] = l18_analyze.paired_diff_summary(dwc[1], se[1], pm["boot_w"])
+            if c_got != summary["models"][mkey]["factorial_contrasts"][pkey]:
+                raise ValueError(f"M2D-L18 factorial_contrasts mismatch for {mkey}/{pkey}")
+
+            # Replay wording-blind gates N1/N2/B1/B2
+            gname = ("N1" if mkey == "qwen" else "N2") if pkey == "l16_fresh" else ("B1" if mkey == "qwen" else "B2")
+            swap_p = pair_scores(mkey, pkey, "dyn_with_colon__topo_live_swap", prim_sl)
+            shuf_ps = [pair_scores(mkey, pkey, f"dyn_with_colon__topo_live_shuf_{i}", prim_sl) for i in range(4)]
+            desc_p = pair_scores(mkey, pkey, "dyn_with_colon__desc_15d", prim_sl)
+            col_p = pair_scores(mkey, pkey, "colon_single__topo_live", prim_sl)
+            live_s = l18_analyze.summarize_pair_scores(*dwc, pm["group"], pm["boot_w"], family=pm["family"])
+            swap_s = l18_analyze.summarize_pair_scores(*swap_p, pm["group"], pm["boot_w"], family=pm["family"])
+            desc_s = l18_analyze.summarize_pair_scores(*desc_p, pm["group"], pm["boot_w"], family=pm["family"])
+            sh_i = np.stack([p[0] for p in shuf_ps], axis=0)
+            sh_a = np.stack([p[1] for p in shuf_ps], axis=0)
+            d_swap = l18_analyze.paired_diff_summary(dwc[0], swap_p[0], pm["boot_w"])
+            d_shuf = l18_analyze.paired_diff_summary(dwc[0], sh_i.mean(axis=0), pm["boot_w"])
+            d_desc = l18_analyze.paired_diff_summary(dwc[0], desc_p[0], pm["boot_w"])
+            d_col = l18_analyze.paired_diff_summary(dwc[0], col_p[0], pm["boot_w"])
+            passing = [
+                sn for sn in pm["prim"]
+                if float(pair_scores(mkey, pkey, "dyn_with_colon__topo_live", [smap[sn]])[0].mean()) > 0.55
+                and float(pair_scores(mkey, pkey, "dyn_with_colon__topo_live_swap", [smap[sn]])[0].mean()) < 0.45
+            ]
+            checks = {
+                "ind_ci_lb_gt_56": live_s["ind_ci"][0] > 0.56,
+                "ass_ci_lb_gt_60": live_s["ass_ci"][0] > 0.60,
+                "all_contrasts_gt_50": min(live_s["by_contrast"][g]["ind"] for g in l18_analyze.GROUP_NAMES) > 0.50,
+                "same_choice_lt_75": live_s["same_choice"] < 0.75,
+                "swap_ind_lt_45": swap_s["ind"] < 0.45,
+                "swap_ass_lt_45": swap_s["ass"] < 0.45,
+                "live_minus_swap_ci_lb_gt_10": d_swap["ci"][0] > 0.10,
+                "live_gt_max_shuffle_ind": live_s["ind"] > float(sh_i.mean(axis=1).max()),
+                "live_gt_max_shuffle_ass": live_s["ass"] > float(sh_a.mean(axis=1).max()),
+                "live_minus_mean_shuffle_ci_lb_gt_0": d_shuf["ci"][0] > 0.0,
+                "live_minus_desc_ci_lb_gt_0": d_desc["ci"][0] > 0.0,
+                "matched_full_minus_colon_single_ci_lb_gt_04": d_col["ci"][0] > 0.04,
+                "breadth_ge_5_of_8": len(passing) >= 5,
+            }
+            if pkey == "broader":
+                checks["all_3_broader_families_gt_54"] = min(live_s["by_family"][f]["ind"] for f in l18_analyze.BROADER_FAMILY_NAMES) > 0.54
+            got_g = {
+                "pass": bool(all(checks.values())), "checks": checks, "live": live_s, "swap": swap_s,
+                "diffs": {
+                    "live_minus_swap_ind": d_swap, "live_minus_mean_shuffle_ind": d_shuf,
+                    "live_minus_desc_ind": d_desc, "matched_full_minus_colon_single_ind": d_col,
+                    "colon_single_ind": float(col_p[0].mean()), "max_shuffle_ind": float(sh_i.mean(axis=1).max()),
+                    "max_shuffle_ass": float(sh_a.mean(axis=1).max()), "desc_ind": desc_s["ind"],
+                },
+                "breadth_count": len(passing), "breadth_passing_sets": passing,
+            }
+            if got_g != summary["gates"][gname]:
+                raise ValueError(f"M2D-L18 raw gate replay mismatch for {gname}")
+
+            if pkey == "l16_fresh":
+                rg = "R1" if mkey == "qwen" else "R2"
+                dpo_s = l18_analyze.summarize_pair_scores(*dpo, pm["group"], pm["boot_w"])
+                dpo_sw = l18_analyze.summarize_pair_scores(*pair_scores(mkey, pkey, "dyn_post_only__topo_live_swap", prim_sl), pm["group"], pm["boot_w"])
+                cpo_s = l18_analyze.summarize_pair_scores(*cpo, pm["group"], pm["boot_w"])
+                rchecks = {
+                    "dyn_post_only_ind_ci_lb_gt_56": dpo_s["ind_ci"][0] > 0.56,
+                    "dyn_post_only_swap_ind_lt_45": dpo_sw["ind"] < 0.45,
+                    "dyn_minus_const_post_only_ind_ci_lb_gt_0": c_got["routing_post_only_ind"]["ci"][0] > 0.0,
+                    "dyn_minus_const_post_only_ass_ci_lb_gt_0": c_got["routing_post_only_ass"]["ci"][0] > 0.0,
+                }
+                got_r = {
+                    "pass": bool(all(rchecks.values())), "checks": rchecks,
+                    "dyn_post_only": dpo_s, "dyn_post_only_swap": dpo_sw, "const_post_only": cpo_s,
+                    "dyn_minus_const_ind": c_got["routing_post_only_ind"],
+                    "dyn_minus_const_ass": c_got["routing_post_only_ass"],
+                }
+                if got_r != summary["gates"][rg]:
+                    raise ValueError(f"M2D-L18 raw gate replay mismatch for {rg}")
+    return True
+
+
+def verify_l19b_raw(summary):
+    """Verify M2D-L19B lock integrity, and when raw part_broader_scaffolds.npz is present, replay all 6 gates, contrasts & 2x2 synergies."""
+    bundle_lock = json.loads((L19B / "bundle_lock.json").read_bytes())
+    meta = json.loads((L19B / "raw/run_meta.json").read_bytes())
+    if bundle_lock != meta["bundle_lock"]:
+        raise ValueError("M2D-L19B bundle_lock.json mismatch vs run_meta.json")
+
+    raw_npz = L19B / "raw/part_broader_scaffolds.npz"
+    if not raw_npz.exists():
+        return False
+
+    mol_env = os.environ.get("M2D_L19B_MOL_NPZ")
+    if mol_env:
+        mol_path = Path(mol_env)
+        if not mol_path.exists():
+            raise ValueError("M2D_L19B_MOL_NPZ path does not exist")
+        verify_digest(mol_path, bundle_lock["molecular_l19b_sha256"])
+        if l19b_analyze.analyze_run(L19B / "raw", mol_path, n_boot=l19b_analyze.N_BOOT) != summary:
+            raise ValueError("M2D-L19B full analyze_run replay mismatch against summary.json")
+
+    arrs = dict(np.load(raw_npz))
+    if len(arrs) != 80:
+        raise ValueError(f"Expected 80 arrays in M2D-L19B part_broader_scaffolds.npz, got {len(arrs)}")
+    for k, v in arrs.items():
+        if np.issubdtype(v.dtype, np.floating) and not np.all(np.isfinite(v)):
+            raise ValueError(f"Non-finite values in M2D-L19B part_broader_scaffolds.npz[{k}]")
+    if float(meta.get("max_tile_copy_spread", 0.0)) != 0.0:
+        raise ValueError(f"Unexpected M2D-L19B max_tile_copy_spread: {meta.get('max_tile_copy_spread')}")
+
+    b_group, b_family, b_cell, _ = _broader_panel_arrays()
+    pmeta = {
+        "l19_fresh": dict(group=b_group, family=b_family, boot_w=l19b_analyze.stratified_boot_weights(b_cell, n_boot=l19b_analyze.N_BOOT, seed=l19b_analyze.SEED)),
+        "l18_broader": dict(group=b_group, family=b_family, boot_w=l19b_analyze.stratified_boot_weights(b_cell, n_boot=l19b_analyze.N_BOOT, seed=l19b_analyze.SEED + 1)),
+    }
+
+    def pair_scores(mkey, pkey, arm, slices, metric="full_mean_lp"):
+        mmeta = meta["models"][mkey]
+        idx = mmeta["arms"][pkey].index(arm)
+        wkey = mmeta["arm_wordings"][pkey][arm]
+        return l19b_analyze.score_triplets_per_pair(
+            arrs[f"{mkey}__{pkey}__{metric}"][idx],
+            arrs[f"{mkey}__{wkey}__unpatched__{metric}"][0],
+            slices,
+            pmeta[pkey]["group"],
+        )
+
+    def restricted_bw(bw, mask):
+        sub = bw[:, mask]
+        return sub / sub.sum(axis=1, keepdims=True)
+
+    def diffs_2x2(c00, c01, c10, c11, bw):
+        syn = (c11 - c10) - (c01 - c00)
+        return {
+            "pure_mol_gain_at_old_wording": l19b_analyze.paired_diff_summary(c01, c00, bw),
+            "pure_mol_gain_at_new_wording": l19b_analyze.paired_diff_summary(c11, c10, bw),
+            "pure_wording_gain_at_old_kernel": l19b_analyze.paired_diff_summary(c10, c00, bw),
+            "pure_wording_gain_at_new_kernel": l19b_analyze.paired_diff_summary(c11, c01, bw),
+            "total_upgrade_gain": l19b_analyze.paired_diff_summary(c11, c00, bw),
+            "interaction_synergy": l19b_analyze.paired_diff_summary(syn, np.zeros_like(syn), bw),
+        }
+
+    for mkey, mlabel in (("qwen", "Qwen"), ("olmo2", "OLMo2")):
+        mmeta = meta["models"][mkey]
+        for wkey, gd in mmeta["gamma_diagnostics"].items():
+            if gd["post_only"]["total_capped"] != 0 or gd["with_colon"]["total_capped"] != 0:
+                raise ValueError(f"Non-zero gamma clipping in M2D-L19B {mkey}/{wkey}")
+        for pkey, nd in mmeta["norm_match_diagnostics"].items():
+            for aname, err in nd.items():
+                if float(err) > 1e-5:
+                    raise ValueError(f"M2D-L19B norm match error > 1e-5 in {mkey}/{pkey}/{aname}: {err}")
+
+        smap = {k: tuple(v) for k, v in mmeta["token_info"]["new_wording"]["set_slices"].items()}
+        prim = [smap[s] for s in l19b_analyze.BROADER_PRIMARY_SETS]
+
+        for pkey, pm in pmeta.items():
+            live_p = pair_scores(mkey, pkey, "dyn_post_only__topo_ring_live", prim)
+            stat_p = pair_scores(mkey, pkey, "dyn_post_only__topo_ring_static_e2e", prim)
+            c_got = {
+                "living_minus_static_e2e_ind": l19b_analyze.paired_diff_summary(live_p[0], stat_p[0], pm["boot_w"]),
+                "living_minus_static_e2e_ass": l19b_analyze.paired_diff_summary(live_p[1], stat_p[1], pm["boot_w"]),
+            }
+            if pkey == "l19_fresh":
+                cpo_p = pair_scores(mkey, pkey, "const_post_only__topo_ring_live", prim)
+                dwc_p = pair_scores(mkey, pkey, "dyn_with_colon__topo_ring_live", prim)
+                cg_p = pair_scores(mkey, pkey, "dyn_post_only__topo_count_glob_live", prim)
+                old_p = pair_scores(mkey, pkey, "dyn_post_only__topo_old_gen_live", prim)
+                c_got.update({
+                    "routing_dyn_minus_const_post_only_ind": l19b_analyze.paired_diff_summary(live_p[0], cpo_p[0], pm["boot_w"]),
+                    "routing_dyn_minus_const_post_only_ass": l19b_analyze.paired_diff_summary(live_p[1], cpo_p[1], pm["boot_w"]),
+                    "dyn_post_only_minus_dyn_with_colon_ind": l19b_analyze.paired_diff_summary(live_p[0], dwc_p[0], pm["boot_w"]),
+                    "dyn_post_only_minus_dyn_with_colon_ass": l19b_analyze.paired_diff_summary(live_p[1], dwc_p[1], pm["boot_w"]),
+                    "ring_spec_minus_count_glob_ind": l19b_analyze.paired_diff_summary(live_p[0], cg_p[0], pm["boot_w"]),
+                    "ring_spec_minus_count_glob_ass": l19b_analyze.paired_diff_summary(live_p[1], cg_p[1], pm["boot_w"]),
+                    "count_glob_minus_old_gen_ind": l19b_analyze.paired_diff_summary(cg_p[0], old_p[0], pm["boot_w"]),
+                    "count_glob_minus_old_gen_ass": l19b_analyze.paired_diff_summary(cg_p[1], old_p[1], pm["boot_w"]),
+                })
+            if c_got != summary["models"][mkey]["contrasts"][pkey]:
+                raise ValueError(f"M2D-L19B contrasts mismatch for {mkey}/{pkey}")
+
+            # Replay exact 2x2 attribution (cells, pooled, by_family, by_contrast)
+            c00 = pair_scores(mkey, pkey, "old_wording__dyn_post_only__topo_old_gen_live", prim)
+            c01 = pair_scores(mkey, pkey, "old_wording__dyn_post_only__topo_ring_live", prim)
+            c10 = pair_scores(mkey, pkey, "dyn_post_only__topo_old_gen_live", prim)
+            c11 = live_p
+            a2_got = {
+                "cells": {
+                    "old_wording__old_kernel": l19b_analyze.summarize_pair_scores(*c00, pm["group"], pm["boot_w"], family=pm["family"]),
+                    "old_wording__new_kernel": l19b_analyze.summarize_pair_scores(*c01, pm["group"], pm["boot_w"], family=pm["family"]),
+                    "new_wording__old_kernel": l19b_analyze.summarize_pair_scores(*c10, pm["group"], pm["boot_w"], family=pm["family"]),
+                    "new_wording__new_kernel": l19b_analyze.summarize_pair_scores(*c11, pm["group"], pm["boot_w"], family=pm["family"]),
+                },
+                "diffs_ind": diffs_2x2(c00[0], c01[0], c10[0], c11[0], pm["boot_w"]),
+                "diffs_ass": diffs_2x2(c00[1], c01[1], c10[1], c11[1], pm["boot_w"]),
+                "by_family": {
+                    fn: {
+                        "diffs_ind": diffs_2x2(c00[0][pm["family"] == fi], c01[0][pm["family"] == fi],
+                                               c10[0][pm["family"] == fi], c11[0][pm["family"] == fi],
+                                               restricted_bw(pm["boot_w"], pm["family"] == fi)),
+                        "diffs_ass": diffs_2x2(c00[1][pm["family"] == fi], c01[1][pm["family"] == fi],
+                                               c10[1][pm["family"] == fi], c11[1][pm["family"] == fi],
+                                               restricted_bw(pm["boot_w"], pm["family"] == fi)),
+                    }
+                    for fi, fn in enumerate(l19b_analyze.BROADER_FAMILY_NAMES)
+                },
+                "by_contrast": {
+                    gn: {
+                        "diffs_ind": diffs_2x2(c00[0][pm["group"] == gi], c01[0][pm["group"] == gi],
+                                               c10[0][pm["group"] == gi], c11[0][pm["group"] == gi],
+                                               restricted_bw(pm["boot_w"], pm["group"] == gi)),
+                        "diffs_ass": diffs_2x2(c00[1][pm["group"] == gi], c01[1][pm["group"] == gi],
+                                               c10[1][pm["group"] == gi], c11[1][pm["group"] == gi],
+                                               restricted_bw(pm["boot_w"], pm["group"] == gi)),
+                    }
+                    for gi, gn in enumerate(l19b_analyze.GROUP_NAMES)
+                },
+            }
+            if a2_got != summary["models"][mkey]["attribution_2x2"][pkey]:
+                raise ValueError(f"M2D-L19B 2x2 attribution mismatch for {mkey}/{pkey}")
+
+        # Replay T1, T2, R1/R2 gates on strictly fresh L19_BROADER_FRESH
+        pm = pmeta["l19_fresh"]
+        live_p = pair_scores(mkey, "l19_fresh", "dyn_post_only__topo_ring_live", prim)
+        swap_p = pair_scores(mkey, "l19_fresh", "dyn_post_only__topo_ring_live_swap", prim)
+        shuf_ps = [pair_scores(mkey, "l19_fresh", f"dyn_post_only__topo_ring_live_shuf_{i}", prim) for i in range(4)]
+        desc_p = pair_scores(mkey, "l19_fresh", "dyn_post_only__desc_15d", prim)
+        col_p = pair_scores(mkey, "l19_fresh", "colon_single__topo_ring_live", prim)
+        live_s = l19b_analyze.summarize_pair_scores(*live_p, pm["group"], pm["boot_w"], family=pm["family"])
+        swap_s = l19b_analyze.summarize_pair_scores(*swap_p, pm["group"], pm["boot_w"], family=pm["family"])
+        desc_s = l19b_analyze.summarize_pair_scores(*desc_p, pm["group"], pm["boot_w"], family=pm["family"])
+        sh_i = np.stack([p[0] for p in shuf_ps], axis=0)
+        sh_a = np.stack([p[1] for p in shuf_ps], axis=0)
+        d_swap = l19b_analyze.paired_diff_summary(live_p[0], swap_p[0], pm["boot_w"])
+        d_shuf = l19b_analyze.paired_diff_summary(live_p[0], sh_i.mean(axis=0), pm["boot_w"])
+        d_desc = l19b_analyze.paired_diff_summary(live_p[0], desc_p[0], pm["boot_w"])
+        d_col = l19b_analyze.paired_diff_summary(live_p[0], col_p[0], pm["boot_w"])
+        min_c = min(live_s["by_contrast"][g]["ind"] for g in l19b_analyze.GROUP_NAMES)
+        min_f = min(live_s["by_family"][f]["ind"] for f in l19b_analyze.BROADER_FAMILY_NAMES)
+        t1_sets, t2_sets = [], []
+        for sn in l19b_analyze.BROADER_PRIMARY_SETS:
+            lv_i = float(pair_scores(mkey, "l19_fresh", "dyn_post_only__topo_ring_live", [smap[sn]])[0].mean())
+            sw_i = float(pair_scores(mkey, "l19_fresh", "dyn_post_only__topo_ring_live_swap", [smap[sn]])[0].mean())
+            if lv_i > 0.52 and sw_i < 0.48:
+                t1_sets.append(sn)
+            if lv_i > 0.55 and sw_i < 0.45:
+                t2_sets.append(sn)
+        t1_c = {
+            "ind_ci_lb_gt_52": live_s["ind_ci"][0] > 0.52, "ass_ci_lb_gt_54": live_s["ass_ci"][0] > 0.54,
+            "same_choice_lt_80": live_s["same_choice"] < 0.80, "swap_ind_lt_48": swap_s["ind"] < 0.48,
+            "live_minus_swap_ci_lb_gt_05": d_swap["ci"][0] > 0.05, "live_minus_mean_shuffle_ci_lb_gt_0": d_shuf["ci"][0] > 0.0,
+            "live_minus_desc_ci_lb_gt_0": d_desc["ci"][0] > 0.0, "all_3_families_gt_50": min_f > 0.50,
+            "breadth_ge_3_of_8": len(t1_sets) >= 3,
+        }
+        t2_c = {
+            "ind_ci_lb_gt_56": live_s["ind_ci"][0] > 0.56, "ass_ci_lb_gt_60": live_s["ass_ci"][0] > 0.60,
+            "all_contrasts_gt_50": min_c > 0.50, "same_choice_lt_75": live_s["same_choice"] < 0.75,
+            "swap_ind_lt_45": swap_s["ind"] < 0.45, "swap_ass_lt_45": swap_s["ass"] < 0.45,
+            "live_minus_swap_ci_lb_gt_10": d_swap["ci"][0] > 0.10,
+            "live_gt_max_shuffle_ind": live_s["ind"] > float(sh_i.mean(axis=1).max()),
+            "live_gt_max_shuffle_ass": live_s["ass"] > float(sh_a.mean(axis=1).max()),
+            "live_minus_mean_shuffle_ci_lb_gt_0": d_shuf["ci"][0] > 0.0, "live_minus_desc_ci_lb_gt_0": d_desc["ci"][0] > 0.0,
+            "live_minus_colon_single_ci_lb_gt_04": d_col["ci"][0] > 0.04,
+            "breadth_ge_5_of_8": len(t2_sets) >= 5, "all_3_families_gt_54": min_f > 0.54,
+        }
+        shared_d = {
+            "live_minus_swap_ind": d_swap, "live_minus_mean_shuffle_ind": d_shuf,
+            "live_minus_desc_ind": d_desc, "live_minus_colon_single_ind": d_col,
+            "colon_single_ind": float(col_p[0].mean()), "max_shuffle_ind": float(sh_i.mean(axis=1).max()),
+            "max_shuffle_ass": float(sh_a.mean(axis=1).max()), "desc_ind": desc_s["ind"],
+        }
+        if {"pass": bool(all(t1_c.values())), "checks": t1_c, "live": live_s, "swap": swap_s,
+            "diffs": shared_d, "breadth_count": len(t1_sets), "breadth_passing_sets": t1_sets} != summary["gates"][f"T1_{mlabel}"]:
+            raise ValueError(f"M2D-L19B raw gate mismatch for T1_{mlabel}")
+        if {"pass": bool(all(t2_c.values())), "checks": t2_c, "live": live_s, "swap": swap_s,
+            "diffs": shared_d, "breadth_count": len(t2_sets), "breadth_passing_sets": t2_sets} != summary["gates"][f"T2_{mlabel}"]:
+            raise ValueError(f"M2D-L19B raw gate mismatch for T2_{mlabel}")
+        rg = "R1_Qwen" if mkey == "qwen" else "R2_OLMo2"
+        cpo_p = pair_scores(mkey, "l19_fresh", "const_post_only__topo_ring_live", prim)
+        cpo_s = l19b_analyze.summarize_pair_scores(*cpo_p, pm["group"], pm["boot_w"], family=pm["family"])
+        r_ind = l19b_analyze.paired_diff_summary(live_p[0], cpo_p[0], pm["boot_w"])
+        r_ass = l19b_analyze.paired_diff_summary(live_p[1], cpo_p[1], pm["boot_w"])
+        r_c = {
+            "dyn_post_only_ind_ci_lb_gt_52": live_s["ind_ci"][0] > 0.52,
+            "dyn_post_only_swap_ind_lt_48": swap_s["ind"] < 0.48,
+            "dyn_minus_const_post_only_ind_ci_lb_gt_0": r_ind["ci"][0] > 0.0,
+            "dyn_minus_const_post_only_ass_ci_lb_gt_0": r_ass["ci"][0] > 0.0,
+        }
+        if {"pass": bool(all(r_c.values())), "checks": r_c, "dyn_post_only": live_s, "dyn_post_only_swap": swap_s,
+            "const_post_only": cpo_s, "dyn_minus_const_ind": r_ind, "dyn_minus_const_ass": r_ass} != summary["gates"][rg]:
+            raise ValueError(f"M2D-L19B raw gate mismatch for {rg}")
+    return True
+
+
+def verify_l19a_raw(summary):
+    """Verify M2D-L19A lock integrity, always replay FG1-FG4 + diagnostics from tracked free_gen.json, and replay FC1/FC2 when raw NPZ is present."""
+    bundle_lock = json.loads((L19A / "bundle_lock.json").read_bytes())
+    meta = json.loads((L19A / "raw/run_meta.json").read_bytes())
+    fg_data = json.loads((L19A / "raw/free_gen.json").read_bytes())
+    if bundle_lock != meta["bundle_lock"]:
+        raise ValueError("M2D-L19A bundle_lock.json mismatch vs run_meta.json")
+
+    l16_group, l16_cell, l16_fg_idx = _l16_panel_arrays()
+    fg_group = l16_group[l16_fg_idx]
+    fc_boot_w = l19a_analyze.stratified_boot_weights(l16_cell, n_boot=l19a_analyze.N_BOOT, seed=l19a_analyze.SEED)
+    fg_boot_w = l19a_analyze.stratified_boot_weights(l16_cell[l16_fg_idx], n_boot=l19a_analyze.N_BOOT, seed=l19a_analyze.SEED + 10)
+
+    # Always replay all 4 free-gen gates (FG1-FG4) + alpha=1.0 diagnostics + secondary cuts from tracked raw/free_gen.json
+    for mkey, p_open, p_dir in (("qwen", "FG1", "FG3"), ("olmo2", "FG2", "FG4")):
+        for pn, gname in (("gen_spatial_open", p_open), ("gen_term_direct", p_dir)):
+            arms_fg = fg_data["models"][mkey]["primary"][pn]["arms"]
+            cache = {}
+            for aname in ("dyn_post_only", "dyn_post_only_static", "const_post_only", "label_swap",
+                          "desc_15d", "unpatched", "dyn_post_only_a1.0", "shuf_0", "shuf_1", "shuf_2", "shuf_3"):
+                cache[aname] = l19a_analyze.summarize_free_gen_arm(arms_fg[aname], fg_group, fg_boot_w, scope="first_sentence")
+            s_live, pd_l, ex_l = cache["dyn_post_only"]
+            s_stat, pd_st, ex_st = cache["dyn_post_only_static"]
+            s_const, pd_c, ex_c = cache["const_post_only"]
+            s_swap, pd_sw, _ = cache["label_swap"]
+            s_desc, pd_ds, _ = cache["desc_15d"]
+            s_unp, pd_u, _ = cache["unpatched"]
+            sh_pds = np.stack([cache[f"shuf_{i}"][1] for i in range(4)], axis=0)
+            sh_exs = np.stack([cache[f"shuf_{i}"][2] for i in range(4)], axis=0)
+            max_shuf_pd = float(sh_pds.mean(axis=1).max())
+            max_shuf_ex = float(sh_exs.mean(axis=1).max())
+            d_swap = l19a_analyze.paired_diff_summary(pd_l, pd_sw, fg_boot_w)
+            d_shuf = l19a_analyze.paired_diff_summary(pd_l, sh_pds.mean(axis=0), fg_boot_w)
+            d_desc = l19a_analyze.paired_diff_summary(pd_l, pd_ds, fg_boot_w)
+            d_unp = l19a_analyze.paired_diff_summary(pd_l, pd_u, fg_boot_w)
+            d_const_pd = l19a_analyze.paired_diff_summary(pd_l, pd_c, fg_boot_w)
+            d_const_ex = l19a_analyze.paired_diff_summary(ex_l, ex_c, fg_boot_w)
+            d_stat_pd = l19a_analyze.paired_diff_summary(pd_l, pd_st, fg_boot_w)
+            d_stat_ex = l19a_analyze.paired_diff_summary(ex_l, ex_st, fg_boot_w)
+            t1_c = {
+                "parsed_rate_ge_20": s_live["parsed_rate"] >= 0.20,
+                "pair_disc_ci_lo_gt_50": s_live["pair_disc_ci"][0] > 0.50,
+                "label_swap_lt_50": s_swap["pair_disc"] < 0.50,
+                "live_minus_swap_ci_lo_gt_0": d_swap["ci"][0] > 0.0,
+                "live_gt_max_shuf_pair_disc": s_live["pair_disc"] > max_shuf_pd,
+                "live_minus_mean_shuf_ci_lo_gt_0": d_shuf["ci"][0] > 0.0,
+                "live_minus_desc_ci_lo_gt_0": d_desc["ci"][0] > 0.0,
+                "live_minus_unpatched_ci_lo_gt_0": d_unp["ci"][0] > 0.0,
+                "live_exact3_gt_partner_wrong_exact3": s_live["exact3"] > s_live["partner_wrong_exact3"],
+            }
+            t1_p = bool(all(t1_c.values()))
+            t2_c = {
+                "tier1_passed": t1_p,
+                "parsed_rate_ge_70": s_live["parsed_rate"] >= 0.70,
+                "pair_disc_ci_lo_ge_58": s_live["pair_disc_ci"][0] >= 0.58,
+                "exact3_ci_lo_ge_42": s_live["exact3_ci"][0] >= 0.42,
+                "label_swap_le_42": s_swap["pair_disc"] <= 0.42,
+                "live_minus_swap_ci_lo_gt_15": d_swap["ci"][0] > 0.15,
+                "live_exact3_gt_swap_exact3": s_live["exact3"] > s_swap["exact3"],
+                "live_exact3_gt_max_shuf_exact3": s_live["exact3"] > max_shuf_ex,
+                "live_exact3_gt_desc_exact3": s_live["exact3"] > s_desc["exact3"],
+                "all_3_contrasts_pair_disc_gt_50": min(s_live["by_contrast"][g]["pair_disc"] for g in l19a_analyze.GROUP_NAMES) > 0.50,
+                "dyn_beats_or_matches_const_pair_disc": (d_const_pd["ci"][1] >= 0.0) and (s_live["pair_disc"] >= s_const["pair_disc"] - 0.02),
+            }
+            t2_p = bool(all(t2_c.values()))
+            full_s, _, _ = l19a_analyze.summarize_free_gen_arm(arms_fg["dyn_post_only"], fg_group, fg_boot_w, scope="full")
+            got_fg = {
+                "kind": "free_gen", "model": mkey, "prompt": pn, "verdict": l19a_analyze._verdict_str(t1_p, t2_p),
+                "tier1_pass": t1_p, "tier1_checks": t1_c, "tier2_pass": t2_p, "tier2_checks": t2_c,
+                "dyn_post_only": s_live, "dyn_post_only_static": s_stat, "const_post_only": s_const,
+                "label_swap": s_swap, "desc_15d": s_desc, "unpatched": s_unp,
+                "max_shuf_pair_disc": max_shuf_pd, "max_shuf_exact3": max_shuf_ex,
+                "diffs": {
+                    "live_minus_swap_pair_disc": d_swap, "live_minus_mean_shuf_pair_disc": d_shuf,
+                    "live_minus_desc_pair_disc": d_desc, "live_minus_unpatched_pair_disc": d_unp,
+                    "dyn_minus_const_pair_disc": d_const_pd, "dyn_minus_const_exact3": d_const_ex,
+                    "live_minus_static_e2e_pair_disc": d_stat_pd, "live_minus_static_e2e_exact3": d_stat_ex,
+                },
+                "diagnostics": {
+                    "dyn_strictly_beats_const_pair_disc": bool(d_const_pd["ci"][0] > 0.0),
+                    "live_strictly_beats_static_pair_disc": bool(d_stat_pd["ci"][0] > 0.0),
+                    "full_generation_dyn_post_only": full_s,
+                },
+            }
+            if got_fg != summary["gates"][gname]:
+                raise ValueError(f"M2D-L19A tracked free_gen replay mismatch for {gname}")
+            if cache["dyn_post_only_a1.0"][0] != summary["models"][mkey]["free_gen"]["primary"][pn]["first_sentence"]["arms"]["dyn_post_only_a1.0"]:
+                raise ValueError(f"M2D-L19A alpha=1.0 free_gen mismatch for {mkey}/{pn}")
+            sec_s, _, _ = l19a_analyze.summarize_free_gen_arm(
+                fg_data["models"][mkey]["secondary"][pn]["arms"]["dyn_post_only"], fg_group, fg_boot_w, scope="first_sentence"
+            )
+            if sec_s != summary["models"][mkey]["free_gen"]["secondary"][pn]["first_sentence"]["arms"]["dyn_post_only"]:
+                raise ValueError(f"M2D-L19A secondary cut free_gen mismatch for {mkey}/{pn}")
+
+    raw_npz = L19A / "raw/part_m2d_l19a.npz"
+    if not raw_npz.exists():
+        return False
+
+    mol_env = os.environ.get("M2D_L19A_MOL_NPZ")
+    if mol_env:
+        mol_path = Path(mol_env)
+        if not mol_path.exists():
+            raise ValueError("M2D_L19A_MOL_NPZ path does not exist")
+        verify_digest(mol_path, bundle_lock["molecular_l19a_sha256"])
+        if l19a_analyze.analyze_run(L19A / "raw", mol_path, n_boot=l19a_analyze.N_BOOT) != summary:
+            raise ValueError("M2D-L19A full analyze_run replay mismatch against summary.json")
+
+    arrs = dict(np.load(raw_npz))
+    if len(arrs) != 112:
+        raise ValueError(f"Expected 112 arrays in M2D-L19A part_m2d_l19a.npz, got {len(arrs)}")
+    for k, v in arrs.items():
+        if np.issubdtype(v.dtype, np.floating) and not np.all(np.isfinite(v)):
+            raise ValueError(f"Non-finite values in M2D-L19A part_m2d_l19a.npz[{k}]")
+    if float(meta.get("max_tile_copy_spread", 0.0)) != 0.0:
+        raise ValueError(f"Unexpected M2D-L19A max_tile_copy_spread: {meta.get('max_tile_copy_spread')}")
+
+    for mkey, gname in (("qwen", "FC1"), ("olmo2", "FC2")):
+        mmeta = meta["models"][mkey]
+        for cname, err in mmeta["norm_match_diagnostics"]["primary"].items():
+            if float(err) > 1e-5:
+                raise ValueError(f"M2D-L19A FC norm match error > 1e-5 on {mkey}/{cname}: {err}")
+        smap = {k: tuple(v) for k, v in mmeta["token_info"]["set_slices"].items()}
+        prim = [smap[s] for s in l19a_analyze.FC_PRIMARY_SETS]
+
+        def fc_scores(arm, slices):
+            idx = mmeta["arms"]["primary"].index(arm)
+            return l19a_analyze.score_triplets_per_pair(
+                arrs[f"{mkey}__fc__full_mean_lp"][idx],
+                arrs[f"{mkey}__fc__unpatched__full_mean_lp"][0],
+                slices,
+                l16_group,
+            )
+
+        live_p = fc_scores("dyn_post_only__topo_live", prim)
+        stat_p = fc_scores("dyn_post_only__topo_static_e2e", prim)
+        const_p = fc_scores("const_post_only__topo_live", prim)
+        swap_p = fc_scores("dyn_post_only__topo_live_swap", prim)
+        shuf_ps = [fc_scores(f"dyn_post_only__topo_live_shuf_{i}", prim) for i in range(4)]
+        desc_p = fc_scores("dyn_post_only__desc_15d", prim)
+        s_live = l19a_analyze.summarize_pair_scores(*live_p, l16_group, fc_boot_w)
+        s_stat = l19a_analyze.summarize_pair_scores(*stat_p, l16_group, fc_boot_w)
+        s_const = l19a_analyze.summarize_pair_scores(*const_p, l16_group, fc_boot_w)
+        s_swap = l19a_analyze.summarize_pair_scores(*swap_p, l16_group, fc_boot_w)
+        s_desc = l19a_analyze.summarize_pair_scores(*desc_p, l16_group, fc_boot_w)
+        sh_i = np.stack([p[0] for p in shuf_ps], axis=0)
+        sh_a = np.stack([p[1] for p in shuf_ps], axis=0)
+        d_swap = l19a_analyze.paired_diff_summary(live_p[0], swap_p[0], fc_boot_w)
+        d_shuf = l19a_analyze.paired_diff_summary(live_p[0], sh_i.mean(axis=0), fc_boot_w)
+        d_desc = l19a_analyze.paired_diff_summary(live_p[0], desc_p[0], fc_boot_w)
+        d_const_i = l19a_analyze.paired_diff_summary(live_p[0], const_p[0], fc_boot_w)
+        d_const_a = l19a_analyze.paired_diff_summary(live_p[1], const_p[1], fc_boot_w)
+        d_stat_i = l19a_analyze.paired_diff_summary(live_p[0], stat_p[0], fc_boot_w)
+        d_stat_a = l19a_analyze.paired_diff_summary(live_p[1], stat_p[1], fc_boot_w)
+        passing = [
+            sn for sn in l19a_analyze.FC_PRIMARY_SETS
+            if float(fc_scores("dyn_post_only__topo_live", [smap[sn]])[0].mean()) > 0.55
+            and float(fc_scores("dyn_post_only__topo_live_swap", [smap[sn]])[0].mean()) < 0.45
+        ]
+        t1_c = {
+            "ind_ci_lo_gt_50": s_live["ind_ci"][0] > 0.50, "ass_ci_lo_gt_50": s_live["ass_ci"][0] > 0.50,
+            "label_swap_ind_lt_50": s_swap["ind"] < 0.50, "live_minus_swap_ind_ci_lo_gt_0": d_swap["ci"][0] > 0.0,
+            "live_gt_max_shuf_ind": s_live["ind"] > float(sh_i.mean(axis=1).max()),
+            "live_minus_mean_shuf_ind_ci_lo_gt_0": d_shuf["ci"][0] > 0.0,
+            "live_minus_desc_ind_ci_lo_gt_0": d_desc["ci"][0] > 0.0,
+        }
+        t1_p = bool(all(t1_c.values()))
+        t2_c = {
+            "tier1_passed": t1_p, "ind_ci_lo_gt_56": s_live["ind_ci"][0] > 0.56,
+            "ass_ci_lo_gt_60": s_live["ass_ci"][0] > 0.60,
+            "all_3_contrasts_ind_gt_50": min(s_live["by_contrast"][g]["ind"] for g in l19a_analyze.GROUP_NAMES) > 0.50,
+            "same_choice_lt_75": s_live["same_choice"] < 0.75, "label_swap_ind_lt_45": s_swap["ind"] < 0.45,
+            "label_swap_ass_lt_45": s_swap["ass"] < 0.45, "live_minus_swap_ind_ci_lo_gt_10": d_swap["ci"][0] > 0.10,
+            "live_gt_max_shuf_ass": s_live["ass"] > float(sh_a.mean(axis=1).max()),
+            "breadth_ge_5_of_8": len(passing) >= 5,
+            "dyn_beats_or_matches_const_ind": (d_const_i["ci"][1] >= 0.0) and (s_live["ind"] >= s_const["ind"] - 0.01),
+            "dyn_beats_or_matches_const_ass": (d_const_a["ci"][1] >= 0.0) and (s_live["ass"] >= s_const["ass"] - 0.01),
+        }
+        t2_p = bool(all(t2_c.values()))
+        got_fc = {
+            "kind": "forced_choice", "model": mkey, "verdict": l19a_analyze._verdict_str(t1_p, t2_p),
+            "tier1_pass": t1_p, "tier1_checks": t1_c, "tier2_pass": t2_p, "tier2_checks": t2_c,
+            "dyn_post_only": s_live, "dyn_post_only_static": s_stat, "const_post_only": s_const,
+            "label_swap": s_swap, "desc_15d": s_desc,
+            "max_shuf_ind": float(sh_i.mean(axis=1).max()), "max_shuf_ass": float(sh_a.mean(axis=1).max()),
+            "breadth_count": len(passing), "breadth_passing_sets": passing,
+            "diffs": {
+                "live_minus_swap_ind": d_swap, "live_minus_mean_shuf_ind": d_shuf,
+                "live_minus_desc_ind": d_desc, "dyn_minus_const_ind": d_const_i,
+                "dyn_minus_const_ass": d_const_a, "live_minus_static_e2e_ind": d_stat_i,
+                "live_minus_static_e2e_ass": d_stat_a,
+            },
+            "diagnostics": {
+                "dyn_strictly_beats_const_ind": bool(d_const_i["ci"][0] > 0.0),
+                "dyn_strictly_beats_const_ass": bool(d_const_a["ci"][0] > 0.0),
+                "live_strictly_beats_static_ind": bool(d_stat_i["ci"][0] > 0.0),
+                "live_strictly_beats_static_ass": bool(d_stat_a["ci"][0] > 0.0),
+            },
+        }
+        if got_fc != summary["gates"][gname]:
+            raise ValueError(f"M2D-L19A raw forced-choice gate mismatch for {gname}")
+    return True
+
+
 def isomer_steering():
-    """Positional-isomer causal steering progression (M2D-L11, M2D-L13, M2D-L14, M2D-L15) in frozen Qwen2.5-7B."""
+    """Positional-isomer causal steering progression (M2D-L11..M2D-L19B) across Qwen2.5-7B and OLMo-2-1124-7B (base & Instruct)."""
     s11 = json.loads((L11 / "summary.json").read_bytes())
     s13 = json.loads((L13 / "summary.json").read_bytes())
     s14 = json.loads((L14 / "summary.json").read_bytes())
     s15 = json.loads((L15 / "summary.json").read_bytes())
     s16 = json.loads((L16 / "summary.json").read_bytes())
-    verify_l14_raw(s14)
-    verify_l15_raw(s15)
-    verify_l16_raw(s16)
+    s17 = json.loads((L17 / "summary.json").read_bytes())
+    s18 = json.loads((L18 / "summary.json").read_bytes())
+    s19b = json.loads((L19B / "summary.json").read_bytes())
+    s19a = json.loads((L19A / "summary.json").read_bytes())
+    RAW_REPLAY_STATUS.clear()
+    RAW_REPLAY_STATUS["M2D-L14"] = bool(verify_l14_raw(s14))
+    RAW_REPLAY_STATUS["M2D-L15"] = bool(verify_l15_raw(s15))
+    RAW_REPLAY_STATUS["M2D-L16"] = bool(verify_l16_raw(s16))
+    RAW_REPLAY_STATUS["M2D-L17"] = bool(verify_l17_raw(s17))
+    RAW_REPLAY_STATUS["M2D-L18"] = bool(verify_l18_raw(s18))
+    RAW_REPLAY_STATUS["M2D-L19B"] = bool(verify_l19b_raw(s19b))
+    RAW_REPLAY_STATUS["M2D-L19A"] = bool(verify_l19a_raw(s19a))
 
     def pack_l11(cut, arm, sub):
         entry = s11["qwen_7"]["part_c"][cut]["arms"][arm][sub]
@@ -1449,11 +2301,389 @@ def isomer_steering():
         ),
     )
 
+    def pack_diff(d):
+        return dict(diff=float(d["diff"]), ci=[float(x) for x in d["ci"]])
+
+    def pack_arm_full(entry):
+        out = dict(
+            ind=float(entry["ind"]), ind_ci=[float(x) for x in entry["ind_ci"]],
+            ass=float(entry["ass"]), ass_ci=[float(x) for x in entry["ass_ci"]],
+            same_choice=float(entry["same_choice"]),
+            by_contrast={g: float(entry["by_contrast"][g]["ind"]) for g in ("2-3", "2-4", "3-4")},
+        )
+        if "by_family" in entry:
+            out["by_family"] = {
+                f: dict(ind=float(entry["by_family"][f]["ind"]), ass=float(entry["by_family"][f]["ass"]))
+                for f in ("methyl", "methoxy", "pyridyl")
+            }
+        return out
+
+    def pack_wb_gate(g, col_key="matched_full_minus_colon_single_ind"):
+        df = g["diffs"]
+        return dict(
+            passed=bool(g["pass"]),
+            checks_passed=int(sum(g["checks"].values())),
+            checks_total=int(len(g["checks"])),
+            live=pack_arm_full(g["live"]),
+            swap=dict(ind=float(g["swap"]["ind"]), ind_ci=[float(x) for x in g["swap"]["ind_ci"]],
+                      ass=float(g["swap"]["ass"]), same_choice=float(g["swap"]["same_choice"])),
+            live_minus_swap_ind=pack_diff(df["live_minus_swap_ind"]),
+            live_minus_mean_shuffle_ind=pack_diff(df["live_minus_mean_shuffle_ind"]),
+            live_minus_desc_ind=pack_diff(df["live_minus_desc_ind"]),
+            live_minus_colon_single_ind=pack_diff(df[col_key]),
+            colon_single_ind=float(df["colon_single_ind"]),
+            max_shuffle_ind=float(df["max_shuffle_ind"]),
+            max_shuffle_ass=float(df["max_shuffle_ass"]),
+            desc_ind=float(df["desc_ind"]),
+            breadth_count=int(g["breadth_count"]),
+            breadth_passing_sets=list(g["breadth_passing_sets"]),
+        )
+
+    def pack_fg_arm(entry):
+        return dict(
+            pair_disc=float(entry["pair_disc"]),
+            pair_disc_ci=[float(x) for x in entry["pair_disc_ci"]],
+            exact3=float(entry["exact3"]),
+            exact3_ci=[float(x) for x in entry["exact3_ci"]],
+            partner_wrong_exact3=float(entry["partner_wrong_exact3"]),
+            both_correct=float(entry["both_correct"]),
+            parsed_rate=float(entry["parsed_rate"]),
+            label_counts={k: int(v) for k, v in entry["label_counts"].items()},
+            by_contrast={g: dict(pair_disc=float(entry["by_contrast"][g]["pair_disc"]),
+                                 exact3=float(entry["by_contrast"][g]["exact3"])) for g in ("2-3", "2-4", "3-4")},
+        )
+
+    # ---- Pack M2D-L17 (Wording-Blind Frame Transport + E2E Living-vs-Static) ----
+    g17 = s17["gates"]
+    l17_models = {}
+    for mkey in ("qwen", "olmo2"):
+        mm = s17["models"][mkey]
+        b2a = mm["arms"]["block2_wording_blind"]
+        b3a = mm["arms"]["block3_branch_ref"]
+        ang_out = {}
+        for sn in ("a1", "a2", "a3", "a4", "b1", "b2", "b3", "b4", "example", "familiar"):
+            ai = mm["frame_vs_branch_angles"][sn]
+            ang_out[sn] = dict(
+                colon_angles_deg=[float(x) for x in ai["colon_vs_branch"]["principal_angles_deg"]],
+                field_angles_deg=[float(x) for x in ai["field_vs_branch"]["principal_angles_deg"]],
+                colon_mean_site_cos=float(ai["colon_vs_branch"]["mean_site_cos"]),
+                field_mean_site_cos=float(ai["field_vs_branch"]["mean_site_cos"]),
+            )
+        l17_models[mkey] = dict(
+            primary_cut=mm["primary_cut"],
+            cascade_primary=list(mm["cascade_primary"]),
+            atlas_stats=dict(
+                n_valid=int(mm["atlas_stats"]["n_valid"]),
+                n_post_valid=int(mm["atlas_stats"]["n_post_valid"]),
+                mean_rad=float(mm["atlas_stats"]["mean_rad"]),
+                mean_eff_neighbors_tau10=float(mm["atlas_stats"]["mean_eff_neighbors_tau10"]),
+            ),
+            field_norm_ratio_a05=float(mm["field_norm_diagnostics"]["frame_transport__topo_live"] / mm["atlas_stats"]["mean_rad"]),
+            field_norm_ratio_a10=float(mm["field_norm_diagnostics"]["frame_transport_a1.0__topo_live"] / mm["atlas_stats"]["mean_rad"]),
+            arms=dict(
+                colon_single=pack_arm_full(b2a["colon_single__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                colon_cascade=pack_arm_full(b2a["colon_cascade__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                generic_mean_stream=pack_arm_full(b2a["generic_mean_stream__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                frame_transport_a05=pack_arm_full(b2a["frame_transport__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                frame_transport_a05_swap=pack_arm_full(b2a["frame_transport__topo_live_swap"]["pooled_8_unfamiliar_full_mean_lp"]),
+                frame_transport_a05_static_e2e=pack_arm_full(b2a["frame_transport__topo_static_e2e"]["pooled_8_unfamiliar_full_mean_lp"]),
+                frame_transport_nn1=pack_arm_full(b2a["frame_transport_nn1__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                frame_transport_a10=pack_arm_full(b2a["frame_transport_a1.0__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                frame_transport_a10_swap=pack_arm_full(b2a["frame_transport_a1.0__topo_live_swap"]["pooled_8_unfamiliar_full_mean_lp"]),
+                block3_live=pack_arm_full(b3a["topo_live__branch_single"]["pooled_8_unfamiliar_tail_mean_lp"]),
+                block3_static_e2e=pack_arm_full(b3a["topo_static_e2e__branch_single"]["pooled_8_unfamiliar_tail_mean_lp"]),
+            ),
+            a10_breadth_sets=[
+                sn for sn in l17_analyze.L9_PRIMARY_SETS
+                if b2a["frame_transport_a1.0__topo_live"]["by_set"][sn]["ind"] > 0.55
+                and b2a["frame_transport_a1.0__topo_live_swap"]["by_set"][sn]["ind"] < 0.45
+            ],
+            by_set_ft_a05={sn: dict(live=float(b2a["frame_transport__topo_live"]["by_set"][sn]["ind"]),
+                                    swap=float(b2a["frame_transport__topo_live_swap"]["by_set"][sn]["ind"]))
+                           for sn in l17_analyze.L9_ALL_SETS},
+            by_set_ft_a10={sn: dict(live=float(b2a["frame_transport_a1.0__topo_live"]["by_set"][sn]["ind"]),
+                                    swap=float(b2a["frame_transport_a1.0__topo_live_swap"]["by_set"][sn]["ind"]))
+                           for sn in l17_analyze.L9_ALL_SETS},
+            diagnostic_diffs={k: pack_diff(v) for k, v in mm["diagnostic_diffs"].items()},
+            frame_vs_branch_angles=ang_out,
+        )
+
+    l17_out = dict(
+        tier=s17["tier"],
+        execution_commit=s17["meta"]["execution_commit"],
+        execution_dirty=bool(s17["meta"]["execution_dirty"]),
+        seed=int(s17["seed"]),
+        n_boot=int(s17["n_boot"]),
+        gates_passed=int(s17["gate_summary"]["passed"]),
+        gates_total=int(s17["gate_summary"]["total"]),
+        anchor_gram_rel_diff=float(s17["meta"]["bundle_lock"]["static_e2e_diagnostics"]["anchor_gram_rel_diff"]),
+        gates=dict(
+            W1=pack_wb_gate(g17["W1"]),
+            W2=pack_wb_gate(g17["W2"]),
+            W3=pack_wb_gate(g17["W3"]),
+            W4=pack_wb_gate(g17["W4"]),
+            W5=dict(
+                passed=bool(g17["W5"]["pass"]),
+                checks_passed=int(sum(g17["W5"]["checks"].values())),
+                checks_total=int(len(g17["W5"]["checks"])),
+                topo_live=pack_arm_full(g17["W5"]["topo_live"]),
+                topo_static_e2e=pack_arm_full(g17["W5"]["topo_static_e2e"]),
+                live_minus_static_e2e_ind=pack_diff(g17["W5"]["live_minus_static_e2e_ind"]),
+                live_minus_static_e2e_ass=pack_diff(g17["W5"]["live_minus_static_e2e_ass"]),
+            ),
+            W6=dict(
+                passed=bool(g17["W6"]["pass"]),
+                checks_passed=int(sum(g17["W6"]["checks"].values())),
+                checks_total=int(len(g17["W6"]["checks"])),
+                topo_live=pack_arm_full(g17["W6"]["topo_live"]),
+                topo_static_e2e=pack_arm_full(g17["W6"]["topo_static_e2e"]),
+                live_minus_static_e2e_ind=pack_diff(g17["W6"]["live_minus_static_e2e_ind"]),
+                live_minus_static_e2e_ass=pack_diff(g17["W6"]["live_minus_static_e2e_ass"]),
+            ),
+        ),
+        models=l17_models,
+    )
+
+    # ---- Pack M2D-L18 (Norm-Preserving Transport, Deconfounded Routing, Initial Broader Scaffolds, Base Free Gen) ----
+    g18 = s18["gates"]
+    l18_models = {}
+    for mkey in ("qwen", "olmo2"):
+        mm = s18["models"][mkey]
+        al16 = mm["arms"]["l16_fresh"]
+        abr = mm["arms"]["broader"]
+        a05_pass = [
+            sn for sn in l18_analyze.L9_PRIMARY_SETS
+            if al16["dyn_with_colon_a0.5__topo_live"]["by_set"][sn]["ind"] > 0.55
+            and al16["dyn_with_colon_a0.5__topo_live_swap"]["by_set"][sn]["ind"] < 0.45
+        ]
+        l18_models[mkey] = dict(
+            primary_cut=mm["primary_cut"],
+            gamma_mean_l16_wc=float(mm["gamma_diagnostics"]["l16_fresh"]["with_colon"]["mean"]),
+            gamma_max_l16_po=float(mm["gamma_diagnostics"]["l16_fresh"]["post_only"]["max"]),
+            max_norm_match_err=float(max(mm["norm_match_diagnostics"]["l16_fresh"].values())),
+            l16_fresh=dict(
+                raw_ft_a05=pack_arm_full(al16["raw_ft_a0.5__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_wc_a05=pack_arm_full(al16["dyn_with_colon_a0.5__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_wc_a05_breadth=len(a05_pass),
+                const_post_only=pack_arm_full(al16["const_post_only__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_post_only=pack_arm_full(al16["dyn_post_only__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_post_only_swap=pack_arm_full(al16["dyn_post_only__topo_live_swap"]["pooled_8_unfamiliar_full_mean_lp"]),
+                colon_plus_dyn_post=pack_arm_full(al16["colon_plus_dyn_post__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_with_colon=pack_arm_full(al16["dyn_with_colon__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_with_colon_swap=pack_arm_full(al16["dyn_with_colon__topo_live_swap"]["pooled_8_unfamiliar_full_mean_lp"]),
+                contrasts={k: pack_diff(v) for k, v in mm["factorial_contrasts"]["l16_fresh"].items()},
+            ),
+            broader=dict(
+                colon_single=pack_arm_full(abr["colon_single__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_with_colon=pack_arm_full(abr["dyn_with_colon__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_with_colon_swap=pack_arm_full(abr["dyn_with_colon__topo_live_swap"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_post_only=pack_arm_full(abr["dyn_post_only__topo_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_post_only_swap=pack_arm_full(abr["dyn_post_only__topo_live_swap"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_with_colon_static_e2e=pack_arm_full(abr["dyn_with_colon__topo_static_e2e"]["pooled_8_unfamiliar_full_mean_lp"]),
+                contrasts={k: pack_diff(v) for k, v in mm["factorial_contrasts"]["broader"].items()},
+                oracles={k: dict(ind=float(v["pooled_8_unfamiliar"]["ind"]), ass=float(v["pooled_8_unfamiliar"]["ass"]))
+                         for k, v in mm["oracles"]["broader"].items()},
+            ),
+            free_gen=dict(
+                gen_lead_hal_live=pack_fg_arm(mm["free_gen"]["gen_lead_hal"]["arms"]["topo_live"]),
+                gen_bare_hal_live=pack_fg_arm(mm["free_gen"]["gen_bare_hal"]["arms"]["topo_live"]),
+                gen_lead_broader_live=pack_fg_arm(mm["free_gen"]["gen_lead_broader"]["arms"]["topo_live"]),
+            ),
+        )
+
+    def pack_l18_r_gate(g):
+        return dict(
+            passed=bool(g["pass"]),
+            checks_passed=int(sum(g["checks"].values())),
+            checks_total=int(len(g["checks"])),
+            dyn_post_only=pack_arm_full(g["dyn_post_only"]),
+            dyn_post_only_swap=pack_arm_full(g["dyn_post_only_swap"]),
+            const_post_only=pack_arm_full(g["const_post_only"]),
+            dyn_minus_const_ind=pack_diff(g["dyn_minus_const_ind"]),
+            dyn_minus_const_ass=pack_diff(g["dyn_minus_const_ass"]),
+        )
+
+    l18_out = dict(
+        tier=s18["tier"],
+        execution_commit=s18["meta"]["execution_commit"],
+        execution_dirty=bool(s18["meta"]["execution_dirty"]),
+        seed=int(s18["seed"]),
+        n_boot=int(s18["n_boot"]),
+        gates_passed=int(s18["gate_summary"]["passed"]),
+        gates_total=int(s18["gate_summary"]["total"]),
+        gates=dict(
+            N1=pack_wb_gate(g18["N1"]),
+            N2=pack_wb_gate(g18["N2"]),
+            R1=pack_l18_r_gate(g18["R1"]),
+            R2=pack_l18_r_gate(g18["R2"]),
+            B1=pack_wb_gate(g18["B1"]),
+            B2=pack_wb_gate(g18["B2"]),
+            F1=dict(passed=bool(g18["F1"]["pass"]), checks_passed=int(sum(g18["F1"]["checks"].values())),
+                    checks_total=int(len(g18["F1"]["checks"])), live=pack_fg_arm(g18["F1"]["live"])),
+            F2=dict(passed=bool(g18["F2"]["pass"]), checks_passed=int(sum(g18["F2"]["checks"].values())),
+                    checks_total=int(len(g18["F2"]["checks"])), live=pack_fg_arm(g18["F2"]["live"])),
+        ),
+        models=l18_models,
+    )
+
+    # ---- Pack M2D-L19B (Zero-Halogen Ring-Spectral Mastery, Ring-Free Ablation, 2x2 Synergy) ----
+    g19b = s19b["gates"]
+    l19b_models = {}
+    for mkey in ("qwen", "olmo2"):
+        mm = s19b["models"][mkey]
+        a19 = mm["arms"]["l19_fresh"]
+        att_out = {}
+        for pkey in ("l19_fresh", "l18_broader"):
+            a2 = mm["attribution_2x2"][pkey]
+            att_out[pkey] = dict(
+                cells={ck: pack_arm_full(cv) for ck, cv in a2["cells"].items()},
+                diffs_ind={dk: pack_diff(dv) for dk, dv in a2["diffs_ind"].items()},
+                diffs_ass={dk: pack_diff(dv) for dk, dv in a2["diffs_ass"].items()},
+                by_family={fn: dict(total_ind=pack_diff(fv["diffs_ind"]["total_upgrade_gain"]),
+                                    synergy_ind=pack_diff(fv["diffs_ind"]["interaction_synergy"]))
+                           for fn, fv in a2["by_family"].items()},
+                by_contrast={gn: dict(synergy_ind=pack_diff(gv["diffs_ind"]["interaction_synergy"]))
+                             for gn, gv in a2["by_contrast"].items()},
+            )
+        l19b_models[mkey] = dict(
+            primary_cut=mm["primary_cut"],
+            max_norm_match_err=float(max(mm["norm_match_diagnostics"]["l19_fresh"].values())),
+            l19_fresh=dict(
+                primary_ring_live=pack_arm_full(a19["dyn_post_only__topo_ring_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                primary_ring_swap=pack_arm_full(a19["dyn_post_only__topo_ring_live_swap"]["pooled_8_unfamiliar_full_mean_lp"]),
+                ring_static_e2e=pack_arm_full(a19["dyn_post_only__topo_ring_static_e2e"]["pooled_8_unfamiliar_full_mean_lp"]),
+                count_glob_live=pack_arm_full(a19["dyn_post_only__topo_count_glob_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                const_post_only=pack_arm_full(a19["const_post_only__topo_ring_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                dyn_with_colon=pack_arm_full(a19["dyn_with_colon__topo_ring_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                colon_single=pack_arm_full(a19["colon_single__topo_ring_live"]["pooled_8_unfamiliar_full_mean_lp"]),
+                desc_15d=pack_arm_full(a19["dyn_post_only__desc_15d"]["pooled_8_unfamiliar_full_mean_lp"]),
+                by_set={sn: dict(live=float(a19["dyn_post_only__topo_ring_live"]["by_set"][sn]["ind"]),
+                                 swap=float(a19["dyn_post_only__topo_ring_live_swap"]["by_set"][sn]["ind"]))
+                        for sn in l19b_analyze.BROADER_ALL_SETS},
+            ),
+            contrasts={pk: {ck: pack_diff(cv) for ck, cv in pv.items()} for pk, pv in mm["contrasts"].items()},
+            attribution_2x2=att_out,
+            oracles={wk: {ok: dict(ind=float(ov["pooled_8_unfamiliar"]["ind"]), ass=float(ov["pooled_8_unfamiliar"]["ass"]))
+                          for ok, ov in wv.items()} for wk, wv in mm["oracles"].items()},
+        )
+
+    l19b_out = dict(
+        tier=s19b["tier"],
+        execution_commit=s19b["meta"]["execution_commit"],
+        execution_dirty=bool(s19b["meta"]["execution_dirty"]),
+        provenance_mode=s19b["meta"]["provenance_mode"],
+        overall_verdict=s19b["overall_two_tier_verdict"],
+        seed=int(s19b["seed"]),
+        n_boot=int(s19b["n_boot"]),
+        l19_fresh_n_pairs=int(s19b["meta"]["l19_fresh_stats"]["n_fresh_pairs"]),
+        l19_fresh_cross_family_unique=bool(s19b["meta"]["l19_fresh_stats"]["fresh_verify"]["cross_family_unique"]),
+        gates=dict(
+            T1_Qwen=pack_wb_gate(g19b["T1_Qwen"], col_key="live_minus_colon_single_ind"),
+            T2_Qwen=pack_wb_gate(g19b["T2_Qwen"], col_key="live_minus_colon_single_ind"),
+            T1_OLMo2=pack_wb_gate(g19b["T1_OLMo2"], col_key="live_minus_colon_single_ind"),
+            T2_OLMo2=pack_wb_gate(g19b["T2_OLMo2"], col_key="live_minus_colon_single_ind"),
+            R1_Qwen=pack_l18_r_gate(g19b["R1_Qwen"]),
+            R2_OLMo2=pack_l18_r_gate(g19b["R2_OLMo2"]),
+        ),
+        models=l19b_models,
+    )
+
+    # ---- Pack M2D-L19A (Instruction-Tuned Forced Choice & Closed-Loop Free Generation) ----
+    g19a = s19a["gates"]
+
+    def pack_l19a_fg_gate(g):
+        return dict(
+            verdict=g["verdict"],
+            tier1_pass=bool(g["tier1_pass"]),
+            tier1_checks_passed=int(sum(g["tier1_checks"].values())),
+            tier1_checks_total=int(len(g["tier1_checks"])),
+            tier2_pass=bool(g["tier2_pass"]),
+            tier2_checks_passed=int(sum(g["tier2_checks"].values())),
+            tier2_checks_total=int(len(g["tier2_checks"])),
+            dyn_post_only=pack_fg_arm(g["dyn_post_only"]),
+            dyn_post_only_static=pack_fg_arm(g["dyn_post_only_static"]),
+            const_post_only=pack_fg_arm(g["const_post_only"]),
+            label_swap=pack_fg_arm(g["label_swap"]),
+            desc_15d=pack_fg_arm(g["desc_15d"]),
+            unpatched=pack_fg_arm(g["unpatched"]),
+            max_shuf_pair_disc=float(g["max_shuf_pair_disc"]),
+            diffs={k: pack_diff(v) for k, v in g["diffs"].items()},
+        )
+
+    def pack_l19a_fc_gate(g):
+        return dict(
+            verdict=g["verdict"],
+            tier1_pass=bool(g["tier1_pass"]),
+            tier1_checks_passed=int(sum(g["tier1_checks"].values())),
+            tier1_checks_total=int(len(g["tier1_checks"])),
+            tier2_pass=bool(g["tier2_pass"]),
+            tier2_checks_passed=int(sum(g["tier2_checks"].values())),
+            tier2_checks_total=int(len(g["tier2_checks"])),
+            dyn_post_only=pack_arm_full(g["dyn_post_only"]),
+            dyn_post_only_static=pack_arm_full(g["dyn_post_only_static"]),
+            const_post_only=pack_arm_full(g["const_post_only"]),
+            label_swap=pack_arm_full(g["label_swap"]),
+            desc_15d=pack_arm_full(g["desc_15d"]),
+            max_shuf_ind=float(g["max_shuf_ind"]),
+            max_shuf_ass=float(g["max_shuf_ass"]),
+            breadth_count=int(g["breadth_count"]),
+            breadth_passing_sets=list(g["breadth_passing_sets"]),
+            diffs={k: pack_diff(v) for k, v in g["diffs"].items()},
+        )
+
+    l19a_models = {}
+    for mkey in ("qwen", "olmo2"):
+        mm = s19a["models"][mkey]
+        fc_lv = mm["forced_choice"]["arms"]["dyn_post_only__topo_live"]["by_set"]
+        fc_sw = mm["forced_choice"]["arms"]["dyn_post_only__topo_live_swap"]["by_set"]
+        l19a_models[mkey] = dict(
+            repo=mm["repo"],
+            revision=mm["revision"],
+            primary_cut=mm["primary_cut"],
+            secondary_cut=mm["secondary_cut"],
+            fc_by_set={sn: dict(live=float(fc_lv[sn]["ind"]), swap=float(fc_sw[sn]["ind"]))
+                       for sn in l19a_analyze.FC_ALL_SETS},
+            fg_diag_a10={
+                pn: pack_fg_arm(mm["free_gen"]["primary"][pn]["first_sentence"]["arms"]["dyn_post_only_a1.0"])
+                for pn in ("gen_spatial_open", "gen_term_direct")
+            },
+            fg_oracles={
+                pn: {ok: [x["label_first_sentence"] for x in ov]
+                     for ok, ov in mm["free_gen"]["primary"][pn]["oracles"].items()}
+                for pn in ("gen_spatial_open", "gen_term_direct")
+            },
+            fg_secondary={
+                pn: pack_fg_arm(mm["free_gen"]["secondary"][pn]["first_sentence"]["arms"]["dyn_post_only"])
+                for pn in ("gen_spatial_open", "gen_term_direct")
+            },
+        )
+
+    l19a_out = dict(
+        tier=s19a["tier"],
+        execution_commit=s19a["meta"]["execution_commit"],
+        execution_dirty=bool(s19a["meta"]["execution_dirty"]),
+        seed=int(s19a["seed"]),
+        n_boot=int(s19a["n_boot"]),
+        tier1_passed=int(s19a["gate_summary"]["tier1_passed"]),
+        tier2_passed=int(s19a["gate_summary"]["tier2_passed"]),
+        gates_total=int(s19a["gate_summary"]["total"]),
+        gates=dict(
+            FG1=pack_l19a_fg_gate(g19a["FG1"]),
+            FG2=pack_l19a_fg_gate(g19a["FG2"]),
+            FG3=pack_l19a_fg_gate(g19a["FG3"]),
+            FG4=pack_l19a_fg_gate(g19a["FG4"]),
+            FC1=pack_l19a_fc_gate(g19a["FC1"]),
+            FC2=pack_l19a_fc_gate(g19a["FC2"]),
+        ),
+        models=l19a_models,
+    )
+
     return dict(
         tier="PRELIMINARY / EXPLORATORY",
-        scope="Positional-isomer causal steering progression (M2D-L11, M2D-L13, M2D-L14, M2D-L15) on 900 locked "
-              "L9 within-scaffold pairs in frozen Qwen2.5-7B. Replays M2D-L14 and M2D-L15 gates and key arms directly "
-              "from locally archived raw NPZ arrays when present, and always verifies tracked JSON receipts.",
+        scope="Positional-isomer causal steering progression (M2D-L11 through M2D-L19B) across frozen Qwen2.5-7B and "
+              "OLMo-2-1124-7B (base and Instruct). Always verifies tracked JSON receipts and tracked free-generation "
+              "archives (M2D-L18, M2D-L19A), and replays all gates, contrasts, and 2x2 synergies directly from locally "
+              "archived raw NPZ arrays when present.",
         panel=dict(
             l8_refs=int(s14["bundle_lock"]["n_refs"]),
             l8_pairs=int(s14["bundle_lock"]["n_l8_pairs"]),
@@ -1641,6 +2871,10 @@ def isomer_steering():
             ),
         ),
         l16=l16_out,
+        l17=l17_out,
+        l18=l18_out,
+        l19b=l19b_out,
+        l19a=l19a_out,
     )
 
 
@@ -1657,7 +2891,12 @@ def main():
     elif (HERE / "evidence.json").read_bytes() != encoded.encode():
         raise SystemExit("Draft evidence differs from the recomputed tables.")
     else:
-        print("Draft evidence verified. E7c, I5 7B, first triple, scaling, language chart and M2D-L11/L13/L14/L15/L16 replayed. 14B unmeasured.")
+        ran = [k for k, v in RAW_REPLAY_STATUS.items() if v]
+        skipped = [k for k, v in RAW_REPLAY_STATUS.items() if not v]
+        print("Draft evidence verified. E7c, I5 7B, first triple, scaling, language chart and M2D-L11/L13/L14/L15/L16/L17/L18/L19B/L19A checked (tracked free-gen replayed for L18/L19A). 14B unmeasured.")
+        print(f"Optional raw NPZ replays executed ({len(ran)}/{len(RAW_REPLAY_STATUS)}): {', '.join(ran) if ran else 'none'}.")
+        if skipped:
+            print(f"Optional raw NPZ replays skipped (absent locally): {', '.join(skipped)}.")
 
 
 if __name__ == "__main__":
