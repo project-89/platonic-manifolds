@@ -1,0 +1,487 @@
+{
+  "checks_passed": 37,
+  "checks_total": 49,
+  "experiment": "R-J3",
+  "gates": {
+    "gate1_custody_first_laws_equivariance": {
+      "checks": [
+        {
+          "name": "lean_verified",
+          "pass": true,
+          "threshold": "== True",
+          "value": true
+        },
+        {
+          "name": "lean_decls_eq_13",
+          "pass": true,
+          "threshold": "== 13",
+          "value": 13
+        },
+        {
+          "name": "lean_sorry_zero",
+          "pass": true,
+          "threshold": "== 0",
+          "value": 0
+        },
+        {
+          "name": "six_models_verified",
+          "pass": true,
+          "threshold": "n_models == 6 & finite & tok_verified",
+          "value": {
+            "all_finite": true,
+            "all_tok": true,
+            "n_models": 6
+          }
+        },
+        {
+          "name": "confirmatory_disjoint_from_dev",
+          "pass": true,
+          "threshold": "min > 200 & n == 799",
+          "value": {
+            "dev_max": 200,
+            "min_integer": 201,
+            "n": 799
+          }
+        },
+        {
+          "name": "rj2_locked_sha256_match",
+          "pass": true,
+          "threshold": "== True",
+          "value": true
+        },
+        {
+          "name": "zero_leakage_operator_train_only",
+          "pass": true,
+          "threshold": "== 0.0",
+          "value": 0.0
+        },
+        {
+          "name": "q_pair10_orthonormal",
+          "pass": true,
+          "threshold": "<= 1e-13",
+          "value": 5.440092820663267e-15
+        },
+        {
+          "name": "q_pair10_annihilates_mod4",
+          "pass": true,
+          "threshold": "<= 1e-13",
+          "value": 1.0653819017379334e-15
+        },
+        {
+          "name": "q_pair10_annihilates_q_dec",
+          "pass": true,
+          "threshold": "<= 1e-13",
+          "value": 9.43689570931383e-16
+        },
+        {
+          "name": "q_pair10_preserves_mod8",
+          "pass": true,
+          "threshold": ">= 0.50",
+          "value": 0.7083869131969139
+        },
+        {
+          "name": "ode_live_work_auto_zero",
+          "pass": true,
+          "threshold": "== 0.0",
+          "value": {
+            "ext": 0.0,
+            "work_auto": 0.0
+          }
+        },
+        {
+          "name": "ode_live_rk2_refine",
+          "pass": true,
+          "threshold": "in [0.20, 0.30]",
+          "value": 0.25007189769507393
+        },
+        {
+          "name": "ode_live_simpson_balance",
+          "pass": true,
+          "threshold": "<= 1e-5",
+          "value": 8.739840313132241e-07
+        },
+        {
+          "name": "ode_live_monotone_F",
+          "pass": true,
+          "threshold": "min_dF >= -1e-12 & F_end > F_start",
+          "value": {
+            "dF_tot": 0.40570257830982426,
+            "min_dF": 0.00013413661872963
+          }
+        },
+        {
+          "name": "ode_live_positive_K_and_SO",
+          "pass": true,
+          "threshold": "min_K > 0 & SO(D) <= 1e-12",
+          "value": {
+            "det": 5.10702591327572e-15,
+            "min_K": 0.00077622817361501,
+            "ortho": 1.4654943925052066e-14
+          }
+        },
+        {
+          "name": "ode_frozen_work_auto_zero",
+          "pass": true,
+          "threshold": "== 0.0",
+          "value": {
+            "ext": 0.0,
+            "work_auto": 0.0
+          }
+        },
+        {
+          "name": "ode_frozen_rk2_refine",
+          "pass": true,
+          "threshold": "in [0.20, 0.30]",
+          "value": 0.2502273606009117
+        },
+        {
+          "name": "ode_frozen_simpson_balance",
+          "pass": true,
+          "threshold": "<= 1e-5",
+          "value": 1.704926272383389e-07
+        },
+        {
+          "name": "ode_frozen_monotone_F",
+          "pass": true,
+          "threshold": "min_dF >= -1e-12 & F_end > F_start",
+          "value": {
+            "dF_tot": 0.24633569476234324,
+            "min_dF": 0.00018433409757301344
+          }
+        },
+        {
+          "name": "ode_frozen_positive_K_and_SO",
+          "pass": true,
+          "threshold": "min_K > 0 & SO(D) <= 1e-12",
+          "value": {
+            "det": 6.661338147750939e-15,
+            "min_K": 0.6,
+            "ortho": 1.9761969838327786e-14
+          }
+        },
+        {
+          "name": "equiv_det_plus1",
+          "pass": true,
+          "threshold": "all <= 1e-12",
+          "value": {
+            "F_err": 1.6653345369377348e-16,
+            "K_err": 3.219646771412954e-15,
+            "R_err": 7.993605777301127e-15
+          }
+        },
+        {
+          "name": "equiv_det_minus1",
+          "pass": true,
+          "threshold": "all <= 1e-12",
+          "value": {
+            "F_err": 6.661338147750939e-16,
+            "K_err": 3.6637359812630166e-15,
+            "R_err": 4.829470157119431e-15
+          }
+        }
+      ],
+      "pass": true,
+      "passed": 23,
+      "total": 23
+    },
+    "gate2_operator_weyl_and_conjugation": {
+      "checks": [
+        {
+          "name": "raw_held_ops_6_of_6",
+          "pass": true,
+          "threshold": "== 6/6 (cos>0.50 & p_holm<=0.01)",
+          "value": 6
+        },
+        {
+          "name": "raw_carry_p1_6_of_6",
+          "pass": true,
+          "threshold": "== 6/6 (carry_cos>0.50)",
+          "value": 6
+        },
+        {
+          "name": "raw_weyl_clash_6_of_6",
+          "pass": false,
+          "threshold": "== 6/6 (weyl>naive & p_holm<=0.01)",
+          "value": 1
+        },
+        {
+          "name": "raw_weyl_target_2np2_6_of_6",
+          "pass": false,
+          "threshold": "== 6/6 (hit_2np2>hit_2np1 & p_holm<=0.01)",
+          "value": 4
+        },
+        {
+          "name": "raw_commutator_weyl_gt_shift_6_of_6",
+          "pass": true,
+          "threshold": "== 6/6 (ratio >= 1.50)",
+          "value": 6
+        },
+        {
+          "name": "raw_so16_commutant_collapse_6_of_6",
+          "pass": true,
+          "threshold": "== 6/6 (so_ratio >= 1.50)",
+          "value": 6
+        },
+        {
+          "name": "prompt2_weyl_clash_6_of_6",
+          "pass": false,
+          "threshold": "== 6/6 (weyl>naive & p_holm<=0.01)",
+          "value": 2
+        },
+        {
+          "name": "prompt2_commutator_ratio_6_of_6",
+          "pass": false,
+          "threshold": "== 6/6 (ratio >= 1.50)",
+          "value": 5
+        },
+        {
+          "name": "conj_raw_15pairs",
+          "pass": true,
+          "threshold": ">= 15/15 pairs (both +1 & x2 > 0.3 & p_holm <= 0.01)",
+          "value": {
+            "mean_p1": 0.7238,
+            "mean_x2": 0.6631,
+            "pass_both": 15,
+            "pass_p1": 15,
+            "pass_x2": 15
+          }
+        },
+        {
+          "name": "conj_dec_orth_15pairs",
+          "pass": true,
+          "threshold": ">= 12/15 pairs (both +1 & x2 > 0.2 & p_holm <= 0.01)",
+          "value": {
+            "mean_p1": 0.595,
+            "mean_x2": 0.4706,
+            "pass_both": 13,
+            "pass_p1": 13,
+            "pass_x2": 14
+          }
+        },
+        {
+          "name": "conj_dec2_orth_15pairs",
+          "pass": false,
+          "threshold": ">= 12/15 pairs (both +1 & x2 > 0.15 & p_holm <= 0.01)",
+          "value": {
+            "mean_p1": 0.5342,
+            "mean_x2": 0.3344,
+            "pass_both": 4,
+            "pass_p1": 15,
+            "pass_x2": 4
+          }
+        }
+      ],
+      "pass": false,
+      "passed": 6,
+      "total": 11
+    },
+    "gate3_nonlinear_pair10_control": {
+      "checks": [
+        {
+          "name": "pair10_mod4_annihilated_all_6",
+          "pass": true,
+          "threshold": "== 0/6 significant mod-4",
+          "value": 0
+        },
+        {
+          "name": "pair10_higher_divisor_survival_ge_4_of_6",
+          "pass": true,
+          "threshold": ">= 4/6 models (Holm-24 <= 0.01)",
+          "value": {
+            "count": 6,
+            "models": [
+              "olmo2_7b_base",
+              "qwen25_7b_base",
+              "llama31_8b_base",
+              "mistral_7b_v03",
+              "falcon3_7b_base",
+              "gemma2_9b_base"
+            ]
+          }
+        },
+        {
+          "name": "pair10_higher_divisor_unseen_ge_1_of_2",
+          "pass": true,
+          "threshold": ">= 1/2 unseen models (Holm-24 <= 0.01)",
+          "value": {
+            "count": 2,
+            "models": [
+              "falcon3_7b_base",
+              "gemma2_9b_base"
+            ]
+          }
+        },
+        {
+          "name": "pair10_cop30_nonsq_ge_4_of_6",
+          "pass": true,
+          "threshold": ">= 4/6 models (AUROC>=0.65 & p_holm<=0.01)",
+          "value": {
+            "count": 4,
+            "models": [
+              "qwen25_7b_base",
+              "llama31_8b_base",
+              "falcon3_7b_base",
+              "gemma2_9b_base"
+            ]
+          }
+        },
+        {
+          "name": "pair10_cop30_nonsq_unseen_ge_1_of_2",
+          "pass": true,
+          "threshold": ">= 1/2 unseen models",
+          "value": {
+            "count": 2,
+            "models": [
+              "falcon3_7b_base",
+              "gemma2_9b_base"
+            ]
+          }
+        },
+        {
+          "name": "layer0_digit_models_annihilated_exact",
+          "pass": true,
+          "threshold": "all 4 digit-by-digit models exact AUROC=0.5, p=1.0",
+          "value": {
+            "falcon3_7b_base": {
+              "annih": true,
+              "auc": 0.5
+            },
+            "gemma2_9b_base": {
+              "annih": true,
+              "auc": 0.5
+            },
+            "mistral_7b_v03": {
+              "annih": true,
+              "auc": 0.5
+            },
+            "qwen25_7b_base": {
+              "annih": true,
+              "auc": 0.5
+            }
+          }
+        }
+      ],
+      "pass": true,
+      "passed": 6,
+      "total": 6
+    },
+    "gate4_living_operator_bridge": {
+      "checks": [
+        {
+          "name": "mirror_bridge_beats_proc",
+          "pass": false,
+          "threshold": ">= 3/4 pairs & mean_d > +0.010 & CI95_lo > 0",
+          "value": {
+            "ci95": [
+              -0.0035197763347108242,
+              0.007020105879186793
+            ],
+            "mean_d": 0.0018,
+            "pairs": 3
+          }
+        },
+        {
+          "name": "mirror_conj_beats_proc",
+          "pass": false,
+          "threshold": ">= 3/4 pairs & mean_d > +0.010 & CI95_lo > 0",
+          "value": {
+            "ci95": [
+              -0.027481449376931245,
+              -0.010422228038955466
+            ],
+            "mean_d": -0.0188,
+            "pairs": 0
+          }
+        },
+        {
+          "name": "mirror_live_beats_matched_frozen",
+          "pass": false,
+          "threshold": "4/4 cos & 4/4 auc & 4/4 K_ratio >= 5.0",
+          "value": {
+            "auc_wins": 3,
+            "cos_wins": 3,
+            "krat_ge5": 3
+          }
+        },
+        {
+          "name": "mirror_operator_rival_cauterization",
+          "pass": true,
+          "threshold": ">= 3/4 pairs jointly (lower riv & higher K_ratio & higher auc) & mean_riv lower",
+          "value": {
+            "auc_gt_pt": 3,
+            "joint_wins": 3,
+            "krat_gt_pt": 4,
+            "mean_riv_br": 0.0961,
+            "mean_riv_pt": 0.1487,
+            "riv_lt_pt": 4
+          }
+        },
+        {
+          "name": "random_derange_bridge_beats_proc",
+          "pass": false,
+          "threshold": ">= 4/4 pairs & mean_d > +0.010 & CI95_lo > 0",
+          "value": {
+            "ci95": [
+              -0.006523747105527208,
+              0.0021767568295849747
+            ],
+            "mean_d": -0.0021,
+            "pairs": 1
+          }
+        },
+        {
+          "name": "random_derange_conj_beats_proc",
+          "pass": false,
+          "threshold": ">= 4/4 pairs & mean_d > +0.010 & CI95_lo > 0",
+          "value": {
+            "ci95": [
+              -0.02822883205750022,
+              -0.012364989881528189
+            ],
+            "mean_d": -0.0203,
+            "pairs": 0
+          }
+        },
+        {
+          "name": "random_derange_live_beats_matched_frozen",
+          "pass": false,
+          "threshold": "4/4 cos & 4/4 auc & 4/4 K_ratio >= 5.0",
+          "value": {
+            "auc_wins": 1,
+            "cos_wins": 2,
+            "krat_ge5": 3
+          }
+        },
+        {
+          "name": "random_derange_operator_rival_cauterization",
+          "pass": true,
+          "threshold": ">= 3/4 pairs jointly (lower riv & higher K_ratio & higher auc) & mean_riv lower",
+          "value": {
+            "auc_gt_pt": 3,
+            "joint_wins": 3,
+            "krat_gt_pt": 4,
+            "mean_riv_br": 0.0849,
+            "mean_riv_pt": 0.1352,
+            "riv_lt_pt": 4
+          }
+        },
+        {
+          "name": "random_derange_conj_beats_live_point",
+          "pass": false,
+          "threshold": ">= 3/4 pairs jointly (higher cos & higher auc) over live_point",
+          "value": {
+            "auc_wins": 0,
+            "cos_wins": 0,
+            "joint_wins": 0
+          }
+        }
+      ],
+      "pass": false,
+      "passed": 2,
+      "total": 9
+    }
+  },
+  "gates_passed": 2,
+  "gates_total": 4,
+  "overall_pass": false
+}
