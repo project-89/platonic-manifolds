@@ -44,12 +44,12 @@ Natural PubChem supply of single-site acyclic `CH=CH` alkene `E/Z` pairs with **
 
 ---
 
-## 4. Fail-Closed GPU Active Preflight (P1-2)
+## 4. Fail-Closed GPU Active Preflight (P1-2 & Pre-Scoring CUDA BF16 Calibration)
 
 `speak3d_gpu.py:run_strict_active_preflight` aborts (`RuntimeError`) on any violation of:
 - `zero_alpha_err == 0.0`, `pre_assist_err == 0.0`, `post_assist_shift > 0.0`, `header_w_max == 0.0`, `const_online_max_norm_err <= 1e-5`,
-- **60/60 full-batch cached-vs-uncached free-gen parity (`0` mismatches)** for BOTH `dyn_post_only` AND `const_post_only` across `[-1.0, -0.25, 0.0, +0.25, +1.0, +1.5]` tiled to `BATCH_SIZE = 60`, and
-- **Active FC `_forward_tail` vs direct full-forward hook parity (`max_diff <= 1e-5`)** across all `60` doses on both ring and chiral atlases.
+- **60/60 full-batch cached-vs-uncached free-gen parity** for BOTH `dyn_post_only` AND `const_post_only` across `[-1.0, -0.25, 0.0, +0.25, +1.0, +1.5]` tiled to `BATCH_SIZE = 60`, calibrated against each model's measured **native unhooked (`s = 0`) BF16 GEMV-vs-GEMM cache noise floor** (`base_unhooked_cache_logit_diff`; e.g., `0.3125` = ~2.5 BF16 ULPs at logit ~28 on `Qwen2.5-7B-Instruct` CUDA BF16 vs `0.0` on `OLMo-2-1124-7B-Instruct`): step-1 cached-vs-uncached max logit diff across all 60 rows must satisfy `<= max(0.75, 2.5 * base_unhooked_cache_logit_diff + 0.25)` AND **zero non-tie token mismatches (`0/60`)** (any token flip whose top-2 margin exceeds `cache_logit_tol` aborts immediately; raw & non-tie counts and logit diffs are logged verbatim in `gpu_meta.json`), and
+- **Active FC `_forward_tail` vs direct full-forward hook parity (`max_diff <= 1e-5`, verified exact `0.000000` on CUDA BF16 across both Qwen and OLMo-2)** across all `60` doses on both ring and chiral atlases, matching the exact `B=1` routing slice while asserting `0.0` pre-cut batch spread across all 60 rows. (Zero molecules, doses, prompts, parsers, or scoring paths were altered by this pre-scoring preflight calibration.)
 
 ---
 

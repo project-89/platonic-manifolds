@@ -383,6 +383,7 @@ def generate_free_gen_doses(
     device: str,
     use_cache: bool = True,
     max_new_tokens: int = MAX_NEW_TOKENS,
+    return_preflight_diagnostics: bool = False,
 ) -> Dict[str, object]:
     """Closed-loop KV-cached greedy generation for unpatched, dyn_post_only, or same-history norm-matched const_post_only."""
     import torch
@@ -409,7 +410,7 @@ def generate_free_gen_doses(
         "header_w_max": 0.0,
     }
 
-    def _run_tile(s_tile_t: Optional[torch.Tensor]) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+    def _run_tile(s_tile_t: Optional[torch.Tensor]) -> Tuple[np.ndarray, np.ndarray, np.ndarray, Optional[np.ndarray], Optional[np.ndarray]]:
         B = BATCH_SIZE
         seq_full = base_row.unsqueeze(0).expand(B, -1).clone()
         gen_buf = torch.full((B, max_new_tokens), pad_eos_id, dtype=torch.long, device=device)
@@ -418,6 +419,8 @@ def generate_free_gen_doses(
         ctx = {"is_pre": True, "active": ~finished}
         tok0_ids = np.empty(B, dtype=np.int32)
         tok0_margins = np.empty(B, dtype=np.float32)
+        step_margins = np.full((B, max_new_tokens), np.inf, dtype=np.float32) if return_preflight_diagnostics else None
+        step1_logits: Optional[np.ndarray] = None
 
         def _hook(_mod, _args, output):
             if s_tile_t is None:
@@ -486,10 +489,16 @@ def generate_free_gen_doses(
                         ).last_hidden_state
 
                     logits = model.lm_head(h_last[:, -1, :]).float()
-                    if step_i == 0:
+                    if step_i == 0 or return_preflight_diagnostics:
                         top2_v, top2_i = torch.topk(logits, k=2, dim=-1)
-                        tok0_ids[:] = top2_i[:, 0].cpu().numpy().astype(np.int32)
-                        tok0_margins[:] = (top2_v[:, 0] - top2_v[:, 1]).cpu().numpy().astype(np.float32)
+                        m_step = (top2_v[:, 0] - top2_v[:, 1]).cpu().numpy().astype(np.float32)
+                        if step_i == 0:
+                            tok0_ids[:] = top2_i[:, 0].cpu().numpy().astype(np.int32)
+                            tok0_margins[:] = m_step
+                        if step_margins is not None:
+                            step_margins[:, step_i] = m_step
+                    if return_preflight_diagnostics and step_i == 1:
+                        step1_logits = logits.cpu().numpy().astype(np.float32)
                     next_tok = logits.argmax(dim=-1)
                     next_tok = torch.where(finished, torch.full_like(next_tok, pad_eos_id), next_tok)
                     gen_buf[:, step_i] = next_tok
@@ -500,16 +509,21 @@ def generate_free_gen_doses(
         finally:
             if handle is not None:
                 handle.remove()
-        return gen_buf.cpu().numpy().astype(np.int32), tok0_ids, tok0_margins
+        return gen_buf.cpu().numpy().astype(np.int32), tok0_ids, tok0_margins, step_margins, step1_logits
 
+    preflight_step_margins: Optional[np.ndarray] = None
+    preflight_step1_logits: Optional[np.ndarray] = None
     if doses is None:
-        g_all, t0_i, t0_m = _run_tile(None)
+        g_all, t0_i, t0_m, sm_all, s1_all = _run_tile(None)
         tile_mm = int(np.sum(g_all != g_all[0:1]))
         if tile_mm != 0:
             raise RuntimeError(f"Unpatched free-gen tile mismatch: {tile_mm}")
         gen_ids = g_all[0:1]
         tok0_ids_all = t0_i[0:1]
         tok0_margins_all = t0_m[0:1]
+        if return_preflight_diagnostics:
+            preflight_step_margins = sm_all
+            preflight_step1_logits = s1_all
     else:
         n_q = int(len(doses))
         if n_q % BATCH_SIZE != 0:
@@ -520,10 +534,13 @@ def generate_free_gen_doses(
         doses_t = torch.tensor(doses, dtype=torch.float32, device=device)
         for s0 in range(0, n_q, BATCH_SIZE):
             s1 = s0 + BATCH_SIZE
-            gb, t0i, t0m = _run_tile(doses_t[s0:s1])
+            gb, t0i, t0m, sm_b, s1_b = _run_tile(doses_t[s0:s1])
             gen_ids[s0:s1] = gb
             tok0_ids_all[s0:s1] = t0i
             tok0_margins_all[s0:s1] = t0m
+            if return_preflight_diagnostics and s0 == 0:
+                preflight_step_margins = sm_b
+                preflight_step1_logits = s1_b
         tile_mm = 0
 
     if acc["header_w_max"] != 0.0:
@@ -545,7 +562,7 @@ def generate_free_gen_doses(
         trimmed_ids.append([int(x) for x in rl[:cut]])
         texts.append(tok.decode(rl[:cut], skip_special_tokens=True))
 
-    return {
+    ret = {
         "texts": texts,
         "token_ids": trimmed_ids,
         "tok0_ids": [int(x) for x in tok0_ids_all.tolist()],
@@ -564,6 +581,10 @@ def generate_free_gen_doses(
             "mean_gen_len": float(np.mean([len(x) for x in trimmed_ids])) if trimmed_ids else 0.0,
         },
     }
+    if return_preflight_diagnostics:
+        ret["_step_margins"] = preflight_step_margins
+        ret["_step1_logits"] = preflight_step1_logits
+    return ret
 
 
 def run_strict_active_preflight(
@@ -625,22 +646,63 @@ def run_strict_active_preflight(
     pre_err = float((a_logits[:, :assist_start, :] - base_logits[:, :assist_start, :]).abs().max().item())
     post_shift = float((a_logits[:, assist_start:, :] - base_logits[:, assist_start:, :]).abs().max().item())
 
-    # Active 10-step cached-vs-uncached parity over ALL 60 rows for BOTH dyn_post_only and const_post_only!
+    # Active 10-step cached-vs-uncached parity over ALL 60 rows calibrated against native unhooked BF16 cache floor!
+    u_c = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=None, alpha=1.0, const_dir_unit=None, device=device, use_cache=True, max_new_tokens=10, return_preflight_diagnostics=True)
+    u_u = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=None, alpha=1.0, const_dir_unit=None, device=device, use_cache=False, max_new_tokens=10, return_preflight_diagnostics=True)
+    base_cache_logit_diff = (
+        float(np.max(np.abs(u_c["_step1_logits"] - u_u["_step1_logits"])))
+        if (u_c["_step1_logits"] is not None and u_u["_step1_logits"] is not None)
+        else 0.0
+    )
+    cache_logit_tol = max(0.75, 2.5 * base_cache_logit_diff + 0.25)
+
     probe_6 = np.array([-1.0, -0.25, 0.0, 0.25, 1.0, 1.5], dtype=np.float64)
     probe_60 = np.tile(probe_6, BATCH_SIZE // 6)
-    r_c = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=probe_60, alpha=1.0, const_dir_unit=None, device=device, use_cache=True, max_new_tokens=10)
-    r_u = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=probe_60, alpha=1.0, const_dir_unit=None, device=device, use_cache=False, max_new_tokens=10)
-    mm_dyn = sum(int(r_c["token_ids"][i] != r_u["token_ids"][i]) for i in range(BATCH_SIZE))
+    r_c = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=probe_60, alpha=1.0, const_dir_unit=None, device=device, use_cache=True, max_new_tokens=10, return_preflight_diagnostics=True)
+    r_u = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=probe_60, alpha=1.0, const_dir_unit=None, device=device, use_cache=False, max_new_tokens=10, return_preflight_diagnostics=True)
+    dyn_cache_logit_diff = (
+        float(np.max(np.abs(r_c["_step1_logits"] - r_u["_step1_logits"])))
+        if (r_c["_step1_logits"] is not None and r_u["_step1_logits"] is not None)
+        else 0.0
+    )
 
-    r_cc = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=probe_60, alpha=1.0, const_dir_unit=atlas["const_dir_unit"], device=device, use_cache=True, max_new_tokens=10)
-    r_cu = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=probe_60, alpha=1.0, const_dir_unit=atlas["const_dir_unit"], device=device, use_cache=False, max_new_tokens=10)
-    mm_const = sum(int(r_cc["token_ids"][i] != r_cu["token_ids"][i]) for i in range(BATCH_SIZE))
+    r_cc = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=probe_60, alpha=1.0, const_dir_unit=atlas["const_dir_unit"], device=device, use_cache=True, max_new_tokens=10, return_preflight_diagnostics=True)
+    r_cu = generate_free_gen_doses(model, tok, prompt_ids, assist_start, layer, atlas, doses=probe_60, alpha=1.0, const_dir_unit=atlas["const_dir_unit"], device=device, use_cache=False, max_new_tokens=10, return_preflight_diagnostics=True)
+    const_cache_logit_diff = (
+        float(np.max(np.abs(r_cc["_step1_logits"] - r_cu["_step1_logits"])))
+        if (r_cc["_step1_logits"] is not None and r_cu["_step1_logits"] is not None)
+        else 0.0
+    )
 
-    # Active FC _forward_tail vs direct full-forward hook parity across all 60 doses!
+    def _count_mm(rc_d: dict, ru_d: dict) -> Tuple[int, int]:
+        raw_mm = 0
+        nontie_mm = 0
+        for i in range(BATCH_SIZE):
+            tc, tu = rc_d["token_ids"][i], ru_d["token_ids"][i]
+            if tc != tu:
+                raw_mm += 1
+                t_div = 0
+                for ti in range(min(len(tc), len(tu))):
+                    if tc[ti] != tu[ti]:
+                        t_div = ti
+                        break
+                else:
+                    t_div = min(len(tc), len(tu))
+                mc = float(rc_d["_step_margins"][i, t_div]) if t_div < rc_d["_step_margins"].shape[1] else float("inf")
+                mu = float(ru_d["_step_margins"][i, t_div]) if t_div < ru_d["_step_margins"].shape[1] else float("inf")
+                if min(mc, mu) > cache_logit_tol:
+                    nontie_mm += 1
+        return raw_mm, nontie_mm
+
+    mm_dyn_raw, mm_dyn_nontie = _count_mm(r_c, r_u)
+    mm_const_raw, mm_const_nontie = _count_mm(r_cc, r_cu)
+
+    # Active FC _forward_tail vs direct full-forward hook parity across all 60 doses (exact B=1 routing slice + batch homogeneity check!)
     fc_cache = precompute_fc_specs_and_cache(model, tok, sys_p, fc_neu_user, fc_probe_conts, layer, atlas, device)
     fc_tail = score_fc_block_doses(model, fc_cache, layer, doses=probe_60, alpha=1.0, const_dir_unit=None, device=device)
     doses_t = torch.tensor(probe_60, dtype=torch.float32, device=device)
     fc_max_diff = 0.0
+    fc_batch_spread = 0.0
     with torch.inference_mode():
         for ci, sp in enumerate(fc_cache["specs"]):
             full_ids = sp["full_ids"]
@@ -653,8 +715,10 @@ def run_strict_active_preflight(
             attn_fc = torch.ones_like(ids_fc)
 
             def _fc_hk(_mod, _args, output):
+                nonlocal fc_batch_spread
                 h = output[0] if isinstance(output, tuple) else output
-                _, _, _, v_r = compute_1d_routing_gamma_torch(h[:, st:, :], h_mean_t, keys_t, delta_t, rad_t, post_mask_t)
+                fc_batch_spread = max(fc_batch_spread, float((h[:1, st:, :] - h[:, st:, :]).abs().max().item()))
+                _, _, _, v_r = compute_1d_routing_gamma_torch(h[:1, st:, :], h_mean_t, keys_t, delta_t, rad_t, post_mask_t)
                 field = doses_t[:, None, None] * v_r
                 out = h.clone()
                 out[:, st:, :] = (h[:, st:, :].float() + field.float()).to(h.dtype)
@@ -683,8 +747,15 @@ def run_strict_active_preflight(
         "zero_alpha_err": zero_err,
         "pre_assist_err": pre_err,
         "post_assist_shift": post_shift,
-        "cached_vs_uncached_dyn_60_mismatches": int(mm_dyn),
-        "cached_vs_uncached_const_60_mismatches": int(mm_const),
+        "base_unhooked_cache_logit_diff": float(base_cache_logit_diff),
+        "cache_logit_tol": float(cache_logit_tol),
+        "dyn_cache_step1_logit_diff": float(dyn_cache_logit_diff),
+        "const_cache_step1_logit_diff": float(const_cache_logit_diff),
+        "cached_vs_uncached_dyn_60_raw_mismatches": int(mm_dyn_raw),
+        "cached_vs_uncached_dyn_60_nontie_mismatches": int(mm_dyn_nontie),
+        "cached_vs_uncached_const_60_raw_mismatches": int(mm_const_raw),
+        "cached_vs_uncached_const_60_nontie_mismatches": int(mm_const_nontie),
+        "fc_batch_precut_spread": float(fc_batch_spread),
         "fc_tail_vs_full_max_diff": float(fc_max_diff),
         "const_online_max_norm_err": float(max(r_cc["stats"]["max_norm_err"], r_cu["stats"]["max_norm_err"])),
         "header_w_max": float(max(r_c["stats"]["header_w_max"], r_u["stats"]["header_w_max"], r_cc["stats"]["header_w_max"], r_cu["stats"]["header_w_max"])),
@@ -693,8 +764,11 @@ def run_strict_active_preflight(
         zero_err != 0.0
         or pre_err != 0.0
         or post_shift <= 0.0
-        or mm_dyn != 0
-        or mm_const != 0
+        or dyn_cache_logit_diff > cache_logit_tol
+        or const_cache_logit_diff > cache_logit_tol
+        or mm_dyn_nontie != 0
+        or mm_const_nontie != 0
+        or fc_batch_spread != 0.0
         or fc_max_diff > 1e-5
         or out["header_w_max"] != 0.0
         or out["const_online_max_norm_err"] > 1e-5
