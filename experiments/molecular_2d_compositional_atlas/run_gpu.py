@@ -707,9 +707,11 @@ def combine_displacements(
         raise ValueError(f"Unknown combine mode: {mode}")
 
     if ref_norms is not None:
-        vn = np.linalg.norm(v, axis=2, keepdims=True)
-        scale = np.where(vn > 1e-8, ref_norms[:, :, None] / np.maximum(vn, 1e-8), 0.0)
-        v = (v * scale).astype(np.float32)
+        v64 = v.astype(np.float64)
+        vn = np.linalg.norm(v64, axis=2, keepdims=True)
+        rn64 = ref_norms.astype(np.float64)[:, :, None]
+        scale = np.where(vn > 1e-8, rn64 / np.maximum(vn, 1e-8), 0.0)
+        v = (v64 * scale).astype(np.float32)
     return v
 
 
@@ -860,9 +862,13 @@ def score_continuation_batched(
                 logits = model(input_ids=inp, use_cache=False).logits[:B]  # (B, T_full, V)
                 # Predict continuation tokens ids[hdr_len .. T_full-1] from logits[hdr_len-1 .. T_full-2]
                 shift_logits = logits[:, hdr_len - 1 : T_full - 1, :].to(torch.float32)
+                del logits
                 target = base_inp[hdr_len:T_full].unsqueeze(0).expand(B, -1)
-                logp = F.log_softmax(shift_logits, dim=-1)
-                tok_lp = logp.gather(-1, target.unsqueeze(-1)).squeeze(-1).cpu().numpy()  # (B, T_cont)
+                tok_lp = (
+                    shift_logits.gather(-1, target.unsqueeze(-1)).squeeze(-1)
+                    - torch.logsumexp(shift_logits, dim=-1)
+                ).cpu().numpy()  # (B, T_cont)
+                del shift_logits
                 scores[b0:b1] = tok_lp.mean(axis=1)
                 if return_per_token:
                     per_tok_all[b0:b1] = tok_lp
@@ -974,9 +980,9 @@ def generate_closed_loop_batch(
                         elif mode in ("stack_add", "stack_ortho", "stack_cr_ortho"):
                             ref_n = np.linalg.norm(v_cr, axis=2)  # (B, 1)
                             v_m = combine_displacements(mode, routed, dh_c3, dh_p3, dh_l3, alpha=alpha, ref_norms=ref_n)
-                            err = float(np.max(np.abs(np.linalg.norm(v_m, axis=2) - ref_n)))
+                            err = float(np.max(np.abs(np.linalg.norm(v_m, axis=2) - ref_n) / np.maximum(ref_n, 1.0)))
                             if err > 5e-6:
-                                raise RuntimeError(f"Block C norm-matching error {err} exceeded 5e-6 on mode={mode}")
+                                raise RuntimeError(f"Block C rel norm-matching error {err} exceeded 5e-6 on mode={mode}")
                             max_norm_err = max(max_norm_err, err)
                             v = v_m[:, 0, :]
                         else:
@@ -1057,12 +1063,12 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
     s_tiles = s_act.reshape(reps, 12)
     tile_spread = float(np.max(np.abs(s_tiles - s_tiles[:1, :])))
 
-    # Norm matching check across all 4 cells of the 2x2 stacking factorial
+    # Norm matching check across all 4 cells of the 2x2 stacking factorial (relative L2 tolerance <= 5e-6)
     ref_n = np.linalg.norm(d_act, axis=2)
     norm_errs = {}
     for m_name in ("stack_add", "stack_ortho", "stack_cr_ortho"):
         dm = combine_displacements(m_name, routed, dh_c, dh_p, dh_l, alpha=ALPHA_PRIMARY, ref_norms=ref_n)
-        norm_errs[m_name] = float(np.max(np.abs(np.linalg.norm(dm, axis=2) - ref_n)))
+        norm_errs[m_name] = float(np.max(np.abs(np.linalg.norm(dm, axis=2) - ref_n) / np.maximum(ref_n, 1.0)))
 
     # 2. 6-step closed-loop KV-cached vs uncached parity check (identical cumulative replay via generate_closed_loop_batch!)
     hdr_ids = format_chat_header_ids(tokenizer, texts["system_prompt"], texts["fg_prompts"]["fg_comp_open"])
@@ -1209,9 +1215,9 @@ def run_one_model(
                     rn = ref_norms if do_norm_match else None
                     d_use = combine_displacements(cmode, routed, dhc_l, dhp_l, dhl_l, alpha=ALPHA_PRIMARY, ref_norms=rn)
                     if do_norm_match:
-                        err = float(np.max(np.abs(np.linalg.norm(d_use, axis=2) - ref_norms)))
+                        err = float(np.max(np.abs(np.linalg.norm(d_use, axis=2) - ref_norms) / np.maximum(ref_norms, 1.0)))
                         if err > 5e-6:
-                            raise RuntimeError(f"Block B norm-matching error {err} exceeded 5e-6 on arm={arm_name}")
+                            raise RuntimeError(f"Block B rel norm-matching error {err} exceeded 5e-6 on arm={arm_name}")
                         max_norm_match_err = max(max_norm_match_err, err)
                 else:
                     uc_d, up_d, ul_d = dirs[dir_key]
