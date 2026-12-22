@@ -715,6 +715,185 @@ def combine_displacements(
     return v
 
 
+def prepare_routed_device_cache(atlas: dict, routed: dict, device) -> dict:
+    """Upload per-candidate routing tensors (<5 MB) ONCE to `device` for 100x+ faster batch displacement assembly."""
+    import torch
+
+    B_L = atlas["layout"]["bases"]  # (M_L, D, 2)
+    M_L, D, _ = B_L.shape
+    cache_key = f"_B_mat_{device}"
+    B_mat_t = atlas["layout"].get(cache_key)
+    if B_mat_t is None:
+        B_mat = np.ascontiguousarray(B_L.transpose(0, 2, 1).reshape(M_L * 2, D), dtype=np.float32)
+        B_mat_t = torch.from_numpy(B_mat).to(device=device, dtype=torch.float32)
+        atlas["layout"][cache_key] = B_mat_t
+
+    def _to_t(arr: np.ndarray):
+        return torch.from_numpy(np.ascontiguousarray(arr, dtype=np.float32)).to(device=device, dtype=torch.float32)
+
+    return {
+        "dc": _to_t(routed["per_ax"]["chem"]["d_vec"]),          # (T, D)
+        "dp": _to_t(routed["per_ax"]["pol"]["d_vec"]),           # (T, D)
+        "w_eff_l": _to_t(routed["per_ax"]["layout"]["w_eff"]),   # (T, M_L)
+        "B_mat": B_mat_t,                                        # (M_L*2, D)
+        "gc": _to_t(3.0 * routed["gates"]["chem"])[:, None, None],
+        "gp": _to_t(3.0 * routed["gates"]["pol"])[:, None, None],
+        "gl": _to_t(3.0 * routed["gates"]["layout"])[:, None, None],
+        "up": _to_t(routed["u_perp"]),                           # (T, D, 4)
+        "dc_u": _to_t(routed["per_ax"]["chem"]["d_unit"]),       # (T, D)
+        "dp_u": _to_t(routed["per_ax"]["pol"]["d_unit"]),        # (T, D)
+        "ql": _to_t(routed["per_ax"]["layout"]["q_loc"]),        # (T, D, 2)
+    }
+
+
+def compute_and_combine_batch_torch(
+    mode: str,
+    rcache: dict,
+    uc_b: np.ndarray,    # (B,) float32
+    up_b: np.ndarray,    # (B,) float32
+    ul_b: np.ndarray,    # (M_L, B, 2) float32
+    device,
+    *,
+    alpha: float = ALPHA_PRIMARY,
+    do_norm_match: bool = False,
+):
+    """Exact GPU/device batch displacement assembly & stacking (float32, float64 norm matching).
+
+    Returns (delta_tbd_torch [T, B, D] float32, max_rel_norm_err float).
+    """
+    import torch
+
+    uc_t = torch.from_numpy(np.ascontiguousarray(uc_b, dtype=np.float32)).to(device=device)
+    up_t = torch.from_numpy(np.ascontiguousarray(up_b, dtype=np.float32)).to(device=device)
+    ul_t = torch.from_numpy(np.ascontiguousarray(ul_b.transpose(1, 0, 2), dtype=np.float32)).to(device=device)  # (B, M_L, 2)
+
+    T, M_L = rcache["w_eff_l"].shape
+    B_sz = uc_t.shape[0]
+    D = rcache["dc"].shape[1]
+
+    dh_c = rcache["dc"][:, None, :] * uc_t[None, :, None]
+    dh_p = rcache["dp"][:, None, :] * up_t[None, :, None]
+    coef = (rcache["w_eff_l"][:, None, :, None] * ul_t[None, :, :, :]).reshape(T * B_sz, M_L * 2)
+    dh_l = (coef @ rcache["B_mat"]).reshape(T, B_sz, D)
+
+    gc, gp, gl = rcache["gc"], rcache["gp"], rcache["gl"]
+
+    def _ortho_axes_t():
+        up = rcache["up"]      # (T, D, 4)
+        sc = torch.einsum("tbd,td->tb", dh_c, rcache["dc_u"])
+        sp = torch.einsum("tbd,td->tb", dh_p, rcache["dp_u"])
+        oc = sc[:, :, None] * up[:, None, :, 0]
+        op = sp[:, :, None] * up[:, None, :, 1]
+        cl = torch.einsum("tbd,tdr->tbr", dh_l, rcache["ql"])
+        ol_in = torch.einsum("tbr,tdr->tbd", cl, up[:, :, 2:4])
+        c_all = torch.einsum("tbd,tdr->tbr", dh_l, up)
+        ol_rem = dh_l - torch.einsum("tbr,tdr->tbd", c_all, up)
+        ol = ol_in + ol_rem
+        n_orig = torch.linalg.vector_norm(dh_l, dim=2, keepdim=True)
+        n_proj = torch.linalg.vector_norm(ol, dim=2, keepdim=True)
+        ol = torch.where(n_proj > 1e-8, ol * (n_orig / torch.clamp(n_proj, min=1e-8)), torch.zeros_like(ol))
+        return oc, op, ol
+
+    if mode == "stack_clause_routed":
+        v = float(alpha) * (gc * dh_c + gp * dh_p + gl * dh_l)
+    elif mode == "stack_add_raw":
+        v = float(alpha) * (dh_c + dh_p + dh_l)
+    elif mode == "stack_add":
+        v = dh_c + dh_p + dh_l
+    elif mode == "stack_ortho":
+        oc, op, ol = _ortho_axes_t()
+        v = oc + op + ol
+    elif mode == "stack_cr_ortho":
+        oc, op, ol = _ortho_axes_t()
+        v = gc * oc + gp * op + gl * ol
+    elif mode == "only_C":
+        v = float(alpha) * (gc * dh_c)
+    elif mode == "only_P":
+        v = float(alpha) * (gp * dh_p)
+    elif mode == "only_L":
+        v = float(alpha) * (gl * dh_l)
+    else:
+        raise ValueError(f"Unknown combine mode: {mode}")
+
+    max_err = 0.0
+    if do_norm_match:
+        v_ref = float(alpha) * (gc * dh_c + gp * dh_p + gl * dh_l)
+        ref_n = torch.linalg.vector_norm(v_ref.to(torch.float64), dim=2, keepdim=True)
+        v64 = v.to(torch.float64)
+        vn = torch.linalg.vector_norm(v64, dim=2, keepdim=True)
+        scale = torch.where(vn > 1e-8, ref_n / torch.clamp(vn, min=1e-8), torch.zeros_like(vn))
+        v = (v64 * scale).to(torch.float32)
+        v_n32 = torch.linalg.vector_norm(v, dim=2, keepdim=True)
+        ref_n32 = ref_n.to(torch.float32)
+        max_err = float(torch.max(torch.abs(v_n32 - ref_n32) / torch.clamp(ref_n32, min=1.0)).item())
+        if max_err > 5e-6:
+            raise RuntimeError(f"Device rel norm-matching error {max_err} exceeded 5e-6 on mode={mode}")
+    return v, max_err
+
+
+def score_arm_tail_device(
+    model,
+    tail_ctx: dict,
+    rcache: dict,
+    hdr_len: int,
+    cut_layer: int,
+    uc_arr: np.ndarray,
+    up_arr: np.ndarray,
+    ul_arr: np.ndarray,
+    mode: str,
+    batch_size: int,
+    device,
+    *,
+    alpha: float = ALPHA_PRIMARY,
+    do_norm_match: bool = False,
+) -> tuple[np.ndarray, float]:
+    """Score all N molecules for one arm directly on `device` (34 MB/batch, zero CPU GEMM or large PCIe copies!)."""
+    import torch
+
+    base_inp = tail_ctx["base_inp"]
+    T_full = tail_ctx["T_full"]
+    N = len(uc_arr)
+    scores = np.zeros(N, dtype=np.float32)
+    n_layers = len(model.model.layers)
+    norm_fn = getattr(model.model, "norm", None)
+    max_norm_err = 0.0
+
+    with torch.no_grad():
+        for b0 in range(0, N, batch_size):
+            b1 = min(b0 + batch_size, N)
+            B = b1 - b0
+            pad = batch_size - B
+            uc_b = uc_arr[b0:b1]
+            up_b = up_arr[b0:b1]
+            ul_b = ul_arr[:, b0:b1, :]
+            if pad > 0:
+                uc_b = np.concatenate([uc_b, np.repeat(uc_b[:1], pad)])
+                up_b = np.concatenate([up_b, np.repeat(up_b[:1], pad)])
+                ul_b = np.concatenate([ul_b, np.repeat(ul_b[:, :1, :], pad, axis=1)], axis=1)
+
+            db_tbd, n_err = compute_and_combine_batch_torch(
+                mode, rcache, uc_b, up_b, ul_b, device, alpha=alpha, do_norm_match=do_norm_match
+            )
+            max_norm_err = max(max_norm_err, n_err)
+            h = tail_ctx["h_cut"].clone()
+            h[:, hdr_len:, :] = (h[:, hdr_len:, :].to(torch.float32) + db_tbd.transpose(0, 1)).to(h.dtype)
+            del db_tbd
+            for li in range(cut_layer, n_layers):
+                out_b = model.model.layers[li](h, *tail_ctx["tail_args"][li], **tail_ctx["tail_kwargs"][li])
+                h = out_b[0] if isinstance(out_b, tuple) else out_b
+            if norm_fn is not None:
+                h = norm_fn(h)
+            shift_logits = model.lm_head(h[:B, hdr_len - 1 : T_full - 1, :]).to(torch.float32)
+            target = base_inp[hdr_len:T_full].unsqueeze(0).expand(B, -1)
+            tok_lp = (
+                shift_logits.gather(-1, target.unsqueeze(-1)).squeeze(-1)
+                - torch.logsumexp(shift_logits, dim=-1)
+            ).cpu().numpy()
+            del shift_logits
+            scores[b0:b1] = tok_lp.mean(axis=1)
+    return scores, max_norm_err
+
+
 # =============================================================================
 # Precompute Molecular Direction Views for All Arms (Strict Calibration-Only Fitting!)
 # =============================================================================
@@ -1160,12 +1339,27 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
     s_tiles = s_act.reshape(reps, 12)
     tile_spread = float(np.max(np.abs(s_tiles - s_tiles[:1, :])))
 
-    # Norm matching check across all 4 cells of the 2x2 stacking factorial (relative L2 tolerance <= 5e-6)
+    # Verify device fast-path displacement assembly matches NumPy reference across all 4 factorial cells!
+    rcache_pf = prepare_routed_device_cache(atlas, routed, device)
+    device_disp_errs = {}
     ref_n = np.linalg.norm(d_act, axis=2)
     norm_errs = {}
-    for m_name in ("stack_add", "stack_ortho", "stack_cr_ortho"):
-        dm = combine_displacements(m_name, routed, dh_c, dh_p, dh_l, alpha=ALPHA_PRIMARY, ref_norms=ref_n)
-        norm_errs[m_name] = float(np.max(np.abs(np.linalg.norm(dm, axis=2) - ref_n) / np.maximum(ref_n, 1.0)))
+    for m_name, do_nm in [
+        ("stack_clause_routed", False),
+        ("stack_add", True),
+        ("stack_ortho", True),
+        ("stack_cr_ortho", True),
+    ]:
+        dm_np = d_act if m_name == "stack_clause_routed" else combine_displacements(
+            m_name, routed, dh_c, dh_p, dh_l, alpha=ALPHA_PRIMARY, ref_norms=ref_n
+        )
+        dm_t, _ = compute_and_combine_batch_torch(
+            m_name, rcache_pf, uc_t, up_t, ul_t, device, alpha=ALPHA_PRIMARY, do_norm_match=do_nm
+        )
+        device_disp_errs[m_name] = float(np.max(np.abs(dm_t.cpu().numpy() - dm_np)))
+        if do_nm:
+            norm_errs[m_name] = float(np.max(np.abs(np.linalg.norm(dm_np, axis=2) - ref_n) / np.maximum(ref_n, 1.0)))
+    del rcache_pf
 
     # 2. 6-step closed-loop KV-cached vs uncached parity check (identical cumulative replay via generate_closed_loop_batch!)
     hdr_ids = format_chat_header_ids(tokenizer, texts["system_prompt"], texts["fg_prompts"]["fg_comp_open"])
@@ -1183,6 +1377,7 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
         "zero_alpha_err": zero_alpha_err,
         "tail_vs_full_zero_err": tail_vs_full_zero_err,
         "tail_vs_full_active_err": tail_vs_full_active_err,
+        "device_vs_numpy_disp_errs": device_disp_errs,
         "active_shift": active_shift,
         "max_tile_copy_spread": tile_spread,
         "norm_match_errs": norm_errs,
@@ -1192,6 +1387,8 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
         raise RuntimeError(f"Zero-alpha parity failed: {zero_alpha_err}")
     if tail_vs_full_zero_err > 1e-4 or tail_vs_full_active_err > 1e-4:
         raise RuntimeError(f"Tail-vs-full scoring parity failed: zero={tail_vs_full_zero_err}, active={tail_vs_full_active_err}")
+    if max(device_disp_errs.values()) > 1e-3:
+        raise RuntimeError(f"Device-vs-NumPy displacement parity failed: {device_disp_errs}")
     if active_shift <= 1e-6:
         raise RuntimeError(f"Active intervention had no effect: {active_shift}")
     if tile_spread > MAX_TILE_SPREAD_TOL:
@@ -1289,47 +1486,35 @@ def run_one_model(
             for ax in AXES:
                 gate_sums[ax].append(float(routed["gates"][ax].mean()))
 
-            # Capture exact unpatched post-cut_layer tail context ONCE per candidate (4-5x exact speedup!)
+            # Capture exact unpatched post-cut_layer tail context & upload tiny routing cache ONCE per candidate!
             tail_ctx = capture_tail_context(model, ids, cut_layer, batch_size, device)
+            rcache = prepare_routed_device_cache(atlas, routed, device)
 
             # Unpatched baseline
             s_unp = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, None, batch_size, device)
             scores_out[f"{model_key}__fc__unpatched"][t_idx, cand_id] = float(s_unp[0])
 
             # Batch-60 tiled exact 12-class text-only oracle
-            od_c, od_p, od_l = compute_axis_displacements_batch(atlas, routed, oc_t, op_t, ol_t)
-            od_cr = combine_displacements("stack_clause_routed", routed, od_c, od_p, od_l, alpha=ALPHA_PRIMARY)
-            s_orc = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, od_cr, batch_size, device)
+            s_orc, _ = score_arm_tail_device(
+                model, tail_ctx, rcache, hdr_len, cut_layer, oc_t, op_t, ol_t,
+                "stack_clause_routed", batch_size, device, alpha=ALPHA_PRIMARY, do_norm_match=False,
+            )
             st = s_orc.reshape(reps_oracle, 12)
             max_oracle_tile_spread = max(max_oracle_tile_spread, float(np.max(np.abs(st - st[:1, :]))))
             scores_out[f"{model_key}__fc__oracle_12"][t_idx, :, cand_id] = st[0]
 
-            # Cache primary modular_live displacements & exact realized per-(mol,tok) L2 norms!
-            uc_l, up_l, ul_l = dirs["modular_live"]
-            dhc_l, dhp_l, dhl_l = compute_axis_displacements_batch(atlas, routed, uc_l, up_l, ul_l)
-            d_prim = combine_displacements("stack_clause_routed", routed, dhc_l, dhp_l, dhl_l, alpha=ALPHA_PRIMARY)
-            ref_norms = np.linalg.norm(d_prim, axis=2)  # (T_cont, N_test)
-
             for arm_name, dir_key, cmode, do_norm_match in fc_arms:
                 if arm_name == "unpatched":
                     continue
-                if arm_name == "stack_clause_routed":
-                    d_use = d_prim
-                elif dir_key == "modular_live":
-                    rn = ref_norms if do_norm_match else None
-                    d_use = combine_displacements(cmode, routed, dhc_l, dhp_l, dhl_l, alpha=ALPHA_PRIMARY, ref_norms=rn)
-                    if do_norm_match:
-                        err = float(np.max(np.abs(np.linalg.norm(d_use, axis=2) - ref_norms) / np.maximum(ref_norms, 1.0)))
-                        if err > 5e-6:
-                            raise RuntimeError(f"Block B rel norm-matching error {err} exceeded 5e-6 on arm={arm_name}")
-                        max_norm_match_err = max(max_norm_match_err, err)
-                else:
-                    uc_d, up_d, ul_d = dirs[dir_key]
-                    dhc_d, dhp_d, dhl_d = compute_axis_displacements_batch(atlas, routed, uc_d, up_d, ul_d)
-                    d_use = combine_displacements(cmode, routed, dhc_d, dhp_d, dhl_d, alpha=ALPHA_PRIMARY)
-                s_arm = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, d_use, batch_size, device)
+                uc_d, up_d, ul_d = dirs[dir_key]
+                s_arm, n_err = score_arm_tail_device(
+                    model, tail_ctx, rcache, hdr_len, cut_layer, uc_d, up_d, ul_d,
+                    cmode, batch_size, device, alpha=ALPHA_PRIMARY, do_norm_match=do_norm_match,
+                )
+                if do_norm_match:
+                    max_norm_match_err = max(max_norm_match_err, n_err)
                 scores_out[f"{model_key}__fc__{arm_name}"][t_idx, :, cand_id] = s_arm
-            del tail_ctx
+            del tail_ctx, rcache
 
         clause_gate_diag[tname] = {ax: float(np.mean(gate_sums[ax])) for ax in AXES}
         print(f"  [{model_key}] Completed template {tname} ({time.time() - t0:.1f}s elapsed)", flush=True)
