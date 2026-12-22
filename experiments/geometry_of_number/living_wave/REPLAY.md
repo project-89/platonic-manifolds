@@ -62,3 +62,16 @@ wave_python check_release.py | cmp - release_check.json
 wave_python -O check_release.py | cmp - release_check.json
 shasum -a 256 -c release.sha256
 ```
+
+### Descriptive checks separate from the verdict
+
+```sh
+results=../../../results/geometry_of_number/living_wave
+(cd "$results" && shasum -a 256 -c contributions.sha256 && shasum -a 256 -c supplements.sha256)
+wave_python -O decompose.py | cmp - "$results/contributions.json"
+wave_python -O timing.py | cmp - "$results/timing.json"
+wave_python -O development_diagnostic.py | cmp - "$results/development_diagnostic.json"
+wave_python -O comparison.py | cmp - "$results/comparison.html"
+```
+
+The loss decomposition code was pinned before confirmation. It has no independent decision threshold. The timing projection, interactive plot and the development-only changes to recovery time and release-state access were added after the primary run. None of these analyses selects a policy for the audited result.
