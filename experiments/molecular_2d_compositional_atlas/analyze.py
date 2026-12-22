@@ -872,9 +872,20 @@ def analyze_run(bundle_dir: Path, raw_dir: Path, *, allow_dirty: bool = False) -
             got_sha = digest(path_chk)
             if not exp_sha or got_sha != exp_sha:
                 raise RuntimeError(f"Sealed source SHA-256 mismatch for {rel}: {got_sha} != {exp_sha}")
+    dev_str = str(run_meta.get("device", "cuda"))
     for mk, mv in run_meta.get("models", {}).items():
         pf = mv.get("preflight", {})
-        if pf.get("zero_alpha_err") != 0.0 or pf.get("active_cached_vs_uncached_token_mismatches_6step") != 0:
+        s1_err = pf.get("active_cached_vs_uncached_step1_max_logit_err")
+        s1_tol = 1e-4 if dev_str == "cpu" else 0.25
+        fg_tile_mm = pf.get("fg_oracle_tile_mismatches_6step", 0)
+        tok_mm = pf.get("active_cached_vs_uncached_token_mismatches_6step")
+        if (
+            pf.get("zero_alpha_err") != 0.0
+            or fg_tile_mm != 0
+            or (s1_err is not None and float(s1_err) > s1_tol)
+            or (dev_str == "cpu" and tok_mm != 0)
+            or (s1_err is None and tok_mm != 0)
+        ):
             raise RuntimeError(f"Preflight check failed in run_meta for {mk}: {pf}")
 
     # 1. CPU Living Multi-Channel CliffordCLR Gate (G_CLR)

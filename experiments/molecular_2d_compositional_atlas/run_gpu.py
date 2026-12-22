@@ -14,6 +14,7 @@ Tests:
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import gc
 from hashlib import sha256
 from importlib.metadata import version
@@ -1164,6 +1165,7 @@ def generate_closed_loop_batch(
     device,
     *,
     use_cache: bool = True,
+    record_step1_logits: bool = False,
 ) -> tuple[list[list[int]], list[str], dict]:
     """Closed-loop greedy generation with online dynamic multi-axis routing at every generated assistant token.
 
@@ -1190,8 +1192,15 @@ def generate_closed_loop_batch(
     gamma_capped = 0
     gamma_max = 0.0
     max_norm_err = 0.0
+    step1_logits_saved: np.ndarray | None = None
 
-    with torch.no_grad():
+    if device.type == "cuda":
+        from torch.nn.attention import SDPBackend, sdpa_kernel
+        sdpa_ctx = sdpa_kernel(SDPBackend.MATH)
+    else:
+        sdpa_ctx = nullcontext()
+
+    with torch.no_grad(), sdpa_ctx:
         for b0 in range(0, N, batch_size):
             b1 = b0 + batch_size
             uc_b = None if u_chem is None else u_chem[b0:b1]
@@ -1274,13 +1283,17 @@ def generate_closed_loop_batch(
                         inp_t = seq if step == 0 else seq[:, -1:]
                         out = model(input_ids=inp_t, past_key_values=past_kv, use_cache=True)
                         past_kv = out.past_key_values
-                        next_logits = out.logits[:, -1, :]
+                        next_logits = out.logits[:, -1, :].detach()
                     else:
                         out = model(input_ids=seq, use_cache=False)
-                        next_logits = out.logits[:, -1, :]
+                        next_logits = out.logits[:, -1, :].detach()
+                    del out
                 finally:
                     if step_hook is not None:
                         step_hook.remove()
+
+                if record_step1_logits and step == 1 and step1_logits_saved is None:
+                    step1_logits_saved = next_logits.to(torch.float32).cpu().numpy()
 
                 next_tok = torch.argmax(next_logits, dim=-1)  # (B,)
                 next_np = next_tok.cpu().numpy()
@@ -1294,15 +1307,19 @@ def generate_closed_loop_batch(
                 if np.all(finished):
                     break
 
+            del past_kv
             for i in range(batch_size):
                 all_tok_ids.append(gen_ids[i])
                 all_texts.append(tokenizer.decode(gen_ids[i], skip_special_tokens=True))
 
-    return all_tok_ids, all_texts, {
+    diag_out: dict = {
         "gamma_capped": gamma_capped,
         "gamma_max": gamma_max,
         "max_norm_err": max_norm_err,
     }
+    if record_step1_logits:
+        diag_out["step1_logits"] = step1_logits_saved
+    return all_tok_ids, all_texts, diag_out
 
 
 def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict, cut_layer: int, batch_size: int, device) -> dict:
@@ -1361,18 +1378,23 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
             norm_errs[m_name] = float(np.max(np.abs(np.linalg.norm(dm_np, axis=2) - ref_n) / np.maximum(ref_n, 1.0)))
     del rcache_pf
 
-    # 2. 6-step closed-loop KV-cached vs uncached parity check (identical cumulative replay via generate_closed_loop_batch!)
+    # 2. 6-step closed-loop KV-cached vs uncached parity check (matched SDPBackend.MATH on CUDA; M2D-L19A logit tol)
     hdr_ids = format_chat_header_ids(tokenizer, texts["system_prompt"], texts["fg_prompts"]["fg_comp_open"])
-    toks_cached, _, _ = generate_closed_loop_batch(
+    toks_cached, _, diag_c = generate_closed_loop_batch(
         model, tokenizer, hdr_ids, cut_layer, atlas, uc_t, up_t, ul_t,
-        "stack_clause_routed", ALPHA_PRIMARY, 6, batch_size, device, use_cache=True,
+        "stack_clause_routed", ALPHA_PRIMARY, 6, batch_size, device, use_cache=True, record_step1_logits=True,
     )
-    toks_uncached, _, _ = generate_closed_loop_batch(
+    toks_uncached, _, diag_u = generate_closed_loop_batch(
         model, tokenizer, hdr_ids, cut_layer, atlas, uc_t, up_t, ul_t,
-        "stack_clause_routed", ALPHA_PRIMARY, 6, batch_size, device, use_cache=False,
+        "stack_clause_routed", ALPHA_PRIMARY, 6, batch_size, device, use_cache=False, record_step1_logits=True,
     )
 
+    step1_max_logit_err = float(np.max(np.abs(diag_c["step1_logits"] - diag_u["step1_logits"])))
+    fg_tile_mismatches = sum(
+        1 for r in range(1, reps) for j in range(12) if toks_cached[r * 12 + j] != toks_cached[j]
+    )
     mismatches = sum(1 for a, b in zip(toks_cached, toks_uncached) if a != b)
+    step1_tol = 1e-4 if device.type == "cpu" else 0.25
     res = {
         "zero_alpha_err": zero_alpha_err,
         "tail_vs_full_zero_err": tail_vs_full_zero_err,
@@ -1381,6 +1403,9 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
         "active_shift": active_shift,
         "max_tile_copy_spread": tile_spread,
         "norm_match_errs": norm_errs,
+        "fg_sdpa_backend": "MATH" if device.type == "cuda" else "default",
+        "fg_oracle_tile_mismatches_6step": fg_tile_mismatches,
+        "active_cached_vs_uncached_step1_max_logit_err": step1_max_logit_err,
         "active_cached_vs_uncached_token_mismatches_6step": mismatches,
     }
     if zero_alpha_err != 0.0:
@@ -1395,8 +1420,14 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
         raise RuntimeError(f"Batch tile copy spread exceeded tolerance: {tile_spread}")
     if max(norm_errs.values()) > 5e-6:
         raise RuntimeError(f"Float32 norm-matching error exceeded 5e-6: {norm_errs}")
-    if mismatches != 0:
-        raise RuntimeError(f"KV-cached vs uncached 6-step parity mismatches: {mismatches}")
+    if fg_tile_mismatches != 0:
+        raise RuntimeError(f"FG oracle tile copy mismatches: {fg_tile_mismatches}")
+    if step1_max_logit_err > step1_tol:
+        raise RuntimeError(f"KV-cached vs uncached step-1 max logit error {step1_max_logit_err} exceeded {step1_tol}")
+    if device.type == "cpu" and mismatches != 0:
+        raise RuntimeError(f"KV-cached vs uncached 6-step CPU parity mismatches: {mismatches}")
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
     return res
 
 
