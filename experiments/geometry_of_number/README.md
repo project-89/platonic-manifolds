@@ -14,6 +14,8 @@ We asked whether a map built from relationships alone can tell us what numbers m
 
 [Order experiment](order_clues/README.md) · [Research notebook](../../docs/geometry_of_number/README.md) · [Choosing a missing product](choice/README.md) · [Operations and paths](operations/README.md) · [Research charter and next experiment](../../docs/GEOMETRY_OF_NUMBER.md) · [Explore results](../../results/geometry_of_number/comparison.html) · [Formal results](lean/README.md) · [Arithmetic review](anonymous/REVIEW.md) · [Language and proof reviews](REVIEW.md) · [Replay](REPLAY.md) · [Checksums](../../results/geometry_of_number/receipts.sha256)
 
+**MEASURED (Audited) · HONEST NULL** · [R-J5a, can changing connections predict a hidden wave?](living_wave/README.md) The ring predicted motion after release. Its changing links did not establish an advantage over the matched alternatives. [Protocol](living_wave/PROTOCOL.md) · [Replay](living_wave/REPLAY.md) · [Review](living_wave/POST_RUN_REVIEW.md).
+
 ### What the relationships determine
 
 **PROVEN (Lean 4)** · [The formal results](lean/README.md) classify multiplicative relabelings on the naturals. Each permutation of the primes extends uniquely to one such relabeling. A distance invariant under them gives every distinct prime pair the same separation. In a fixed finite-dimensional real normed space this collapses the images of all primes, assuming coverage of infinitely many primes. Finite samples, boundary choices, ordinary order and asymmetric weights change the premises. Under a different assumption, a monotone real score additive over products on all positive integers must equal a nonnegative multiple of log. The constant zero score is allowed.
