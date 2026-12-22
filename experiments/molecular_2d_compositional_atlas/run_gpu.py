@@ -810,6 +810,97 @@ def build_all_mol_directions(mol: dict[str, np.ndarray], atlas: dict) -> dict[st
 # GPU Batched Scoring & Closed-Loop KV-Cached Free Generation
 # =============================================================================
 
+def capture_tail_context(model, ids: list[int], cut_layer: int, batch_size: int, device) -> dict:
+    """Capture exact unpatched post-`cut_layer` hidden state and per-tail-layer kwargs ONCE at `batch_size`.
+
+    Because layers `0..cut_layer-1` receive zero intervention and identical `ids` across all molecules/arms,
+    replaying only tail layers `cut_layer..L-1` -> `norm` -> `lm_head` is mathematically identical and ~4-5x faster.
+    """
+    import torch
+
+    base_inp = torch.tensor(ids, dtype=torch.long, device=device)
+    inp = base_inp.unsqueeze(0).expand(batch_size, -1)
+    n_layers = len(model.model.layers)
+    captured_h: dict = {}
+    tail_args: dict[int, tuple] = {}
+    tail_kwargs: dict[int, dict] = {}
+    handles = []
+
+    def _make_pre(li: int):
+        def _pre(_mod, args, kwargs):
+            if li == cut_layer:
+                h0 = args[0] if len(args) > 0 else kwargs["hidden_states"]
+                captured_h["h_cut"] = h0.detach().clone()
+            tail_args[li] = args[1:] if len(args) > 0 else ()
+            tail_kwargs[li] = {k: v for k, v in kwargs.items() if k != "hidden_states"}
+        return _pre
+
+    for li in range(cut_layer, n_layers):
+        handles.append(model.model.layers[li].register_forward_pre_hook(_make_pre(li), with_kwargs=True))
+
+    try:
+        with torch.no_grad():
+            _ = model(input_ids=inp, use_cache=False)
+    finally:
+        for h in handles:
+            h.remove()
+
+    return {
+        "base_inp": base_inp,
+        "T_full": len(ids),
+        "h_cut": captured_h["h_cut"],
+        "tail_args": tail_args,
+        "tail_kwargs": tail_kwargs,
+    }
+
+
+def score_continuation_tail_batched(
+    model,
+    tail_ctx: dict,
+    hdr_len: int,
+    cut_layer: int,
+    delta_tbd: np.ndarray | None,   # (T_cont, N, D) float32 or None for unpatched
+    batch_size: int,
+    device,
+) -> np.ndarray:
+    """Exact tail-layer continuation log-probability scorer starting from cached post-`cut_layer` state."""
+    import torch
+
+    base_inp = tail_ctx["base_inp"]
+    T_full = tail_ctx["T_full"]
+    N = 1 if delta_tbd is None else delta_tbd.shape[1]
+    scores = np.zeros(N, dtype=np.float32)
+    n_layers = len(model.model.layers)
+    norm_fn = getattr(model.model, "norm", None)
+
+    with torch.no_grad():
+        for b0 in range(0, N, batch_size):
+            b1 = min(b0 + batch_size, N)
+            B = b1 - b0
+            pad = batch_size - B
+            h = tail_ctx["h_cut"].clone()
+            if delta_tbd is not None:
+                db = delta_tbd[:, b0:b1, :]
+                if pad > 0:
+                    db = np.concatenate([db, np.repeat(db[:, :1, :], pad, axis=1)], axis=1)
+                db_t = torch.from_numpy(np.ascontiguousarray(db.transpose(1, 0, 2))).to(device=device, dtype=torch.float32)
+                h[:, hdr_len:, :] = (h[:, hdr_len:, :].to(torch.float32) + db_t).to(h.dtype)
+            for li in range(cut_layer, n_layers):
+                out_b = model.model.layers[li](h, *tail_ctx["tail_args"][li], **tail_ctx["tail_kwargs"][li])
+                h = out_b[0] if isinstance(out_b, tuple) else out_b
+            if norm_fn is not None:
+                h = norm_fn(h)
+            shift_logits = model.lm_head(h[:B, hdr_len - 1 : T_full - 1, :]).to(torch.float32)
+            target = base_inp[hdr_len:T_full].unsqueeze(0).expand(B, -1)
+            tok_lp = (
+                shift_logits.gather(-1, target.unsqueeze(-1)).squeeze(-1)
+                - torch.logsumexp(shift_logits, dim=-1)
+            ).cpu().numpy()
+            del shift_logits
+            scores[b0:b1] = tok_lp.mean(axis=1)
+    return scores
+
+
 def score_continuation_batched(
     model,
     ids: list[int],
@@ -1052,13 +1143,19 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
     ul_t = np.tile(ol, (1, reps, 1))
     dh_c, dh_p, dh_l = compute_axis_displacements_batch(atlas, routed, uc_t, up_t, ul_t)
 
-    s_unp = score_continuation_batched(model, ids, hdr_len, cut_layer, None, batch_size, device)
+    tail_ctx = capture_tail_context(model, ids, cut_layer, batch_size, device)
+    s_unp_full = score_continuation_batched(model, ids, hdr_len, cut_layer, None, batch_size, device)
+    s_unp = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, None, batch_size, device)
     d_zero = combine_displacements("stack_clause_routed", routed, dh_c, dh_p, dh_l, alpha=0.0)
-    s_zero = score_continuation_batched(model, ids, hdr_len, cut_layer, d_zero, batch_size, device)
+    s_zero = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, d_zero, batch_size, device)
     zero_alpha_err = float(np.max(np.abs(s_zero - s_unp[0])))
 
     d_act = combine_displacements("stack_clause_routed", routed, dh_c, dh_p, dh_l, alpha=ALPHA_PRIMARY)
-    s_act = score_continuation_batched(model, ids, hdr_len, cut_layer, d_act, batch_size, device)
+    s_act_full = score_continuation_batched(model, ids, hdr_len, cut_layer, d_act, batch_size, device)
+    s_act = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, d_act, batch_size, device)
+    tail_vs_full_zero_err = float(np.max(np.abs(s_unp - s_unp_full)))
+    tail_vs_full_active_err = float(np.max(np.abs(s_act - s_act_full)))
+    del tail_ctx
     active_shift = float(np.max(np.abs(s_act - s_unp[0])))
     s_tiles = s_act.reshape(reps, 12)
     tile_spread = float(np.max(np.abs(s_tiles - s_tiles[:1, :])))
@@ -1084,6 +1181,8 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
     mismatches = sum(1 for a, b in zip(toks_cached, toks_uncached) if a != b)
     res = {
         "zero_alpha_err": zero_alpha_err,
+        "tail_vs_full_zero_err": tail_vs_full_zero_err,
+        "tail_vs_full_active_err": tail_vs_full_active_err,
         "active_shift": active_shift,
         "max_tile_copy_spread": tile_spread,
         "norm_match_errs": norm_errs,
@@ -1091,6 +1190,8 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
     }
     if zero_alpha_err != 0.0:
         raise RuntimeError(f"Zero-alpha parity failed: {zero_alpha_err}")
+    if tail_vs_full_zero_err > 1e-4 or tail_vs_full_active_err > 1e-4:
+        raise RuntimeError(f"Tail-vs-full scoring parity failed: zero={tail_vs_full_zero_err}, active={tail_vs_full_active_err}")
     if active_shift <= 1e-6:
         raise RuntimeError(f"Active intervention had no effect: {active_shift}")
     if tile_spread > MAX_TILE_SPREAD_TOL:
@@ -1188,14 +1289,17 @@ def run_one_model(
             for ax in AXES:
                 gate_sums[ax].append(float(routed["gates"][ax].mean()))
 
+            # Capture exact unpatched post-cut_layer tail context ONCE per candidate (4-5x exact speedup!)
+            tail_ctx = capture_tail_context(model, ids, cut_layer, batch_size, device)
+
             # Unpatched baseline
-            s_unp = score_continuation_batched(model, ids, hdr_len, cut_layer, None, batch_size, device)
+            s_unp = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, None, batch_size, device)
             scores_out[f"{model_key}__fc__unpatched"][t_idx, cand_id] = float(s_unp[0])
 
             # Batch-60 tiled exact 12-class text-only oracle
             od_c, od_p, od_l = compute_axis_displacements_batch(atlas, routed, oc_t, op_t, ol_t)
             od_cr = combine_displacements("stack_clause_routed", routed, od_c, od_p, od_l, alpha=ALPHA_PRIMARY)
-            s_orc = score_continuation_batched(model, ids, hdr_len, cut_layer, od_cr, batch_size, device)
+            s_orc = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, od_cr, batch_size, device)
             st = s_orc.reshape(reps_oracle, 12)
             max_oracle_tile_spread = max(max_oracle_tile_spread, float(np.max(np.abs(st - st[:1, :]))))
             scores_out[f"{model_key}__fc__oracle_12"][t_idx, :, cand_id] = st[0]
@@ -1223,8 +1327,9 @@ def run_one_model(
                     uc_d, up_d, ul_d = dirs[dir_key]
                     dhc_d, dhp_d, dhl_d = compute_axis_displacements_batch(atlas, routed, uc_d, up_d, ul_d)
                     d_use = combine_displacements(cmode, routed, dhc_d, dhp_d, dhl_d, alpha=ALPHA_PRIMARY)
-                s_arm = score_continuation_batched(model, ids, hdr_len, cut_layer, d_use, batch_size, device)
+                s_arm = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, d_use, batch_size, device)
                 scores_out[f"{model_key}__fc__{arm_name}"][t_idx, :, cand_id] = s_arm
+            del tail_ctx
 
         clause_gate_diag[tname] = {ax: float(np.mean(gate_sums[ax])) for ax in AXES}
         print(f"  [{model_key}] Completed template {tname} ({time.time() - t0:.1f}s elapsed)", flush=True)
