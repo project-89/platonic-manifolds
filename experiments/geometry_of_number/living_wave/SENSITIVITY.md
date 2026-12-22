@@ -1,0 +1,14 @@
+# How much did the tuning limits matter?
+
+The original test chose the slowest available adjustment rate for every adaptive predictor. Every predictor chose the largest available damping. Slowing the living rule further helped on the original practice for model selection. This creates a risk that the choice of settings explains some of the observed deficit. We will compare the original search with a wider search for every predictor on fresh simulations. The original verdict stands either way.
+
+## Technical Details & Receipts
+
+**PRELIMINARY / EXPLORATORY · Post-run sensitivity only.** This is a bounded check motivated by the original outcome. It is separate from the audited archive. One new batch on the same device family, no new substrate, size, source law, observer or physical control. No new significance test or upgrade of a failed gate. Leave the original code and results intact.
+
+- Use the existing [locked protocol](PROTOCOL.md), dynamics, noise, loss and duration. Use fresh seeds 514000–514047 at development site 1, then 515000–515127 at hidden site 5, the remaining odd site. Both are unobserved. Rotation symmetry means this is the same task. Check disjointness against every prior practice, development and test record. No selection on these new evaluation traces.
+- Run the original 27 candidates and a strict superset of 75 per family on the new development pulses. Compute each candidate only once. Add nominal drag 0.25 and 0.30 for every family. Allow adaptive recovery times 24 and 48, additional elastic settings 0.25 and 5, and finer coverage of static and Kalman alternatives by including strengths 0.65–0.75 and 1.25–1.35 in 0.05 steps. Select minimum mean loss inside each grid, ties in listed order. All other controls inherit settings as before. Retain both grid choices even if identical.
+- Freeze selections and write all predictions to disk before generating the hidden target. Compute paired mean errors in both grids on the same 128 fresh histories. Report all families, the matched feedback cut, and all other spatial and causal controls. This is descriptive and uses one new batch. Do not run another search on a disappointing result.
+- Keep per-history losses, target and predictions, selection grid, timings, input digests and source lock. Require the original physics checks and bitwise replay reversing the candidate and policy order with optimized Python. Use the original integration steps, already checked against half steps in the audited experiment. This supplement has no independent confirmatory status.
+
+From the study folder with the [replay environment](REPLAY.md), use `wave_python -O sensitivity.py replay`. The original run uses `wave_python sensitivity.py run` only on its separate clean source pin. The supplement lives under `results/geometry_of_number/living_wave/sensitivity/`.
