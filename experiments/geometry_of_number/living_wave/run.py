@@ -128,6 +128,24 @@ def raw_rows(device, truth, forecasts, diag):
             for j,row in enumerate(device.rows)]
 
 
+def finalize(coarse, fine):
+    """Gate the only reportable verdict on numerical stability, including memory."""
+    changed_gates = {k: [v, fine["gates"][k]] for k,v in coarse["gates"].items()
+                     if v != fine["gates"][k]}
+    changed_decisions = {k: [v["result"], fine["pairs"][k]["result"]]
+                         for k,v in coarse["pairs"].items()
+                         if v["result"] != fine["pairs"][k]["result"]}
+    checks = dict(same_gates=not changed_gates, changed_gates=changed_gates,
+                  same_decisions=not changed_decisions, changed_decisions=changed_decisions)
+    final = dict(coarse, nominal_verdict=coarse["verdict"], nominal_gates=coarse["gates"],
+                 refinement=checks)
+    if changed_gates:
+        final["verdict"] = "WITHHELD (step sensitivity)"
+        final["gates"] = {k: None if v or fine["gates"][k] else False
+                          for k,v in coarse["gates"].items()}
+    return final, checks
+
+
 def execute(replay=False):
     verify_lock()
     start = perf_counter()
@@ -169,21 +187,20 @@ def execute(replay=False):
                                        live_release=release, live_end=end)))
     rows = raw_rows(device, truth, arm, diag)
     seal("raw.json", encode(rows))
-    verdict = summarize(truth, arm, rows)
-    seal("summary.json", encode(verdict))
+    nominal = summarize(truth, arm, rows)
     # End-to-end numerical sensitivity with the same settings, noises and pulse histories.
     fine_e, fine_d = s.listen(s.TEST, 32)
     fine, fine_diag, _, _ = evaluation(fine_e, settings, replay, {}, 2*p.SUBSTEPS)
     physics(fine_diag)
     target = s.decay(fine_d, s.TEST_SITE, 32)
-    fine_summary = summarize(target, fine, rows)
-    checks = dict(peak_target_change=float(np.abs(target-truth).max()),
-                  peak_forecast_change={a: float(abs(fine[a]-arm[a]).max()) for a in arm},
-                  same_gates=fine_summary["gates"] == verdict["gates"],
-                  same_decisions=all(row["result"] == fine_summary["pairs"][key]["result"]
-                                     for key,row in verdict["pairs"].items()))
-    seal("refinement.json", encode(dict(checks=checks, summary=fine_summary,
-                                        rows=raw_rows(fine_d, target, fine, fine_diag))))
+    fine_rows = raw_rows(fine_d, target, fine, fine_diag)
+    fine_summary = summarize(target, fine, fine_rows)
+    verdict, checks = finalize(nominal, fine_summary)
+    seal("refined.npz", array_bytes(dict(fine, truth=target)))
+    seal("refinement.json", encode(dict(checks=checks, summary=fine_summary, rows=fine_rows,
+         peak_target_change=float(np.abs(target-truth).max()),
+         peak_forecast_change={a: float(abs(fine[a]-arm[a]).max()) for a in arm})))
+    seal("summary.json", encode(verdict))
     if not replay:
         rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         timings["overall"] = perf_counter()-start
@@ -200,14 +217,14 @@ def execute(replay=False):
 def verify():
     verify_lock()
     names = ("manifest.json", "development.json", "forecasts.npz", "traces.npz",
-             "raw.json", "summary.json", "refinement.json", "runtime.json")
+             "raw.json", "summary.json", "refinement.json", "refined.npz", "runtime.json")
     if sidecar(OUT, names) != (OUT / "receipts.sha256").read_bytes():
         raise ValueError("Receipt mismatch")
     get = lambda name: json.loads((OUT/name).read_bytes())
     manifest = get("manifest.json")
     if manifest["pre_run_bundle_sha256"] != sha(bundle()):
         raise ValueError("Bundle mismatch")
-    prefix = HERE.relative_to(ROOT)
+    prefix = HERE.relative_to(ROOT).as_posix()
     if git("show", f"{manifest['pin']}:{prefix}/lock.sha256") != bundle().decode().strip():
         raise ValueError("Pin mismatch")
     rows, dev = get("raw.json"), get("development.json")
@@ -223,13 +240,24 @@ def verify():
         for i, c in enumerate(record["candidates"]):
             if c["params"] != asdict(grid[i]) or len(c["loss"]) != len(s.DEV) or means[i] != c["mean"]:
                 raise ValueError("Development data")
-    with np.load(OUT/"traces.npz") as raw, np.load(OUT/"forecasts.npz") as archive:
-        truth, forecasts = raw["truth"], dict(archive)
+    def rescore(truth, forecasts, records):
         for n, y in forecasts.items():
-            if loss(y, truth).tolist() != [r["losses"][n] for r in rows]:
+            if loss(y, truth).tolist() != [r["losses"][n] for r in records]:
                 raise ValueError("Trace loss mismatch")
-        if encode(summarize(truth, forecasts, rows)) != (OUT/"summary.json").read_bytes():
-            raise ValueError("Summary mismatch")
+        return summarize(truth, forecasts, records)
+
+    ref = get("refinement.json")
+    with np.load(OUT/"traces.npz") as raw, np.load(OUT/"forecasts.npz") as archive:
+        nominal = rescore(raw["truth"], dict(archive), rows)
+    with np.load(OUT/"refined.npz") as archive:
+        fine = dict(archive)
+        target = fine.pop("truth")
+        refined = rescore(target, fine, ref["rows"])
+    verdict, checks = finalize(nominal, refined)
+    if refined != ref["summary"] or checks != ref["checks"]:
+        raise ValueError("Refinement mismatch")
+    if encode(verdict) != (OUT/"summary.json").read_bytes():
+        raise ValueError("Summary mismatch")
     print("Receipts, split, development choices, losses, multiplicity and verdict verified.")
 
 

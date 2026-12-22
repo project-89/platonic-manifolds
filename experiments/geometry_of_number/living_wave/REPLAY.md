@@ -49,7 +49,7 @@ In a clean checkout **at the source commit** recorded in the archive's `manifest
 - `manifest.json` gives the source pin, scope, split and bundle digest. `development.json` records each configuration and its losses in seed order.
 - `forecasts.npz` holds one history-by-time array per arm. `traces.npz` contains the applied torque, noisy even-site measurements, predicted release and end states, private simulator release state and clean hidden target. Pulse arrays are time by history by channel. Live states are field by history by site, with fields position, velocity and outgoing bond.
 - `raw.json` holds input digests, true device settings, live work balance and per-history scores. `summary.json` contains decisions and loss summaries. In pair names `a__b`, a win favors `a`, a loss favors `b`, and `delta` is mean loss of `b` minus that of `a`.
-- `refinement.json` holds half-step per-history scores, diagnostics and recomputed decisions. `runtime.json` reports resource use.
+- `refinement.json` holds half-step per-history scores, diagnostics, recomputed decisions and every change. `refined.npz` contains the finer predictions and target. The verifier recomputes both resolutions before applying the stability condition to the final verdict. `runtime.json` reports resource use.
 
 ### Independent checks of the release intervention
 

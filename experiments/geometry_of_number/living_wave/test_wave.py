@@ -119,6 +119,21 @@ class RingTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             score.summarize(truth, arms, self.d.rows)
 
+    def test_refinement_withholds_positive_claims(self):
+        coarse = dict(verdict="PASS", gates=dict(ongoing=True, written_memory=True),
+                      pairs={"live__cut": dict(result="first")})
+        fine = dict(verdict="HONEST NULL", gates=dict(ongoing=False, written_memory=True),
+                    pairs={"live__cut": dict(result="unresolved")})
+        report, changes = run.finalize(coarse, fine)
+        self.assertEqual(report["verdict"], "WITHHELD (step sensitivity)")
+        self.assertIsNone(report["gates"]["written_memory"])
+        self.assertEqual(changes["changed_decisions"], {"live__cut": ["first", "unresolved"]})
+        self.assertEqual(changes["changed_gates"], {"ongoing": [True, False]})
+        different_memory = dict(coarse, gates=dict(ongoing=True, written_memory=False))
+        self.assertIsNone(run.finalize(coarse, different_memory)[0]["gates"]["written_memory"])
+        self.assertEqual(run.finalize(coarse, coarse)[0]["verdict"], "PASS")
+        self.assertEqual(run.finalize(fine, fine)[0]["verdict"], "HONEST NULL")
+
     def test_sign_holm_and_score(self):
         a = np.r_[np.zeros(9), np.ones(3)]
         b = np.ones(12)
