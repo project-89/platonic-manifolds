@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>R-J4 — Prime Geometry Range Limit Across Six Frozen Language Models</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    color: var(--foreground, #e5e7eb);
+    line-height: 1.4;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--card, rgba(255,255,255,0.03));
+    border: 1px solid var(--border, rgba(255,255,255,0.12));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    margin: 0 0 4px 0;
+    color: var(--foreground, #f3f4f6);
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #9ca3af);
+    margin: 0 0 10px 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    margin-bottom: 8px;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .swatch {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .swatch-box {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .swatch-dash {
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed currentColor;
+    display: inline-block;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .axis-lbl {
+    font-size: 10px;
+    fill: var(--muted-foreground, #9ca3af);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  .val-lbl {
+    font-size: 9.5px;
+    font-weight: 600;
+    fill: var(--foreground, #f3f4f6);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  .note-strip {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    padding: 10px 14px;
+    border-radius: var(--radius, 8px);
+    background: var(--secondary, rgba(255,255,255,0.04));
+    border: 1px solid var(--border, rgba(255,255,255,0.1));
+  }
+  .note-strip strong { color: var(--foreground, #f3f4f6); }
+  .pill {
+    display: inline-block;
+    font-size: 10.5px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 4px;
+    background: var(--accent-surface, rgba(255,255,255,0.08));
+    color: var(--foreground, #f3f4f6);
+    border: 1px solid var(--border, rgba(255,255,255,0.12));
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PANEL A: Within-D=4 Range Limit & D=5,6 Collapse -->
+  <div class="panel">
+    <div class="panel-title">A. Prime Separation Across Scale: Sharp Within-Four-Digit Cliff &amp; Out-of-Horizon Collapse</div>
+    <div class="panel-sub">AUROC (primes vs. pure small-divisor composites, N = 2,097 sealed) across D=3, four D=4 quartiles (constant 4-digit length &amp; uniform tokens), D=5, and D=6. Shaded band marks the 0.50 chance floor to 0.65 equivalence ceiling.</div>
+    <div class="legend" id="legend-a"></div>
+    <div class="grid-2">
+      <div>
+        <div class="panel-sub" style="margin-bottom:4px;font-weight:600;color:var(--foreground,#f3f4f6);">Neutral Geometry (mid-depth, Q<sub>surf</sub>-removed)</div>
+        <svg id="chart-geo" viewBox="0 0 340 215" style="height:215px"></svg>
+      </div>
+      <div>
+        <div class="panel-sub" style="margin-bottom:4px;font-weight:600;color:var(--foreground,#f3f4f6);">Explicit Question (native Yes &minus; No logit)</div>
+        <svg id="chart-logit" viewBox="0 0 340 215" style="height:215px"></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- PANEL B & C: Q2 Lookup Symmetry + D=5,6 Famous Halo vs Specific Memory -->
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">B. Matched D=4 Q2 [2500..5000): Lookup Symmetry (Single-Model Scope)</div>
+      <div class="panel-sub">Only Falcon3 qualified (P vs C<sub>small</sub> &ge; 0.70). Large-factor semiprimes (C<sub>hard</sub>) and small-divisor composites separate from primes nearly identically.</div>
+      <div class="legend" id="legend-b"></div>
+      <svg id="chart-q2" viewBox="0 0 330 190" style="height:190px"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">C. D=5, 6 Famous Primes: Descriptive Halo vs. Matched Pair Win</div>
+      <div class="panel-sub">Native logits on 26 sieve-neutral pairs. Apparent resurgence vs. obscure composites drops sharply when matched against same-prefix neighbors (0/6 Holm-6 sig.).</div>
+      <div class="legend" id="legend-c"></div>
+      <svg id="chart-fam" viewBox="0 0 330 190" style="height:190px"></svg>
+    </div>
+  </div>
+
+  <!-- PANEL D: Cross-Model Shared Residual Structure -->
+  <div class="panel">
+    <div class="panel-title">D. Shared Non-Primality Cross-Model Structure Persists Across All Scales (15/15 Pairs)</div>
+    <div class="panel-sub">Mean held-out O(16) Procrustes cosine across all 15 pairs of six labs. Removing prime and divisor labels (exploratory audit probe) leaves alignment essentially unchanged—confirming this shared residual shape is not prime geometry.</div>
+    <div class="legend" id="legend-d"></div>
+    <svg id="chart-xmod" viewBox="0 0 680 155" style="height:155px"></svg>
+  </div>
+
+  <div class="note-strip">
+    <span class="pill">R-J4</span>
+    <span class="pill">29/31 checks</span>
+    <span class="pill">2/4 strict gates</span>
+    <span class="pill">MIXED_OR_INCONCLUSIVE</span>
+    <span class="pill">Opus 5.6: AUDIT PASSED WITH GUARDRAILS</span>
+    <strong>Scope:</strong> Frozen 7B–9B base models, single forward pass. Establishes a sharp within-4-digit range limit on both capable two-modality models (confirmed by within-quartile refits) and detects no scale-general small-divisor sieve; does not uniquely prove corpus memorization or exclude range-limited computation.
+  </div>
+
+</div>
+
+<script>
+(function() {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  const C = {
+    falcon: "var(--chart-1, #38bdf8)",
+    qwen:   "var(--chart-2, #f59e0b)",
+    llama:  "var(--chart-3, #a78bfa)",
+    olmo:   "var(--chart-4, #34d399)",
+    gemma:  "var(--chart-5, #fb7185)",
+    mistral:"var(--chart-6, #94a3b8)",
+    sieve:  "var(--destructive, #ef4444)",
+    lookup: "var(--muted-foreground, #9ca3af)",
+    grid:   "var(--border, rgba(148,163,184,0.22))",
+    band:   "var(--secondary, rgba(148,163,184,0.12))",
+    fg:     "var(--foreground, #f3f4f6)",
+    muted:  "var(--muted-foreground, #9ca3af)"
+  };
+
+  // --- PANEL A DATA (verbatim from results/geometry_of_number/llm_prime_horizon/raw_results.json) ---
+  const xLabels = ["D3", "Q1", "Q2", "Q3", "Q4", "D5", "D6"];
+  const seriesGeo = [
+    { name: "Falcon3-7B",   color: C.falcon,  w: 2.6, o: 1.0,  vals: [0.9843, 0.9718, 0.8498, 0.6489, 0.5174, 0.4859, 0.4816] },
+    { name: "Qwen2.5-7B",   color: C.qwen,    w: 2.6, o: 1.0,  vals: [0.9724, 0.9440, 0.5799, 0.5291, 0.4861, 0.5219, 0.5271] },
+    { name: "Llama-3.1-8B", color: C.llama,   w: 2.0, o: 0.9,  vals: [0.8344, 0.7114, 0.5634, 0.4683, 0.5586, 0.4999, 0.4907] },
+    { name: "OLMo-2-7B",    color: C.olmo,    w: 1.3, o: 0.55, vals: [0.5667, 0.4418, 0.4514, 0.5091, 0.4475, 0.5102, 0.5282] },
+    { name: "Gemma-2-9B",   color: C.gemma,   w: 1.3, o: 0.55, vals: [0.5642, 0.6341, 0.5812, 0.4714, 0.5252, 0.4347, 0.4812] },
+    { name: "Mistral-7B",   color: C.mistral, w: 1.3, o: 0.55, vals: [0.4004, 0.4575, 0.5022, 0.3889, 0.4670, 0.4913, 0.5370] }
+  ];
+  const seriesLogit = [
+    { name: "Falcon3-7B",   color: C.falcon,  w: 2.6, o: 1.0,  vals: [0.9952, 0.9523, 0.8160, 0.6200, 0.5929, 0.4927, 0.5101] },
+    { name: "Qwen2.5-7B",   color: C.qwen,    w: 2.6, o: 1.0,  vals: [0.9773, 0.8589, 0.6189, 0.4874, 0.5545, 0.4616, 0.4992] },
+    { name: "Llama-3.1-8B", color: C.llama,   w: 2.0, o: 0.9,  vals: [0.5841, 0.4965, 0.4985, 0.5026, 0.4774, 0.5039, 0.5082] },
+    { name: "OLMo-2-7B",    color: C.olmo,    w: 1.3, o: 0.55, vals: [0.5990, 0.4540, 0.5675, 0.5482, 0.5710, 0.4807, 0.5344] },
+    { name: "Gemma-2-9B",   color: C.gemma,   w: 1.3, o: 0.55, vals: [0.5087, 0.3598, 0.5590, 0.5167, 0.5098, 0.5020, 0.4893] },
+    { name: "Mistral-7B",   color: C.mistral, w: 1.3, o: 0.55, vals: [0.5119, 0.5636, 0.5326, 0.4490, 0.4427, 0.5065, 0.5186] }
+  ];
+  const sieveOracle  = [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0];
+  const lookupOracle = [1.0, 1.0, 1.0, 0.5, 0.5, 0.5, 0.5];
+
+  const legA = document.getElementById("legend-a");
+  seriesGeo.forEach(s => {
+    legA.innerHTML += `<span class="leg-item"><span class="swatch" style="background:${s.color};opacity:${s.o}"></span>${s.name}</span>`;
+  });
+  legA.innerHTML += `<span class="leg-item" style="color:${C.sieve}"><span class="swatch-dash"></span>Sieve Oracle</span>`;
+  legA.innerHTML += `<span class="leg-item" style="color:${C.lookup}"><span class="swatch-dash"></span>Lookup (H=5000)</span>`;
+
+  function drawLineChart(svgId, series) {
+    const svg = document.getElementById(svgId);
+    const pad = { l: 34, r: 12, t: 14, b: 36 };
+    const W = 340 - pad.l - pad.r;
+    const H = 215 - pad.t - pad.b;
+    const yMin = 0.32, yMax = 1.04;
+    const xPos = i => pad.l + (i / (xLabels.length - 1)) * W;
+    const yPos = v => pad.t + ((yMax - v) / (yMax - yMin)) * H;
+
+    // 0.50 to 0.65 equivalence ceiling band
+    el("rect", {
+      x: pad.l, y: yPos(0.65), width: W, height: yPos(0.50) - yPos(0.65),
+      fill: C.band
+    }, svg);
+
+    // D=4 bracket background
+    el("rect", {
+      x: xPos(1) - 10, y: pad.t, width: (xPos(4) - xPos(1)) + 20, height: H,
+      fill: "none", stroke: C.grid, "stroke-dasharray": "2,3", rx: 4
+    }, svg);
+    const d4lbl = el("text", { x: (xPos(1) + xPos(4)) / 2, y: pad.t + H + 30, "text-anchor": "middle", class: "axis-lbl" }, svg);
+    d4lbl.textContent = "← D=4 quartiles (same 4-digit length) →";
+
+    // Horizontal grid & ticks
+    [0.4, 0.5, 0.65, 0.8, 1.0].forEach(yv => {
+      const y = yPos(yv);
+      el("line", {
+        x1: pad.l, x2: pad.l + W, y1: y, y2: y,
+        stroke: yv === 0.5 ? C.muted : C.grid,
+        "stroke-width": yv === 0.5 ? 1 : 0.8,
+        "stroke-dasharray": yv === 0.65 ? "3,3" : (yv === 0.5 ? "4,3" : "")
+      }, svg);
+      const t = el("text", { x: pad.l - 5, y: y + 3.5, "text-anchor": "end", class: "axis-lbl" }, svg);
+      t.textContent = yv.toFixed(2);
+    });
+
+    // X ticks
+    xLabels.forEach((lbl, i) => {
+      const t = el("text", { x: xPos(i), y: pad.t + H + 15, "text-anchor": "middle", class: "axis-lbl" }, svg);
+      t.textContent = lbl;
+    });
+
+    // Oracles
+    function drawPoly(vals, color, dash, w, op) {
+      const pts = vals.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+      el("polyline", { points: pts, fill: "none", stroke: color, "stroke-width": w, "stroke-dasharray": dash, opacity: op }, svg);
+    }
+    drawPoly(sieveOracle, C.sieve, "5,3", 1.5, 0.8);
+    drawPoly(lookupOracle, C.lookup, "3,3", 1.4, 0.75);
+
+    // Model lines (draw subtle models first, strong models on top)
+    [...series].reverse().forEach(s => {
+      drawPoly(s.vals, s.color, "", s.w, s.o);
+      if (s.w >= 2.0) {
+        s.vals.forEach((v, i) => {
+          el("circle", { cx: xPos(i), cy: yPos(v), r: s.w >= 2.5 ? 3.2 : 2.4, fill: s.color, opacity: s.o }, svg);
+        });
+      }
+    });
+  }
+  drawLineChart("chart-geo", seriesGeo);
+  drawLineChart("chart-logit", seriesLogit);
+
+  // --- PANEL B: Matched D=4 Q2 Lookup Symmetry (Falcon3 vs Oracles) ---
+  const legB = document.getElementById("legend-b");
+  const q2Bars = [
+    { key: "ps", label: "P vs C_small", color: C.falcon },
+    { key: "ph", label: "P vs C_hard",  color: C.olmo },
+    { key: "hs", label: "C_hard vs C_small", color: C.sieve }
+  ];
+  q2Bars.forEach(b => {
+    legB.innerHTML += `<span class="leg-item"><span class="swatch-box" style="background:${b.color}"></span>${b.label}</span>`;
+  });
+  const q2Groups = [
+    { line1: "Falcon3", line2: "Geo",    ps: 0.8498, ph: 0.8205, hs: 0.5684 },
+    { line1: "Falcon3", line2: "Logit",  ps: 0.8160, ph: 0.7828, hs: 0.5783 },
+    { line1: "Lookup",  line2: "Oracle", ps: 1.0000, ph: 1.0000, hs: 0.5000 },
+    { line1: "Sieve",   line2: "Oracle", ps: 1.0000, ph: 0.5000, hs: 1.0000 }
+  ];
+  (function drawQ2() {
+    const svg = document.getElementById("chart-q2");
+    const pad = { l: 32, r: 8, t: 18, b: 36 };
+    const W = 330 - pad.l - pad.r, H = 190 - pad.t - pad.b;
+    const yMin = 0.4, yMax = 1.06;
+    const yPos = v => pad.t + ((yMax - v) / (yMax - yMin)) * H;
+
+    [0.5, 0.7, 0.85, 1.0].forEach(yv => {
+      const y = yPos(yv);
+      el("line", { x1: pad.l, x2: pad.l + W, y1: y, y2: y, stroke: yv === 0.5 ? C.muted : C.grid, "stroke-dasharray": yv === 0.5 ? "4,3" : "" }, svg);
+      const t = el("text", { x: pad.l - 5, y: y + 3.5, "text-anchor": "end", class: "axis-lbl" }, svg);
+      t.textContent = yv.toFixed(2);
+    });
+
+    const gW = W / q2Groups.length;
+    const bW = 14, gap = 5;
+    q2Groups.forEach((g, gi) => {
+      const gx = pad.l + gi * gW + (gW - 3 * bW - 2 * gap) / 2;
+      q2Bars.forEach((b, bi) => {
+        const val = g[b.key];
+        const x = gx + bi * (bW + gap);
+        const y = yPos(val);
+        const h = Math.max(2, yPos(yMin) - y);
+        el("rect", { x, y, width: bW, height: h, fill: b.color, rx: 2, opacity: gi >= 2 ? 0.65 : 0.95 }, svg);
+        const lbl = el("text", { x: x + bW / 2, y: y - 4, "text-anchor": "middle", class: "val-lbl" }, svg);
+        lbl.textContent = val === 1.0 ? "1.0" : val.toFixed(2).replace(/^0/, "");
+      });
+      const cx = pad.l + gi * gW + gW / 2;
+      const t1 = el("text", { x: cx, y: pad.t + H + 14, "text-anchor": "middle", class: "axis-lbl" }, svg);
+      t1.textContent = g.line1;
+      const t2 = el("text", { x: cx, y: pad.t + H + 26, "text-anchor": "middle", class: "axis-lbl" }, svg);
+      t2.textContent = g.line2;
+    });
+  })();
+
+  // --- PANEL C: D=5,6 Famous Primes Halo vs Matched Pair ---
+  const legC = document.getElementById("legend-c");
+  const famBars = [
+    { key: "fo", label: "Famous vs Obscure", color: C.qwen },
+    { key: "no", label: "Neighbor vs Obscure (Halo)", color: C.llama },
+    { key: "fn", label: "Famous vs Neighbor (Pair)", color: C.falcon }
+  ];
+  famBars.forEach(b => {
+    legC.innerHTML += `<span class="leg-item"><span class="swatch-box" style="background:${b.color}"></span>${b.label}</span>`;
+  });
+  const famGroups = [
+    { name: "OLMo-2",    fo: 0.8288, no: 0.8348, fn: 0.5000 },
+    { name: "Llama-3.1", fo: 0.7651, no: 0.6928, fn: 0.6154 },
+    { name: "Qwen2.5",   fo: 0.7616, no: 0.6863, fn: 0.6346 },
+    { name: "Falcon3",   fo: 0.6261, no: 0.4841, fn: 0.6538 }
+  ];
+  (function drawFam() {
+    const svg = document.getElementById("chart-fam");
+    const pad = { l: 32, r: 8, t: 16, b: 34 };
+    const W = 330 - pad.l - pad.r, H = 190 - pad.t - pad.b;
+    const yMin = 0.4, yMax = 0.92;
+    const yPos = v => pad.t + ((yMax - v) / (yMax - yMin)) * H;
+
+    [0.5, 0.65, 0.8].forEach(yv => {
+      const y = yPos(yv);
+      el("line", { x1: pad.l, x2: pad.l + W, y1: y, y2: y, stroke: yv === 0.5 ? C.muted : C.grid, "stroke-dasharray": yv === 0.65 ? "3,3" : (yv === 0.5 ? "4,3" : "") }, svg);
+      const t = el("text", { x: pad.l - 5, y: y + 3.5, "text-anchor": "end", class: "axis-lbl" }, svg);
+      t.textContent = yv.toFixed(2);
+    });
+
+    const gW = W / famGroups.length;
+    const bW = 15;
+    famGroups.forEach((g, gi) => {
+      const gx = pad.l + gi * gW + (gW - 3 * bW - 6) / 2;
+      famBars.forEach((b, bi) => {
+        const val = g[b.key];
+        const x = gx + bi * (bW + 3);
+        const y = yPos(val);
+        const h = Math.max(2, yPos(yMin) - y);
+        el("rect", { x, y, width: bW, height: h, fill: b.color, rx: 2, opacity: 0.92 }, svg);
+        const lbl = el("text", { x: x + bW / 2, y: y - 3, "text-anchor": "middle", class: "val-lbl" }, svg);
+        lbl.textContent = val.toFixed(2).replace(/^0/, "");
+      });
+      const t = el("text", { x: pad.l + gi * gW + gW / 2, y: pad.t + H + 15, "text-anchor": "middle", class: "axis-lbl" }, svg);
+      t.textContent = g.name;
+    });
+  })();
+
+  // --- PANEL D: Cross-Model Shared Residual Alignment (15/15 pairs) ---
+  const legD = document.getElementById("legend-d");
+  const xmBars = [
+    { key: "qs", label: "Q_surf removed (15/15 sig.)", color: C.falcon },
+    { key: "l2", label: "Q_surf + lead2 removed (15/15 sig.)", color: C.olmo },
+    { key: "np", label: "Prime & divisor labels also removed* (15/15)", color: C.llama }
+  ];
+  xmBars.forEach(b => {
+    legD.innerHTML += `<span class="leg-item"><span class="swatch-box" style="background:${b.color}"></span>${b.label}</span>`;
+  });
+  const xmGroups = [
+    { name: "D = 3 (201..999)",    qs: 0.3256, l2: null,   np: null   },
+    { name: "D = 4 (1001..9999)",  qs: 0.2910, l2: 0.2724, np: 0.2740 },
+    { name: "D = 5 (10k..100k)",   qs: 0.3114, l2: 0.2959, np: 0.3090 },
+    { name: "D = 6 (100k..1M)",    qs: 0.3394, l2: 0.3382, np: 0.3370 }
+  ];
+  (function drawXmod() {
+    const svg = document.getElementById("chart-xmod");
+    const pad = { l: 38, r: 14, t: 16, b: 28 };
+    const W = 680 - pad.l - pad.r, H = 155 - pad.t - pad.b;
+    const yMin = 0.0, yMax = 0.42;
+    const yPos = v => pad.t + ((yMax - v) / (yMax - yMin)) * H;
+
+    [0.0, 0.1, 0.2, 0.3, 0.4].forEach(yv => {
+      const y = yPos(yv);
+      el("line", { x1: pad.l, x2: pad.l + W, y1: y, y2: y, stroke: yv === 0.1 ? C.muted : C.grid, "stroke-dasharray": yv === 0.1 ? "4,3" : "" }, svg);
+      const t = el("text", { x: pad.l - 6, y: y + 3.5, "text-anchor": "end", class: "axis-lbl" }, svg);
+      t.textContent = yv.toFixed(2);
+    });
+
+    const gW = W / xmGroups.length;
+    const bW = 28;
+    xmGroups.forEach((g, gi) => {
+      const active = xmBars.filter(b => g[b.key] !== null);
+      const totalW = active.length * bW + (active.length - 1) * 6;
+      const gx = pad.l + gi * gW + (gW - totalW) / 2;
+      active.forEach((b, bi) => {
+        const val = g[b.key];
+        const x = gx + bi * (bW + 6);
+        const y = yPos(val);
+        const h = yPos(0) - y;
+        el("rect", { x, y, width: bW, height: h, fill: b.color, rx: 3, opacity: 0.9 }, svg);
+        const lbl = el("text", { x: x + bW / 2, y: y - 4, "text-anchor": "middle", class: "val-lbl" }, svg);
+        lbl.textContent = val.toFixed(3);
+      });
+      const t = el("text", { x: pad.l + gi * gW + gW / 2, y: pad.t + H + 16, "text-anchor": "middle", class: "axis-lbl" }, svg);
+      t.textContent = g.name;
+    });
+  })();
+})();
+</script>
+</body>
+</html>
