@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\newcommand{\id}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=1.5em
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!70!black,
+  urlcolor=blue!60!black,
+  pdftitle={Past-Future Hankel Realization and a Living Pure-Physics External Hippocampus for Frozen Language Models},
+  pdfauthor={Michael Sharpe}
+}
+
+\title{\textbf{Past--Future Hankel Realization and a Living\\Pure-Physics External Hippocampus for Frozen Language Models}}
+\author{Michael Sharpe\\
+\small \texttt{project-89/platonic-manifolds} \quad $\cdot$ \quad Coherence Lattice Ecosystem}
+\date{December 23, 2026 \quad (Preprint v1.0.0 $\cdot$ CC-BY-4.0)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Static word-pair embeddings recover conceptual geometry up to a rigid orthogonal rotation, yet they are mathematically blind to higher-order compositional rules and cannot forget or reset without breaking orthogonality. We unify past--future Hankel realization, Born-rule quantum Matrix Product States (MPS), and living coupled-oscillator dynamics (\texttt{CliffordCLR}) into a pure-physics framework with zero neural networks, zero backpropagation, and zero gradient descent. Formally, 21 machine-checked Lean~4 theorems (\texttt{Foundation} \texttt{main} @ \texttt{ed27b49b3}, \texttt{0 sorry}, \texttt{0} custom axioms) prove that on positive-rank bipartite Jordan--Wielandt Hankel matrices the trace-$(m+n)$ Gram fixed point of trace-relaxed $p=\tfrac{1}{2}$ Coherence Capital yields balanced realization factors up to $O(r)$, that $\log\mathrm{PR}$ equals exact past--future R\'enyi-2 entanglement entropy $S_2(\rho)$ characterizing rank-1 collapse, that irreversible within-mind resetting is the Stinespring partial trace of a unitary Mother Primitive, and that orthogonally equivariant living updates (proved for \texttt{Spine.clr} with Bessel ratio $I_1/I_0$) commute with between-mind orthogonal alignment. Empirically (\texttt{PRELIMINARY / EXPLORATORY}), \texttt{ZN-H1} verifies exact 3-bit parity separation, zero negative probabilities for Born-QMPS versus $12.0\%$--$19.3\%$ in classical WFA, autonomous mid-stream reversal recovery ($84.2\%$ vs.\ $0.0\%$ frozen, $5/5$ Holm $p=0.0195$), Born-QMPS gains on open validation prose ($1.767$ vs.\ $1.879$ WPMI NLL, $p=1.91\times 10^{-6}$, while online CLR degrades stationary prose to $1.836$), and zero-label $O(r)$ alignment via two non-commuting operators up to global sign (error $1.09\times 10^{-15}$, $\det R_\star=-1$; unseen-query transplant TVD $9.54\times 10^{-16}$ vs.\ $0.40$ wrong $R$). Across five frozen open LLMs (\texttt{Qwen2.5-7B}, \texttt{Meta-Llama-3.1-8B}, \texttt{Mistral-7B-v0.3}, \texttt{Gemma-2-9B}, \texttt{Falcon3-7B-Base}), \texttt{ZN-H2} verifies exact $0.0$ prefix leakage and single-injection transfer of currency ($48.3\%$--$51.7\%$) and withheld continent ($43.3\%$--$51.7\%$ vs.\ $13.3\%$--$15.0\%$ centroid), while documenting $0\%$--$8.3\%$ held-out capital lookup and one-shot CLR $=$ direct target-hit parity ($19/40=47.5\%$ raw target hits, $9/40=22.5\%$ paired transitions). Finally, \texttt{ZN-H3} attaches a supercritical \texttt{CliffordCLR} (\texttt{tanh}) external hippocampus behind a frozen orthogonal bridge ($0.0$ anchor drift, $0$ LLM weight updates, $0$ prompt tokens added) across 8 strictly distinct held-out countries under noisy 3-phase reversals with 2-tick false-rumor bursts, clearing $6/6$ country-level Holm tests per model ($p_{\mathrm{Holm}}=0.02344$; joint $12/12$ $p_{\mathrm{Holm,joint}}=0.04688$) on frozen \texttt{Meta-Llama-3.1-8B} and \texttt{Qwen2.5-7B}, retaining $1.7\times$--$2.1\times$ more collateral facts than full-entity swap, and reporting candidly against a strong 5-tick buffered majority baseline.
+\end{abstract}
+
+\noindent\textbf{Epistemic Tiers:} \texttt{\small PROVEN (Lean 4)} $\cdot$ \texttt{\small ALGEBRAIC IDENTITY} $\cdot$ \texttt{\small PRELIMINARY / EXPLORATORY}.
+
+\section{Introduction}
+
+Static co-occurrence manifolds built from word pairs recover rich semantic geometry up to a rigid orthogonal transformation $R \in O(D)$~\cite{huh2024platonic,sharpe2026platonic}, yet pairwise statistics suffer from two structural obstructions. First, pairwise marginals are mathematically blind to multi-step compositional dependencies such as 3-bit parity or ordered state transitions. Second, modeling within-mind token transitions as orthogonal rotations $Q \in O(r)$ forbids forgetting or resetting, because every orthogonal map preserves pairwise distances identically and cannot merge distinct histories into a shared boundary state.
+
+A parallel gap appears when coupling external pure-physics representations to frozen large language models (LLMs)~\cite{meng2022locating,schonemann1966generalized}. A rigid orthogonal Procrustes bridge $R \in O(D)$ fitted on training entities maps external states into a frozen transformer's residual stream, yet static coordinates ($dK/dt = 0$) cannot adapt to an evolving world, while clean one-shot known-fact edits do not distinguish continuous living oscillator dynamics from direct attribute replacement. Demonstrating a genuine causal role for living coupling plasticity ($dK/dt \neq 0$) on frozen LLMs requires streaming an \emph{unannounced, noisy sequence of world reversals and false-rumor bursts} strictly into the external physics core behind a frozen rotation $R$, with zero LLM weight updates and zero stream tokens added to the prompt.
+
+We resolve both problems end-to-end across four linked pillars: (i) 21 machine-checked Lean~4 theorems unifying past--future Hankel realization, R\'enyi-2 quantum entanglement, open-system Stinespring resetting, and equivariant living updates (\S\ref{sec:theory}); (ii) \texttt{ZN-H1}, validating Born-rule realization, autonomous mid-stream reversal recovery, real open prose, and zero-word-label operator alignment (\S\ref{sec:znh1}); (iii) \texttt{ZN-H2}, testing zero-leakage single-injection multi-branch steering across five open LLM families on matched hardware (\S\ref{sec:znh2}); and (iv) \texttt{ZN-H3}, validating a living pure-physics external hippocampus on frozen \texttt{Meta-Llama-3.1-8B} and \texttt{Qwen2.5-7B} across 8 strictly distinct held-out countries (\S\ref{sec:znh3}), followed by a complete accounting of honest negatives and scope boundaries (\S\ref{sec:negatives}).
+
+\section{Formal Mathematical Framework (\texttt{PROVEN (Lean 4)})}
+\label{sec:theory}
+
+All core identities below are deductively verified in Lean~4 inside \id{project-89/Foundation} (\texttt{main} @ \texttt{ed27b49b3}, \texttt{0 sorry}, axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$) across \id{HankelRealizationEntanglement.lean} (14 theorems, Codex GPT-6.3 Astra R2 PASS) and \id{LivingLatticeArbitrationAndReciprocalFeedback.lean} (7 theorems, Astra R1 PASS).
+
+\subsection{Bipartite Mother Primitive and Balanced Hankel Realization}
+Specializing the unified Mother Primitive energy $H_G(U) = -\sum_{i,j} K_{ij}\operatorname{Re}\operatorname{Tr}(U_i^\dagger R_{ij} U_j)$ to the bipartite past--future site set $\mathcal{U}\sqcup\mathcal{V}$ with Jordan--Wielandt coupling $J(H)=\begin{pmatrix}0 & H \\ H^\top & 0\end{pmatrix}$ gives $-H_G^{\mathrm{JW}}(X,Y)=2\operatorname{Tr}(X^\top H Y)=I_\phi(J(H),Z)$ (\id{bipartite_mother_primitive_jordanWielandt_spine_bridge}). For any positive-rank ($r>0$) Hankel matrix with compact SVD $H=U\Sigma V^\top$, $2 J(H)_+ = W W^\top$ with $W = \binom{U\Sigma^{1/2}}{V\Sigma^{1/2}}$; the trace-$(m+n)$ Gram matrix $G_{\mathrm{Nys}} = \frac{m+n}{2\sum_k \sigma_k} W W^\top = (m+n)\,\frac{2 J(H)_+}{\operatorname{Tr}(2 J(H)_+)}$ is a fixed point of the trace-relaxed $p=\tfrac{1}{2}$ Coherence Capital map and attains the unique variational energy minimum over the trace-$(m+n)$ positive-semidefinite spectrahedron, recovering balanced factors $(U\Sigma^{1/2}, V\Sigma^{1/2})$ up to $R\in O(r)$ (\id{jordanWielandt_coherenceCapital_half_recovers_balanced_factors}). Conditioned on a rank-$r$ linear realization and complete basis prefix/suffix indices including empty strings $u_0=[], v_0=[]$ with rank-$r$ compact SVD, symbol-shifted operators $A_a = \Sigma^{-1/2}U^\top H^{(a)} V\Sigma^{-1/2}$ reconstruct exact sequence weights (\id{balanced_hankel_wfa_exact_reconstruction})~\cite{balle2014spectral,hsu2012spectral}.
+
+\subsection{Weighted Amplitude Hankel, Born Positivity, and R\'enyi-2 Entanglement}
+Given history probabilities $p(u)\ge 0$ ($\sum_u p(u)=1$) and conditionals $P(v\mid u)\ge 0$ ($\sum_v P(v\mid u)=1$), the weighted amplitude Hankel matrix $H_{\mathrm{amp}}(u,v) := \sqrt{p(u)\,P(v\mid u)}$ ($\|H_{\mathrm{amp}}\|_F^2=1$) places every conditional future state $\psi_u(v)=\sqrt{P(v\mid u)}$ on the unit hypersphere. Defining minimal pure-state MPS bond dimension $d_{\mathrm{MPS}} := \operatorname{rank}(H_{\mathrm{amp}})$, the reduced density operators $\rho_{\mathrm{past}}=H_{\mathrm{amp}}H_{\mathrm{amp}}^\top$ and $\rho_{\mathrm{fut}}=H_{\mathrm{amp}}^\top H_{\mathrm{amp}}$ satisfy (\id{weighted_hankel_renyi2_eq_log_pr_and_coherenceCapital}, \id{mps_bond_dimension_lower_bound_and_purity_collapse}; with $I_\phi>0$ for the log-capital identity):
+\begin{align}
+  S_2(\rho_{\mathrm{past}}) = S_2(\rho_{\mathrm{fut}}) &= -\log\operatorname{Tr}(\rho^2) = \log\mathrm{PR}(H_{\mathrm{amp}}), \\
+  1 \le \mathrm{PR}(H_{\mathrm{amp}}) &= e^{S_2(\rho)} \le \operatorname{rank}(H_{\mathrm{amp}}) = d_{\mathrm{MPS}}, \quad
+  \log C_p = \log I_\phi + p\,S_2(\rho_{\mathrm{past}\leftrightarrow\mathrm{fut}})\;(I_\phi>0),
+\end{align}
+connecting Coherence Capital to MPS statistical complexity~\cite{crutchfield1989inferring,yang2018matrix} and characterizing rank-1 memoryless collapse ($S_2(\rho)=0 \iff \operatorname{rank}(H_{\mathrm{amp}})=1 \iff P(v\mid u)$ is independent of $u$ on positive-probability histories).
+
+\subsection{Open-System Resetting, Zero-Label Intertwining, and Living Commutation}
+Every orthogonal matrix preserves distances and cannot merge distinct histories (\id{orthogonal_reset_obstruction_and_polar_factorization}). Instead, between-mind symmetry remains a rigid orthogonal gauge $R\in O(r)$ intertwining transition operators $A_a R = R B_a$ (\id{between_mind_orthogonal_gauge_intertwining}): whenever the orthogonal commutant $\{Q\in O(r):\forall a, A_a Q = Q A_a\}$ is trivial ($\{\pm I\}$), any two orthogonal intertwiners agree up to global sign $R_1=\pm R_2$, witnessed for every $r\ge 2$ by the explicit diagonal and irreversible upper-shift pair ($S_{ij}=\mathbf{1}_{i+1=j}$, without wraparound; \id{operator_intertwining_centralizer_rigidity}, \id{two_noncommuting_operators_break_orth_symmetry}). Within-mind transitions are CPTP Kraus maps $\mathcal{E}_a(\rho)=\sum_\mu K_{a,\mu}\rho K_{a,\mu}^\dagger$ guaranteeing strictly non-negative Born probabilities and dilating via Stinespring~\cite{stinespring1955positive,fischer2018scattering} back to a unitary Mother Primitive (\id{stinespring_kraus_open_system_and_born_nonneg}). Any orthogonally equivariant update law commutes with orthogonal transport (\id{equivariant_living_operator_update_commutation}); Lean~4 directly formalizes this commutation for the \texttt{Spine.clr} Bessel-ratio ($I_1/I_0$) law (\id{multibond_living_clr_operator_plasticity_and_arbitration_commutation}), whereas our experimental \texttt{CliffordCLR} core uses the supercritical $\tanh$ law $\dot{k}_e = \eta[c_e\tanh(k_e) - 2 k_e/r_{\mathrm{coord}}]$~\cite{lohe2009non} whose equivariance follows analytically from $O(r)$-invariant scalar coherences $c_e$ and is verified empirically to $9.54\times 10^{-16}$ in \S\ref{sec:znh1}.
+
+\section{Experiment \texttt{ZN-H1}: Sequence Realization, Prose, and Commutation}
+\label{sec:znh1}
+
+Experiment \texttt{ZN-H1} (Commit \texttt{498f5eac}, confirmatory receipt \texttt{03114608}, $-IB\equiv -IBO$ 0-byte parity) tests four pillars in pure Python + NumPy (Figure~\ref{fig:znh1}):
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_zn_h1_realization_and_commutation.pdf}
+  \caption{\textbf{\texttt{ZN-H1} Empirical Synthesis.} \textbf{A:} Controlled non-Markovian streams ($N=8$ worlds, $5/5$ Holm $p=0.0195$); Born-QMPS achieves $100\%$ stationary accuracy with $0.0\%$ negative scores vs.\ $12.0\%$--$17.6\%$ in classical WFA, and living \texttt{CliffordCLR} recovers to $84.2\%$ after unannounced reversal ($0.0\%$ frozen). \textbf{B:} Real open validation prose (Non-Wiki 200M, 20 docs); Static Born-QMPS beats WPMI-SVD ($p=1.9\times 10^{-6}$) and WFA ($271{,}999$ negative scores), while online living CLR slightly degrades stationary prose ($1.836$, honest negative). \textbf{C:} Zero-word-label $O(10)$ operator intertwining ($m=2$ exact error $1.09\times 10^{-15}$, $\det R_\star=-1$) and non-tautological update commutation on 4 unseen query prefixes ($\max\mathrm{TVD}=9.54\times 10^{-16}$ exact vs.\ $0.40$ wrong $R$).}
+  \label{fig:znh1}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Pillar 1 (Exact math gates):} On 3-bit parity vs.\ uniform corpora, pairwise marginals and PMI match identically (diff $0.0$, pairwise acc $50\%$), whereas weighted amplitude Hankel separates rank ($2$ vs.\ $1$), $S_2$ ($\ln 2$ vs.\ $0$; $|S_2(\mathrm{par})-\ln 2|=0.0$, floating-point $|S_2-\log\mathrm{PR}|\le 4.45\times 10^{-16}$, max $4.441\times 10^{-16}$), and Born accuracy ($100\%$ vs.\ $50\%$, $0$ negative scores). Across 8 random bipartite systems, $|S_2-\log\mathrm{PR}|\le 1.00\times 10^{-15}$ (max $9.992\times 10^{-16}$) and Jordan--Wielandt residual $\le 5.53\times 10^{-15}$ (max $5.523\times 10^{-15}$). Rank-1 Landauer reset collapses orthogonal states from $\sqrt{2}$ to $1.57\times 10^{-16}$ (vs.\ $1.4142$ orthogonal floor) with explicit Stinespring $U\in O(24)$ partial-trace residual $2.98\times 10^{-16}$.
+  \item \textbf{Pillar 2 ($N=8$ non-Markovian reversal worlds):} On \texttt{[a, b, (a+b) mod 4, RESET]} streams reversing mid-way to $c \mapsto (a+b+2)\bmod 4$, Static Born-QMPS reaches $100.0\%$ stationary slot-2 accuracy ($0$ negative scores) vs.\ $24.27\%$ phase-aware WPMI ($0.0\%$ unmasked) and $70.31\%$ classical WFA ($r=10$ $17.58\%$ negative scores; $r=7$ $11.97\%$). After reversal, Frozen Born drops to $0.0\%$ ($2.621$ NLL) while Living \texttt{CliffordCLR} ($r_{\mathrm{coord}}=3.0$) recovers to $84.17\%$ ($0.912$ NLL; fixed-$k$ ablation $77.50\%$ acc / $0.902$ NLL) with $44.5\times$ less stationary drift than ungated plasticity ($2.26$ vs.\ $100.35$; all $5/5$ Holm~\cite{holm1979simple} $p_{\mathrm{Holm}}=0.01953$).
+  \item \textbf{Pillar 3 (Open Non-Wiki 200M validation prose):} Strictly on open \id{train_tokens[:500_000]} and 20 open \id{val_tokens} documents ($22{,}000$ tokens, $64$-class alphabet with $38.1\%$ in-top-63 validation coverage; zero sealed-test access; full prose amplitude Hankel rank $191$, $S_2=0.4362$, $\mathrm{PR}=1.547$, residual $6.66\times 10^{-16}$; evaluated predictors truncated to rank $16$), Static Born-QMPS achieves $1.7667$ NLL ($0$ negative scores), beating WPMI-SVD ($1.8785$, $p=1.91\times 10^{-6}$) and Classical WFA ($2.0204$, $271{,}999$ raw negative scores $=19.32\%$, receipt negative-rate and Born-vs-WFA NLL tests both $p=9.54\times 10^{-7}$). \emph{Honest negative:} online living CLR degrades stationary validation prose to $1.8358$ NLL (one-sided \texttt{living < Born} NLL $p=0.999994$).
+  \item \textbf{Pillar 4 (Zero-label $O(10)$ intertwining \& commutation):} Solving $A_a R=R B_a$ and $A_a^\top R=R B_a^\top$ with zero word labels recovers $\det R_\star=-1$ to $1.09\times 10^{-15}$ exact ($m=2$) and $0.0292$ noisy ($\sigma=0.01$; $0.0158$ at $m=5$), whereas static word-anchor Procrustes fails for $k\le 8$ ($0.63$--$1.30$) and a single symmetric operator fails at $1.095$. Transplanting Donor's rotated updated readout into an untouched Recipient matches native learning to $\max\mathrm{TVD}=9.54\times 10^{-16}$ on 4 strictly update-unseen query prefixes ($2.15\times 10^{-4}$ nonlinear recipient), versus $0.3988$ under wrong rotation and $0.3650$ frozen.
+\end{itemize}
+
+\section{Experiment \texttt{ZN-H2}: Five-Architecture Single-Injection Steering}
+\label{sec:znh2}
+
+Experiment \texttt{ZN-H2} (Commit \texttt{498f5eac}, \texttt{pre\_run\_bundle\_sha256} \texttt{522f741f}) builds a continent-free and capital-free amplitude Hankel donor strictly on \texttt{language}, \texttt{currency}, and geopolitical structural tags across 26 training countries disjoint from 12 held-out test countries (train-only rank-25 Schmidt basis and rigid orthogonal Procrustes $R\in O(25)$). All four branch prompts share a byte-identical prefix through \texttt{\{subject\}}, verified live at exact $0.0$ hidden-state discrepancy across all five open-weights architectures on identical Apple M1 Max \texttt{bfloat16} MPS hardware (Figure~\ref{fig:znh2}, Table~\ref{tab:znh2}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_zn_h2_five_arch_multibranch.pdf}
+  \caption{\textbf{\texttt{ZN-H2} Five-Architecture Hardware-Matched Comparison.} \textbf{A:} Cross-language single-injection steering of explicitly withheld \texttt{continent} and \texttt{currency} vs.\ train-only language centroid and Haar controls (exact $0.0$ prefix invariance on $5/5$ models). \textbf{B:} Test~2 external attribute editing behind frozen $R$ ($0.0$ anchor drift): $39/40$ positive margin lifts ($+3.98$ to $+5.41$ nats), CLR $=$ direct-static target-hit parity ($19/40=47.5\%$ raw target hits, $9/40=22.5\%$ paired transitions, vs.\ $0\%$ frozen), and strictly higher collateral retention than full-entity swap on $5/5$ models.}
+  \label{fig:znh2}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\texttt{ZN-H2} Five-Architecture Live Summary (Matched M1 Max MPS, Locked Bundle \texttt{522f741f}).} All 5 models verified \texttt{inv\_diff = 0.0}, \texttt{orth\_err} $\le 9.74\times 10^{-15}$ (max $9.731\times 10^{-15}$), \texttt{donor\_continent\_excluded = True}, and \texttt{anchor\_drift = 0.0}. Test~2 reports raw target-hit rates (\texttt{clr/dir/frz/haar}) and paired \texttt{orig$\to$cf} transition rates in parentheses.}
+\label{tab:znh2}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Model (Layer, $d$) & Base & Same \texttt{zero\_nn} & Same Cent. & Cross \texttt{zero\_nn} & Cross Cent. & Test 2 Target Hit (Paired) & Test 2 Lift & Test 2 Collat \\
+ & Rec. & (cap/lang/cur/cont) & (cur/cont) & (cur/cont) & (cur/cont) & (clr/dir/frz/haar; clr pr.) & (clr/dir, $\#>0$) & (clr/full) \\
+\midrule
+\texttt{Qwen2.5-7B} (L8, 3584) & 97.9\% & 0.0 / 91.7 / 58.3 / 58.3 & 33.3 / 8.3 & 58.3 / 66.7 & 33.3 / 8.3 & 37.5 / 37.5 / 0.0 / 25.0 (25.0) & +4.75 / +4.78 (8/8) & 33.3 / 25.0 \\
+\texttt{Llama-3.1-8B} (L7, 4096) & 95.8\% & 8.3 / 83.3 / 33.3 / 50.0 & 8.3 / 25.0 & 41.7 / 50.0 & 8.3 / 25.0 & 50.0 / 50.0 / 0.0 / 25.0 (25.0) & +5.41 / +5.41 (8/8) & 37.5 / 25.0 \\
+\texttt{Mistral-7B} (L9, 4096) & 91.7\% & 0.0 / 91.7 / 41.7 / 50.0 & 16.7 / 16.7 & 41.7 / 50.0 & 16.7 / 16.7 & 50.0 / 50.0 / 0.0 / 25.0 (12.5) & +4.15 / +4.20 (8/8) & 41.7 / 29.2 \\
+\texttt{Gemma-2-9B} (L12, 3584) & 97.9\% & 0.0 / 83.3 / 50.0 / 58.3 & 33.3 / 16.7 & 58.3 / 66.7 & 33.3 / 16.7 & 50.0 / 50.0 / 0.0 / 25.0 (12.5) & +3.98 / +4.00 (7/8) & 41.7 / 20.8 \\
+\texttt{Falcon3-7B} (L6, 3072) & 85.4\% & 0.0 / 83.3 / 58.3 / 0.0$^*$ & 25.0 / 0.0 & 58.3 / 25.0$^*$ & 16.7 / 8.3 & 50.0 / 50.0 / 0.0 / 0.0 (37.5) & +4.76 / +4.79 (8/8) & 25.0 / 12.5 \\
+\midrule
+\textbf{5-Model Mean} & \textbf{93.8\%} & \textbf{1.7 / 86.7 / 48.3 / 43.3} & \textbf{23.3 / 13.3} & \textbf{51.7 / 51.7} & \textbf{21.7 / 15.0} & \textbf{47.5 / 47.5 / 0.0 / 20.0 (22.5)} & \textbf{+4.61 / +4.63 (39/40)} & \textbf{35.8 / 22.5} \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\footnotesize{$^*$Falcon3-7B-Base emitted fill-in-the-blank underscores (\texttt{"\_\_\_\_."}) on several continent prompts despite positive candidate margin ($+3.78$ nats on Brazil$\to$Portugal). Correlated geographic tags act as informative proxies for the explicitly withheld \texttt{continent} column. Paired Test~2 rate is $9/40=22.5\%$ overall ($9/24=37.5\%$ conditional on original correctness).}
+\end{table}
+
+Across all five model families, \texttt{zero\_nn\_physics} beats both language-centroid and Haar controls on currency ($48.3\%$--$51.7\%$ vs.\ $21.7\%$--$23.3\%$ centroid, $10.0\%$--$13.3\%$ Haar) and cross-language withheld continent ($51.7\%$ vs.\ $15.0\%$ centroid, $25.0\%$ Haar), including a $4/4$ Brazil$\to$Portugal target hit (\texttt{Lisbon}, \texttt{Europe}, \texttt{euro}, \texttt{Portuguese}, with shared language \texttt{Portuguese} unchanged) on \texttt{Meta-Llama-3.1-8B}. Equally cleanly, \texttt{ZN-H2} exposes two structural boundaries: held-out capital accuracy stays near zero ($0.0\%$ on 4/5 models, $8.3\%$ on Llama; saved examples show substitutions toward familiar training capitals such as \texttt{Rome}), and one-shot external counterfactual edits yield exact parity in target-hit indicators between converged \texttt{CliffordCLR} and direct static attribute replacement ($19/40=47.5\%$ raw target hits each, $9/40=22.5\%$ paired transitions, margins $+4.61$ vs.\ $+4.63$ nats) despite $39/40$ positive lifts and $5/5$ higher collateral retention than full-entity swap.
+
+\section{Experiment \texttt{ZN-H3}: Living Pure-Physics External Hippocampus on Frozen LLMs}
+\label{sec:znh3}
+
+To test whether living coupling plasticity ($dK/dt \neq 0$) genuinely outperforms frozen, direct-overwrite, and exponential-filter baselines on a real frozen 8B LLM, \texttt{ZN-H3} (Commit \texttt{6c4f0f3f}, bundle \texttt{8208dfe8}, Astra R2 GO) streams noisy, unannounced 3-phase world facts ($T=60$ ticks, $15\%$ ambient distractor noise plus one randomized 2-tick coherent false-rumor burst per phase) across \textbf{8 strictly distinct held-out test countries} (4 language: Brazil, Portugal, Mexico, Australia; 4 currency: United Kingdom, Spain, Ireland, Canada) strictly into the external physics core behind the frozen Procrustes rotation $R\in O(25)$ ($0.0$ anchor drift, $0$ LLM weight updates, $0$ context tokens added to the LLM prompt).
+
+Three continuous-trace controllers share the identical running evidence trace $c_j(t)=(1-\gamma)c_j(t-1)+\gamma\mathbf{1}[\mathrm{obs}_t=j]$ ($\gamma=0.28$): (i) \texttt{living\_clr}, the seeded supercritical \texttt{CliffordCLR} ODE ($r_{\mathrm{coord}}=4.0$, pitchfork threshold $c_{\mathrm{crit}}=2/r_{\mathrm{coord}}=0.50$, $\eta=0.85$, 4 substeps/tick, nucleation seed $k_{\mathrm{nuc}}=0.04$), which asymptotically suppresses subcritical noise bonds ($c_j < 0.50$) and resists 2-tick rumor bursts via bistable crystal hysteresis ($k^\star\approx 1.915$); (ii) \texttt{linear\_ema} ($w\propto c$); and (iii) \texttt{argmax\_ema} ($w=e_{\arg\max c}$). We also compare against \texttt{direct\_overwrite}, a strong incumbent-preserving 5-tick ring-buffer majority baseline (\texttt{win5\_majority}), \texttt{frozen\_dK\_zero}, \texttt{haar\_random}, and \texttt{full\_entity\_swap}.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_zn_h3_living_hippocampus_live_llms.pdf}
+  \caption{\textbf{\texttt{ZN-H3} Live External Hippocampus on Frozen \texttt{Meta-Llama-3.1-8B} (L7) and \texttt{Qwen2.5-7B} (L8).} \textbf{A:} Live 2-tick false-rumor burst and overall accuracy across all 7 arms ($0$ prompt tokens added, $0.0$ prefix diff, $0.0$ anchor drift). \textbf{B:} Country-level paired margin advantages of \texttt{living\_clr} ($N=8$ distinct held-out countries; $6/6$ per-model Holm $p=0.02344$; joint $12/12$ Holm $p=0.04688$). \textbf{C:} Live 3-phase trajectory on frozen \texttt{Meta-Llama-3.1-8B} for Portugal (\texttt{Portuguese $\to$ French $\to$ Portuguese}); \texttt{living\_clr} hits $8/8$ checkpoints while \texttt{direct\_overwrite} and \texttt{argmax\_ema} are hijacked during bursts (red vertical lines) and \texttt{linear\_ema} lags at Phase~3 restoration.}
+  \label{fig:znh3live}
+\end{figure}
+
+On live frozen \texttt{Meta-Llama-3.1-8B} (L7) and \texttt{Qwen/Qwen2.5-7B} (L8), evaluated with strictly value-specific semantic aliases (54 leak-free aliases across 17 languages and 18 currencies) and country-level exact sign-flip inference ($N=8$ distinct countries, $2^8=256$ permutations, zero within-scenario pseudoreplication), \texttt{living\_clr} passes \textbf{6/6 per-architecture Holm--Bonferroni tests ($p_{\mathrm{Holm}}=0.02344 < 0.05$)} on each model; because both architectures reuse the same 8 countries and seeded streams, a joint 12-comparison Holm correction across both models combined also passes all \textbf{12/12 tests ($p_{\mathrm{Holm,joint}}=0.04688 < 0.05$)} (Figure~\ref{fig:znh3live}, Table~\ref{tab:znh3}). Across the accompanying 16-world controlled dry-run benchmark (Figure~\ref{fig:znh3dry}), \texttt{living\_clr} ranks \#1 across all four accuracy metrics ($80.5\%$ overall, $74.0\%$ shifted, $83.3\%$ steady, $81.8\%$ burst) and steady margin ($+4.12$), clearing all $5/5$ Holm tests at $p_{\mathrm{Holm}}=7.63\times 10^{-5}$, while \texttt{win5\_majority} edges ahead on overall Born amplitude ($0.9038$ vs.\ $0.9003$), burst margin ($+5.72$ vs.\ $+5.04$), and shifted margin ($+3.93$ vs.\ $+3.58$), and \texttt{haar\_random} shares \texttt{living\_clr}'s donor amplitudes ($0.994$ steady, $0.950$ burst) at $25.4\%$ accuracy.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_zn_h3_16world_bifurcation_landscape.pdf}
+  \caption{\textbf{\texttt{ZN-H3} Bifurcation Mechanism and 16-World Controlled Benchmark.} \textbf{A:} Supercritical pitchfork equilibrium $k^\star(c)$ at $r_{\mathrm{coord}}=4.0$ ($c_{\mathrm{crit}}=0.50$) vs.\ proportional linear EMA response. \textbf{B:} 16-world $\times$ 8-country dry-run verification ($-IB\equiv -IBO$ 0-byte parity): \texttt{living\_clr} ranks \#1 across all four accuracy metrics ($80.5\%$ overall, $81.8\%$ burst, $67.9\%$ vs.\ $22.2\%$ full-swap collateral; $5/5$ Holm $p=7.63\times 10^{-5}$), while \texttt{win5\_majority} slightly exceeds overall amplitude ($0.9038$ vs.\ $0.9003$) and burst/shifted margins.}
+  \label{fig:znh3dry}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{\texttt{ZN-H3} Live Two-Architecture Summary and Country-Level Exact Sign-Flip Tests ($N=8$ Distinct Held-Out Countries).} Both models verified \texttt{inv\_diff = 0.0}, \texttt{anchor\_drift = 0.0}, and \texttt{zero\_context\_tokens\_added = True}. Per-model 6-test Holm $p=0.02344$; joint 12-test cross-architecture Holm $p=0.04688$ for every comparison.}
+\label{tab:znh3}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{\texttt{Meta-Llama-3.1-8B} (L7)}} & \multicolumn{2}{c}{\textbf{\texttt{Qwen/Qwen2.5-7B} (L8)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Arm / Paired Margin Comparison & All / Shf / Burst Hit & Burst Mrg (Hijack) & All / Shf / Burst Hit & Burst Mrg (Hijack) \\
+\midrule
+\textbf{\texttt{living\_clr}} (Collat: 40.3\% vs 19.4/23.6\% full) & \textbf{62.5 / 60.4 / 58.3\%} & \textbf{+5.43} (4.2\%) & \textbf{73.4 / 70.8 / 66.7\%} & \textbf{+5.00} (4.2\%) \\
+\texttt{win5\_majority} (5-tick ring buffer) & 64.1 / 62.5 / 62.5\% & +5.69 (4.2\%) & 76.6 / 75.0 / 75.0\% & +5.15 (4.2\%) \\
+\texttt{argmax\_ema} (same $c(t)$) & 53.1 / 52.1 / 33.3\% & +0.94 (16.7\%) & 62.5 / 60.4 / 37.5\% & +1.11 (16.7\%) \\
+\texttt{linear\_ema} (same $c(t)$) & 48.4 / 43.8 / 41.7\% & +3.64 (4.2\%) & 57.8 / 56.2 / 45.8\% & +2.98 (12.5\%) \\
+\texttt{direct\_overwrite} & 43.8 / 41.7 / 12.5\% & $-0.40$ (16.7\%) & 53.1 / 50.0 / 25.0\% & $-0.71$ (20.8\%) \\
+\texttt{frozen\_dK\_zero} & 32.8 / 18.8 / 37.5\% & +4.01 (0.0\%) & 40.6 / 25.0 / 45.8\% & +3.27 (4.2\%) \\
+\texttt{haar\_random} & 39.1 / 39.6 / 41.7\% & +2.94 (4.2\%) & 10.9 / 14.6 / 8.3\% & +2.09 (8.3\%) \\
+\midrule
+\textbf{Paired Country-Level Comparisons ($N=8$)} & \textbf{Countries ($\Delta$ nats)} & \textbf{$p_{\mathrm{Holm}}$ (ck wins)} & \textbf{Countries ($\Delta$ nats)} & \textbf{$p_{\mathrm{Holm}}$ (ck wins)} \\
+\midrule
+\texttt{living\_clr} vs.\ \texttt{frozen} (Phases 2+3) & 8/8 (+4.29) & \textbf{0.02344} (38/48) & 8/8 (+3.54) & \textbf{0.02344} (37/48) \\
+\texttt{living\_clr} vs.\ \texttt{direct} (2-tick bursts) & 8/8 (+5.82) & \textbf{0.02344} (21/24) & 8/8 (+5.71) & \textbf{0.02344} (23/24) \\
+\texttt{living\_clr} vs.\ \texttt{linear\_ema} (same $c$, bursts) & 8/8 (+1.78) & \textbf{0.02344} (23/24) & 8/8 (+2.02) & \textbf{0.02344} (23/24) \\
+\texttt{living\_clr} vs.\ \texttt{linear\_ema} (same $c$, steady) & 7/8 (+0.58) & \textbf{0.02344} (17/24) & 8/8 (+0.44) & \textbf{0.02344} (19/24) \\
+\texttt{living\_clr} vs.\ \texttt{argmax\_ema} (same $c$, bursts) & 7/8 (+4.49) & \textbf{0.02344} (16/24) & 7/8 (+3.89) & \textbf{0.02344} (17/24) \\
+\texttt{living\_clr} vs.\ \texttt{haar\_random} (overall) & 7/8 (+1.88) & \textbf{0.02344} (46/64) & 8/8 (+2.32) & \textbf{0.02344} (47/64) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Honest Negatives, Boundaries, and Reproducibility}
+\label{sec:negatives}
+
+Five explicit negative findings and scope boundaries are preserved on equal footing with our positive results:
+\begin{enumerate}
+  \item \textbf{Stationary prose negative (\texttt{ZN-H1} Pillar~3):} Online living \texttt{CliffordCLR} slightly degraded stationary Non-Wiki validation prose ($1.8358$ vs.\ $1.7667$ Static Born-QMPS, one-sided $p=0.999994$; rank-16 predictors, $38.1\%$ in-top-63 coverage). Living plasticity earns its advantage under non-stationary regime shifts, not stationary distributions.
+  \item \textbf{Held-out unique entity-ID capital boundary (\texttt{ZN-H2} Test~1):} A rank-25 relational bridge fitted on 26 training countries transfers shared geopolitical axes cleanly across 5 model families, yet achieved only $0.0\%$--$8.3\%$ on unseen capitals (saved examples show substitutions toward familiar training capitals such as \texttt{Rome}), and correlated geographic tags act as proxies for the explicitly withheld \texttt{continent} column.
+  \item \textbf{One-shot known-fact edit parity (\texttt{ZN-H2} Test~2):} Converged single-attribute \texttt{CliffordCLR} matched direct static attribute replacement identically in target-hit indicators across all 5 architectures ($19/40=47.5\%$ raw target hits each, $9/40=22.5\%$ paired transitions, margins $+4.61$ vs.\ $+4.63$ nats); dynamical CLR separation requires noisy unannounced streams (\texttt{ZN-H3}).
+  \item \textbf{Buffered discrete majority baseline (\texttt{ZN-H3}):} An explicit 5-tick ring-buffer majority counter (\texttt{win5\_majority}) slightly exceeded \texttt{living\_clr} on raw live hit rate ($64.1\%$ vs.\ $62.5\%$ Llama; $76.6\%$ vs.\ $73.4\%$ Qwen) and dry-run overall amplitude ($0.9038$ vs.\ $0.9003$) and burst/shifted margins, while trailing on all four 16-world dry-run accuracy metrics ($78.9\%$ vs.\ $80.5\%$ overall). Our claim isolates the complete seeded supercritical \texttt{CliffordCLR} local continuous-time ODE (zero ring buffer) against all memoryless and matched-trace controls ($6/6$ per-model Holm $p=0.02344$; joint $12/12$ $p=0.04688$).
+  \item \textbf{Base-model template artifact (\texttt{Falcon3-7B-Base}):} Greedy decoding emitted literal fill-in-the-blank underscores (\texttt{"\_\_\_\_."}) on several \texttt{ZN-H2} continent prompts despite positive candidate log-probability margins ($+3.78$ nats on Brazil$\to$Portugal).
+\end{enumerate}
+
+\noindent\textbf{Reproducibility:} Running \texttt{python3} \id{papers/11_past_future_hankel_living_hippocampus/reproduce.py} \texttt{-{}-replay-dryrun -{}-figures} cryptographically verifies all 10 committed JSON receipt SHA-256 hashes (zero path leaks), independently recomputes all Holm--Bonferroni $p$-values from raw rows, replays pure-NumPy dry-run $-IB\equiv -IBO$ parity, and regenerates Figures~\ref{fig:znh1}--\ref{fig:znh3dry}.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
