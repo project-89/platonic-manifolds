@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the first push still matters</title>
+<style>
+:root{color-scheme:light dark;--ink:var(--foreground,light-dark(#172a35,#e7eef4));--soft:color-mix(in srgb,var(--ink) 76%,var(--background,Canvas));--rule:var(--border,light-dark(#d3dce2,#41505d));--live:color-mix(in srgb,var(--chart-1,light-dark(#096dd6,#83baff)) 78%,var(--ink));--rival:color-mix(in srgb,var(--chart-2,light-dark(#a4511c,#fac17f)) 72%,var(--ink))}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:820px;color:var(--ink);font:13px/1.48 var(--font-sans,system-ui,sans-serif);font-variant-numeric:tabular-nums}
+h2{font-size:15px;font-weight:630;margin:0}p{color:var(--soft);margin:5px 0 8px;font-size:12px}
+.flex{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 12px}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px}
+select{color:var(--ink);font-family:inherit;font-size:12px;border:1px solid var(--rule);background:var(--background,Canvas);border-radius:6px;padding:4px;min-height:29px;max-width:100%;cursor:pointer}
+select:focus-visible{outline:2px solid var(--ring,var(--live));outline-offset:2px}
+figure{margin:0}figcaption{font-size:12px;line-height:1.45;color:var(--soft);margin-top:7px}
+.legend{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:12px;margin:8px 0}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:currentColor}
+.live{color:var(--live);font-weight:650}.rival{color:var(--rival);font-weight:580}
+svg{display:block;width:100%;height:178px;font-family:inherit;overflow:visible}
+.sep{border-top:1px solid var(--rule);margin:15px 0 12px}
+.row{display:grid;grid-template-columns:150px 1fr 55px;gap:8px;align-items:center;min-height:24px;font-size:12.5px}
+.row b{text-align:right;font-weight:540}
+.bar{height:9px;background:color-mix(in srgb,currentColor 50%,transparent);border-radius:2px}
+.live .bar,.rival .bar{background:currentColor}
+@media(max-width:455px){.row{grid-template-columns:128px 1fr 48px;gap:6px;font-size:12px}.controls{gap:5px}h2{font-size:14px}.legend{gap:3px 9px}}
+</style></head>
+<body>
+<div class="flex"><h2>Effect of moving the first push</h2>
+<div class="controls"><select id="material" aria-label="Material">
+<option value="0">Local recovery</option><option value="1">Uniform recovery</option><option value="2">No memory</option></select>
+<select id="comparison" aria-label="Compare the living rule with"></select></div></div>
+<p>The tap stays in place. Only the side of the earlier push changes.</p>
+<figure><div class="legend"><span>Actual</span><span class="live">Living rule</span><span class="rival" id="other"></span></div>
+<svg id="gaps" role="img"></svg>
+<figcaption id="effect"></figcaption></figure>
+<div class="sep"></div>
+<div class="flex"><h2>Forecast error</h2><div class="controls">
+<select id="view" aria-label="Forecast comparison"><option value="models">Predictors</option><option value="changes">Interventions</option><option value="scale">Scale checks</option></select>
+<select id="period" aria-label="Scoring condition"><option value="0">Local · All gaps</option><option value="1">Short gap</option><option value="2">Middle gap</option><option value="3">Long gap</option><option value="4">Local vs uniform</option><option value="5">Local vs no memory</option></select>
+</div></div>
+<p id="measure"></p>
+<div id="bars" aria-live="polite"></div><p id="scope"></p>
+<script>
+const data={"labels":{"live":"Living rule","relax":"Simple recovery","ekf":"Joint filter","rational":"Rational rule","tangent":"Matched rational","shared":"Uniform recovery","open":"Force only","open_match":"Same rule, no sensors","zero":"Predict no difference","frozen":"Fixed springs","elastic":"Instant elasticity","uniform":"Average the links","swapped":"Swap sides","erased":"Erase link changes","uniform_early":"Average at release","stop_at_release":"Freeze at release","stop_at_probe":"Freeze at tap","scaled":"Rescaled living","scaled_rational":"Rescaled rational"},"signals":{"source":[[7.74586,5.574477,0.935715],[1.07996,1.48251,0.352979],[0.77136,1.382762,0.325452]],"rest":[[11.556029,5.57258,1.156008],[0.0,0.0,0.0],[0.0,0.0,0.0]],"live":[[2.570635,3.289799,3.606404],[2.732074,3.251471,3.142647],[2.841486,3.203132,3.065664]],"relax":[[4.474857,3.359933,0.62831],[4.86177,3.461059,0.621748],[4.826315,3.166567,0.597107]],"ekf":[[8.117586,6.053796,1.008545],[8.713332,5.608827,0.931889],[8.592838,5.411778,0.980391]],"rational":[[2.818482,3.539203,3.665741],[2.994503,3.489056,3.190079],[3.094294,3.442105,3.111528]],"tangent":[[2.569796,3.286046,3.600845],[2.730466,3.248863,3.138407],[2.838857,3.201108,3.061604]],"shared":[[0.687714,0.626748,0.183502],[0.337054,0.608048,0.159946],[0.275193,0.519526,0.145293]],"open":[[2.750981,3.293236,3.275384],[2.750981,3.293236,3.275384],[2.750981,3.293236,3.275384]],"open_match":[[2.750981,3.293236,3.275384],[2.750981,3.293236,3.275384],[2.750981,3.293236,3.275384]],"zero":[[0.0,0.0,0.0],[0.0,0.0,0.0],[0.0,0.0,0.0]],"frozen":[[0.581424,0.532741,0.143497],[0.309038,0.421278,0.105352],[0.238636,0.393152,0.094445]],"elastic":[[0.393281,0.364738,0.107423],[0.205331,0.34133,0.093339],[0.168201,0.301967,0.085538]],"uniform":[[1.065021,0.86059,0.135986],[0.633068,0.851065,0.185481],[0.47011,0.828652,0.213626]],"swapped":[[4.868203,4.065906,3.780134],[4.010298,3.199503,3.331693],[3.872237,3.011111,3.243005]],"erased":[[1.064701,0.857122,0.1344],[0.632738,0.845124,0.184008],[0.468497,0.821759,0.212268]],"uniform_early":[[1.045346,0.891427,0.183935],[0.619455,0.814722,0.210199],[0.45262,0.776527,0.244232]],"stop_at_release":[[2.669416,3.554648,3.908735],[2.843283,3.373594,3.42486],[2.864539,3.3139,3.343891]],"stop_at_probe":[[2.62519,3.404799,3.63346],[2.81562,3.332644,3.172151],[2.898123,3.268798,3.093342]],"scaled":[[5.560483,3.578907,0.899955],[4.976217,3.057237,0.792039],[4.885402,2.973207,0.77811]],"scaled_rational":[[4.836184,4.594323,3.015162],[4.573836,3.999164,2.695787],[4.506143,3.881936,2.643955]]},"losses":{"live":[0.6831486573321983,0.49306344622976706,0.7018501609809766,5.507084929714533,0.9907739858043617,0.9965258781096078],"relax":[0.28156713176893844,0.44507169559823034,0.4935178281241166,0.5843447775086399,0.9520335796503012,0.9702690232132759],"ekf":[0.2476371852441791,0.3145320395887096,0.6026045410772746,0.5730354062169383,1.309093274355003,1.3164740202942466],"rational":[0.6761286922181581,0.46455253746203795,0.7695021252856853,5.732673244347474,0.982311295396147,0.986952200695099],"tangent":[0.68239902402845,0.4932637958468614,0.7007731756954696,5.484291417979776,0.9908796657031711,0.996620322397306],"shared":[1.0156296119301647,1.1354026113509579,0.9058920969710109,0.5465449643137128,1.0247747013496982,1.021929896285693],"open":[0.6391863984482697,0.5108404460855921,0.681138307461076,3.9537401216714523,0.9578383666749463,0.9530118392042984],"open_match":[0.6391863984482697,0.5108404460855921,0.681138307461076,3.9537401216714523,0.9578383666749463,0.9530118392042984],"zero":[0.9422961006160608,0.9605927771447308,0.8871619334952392,0.48116481108768244,0.9578383666749463,0.9530118392042984],"frozen":[0.9832584351935241,1.0563104963848593,0.8779198258099961,0.5177032726426636,0.9962973880405832,0.9913919231327571],"elastic":[0.9777534879671312,1.0462754319678655,0.8876226545703354,0.518553890315038,0.9941988122519375,0.989426427305433],"uniform":[1.2519309804136611,1.5656022000980023,1.2118367074267922,0.4966445275424942,1.112455410548247,1.1391917216225638],"swapped":[3.4881665725687157,4.029151388207724,4.986668411917661,9.410401414550051,1.2708287726261993,1.3386682024655623],"erased":[1.2479495119714688,1.5581417642808038,1.2067533621345634,0.4965016758426668,1.1106288279579115,1.1367532178875392],"uniform_early":[1.2700735885601255,1.5686822473521915,1.263749588099365,0.5317571806538949,1.1145262490977834,1.1419367280460766],"stop_at_release":[0.7299776934344774,0.4845809506572456,0.7873497351597949,6.497565372600906,0.9814213241506793,0.9855255567146877],"stop_at_probe":[0.6879656343892793,0.4855229887203962,0.7426532347089345,5.608094032843133,0.9807311635951522,0.9845195254259584],"scaled":[0.6253229178042266,0.8177910007090856,1.1517050415130985,0.52943987264502,0.8041434111614427,0.7890976063724884],"scaled_rational":[0.7537737361862937,0.6258668460187303,1.6671512949645466,3.90958612355055,0.8567912123100411,0.8433121445063689]},"count":128}, el=id=>document.getElementById(id);
+const views={models:['ekf','relax','rational','live','open','shared','frozen','elastic','zero'],
+changes:['live','open_match','stop_at_release','stop_at_probe','uniform','uniform_early','swapped','erased','tangent'],
+scale:['live','scaled','rational','scaled_rational','relax','ekf']};
+el('comparison').add(new Option('Stop residual motion','rest'));
+for (const [k,v] of Object.entries(data.labels)) if(k!=='live' && k!=='zero')el('comparison').add(new Option(v,k));
+el('comparison').value='ekf';
+function plot(){
+ const c=el('comparison').value, m=Number(el('material').value);
+ const cols=['source','live',c], colors=['var(--ink)','var(--live)','var(--rival)'];
+ const name=c==='rest'?'Actual after stopping motion':data.labels[c];
+ const sig=cols.map(k=>data.signals[k][m]);
+ const peak=Math.max(.1,...sig.flat());
+ const top=peak<2?Math.ceil(peak*2)/2:Math.ceil(peak);
+ const width=Math.max(275,el('gaps').clientWidth), w=(width-32)/3;
+ const spacing=Math.min(37,w*.31), bw=Math.min(23,spacing*.62), y=v=>145-118*v/top;
+ el('other').textContent=name;
+ let shapes='',alt=[];
+ for (const v of [0,top/2,top]){
+  shapes+='<path d="M26 '+y(v)+'H'+width+'" fill="none" stroke="var(--rule)"/><text x="21" y="'+(y(v)+4)+'" fill="var(--soft)" font-size="11" text-anchor="end">'+v+'</text>';
+ }
+ ['Short · 1','Middle · 4','Long · 12'].forEach((gap,j)=>{
+  const x=28+(j+.5)*w;
+  shapes+='<text x="'+x+'" y="166" font-size="12" text-anchor="middle" fill="var(--ink)">'+gap+'</text>';
+  const labels=['Actual','Living rule',name];
+  sig.forEach((series,i)=>{
+   const v=series[j], mid=x+(i-1)*spacing;
+   const info=gap+' · '+labels[i]+' '+v.toFixed(3);
+   alt.push(info);
+   shapes+='<rect x="'+(mid-bw/2)+'" y="'+y(v)+'" width="'+bw+'" height="'+(145-y(v))+'" rx="2" fill="'+colors[i]+'"><title>'+info+'</title></rect>';
+   shapes+='<text x="'+mid+'" y="'+(y(v)-6)+'" text-anchor="middle" fill="'+colors[i]+'" font-size="'+(w<120?10:11)+'">'+v.toFixed(w<119?1:2)+'</text>';
+  });
+ });
+ el('gaps').innerHTML=shapes;
+ el('gaps').setAttribute('aria-label',alt.join('. '));
+ el('effect').textContent='Gap length in simulation time. Bars show the median size of the near–far difference in tap response (RMS × 1,000) on '+data.count+' simulated devices. '+(c==='rest'?'Stopping motion keeps the condition of each spring intact.':'Choose “Stop residual motion” to isolate spring memory on copies of the device.');
+}
+function chart(){
+ const i=Number(el('period').value), view=el('view').value, c=el('comparison').value;
+ el('measure').textContent=i<4?'Lower is better. The local score counts errors in timing, size and direction.':'Can the forecast tell materials apart under the same push? A force-only model predicts no change. Lower is better.';
+ const keys=views[view].slice().sort((a,b)=>data.losses[a][i]-data.losses[b][i]);
+ const max=data.losses[keys[keys.length-1]][i];
+ el('bars').innerHTML=keys.map(k=>'<div class="row '+(k==='live'?'live':k===c?'rival':'')+'"><span>'+data.labels[k]+'</span><div class="bar" style="width:'+(data.losses[k][i]/max*100)+'%"></div><b>'+data.losses[k][i].toFixed(3)+'</b></div>').join('');
+ el('scope').textContent='Mean normalized squared error across devices. '+(view==='scale'?'The scale checks are exploratory.':i>3?'This score uses the difference between the two materials across all gaps. Only the living rule had formal discrimination tests.':i?'Individual gaps are descriptive.':'The registered score pools all three gaps within each device.');
+}
+el('material').onchange=plot;el('comparison').onchange=()=>{plot();chart()};
+el('period').onchange=chart;el('view').onchange=chart;
+window.addEventListener('resize',plot);plot();chart();
+</script>
+</body></html>
