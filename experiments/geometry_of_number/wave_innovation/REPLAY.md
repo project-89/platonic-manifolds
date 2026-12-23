@@ -76,3 +76,17 @@ The [saved check](practice_shadow.json) gives relative Euclidean discrepancies o
 innovation_python -O practice_shadow.py | cmp - practice_shadow.json
 shasum -a 256 -c descriptive.sha256
 ```
+
+### Reproduce the figures and descriptive summaries
+
+**PRELIMINARY / EXPLORATORY.** The [attribution calculation](ATTRIBUTION.md), [probe restarts](CANCELLATION.md) and [sine observer](SINE_CONTROL.md) document their own checks. These commands use the archived arrays and the same shell variables as above. The interactive view displays primary means and descriptive medians.
+
+```sh
+shasum -a 256 -c report.sha256
+innovation_python -O profiles.py | cmp - "$results/profiles.json"
+innovation_python -O report_stats.py | cmp - "$results/report_stats.json"
+innovation_python -O comparison.py | cmp - "$results/comparison.html"
+innovation_python -O test_carry.py
+innovation_python -O carry.py replay
+innovation_python -O sine_control.py replay
+```
