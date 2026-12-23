@@ -337,6 +337,13 @@ _LAZY_EXPORTS: dict[str, str] = {
     "solve_operator_intertwining_orthogonal": "hankel_realization",
     "verify_jordan_wielandt_coherence_capital": "hankel_realization",
     "weighted_amplitude_hankel": "hankel_realization",
+    # .living_hippocampus (ZN-H3: Living External Hippocampus CliffordCLR Streaming Controller)
+    "CONTROLLER_NAMES": "living_hippocampus",
+    "HippocampusControllerSuite": "living_hippocampus",
+    "LivingHippocampusConfig": "living_hippocampus",
+    "apply_relation_weights_to_donor_vector": "living_hippocampus",
+    "generate_three_phase_noisy_stream": "living_hippocampus",
+    "solve_clr_crystal_fixed_point": "living_hippocampus",
 }
 
 __all__ = [
@@ -630,6 +637,12 @@ __all__ = [
     "solve_operator_intertwining_orthogonal",
     "verify_jordan_wielandt_coherence_capital",
     "weighted_amplitude_hankel",
+    "CONTROLLER_NAMES",
+    "HippocampusControllerSuite",
+    "LivingHippocampusConfig",
+    "apply_relation_weights_to_donor_vector",
+    "generate_three_phase_noisy_stream",
+    "solve_clr_crystal_fixed_point",
 ]
 
 
