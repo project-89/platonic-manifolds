@@ -72,3 +72,33 @@ shasum -a 256 -c constraint.sha256
 ```sh
 probe_python -O check_pairs.py
 ```
+
+### Descriptive analyses
+
+These analyses were added after the primary archive. They read the base and fine forecasts or, for the crossover, reuse the original practice devices. None changes primary settings or decisions. See [the exchange report](EXCHANGE.md).
+
+```sh
+shasum -a 256 -c analysis.sha256
+(cd "$results" && shasum -a 256 -c supplements.sha256)
+(cd "$FOUNDATION" && lake env lean -DwarningAsError=true "$here/SensorExchange.lean")
+probe_python -O response_profile.py | cmp - "$results/response_profile.json"
+probe_python -O sensor_exchange.py | cmp - "$results/sensor_exchange.json"
+probe_python -O comparison.py | cmp - "$results/comparison.html"
+probe_python -O check_pairs.py | cmp - "$results/pairs.log"
+shasum -a 256 -c crossover.sha256
+(cd "$results/practice_crossover" && shasum -a 256 -c receipts.sha256)
+probe_python -O practice_crossover.py replay
+shasum -a 256 -c resolution.sha256
+probe_python -O practice_resolution.py | cmp - "$results/practice_crossover/resolution.json"
+```
+
+The practice-only write mode was executed once at the plan commit `6f0d47dc` with the primary archive already present. The crossover directory has a separate manifest, timings, input and target arrays and an NPZ per rule. Keys are three binary digits in angle, recovery and nominal strength order, defined in [the plan](CROSSOVER.md). The additional resolution file uses the same practice input and target arrays with twice the predictor substeps. It was produced separately after observing large errors in the fast, unscaled cells. No new test configurations were run.
+
+### Analytical note on the proposed observation rule
+
+The [next-test sketch](NEXT.md) includes a conditional derivative for the measurement-dependent bond update. This proposal was never run on the archived devices.
+
+```sh
+shasum -a 256 -c innovation.sha256
+(cd "$FOUNDATION" && lake env lean -DwarningAsError=true "$here/InnovationPort.lean")
+```

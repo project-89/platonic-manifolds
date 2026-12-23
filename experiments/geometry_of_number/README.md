@@ -16,6 +16,8 @@ We asked whether a map built from relationships alone can tell us what numbers m
 
 **MEASURED (Audited) · HONEST NULL** · [R-J5a, can changing connections predict a hidden wave?](living_wave/README.md) The ring predicted motion after release. Its changing links did not establish an advantage over the matched alternatives. [Protocol](living_wave/PROTOCOL.md) · [Replay](living_wave/REPLAY.md) · [Review](living_wave/POST_RUN_REVIEW.md).
 
+**MEASURED (Audited) · HONEST NULL** · [R-J5b, can a later tap reveal which side stayed soft?](wave_locality/README.md) The living ring used the location of the push, but did not reliably use its sensors to distinguish local memory from uniform recovery or instant elasticity. [Independent audit](wave_locality/POST_RUN_REVIEW.md) · [Replay](wave_locality/REPLAY.md). **PROVEN (Lean 4)** · [Local calibration constraint](wave_locality/CONSTRAINT.md). **PRELIMINARY / EXPLORATORY** · [Exchanging observations and changing the recovery clock](wave_locality/EXCHANGE.md).
+
 ### What the relationships determine
 
 **PROVEN (Lean 4)** · [The formal results](lean/README.md) classify multiplicative relabelings on the naturals. Each permutation of the primes extends uniquely to one such relabeling. A distance invariant under them gives every distinct prime pair the same separation. In a fixed finite-dimensional real normed space this collapses the images of all primes, assuming coverage of infinitely many primes. Finite samples, boundary choices, ordinary order and asymmetric weights change the premises. Under a different assumption, a monotone real score additive over products on all positive integers must equal a nonnegative multiple of log. The constant zero score is allowed.
