@@ -105,9 +105,83 @@ def test_exact_inference_primitives():
     assert rand_res["observed"] == 1.0
     assert rand_res["p_value"] <= 0.002
 
-    # Dose audit check
+    # Dose audit check (orientation-blind default vs signed post-GPU mode)
     dq = np.tile(np.array([-1.0, 1.0]), 20)
-    aud = audit_dose_diagnostics(dq, dq, dq, 1.0)
-    assert aud["straddle_zero_frac"] == 1.0
+    aud_blind = audit_dose_diagnostics(dq, dq, dq, 1.0, include_signed=False)
+    assert aud_blind["straddle_zero_frac"] == 1.0
+    assert "sign_both_correct_frac" not in aud_blind
+    aud = audit_dose_diagnostics(dq, dq, dq, 1.0, include_signed=True)
     assert aud["sign_both_correct_frac"] == 1.0
     assert aud["sign_both_reversed_frac"] == 0.0
+
+
+def test_analyze_t1_synthetic_end_to_end():
+    from experiments.molecular_3d_reconstructed.speak3d_physics import make_molecule_reassignments
+    from experiments.molecular_3d_reconstructed.tare3d_analyze import _evaluate_t1_recipient
+    from experiments.molecular_3d_reconstructed.tare3d_gpu import T5_P3_ARMS
+
+    n_pairs = 60  # 12 per cell across 5 cells
+    n_mols = 2 * n_pairs
+    cell_id = np.repeat(np.arange(5, dtype=np.int32), 12)
+    cp_Q = np.full(n_mols, 0.45, dtype=np.float64)
+    s_nb = np.tile(np.array([-1.0, 1.0], dtype=np.float64), n_pairs)
+
+    neg_txt = " on the same side of the ring."
+    pos_txt = " on opposite sides of the ring."
+
+    def _mk_arm(texts):
+        return {
+            "texts": list(texts),
+            "token_ids": [[1 if t == neg_txt else 2] for t in texts],
+            "tok0_ids": [1 if t == neg_txt else 2 for t in texts],
+            "tok0_margins": [3.0] * len(texts),
+            "stats": {"mean_field_norm": 1.0},
+            "meta": {"clip_frac": 0.0},
+        }
+
+    perfect_t = [neg_txt if i % 2 == 0 else pos_txt for i in range(n_mols)]
+    swap_t = [pos_txt if i % 2 == 0 else neg_txt for i in range(n_mols)]
+    const_t = [pos_txt] * n_mols
+
+    # Exact deterministic reassignments matching make_molecule_reassignments!
+    idx_base = np.arange(n_mols, dtype=np.float64)
+    r_perms = make_molecule_reassignments(idx_base, tag="m3d26_ring", n_replicates=4, cell_ids_per_pair=cell_id)
+    arms = {
+        "unpatched": _mk_arm([pos_txt]),
+        "tare_only_dyn": _mk_arm([pos_txt]),
+        "tare_only_const": _mk_arm([pos_txt]),
+        "hist_untared": _mk_arm(const_t),
+        "amp_matched_untared": _mk_arm(const_t),
+        "tared_live": _mk_arm(perfect_t),
+        "tared_swap": _mk_arm(swap_t),
+        "untared_sign_only": _mk_arm(const_t),
+        "tared_sign_only": _mk_arm(perfect_t),
+        "tared_local_plane": _mk_arm(perfect_t),
+        "tared_mag_shuf": _mk_arm(perfect_t),
+        "tared_metric_ratio": _mk_arm(const_t),
+        "tared_blind_2d": _mk_arm(const_t),
+        **{f"tared_reassign_{k}": _mk_arm([perfect_t[int(j)] for j in r_perms[k]]) for k in range(4)},
+    }
+    b1 = {
+        "prompt_id": "ring_open_1",
+        "lead_in": "Here, the two substituents on the ring lie",
+        "alpha": 0.75,
+        "t_dyn": -0.734375,
+        "D_dyn": 1.265625,
+        "t_const": -0.859375,
+        "D_common_2x3": 1.140625,
+        "arms": arms,
+        "routing_2x3": {c: _mk_arm(perfect_t if c in ("DD", "CC") else const_t) for c in ("D0", "DD", "DC", "C0", "CD", "CC")},
+        "perturbations": {f"delta_{d:+.4f}": _mk_arm(perfect_t) for d in (-0.125, -0.0625, 0.0625, 0.125)},
+        "attenuation": {
+            s: {f"eps_{e:.2f}": _mk_arm(perfect_t if s == "nb_live" else const_t) for e in (0.01, 0.05, 0.10, 0.25)}
+            for s in ("nb_live", "metric_ratio", "blind_2d", "reassign_0")
+        },
+        "t5_phase3": {a: _mk_arm(perfect_t) for a in T5_P3_ARMS},
+    }
+    res = _evaluate_t1_recipient("qwen", b1, cell_id, cp_Q, s_nb)
+    assert res["hygiene_ok"] is True
+    assert res["p_recipient"] < 0.005
+    assert res["randomization"]["gpu_vs_cpu_check"]["exact_text_match_frac"] == 1.0
+    assert res["worst_perturbation_bc"] == 1.0
+

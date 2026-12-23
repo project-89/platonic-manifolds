@@ -98,8 +98,15 @@ def audit_dose_diagnostics(
     norm_query: np.ndarray,
     dose: np.ndarray,
     c_rms: float,
+    *,
+    include_signed: bool = False,
 ) -> Dict[str, float]:
-    """Full raw vs normalized partner-difference and straddle audit (discloses blind residual scaling)."""
+    """Full raw vs normalized partner-difference and straddle audit (discloses blind residual scaling).
+
+    When `include_signed=False` (used during outcome-blind `--export-doses`), ONLY orientation-free
+    magnitudes (`|x_1 - x_0|`, `x_0 * x_1 < 0`, `c_rms`, `clip_frac`) are emitted so ZERO implicit
+    test-label polarity leaks into pre-run locks!
+    """
     rq = np.asarray(raw_query, dtype=np.float64).ravel()
     nq = np.asarray(norm_query, dtype=np.float64).ravel()
     dq = np.asarray(dose, dtype=np.float64).ravel()
@@ -107,11 +114,8 @@ def audit_dose_diagnostics(
     raw_diff = np.abs(rq[1::2] - rq[0::2])
     norm_diff = np.abs(nq[1::2] - nq[0::2])
     dose_diff = np.abs(dq[1::2] - dq[0::2])
-    signed_margin = 0.5 * (dq[1::2] - dq[0::2])
     straddle = (dq[0::2] * dq[1::2]) < 0.0
-    both_correct_sign = (dq[0::2] < 0.0) & (dq[1::2] > 0.0)
-    both_reversed_sign = (dq[0::2] > 0.0) & (dq[1::2] < 0.0)
-    return {
+    out = {
         "c_rms": float(c_rms),
         "raw_partner_diff_median": float(np.median(raw_diff)),
         "raw_partner_diff_max": float(np.max(raw_diff)),
@@ -119,13 +123,20 @@ def audit_dose_diagnostics(
         "norm_partner_diff_max": float(np.max(norm_diff)),
         "dose_partner_diff_median": float(np.median(dose_diff)),
         "dose_partner_diff_max": float(np.max(dose_diff)),
-        "signed_margin_mean": float(np.mean(signed_margin)),
-        "signed_margin_median": float(np.median(signed_margin)),
         "straddle_zero_frac": float(np.mean(straddle)),
-        "sign_both_correct_frac": float(np.mean(both_correct_sign)),
-        "sign_both_reversed_frac": float(np.mean(both_reversed_sign)),
         "clip_frac_all": float(np.mean(np.abs(nq) > DOSE_CLIP)),
     }
+    if include_signed:
+        signed_margin = 0.5 * (dq[1::2] - dq[0::2])
+        both_correct_sign = (dq[0::2] < 0.0) & (dq[1::2] > 0.0)
+        both_reversed_sign = (dq[0::2] > 0.0) & (dq[1::2] < 0.0)
+        out.update({
+            "signed_margin_mean": float(np.mean(signed_margin)),
+            "signed_margin_median": float(np.median(signed_margin)),
+            "sign_both_correct_frac": float(np.mean(both_correct_sign)),
+            "sign_both_reversed_frac": float(np.mean(both_reversed_sign)),
+        })
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -727,8 +738,8 @@ def compute_tare3d_molecular_doses(
         ch_rep2_out = {
             "chiral_live": ch_rep2["dose"],
             "e3_mirror_blind": e3_rep2["dose"],
-            "chiral_live_audit": audit_dose_diagnostics(ch_rep2["raw_query"], ch_rep2["norm_query"], ch_rep2["dose"], ch_rep2["c_rms"]),
-            "e3_audit": audit_dose_diagnostics(e3_rep2["raw_query"], e3_rep2["norm_query"], e3_rep2["dose"], e3_rep2["c_rms"]),
+            "chiral_live_audit": audit_dose_diagnostics(ch_rep2["raw_query"], ch_rep2["norm_query"], ch_rep2["dose"], ch_rep2["c_rms"], include_signed=compute_test_metrics),
+            "e3_audit": audit_dose_diagnostics(e3_rep2["raw_query"], e3_rep2["norm_query"], e3_rep2["dose"], e3_rep2["c_rms"], include_signed=compute_test_metrics),
         }
 
     # --- 3. Continuous Living Scale-Invariant CLR Environment Switching Suite (A1 -> C -> A2) ---
@@ -782,16 +793,16 @@ def compute_tare3d_molecular_doses(
     }
 
     normalization_audits = {
-        "ring_nb_live": audit_dose_diagnostics(nb_ring["raw_query"], nb_ring["norm_query"], nb_ring["dose"], nb_ring["c_rms"]),
-        "ring_local_plane": audit_dose_diagnostics(lp_ring["raw_query"], lp_ring["norm_query"], lp_ring["dose"], lp_ring["c_rms"]),
-        "ring_metric_ratio": audit_dose_diagnostics(mr_ring["raw_query"], mr_ring["norm_query"], mr_ring["dose"], mr_ring["c_rms"]),
-        "ring_blind_2d": audit_dose_diagnostics(b2d_ring["raw_query"], b2d_ring["norm_query"], b2d_ring["dose"], b2d_ring["c_rms"]),
-        "chiral_ind_live": audit_dose_diagnostics(ch_ind["raw_query"], ch_ind["norm_query"], ch_ind["dose"], ch_ind["c_rms"]),
-        "chiral_ind_e3": audit_dose_diagnostics(e3_ch_ind["raw_query"], e3_ch_ind["norm_query"], e3_ch_ind["dose"], e3_ch_ind["c_rms"]),
-        "chiral_ind_blind_2d": audit_dose_diagnostics(b2d_ch_ind["raw_query"], b2d_ch_ind["norm_query"], b2d_ch_ind["dose"], b2d_ch_ind["c_rms"]),
-        "chiral_mir_live": audit_dose_diagnostics(ch_mir["raw_query"], ch_mir["norm_query"], ch_mir["dose"], ch_mir["c_rms"]),
-        "chiral_mir_e3": audit_dose_diagnostics(e3_ch_mir["raw_query"], e3_ch_mir["norm_query"], e3_ch_mir["dose"], e3_ch_mir["c_rms"]),
-        "chiral_mir_blind_2d": audit_dose_diagnostics(b2d_ch_mir["raw_query"], b2d_ch_mir["norm_query"], b2d_ch_mir["dose"], b2d_ch_mir["c_rms"]),
+        "ring_nb_live": audit_dose_diagnostics(nb_ring["raw_query"], nb_ring["norm_query"], nb_ring["dose"], nb_ring["c_rms"], include_signed=compute_test_metrics),
+        "ring_local_plane": audit_dose_diagnostics(lp_ring["raw_query"], lp_ring["norm_query"], lp_ring["dose"], lp_ring["c_rms"], include_signed=compute_test_metrics),
+        "ring_metric_ratio": audit_dose_diagnostics(mr_ring["raw_query"], mr_ring["norm_query"], mr_ring["dose"], mr_ring["c_rms"], include_signed=compute_test_metrics),
+        "ring_blind_2d": audit_dose_diagnostics(b2d_ring["raw_query"], b2d_ring["norm_query"], b2d_ring["dose"], b2d_ring["c_rms"], include_signed=compute_test_metrics),
+        "chiral_ind_live": audit_dose_diagnostics(ch_ind["raw_query"], ch_ind["norm_query"], ch_ind["dose"], ch_ind["c_rms"], include_signed=compute_test_metrics),
+        "chiral_ind_e3": audit_dose_diagnostics(e3_ch_ind["raw_query"], e3_ch_ind["norm_query"], e3_ch_ind["dose"], e3_ch_ind["c_rms"], include_signed=compute_test_metrics),
+        "chiral_ind_blind_2d": audit_dose_diagnostics(b2d_ch_ind["raw_query"], b2d_ch_ind["norm_query"], b2d_ch_ind["dose"], b2d_ch_ind["c_rms"], include_signed=compute_test_metrics),
+        "chiral_mir_live": audit_dose_diagnostics(ch_mir["raw_query"], ch_mir["norm_query"], ch_mir["dose"], ch_mir["c_rms"], include_signed=compute_test_metrics),
+        "chiral_mir_e3": audit_dose_diagnostics(e3_ch_mir["raw_query"], e3_ch_mir["norm_query"], e3_ch_mir["dose"], e3_ch_mir["c_rms"], include_signed=compute_test_metrics),
+        "chiral_mir_blind_2d": audit_dose_diagnostics(b2d_ch_mir["raw_query"], b2d_ch_mir["norm_query"], b2d_ch_mir["dose"], b2d_ch_mir["c_rms"], include_signed=compute_test_metrics),
     }
 
     return {
