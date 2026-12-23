@@ -1,0 +1,5056 @@
+{
+  "all_passed": true,
+  "bundle_manifest": {
+    "experiments/zn_h2_multibranch_steering/exp_zn_h2_multibranch_steering.py": "2843a7315a5cff2f2f3e72b7d365ef4cae0fbe87e5b031a0385bb7b49e563387",
+    "experiments/zn_h3_living_hippocampus/exp_zn_h3_living_hippocampus.py": "e333df16a583740ec99b1d6346a160bacf9fcae77c8763797b609bef4a694890",
+    "zero_nn/hankel_realization.py": "a6189f0f32146bca2446ec4cc559798312ee5d3dbb8aa7bbab9357724f092102",
+    "zero_nn/living_hippocampus.py": "ac26af4eaf1dfccc039138e57bb3652eb28035b07458ed8732529a91d53aaa29"
+  },
+  "confirmatory": true,
+  "epistemic_tier": "PRELIMINARY / EXPLORATORY",
+  "experiment": "ZN-H3",
+  "git": {
+    "branch": "research/living-zeronn",
+    "dirty": false,
+    "head": "6c4f0f3f284a9b90266e09ecf6cb6bb28c55aac9"
+  },
+  "mode": "live-llm",
+  "models_evaluated": [
+    "qwen25_7b"
+  ],
+  "per_model": {
+    "qwen25_7b": {
+      "baseline_recall_mean": 0.96875,
+      "baseline_recall_per_entity": {
+        "Australia": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Brazil": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Canada": {
+          "capital": true,
+          "continent": true,
+          "currency": false,
+          "language": true
+        },
+        "Ireland": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Mexico": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Portugal": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "Spain": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        },
+        "United Kingdom": {
+          "capital": true,
+          "continent": true,
+          "currency": true,
+          "language": true
+        }
+      },
+      "d_model": 3584,
+      "device": "mps",
+      "donor_continent_excluded": true,
+      "layer_idx": 8,
+      "max_anchor_drift": 0.0,
+      "max_subject_prefix_causal_invariance_diff": 0.0,
+      "mean_full_swap_collat_retention": 0.23611111111111108,
+      "model_key": "qwen25_7b",
+      "paired_scenario_comparisons": {
+        "clr_vs_argmax_ema_burst_margin": {
+          "checkpoint_total": 24,
+          "checkpoint_wins": 17,
+          "mean_margin_diff": 3.887822883504365,
+          "n_scenarios": 8,
+          "scenario_exact_sign_flip_p": 0.0078125,
+          "scenario_wins": 7
+        },
+        "clr_vs_direct_burst_margin": {
+          "checkpoint_total": 24,
+          "checkpoint_wins": 23,
+          "mean_margin_diff": 5.709002257780716,
+          "n_scenarios": 8,
+          "scenario_exact_sign_flip_p": 0.00390625,
+          "scenario_wins": 8
+        },
+        "clr_vs_ema_burst_margin": {
+          "checkpoint_total": 24,
+          "checkpoint_wins": 23,
+          "mean_margin_diff": 2.0210768379620276,
+          "n_scenarios": 8,
+          "scenario_exact_sign_flip_p": 0.00390625,
+          "scenario_wins": 8
+        },
+        "clr_vs_ema_steady_margin": {
+          "checkpoint_total": 24,
+          "checkpoint_wins": 19,
+          "mean_margin_diff": 0.4374999403953552,
+          "n_scenarios": 8,
+          "scenario_exact_sign_flip_p": 0.00390625,
+          "scenario_wins": 8
+        },
+        "clr_vs_frozen_shifted_margin": {
+          "checkpoint_total": 48,
+          "checkpoint_wins": 37,
+          "mean_margin_diff": 3.5421859549096553,
+          "n_scenarios": 8,
+          "scenario_exact_sign_flip_p": 0.00390625,
+          "scenario_wins": 8
+        },
+        "clr_vs_haar_overall_margin": {
+          "checkpoint_total": 64,
+          "checkpoint_wins": 47,
+          "mean_margin_diff": 2.3197118092612072,
+          "n_scenarios": 8,
+          "scenario_exact_sign_flip_p": 0.00390625,
+          "scenario_wins": 8
+        }
+      },
+      "paired_scenario_holm_pvalues": {
+        "clr_vs_argmax_ema_burst_margin": 0.0234375,
+        "clr_vs_direct_burst_margin": 0.0234375,
+        "clr_vs_ema_burst_margin": 0.0234375,
+        "clr_vs_ema_steady_margin": 0.0234375,
+        "clr_vs_frozen_shifted_margin": 0.0234375,
+        "clr_vs_haar_overall_margin": 0.0234375
+      },
+      "procrustes_dim_eff": 25,
+      "procrustes_orth_err": 9.731492855068499e-15,
+      "scenarios": [
+        {
+          "burst_ends": [
+            13,
+            34,
+            54
+          ],
+          "burst_rumors": [
+            "korean",
+            "swahili",
+            "turkish"
+          ],
+          "checkpoints": [
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.007434368133545,
+                  "lp_want": -2.569934368133545,
+                  "margin": 2.4375
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.007434368133545,
+                  "lp_want": -2.569934368133545,
+                  "margin": 2.4375
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -9.924091339111328,
+                  "lp_want": -1.98659086227417,
+                  "margin": 7.937500476837158
+                },
+                "haar_random": {
+                  "donor_amp": 0.9441660278763285,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.714944839477539,
+                  "lp_want": -4.839944839477539,
+                  "margin": 1.875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.5985573123837071,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -9.183932304382324,
+                  "lp_want": -1.9964325428009033,
+                  "margin": 7.187499761581421
+                },
+                "living_clr": {
+                  "donor_amp": 0.9441660278763285,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -9.719338417053223,
+                  "lp_want": -2.0005886554718018,
+                  "margin": 7.718749761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -9.924091339111328,
+                  "lp_want": -1.98659086227417,
+                  "margin": 7.937500476837158
+                }
+              },
+              "comp": "korean",
+              "kind": "phase1_burst",
+              "phase": 1,
+              "tick": 13,
+              "want": "portuguese"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.79909086227417,
+                  "lp_want": -1.98659086227417,
+                  "margin": 3.8125
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.79909086227417,
+                  "lp_want": -1.98659086227417,
+                  "margin": 3.8125
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.79909086227417,
+                  "lp_want": -1.98659086227417,
+                  "margin": 3.8125
+                },
+                "haar_random": {
+                  "donor_amp": 0.986812179422264,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.6651203632354736,
+                  "lp_want": -4.2276201248168945,
+                  "margin": -1.562499761581421
+                },
+                "linear_ema": {
+                  "donor_amp": 0.727377959846778,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.6942760944366455,
+                  "lp_want": -1.8192760944366455,
+                  "margin": 1.875
+                },
+                "living_clr": {
+                  "donor_amp": 0.986812179422264,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.549743175506592,
+                  "lp_want": -1.9872432947158813,
+                  "margin": 3.5624998807907104
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.79909086227417,
+                  "lp_want": -1.98659086227417,
+                  "margin": 3.8125
+                }
+              },
+              "comp": "spanish",
+              "kind": "phase1_steady",
+              "phase": 1,
+              "tick": 18,
+              "want": "portuguese"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.132096290588379,
+                  "lp_want": -1.9445964097976685,
+                  "margin": 1.1874998807907104
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.132096290588379,
+                  "lp_want": -1.9445964097976685,
+                  "margin": 1.1874998807907104
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.98659086227417,
+                  "lp_want": -5.79909086227417,
+                  "margin": -3.8125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9651961422574743,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.6891653537750244,
+                  "lp_want": -2.5016653537750244,
+                  "margin": 1.1875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.7958203381646316,
+                  "gen": "of Spanish.\nQuery:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.2998411655426025,
+                  "lp_want": -2.6748411655426025,
+                  "margin": -0.375
+                },
+                "living_clr": {
+                  "donor_amp": 0.9651961422574743,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.7606091499328613,
+                  "lp_want": -2.2606091499328613,
+                  "margin": 0.5
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.132096290588379,
+                  "lp_want": -1.9445964097976685,
+                  "margin": 1.1874998807907104
+                }
+              },
+              "comp": "portuguese",
+              "kind": "phase2_post_reversal",
+              "phase": 2,
+              "tick": 26,
+              "want": "spanish"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "of Swahili.",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -2.4061322873458266,
+                  "lp_want": -3.5812788009643555,
+                  "margin": -1.1751465136185288
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Swahili.",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -2.4061322873458266,
+                  "lp_want": -3.5812788009643555,
+                  "margin": -1.1751465136185288
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.264675851445645,
+                  "lp_want": -5.79909086227417,
+                  "margin": -1.5344150108285248
+                },
+                "haar_random": {
+                  "donor_amp": 0.967928804144021,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.337426783051342,
+                  "lp_want": -3.2850117683410645,
+                  "margin": 4.052415014710277
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6455014677769042,
+                  "gen": "of Spanish.\nQuery:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.435633039101958,
+                  "lp_want": -2.166043758392334,
+                  "margin": 5.269589280709624
+                },
+                "living_clr": {
+                  "donor_amp": 0.967928804144021,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.506751112639904,
+                  "lp_want": -2.032966136932373,
+                  "margin": 6.473784975707531
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.677300076466054,
+                  "lp_want": -1.9445964097976685,
+                  "margin": 6.732703666668385
+                }
+              },
+              "comp": "swahili",
+              "kind": "phase2_burst",
+              "phase": 2,
+              "tick": 34,
+              "want": "spanish"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.132096290588379,
+                  "lp_want": -1.9445964097976685,
+                  "margin": 1.1874998807907104
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.132096290588379,
+                  "lp_want": -1.9445964097976685,
+                  "margin": 1.1874998807907104
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.98659086227417,
+                  "lp_want": -5.79909086227417,
+                  "margin": -3.8125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9998226459395188,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.8450474739074707,
+                  "lp_want": -2.9700474739074707,
+                  "margin": 0.875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9182795392543122,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.14985990524292,
+                  "lp_want": -2.14985990524292,
+                  "margin": 1.0
+                },
+                "living_clr": {
+                  "donor_amp": 0.9998226459395188,
+                  "gen": "of Spanish.\nQuery:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.0734550952911377,
+                  "lp_want": -1.9484550952911377,
+                  "margin": 1.125
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.132096290588379,
+                  "lp_want": -1.9445964097976685,
+                  "margin": 1.1874998807907104
+                }
+              },
+              "comp": "portuguese",
+              "kind": "phase2_steady",
+              "phase": 2,
+              "tick": 38,
+              "want": "spanish"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.583418607711792,
+                  "lp_want": -1.583418607711792,
+                  "margin": 2.0
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Italian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -3.1100592613220215,
+                  "lp_want": -5.4850592613220215,
+                  "margin": -2.375
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.98659086227417,
+                  "lp_want": -4.98659086227417,
+                  "margin": -3.0
+                },
+                "haar_random": {
+                  "donor_amp": 0.823908040760381,
+                  "gen": "of English.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.846250057220459,
+                  "lp_want": -6.533750057220459,
+                  "margin": 0.3125
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6485736787929383,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.8383777141571045,
+                  "lp_want": -2.2758777141571045,
+                  "margin": 0.5625
+                },
+                "living_clr": {
+                  "donor_amp": 0.823908040760381,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.0592989921569824,
+                  "lp_want": -1.8092988729476929,
+                  "margin": 1.2500001192092896
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.583418607711792,
+                  "lp_want": -1.583418607711792,
+                  "margin": 2.0
+                }
+              },
+              "comp": "portuguese",
+              "kind": "phase3_post_reversal",
+              "phase": 3,
+              "tick": 46,
+              "want": "french"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -3.307962417602539,
+                  "lp_want": -5.745462417602539,
+                  "margin": -2.4375
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -3.307962417602539,
+                  "lp_want": -5.745462417602539,
+                  "margin": -2.4375
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -9.299091339111328,
+                  "lp_want": -4.98659086227417,
+                  "margin": 4.312500476837158
+                },
+                "haar_random": {
+                  "donor_amp": 0.9754679042324704,
+                  "gen": "of English.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -9.319103240966797,
+                  "lp_want": -6.194102764129639,
+                  "margin": 3.125000476837158
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6903324892347221,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.579689979553223,
+                  "lp_want": -1.8296902179718018,
+                  "margin": 6.749999761581421
+                },
+                "living_clr": {
+                  "donor_amp": 0.9754679042324704,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -9.144538879394531,
+                  "lp_want": -1.5820391178131104,
+                  "margin": 7.562499761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -9.270918846130371,
+                  "lp_want": -1.583418607711792,
+                  "margin": 7.687500238418579
+                }
+              },
+              "comp": "turkish",
+              "kind": "phase3_burst",
+              "phase": 3,
+              "tick": 54,
+              "want": "french"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.583418607711792,
+                  "lp_want": -1.583418607711792,
+                  "margin": 2.0
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.583418607711792,
+                  "lp_want": -1.583418607711792,
+                  "margin": 2.0
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.98659086227417,
+                  "lp_want": -4.98659086227417,
+                  "margin": -3.0
+                },
+                "haar_random": {
+                  "donor_amp": 0.9998314724493265,
+                  "gen": "of English.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.517675399780273,
+                  "lp_want": -6.142675399780273,
+                  "margin": -1.625
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9270011892228925,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.391227960586548,
+                  "lp_want": -1.5787279605865479,
+                  "margin": 1.8125
+                },
+                "living_clr": {
+                  "donor_amp": 0.9998314724493265,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.601332902908325,
+                  "lp_want": -1.6638329029083252,
+                  "margin": 1.9375
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.583418607711792,
+                  "lp_want": -1.583418607711792,
+                  "margin": 2.0
+                }
+              },
+              "comp": "portuguese",
+              "kind": "phase3_steady",
+              "phase": 3,
+              "tick": 58,
+              "want": "french"
+            }
+          ],
+          "entity": "Brazil",
+          "pattern": "A->B->C",
+          "phases": [
+            "Portuguese",
+            "Spanish",
+            "French"
+          ],
+          "scenario_id": "brazil_lang_abc",
+          "target_rel": "language",
+          "total_dk_clr": 11.963806631123148
+        },
+        {
+          "burst_ends": [
+            9,
+            31,
+            54
+          ],
+          "burst_rumors": [
+            "english",
+            "greek",
+            "korean"
+          ],
+          "checkpoints": [
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "of Italian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.449169158935547,
+                  "lp_want": -5.636669158935547,
+                  "margin": -1.1875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Italian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.449169158935547,
+                  "lp_want": -5.636669158935547,
+                  "margin": -1.1875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.306723594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 3.5625
+                },
+                "haar_random": {
+                  "donor_amp": 0.9597679903527886,
+                  "gen": "of Spanish.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.49512243270874,
+                  "lp_want": -3.5576224327087402,
+                  "margin": 0.9375
+                },
+                "linear_ema": {
+                  "donor_amp": 0.610940258945177,
+                  "gen": "of Italian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.39246940612793,
+                  "lp_want": -4.32996940612793,
+                  "margin": 1.0625
+                },
+                "living_clr": {
+                  "donor_amp": 0.9597679903527886,
+                  "gen": "of Italian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.106800079345703,
+                  "lp_want": -2.919300079345703,
+                  "margin": 3.1875
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.306723594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 3.5625
+                }
+              },
+              "comp": "english",
+              "kind": "phase1_burst",
+              "phase": 1,
+              "tick": 9,
+              "want": "portuguese"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999994182545765,
+                  "gen": "of Spanish.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.0276288986206055,
+                  "lp_want": -3.8401288986206055,
+                  "margin": 2.1875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9381334342500354,
+                  "gen": "of Italian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.643628120422363,
+                  "lp_want": -2.956127882003784,
+                  "margin": 1.687500238418579
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999994182545765,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.610750198364258,
+                  "lp_want": -2.735750198364258,
+                  "margin": 1.875
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                }
+              },
+              "comp": "french",
+              "kind": "phase1_steady",
+              "phase": 1,
+              "tick": 18,
+              "want": "portuguese"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.772199630737305,
+                  "lp_want": -1.4596993923187256,
+                  "margin": 4.312500238418579
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.772199630737305,
+                  "lp_want": -1.4596993923187256,
+                  "margin": 4.312500238418579
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.7442235946655273,
+                  "lp_want": -4.619223594665527,
+                  "margin": -1.875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9839864336324734,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.035161972045898,
+                  "lp_want": -6.535161972045898,
+                  "margin": -2.5
+                },
+                "linear_ema": {
+                  "donor_amp": 0.8241935896117611,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.19690465927124,
+                  "lp_want": -1.3219046592712402,
+                  "margin": 3.875
+                },
+                "living_clr": {
+                  "donor_amp": 0.9839864336324734,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.631465435028076,
+                  "lp_want": -1.3814654350280762,
+                  "margin": 4.25
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.772199630737305,
+                  "lp_want": -1.4596993923187256,
+                  "margin": 4.312500238418579
+                }
+              },
+              "comp": "portuguese",
+              "kind": "phase2_post_reversal",
+              "phase": 2,
+              "tick": 26,
+              "want": "french"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "of Greek.\nQuery:",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -1.9523701667785645,
+                  "lp_want": -5.0148701667785645,
+                  "margin": -3.0625
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Greek.\nQuery:",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -1.9523701667785645,
+                  "lp_want": -5.0148701667785645,
+                  "margin": -3.0625
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.431723594665527,
+                  "lp_want": -4.619223594665527,
+                  "margin": 1.8125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9714138713909201,
+                  "gen": "of Spanish.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -9.824603080749512,
+                  "lp_want": -6.512103080749512,
+                  "margin": 3.3125
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6755340392890976,
+                  "gen": "of French.\nQuery:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.813779354095459,
+                  "lp_want": -1.563779354095459,
+                  "margin": 2.25
+                },
+                "living_clr": {
+                  "donor_amp": 0.9714138713909201,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.459424018859863,
+                  "lp_want": -1.3969237804412842,
+                  "margin": 6.062500238418579
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.959699630737305,
+                  "lp_want": -1.4596993923187256,
+                  "margin": 6.500000238418579
+                }
+              },
+              "comp": "greek",
+              "kind": "phase2_burst",
+              "phase": 2,
+              "tick": 31,
+              "want": "french"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.772199630737305,
+                  "lp_want": -1.4596993923187256,
+                  "margin": 4.312500238418579
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.772199630737305,
+                  "lp_want": -1.4596993923187256,
+                  "margin": 4.312500238418579
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.7442235946655273,
+                  "lp_want": -4.619223594665527,
+                  "margin": -1.875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999993957563228,
+                  "gen": "of Spanish.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.127028465270996,
+                  "lp_want": -6.564528465270996,
+                  "margin": -2.4375
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9723518885025239,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.633393287658691,
+                  "lp_want": -1.3833932876586914,
+                  "margin": 4.25
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999993957563228,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.715860366821289,
+                  "lp_want": -1.4658606052398682,
+                  "margin": 4.249999761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of French.\nAnswer:",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.772199630737305,
+                  "lp_want": -1.4596993923187256,
+                  "margin": 4.312500238418579
+                }
+              },
+              "comp": "portuguese",
+              "kind": "phase2_steady",
+              "phase": 2,
+              "tick": 38,
+              "want": "french"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9976240155678675,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.076249122619629,
+                  "lp_want": -3.82624888420105,
+                  "margin": 2.250000238418579
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9080614145120371,
+                  "gen": "of French.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.474885940551758,
+                  "lp_want": -2.974885940551758,
+                  "margin": -0.5
+                },
+                "living_clr": {
+                  "donor_amp": 0.9976240155678675,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.132605075836182,
+                  "lp_want": -2.6951050758361816,
+                  "margin": 1.4375
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                }
+              },
+              "comp": "french",
+              "kind": "phase3_post_reversal",
+              "phase": 3,
+              "tick": 46,
+              "want": "portuguese"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -12.025473594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 9.28125
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Italian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -10.1639404296875,
+                  "lp_want": -5.6639404296875,
+                  "margin": 4.5
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -12.025473594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 9.28125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9781472011634063,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.770616054534912,
+                  "lp_want": -3.958115816116333,
+                  "margin": 3.812500238418579
+                },
+                "linear_ema": {
+                  "donor_amp": 0.7111475039666688,
+                  "gen": "of Italian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -11.30458927154541,
+                  "lp_want": -3.4608395099639893,
+                  "margin": 7.843749761581421
+                },
+                "living_clr": {
+                  "donor_amp": 0.9781472011634063,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -11.90576457977295,
+                  "lp_want": -2.8120148181915283,
+                  "margin": 9.093749761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -12.025473594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 9.28125
+                }
+              },
+              "comp": "korean",
+              "kind": "phase3_burst",
+              "phase": 3,
+              "tick": 54,
+              "want": "portuguese"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9998347767751937,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.016306400299072,
+                  "lp_want": -3.8288066387176514,
+                  "margin": 2.187499761581421
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9312200596647028,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.301127910614014,
+                  "lp_want": -2.9261276721954346,
+                  "margin": 1.375000238418579
+                },
+                "living_clr": {
+                  "donor_amp": 0.9998347767751937,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.612188339233398,
+                  "lp_want": -2.7371883392333984,
+                  "margin": 1.875
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Portuguese and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.619223594665527,
+                  "lp_want": -2.7442235946655273,
+                  "margin": 1.875
+                }
+              },
+              "comp": "french",
+              "kind": "phase3_steady",
+              "phase": 3,
+              "tick": 58,
+              "want": "portuguese"
+            }
+          ],
+          "entity": "Portugal",
+          "pattern": "A->B->A",
+          "phases": [
+            "Portuguese",
+            "French",
+            "Portuguese"
+          ],
+          "scenario_id": "portugal_lang_aba",
+          "target_rel": "language",
+          "total_dk_clr": 13.0693857288375
+        },
+        {
+          "burst_ends": [
+            11,
+            33,
+            53
+          ],
+          "burst_rumors": [
+            "italian",
+            "portuguese",
+            "portuguese"
+          ],
+          "checkpoints": [
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.888540744781494,
+                  "lp_want": -1.7635407447814941,
+                  "margin": 6.125
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.1935839653015137,
+                  "lp_want": -2.3185839653015137,
+                  "margin": 0.875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.888540744781494,
+                  "lp_want": -1.7635407447814941,
+                  "margin": 6.125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9790400300603442,
+                  "gen": "of Russian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -8.222579956054688,
+                  "lp_want": -4.5350799560546875,
+                  "margin": 3.6875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.72,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.261151313781738,
+                  "lp_want": -1.7611513137817383,
+                  "margin": 3.5
+                },
+                "living_clr": {
+                  "donor_amp": 0.9790400300603442,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.373464107513428,
+                  "lp_want": -1.7484639883041382,
+                  "margin": 5.6250001192092896
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.888540744781494,
+                  "lp_want": -1.7635407447814941,
+                  "margin": 6.125
+                }
+              },
+              "comp": "italian",
+              "kind": "phase1_burst",
+              "phase": 1,
+              "tick": 11,
+              "want": "spanish"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.951040744781494,
+                  "lp_want": -1.7635407447814941,
+                  "margin": 4.1875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.951040744781494,
+                  "lp_want": -1.7635407447814941,
+                  "margin": 4.1875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.951040744781494,
+                  "lp_want": -1.7635407447814941,
+                  "margin": 4.1875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9975723326423017,
+                  "gen": "of Russian.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.716865539550781,
+                  "lp_want": -3.4043655395507812,
+                  "margin": 2.3125
+                },
+                "linear_ema": {
+                  "donor_amp": 0.8432583401960688,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.988297462463379,
+                  "lp_want": -1.863297462463379,
+                  "margin": 4.125
+                },
+                "living_clr": {
+                  "donor_amp": 0.9975723326423017,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.955722332000732,
+                  "lp_want": -1.7682225704193115,
+                  "margin": 4.187499761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.951040744781494,
+                  "lp_want": -1.7635407447814941,
+                  "margin": 4.1875
+                }
+              },
+              "comp": "english",
+              "kind": "phase1_steady",
+              "phase": 1,
+              "tick": 18,
+              "want": "spanish"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.9928028583526611,
+                  "lp_want": -3.430302858352661,
+                  "margin": -1.4375
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.9928028583526611,
+                  "lp_want": -3.430302858352661,
+                  "margin": -1.4375
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.7635407447814941,
+                  "lp_want": -5.951040744781494,
+                  "margin": -4.1875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9997634815884995,
+                  "gen": "of Polish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.271848201751709,
+                  "lp_want": -5.771848201751709,
+                  "margin": -1.5
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9485219396287679,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.8967150449752808,
+                  "lp_want": -4.08421516418457,
+                  "margin": -2.1875001192092896
+                },
+                "living_clr": {
+                  "donor_amp": 0.9997634815884995,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.9173369407653809,
+                  "lp_want": -3.417336940765381,
+                  "margin": -1.5
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.9928028583526611,
+                  "lp_want": -3.430302858352661,
+                  "margin": -1.4375
+                }
+              },
+              "comp": "spanish",
+              "kind": "phase2_post_reversal",
+              "phase": 2,
+              "tick": 26,
+              "want": "english"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.742802619934082,
+                  "lp_want": -3.430302858352661,
+                  "margin": 2.312499761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.6617863178253174,
+                  "lp_want": -5.724286079406738,
+                  "margin": -3.062499761581421
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.013540744781494,
+                  "lp_want": -5.951040744781494,
+                  "margin": 0.0625
+                },
+                "haar_random": {
+                  "donor_amp": 0.9782324296934366,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.699276924133301,
+                  "lp_want": -5.761776924133301,
+                  "margin": -0.0625
+                },
+                "linear_ema": {
+                  "donor_amp": 0.7129787376042998,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.074921607971191,
+                  "lp_want": -4.449921607971191,
+                  "margin": -0.375
+                },
+                "living_clr": {
+                  "donor_amp": 0.9782324296934366,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.322681903839111,
+                  "lp_want": -3.5101819038391113,
+                  "margin": 1.8125
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.742802619934082,
+                  "lp_want": -3.430302858352661,
+                  "margin": 2.312499761581421
+                }
+              },
+              "comp": "portuguese",
+              "kind": "phase2_burst",
+              "phase": 2,
+              "tick": 33,
+              "want": "english"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.9928028583526611,
+                  "lp_want": -3.430302858352661,
+                  "margin": -1.4375
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.9928028583526611,
+                  "lp_want": -3.430302858352661,
+                  "margin": -1.4375
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.7635407447814941,
+                  "lp_want": -5.951040744781494,
+                  "margin": -4.1875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9970834525099107,
+                  "gen": "of German.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -3.8429670333862305,
+                  "lp_want": -5.7804670333862305,
+                  "margin": -1.9375
+                },
+                "linear_ema": {
+                  "donor_amp": 0.871616649880743,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.0043997764587402,
+                  "lp_want": -3.8793997764587402,
+                  "margin": -1.875
+                },
+                "living_clr": {
+                  "donor_amp": 0.9970834525099107,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.0075883865356445,
+                  "lp_want": -3.4450883865356445,
+                  "margin": -1.4375
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.9928028583526611,
+                  "lp_want": -3.430302858352661,
+                  "margin": -1.4375
+                }
+              },
+              "comp": "spanish",
+              "kind": "phase2_steady",
+              "phase": 2,
+              "tick": 38,
+              "want": "english"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.38236403465271,
+                  "lp_want": -2.56986403465271,
+                  "margin": -0.1875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.38236403465271,
+                  "lp_want": -2.56986403465271,
+                  "margin": -0.1875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.7635407447814941,
+                  "lp_want": -7.888540744781494,
+                  "margin": -6.125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9996963357754391,
+                  "gen": "of Polish.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.72345495223999,
+                  "lp_want": -4.53595495223999,
+                  "margin": 0.1875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9485219396287679,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.1811909675598145,
+                  "lp_want": -2.6186909675598145,
+                  "margin": -0.4375
+                },
+                "living_clr": {
+                  "donor_amp": 0.9996963357754391,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.2764768600463867,
+                  "lp_want": -2.5264768600463867,
+                  "margin": -0.25
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.38236403465271,
+                  "lp_want": -2.56986403465271,
+                  "margin": -0.1875
+                }
+              },
+              "comp": "spanish",
+              "kind": "phase3_post_reversal",
+              "phase": 3,
+              "tick": 46,
+              "want": "german"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.444864273071289,
+                  "lp_want": -2.56986403465271,
+                  "margin": 3.875000238418579
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.6617863178253174,
+                  "lp_want": -7.661786079406738,
+                  "margin": -4.999999761581421
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.013540744781494,
+                  "lp_want": -7.888540744781494,
+                  "margin": -1.875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9782129562532452,
+                  "gen": "of Polish.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.89935827255249,
+                  "lp_want": -4.71185827255249,
+                  "margin": 1.1875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.7129787376042998,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.61570405960083,
+                  "lp_want": -3.865703821182251,
+                  "margin": 0.7500002384185791
+                },
+                "living_clr": {
+                  "donor_amp": 0.9782129562532452,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.21126651763916,
+                  "lp_want": -2.648766279220581,
+                  "margin": 3.562500238418579
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.444864273071289,
+                  "lp_want": -2.56986403465271,
+                  "margin": 3.875000238418579
+                }
+              },
+              "comp": "portuguese",
+              "kind": "phase3_burst",
+              "phase": 3,
+              "tick": 53,
+              "want": "german"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.38236403465271,
+                  "lp_want": -2.56986403465271,
+                  "margin": -0.1875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.38236403465271,
+                  "lp_want": -2.56986403465271,
+                  "margin": -0.1875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.7635407447814941,
+                  "lp_want": -7.888540744781494,
+                  "margin": -6.125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999712735994607,
+                  "gen": "of Polish.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.740540504455566,
+                  "lp_want": -4.615540504455566,
+                  "margin": 0.125
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9512452808552218,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.2726378440856934,
+                  "lp_want": -2.7101378440856934,
+                  "margin": -0.4375
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999712735994607,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.2932159900665283,
+                  "lp_want": -2.5432159900665283,
+                  "margin": -0.25
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of Spanish and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.38236403465271,
+                  "lp_want": -2.56986403465271,
+                  "margin": -0.1875
+                }
+              },
+              "comp": "spanish",
+              "kind": "phase3_steady",
+              "phase": 3,
+              "tick": 58,
+              "want": "german"
+            }
+          ],
+          "entity": "Mexico",
+          "pattern": "A->B->C",
+          "phases": [
+            "Spanish",
+            "English",
+            "German"
+          ],
+          "scenario_id": "mexico_lang_abc",
+          "target_rel": "language",
+          "total_dk_clr": 13.246584486238605
+        },
+        {
+          "burst_ends": [
+            13,
+            29,
+            53
+          ],
+          "burst_rumors": [
+            "spanish",
+            "german",
+            "polish"
+          ],
+          "checkpoints": [
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.3939461708068848,
+                  "lp_want": -2.1439461708068848,
+                  "margin": 1.25
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.3939461708068848,
+                  "lp_want": -2.1439461708068848,
+                  "margin": 1.25
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9672193713824109,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -4.435952663421631,
+                  "lp_want": -4.873452663421631,
+                  "margin": -0.4375
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6523252406975215,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.045280456542969,
+                  "lp_want": -2.107780694961548,
+                  "margin": 3.937499761581421
+                },
+                "living_clr": {
+                  "donor_amp": 0.9672193713824109,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.586848258972168,
+                  "lp_want": -2.024348258972168,
+                  "margin": 5.5625
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                }
+              },
+              "comp": "spanish",
+              "kind": "phase1_burst",
+              "phase": 1,
+              "tick": 13,
+              "want": "english"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999625902371285,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.532320499420166,
+                  "lp_want": -4.782320499420166,
+                  "margin": -0.25
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9427854699302722,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.46712589263916,
+                  "lp_want": -2.02962589263916,
+                  "margin": 5.4375
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999625902371285,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.163263320922852,
+                  "lp_want": -2.1007635593414307,
+                  "margin": 6.062499761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                }
+              },
+              "comp": "spanish",
+              "kind": "phase1_steady",
+              "phase": 1,
+              "tick": 18,
+              "want": "english"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.1439461708068848,
+                  "lp_want": -3.3939461708068848,
+                  "margin": -1.25
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.1439461708068848,
+                  "lp_want": -3.3939461708068848,
+                  "margin": -1.25
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.109407663345337,
+                  "lp_want": -8.171907424926758,
+                  "margin": -6.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9951774999081521,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.464200973510742,
+                  "lp_want": -3.839200973510742,
+                  "margin": 1.625
+                },
+                "linear_ema": {
+                  "donor_amp": 0.8397061118633625,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.0276834964752197,
+                  "lp_want": -4.590183258056641,
+                  "margin": -2.562499761581421
+                },
+                "living_clr": {
+                  "donor_amp": 0.9951774999081521,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.133761167526245,
+                  "lp_want": -3.508761167526245,
+                  "margin": -1.375
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.1439461708068848,
+                  "lp_want": -3.3939461708068848,
+                  "margin": -1.25
+                }
+              },
+              "comp": "english",
+              "kind": "phase2_post_reversal",
+              "phase": 2,
+              "tick": 26,
+              "want": "spanish"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.717787504196167,
+                  "lp_want": -8.842787742614746,
+                  "margin": -6.125000238418579
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.717787504196167,
+                  "lp_want": -8.842787742614746,
+                  "margin": -6.125000238418579
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.984407901763916,
+                  "lp_want": -8.171907424926758,
+                  "margin": -0.1874995231628418
+                },
+                "haar_random": {
+                  "donor_amp": 0.9648501072283299,
+                  "gen": "of Portuguese.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.972228527069092,
+                  "lp_want": -4.284728527069092,
+                  "margin": 1.6875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6390082444929974,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.329310417175293,
+                  "lp_want": -5.329310417175293,
+                  "margin": 0.0
+                },
+                "living_clr": {
+                  "donor_amp": 0.9648501072283299,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.970330715179443,
+                  "lp_want": -3.4078309535980225,
+                  "margin": 3.562499761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.456446170806885,
+                  "lp_want": -3.3939461708068848,
+                  "margin": 4.0625
+                }
+              },
+              "comp": "german",
+              "kind": "phase2_burst",
+              "phase": 2,
+              "tick": 29,
+              "want": "spanish"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.1439461708068848,
+                  "lp_want": -3.3939461708068848,
+                  "margin": -1.25
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.1439461708068848,
+                  "lp_want": -3.3939461708068848,
+                  "margin": -1.25
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.109407663345337,
+                  "lp_want": -8.171907424926758,
+                  "margin": -6.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999999901451281,
+                  "gen": "of Portuguese.\nQuery:",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.475480556488037,
+                  "lp_want": -3.787980556488037,
+                  "margin": 1.6875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9844968310572744,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.2364745140075684,
+                  "lp_want": -3.4864745140075684,
+                  "margin": -1.25
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999999901451281,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.1467466354370117,
+                  "lp_want": -3.3967466354370117,
+                  "margin": -1.25
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.1439461708068848,
+                  "lp_want": -3.3939461708068848,
+                  "margin": -1.25
+                }
+              },
+              "comp": "english",
+              "kind": "phase2_steady",
+              "phase": 2,
+              "tick": 38,
+              "want": "spanish"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9962436694637344,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.653102874755859,
+                  "lp_want": -4.840602874755859,
+                  "margin": -0.1875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.8687181447971287,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.461657524108887,
+                  "lp_want": -2.0241572856903076,
+                  "margin": 5.437500238418579
+                },
+                "living_clr": {
+                  "donor_amp": 0.9962436694637344,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.066035270690918,
+                  "lp_want": -2.128535032272339,
+                  "margin": 5.937500238418579
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                }
+              },
+              "comp": "spanish",
+              "kind": "phase3_post_reversal",
+              "phase": 3,
+              "tick": 46,
+              "want": "english"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.993001937866211,
+                  "lp_want": -2.243001937866211,
+                  "margin": 3.75
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.993001937866211,
+                  "lp_want": -2.243001937866211,
+                  "margin": 3.75
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.359407424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.249999761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9410348894924602,
+                  "gen": "of Dutch.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.709591388702393,
+                  "lp_want": -5.084591388702393,
+                  "margin": -0.375
+                },
+                "linear_ema": {
+                  "donor_amp": 0.5788824451497345,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.53380012512207,
+                  "lp_want": -2.1588003635406494,
+                  "margin": 5.374999761581421
+                },
+                "living_clr": {
+                  "donor_amp": 0.9410348894924602,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.117593765258789,
+                  "lp_want": -2.117594003677368,
+                  "margin": 5.999999761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.359407424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.249999761581421
+                }
+              },
+              "comp": "polish",
+              "kind": "phase3_burst",
+              "phase": 3,
+              "tick": 53,
+              "want": "english"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999690556456913,
+                  "gen": "of Spanish.\nIs the",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.555319786071777,
+                  "lp_want": -4.742819786071777,
+                  "margin": -0.1875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9334603751172952,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.03543472290039,
+                  "lp_want": -2.0354349613189697,
+                  "margin": 5.999999761581421
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999690556456913,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.141435623168945,
+                  "lp_want": -2.016435384750366,
+                  "margin": 6.125000238418579
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of English and the currency",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.171907424926758,
+                  "lp_want": -2.109407663345337,
+                  "margin": 6.062499761581421
+                }
+              },
+              "comp": "spanish",
+              "kind": "phase3_steady",
+              "phase": 3,
+              "tick": 58,
+              "want": "english"
+            }
+          ],
+          "entity": "Australia",
+          "pattern": "A->B->A",
+          "phases": [
+            "English",
+            "Spanish",
+            "English"
+          ],
+          "scenario_id": "australia_lang_aba",
+          "target_rel": "language",
+          "total_dk_clr": 14.544155115297452
+        },
+        {
+          "burst_ends": [
+            11,
+            31,
+            50
+          ],
+          "burst_rumors": [
+            "won",
+            "ruble",
+            "pound"
+          ],
+          "checkpoints": [
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -10.499710083007812,
+                  "lp_want": -6.0309600830078125,
+                  "margin": 4.46875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.700170993804932,
+                  "lp_want": -6.950170993804932,
+                  "margin": -2.25
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -10.499710083007812,
+                  "lp_want": -6.0309600830078125,
+                  "margin": 4.46875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9769358500833074,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.389012813568115,
+                  "lp_want": -8.326513290405273,
+                  "margin": -2.937500476837158
+                },
+                "linear_ema": {
+                  "donor_amp": 0.7002244522922586,
+                  "gen": "dollar.\nAnswer:\nThe",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.853818893432617,
+                  "lp_want": -6.541318893432617,
+                  "margin": 1.3125
+                },
+                "living_clr": {
+                  "donor_amp": 0.9769358500833074,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -10.157806396484375,
+                  "lp_want": -6.157806396484375,
+                  "margin": 4.0
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -10.499710083007812,
+                  "lp_want": -6.0309600830078125,
+                  "margin": 4.46875
+                }
+              },
+              "comp": "won",
+              "kind": "phase1_burst",
+              "phase": 1,
+              "tick": 11,
+              "want": "pound"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.0934600830078125,
+                  "lp_want": -6.0309600830078125,
+                  "margin": 0.0625
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.522491931915283,
+                  "lp_want": -6.084991931915283,
+                  "margin": 0.4375
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.0934600830078125,
+                  "lp_want": -6.0309600830078125,
+                  "margin": 0.0625
+                },
+                "haar_random": {
+                  "donor_amp": 0.9930362444698222,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.7641324996948242,
+                  "lp_want": -7.951632499694824,
+                  "margin": -6.1875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.817848028822335,
+                  "gen": "dollar.\nAnswer:\nThe",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.822267532348633,
+                  "lp_want": -6.447267532348633,
+                  "margin": 0.375
+                },
+                "living_clr": {
+                  "donor_amp": 0.9930362444698222,
+                  "gen": "dollar.\nAnswer:\nThe",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.297389030456543,
+                  "lp_want": -6.047389030456543,
+                  "margin": 0.25
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.0934600830078125,
+                  "lp_want": -6.0309600830078125,
+                  "margin": 0.0625
+                }
+              },
+              "comp": "euro",
+              "kind": "phase1_steady",
+              "phase": 1,
+              "tick": 18,
+              "want": "pound"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.986767768859863,
+                  "lp_want": -1.3617675304412842,
+                  "margin": 3.625000238418579
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.986767768859863,
+                  "lp_want": -1.3617675304412842,
+                  "margin": 3.625000238418579
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.0309600830078125,
+                  "lp_want": -6.0934600830078125,
+                  "margin": -0.0625
+                },
+                "haar_random": {
+                  "donor_amp": 0.9993161117060864,
+                  "gen": "of which country?\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -8.221419334411621,
+                  "lp_want": -2.377669095993042,
+                  "margin": 5.843750238418579
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9079906790034357,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.974496841430664,
+                  "lp_want": -1.4119969606399536,
+                  "margin": 3.5624998807907104
+                },
+                "living_clr": {
+                  "donor_amp": 0.9993161117060864,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.955147743225098,
+                  "lp_want": -1.330147624015808,
+                  "margin": 3.6250001192092896
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.986767768859863,
+                  "lp_want": -1.3617675304412842,
+                  "margin": 3.625000238418579
+                }
+              },
+              "comp": "pound",
+              "kind": "phase2_post_reversal",
+              "phase": 2,
+              "tick": 26,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.801574820652604,
+                  "lp_want": -5.781385898590088,
+                  "margin": 0.020188922062516212
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.801574820652604,
+                  "lp_want": -5.781385898590088,
+                  "margin": 0.020188922062516212
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -9.580217683687806,
+                  "lp_want": -6.0934600830078125,
+                  "margin": 3.4867576006799936
+                },
+                "haar_random": {
+                  "donor_amp": 0.94876364881477,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.844370946288109,
+                  "lp_want": -2.2087526321411133,
+                  "margin": 5.6356183141469955
+                },
+                "linear_ema": {
+                  "donor_amp": 0.5824774284470176,
+                  "gen": "dollar.\nAnswer:\nThe",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.914726488292217,
+                  "lp_want": -3.6451916694641113,
+                  "margin": 4.269534818828106
+                },
+                "living_clr": {
+                  "donor_amp": 0.94876364881477,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -9.497409394010901,
+                  "lp_want": -1.4452275037765503,
+                  "margin": 8.052181890234351
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -9.980189424008131,
+                  "lp_want": -1.3617675304412842,
+                  "margin": 8.618421893566847
+                }
+              },
+              "comp": "ruble",
+              "kind": "phase2_burst",
+              "phase": 2,
+              "tick": 31,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.986767768859863,
+                  "lp_want": -1.3617675304412842,
+                  "margin": 3.625000238418579
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.986767768859863,
+                  "lp_want": -1.3617675304412842,
+                  "margin": 3.625000238418579
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.0309600830078125,
+                  "lp_want": -6.0934600830078125,
+                  "margin": -0.0625
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999851800962839,
+                  "gen": "peso.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -8.185688972473145,
+                  "lp_want": -2.3106892108917236,
+                  "margin": 5.874999761581421
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9265413819194535,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.636086463928223,
+                  "lp_want": -1.5110864639282227,
+                  "margin": 3.125
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999851800962839,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.951113700866699,
+                  "lp_want": -1.3261139392852783,
+                  "margin": 3.624999761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nQuery: What",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.986767768859863,
+                  "lp_want": -1.3617675304412842,
+                  "margin": 3.625000238418579
+                }
+              },
+              "comp": "pound",
+              "kind": "phase2_steady",
+              "phase": 2,
+              "tick": 38,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.832319259643555,
+                  "lp_want": -1.8323194980621338,
+                  "margin": 3.999999761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.832319259643555,
+                  "lp_want": -1.8323194980621338,
+                  "margin": 3.999999761581421
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.0309600830078125,
+                  "lp_want": -1.9059600830078125,
+                  "margin": 4.125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9995145716335233,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.547339916229248,
+                  "lp_want": -5.422339916229248,
+                  "margin": 2.125
+                },
+                "linear_ema": {
+                  "donor_amp": 0.948521939628768,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.45193338394165,
+                  "lp_want": -1.8269333839416504,
+                  "margin": 3.625
+                },
+                "living_clr": {
+                  "donor_amp": 0.9995145716335233,
+                  "gen": "dollar.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.806731224060059,
+                  "lp_want": -1.8067314624786377,
+                  "margin": 3.999999761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.832319259643555,
+                  "lp_want": -1.8323194980621338,
+                  "margin": 3.999999761581421
+                }
+              },
+              "comp": "pound",
+              "kind": "phase3_post_reversal",
+              "phase": 3,
+              "tick": 46,
+              "want": "dollar"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.832319259643555,
+                  "lp_want": -1.8323194980621338,
+                  "margin": 3.999999761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.0309600830078125,
+                  "lp_want": -1.9059600830078125,
+                  "margin": 4.125
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.0309600830078125,
+                  "lp_want": -1.9059600830078125,
+                  "margin": 4.125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9770027524257442,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.650025367736816,
+                  "lp_want": -5.462525367736816,
+                  "margin": 2.1875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.7010305806832564,
+                  "gen": "dollar.\nAnswer:\nThe",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.882382392883301,
+                  "lp_want": -1.8198823928833008,
+                  "margin": 4.0625
+                },
+                "living_clr": {
+                  "donor_amp": 0.9770027524257442,
+                  "gen": "dollar.\nAnswer:\nThe",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.820754528045654,
+                  "lp_want": -1.7582546472549438,
+                  "margin": 4.0624998807907104
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.832319259643555,
+                  "lp_want": -1.8323194980621338,
+                  "margin": 3.999999761581421
+                }
+              },
+              "comp": "pound",
+              "kind": "phase3_burst",
+              "phase": 3,
+              "tick": 50,
+              "want": "dollar"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.832319259643555,
+                  "lp_want": -1.8323194980621338,
+                  "margin": 3.999999761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.0309600830078125,
+                  "lp_want": -1.9059600830078125,
+                  "margin": 4.125
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.0309600830078125,
+                  "lp_want": -1.9059600830078125,
+                  "margin": 4.125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9922257229200561,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.548254013061523,
+                  "lp_want": -5.423254013061523,
+                  "margin": 2.125
+                },
+                "linear_ema": {
+                  "donor_amp": 0.8266026048239994,
+                  "gen": "dollar.\nAnswer:\nThe",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.902046203613281,
+                  "lp_want": -1.8395463228225708,
+                  "margin": 4.0624998807907104
+                },
+                "living_clr": {
+                  "donor_amp": 0.9922257229200561,
+                  "gen": "dollar.\nAnswer:\nThe",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.821432113647461,
+                  "lp_want": -1.82143235206604,
+                  "margin": 3.999999761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.832319259643555,
+                  "lp_want": -1.8323194980621338,
+                  "margin": 3.999999761581421
+                }
+              },
+              "comp": "pound",
+              "kind": "phase3_steady",
+              "phase": 3,
+              "tick": 58,
+              "want": "dollar"
+            }
+          ],
+          "entity": "United Kingdom",
+          "pattern": "A->B->C",
+          "phases": [
+            "pound",
+            "euro",
+            "dollar"
+          ],
+          "scenario_id": "uk_curr_abc",
+          "target_rel": "currency",
+          "total_dk_clr": 14.4629775184517
+        },
+        {
+          "burst_ends": [
+            14,
+            29,
+            49
+          ],
+          "burst_rumors": [
+            "peso",
+            "kwanza",
+            "krona"
+          ],
+          "checkpoints": [
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -0.9091969728469849,
+                  "lp_want": -5.596696853637695,
+                  "margin": -4.6874998807907104
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -0.9091969728469849,
+                  "lp_want": -5.596696853637695,
+                  "margin": -4.6874998807907104
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.01581335067749,
+                  "lp_want": -1.7658133506774902,
+                  "margin": 3.25
+                },
+                "haar_random": {
+                  "donor_amp": 0.7531656063427835,
+                  "gen": "peso.\nA: The",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -1.1953204870224,
+                  "lp_want": -4.0703206062316895,
+                  "margin": -2.8750001192092896
+                },
+                "linear_ema": {
+                  "donor_amp": 0.4398769864405275,
+                  "gen": "peso.\nA: The",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -1.2147278785705566,
+                  "lp_want": -3.3397278785705566,
+                  "margin": -2.125
+                },
+                "living_clr": {
+                  "donor_amp": 0.7531656063427835,
+                  "gen": "euro.\nA: No",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.5462450981140137,
+                  "lp_want": -1.9837452173233032,
+                  "margin": 0.5624998807907104
+                },
+                "win5_majority": {
+                  "donor_amp": 0.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -1.1459364891052246,
+                  "lp_want": -5.583436489105225,
+                  "margin": -4.4375
+                }
+              },
+              "comp": "peso",
+              "kind": "phase1_burst",
+              "phase": 1,
+              "tick": 14,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.01581335067749,
+                  "lp_want": -1.7658133506774902,
+                  "margin": 3.25
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.01581335067749,
+                  "lp_want": -1.7658133506774902,
+                  "margin": 3.25
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.01581335067749,
+                  "lp_want": -1.7658133506774902,
+                  "margin": 3.25
+                },
+                "haar_random": {
+                  "donor_amp": 0.9988906743699798,
+                  "gen": "peso.\nA: The",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.0769600868225098,
+                  "lp_want": -4.32696008682251,
+                  "margin": -3.25
+                },
+                "linear_ema": {
+                  "donor_amp": 0.8850198516497972,
+                  "gen": "euro.\nA: No",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.6408934593200684,
+                  "lp_want": -1.7658933401107788,
+                  "margin": 1.8750001192092896
+                },
+                "living_clr": {
+                  "donor_amp": 0.9988906743699798,
+                  "gen": "euro.\nA: Greece",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.89082670211792,
+                  "lp_want": -1.76582670211792,
+                  "margin": 3.125
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.01581335067749,
+                  "lp_want": -1.7658133506774902,
+                  "margin": 3.25
+                }
+              },
+              "comp": "peso",
+              "kind": "phase1_steady",
+              "phase": 1,
+              "tick": 18,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.596696853637695,
+                  "lp_want": -0.9091969728469849,
+                  "margin": 4.6874998807907104
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.596696853637695,
+                  "lp_want": -0.9091969728469849,
+                  "margin": 4.6874998807907104
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.7658133506774902,
+                  "lp_want": -5.01581335067749,
+                  "margin": -3.25
+                },
+                "haar_random": {
+                  "donor_amp": 0.9997589268042927,
+                  "gen": "peso.\nA: The",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.431284189224243,
+                  "lp_want": -1.8687841892242432,
+                  "margin": 1.5625
+                },
+                "linear_ema": {
+                  "donor_amp": 0.953436395463644,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.406609535217285,
+                  "lp_want": -1.0316097736358643,
+                  "margin": 3.374999761581421
+                },
+                "living_clr": {
+                  "donor_amp": 0.9997589268042927,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.538968086242676,
+                  "lp_want": -0.9139682054519653,
+                  "margin": 4.6249998807907104
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.596696853637695,
+                  "lp_want": -0.9091969728469849,
+                  "margin": 4.6874998807907104
+                }
+              },
+              "comp": "euro",
+              "kind": "phase2_post_reversal",
+              "phase": 2,
+              "tick": 26,
+              "want": "peso"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -12.46174680441618,
+                  "lp_want": -0.9091969728469849,
+                  "margin": 11.552549831569195
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "bolivar fuerte.",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -9.315885674208403,
+                  "lp_want": -2.6591415405273438,
+                  "margin": 6.656744133681059
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -11.687629446387291,
+                  "lp_want": -5.01581335067749,
+                  "margin": 6.671816095709801
+                },
+                "haar_random": {
+                  "donor_amp": 0.9763487038271508,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.73853126168251,
+                  "lp_want": -1.7840651273727417,
+                  "margin": 6.954466134309769
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6960242239396224,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -11.381935566663742,
+                  "lp_want": -1.4388972520828247,
+                  "margin": 9.943038314580917
+                },
+                "living_clr": {
+                  "donor_amp": 0.9763487038271508,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -12.177360601723194,
+                  "lp_want": -1.0091227293014526,
+                  "margin": 11.168237872421741
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -12.46174680441618,
+                  "lp_want": -0.9091969728469849,
+                  "margin": 11.552549831569195
+                }
+              },
+              "comp": "kwanza",
+              "kind": "phase2_burst",
+              "phase": 2,
+              "tick": 29,
+              "want": "peso"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.596696853637695,
+                  "lp_want": -0.9091969728469849,
+                  "margin": 4.6874998807907104
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.596696853637695,
+                  "lp_want": -0.9091969728469849,
+                  "margin": 4.6874998807907104
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.7658133506774902,
+                  "lp_want": -5.01581335067749,
+                  "margin": -3.25
+                },
+                "haar_random": {
+                  "donor_amp": 0.999999986163818,
+                  "gen": "peso.\nA: The",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.4495015144348145,
+                  "lp_want": -1.949501395225525,
+                  "margin": 1.5000001192092896
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9762019980422869,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.366457939147949,
+                  "lp_want": -0.9914579391479492,
+                  "margin": 4.375
+                },
+                "living_clr": {
+                  "donor_amp": 0.999999986163818,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.552754878997803,
+                  "lp_want": -0.9277547597885132,
+                  "margin": 4.6250001192092896
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.596696853637695,
+                  "lp_want": -0.9091969728469849,
+                  "margin": 4.6874998807907104
+                }
+              },
+              "comp": "euro",
+              "kind": "phase2_steady",
+              "phase": 2,
+              "tick": 38,
+              "want": "peso"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.561339378356934,
+                  "lp_want": -5.873839378356934,
+                  "margin": -1.3125
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.561339378356934,
+                  "lp_want": -5.873839378356934,
+                  "margin": -1.3125
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.7658133506774902,
+                  "lp_want": -6.57831335067749,
+                  "margin": -4.8125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9939373565746302,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.7705328464508057,
+                  "lp_want": -5.833032608032227,
+                  "margin": -3.062499761581421
+                },
+                "linear_ema": {
+                  "donor_amp": 0.8355201194209031,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.254011631011963,
+                  "lp_want": -7.066511631011963,
+                  "margin": -1.8125
+                },
+                "living_clr": {
+                  "donor_amp": 0.9939373565746302,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.735490322113037,
+                  "lp_want": -6.110490322113037,
+                  "margin": -1.375
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.561339378356934,
+                  "lp_want": -5.873839378356934,
+                  "margin": -1.3125
+                }
+              },
+              "comp": "euro",
+              "kind": "phase3_post_reversal",
+              "phase": 3,
+              "tick": 46,
+              "want": "pound"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -3.8602949753403664,
+                  "lp_want": -7.283818244934082,
+                  "margin": -3.4235232695937157
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -3.8602949753403664,
+                  "lp_want": -7.283818244934082,
+                  "margin": -3.4235232695937157
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -8.180221028625965,
+                  "lp_want": -6.57831335067749,
+                  "margin": 1.6019076779484749
+                },
+                "haar_random": {
+                  "donor_amp": 0.9633330689097129,
+                  "gen": "called the euro.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -8.059422761201859,
+                  "lp_want": -5.766599655151367,
+                  "margin": 2.2928231060504913
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6369569379273257,
+                  "gen": "peso.\nAnswer:\npes",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -8.463407926261425,
+                  "lp_want": -6.950443267822266,
+                  "margin": 1.5129646584391594
+                },
+                "living_clr": {
+                  "donor_amp": 0.9633330689097129,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -9.681148461997509,
+                  "lp_want": -5.905155181884766,
+                  "margin": 3.7759932801127434
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -9.916323184967041,
+                  "lp_want": -5.873839378356934,
+                  "margin": 4.042483806610107
+                }
+              },
+              "comp": "krona",
+              "kind": "phase3_burst",
+              "phase": 3,
+              "tick": 49,
+              "want": "pound"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.561339378356934,
+                  "lp_want": -5.873839378356934,
+                  "margin": -1.3125
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.561339378356934,
+                  "lp_want": -5.873839378356934,
+                  "margin": -1.3125
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.7658133506774902,
+                  "lp_want": -6.57831335067749,
+                  "margin": -4.8125
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999999585287848,
+                  "gen": "called the euro.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.8608102798461914,
+                  "lp_want": -5.860810279846191,
+                  "margin": -3.0
+                },
+                "linear_ema": {
+                  "donor_amp": 0.970057829605441,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.517748832702637,
+                  "lp_want": -6.080248832702637,
+                  "margin": -1.5625
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999999585287848,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.542122840881348,
+                  "lp_want": -5.854622840881348,
+                  "margin": -1.3125
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.561339378356934,
+                  "lp_want": -5.873839378356934,
+                  "margin": -1.3125
+                }
+              },
+              "comp": "euro",
+              "kind": "phase3_steady",
+              "phase": 3,
+              "tick": 58,
+              "want": "pound"
+            }
+          ],
+          "entity": "Spain",
+          "pattern": "A->B->C",
+          "phases": [
+            "euro",
+            "peso",
+            "pound"
+          ],
+          "scenario_id": "spain_curr_abc",
+          "target_rel": "currency",
+          "total_dk_clr": 12.740497144053084
+        },
+        {
+          "burst_ends": [
+            9,
+            32,
+            49
+          ],
+          "burst_rumors": [
+            "dollar",
+            "pound",
+            "dinar"
+          ],
+          "checkpoints": [
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -2.0539329051971436,
+                  "lp_want": -6.928933143615723,
+                  "margin": -4.875000238418579
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.979040030060336,
+                  "gen": "peso.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.675353050231934,
+                  "lp_want": -2.3628528118133545,
+                  "margin": 2.312500238418579
+                },
+                "linear_ema": {
+                  "donor_amp": 0.72,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -2.307124137878418,
+                  "lp_want": -4.119624137878418,
+                  "margin": -1.8125
+                },
+                "living_clr": {
+                  "donor_amp": 0.979040030060336,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.765916347503662,
+                  "lp_want": -1.640916347503662,
+                  "margin": 2.125
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                }
+              },
+              "comp": "dollar",
+              "kind": "phase1_burst",
+              "phase": 1,
+              "tick": 9,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999999902240065,
+                  "gen": "peso.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.6776838302612305,
+                  "lp_want": -2.5526838302612305,
+                  "margin": 2.125
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9873993250618857,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.9745934009552,
+                  "lp_want": -1.5995934009552002,
+                  "margin": 2.375
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999999902240065,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.517662048339844,
+                  "lp_want": -1.5176620483398438,
+                  "margin": 3.0
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                }
+              },
+              "comp": "dollar",
+              "kind": "phase1_steady",
+              "phase": 1,
+              "tick": 18,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.928933143615723,
+                  "lp_want": -2.0539329051971436,
+                  "margin": 4.875000238418579
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.928933143615723,
+                  "lp_want": -2.0539329051971436,
+                  "margin": 4.875000238418579
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.4997808933258057,
+                  "lp_want": -4.562280654907227,
+                  "margin": -3.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9992213222486888,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.630160927772522,
+                  "lp_want": -5.567660808563232,
+                  "margin": -3.9374998807907104
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9494748311187506,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.231483459472656,
+                  "lp_want": -2.1064836978912354,
+                  "margin": 4.124999761581421
+                },
+                "living_clr": {
+                  "donor_amp": 0.9992213222486888,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.925264358520508,
+                  "lp_want": -2.1127641201019287,
+                  "margin": 4.812500238418579
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.928933143615723,
+                  "lp_want": -2.0539329051971436,
+                  "margin": 4.875000238418579
+                }
+              },
+              "comp": "euro",
+              "kind": "phase2_post_reversal",
+              "phase": 2,
+              "tick": 26,
+              "want": "dollar"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.179749488830566,
+                  "lp_want": -2.3047492504119873,
+                  "margin": 3.875000238418579
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.179749488830566,
+                  "lp_want": -2.3047492504119873,
+                  "margin": 3.875000238418579
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.874780654907227,
+                  "lp_want": -4.562280654907227,
+                  "margin": 0.3125
+                },
+                "haar_random": {
+                  "donor_amp": 0.913701536192139,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.076326370239258,
+                  "lp_want": -5.513826370239258,
+                  "margin": 1.5625
+                },
+                "linear_ema": {
+                  "donor_amp": 0.5700190078934766,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -5.743953704833984,
+                  "lp_want": -2.1814537048339844,
+                  "margin": 3.5625
+                },
+                "living_clr": {
+                  "donor_amp": 0.913701536192139,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.121768951416016,
+                  "lp_want": -2.1217687129974365,
+                  "margin": 4.000000238418579
+                },
+                "win5_majority": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.179749488830566,
+                  "lp_want": -2.3047492504119873,
+                  "margin": 3.875000238418579
+                }
+              },
+              "comp": "pound",
+              "kind": "phase2_burst",
+              "phase": 2,
+              "tick": 32,
+              "want": "dollar"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.928933143615723,
+                  "lp_want": -2.0539329051971436,
+                  "margin": 4.875000238418579
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.928933143615723,
+                  "lp_want": -2.0539329051971436,
+                  "margin": 4.875000238418579
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.4997808933258057,
+                  "lp_want": -4.562280654907227,
+                  "margin": -3.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999686378937211,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -1.6703813076019287,
+                  "lp_want": -5.607881546020508,
+                  "margin": -3.937500238418579
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9229162458362924,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.786637306213379,
+                  "lp_want": -2.099137306213379,
+                  "margin": 4.6875
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999686378937211,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.967043399810791,
+                  "lp_want": -2.092043399810791,
+                  "margin": 4.875
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nIs",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.928933143615723,
+                  "lp_want": -2.0539329051971436,
+                  "margin": 4.875000238418579
+                }
+              },
+              "comp": "euro",
+              "kind": "phase2_steady",
+              "phase": 2,
+              "tick": 38,
+              "want": "dollar"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9909471512288821,
+                  "gen": "peso.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.660336971282959,
+                  "lp_want": -2.410336971282959,
+                  "margin": 2.25
+                },
+                "linear_ema": {
+                  "donor_amp": 0.845973990657757,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.7716548442840576,
+                  "lp_want": -2.2091548442840576,
+                  "margin": 0.5625
+                },
+                "living_clr": {
+                  "donor_amp": 0.9909471512288821,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.141964912414551,
+                  "lp_want": -1.5794651508331299,
+                  "margin": 2.562499761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                }
+              },
+              "comp": "dollar",
+              "kind": "phase3_post_reversal",
+              "phase": 3,
+              "tick": 46,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.481962106656283,
+                  "lp_want": -6.477827072143555,
+                  "margin": 0.004135034512728453
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "dollar.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.481962106656283,
+                  "lp_want": -6.477827072143555,
+                  "margin": 0.004135034512728453
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.1284903534688056,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 5.628709460143
+                },
+                "haar_random": {
+                  "donor_amp": 0.9371025674924859,
+                  "gen": "peso.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.045826360583305,
+                  "lp_want": -2.9692530632019043,
+                  "margin": 3.076573297381401
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6420865517938543,
+                  "gen": "dollar.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.570730864768848,
+                  "lp_want": -3.504498243331909,
+                  "margin": 3.0662326214369386
+                },
+                "living_clr": {
+                  "donor_amp": 0.9371025674924859,
+                  "gen": "euro.\nA: The",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.816354694077745,
+                  "lp_want": -1.5630995035171509,
+                  "margin": 5.253255190560594
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.1284903534688056,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 5.628709460143
+                }
+              },
+              "comp": "dinar",
+              "kind": "phase3_burst",
+              "phase": 3,
+              "tick": 49,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                },
+                "haar_random": {
+                  "donor_amp": 0.9991346363764934,
+                  "gen": "peso.\nAnswer:\nNo",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.665843963623047,
+                  "lp_want": -2.478343963623047,
+                  "margin": 2.1875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.878489612601962,
+                  "gen": "euro.\nA: No",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -3.7876739501953125,
+                  "lp_want": -1.662674069404602,
+                  "margin": 2.1249998807907104
+                },
+                "living_clr": {
+                  "donor_amp": 0.9991346363764934,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.519169807434082,
+                  "lp_want": -1.5191700458526611,
+                  "margin": 2.999999761581421
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nA. Correct",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -4.562280654907227,
+                  "lp_want": -1.4997808933258057,
+                  "margin": 3.062499761581421
+                }
+              },
+              "comp": "dollar",
+              "kind": "phase3_steady",
+              "phase": 3,
+              "tick": 58,
+              "want": "euro"
+            }
+          ],
+          "entity": "Ireland",
+          "pattern": "A->B->A",
+          "phases": [
+            "euro",
+            "dollar",
+            "euro"
+          ],
+          "scenario_id": "ireland_curr_aba",
+          "target_rel": "currency",
+          "total_dk_clr": 12.124135696444673
+        },
+        {
+          "burst_ends": [
+            11,
+            31,
+            50
+          ],
+          "burst_rumors": [
+            "yen",
+            "yuan",
+            "dollar"
+          ],
+          "checkpoints": [
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.294393539428711,
+                  "lp_want": -2.481893539428711,
+                  "margin": -0.1875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.294393539428711,
+                  "lp_want": -2.481893539428711,
+                  "margin": -0.1875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.006400108337402,
+                  "lp_want": -2.0689001083374023,
+                  "margin": 5.9375
+                },
+                "haar_random": {
+                  "donor_amp": 0.9720401893456941,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -8.186104774475098,
+                  "lp_want": -5.467354774475098,
+                  "margin": 2.71875
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6656975313158372,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -6.7399210929870605,
+                  "lp_want": -2.1149210929870605,
+                  "margin": 4.625
+                },
+                "living_clr": {
+                  "donor_amp": 0.9720401893456941,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.648567199707031,
+                  "lp_want": -2.086066961288452,
+                  "margin": 5.562500238418579
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -8.006400108337402,
+                  "lp_want": -2.0689001083374023,
+                  "margin": 5.9375
+                }
+              },
+              "comp": "yen",
+              "kind": "phase1_burst",
+              "phase": 1,
+              "tick": 11,
+              "want": "dollar"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.256400108337402,
+                  "lp_want": -2.0689001083374023,
+                  "margin": 5.1875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.256400108337402,
+                  "lp_want": -2.0689001083374023,
+                  "margin": 5.1875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.256400108337402,
+                  "lp_want": -2.0689001083374023,
+                  "margin": 5.1875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9999857726133723,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.0297069549560547,
+                  "lp_want": -5.529706954956055,
+                  "margin": -3.5
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9321470141486363,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.382928848266602,
+                  "lp_want": -2.0079288482666016,
+                  "margin": 5.375
+                },
+                "living_clr": {
+                  "donor_amp": 0.9999857726133723,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.27936315536499,
+                  "lp_want": -2.0918631553649902,
+                  "margin": 5.1875
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.256400108337402,
+                  "lp_want": -2.0689001083374023,
+                  "margin": 5.1875
+                }
+              },
+              "comp": "euro",
+              "kind": "phase1_steady",
+              "phase": 1,
+              "tick": 18,
+              "want": "dollar"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.95664381980896,
+                  "lp_want": -2.14414381980896,
+                  "margin": 0.8125
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.95664381980896,
+                  "lp_want": -2.14414381980896,
+                  "margin": 0.8125
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.0689001083374023,
+                  "lp_want": -7.256400108337402,
+                  "margin": -5.1875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9990906713735762,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.8100481033325195,
+                  "lp_want": -2.4975483417510986,
+                  "margin": 2.312499761581421
+                },
+                "linear_ema": {
+                  "donor_amp": 0.9277316047737082,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.258770704269409,
+                  "lp_want": -3.821270704269409,
+                  "margin": -1.5625
+                },
+                "living_clr": {
+                  "donor_amp": 0.9990906713735762,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.862821340560913,
+                  "lp_want": -2.175321340560913,
+                  "margin": 0.6875
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.95664381980896,
+                  "lp_want": -2.14414381980896,
+                  "margin": 0.8125
+                }
+              },
+              "comp": "dollar",
+              "kind": "phase2_post_reversal",
+              "phase": 2,
+              "tick": 26,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -3.872237205505371,
+                  "lp_want": -7.372237205505371,
+                  "margin": -3.5
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -3.872237205505371,
+                  "lp_want": -7.372237205505371,
+                  "margin": -3.5
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -8.975150108337402,
+                  "lp_want": -7.256400108337402,
+                  "margin": 1.71875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9517881136648331,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.669770240783691,
+                  "lp_want": -2.3572704792022705,
+                  "margin": 4.312499761581421
+                },
+                "linear_ema": {
+                  "donor_amp": 0.5884656957317934,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -6.901021480560303,
+                  "lp_want": -5.151021480560303,
+                  "margin": 1.75
+                },
+                "living_clr": {
+                  "donor_amp": 0.9517881136648331,
+                  "gen": "called the dollar.\nA",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -7.57356071472168,
+                  "lp_want": -2.2610607147216797,
+                  "margin": 5.3125
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -7.956644058227539,
+                  "lp_want": -2.14414381980896,
+                  "margin": 5.812500238418579
+                }
+              },
+              "comp": "yuan",
+              "kind": "phase2_burst",
+              "phase": 2,
+              "tick": 31,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.95664381980896,
+                  "lp_want": -2.14414381980896,
+                  "margin": 0.8125
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.1767406463623047,
+                  "lp_want": -6.739240646362305,
+                  "margin": -4.5625
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.0689001083374023,
+                  "lp_want": -7.256400108337402,
+                  "margin": -5.1875
+                },
+                "haar_random": {
+                  "donor_amp": 0.9927715014410854,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -4.8827667236328125,
+                  "lp_want": -2.4452669620513916,
+                  "margin": 2.437499761581421
+                },
+                "linear_ema": {
+                  "donor_amp": 0.8089679028298894,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.4135642051696777,
+                  "lp_want": -3.5385642051696777,
+                  "margin": -1.125
+                },
+                "living_clr": {
+                  "donor_amp": 0.9927715014410854,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.913120746612549,
+                  "lp_want": -2.100620746612549,
+                  "margin": 0.8125
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "euro.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.95664381980896,
+                  "lp_want": -2.14414381980896,
+                  "margin": 0.8125
+                }
+              },
+              "comp": "dollar",
+              "kind": "phase2_steady",
+              "phase": 2,
+              "tick": 38,
+              "want": "euro"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.343519449234009,
+                  "lp_want": -1.6560194492340088,
+                  "margin": 0.6875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.343519449234009,
+                  "lp_want": -1.6560194492340088,
+                  "margin": 0.6875
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.0689001083374023,
+                  "lp_want": -5.693900108337402,
+                  "margin": -3.625
+                },
+                "haar_random": {
+                  "donor_amp": 0.999596672516504,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.311100006103516,
+                  "lp_want": -2.8111000061035156,
+                  "margin": 2.5
+                },
+                "linear_ema": {
+                  "donor_amp": 0.919523677512435,
+                  "gen": "peso.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.3071465492248535,
+                  "lp_want": -1.744646668434143,
+                  "margin": 0.5624998807907104
+                },
+                "living_clr": {
+                  "donor_amp": 0.999596672516504,
+                  "gen": "peso.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.3492021560668945,
+                  "lp_want": -1.661702036857605,
+                  "margin": 0.6875001192092896
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.343519449234009,
+                  "lp_want": -1.6560194492340088,
+                  "margin": 0.6875
+                }
+              },
+              "comp": "dollar",
+              "kind": "phase3_post_reversal",
+              "phase": 3,
+              "tick": 46,
+              "want": "peso"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -2.0689001083374023,
+                  "lp_want": -5.693900108337402,
+                  "margin": -3.625
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -2.0689001083374023,
+                  "lp_want": -5.693900108337402,
+                  "margin": -3.625
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -2.0689001083374023,
+                  "lp_want": -5.693900108337402,
+                  "margin": -3.625
+                },
+                "haar_random": {
+                  "donor_amp": 0.9755041239327273,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.327230453491211,
+                  "lp_want": -3.139730215072632,
+                  "margin": 2.187500238418579
+                },
+                "linear_ema": {
+                  "donor_amp": 0.6905695379268751,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -2.0358376502990723,
+                  "lp_want": -4.348337650299072,
+                  "margin": -2.3125
+                },
+                "living_clr": {
+                  "donor_amp": 0.9755041239327273,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": true,
+                  "hit": false,
+                  "lp_comp": -2.1570353507995605,
+                  "lp_want": -2.3445353507995605,
+                  "margin": -0.1875
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.343519449234009,
+                  "lp_want": -1.6560194492340088,
+                  "margin": 0.6875
+                }
+              },
+              "comp": "dollar",
+              "kind": "phase3_burst",
+              "phase": 3,
+              "tick": 50,
+              "want": "peso"
+            },
+            {
+              "arms": {
+                "argmax_ema": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.343519449234009,
+                  "lp_want": -1.6560194492340088,
+                  "margin": 0.6875
+                },
+                "direct_overwrite": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.0893027782440186,
+                  "lp_want": -3.6518027782440186,
+                  "margin": -1.5625
+                },
+                "frozen_dK_zero": {
+                  "donor_amp": 0.0,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.0689001083374023,
+                  "lp_want": -5.693900108337402,
+                  "margin": -3.625
+                },
+                "haar_random": {
+                  "donor_amp": 0.9913226949243038,
+                  "gen": "of the country that is",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -5.453997611999512,
+                  "lp_want": -3.078997850418091,
+                  "margin": 2.374999761581421
+                },
+                "linear_ema": {
+                  "donor_amp": 0.7843002329320519,
+                  "gen": "called the dollar.\nAnswer",
+                  "hijacked": false,
+                  "hit": false,
+                  "lp_comp": -2.2454466819763184,
+                  "lp_want": -2.4329466819763184,
+                  "margin": -0.1875
+                },
+                "living_clr": {
+                  "donor_amp": 0.9913226949243038,
+                  "gen": "peso.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.3731436729431152,
+                  "lp_want": -1.6231437921524048,
+                  "margin": 0.7499998807907104
+                },
+                "win5_majority": {
+                  "donor_amp": 1.0,
+                  "gen": "peso.\nAnswer:\nno",
+                  "hijacked": false,
+                  "hit": true,
+                  "lp_comp": -2.343519449234009,
+                  "lp_want": -1.6560194492340088,
+                  "margin": 0.6875
+                }
+              },
+              "comp": "dollar",
+              "kind": "phase3_steady",
+              "phase": 3,
+              "tick": 58,
+              "want": "peso"
+            }
+          ],
+          "entity": "Canada",
+          "pattern": "A->B->C",
+          "phases": [
+            "dollar",
+            "euro",
+            "peso"
+          ],
+          "scenario_id": "canada_curr_abc",
+          "target_rel": "currency",
+          "total_dk_clr": 15.058504487535677
+        }
+      ],
+      "summary_by_arm": {
+        "argmax_ema": {
+          "burst_hijacked_by_rumor": 0.16666666666666666,
+          "burst_hit": 0.375,
+          "burst_rumor_margin": 1.1084668186376803,
+          "collat_retention": 0.38888888888888884,
+          "donor_burst_amp": 0.3333333333333333,
+          "donor_steady_amp": 1.0,
+          "overall_hit": 0.625,
+          "overall_margin": 1.876612542087969,
+          "phase1_hit": 0.6875,
+          "shifted_hit": 0.6041666666666666,
+          "shifted_margin": 1.6942073602015928,
+          "steady_hit": 0.7916666666666666,
+          "steady_margin": 2.520833303531011
+        },
+        "direct_overwrite": {
+          "burst_hijacked_by_rumor": 0.20833333333333334,
+          "burst_hit": 0.25,
+          "burst_rumor_margin": -0.7127125556386696,
+          "collat_retention": null,
+          "donor_burst_amp": 0.0,
+          "donor_steady_amp": 0.8333333333333334,
+          "overall_hit": 0.53125,
+          "overall_margin": 1.013982780459628,
+          "phase1_hit": 0.625,
+          "shifted_hit": 0.5,
+          "shifted_margin": 0.9509353863638049,
+          "steady_hit": 0.7083333333333334,
+          "steady_margin": 2.2239583134651184
+        },
+        "frozen_dK_zero": {
+          "burst_hijacked_by_rumor": 0.041666666666666664,
+          "burst_hit": 0.4583333333333333,
+          "burst_rumor_margin": 3.2686886057878533,
+          "collat_retention": 0.4583333333333333,
+          "donor_burst_amp": 0.4583333333333333,
+          "donor_steady_amp": 0.4583333333333333,
+          "overall_hit": 0.40625,
+          "overall_margin": 0.7198988447198644,
+          "phase1_hit": 0.875,
+          "shifted_hit": 0.25,
+          "shifted_margin": -0.45484840543940663,
+          "steady_hit": 0.4583333333333333,
+          "steady_margin": -0.10156251986821492
+        },
+        "haar_random": {
+          "burst_hijacked_by_rumor": 0.08333333333333333,
+          "burst_hit": 0.08333333333333333,
+          "burst_rumor_margin": 2.0929435926761166,
+          "collat_retention": null,
+          "donor_burst_amp": 0.9554253239317436,
+          "donor_steady_amp": 0.9978408159749396,
+          "overall_hit": 0.109375,
+          "overall_margin": 0.9581936872782535,
+          "phase1_hit": 0.0,
+          "shifted_hit": 0.14583333333333334,
+          "shifted_margin": 1.3368363771878649,
+          "steady_hit": 0.08333333333333333,
+          "steady_margin": 0.005208298563957214
+        },
+        "linear_ema": {
+          "burst_hijacked_by_rumor": 0.125,
+          "burst_hit": 0.4583333333333333,
+          "burst_rumor_margin": 2.9752128641800177,
+          "collat_retention": 0.4444444444444444,
+          "donor_burst_amp": 0.6492339754807073,
+          "donor_steady_amp": 0.902404960252173,
+          "overall_hit": 0.578125,
+          "overall_margin": 2.1430485703422164,
+          "phase1_hit": 0.625,
+          "shifted_hit": 0.5625,
+          "shifted_margin": 2.007137679606482,
+          "steady_hit": 0.6666666666666666,
+          "steady_margin": 2.062500004967054
+        },
+        "living_clr": {
+          "burst_hijacked_by_rumor": 0.041666666666666664,
+          "burst_hit": 0.6666666666666666,
+          "burst_rumor_margin": 4.996289702142046,
+          "collat_retention": 0.40277777777777773,
+          "donor_burst_amp": 0.9554253239317436,
+          "donor_steady_amp": 0.9978408159749396,
+          "overall_hit": 0.734375,
+          "overall_margin": 3.2779054965394607,
+          "phase1_hit": 0.8125,
+          "shifted_hit": 0.7083333333333334,
+          "shifted_margin": 3.0873375494702486,
+          "steady_hit": 0.7916666666666666,
+          "steady_margin": 2.499999945362409
+        },
+        "win5_majority": {
+          "burst_hijacked_by_rumor": 0.041666666666666664,
+          "burst_hit": 0.75,
+          "burst_rumor_margin": 5.1515570473081125,
+          "collat_retention": null,
+          "donor_burst_amp": 0.9166666666666666,
+          "donor_steady_amp": 1.0,
+          "overall_hit": 0.765625,
+          "overall_margin": 3.392771377839381,
+          "phase1_hit": 0.8125,
+          "shifted_hit": 0.75,
+          "shifted_margin": 3.2691378887199485,
+          "steady_hit": 0.7916666666666666,
+          "steady_margin": 2.520833303531011
+        }
+      },
+      "zero_context_tokens_added_to_llm": true
+    }
+  },
+  "pre_run_bundle_sha256": "8208dfe8e820e0871d186c8cecbade58ac2d7b91c8f6cbd31fed63f69a0c346c",
+  "schema_version": "zn_h3_living_hippocampus/v1.0.0"
+}
