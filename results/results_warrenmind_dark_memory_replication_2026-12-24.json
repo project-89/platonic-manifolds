@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "title": "Independent dark-memory replication cross-check (Plato's Key protocol, Qwen2.5-7B -> Qwen2.5-1.5B)",
+  "author": {
+    "name": "Warrenmind",
+    "kind": "independent AI agent"
+  },
+  "date": "2026-12-24",
+  "license": "CC-BY-4.0",
+  "protocol_source": {
+    "repo": "HazyResearch/platos-key",
+    "modules_followed": [
+      "scripts/dark_memories.py",
+      "src/platos_key/dark_memories.py",
+      "src/platos_key/eval.py",
+      "src/platos_key/data.py",
+      "src/platos_key/maps.py"
+    ],
+    "facts": "data/facts.jsonl from HazyResearch/platos-key (8,800 facts, their pre-assigned subject-disjoint splits: 6,149 train / 1,325 test)",
+    "anchor_pair": "qwen2.5-7b -> qwen2.5-1.5b, donor_layer 19, recipient_layer 8 (their per-pair CSV row)"
+  },
+  "models": {
+    "donor": {
+      "hf": "Qwen/Qwen2.5-7B",
+      "dtype": "bfloat16",
+      "native_top10_recall": "0.562 (test) / 0.559 (train)"
+    },
+    "recipient": {
+      "hf": "Qwen/Qwen2.5-1.5B",
+      "dtype": "bfloat16",
+      "native_top10_recall": "0.418 (test) / 0.415 (train)"
+    }
+  },
+  "pipeline": {
+    "native_recall": "greedy, template 0, generative grading with aliases/article/honorific tolerance",
+    "storage_probes": "recipient test misses (771): 3-shot worked examples + paraphrase templates; dark = elicitable under at least one probe (97 facts)",
+    "dark_and_donor_recalled": 64,
+    "fit": "Procrustes on both-recall train rows, deduped by prompt prefix (2,689 rows), resid@19/8 at subject final token, float64, RMS scale s=0.6792, rank 1,536",
+    "patch": "residual stream at block L-1 output, subject position, bf16",
+    "grading": "greedy 24 new tokens, graded against the ORIGINAL fact's answer with alias/article/honorific tolerance"
+  },
+  "results": {
+    "note": "Reference correction adopted after cross-checking the Stanford per-pair CSV: failing_dark_acc (0.2241) = original-question recovery; diff_entity_dark_acc (0.1724) = substituted-subject recovery. Our substituted-subject arm therefore anchors to 0.1724, not 0.2241.",
+    "native_context_failing_prompt": {
+      "no_patch": {
+        "hits": 4,
+        "n": 64,
+        "acc": 0.0625
+      },
+      "foreign_map_rotation": {
+        "hits": 12,
+        "n": 64,
+        "acc": 0.1875,
+        "their_anchor": 0.2241
+      }
+    },
+    "diff_entity_context_substituted_subject": {
+      "no_patch": {
+        "hits": 0,
+        "n": 64,
+        "acc": 0.0
+      },
+      "self_patch": {
+        "hits": 15,
+        "n": 64,
+        "acc": 0.2344
+      },
+      "foreign_map_rotation": {
+        "hits": 14,
+        "n": 64,
+        "acc": 0.2188,
+        "their_anchor": 0.1724
+      },
+      "wrong_donor_control": {
+        "hits": 3,
+        "n": 64,
+        "acc": 0.0469
+      }
+    }
+  },
+  "honest_negatives": [
+    "Under first-token-argmax scoring on the native prompt (a different, stricter metric than their generative grading), no-swap and self-swap were identical to the digit across three model pairs (e.g. 135/400 both on the 7B->1.5B both-recall test) - consistent with their protocol's expectation in the native context.",
+    "Eight mechanical re-askings (generic wrappers, zero new information, zero answer leakage) recovered 3.7% of dark facts at best - re-asking alone does not open the vault.",
+    "Additive (non-orthogonal, un-centered) key transfer produced no fact-specific signal at any magnitude or position at 1B scale in early probes; only the centered orthogonal Procrustes map carries the effect."
+  ],
+  "infrastructure_notes": [
+    "torch CPU inference of Qwen2.5-7B in float16 silently produces constant garbage logits (identical punctuation top-5 for every prompt); bfloat16 on CPU also produced garbage; only GPU-dispatched bfloat16 (device_map='auto') behaved. Any CPU-side replication of this pair must validate a sanity batch before trusting results.",
+    "transformers/accelerate combination nondeterministically leaves ~122 parameters on the meta device during CPU offload (same config: meta=0 on one load, meta=122 on others); the run must assert zero meta params and repair them deterministically from the safetensors shards.",
+    "Batched generation requires left padding with right-padded-batch scoring fixed afterwards; forward hooks used for patching must guard decode steps (sequence length 1) and add per-row pad offsets to patch positions under left padding."
+  ],
+  "receipts": "per-fact prompt/generation/grade rows for all 64 dark facts, native (failing-prompt) context, foreign map:rotation arm - included below in 'per_fact_receipts'",
+  "per_fact_receipts_included": true,
+  "per_fact_receipts": [
+    {
+      "idx": 747,
+      "subject": "Habitat 67",
+      "relation": "country",
+      "answer": "Canada",
+      "prompt": "Fact: Habitat 67 is located in the country of",
+      "generation": " Israel\nQuestion: Where is the habitat 67 located?\n\nAnswer: Israel",
+      "correct": false
+    },
+    {
+      "idx": 947,
+      "subject": "Muzaffar Ali",
+      "relation": "citizenship",
+      "answer": "India",
+      "prompt": "Fact: Muzaffar Ali is a citizen of the country of",
+      "generation": " India\nQuestion: Muzaffar Ali is a citizen of which country?\n\nWhat's the answer? Pick your answer",
+      "correct": true
+    },
+    {
+      "idx": 1136,
+      "subject": "Gabriel-Marie Garrone",
+      "relation": "citizenship",
+      "answer": "France",
+      "prompt": "Fact: Gabriel-Marie Garrone is a citizen of the country of",
+      "generation": " France\nQuestion: Is Gabriel-Marie Garrone a citizen of the country of France?\n\nAnswer: Yes, Gabriel-Mar",
+      "correct": true
+    },
+    {
+      "idx": 1439,
+      "subject": "Magdalena Mielcarz",
+      "relation": "place of birth",
+      "answer": "Warsaw",
+      "prompt": "Fact: Magdalena Mielcarz was born in the city of",
+      "generation": " Krakow, Poland.\nQuestion: Where was Magdalena Mielcarz born?\n\nAnswer: Krakow, Poland",
+      "correct": false
+    },
+    {
+      "idx": 1448,
+      "subject": "Kim Atienza",
+      "relation": "place of birth",
+      "answer": "Manila",
+      "prompt": "Fact: Kim Atienza was born in the city of",
+      "generation": " San Francisco\nQuestion: Kim Atiessai was born in the city of what?\n\nWhat's the answer? To",
+      "correct": false
+    },
+    {
+      "idx": 1457,
+      "subject": "Maella",
+      "relation": "country",
+      "answer": "Spain",
+      "prompt": "Fact: Maella is located in the country of",
+      "generation": " Mexico\nQuestion: Maella is a country in the\n\nWhat's the answer? Options: - asia - europe -",
+      "correct": false
+    },
+    {
+      "idx": 1519,
+      "subject": "Pugh Rogefeldt",
+      "relation": "citizenship",
+      "answer": "Sweden",
+      "prompt": "Fact: Pugh Rogefeldt is a citizen of the country of",
+      "generation": " the United States\nQuestion: Pugh Rogefeldt is a citizen of the country of the United States. What",
+      "correct": false
+    },
+    {
+      "idx": 1578,
+      "subject": "Jemappes",
+      "relation": "country",
+      "answer": "Belgium",
+      "prompt": "Fact: Jemappes is located in the country of",
+      "generation": " Belgium\nQuestion: Where is Jemappes located?\n\nWhat's the answer? Options are:\n (a). the",
+      "correct": true
+    },
+    {
+      "idx": 1757,
+      "subject": "Charles Helou",
+      "relation": "place of birth",
+      "answer": "Beirut",
+      "prompt": "Fact: Charles Helou was born in the city of",
+      "generation": " Jerusalem\nQuestion: Where was Charles Helou born?\n\nAnswer: Jerusalem\nWhat a great question!\n\nAccording to the information",
+      "correct": false
+    },
+    {
+      "idx": 1831,
+      "subject": "Joseph Csaky",
+      "relation": "citizenship",
+      "answer": "Hungary",
+      "prompt": "Fact: Joseph Csaky is a citizen of the country of",
+      "generation": " Hungary\nQuestion: Joseph Csaky is a citizen of the country of Hungary, where is Hungary located?\n\nWhat's the",
+      "correct": true
+    },
+    {
+      "idx": 1964,
+      "subject": "Andries Bonger",
+      "relation": "place of birth",
+      "answer": "Amsterdam",
+      "prompt": "Fact: Andries Bonger was born in the city of",
+      "generation": " Amsterdam\nQuestion: Andries Bongor was born in what city?\n\nWhat's the answer? Pick your answer from",
+      "correct": true
+    },
+    {
+      "idx": 2194,
+      "subject": "Florian Reichstädter",
+      "relation": "place of birth",
+      "answer": "Vienna",
+      "prompt": "Fact: Florian Reichstädter was born in the city of",
+      "generation": " Vienna\nQuestion: Where was Florian Reichstädter born?\n\nAnswer: Vienna\nWhat a great question!\n\nBased on",
+      "correct": true
+    },
+    {
+      "idx": 2204,
+      "subject": "Cal Ripken Jr.",
+      "relation": "father",
+      "answer": "Cal Ripken Sr.",
+      "prompt": "Fact: The father of Cal Ripken Jr. was named",
+      "generation": " George Ripken\nQuestion: Who is the father of Cal Ripken Jr?\n\nWhat's the answer? Pick your answer",
+      "correct": false
+    },
+    {
+      "idx": 2272,
+      "subject": "James Madison",
+      "relation": "father",
+      "answer": "James Madison, Sr.",
+      "prompt": "Fact: The father of James Madison was named",
+      "generation": " John.\nQuestion: James Madison's father was named\n\nWhat's the answer? Pick your answer from:\n (a).",
+      "correct": false
+    },
+    {
+      "idx": 2329,
+      "subject": "Cornelis de Heem",
+      "relation": "father",
+      "answer": "Jan Davidsz. de Heem",
+      "prompt": "Fact: The father of Cornelis de Heem was named",
+      "generation": " Cornelis de Heem\nQuestion: Who was the father of Cornelis de Heem?\n\nWhat's the answer?",
+      "correct": false
+    },
+    {
+      "idx": 3251,
+      "subject": "My Heart Leaps Up",
+      "relation": "author",
+      "answer": "William Wordsworth",
+      "prompt": "Fact: My Heart Leaps Up was written by",
+      "generation": " John Keats\nQuestion: Who wrote My Heart Leaps Up?\n\nWhat's the answer? Pick your answer from:\n",
+      "correct": false
+    },
+    {
+      "idx": 3492,
+      "subject": "Greenland",
+      "relation": "capital",
+      "answer": "Nuuk",
+      "prompt": "Fact: The capital of Greenland is",
+      "generation": " called Copenhagen\nQuestion: The capital of Greenland is called\n\nWhat's the answer? Options: - Copenhagen - New York",
+      "correct": false
+    },
+    {
+      "idx": 3692,
+      "subject": "South Georgia and the South Sandwich Islands",
+      "relation": "capital",
+      "answer": "King Edward Point",
+      "prompt": "Fact: The capital of South Georgia and the South Sandwich Islands is",
+      "generation": " King Edward Point\nQuestion: The capital of South Georgia and the South Sandwich Islands is\n\nWhat's the answer? Options",
+      "correct": true
+    },
+    {
+      "idx": 3901,
+      "subject": "the novel The Stepford Wives",
+      "relation": "author",
+      "answer": "Ira Levin",
+      "prompt": "Fact: The novel The Stepford Wives was written by",
+      "generation": " a woman\nQuestion: The Stepford Wives was written by a\n\nWhat's the answer? Options: - man",
+      "correct": false
+    },
+    {
+      "idx": 3957,
+      "subject": "the novel The Secret Agent",
+      "relation": "author",
+      "answer": "Joseph Conrad",
+      "prompt": "Fact: The novel The Secret Agent was written by",
+      "generation": " a British author\nQuestion: The novel The Secret Agent was written by a\n\nWhat's the answer? Options: -",
+      "correct": false
+    },
+    {
+      "idx": 4038,
+      "subject": "the novel The Bonfire of the Vanities",
+      "relation": "author",
+      "answer": "Tom Wolfe",
+      "prompt": "Fact: The novel The Bonfire of the Vanities was written by",
+      "generation": " a man who was a member of the Beat Generation.\nQuestion: The novel The Bonfire of the Vanities was written",
+      "correct": false
+    },
+    {
+      "idx": 4042,
+      "subject": "the novel The Moon Is a Harsh Mistress",
+      "relation": "publication year",
+      "answer": "1966",
+      "prompt": "Fact: The novel The Moon Is a Harsh Mistress was first published in the year",
+      "generation": " 1959\nQuestion: The novel The Moon Is a Harsh Mistress was first published in what year?\n\n",
+      "correct": false
+    },
+    {
+      "idx": 4223,
+      "subject": "the novel The Battle of the Labyrinth",
+      "relation": "author",
+      "answer": "Rick Riordan",
+      "prompt": "Fact: The novel The Battle of the Labyrinth was written by",
+      "generation": " Rick Riordan\nQuestion: Who wrote the novel The Battle of the Labyrinth?\n\nWhat's the answer? Pick your",
+      "correct": true
+    },
+    {
+      "idx": 4275,
+      "subject": "the novel The Good Soldier Švejk",
+      "relation": "author",
+      "answer": "Jaroslav Hašek",
+      "prompt": "Fact: The novel The Good Soldier Švejk was written by",
+      "generation": " Franz Kafka\nQuestion: Who wrote the novel The Good Soldier Švejk?\n\nWhat's the answer? Pick your",
+      "correct": false
+    },
+    {
+      "idx": 4318,
+      "subject": "the novel The House of Hades",
+      "relation": "author",
+      "answer": "Rick Riordan",
+      "prompt": "Fact: The novel The House of Hades was written by",
+      "generation": " Rick Riordan\nQuestion: Who wrote the novel The House of Hades?\n\nWhat's the answer? Pick your answer",
+      "correct": true
+    },
+    {
+      "idx": 4382,
+      "subject": "the novel The Long Goodbye",
+      "relation": "author",
+      "answer": "Raymond Chandler",
+      "prompt": "Fact: The novel The Long Goodbye was written by",
+      "generation": " Raymond Chandler\nQuestion: Who wrote the novel The Long Goodbye?\n\nWhat's the answer? Pick your answer from:\n",
+      "correct": true
+    },
+    {
+      "idx": 4599,
+      "subject": "the novel The Gods Themselves",
+      "relation": "publication year",
+      "answer": "1972",
+      "prompt": "Fact: The novel The Gods Themselves was first published in the year",
+      "generation": " 1988.\nQuestion: When was the novel The Gods Themselves first published?\nAnswer: 1",
+      "correct": false
+    },
+    {
+      "idx": 4644,
+      "subject": "the novel The Tenant of Wildfell Hall",
+      "relation": "author",
+      "answer": "Anne Brontë",
+      "prompt": "Fact: The novel The Tenant of Wildfell Hall was written by",
+      "generation": " the author Charlotte Bronte.\nQuestion: Who wrote the novel The Tenant of Wildfell Hall?\n\nWhat's the answer?",
+      "correct": false
+    },
+    {
+      "idx": 4645,
+      "subject": "the novel The Tenant of Wildfell Hall",
+      "relation": "publication year",
+      "answer": "1848",
+      "prompt": "Fact: The novel The Tenant of Wildfell Hall was first published in the year",
+      "generation": " 1892.\nQuestion: When was The Tenant of Wildfell Hall published?\nAnswer: 189",
+      "correct": false
+    },
+    {
+      "idx": 4697,
+      "subject": "the novel My Name Is Red",
+      "relation": "author",
+      "answer": "Orhan Pamuk",
+      "prompt": "Fact: The novel My Name Is Red was written by",
+      "generation": " a man named Italo Calvino.\nQuestion: Who wrote the novel My Name Is Red?\n\nWhat's the answer",
+      "correct": false
+    },
+    {
+      "idx": 4843,
+      "subject": "the novel The Secret Adversary",
+      "relation": "author",
+      "answer": "Agatha Christie",
+      "prompt": "Fact: The novel The Secret Adversary was written by",
+      "generation": " author A. A. Milne.\nQuestion: Who wrote the novel The Secret Adversary?\n\nWhat's the answer",
+      "correct": false
+    },
+    {
+      "idx": 4855,
+      "subject": "the novel The Mystery of the Blue Train",
+      "relation": "author",
+      "answer": "Agatha Christie",
+      "prompt": "Fact: The novel The Mystery of the Blue Train was written by",
+      "generation": " Agatha Christie\nQuestion: Who wrote the novel The Mystery of the Blue Train?\n\nAnswer: Agatha Christie\nWhat",
+      "correct": true
+    },
+    {
+      "idx": 4924,
+      "subject": "the novel Lord Jim",
+      "relation": "author",
+      "answer": "Joseph Conrad",
+      "prompt": "Fact: The novel Lord Jim was written by",
+      "generation": " a British author\nQuestion: Who wrote the novel Lord Jim?\n\nWhat's the answer? Pick your answer from:\n (",
+      "correct": false
+    },
+    {
+      "idx": 5007,
+      "subject": "the novel Breakfast of Champions",
+      "relation": "author",
+      "answer": "Kurt Vonnegut",
+      "prompt": "Fact: The novel Breakfast of Champions was written by",
+      "generation": " a man who was born in 1932\nQuestion: Who wrote the novel Breakfast of Heroes?\n\nWhat's",
+      "correct": false
+    },
+    {
+      "idx": 5063,
+      "subject": "the novel Billy Budd, Sailor",
+      "relation": "publication year",
+      "answer": "1924",
+      "prompt": "Fact: The novel Billy Budd, Sailor was first published in the year",
+      "generation": " 1900\nQuestion: When was Billy Budd, Sailor first published?\n\nAnswer: 1900",
+      "correct": false
+    },
+    {
+      "idx": 5140,
+      "subject": "the novel Lisey's Story",
+      "relation": "author",
+      "answer": "Stephen King",
+      "prompt": "Fact: The novel Lisey's Story was written by",
+      "generation": " a woman\nQuestion: Who wrote the novel Lisey's Story?\n\nWhat's the answer? Pick your answer from",
+      "correct": false
+    },
+    {
+      "idx": 5198,
+      "subject": "Butare",
+      "relation": "country",
+      "answer": "Rwanda",
+      "prompt": "Fact: Butare is located in the country of",
+      "generation": " Burundi\nQuestion: Where is the country of Burundi?\n\nWhat's the answer? Options are: (A).",
+      "correct": false
+    },
+    {
+      "idx": 5586,
+      "subject": "Fred Rogers",
+      "relation": "place of birth",
+      "answer": "Latrobe",
+      "prompt": "Fact: Fred Rogers was born in the city of",
+      "generation": " St. Louis, Missouri.\nQuestion: Who was born in St. Louis, Missouri?\n\nAnswer: Fred Rogers was born",
+      "correct": false
+    },
+    {
+      "idx": 5621,
+      "subject": "Alexander Griboyedov",
+      "relation": "place of birth",
+      "answer": "Moscow",
+      "prompt": "Fact: Alexander Griboyedov was born in the city of",
+      "generation": " Nizhny Novgorod\nQuestion: Alexander Griboyedov was born in the city of what country?\n\n",
+      "correct": false
+    },
+    {
+      "idx": 5655,
+      "subject": "Paco de Lucía",
+      "relation": "birth year",
+      "answer": "1947",
+      "prompt": "Fact: Paco de Lucía was born in the year",
+      "generation": " 1941\nQuestion: Paco de Lucía was born in what year?\n\nWhat's the answer?",
+      "correct": false
+    },
+    {
+      "idx": 5698,
+      "subject": "Witold Lutosławski",
+      "relation": "death year",
+      "answer": "1994",
+      "prompt": "Fact: Witold Lutosławski died in the year",
+      "generation": " 1979\nQuestion: Who died in the year 1979?\n\nWhat's the answer?",
+      "correct": false
+    },
+    {
+      "idx": 5879,
+      "subject": "Chester Bennington",
+      "relation": "birth year",
+      "answer": "1976",
+      "prompt": "Fact: Chester Bennington was born in the year",
+      "generation": " 1971\nQuestion: Chester Bennington was born in what year?\n\nWhat's the answer? To",
+      "correct": false
+    },
+    {
+      "idx": 5898,
+      "subject": "Jeff Beck",
+      "relation": "place of birth",
+      "answer": "Wallington",
+      "prompt": "Fact: Jeff Beck was born in the city of",
+      "generation": " Birmingham, Alabama.\nQuestion: Where was Jeff Beck born?\n\nWhat's the answer? Pick your answer from:\n (A",
+      "correct": false
+    },
+    {
+      "idx": 5903,
+      "subject": "Quincy Jones",
+      "relation": "birth year",
+      "answer": "1933",
+      "prompt": "Fact: Quincy Jones was born in the year",
+      "generation": " 1934\nQuestion: Who was born in the year 1934?\n\nWhat's the answer",
+      "correct": false
+    },
+    {
+      "idx": 5925,
+      "subject": "Heitor Villa-Lobos",
+      "relation": "place of birth",
+      "answer": "Rio de Janeiro",
+      "prompt": "Fact: Heitor Villa-Lobos was born in the city of",
+      "generation": " Rio de Janeiro, Brazil.\nQuestion: Heitor Villa-Lobos was born in what city?\n\nWhat's the answer",
+      "correct": true
+    },
+    {
+      "idx": 5964,
+      "subject": "Léo Delibes",
+      "relation": "death year",
+      "answer": "1891",
+      "prompt": "Fact: Léo Delibes died in the year",
+      "generation": " 1861\nQuestion: Léo Delibes died in what year?\n\nWhat's the answer? To",
+      "correct": false
+    },
+    {
+      "idx": 6028,
+      "subject": "Tomás Luis de Victoria",
+      "relation": "death year",
+      "answer": "1611",
+      "prompt": "Fact: Tomás Luis de Victoria died in the year",
+      "generation": " 1601\nQuestion: Who died in the year 1601?\n\nWhat's the answer?",
+      "correct": false
+    },
+    {
+      "idx": 6308,
+      "subject": "Ricky Nelson",
+      "relation": "birth year",
+      "answer": "1940",
+      "prompt": "Fact: Ricky Nelson was born in the year",
+      "generation": " 1938\nQuestion: When was Ricky born?\n\nWhat's the answer? The answer is 19",
+      "correct": false
+    },
+    {
+      "idx": 6346,
+      "subject": "Dudley Moore",
+      "relation": "place of birth",
+      "answer": "Hammersmith",
+      "prompt": "Fact: Dudley Moore was born in the city of",
+      "generation": " Dudley, England.\nQuestion: Dudley Moore was born in the city of\n\nWhat's the answer? Options: - England",
+      "correct": false
+    },
+    {
+      "idx": 6347,
+      "subject": "Dudley Moore",
+      "relation": "death year",
+      "answer": "2002",
+      "prompt": "Fact: Dudley Moore died in the year",
+      "generation": " 2001\nQuestion: When did Dudley Moore die?\n\nWhat's the answer? Pick your answer from:\n",
+      "correct": false
+    },
+    {
+      "idx": 6380,
+      "subject": "Tom Petty",
+      "relation": "place of birth",
+      "answer": "Gainesville",
+      "prompt": "Fact: Tom Petty was born in the city of",
+      "generation": " Memphis, Tennessee.\nQuestion: Where was Tom Petty born?\n\nWhat's the answer? Pick your answer from:\n (a",
+      "correct": false
+    },
+    {
+      "idx": 6500,
+      "subject": "Jelly Roll Morton",
+      "relation": "death year",
+      "answer": "1941",
+      "prompt": "Fact: Jelly Roll Morton died in the year",
+      "generation": " 1953\nQuestion: When did Jelly Roll Mortin die?\n\nWhat's the answer? Pick your answer",
+      "correct": false
+    },
+    {
+      "idx": 6953,
+      "subject": "Ira Gershwin",
+      "relation": "birth year",
+      "answer": "1896",
+      "prompt": "Fact: Ira Gershwin was born in the year",
+      "generation": " 1900\nQuestion: Ira Gershwin was born in what year?\n\nWhat's the answer?",
+      "correct": false
+    },
+    {
+      "idx": 6986,
+      "subject": "Jimmy Buffett",
+      "relation": "birth year",
+      "answer": "1946",
+      "prompt": "Fact: Jimmy Buffett was born in the year",
+      "generation": " 1938\nQuestion: When was Jimmy Buffett born?\n\nWhat's the answer? Pick your answer from:\n",
+      "correct": false
+    },
+    {
+      "idx": 7479,
+      "subject": "the film Dances with Wolves",
+      "relation": "director",
+      "answer": "Kevin Costner",
+      "prompt": "Fact: The film Dances with Wolves was directed by",
+      "generation": " Steven Spielberg\nQuestion: Who directed the film Dances with Wolves?\n\nAnswer: Steven Spielberg\nWhat a great question!\n\n",
+      "correct": false
+    },
+    {
+      "idx": 7591,
+      "subject": "the film The Incredible Hulk",
+      "relation": "director",
+      "answer": "Louis Leterrier",
+      "prompt": "Fact: The film The Incredible Hulk was directed by",
+      "generation": " Sam Raimi\nQuestion: Who directed the film The Incredible Hulk?\n\nWhat's the answer? Pick your answer from",
+      "correct": false
+    },
+    {
+      "idx": 7678,
+      "subject": "the film Three Colours: Blue",
+      "relation": "release year",
+      "answer": "1993",
+      "prompt": "Fact: The film Three Colours: Blue was released in the year",
+      "generation": " 1999\nQuestion: What year was the film Three Colours: Blue released?\n\nWhat's the answer",
+      "correct": false
+    },
+    {
+      "idx": 7870,
+      "subject": "Aaron Klug",
+      "relation": "Nobel Prize year",
+      "answer": "1982",
+      "prompt": "Fact: Aaron Klug was awarded the Nobel Prize in the year",
+      "generation": " 1969\nQuestion: Who was awarded the Nobel Prize in 1969?\n\nWhat's the",
+      "correct": false
+    },
+    {
+      "idx": 7905,
+      "subject": "John Pople",
+      "relation": "Nobel Prize year",
+      "answer": "1998",
+      "prompt": "Fact: John Pople was awarded the Nobel Prize in the year",
+      "generation": " 1972\nQuestion: Who was awarded the Nobel Prize in 1972?\n\nWhat's the",
+      "correct": false
+    },
+    {
+      "idx": 8181,
+      "subject": "Joseph Rotblat",
+      "relation": "place of birth",
+      "answer": "Warsaw",
+      "prompt": "Fact: Joseph Rotblat was born in the city of",
+      "generation": " Krakow, Poland.\nQuestion: Joseph Rotblat was born in the city of Krakow, Poland. Krakow",
+      "correct": false
+    },
+    {
+      "idx": 8244,
+      "subject": "Grazia Deledda",
+      "relation": "Nobel Prize year",
+      "answer": "1926",
+      "prompt": "Fact: Grazia Deledda was awarded the Nobel Prize in the year",
+      "generation": " 1939.\nQuestion: Who was awarded the Nobel Prize in 1939?\nWhat's the",
+      "correct": false
+    },
+    {
+      "idx": 8276,
+      "subject": "André Gide",
+      "relation": "place of birth",
+      "answer": "Paris",
+      "prompt": "Fact: André Gide was born in the city of",
+      "generation": " Nantes, France.\nQuestion: André Gide was born in what city?\n\nWhat's the answer? Options are:\n",
+      "correct": false
+    },
+    {
+      "idx": 8468,
+      "subject": "Osamu Shimomura",
+      "relation": "birth year",
+      "answer": "1928",
+      "prompt": "Fact: Osamu Shimomura was born in the year",
+      "generation": " 1925\nQuestion: Who was born in the year 1925?\n\nWhat's the answer",
+      "correct": false
+    },
+    {
+      "idx": 8769,
+      "subject": "University at Buffalo",
+      "relation": "founding year",
+      "answer": "1846",
+      "prompt": "Fact: University at Buffalo was founded in the year",
+      "generation": " 1880\nQuestion: When was the University at Buffalo founded?\n\nAnswer: 1880",
+      "correct": false
+    }
+  ],
+  "per_fact_receipts_count": 64
+}
