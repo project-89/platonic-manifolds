@@ -25,8 +25,9 @@ import gc
 from hashlib import sha256
 import json
 from pathlib import Path
+import platform
 import time
-from typing import Dict
+from typing import Dict, Tuple
 
 import numpy as np
 
@@ -163,10 +164,14 @@ def run_model_screen(mk: str, inv: Dict[str, object], device: str) -> Dict[str, 
                 u_tile60 = np.tile(u_corners, (8, 1))[:BATCH_SIZE]
                 if device == "cuda":
                     torch.cuda.synchronize()
+                elif device == "mps":
+                    torch.mps.synchronize()
                 tb0 = time.time()
                 _ = score_joint8_cached_tail(model, cache, cut, mode="stack_cr_ortho", u_mat=u_tile60, alpha=JOINT_FC_ALPHA, device=device)
                 if device == "cuda":
                     torch.cuda.synchronize()
+                elif device == "mps":
+                    torch.mps.synchronize()
                 bench_60_s = float(time.time() - tb0)
 
             ord_rec = {"n_eig_floor_hits": int(cache["n_eig_floor_hits"]), "modes": {}}
@@ -295,6 +300,8 @@ def run_model_screen(mk: str, inv: Dict[str, object], device: str) -> Dict[str, 
     gc.collect()
     if device == "cuda":
         torch.cuda.empty_cache()
+    elif device == "mps":
+        torch.mps.empty_cache()
 
     return {
         "model_key": mk,
@@ -323,16 +330,34 @@ def run_model_screen(mk: str, inv: Dict[str, object], device: str) -> Dict[str, 
     }
 
 
+def _resolve_device(req: str) -> Tuple[str, str, float]:
+    import torch
+
+    if req == "auto":
+        if torch.cuda.is_available():
+            dev = "cuda"
+        elif getattr(torch.backends, "mps", None) is not None and torch.backends.mps.is_available():
+            dev = "mps"
+        else:
+            dev = "cpu"
+    else:
+        dev = req
+    if dev == "cuda":
+        return dev, torch.cuda.get_device_name(0), round(torch.cuda.get_device_properties(0).total_memory / (1024 ** 3), 2)
+    if dev == "mps":
+        return dev, f"Apple Silicon MPS ({platform.machine()})", 0.0
+    return dev, f"CPU ({platform.machine()})", 0.0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="M3D-27 (joint3d01) Commit-1a Molecule-Blind GPU Screen")
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--device", type=str, default="auto", choices=("auto", "cuda", "mps", "cpu"))
     args = ap.parse_args()
-
-    import torch
 
     prompt_check = verify_joint3d_prompts()
     inv = build_joint3d_inventory()
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    device, gpu_name, vram_gb = _resolve_device(args.device)
     t0 = time.time()
 
     receipt: Dict[str, object] = {
@@ -340,8 +365,8 @@ def main() -> None:
         "run_id": "joint3d01",
         "stage": "commit_1a_molecule_blind_screen",
         "device": device,
-        "gpu_name": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
-        "vram_gb": round(torch.cuda.get_device_properties(0).total_memory / (1024 ** 3), 2) if device == "cuda" else 0.0,
+        "gpu_name": gpu_name,
+        "vram_gb": vram_gb,
         "prompt_verification": prompt_check,
         "inventory_sha256": inv["inventory_sha256"],
         "models": {},
