@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>R-J7 · Closed-Loop Wave-Crystal &amp; Unordered Logarithmic Dirichlet Sieve</title>
+<style>
+  :root {
+    --fg: var(--foreground, #e8edf4);
+    --muted-fg: var(--muted-foreground, var(--muted, #8e9bb0));
+    --card-bg: var(--card, rgba(128, 140, 160, 0.10));
+    --line: var(--border, rgba(128, 140, 160, 0.24));
+    --c1: var(--chart-1, #f59e0b);
+    --c2: var(--chart-2, #38bdf8);
+    --c3: var(--chart-3, #10b981);
+    --c4: var(--chart-4, #a78bfa);
+    --c5: var(--chart-5, #fb7185);
+    --c6: var(--chart-6, #94a3b8);
+    --ok: var(--success, #10b981);
+    --warn: var(--warning, #f59e0b);
+    --bad: var(--destructive, #fb7185);
+    --rad: var(--radius, 10px);
+    --sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--sans);
+    color: var(--fg);
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .box {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 16px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-fg);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted-fg);
+    margin-top: 4px;
+  }
+  .sec-title {
+    font-size: 13.5px;
+    font-weight: 650;
+    margin: 0 0 4px 0;
+  }
+  .sec-sub {
+    font-size: 11.8px;
+    color: var(--muted-fg);
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted-fg);
+    margin-bottom: 6px;
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .tbl-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-fg);
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--mono);
+  }
+  td.note-cell, th.note-cell {
+    white-space: normal;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+  }
+  .pill-ok {
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+  .pill-warn {
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="box">
+      <div class="kpi-label">Confirmatory Verdict</div>
+      <div class="kpi-val" style="color:var(--warn)">PARTIAL · 3/4 Gates</div>
+      <div class="kpi-sub">42/44 checks · 14/14 Holm PASS</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Lean 4 + Replay</div>
+      <div class="kpi-val" style="color:var(--c2)">15 Thms · Bit-Exact</div>
+      <div class="kpi-sub">0 sorry · 4/4 SHA-256 (-B -O)</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Door 2 · Log-Cavity</div>
+      <div class="kpi-val" style="color:var(--ok)">99.9% / 0.995 F1</div>
+      <div class="kpi-sub">Unordered · ζ err 0.12% (203×↓)</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Door 1 · Wave-Crystal</div>
+      <div class="kpi-val" style="color:var(--c1)">0.0010 dr · 100% ×</div>
+      <div class="kpi-sub">15/24 exact 1.0 · mean 0.817 (&lt;.88)</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box">
+      <div class="sec-title">1. Door 2 (Gate 3) · Unordered 300-Resonator Log-Dirichlet Cavity</div>
+      <div class="sec-sub">40% rival comb, Carrier OFF. Order-free σ=2 multi-bounce feedback lifts Basis F1 from R-J6's 0.780 to 0.9946 (24W/0L vs 5 rivals; 8.4× cleaner ζ≤53 wave than leaky_ac*).</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--c3)"></span>Prime Purity</span>
+        <span><span class="dot" style="background:var(--c2)"></span>Basis F1</span>
+        <span>ζ≤53 rel err annotated right</span>
+      </div>
+      <svg id="g3-svg" viewBox="0 0 326 232" height="232" aria-label="Gate 3 unordered logarithmic cavity comparison"></svg>
+    </div>
+
+    <div class="box">
+      <div class="sec-title">2. Door 2 (Gate 4) · Zero-Division 4-Digit Euler Sieve &amp; Medium Shift</div>
+      <div class="sec-sub">Collective σe=1.55 wave sieve on [1001..2808] + transparent Dmax=53 horizon ([3481..4999], spf≥59 → chance 0.462), plus unordered λ₁→1.37λ₁ shift (24W/0L sweep).</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--c1)"></span>4-Digit Euler AUROC</span>
+        <span><span class="dot" style="background:var(--c4)"></span>Post-Shift Selectivity (Ep2)</span>
+      </div>
+      <svg id="g4-svg" viewBox="0 0 326 232" height="232" aria-label="Gate 4 four-digit Euler sieve and medium shift"></svg>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box">
+      <div class="sec-title">3. Door 1 (Gate 2) · Closed-Loop Wave ↔ Crystal (Zero Schur Solver)</div>
+      <div class="sec-sub">Anonymous 56-node graph (25% lies, zero ×5/×7/×11). Sweeps all 5/5 Holm rivals (p≤0.0169) &amp; locks 100% ×2/×3, but mean AUROC 0.8170 misses 0.88 floor (median 1.000).</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--c1)"></span>Log-Prime AUROC (0.88 floor)</span>
+        <span><span class="dot" style="background:var(--c2)"></span>Lie Rejection AUROC</span>
+      </div>
+      <svg id="g2-svg" viewBox="0 0 326 216" height="216" aria-label="Gate 2 closed-loop wave crystal comparison"></svg>
+    </div>
+
+    <div class="box">
+      <div class="sec-title">4. Gate 2 Forensics · t = 13.0 Washboard Separatrix (n = 24 Worlds)</div>
+      <div class="sec-sub">Audited Stage-2 trajectories med_e(t): crystals inside +0.50 ridge at t=13.0 snap to 0 (15/24 exact 1.000); un-relaxed warps &gt;+0.50 trap in +1 FK trough (6/24) or stall (2/24).</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--ok)"></span>Perfect 0-lock (15/24)</span>
+        <span><span class="dot" style="background:var(--c1)"></span>+1 FK slip (6/24)</span>
+        <span><span class="dot" style="background:var(--c4)"></span>+0.5 stall (2/24)</span>
+        <span><span class="dot" style="background:var(--bad)"></span>Split (1/24)</span>
+      </div>
+      <svg id="fk-svg" viewBox="0 0 326 216" height="216" aria-label="Gate 2 Frenkel-Kontorova washboard trajectory forensics"></svg>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="sec-title">5. Audited 4-Gate Confirmatory Ledger &amp; Mandatory Guardrails (0 P0 · 0 P1 · 6 P2)</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate</th>
+            <th>Verdict</th>
+            <th class="num">Checks</th>
+            <th class="num">Holm</th>
+            <th class="note-cell">Key Audited Metrics &amp; Epistemic Guardrails (P2-1..6)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>G1 · First Laws &amp; Ascent</strong></td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">18/18</td>
+            <td class="num">—</td>
+            <td class="note-cell">8-sector WC MonotoneOn ascent (bal 3.2e-5, RK2 0.235); Log-cavity contractive non-gradient flow (|Ψ|≤0.580, RK2 0.249, P2-4)</td>
+          </tr>
+          <tr>
+            <td><strong>G2 · Closed-Loop WC</strong></td>
+            <td><span class="pill pill-warn">FAIL (8/10)</span></td>
+            <td class="num">8/10</td>
+            <td class="num">5/5</td>
+            <td class="note-cell">med_dr 0.0010 (24W/0L vs open-loop 1.000; 23W/1L vs repelled_irls 5.07), 100% ×2/×3; mean AUROC 0.817&lt;0.88 from t=13 washboard traps (P2-1,6)</td>
+          </tr>
+          <tr>
+            <td><strong>G3 · Unordered Log-Cavity</strong></td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">9/9</td>
+            <td class="num">5/5</td>
+            <td class="note-cell">Purity 0.9989, F1 0.9946 (4/24 p=53 edge misses vs leaky_ac* 0.9987 F1, 8.4× cleaner ζ≤53 err 0.00118; pade* 0.9989 parity, P2-3)</td>
+          </tr>
+          <tr>
+            <td><strong>G4 · 4-Digit Euler &amp; Shift</strong></td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">7/7</td>
+            <td class="num">4/4</td>
+            <td class="note-cell">Zero-trial-div [1001..2808] smooth 0.9991 / hard 0.9942; &gt;53-rough [3481..4999] chance 0.4622 (finite Dmax=53, σ&gt;1 only; zero RH/PNT claim, P2-2,5)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function renderDualBars(svgId, rows, cA, cB, floorA) {
+    const svg = document.getElementById(svgId);
+    const lx = 84, rw = 126, top = 10, step = Math.floor((222 - top) / rows.length);
+    if (floorA !== null) {
+      const fx = lx + floorA * rw;
+      svg.appendChild(el("line", {
+        x1: fx.toFixed(1), y1: 4, x2: fx.toFixed(1), y2: top + rows.length * step - 4,
+        stroke: cA, "stroke-width": "1", "stroke-dasharray": "3,3", "stroke-opacity": "0.75"
+      }));
+    }
+    rows.forEach((r, i) => {
+      const y = top + i * step;
+      svg.appendChild(el("text", {
+        x: lx - 6, y: y + 9, "text-anchor": "end", "font-size": "9.2",
+        "font-family": "var(--mono)", fill: r.bold ? "var(--fg)" : "var(--muted-fg)",
+        "font-weight": r.bold ? "700" : "400"
+      }, r.label));
+      const wA = Math.max(2, r.a * rw);
+      const wB = Math.max(2, r.b * rw);
+      svg.appendChild(el("rect", {
+        x: lx, y: y, width: wA.toFixed(1), height: 7.5, rx: 2, fill: cA,
+        "fill-opacity": r.bold ? "0.98" : "0.72"
+      }));
+      svg.appendChild(el("rect", {
+        x: lx, y: y + 9, width: wB.toFixed(1), height: 7.5, rx: 2, fill: cB,
+        "fill-opacity": r.bold ? "0.95" : "0.68"
+      }));
+      svg.appendChild(el("text", {
+        x: (lx + Math.max(wA, wB) + 5).toFixed(1), y: y + 12,
+        "font-size": "8.5", "font-family": "var(--mono)", fill: "var(--muted-fg)"
+      }, r.note));
+    });
+  }
+
+  // Panel 1: Gate 3 Unordered Cavity
+  renderDualBars("g3-svg", [
+    { label: "log_dir_clr", a: 0.9989, b: 0.9946, bold: true, note: "1.00/.995 ζ:.12%" },
+    { label: "log_pade*", a: 0.9989, b: 0.9946, bold: false, note: "1.00/.995 ζ:.11%" },
+    { label: "leaky_ac*", a: 0.9976, b: 0.9987, bold: false, note: "1.00/.999 ζ:1.0%" },
+    { label: "leaky_pos", a: 0.8274, b: 0.9138, bold: false, note: ".83/.91 ζ:3.9%" },
+    { label: "sort_pipe", a: 0.8281, b: 0.8551, bold: false, note: ".83/.86 ζ:24%" },
+    { label: "shuf_pipe", a: 0.5852, b: 0.7015, bold: false, note: ".59/.70 ζ:24%" },
+    { label: "no_bounce", a: 0.3077, b: 0.4702, bold: false, note: ".31/.47 ζ:55%" },
+    { label: "log_frozen", a: 0.0533, b: 0.1013, bold: false, note: ".05/.10 fail" }
+  ], "var(--c3)", "var(--c2)", 0.98);
+
+  // Panel 2: Gate 4 Static 4-Digit Horizon + Medium Shift
+  (function () {
+    const svg = document.getElementById("g4-svg");
+    const lx = 92, rw = 124;
+    svg.appendChild(el("text", {
+      x: 4, y: 12, "font-size": "9.5", "font-weight": "650", fill: "var(--fg)"
+    }, "A. Zero-Trial-Div 4-Digit Euler Sieve (Dmax = 53)"));
+    const chanceX = lx + 0.50 * rw;
+    svg.appendChild(el("line", {
+      x1: chanceX.toFixed(1), y1: 18, x2: chanceX.toFixed(1), y2: 84,
+      stroke: "var(--muted-fg)", "stroke-width": "1", "stroke-dasharray": "3,3"
+    }));
+    const topRows = [
+      { label: "53-smooth 4D", v: 0.9991, c: "var(--c1)", note: "0.9991" },
+      { label: "hard spf≥17", v: 0.9942, c: "var(--c1)", note: "0.9942 (med 1.0)" },
+      { label: ">53-rough*", v: 0.4622, c: "var(--c6)", note: "0.4622 (horizon)" }
+    ];
+    topRows.forEach((r, i) => {
+      const y = 21 + i * 21;
+      svg.appendChild(el("text", {
+        x: lx - 6, y: y + 10, "text-anchor": "end", "font-size": "9",
+        "font-family": "var(--mono)", fill: "var(--muted-fg)"
+      }, r.label));
+      const w = Math.max(2, r.v * rw);
+      svg.appendChild(el("rect", {
+        x: lx, y: y + 1, width: w.toFixed(1), height: 11, rx: 2, fill: r.c, "fill-opacity": "0.9"
+      }));
+      svg.appendChild(el("text", {
+        x: (lx + w + 5).toFixed(1), y: y + 10, "font-size": "8.4",
+        "font-family": "var(--mono)", fill: "var(--muted-fg)"
+      }, r.note));
+    });
+
+    svg.appendChild(el("text", {
+      x: 4, y: 103, "font-size": "9.5", "font-weight": "650", fill: "var(--fg)"
+    }, "B. Unordered Medium Shift λ₁ → 1.37λ₁ (Ep2 Selectivity)"));
+    const shRows = [
+      { label: "log_dir_clr", v: 0.9902, bold: true, note: ".990 (23/24 F1=1)" },
+      { label: "unshifted", v: 0.9348, bold: false, note: ".935 (7/24 F1=1)" },
+      { label: "leaky_pos", v: 0.8858, bold: false, note: ".886 (24W/0L)" },
+      { label: "shuf_pipe", v: 0.6323, bold: false, note: ".632 (24W/0L)" },
+      { label: "frozen_ep1", v: 0.0001, bold: false, note: ".000 (misses λ₂)" }
+    ];
+    shRows.forEach((r, i) => {
+      const y = 112 + i * 23;
+      svg.appendChild(el("text", {
+        x: lx - 6, y: y + 10, "text-anchor": "end", "font-size": "9",
+        "font-family": "var(--mono)", fill: r.bold ? "var(--fg)" : "var(--muted-fg)",
+        "font-weight": r.bold ? "700" : "400"
+      }, r.label));
+      const w = Math.max(2, r.v * rw);
+      svg.appendChild(el("rect", {
+        x: lx, y: y + 1, width: w.toFixed(1), height: 11, rx: 2,
+        fill: r.bold ? "var(--c4)" : "var(--c6)", "fill-opacity": r.bold ? "0.96" : "0.68"
+      }));
+      svg.appendChild(el("text", {
+        x: (lx + w + 5).toFixed(1), y: y + 10, "font-size": "8.4",
+        "font-family": "var(--mono)", fill: "var(--muted-fg)"
+      }, r.note));
+    });
+  })();
+
+  // Panel 3: Gate 2 Closed-Loop Wave-Crystal
+  renderDualBars("g2-svg", [
+    { label: "closed_loop", a: 0.8170, b: 0.9936, bold: true, note: ".82 (med 1) dr:.001" },
+    { label: "scrambled_k*", a: 0.6979, b: 0.4966, bold: false, note: ".70 / lie .50" },
+    { label: "open_loop", a: 0.5327, b: 0.9935, bold: false, note: ".53 (17W/5L) dr:1.0" },
+    { label: "frozen_k", a: 0.5268, b: 0.5000, bold: false, note: ".53 (19W/5L) dr:21" },
+    { label: "leaky_ac", a: 0.5208, b: 0.4139, bold: false, note: ".52 (18W/6L) dr:53" },
+    { label: "repel_irls", a: 0.4896, b: 0.9814, bold: false, note: ".49 (19W/4L) dr:5.1" },
+    { label: "leaky_pos", a: 0.4554, b: 0.4233, bold: false, note: ".46 (20W/3L) dr:72" }
+  ], "var(--c1)", "var(--c2)", 0.88);
+
+  // Panel 4: Gate 2 24-World Breakdown + Stage-2 Washboard Trajectories
+  (function () {
+    const svg = document.getElementById("fk-svg");
+    // Top stacked bar of 24 worlds
+    const bx = 8, by = 16, bw = 310, bh = 18;
+    svg.appendChild(el("text", {
+      x: bx, y: 11, "font-size": "8.6", "font-weight": "650", fill: "var(--fg)"
+    }, "24 Worlds: 15 Exact 1.00 (incl. 2 n=1) · 6 (+1 FK) · 2 (+0.5) · 1 Split"));
+    const segs = [
+      { n: 15, c: "var(--ok)", txt: "15/24 (1.00)" },
+      { n: 6, c: "var(--c1)", txt: "6 (+1)" },
+      { n: 2, c: "var(--c4)", txt: "2" },
+      { n: 1, c: "var(--bad)", txt: "1" }
+    ];
+    let curX = bx;
+    segs.forEach((s) => {
+      const w = (s.n / 24) * bw;
+      svg.appendChild(el("rect", {
+        x: curX.toFixed(1), y: by, width: Math.max(1, w - 1.5).toFixed(1), height: bh,
+        rx: 3, fill: s.c, "fill-opacity": "0.88"
+      }));
+      if (w > 26) {
+        svg.appendChild(el("text", {
+          x: (curX + w / 2).toFixed(1), y: by + 12.5, "text-anchor": "middle",
+          "font-size": "8.5", "font-family": "var(--mono)", "font-weight": "700", fill: "#0b1220"
+        }, s.txt));
+      }
+      curX += w;
+    });
+
+    // Bottom trajectory plot: t in [0, 27], med_e in [0, 3.8]
+    const px = 38, py = 54, pw = 266, ph = 136;
+    const tMax = 27.0, eMax = 3.8;
+    function tx(t) { return px + (t / tMax) * pw; }
+    function ty(e) { return py + ph - (Math.min(eMax, Math.max(0, e)) / eMax) * ph; }
+
+    // Axes & washboard ramp zone [13, 19]
+    svg.appendChild(el("rect", {
+      x: tx(13).toFixed(1), y: py, width: (tx(19) - tx(13)).toFixed(1), height: ph,
+      fill: "var(--c1)", "fill-opacity": "0.09"
+    }));
+    svg.appendChild(el("line", {
+      x1: tx(13).toFixed(1), y1: py, x2: tx(13).toFixed(1), y2: py + ph,
+      stroke: "var(--c1)", "stroke-width": "1", "stroke-dasharray": "3,3"
+    }));
+    svg.appendChild(el("text", {
+      x: tx(13) + 3, y: py + 10, "font-size": "8.2", "font-family": "var(--mono)", fill: "var(--c1)"
+    }, "t=13 washboard ON"));
+
+    // Horizontal reference lines: e = 1.0 (+1 trough), e = 0.50 (ridge), e = 0.0 (origin)
+    [
+      { e: 1.0, lbl: "+1.0", col: "var(--c1)", dash: "2,2" },
+      { e: 0.5, lbl: "+0.5", col: "var(--c4)", dash: "4,2" },
+      { e: 0.0, lbl: " 0.0", col: "var(--ok)", dash: "" }
+    ].forEach((g) => {
+      const y = ty(g.e);
+      const attrs = { x1: px, y1: y.toFixed(1), x2: px + pw, y2: y.toFixed(1), stroke: g.col, "stroke-width": "0.9", "stroke-opacity": "0.7" };
+      if (g.dash) attrs["stroke-dasharray"] = g.dash;
+      svg.appendChild(el("line", attrs));
+      svg.appendChild(el("text", {
+        x: px - 4, y: (y + 3).toFixed(1), "text-anchor": "end",
+        "font-size": "8.2", "font-family": "var(--mono)", fill: g.col
+      }, g.lbl));
+    });
+
+    // Audited trajectories
+    const curves = [
+      { col: "var(--ok)", lbl: "1400102 → 0.0006", pts: [[0, 2.4185], [6.5, 1.18], [13, 0.4319], [19, 0.0522], [27, 0.0006]] },
+      { col: "var(--c1)", lbl: "1400101 → 0.9993 (+1 trap)", pts: [[0, 3.7049], [6.5, 1.95], [13, 0.7531], [19, 0.9157], [27, 0.9993]] },
+      { col: "var(--c4)", lbl: "1400103 → 0.3528 (ridge)", pts: [[0, 2.3456], [6.5, 1.26], [13, 0.5766], [19, 0.4668], [27, 0.3528]] }
+    ];
+    curves.forEach((c) => {
+      const d = c.pts.map((p, idx) => (idx === 0 ? "M" : "L") + tx(p[0]).toFixed(1) + "," + ty(p[1]).toFixed(1)).join(" ");
+      svg.appendChild(el("path", { d: d, fill: "none", stroke: c.col, "stroke-width": "2" }));
+      c.pts.forEach((p) => {
+        svg.appendChild(el("circle", { cx: tx(p[0]).toFixed(1), cy: ty(p[1]).toFixed(1), r: "2.6", fill: c.col }));
+      });
+    });
+
+    [0, 13, 19, 27].forEach((t) => {
+      svg.appendChild(el("text", {
+        x: tx(t).toFixed(1), y: py + ph + 13, "text-anchor": "middle",
+        "font-size": "8.3", "font-family": "var(--mono)", fill: "var(--muted-fg)"
+      }, "t=" + t));
+    });
+  })();
+})();
+</script>
+</body>
+</html>
