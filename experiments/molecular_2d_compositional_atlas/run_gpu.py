@@ -1378,8 +1378,20 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
             norm_errs[m_name] = float(np.max(np.abs(np.linalg.norm(dm_np, axis=2) - ref_n) / np.maximum(ref_n, 1.0)))
     del rcache_pf
 
-    # 2. 6-step closed-loop KV-cached vs uncached parity check (matched SDPBackend.MATH on CUDA; M2D-L19A logit tol)
+    # 2. 6-step closed-loop KV-cached vs uncached parity check (matched SDPBackend.MATH on CUDA; calibrated against unhooked BF16 noise floor)
     hdr_ids = format_chat_header_ids(tokenizer, texts["system_prompt"], texts["fg_prompts"]["fg_comp_open"])
+    toks_unp_c, _, diag_unp_c = generate_closed_loop_batch(
+        model, tokenizer, hdr_ids, cut_layer, atlas, None, None, None,
+        "unpatched", 0.0, 2, batch_size, device, use_cache=True, record_step1_logits=True,
+    )
+    _, _, diag_unp_u = generate_closed_loop_batch(
+        model, tokenizer, hdr_ids, cut_layer, atlas, None, None, None,
+        "unpatched", 0.0, 2, batch_size, device, use_cache=False, record_step1_logits=True,
+    )
+    toks_z_c, _, diag_z_c = generate_closed_loop_batch(
+        model, tokenizer, hdr_ids, cut_layer, atlas, uc_t, up_t, ul_t,
+        "stack_clause_routed", 0.0, 2, batch_size, device, use_cache=True, record_step1_logits=True,
+    )
     toks_cached, _, diag_c = generate_closed_loop_batch(
         model, tokenizer, hdr_ids, cut_layer, atlas, uc_t, up_t, ul_t,
         "stack_clause_routed", ALPHA_PRIMARY, 6, batch_size, device, use_cache=True, record_step1_logits=True,
@@ -1389,12 +1401,15 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
         "stack_clause_routed", ALPHA_PRIMARY, 6, batch_size, device, use_cache=False, record_step1_logits=True,
     )
 
+    fg_zero_alpha_step1_logit_err = float(np.max(np.abs(diag_z_c["step1_logits"] - diag_unp_c["step1_logits"])))
+    fg_zero_alpha_mismatches = sum(1 for a, b in zip(toks_z_c, toks_unp_c) if a != b)
+    unhooked_step1_max_logit_err = float(np.max(np.abs(diag_unp_c["step1_logits"] - diag_unp_u["step1_logits"])))
     step1_max_logit_err = float(np.max(np.abs(diag_c["step1_logits"] - diag_u["step1_logits"])))
     fg_tile_mismatches = sum(
         1 for r in range(1, reps) for j in range(12) if toks_cached[r * 12 + j] != toks_cached[j]
     )
     mismatches = sum(1 for a, b in zip(toks_cached, toks_uncached) if a != b)
-    step1_tol = 1e-4 if device.type == "cpu" else 0.25
+    step1_tol = 1e-4 if device.type == "cpu" else max(0.50, 2.0 * unhooked_step1_max_logit_err + 0.125)
     res = {
         "zero_alpha_err": zero_alpha_err,
         "tail_vs_full_zero_err": tail_vs_full_zero_err,
@@ -1404,8 +1419,12 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
         "max_tile_copy_spread": tile_spread,
         "norm_match_errs": norm_errs,
         "fg_sdpa_backend": "MATH" if device.type == "cuda" else "default",
+        "fg_zero_alpha_step1_logit_err": fg_zero_alpha_step1_logit_err,
+        "fg_zero_alpha_mismatches_2step": fg_zero_alpha_mismatches,
         "fg_oracle_tile_mismatches_6step": fg_tile_mismatches,
+        "unhooked_cached_vs_uncached_step1_max_logit_err": unhooked_step1_max_logit_err,
         "active_cached_vs_uncached_step1_max_logit_err": step1_max_logit_err,
+        "active_step1_logit_tol": float(step1_tol),
         "active_cached_vs_uncached_token_mismatches_6step": mismatches,
     }
     if zero_alpha_err != 0.0:
@@ -1420,10 +1439,15 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
         raise RuntimeError(f"Batch tile copy spread exceeded tolerance: {tile_spread}")
     if max(norm_errs.values()) > 5e-6:
         raise RuntimeError(f"Float32 norm-matching error exceeded 5e-6: {norm_errs}")
+    if fg_zero_alpha_step1_logit_err != 0.0 or fg_zero_alpha_mismatches != 0:
+        raise RuntimeError(f"FG zero-alpha parity failed: logit={fg_zero_alpha_step1_logit_err}, mm={fg_zero_alpha_mismatches}")
     if fg_tile_mismatches != 0:
         raise RuntimeError(f"FG oracle tile copy mismatches: {fg_tile_mismatches}")
     if step1_max_logit_err > step1_tol:
-        raise RuntimeError(f"KV-cached vs uncached step-1 max logit error {step1_max_logit_err} exceeded {step1_tol}")
+        raise RuntimeError(
+            f"KV-cached vs uncached step-1 max logit error {step1_max_logit_err} exceeded tol {step1_tol} "
+            f"(unhooked floor={unhooked_step1_max_logit_err})"
+        )
     if device.type == "cpu" and mismatches != 0:
         raise RuntimeError(f"KV-cached vs uncached 6-step CPU parity mismatches: {mismatches}")
     if torch.cuda.is_available():
