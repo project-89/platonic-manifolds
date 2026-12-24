@@ -353,6 +353,28 @@ def analyze_4axis_subspace_geometry(
 # ---------------------------------------------------------------------------
 # Track A: Cached Late-Layer 8-Way Joint 2D+3D Forced-Choice Engine
 # ---------------------------------------------------------------------------
+def _expand_layer_kwargs_batch(kw_1: dict, batch_size: int) -> dict:
+    """Safely expand any batch-dim=1 tensors inside pre-cut layer kwargs to `batch_size`."""
+    import torch
+
+    out = {}
+    for k, v in kw_1.items():
+        if isinstance(v, torch.Tensor):
+            if v.ndim >= 2 and v.shape[0] == 1 and k in ("attention_mask", "position_ids"):
+                out[k] = v.expand(batch_size, *v.shape[1:])
+            else:
+                out[k] = v
+        elif isinstance(v, tuple):
+            # e.g., rotary position_embeddings = (cos, sin) with shape (1, T, head_dim)
+            out[k] = tuple(
+                t.expand(batch_size, *t.shape[1:]) if (isinstance(t, torch.Tensor) and t.ndim >= 2 and t.shape[0] == 1) else t
+                for t in v
+            )
+        else:
+            out[k] = v
+    return out
+
+
 def precompute_joint8_cache(
     model,
     tok,
@@ -365,7 +387,7 @@ def precompute_joint8_cache(
     device: str,
     check_zero_parity: bool = False,
 ) -> Dict[str, object]:
-    """Precompute prefix hidden states + per-token 3-axis local fields (add/cr/ortho/cr_ortho) for 8 joint candidates."""
+    """Precompute B=1 prefix hidden states + per-token 3-axis local fields (add/cr/ortho/cr_ortho) for 8 joint candidates."""
     import torch
     import torch.nn.functional as F
 
@@ -398,19 +420,17 @@ def precompute_joint8_cache(
     with torch.inference_mode():
         for ci, cids in enumerate(c_ids_list):
             full_ids = p_ids + cids
-            ids_b = torch.tensor(full_ids, dtype=torch.long, device=device).unsqueeze(0).expand(BATCH_SIZE, -1)
-            attn_b = torch.ones_like(ids_b)
-            h_pre, kw_pre = _capture_pre_cut(model, ids_b, attn_b, layer)
+            ids_1 = torch.tensor(full_ids, dtype=torch.long, device=device).unsqueeze(0)
+            attn_1 = torch.ones_like(ids_1)
+            h_pre_1, kw_pre_1 = _capture_pre_cut(model, ids_1, attn_1, layer)
 
-            # Exact unmodified baseline log-prob (from tail with field=None, verified vs full model when requested)
-            h_tail0 = _forward_tail(model, h_pre[:1], kw_pre, layer, ast, None)
+            # Exact unmodified baseline log-prob (verified vs full model when requested)
+            h_tail0 = _forward_tail(model, h_pre_1, kw_pre_1, layer, ast, None)
             logits0 = model.lm_head(h_tail0[0, ast - 1 : ast - 1 + len(cids), :]).float()
             lsm0 = F.log_softmax(logits0, dim=-1)
             base_lp = float(np.mean([lsm0[j, cids[j]].item() for j in range(len(cids))]))
 
             if check_zero_parity:
-                ids_1 = ids_b[:1]
-                attn_1 = attn_b[:1]
                 h_full = model.model(input_ids=ids_1, attention_mask=attn_1, use_cache=False, return_dict=True).last_hidden_state
                 logits_f = model.lm_head(h_full[0, ast - 1 : ast - 1 + len(cids), :]).float()
                 lsm_f = F.log_softmax(logits_f, dim=-1)
@@ -418,7 +438,7 @@ def precompute_joint8_cache(
                 max_zero_parity_err = max(max_zero_parity_err, abs(base_lp - full_lp))
 
             # Precompute local per-token basis matrices on unmodified h_sub (S, D)
-            h_sub = h_pre[0, ast:, :].float()  # (S, D)
+            h_sub = h_pre_1[0, ast:, :].float()  # (S, D)
             v_axes = []
             lse_axes = []
             for ax in JOINT_AXES_3:
@@ -456,8 +476,8 @@ def precompute_joint8_cache(
                 "c_ids": cids,
                 "c_text": cands[ci],
                 "base_lp": base_lp,
-                "h_pre": h_pre,
-                "kw_pre": kw_pre,
+                "h_pre_1": h_pre_1,
+                "kw_pre_1": kw_pre_1,
                 "V_modes": {
                     "stack_add": V_add,
                     "stack_cr": V_cr,
@@ -519,15 +539,15 @@ def score_joint8_cached_tail(
             cids = sp["c_ids"]
             c_len = len(cids)
             cids_t = torch.tensor(cids, dtype=torch.long, device=device)  # (c_len,)
-            h_pre = sp["h_pre"]
-            kw_pre = sp["kw_pre"]
+            h_pre_b = sp["h_pre_1"].expand(BATCH_SIZE, -1, -1)
+            kw_pre_b = _expand_layer_kwargs_batch(sp["kw_pre_1"], BATCH_SIZE)
             blp = float(sp["base_lp"])
 
             for ti in range(n_tiles):
                 s0 = ti * BATCH_SIZE
                 u_t = torch.tensor(u_pad[s0 : s0 + BATCH_SIZE], dtype=torch.float32, device=device)  # (B, 3)
                 field = float(alpha) * torch.einsum("sdk,bk->bsd", V_use, u_t)  # (B, S, D)
-                h_tail = _forward_tail(model, h_pre, kw_pre, layer, ast, field)
+                h_tail = _forward_tail(model, h_pre_b, kw_pre_b, layer, ast, field)
                 logits = model.lm_head(h_tail[:, ast - 1 : ast - 1 + c_len, :]).float()  # (B, c_len, V)
                 lsm = F.log_softmax(logits, dim=-1)
                 # Gather exact target token log-probs
