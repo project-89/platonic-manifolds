@@ -26,7 +26,6 @@ from .speak3d_physics import (
     N_PERM,
     binary_free_gen_pair_scores,
     component_bootstrap_ci,
-    component_sign_flip_pvalue,
     holm_bonferroni,
     make_molecule_reassignments,
 )
@@ -40,7 +39,9 @@ from .tare3d_gpu import (
 )
 from .tare3d_physics import (
     bounded_mean_kl_diff_pvalue,
+    compute_tare3d_molecular_doses,
     exact_discordant_pair_pvalue,
+    exact_paired_mse_win_pvalue,
     run_living_switching_suite,
     stratified_transcript_randomization_pvalue,
 )
@@ -286,7 +287,10 @@ def _evaluate_t1_recipient(
         "tare_only_bc_zero": bool(parsed["tare_only_dyn"]["both_correct"] == 0.0),
         "swap_disc_lt_050": bool(swap["pair_disc"] < 0.50),
         "r6_all_cells_positive_gain": bool(r6_all_cells_positive),
-        "gpu_cpu_reassign_exact_ge_99": bool(gpu_cpu_check["exact_text_match_frac"] >= 0.99),
+        "gpu_cpu_reassign_exact_100": bool(
+            gpu_cpu_check["exact_text_match_frac"] == 1.0
+            and gpu_cpu_check["exact_tid_match_frac"] == 1.0
+        ),
     }
     hygiene_ok = all(hygiene.values())
 
@@ -478,17 +482,29 @@ def _evaluate_qwen_chiral_locked(b3: dict, s_ch_live: np.ndarray, doses_npz: Dic
         mk: _evaluate_mirror_identity(mrec, domain="chiral", lead_in=lead, require_geometric=True)
         for mk, mrec in b3["mirror_arms"].items()
     }
+    blind_mirror_exact_100 = bool(
+        mirror_audits["tared_e3_mirror_blind"]["identical_text_frac"] == 1.0
+        and mirror_audits["tared_e3_mirror_blind"]["identical_token_ids_frac"] == 1.0
+        and mirror_audits["tared_blind_2d"]["identical_text_frac"] == 1.0
+        and mirror_audits["tared_blind_2d"]["identical_token_ids_frac"] == 1.0
+    )
 
     # Second-seed conformer replication agreement (C_test_rep2 vs first 60 pairs of C_test_ind)
     rep2_out = {}
     for rk, rrec in b3["rep2_arms"].items():
         p_r2 = _parse_arm(rrec, domain="chiral", lead_in=lead, require_geometric=True, tag=f"rep2:{rk}")
-        p_r1 = parsed[rk]
+        seed1_key = "tared_live" if rk == "tared_chiral_live" else rk
+        p_r1 = parsed[seed1_key]
+        r1_raw = b3["arms"][seed1_key]
         n_rep = p_r2["n_pairs"]
         bc1 = p_r1["both_correct_vec"][:n_rep]
         bc2 = p_r2["both_correct_vec"]
         l1 = p_r1["labels"][: 2 * n_rep]
         l2 = p_r2["labels"]
+        t1 = r1_raw["texts"][: 2 * n_rep]
+        t2 = rrec["texts"]
+        id1 = r1_raw["token_ids"][: 2 * n_rep]
+        id2 = rrec["token_ids"]
         # Dose sign reproducibility across independent conformer seeds
         src_k = rk.replace("tared_", "")
         d1 = doses_npz[f"chiral_ind__{src_k}"][: 2 * n_rep]
@@ -497,11 +513,14 @@ def _evaluate_qwen_chiral_locked(b3: dict, s_ch_live: np.ndarray, doses_npz: Dic
         pdiff2 = d2[1::2] - d2[0::2]
         rep2_out[rk] = {
             "n_pairs": n_rep,
+            "seed1_key": seed1_key,
             "seed1_both_correct": float(np.mean(bc1)),
             "seed2_both_correct": float(np.mean(bc2)),
             "seed2_both_reversed": p_r2["both_reversed"],
             "pair_bc_agreement_frac": float(np.mean(bc1 == bc2)),
             "mol_verdict_agreement_frac": float(np.mean([a == b for a, b in zip(l1, l2)])),
+            "mol_text_agreement_frac": float(np.mean([a == b for a, b in zip(t1, t2)])),
+            "mol_tid_agreement_frac": float(np.mean([a == b for a, b in zip(id1, id2)])),
             "partner_dose_diff_sign_agreement": float(np.mean(np.sign(pdiff1) == np.sign(pdiff2))),
         }
 
@@ -551,6 +570,7 @@ def _evaluate_qwen_chiral_locked(b3: dict, s_ch_live: np.ndarray, doses_npz: Dic
             "vs_blind_2d": exact_discordant_pair_pvalue(live["both_correct_vec"], parsed["tared_blind_2d"]["both_correct_vec"]),
         },
         "randomization": {"gpu_vs_cpu_check": gpu_cpu_check, "stratified_9999_bc": rand_bc},
+        "blind_mirror_identity_exact_100": blind_mirror_exact_100,
         "mirror_audits": mirror_audits,
         "rep2_replication": rep2_out,
         "perturbation_curves": pert_out,
@@ -583,25 +603,28 @@ def _evaluate_t4_descriptive(raw_npz: Dict[str, np.ndarray], t4_meta: dict, y_c:
             ct = mt - float(np.mean(m0_t))
             ya = y_c * ca
             yt = y_c * ct
-            # Per-molecule outcomes collapsed to pair means (independent structural components!)
+            # Strictly mutually exclusive 5-way sign contingency partition (sums to exact 1.0!)
             strict_rev = ((ya > delta) & (yt < -delta)).astype(np.float64)
             strict_rev_pair = 0.5 * (strict_rev[0::2] + strict_rev[1::2])
             raw_rev = ((y_c * ma > 0.0) & (y_c * mt < 0.0)).astype(np.float64)
-            both_same_pos = ((ya > 0.0) & (yt > 0.0)).astype(np.float64)
-            both_same_neg = ((ya < 0.0) & (yt < 0.0)).astype(np.float64)
+            both_same_pos = ((ya > delta) & (yt > delta)).astype(np.float64)
+            both_same_neg = ((ya < -delta) & (yt < -delta)).astype(np.float64)
             wrong_rev = ((ya < -delta) & (yt > delta)).astype(np.float64)
             ties = ((np.abs(ya) <= delta) | (np.abs(yt) <= delta)).astype(np.float64)
+            part_sum = float(np.mean(strict_rev + wrong_rev + both_same_pos + both_same_neg + ties))
+            require(abs(part_sum - 1.0) <= 1e-12, f"T4 contingency partition sum != 1.0: {part_sum}")
             arm_res[aname] = {
                 "strict_bilateral_reversal_rate": float(np.mean(strict_rev_pair)),
                 "raw_margin_reversal_rate": float(np.mean(raw_rev)),
                 "away_centered_acc": float(np.mean(ya > 0.0)),
                 "toward_centered_acc_reversed": float(np.mean(yt < 0.0)),
-                "contingency": {
+                "contingency_mutually_exclusive": {
                     "away_pos_toward_neg_gt_delta": float(np.mean(strict_rev)),
                     "away_neg_toward_pos_gt_delta": float(np.mean(wrong_rev)),
-                    "both_same_positive_sign": float(np.mean(both_same_pos)),
-                    "both_same_negative_sign": float(np.mean(both_same_neg)),
+                    "both_same_pos_gt_delta": float(np.mean(both_same_pos)),
+                    "both_same_neg_lt_neg_delta": float(np.mean(both_same_neg)),
                     "within_delta_tie_frac": float(np.mean(ties)),
+                    "partition_sum": part_sum,
                 },
                 "mean_y_c_away": float(np.mean(ya)),
                 "mean_y_c_toward": float(np.mean(yt)),
@@ -667,18 +690,16 @@ def _evaluate_t5_compound(
             c_mse = ph["arms"][ctrl]["per_pair_mse"]
             red = c_mse - live_mse  # positive = living_clr_cont has LOWER MSE!
             m_r, lo_r, hi_r = component_bootstrap_ci(red, tag=f"T5cpu:{pname}:{ctrl}")
-            p_r = component_sign_flip_pvalue(red, tag=f"T5cpu:{pname}:{ctrl}", n_perm=N_PERM)
+            win_res = exact_paired_mse_win_pvalue(live_mse, c_mse)
             contrasts_mse[f"vs_{ctrl}"] = {
-                "mse_live": float(np.mean(live_mse)),
-                "mse_ctrl": float(np.mean(c_mse)),
-                "mse_reduction": m_r,
-                "ci95": [lo_r, hi_r],
-                "p_value": p_r,
+                **win_res,
+                "mse_reduction_ci95": [lo_r, hi_r],
             }
-            if pname in ("phase2_C", "phase3_A2") and ctrl in ("prev_env_frozen", "static_uniform", "static_live_lambda_matched"):
-                t5b_cpu_pvals[f"{pname}_mse_vs_{ctrl}"] = p_r
+            # Reconciled TARE3D_AMENDMENT_V1 mandatory confirmatory baseline set (4 controls on BOTH CPU & speech!)
+            if pname in ("phase2_C", "phase3_A2") and ctrl in ("prev_env_frozen", "static_uniform", "static_live_lambda_matched", "shuffled_cal"):
+                t5b_cpu_pvals[f"{pname}_mse_vs_{ctrl}"] = win_res["p_value"]
 
-        # Integrated transient regret over [0, 128]
+        # Integrated transient regret over [0, 128] using exact finite-sample componentwise paired MSE win test!
         tr_live = ph["transient"]["living_clr_cont"]
         tr_rest = ph["transient"]["restarted_living_clr"]
         transient_summary = {
@@ -686,15 +707,11 @@ def _evaluate_t5_compound(
             "restarted_living_clr_time_avg_mse": tr_rest["time_avg_test_mse"],
             "living_clr_cont_time_avg_l_pair": tr_live["time_avg_test_l_pair"],
             "restarted_living_clr_time_avg_l_pair": tr_rest["time_avg_test_l_pair"],
-            "p_cont_vs_restarted_time_avg_mse": component_sign_flip_pvalue(
-                tr_rest["per_pair_time_avg_mse"] - tr_live["per_pair_time_avg_mse"],
-                tag=f"T5tr:{pname}:cont_vs_rest",
-                n_perm=N_PERM,
+            "cont_vs_restarted_time_avg_mse": exact_paired_mse_win_pvalue(
+                tr_live["per_pair_time_avg_mse"], tr_rest["per_pair_time_avg_mse"]
             ),
-            "p_cont_vs_prev_frozen_time_avg_mse": component_sign_flip_pvalue(
-                ph["arms"]["prev_env_frozen"]["per_pair_mse"] - tr_live["per_pair_time_avg_mse"],
-                tag=f"T5tr:{pname}:cont_vs_prev",
-                n_perm=N_PERM,
+            "cont_vs_prev_frozen_time_avg_mse": exact_paired_mse_win_pvalue(
+                tr_live["per_pair_time_avg_mse"], ph["arms"]["prev_env_frozen"]["per_pair_mse"]
             ),
             "checkpoints_live": [
                 {k: v for k, v in cp.items() if k != "per_pair_mse"} for cp in tr_live["checkpoints"]
@@ -720,11 +737,11 @@ def _evaluate_t5_compound(
     ):
         live_v = p_map[f"{prefix}living_clr_cont"]["both_correct_vec"]
         s_contrasts = {}
-        for ctrl_suf in ("prev_env_frozen", "static_uniform", "static_live_lam", "avail_static", "kta_static", "restarted_clr", "shadow_grad", "shuffled_cal"):
+        for ctrl_suf in ("prev_env_frozen", "static_uniform", "static_live_lam", "avail_static", "kta_static", "direct_single", "restarted_clr", "shadow_grad", "shuffled_cal"):
             c_v = p_map[f"{prefix}{ctrl_suf}"]["both_correct_vec"]
             res_c = exact_discordant_pair_pvalue(live_v, c_v)
             s_contrasts[f"vs_{ctrl_suf}"] = res_c
-            if ctrl_suf in ("prev_env_frozen", "static_live_lam"):
+            if ctrl_suf in ("prev_env_frozen", "static_uniform", "static_live_lam", "shuffled_cal"):
                 speech_pvals[f"{label}_vs_{ctrl_suf}"] = res_c["p_value"]
         speech_summary[label] = {
             "arms": {k: _strip_vecs(v) for k, v in p_map.items()},
@@ -900,7 +917,10 @@ def run_analysis(*, verify_only: bool = False) -> Dict[str, object]:
     p_T1 = float(max(t1_q["p_recipient"], t1_o["p_recipient"]))
 
     # 3. Evaluate T2 Descriptive (4 new ring prompts, both models, UNAVAILABLE at Commit 1b -> p_T2 = 1.0)
-    t2_desc: Dict[str, dict] = {}
+    t2_desc: Dict[str, object] = {
+        "confirmatory_status": "UNAVAILABLE (0/4 prompts qualified on Qwen and 0/4 on OLMo-2 in Commit-1b screen)",
+        "shuffled_prompt_tare_status": "UNAVAILABLE (0/4 T2 prompts qualified; no calibrated prompt offsets to shuffle)",
+    }
     for mk, tr_m in (("qwen", tr_qwen), ("olmo2", tr_olmo)):
         t2_desc[mk] = {}
         for pid, prec in tr_m["t2_new_ring_descriptive"].items():
@@ -952,6 +972,12 @@ def run_analysis(*, verify_only: bool = False) -> Dict[str, object]:
                 mk: _evaluate_mirror_identity(mrec, domain="chiral", lead_in=lead, require_geometric=True)
                 for mk, mrec in prec["mirror_arms"].items()
             }
+            row_t3["blind_mirror_identity_exact_100"] = bool(
+                row_t3["mirror_audits"]["tared_e3_mirror_blind"]["identical_text_frac"] == 1.0
+                and row_t3["mirror_audits"]["tared_e3_mirror_blind"]["identical_token_ids_frac"] == 1.0
+                and row_t3["mirror_audits"]["tared_blind_2d"]["identical_text_frac"] == 1.0
+                and row_t3["mirror_audits"]["tared_blind_2d"]["identical_token_ids_frac"] == 1.0
+            )
         t3_desc[pid] = row_t3
 
     # 5. Secondary OLMo-2 ring_direct_2
@@ -1020,7 +1046,8 @@ def run_analysis(*, verify_only: bool = False) -> Dict[str, object]:
         "T4_descriptive": t4_desc,
         "T5": t5_res,
         "secondary_olmo2_ring_direct_2": sec_rd_parsed,
-        "normalization_audits": doses_lock["normalization_audits"],
+        "normalization_audits_pre_run_orientation_blind": doses_lock["normalization_audits"],
+        "normalization_audits_post_run_signed": compute_tare3d_molecular_doses(bundle, compute_test_metrics=True)["normalization_audits"],
     }
 
     summary_bytes = (json.dumps(summary, indent=2, sort_keys=True) + "\n").encode("utf-8")

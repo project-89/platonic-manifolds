@@ -38,7 +38,11 @@ from .ring3d_cohort import (
     embed_and_extract_m3d23,
     max_ecfp4_against_ref,
 )
-from .ring3d_physics import extract_m3d23_molecule_features
+from .ring3d_physics import (
+    build_stereo_blind_graph_2d,
+    extract_m3d23_molecule_features,
+    extract_stereo_blind_cores,
+)
 from .speak3d_cohort import (
     _has_any_nonaromatic_ring,
     _normalize_feats,
@@ -71,20 +75,18 @@ REP2_N_PAIRS = 60  # Exact 2 GPU tiles (120 mols) for second-seed independent co
 
 
 def _extract_ring_puckering_avg(mol_h: Chem.Mol, conf_ids: Sequence[int], ring_size: int) -> Tuple[float, float]:
-    """Post-inclusion Cremer-Pople Q and |cos theta| averaged across K_CONF conformers."""
-    ri = mol_h.GetRingInfo()
-    target_ring = None
-    for ring in ri.AtomRings():
-        if len(ring) == ring_size and any(not mol_h.GetAtomWithIdx(int(idx)).GetIsAromatic() for idx in ring):
-            target_ring = [int(idx) for idx in ring]
-            break
-    if target_ring is None:
-        return float("nan"), float("nan")
-    # Verify cyclic bond order
+    """Post-inclusion Cremer-Pople Q and |cos theta| on the EXACT stereo-addressed ring averaged over K_CONF conformers."""
+    mol_nh = Chem.RemoveHs(mol_h)
+    g2 = build_stereo_blind_graph_2d(mol_nh)
+    ci = extract_stereo_blind_cores(g2)
+    ring_tuples = [t for t in ci["tuples"] if t["kind"] == "ring"]
+    require(len(ring_tuples) == 1, f"Expected unique stereo-addressed ring tuple, got {len(ring_tuples)}")
+    target_ring = [int(idx) for idx in ring_tuples[0]["core"]]
+    require(len(target_ring) == ring_size, f"Stereo-addressed ring len {len(target_ring)} != ring_size {ring_size}")
+    # Verify cyclic bond order on mol_h (heavy atom indices 0..n_heavy-1 preserved identically under AddHs!)
     for k in range(ring_size):
         u, v = target_ring[k], target_ring[(k + 1) % ring_size]
-        if mol_h.GetBondBetweenAtoms(u, v) is None:
-            return float("nan"), float("nan")
+        require(mol_h.GetBondBetweenAtoms(u, v) is not None, f"Non-adjacent ring atoms ({u},{v}) in stereo core")
     qs: List[float] = []
     cs: List[float] = []
     for cid in conf_ids:
@@ -769,15 +771,112 @@ def export_doses_bundle() -> None:
     print(f"       doses_lock.json sha256={digest(dl_path)}", flush=True)
 
 
+def recompute_b_test_puckering_in_place(workers: int = 8) -> None:
+    """Recompute ONLY the post-inclusion Cremer-Pople puckering arrays on the ALREADY-SEALED B_test cohort
+    using the exact stereo-addressed ring (resolving R1 P1-4), preserving prior cohort_bundle/cohort_lock
+    under v1_puckering_pre_r1/ and asserting bit-for-bit identity of ALL molecular feature arrays!
+    """
+    import shutil
+
+    bundle_path = OUT_DIR / "cohort_bundle.npz"
+    lock_path = OUT_DIR / "cohort_lock.json"
+    archive_dir = OUT_DIR / "v1_puckering_pre_r1"
+    archive_dir.mkdir(parents=True, exist_ok=True)
+    if not (archive_dir / "cohort_lock.json").exists():
+        shutil.copy2(lock_path, archive_dir / "cohort_lock.json")
+    if not (archive_dir / "cohort_bundle.npz").exists():
+        shutil.copy2(bundle_path, archive_dir / "cohort_bundle.npz")
+
+    lock_doc = json.loads(lock_path.read_text(encoding="utf-8"))
+    raw = np.load(bundle_path)
+    bundle = {k: raw[k].copy() for k in raw.files}
+
+    b_sp = lock_doc["splits"]["B_test"]
+    cell_ids = bundle["B_test__cell_id"]
+    n_b = int(b_sp["n_pairs"])
+    jobs = []
+    for i in range(n_b):
+        rs, rd = B_CELLS[int(cell_ids[i])]
+        jobs.append({
+            "cohort": "B_single",
+            "flat_smi": b_sp["flat_smis"][i],
+            "neg_smi": b_sp["neg_smis"][i],
+            "pos_smi": b_sp["pos_smis"][i],
+            "neg_lbl": "cis",
+            "pos_lbl": "trans",
+            "meta": {"ring_size": rs, "ring_dist": rd},
+        })
+
+    print(f"[puckering] Re-embedding {n_b} sealed B_test pairs to verify bit-exact features & extract exact stereo-addressed ring Q...", flush=True)
+    with ProcessPoolExecutor(max_workers=workers) as ex:
+        recs = list(ex.map(_embed_pair_worker_m3d26, jobs))
+    require(all(r is not None for r in recs), "B_test re-embedding failed during puckering recomputation")
+
+    # Verify bit-for-bit identity of NormalBundle_Resolvent & Blind_2D against sealed bundle!
+    for i, r in enumerate(recs):
+        require(np.array_equal(r["f_neg"]["NormalBundle_Resolvent"], bundle["B_test__NormalBundle_Resolvent"][2 * i]), f"NB neg drift at pair {i}")
+        require(np.array_equal(r["f_pos"]["NormalBundle_Resolvent"], bundle["B_test__NormalBundle_Resolvent"][2 * i + 1]), f"NB pos drift at pair {i}")
+        require(np.array_equal(r["f_neg"]["Blind_2D"], bundle["B_test__Blind_2D"][2 * i]), f"B2D neg drift at pair {i}")
+        require(np.array_equal(r["f_pos"]["Blind_2D"], bundle["B_test__Blind_2D"][2 * i + 1]), f"B2D pos drift at pair {i}")
+
+    old_Q = bundle["B_test__cremer_pople_Q"].copy()
+    new_Q: List[float] = []
+    new_cos: List[float] = []
+    for r in recs:
+        pk = r["puckering"]
+        new_Q.extend([pk["Q_neg"], pk["Q_pos"]])
+        new_cos.extend([pk["abs_cos_neg"], pk["abs_cos_pos"]])
+    new_Q_arr = np.array(new_Q, dtype=np.float64)
+    new_cos_arr = np.array(new_cos, dtype=np.float64)
+
+    changed_pairs = [i for i in range(n_b) if (abs(new_Q_arr[2 * i] - old_Q[2 * i]) > 1e-12 or abs(new_Q_arr[2 * i + 1] - old_Q[2 * i + 1]) > 1e-12)]
+    print(f"[puckering] Changed B_test pair indices: {changed_pairs} (n={len(changed_pairs)})", flush=True)
+    for i in changed_pairs:
+        print(f"  pair {i:3d}: neg Q {old_Q[2*i]:.6f} -> {new_Q_arr[2*i]:.6f} | pos Q {old_Q[2*i+1]:.6f} -> {new_Q_arr[2*i+1]:.6f}", flush=True)
+
+    bundle["B_test__cremer_pople_Q"] = new_Q_arr
+    bundle["B_test__cremer_pople_abs_cos_theta"] = new_cos_arr
+    np.savez_compressed(bundle_path, **bundle)
+    new_sha = digest(bundle_path)
+
+    lock_doc["cohort_bundle_sha256"] = new_sha
+    lock_doc["puckering_r1_fix"] = {
+        "prior_archived_relpath": "results/molecular_3d_reconstructed/tare3d01/v1_puckering_pre_r1",
+        "prior_cohort_bundle_sha256": digest(archive_dir / "cohort_bundle.npz"),
+        "changed_b_test_pair_indices": changed_pairs,
+        "all_feature_arrays_bit_identical": True,
+    }
+    lock_doc["b_test_cremer_pople_summary"] = {
+        f"r{rs}_d{rd}": {
+            "mean_Q": float(np.nanmean([
+                0.5 * (new_Q_arr[2 * i] + new_Q_arr[2 * i + 1])
+                for i in range(n_b)
+                if B_CELLS[int(cell_ids[i])] == (rs, rd)
+            ])),
+            "median_Q": float(np.nanmedian([
+                0.5 * (new_Q_arr[2 * i] + new_Q_arr[2 * i + 1])
+                for i in range(n_b)
+                if B_CELLS[int(cell_ids[i])] == (rs, rd)
+            ])),
+        }
+        for rs, rd in B_CELLS
+    }
+    lock_path.write_text(json.dumps(lock_doc, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"[DONE] Updated stereo-addressed B_test puckering! cohort_bundle.npz sha256={new_sha}", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Build M3D-26 fresh outcome-blind cohorts and/or export label-free doses.")
     ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 4))
     ap.add_argument("--l20-cohort", type=Path, default=None)
     ap.add_argument("--export-doses", action="store_true")
     ap.add_argument("--skip-build", action="store_true")
+    ap.add_argument("--recompute-puckering-only", action="store_true")
     args = ap.parse_args()
 
-    if not args.skip_build:
+    if args.recompute_puckering_only:
+        recompute_b_test_puckering_in_place(workers=args.workers)
+    elif not args.skip_build:
         build_cohorts(workers=args.workers, l20_raw_path=args.l20_cohort)
     if args.export_doses:
         export_doses_bundle()

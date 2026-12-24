@@ -35,9 +35,9 @@ standard axioms `[propext, Classical.choice, Quot.sound]` only):
     positive mobilities `m`, CLR velocity `v ℓ = m ℓ * (c ℓ - μ)` conserves the weighted budget
     exactly (`∑ a_ℓ v_ℓ = 0`), ascends capital at rate `∑ a_ℓ m_ℓ (c_ℓ - μ)² ≥ 0`, and ascends
     strictly whenever two drives differ.
-12. `switched_clr_positive_floor` — Unconditional relative-floor interior positivity lower bound
-    propagated across any finite sequence of environment switches with exact state handoff (no
-    resets or artificial floor injections required).
+12. `switched_clr_positive_floor` — Conditional quantitative interior positivity lower bound
+    propagated across any finite sequence of environment switches with exact state handoff
+    (given strictly positive phase endpoints, budget conservation, and phase-local ascent).
 13. `directional_drive_melting_bound` — Given positive mobility floor `m_i(t) ≥ m_* > 0` and
     directional drive gap `c_i(t) - μ(t) ≥ δ > 0` on `[0, T]`, prove `x_i(T) - x_i(0) ≥ m_* * δ * T`,
     together with the zero-gap counterexample showing positive mobility alone (`c_i = μ`) produces
@@ -463,15 +463,13 @@ lemma single_phase_floor_bound {K : ℕ}
     _ = x k := Real.exp_log (hx k)
 
 /-- **Theorem 12 (`switched_clr_positive_floor`).**
-Across any finite sequence of `P` environment phases with continuous state handoff
-`x(0) → x(1) → ... → x(P)`, if:
-- the initial state `x 0` is strictly positive;
-- every phase `p < P` preserves the weighted budget `∑ a_j * x (p+1) j = B`;
-- every phase `p < P` has fixed environment parameters `L_end p ≥ 0`, `L_ref p > 0`, `ε > 0`,
-  `η_rich > 0`, stays strictly positive on its phase endpoint, and satisfies phase-local
-  capital ascent `totalCapital a (x p) (L_start p) (L_ref p) ε η_rich ≤ totalCapital a (x (p+1)) (L_end p) (L_ref p) ε η_rich`;
-then EVERY phase endpoint `x (p+1)` satisfies the explicit strict positive lower bound
-`0 < phaseFloor a B (F_start p) ε η_rich k ≤ x (p+1) k` with NO resets or artificial floor injection. -/
+Conditional quantitative interior lower bound across any finite sequence of `P` environment phases
+with continuous state handoff `x(0) → x(1) → ... → x(P)`: given strictly positive phase endpoints
+`x p j > 0`, conserved weighted budget `∑ a_j * x p j = B`, fixed environment parameters
+`L_end p ≥ 0`, `L_ref p > 0`, `ε > 0`, `η_rich > 0`, and phase-local capital ascent
+`totalCapital a (x p) (L_start p) (L_ref p) ε η_rich ≤ totalCapital a (x (p+1)) (L_end p) (L_ref p) ε η_rich`,
+EVERY phase endpoint `x (p+1)` satisfies the explicit quantitative lower bound
+`0 < phaseFloor a B (F_start p) ε η_rich k ≤ x (p+1) k`. -/
 theorem switched_clr_positive_floor {K P : ℕ}
     (a : Fin K → ℝ) (x : Fin (P + 1) → Fin K → ℝ)
     (L_start L_end L_ref : Fin P → ℝ) {ε η_rich B : ℝ}

@@ -115,14 +115,20 @@ def audit_dose_diagnostics(
     norm_diff = np.abs(nq[1::2] - nq[0::2])
     dose_diff = np.abs(dq[1::2] - dq[0::2])
     straddle = (dq[0::2] * dq[1::2]) < 0.0
+    q_raw = [float(x) for x in np.percentile(raw_diff, [5, 25, 50, 75, 95])]
+    q_norm = [float(x) for x in np.percentile(norm_diff, [5, 25, 50, 75, 95])]
+    q_dose = [float(x) for x in np.percentile(dose_diff, [5, 25, 50, 75, 95])]
     out = {
         "c_rms": float(c_rms),
         "raw_partner_diff_median": float(np.median(raw_diff)),
         "raw_partner_diff_max": float(np.max(raw_diff)),
+        "raw_partner_diff_quantiles_p05_25_50_75_95": q_raw,
         "norm_partner_diff_median": float(np.median(norm_diff)),
         "norm_partner_diff_max": float(np.max(norm_diff)),
+        "norm_partner_diff_quantiles_p05_25_50_75_95": q_norm,
         "dose_partner_diff_median": float(np.median(dose_diff)),
         "dose_partner_diff_max": float(np.max(dose_diff)),
+        "dose_partner_diff_quantiles_p05_25_50_75_95": q_dose,
         "straddle_zero_frac": float(np.mean(straddle)),
         "clip_frac_all": float(np.mean(np.abs(nq) > DOSE_CLIP)),
     }
@@ -577,6 +583,39 @@ def run_living_switching_suite(
 # ---------------------------------------------------------------------------
 # 4. Exact Finite-Sample Inference Upgrades (Astra Stage-1 Co-Design Sec. 8)
 # ---------------------------------------------------------------------------
+def exact_paired_mse_win_pvalue(mse_live: np.ndarray, mse_ctrl: np.ndarray, *, tie_tol: float = 1e-12) -> Dict[str, object]:
+    """Exact finite-sample one-sided binomial test on independent structural components testing
+    whether `living` achieves strictly lower per-pair MSE than `ctrl` more often than chance:
+        H0: P(MSE_live < MSE_ctrl | non-tied) <= 0.50.
+    Requires ZERO sign-symmetry or randomization-assignment assumptions — ONLY component independence!
+    Also checks deterministic raw mean MSE reduction (`mean(mse_ctrl - mse_live) > 0`).
+    """
+    ml = np.asarray(mse_live, dtype=np.float64).ravel()
+    mc = np.asarray(mse_ctrl, dtype=np.float64).ravel()
+    require(len(ml) == len(mc) and len(ml) > 0, "Expected matched non-empty per-pair MSE vectors")
+    diff = mc - ml  # positive = living better (lower MSE)
+    n_live_win = int(np.sum(diff > tie_tol))
+    n_ctrl_win = int(np.sum(diff < -tie_tol))
+    n_tie = int(len(diff) - n_live_win - n_ctrl_win)
+    n_disc = n_live_win + n_ctrl_win
+    mean_red = float(np.mean(diff))
+    if n_disc == 0 or mean_red <= 0.0:
+        p = 1.0
+    else:
+        p = float(binomtest(n_live_win, n_disc, p=0.5, alternative="greater").pvalue)
+    return {
+        "n_pairs": int(len(ml)),
+        "mse_live": float(np.mean(ml)),
+        "mse_ctrl": float(np.mean(mc)),
+        "mse_reduction": mean_red,
+        "n_live_win": n_live_win,
+        "n_ctrl_win": n_ctrl_win,
+        "n_tie": n_tie,
+        "win_frac_non_tied": float(n_live_win / max(n_disc, 1)),
+        "p_value": p,
+    }
+
+
 def exact_discordant_pair_pvalue(y_a: np.ndarray, y_b: np.ndarray) -> Dict[str, object]:
     """One-sided exact discordant-pair binomial test for binary paired outcomes (H1: P(A=1,B=0) > P(A=0,B=1))."""
     a = np.asarray(y_a, dtype=np.int64).ravel()
@@ -761,6 +800,7 @@ def compute_tare3d_molecular_doses(
         "t5_p3_static_live_lam": switching["phases"]["phase3_A2"]["arms"]["static_live_lambda_matched"]["dose"],
         "t5_p3_avail_static": switching["phases"]["phase3_A2"]["arms"]["availability_matched_static"]["dose"],
         "t5_p3_kta_static": switching["phases"]["phase3_A2"]["arms"]["kta_static"]["dose"],
+        "t5_p3_direct_single": switching["phases"]["phase3_A2"]["arms"]["direct_single_channel"]["dose"],
         "t5_p3_restarted_clr": switching["phases"]["phase3_A2"]["arms"]["restarted_living_clr"]["dose"],
         "t5_p3_shadow_grad": switching["phases"]["phase3_A2"]["arms"]["shadow_initial_gradient"]["dose"],
         "t5_p3_shuffled_cal": switching["phases"]["phase3_A2"]["arms"]["shuffled_cal"]["dose"],
@@ -781,6 +821,7 @@ def compute_tare3d_molecular_doses(
         "t5_p2_static_live_lam": switching["phases"]["phase2_C"]["arms"]["static_live_lambda_matched"]["dose"],
         "t5_p2_avail_static": switching["phases"]["phase2_C"]["arms"]["availability_matched_static"]["dose"],
         "t5_p2_kta_static": switching["phases"]["phase2_C"]["arms"]["kta_static"]["dose"],
+        "t5_p2_direct_single": switching["phases"]["phase2_C"]["arms"]["direct_single_channel"]["dose"],
         "t5_p2_restarted_clr": switching["phases"]["phase2_C"]["arms"]["restarted_living_clr"]["dose"],
         "t5_p2_shadow_grad": switching["phases"]["phase2_C"]["arms"]["shadow_initial_gradient"]["dose"],
         "t5_p2_shuffled_cal": switching["phases"]["phase2_C"]["arms"]["shuffled_cal"]["dose"],

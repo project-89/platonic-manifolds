@@ -183,5 +183,121 @@ def test_analyze_t1_synthetic_end_to_end():
     assert res["hygiene_ok"] is True
     assert res["p_recipient"] < 0.005
     assert res["randomization"]["gpu_vs_cpu_check"]["exact_text_match_frac"] == 1.0
+    assert res["randomization"]["gpu_vs_cpu_check"]["exact_tid_match_frac"] == 1.0
     assert res["worst_perturbation_bc"] == 1.0
+
+    # Verify P1-1: a SINGLE token-ID mismatch in reassignment forces hygiene_ok=False and p_recipient=1.0!
+    b1_bad = {**b1, "arms": {**arms, "tared_reassign_0": {**arms["tared_reassign_0"], "token_ids": [[999]] + arms["tared_reassign_0"]["token_ids"][1:]}}}
+    res_bad = _evaluate_t1_recipient("qwen", b1_bad, cell_id, cp_Q, s_nb)
+    assert res_bad["hygiene"]["gpu_cpu_reassign_exact_100"] is False
+    assert res_bad["hygiene_ok"] is False
+    assert res_bad["p_recipient"] == 1.0
+
+
+def test_analyze_chiral_locked_rep2_and_t4_and_mse_win():
+    from experiments.molecular_3d_reconstructed.speak3d_physics import make_molecule_reassignments
+    from experiments.molecular_3d_reconstructed.tare3d_analyze import (
+        _evaluate_qwen_chiral_locked,
+        _evaluate_t4_descriptive,
+    )
+    from experiments.molecular_3d_reconstructed.tare3d_gpu import T5_P2_ARMS
+    from experiments.molecular_3d_reconstructed.tare3d_physics import exact_paired_mse_win_pvalue
+
+    # 1. Exact componentwise paired MSE win test (P1-2)
+    mse_live = np.full(60, 0.20)
+    mse_ctrl = np.full(60, 0.50)
+    wr = exact_paired_mse_win_pvalue(mse_live, mse_ctrl)
+    assert wr["n_live_win"] == 60 and wr["n_ctrl_win"] == 0 and wr["p_value"] < 1e-10
+    wr_bad = exact_paired_mse_win_pvalue(mse_ctrl, mse_live)
+    assert wr_bad["p_value"] == 1.0
+
+    # 2. Chiral locked + rep2 integration test (resolves P0 KeyError on tared_chiral_live + P2-2 text/tid agreement!)
+    n_pairs = 60
+    n_mols = 2 * n_pairs
+    s_ch = np.tile(np.array([-1.0, 1.0], dtype=np.float64), n_pairs)
+    e3_d = np.zeros(n_mols, dtype=np.float64)
+    neg_txt = " counterclockwise."
+    pos_txt = " clockwise."
+
+    def _mk(texts):
+        return {
+            "texts": list(texts),
+            "token_ids": [[11 if t == neg_txt else 22] for t in texts],
+            "tok0_ids": [11 if t == neg_txt else 22 for t in texts],
+            "tok0_margins": [2.5] * len(texts),
+            "stats": {"mean_field_norm": 1.0},
+            "meta": {"clip_frac": 0.0},
+        }
+
+    perfect_t = [neg_txt if i % 2 == 0 else pos_txt for i in range(n_mols)]
+    swap_t = [pos_txt if i % 2 == 0 else neg_txt for i in range(n_mols)]
+    const_t = [pos_txt] * n_mols
+    idx_base = np.arange(n_mols, dtype=np.float64)
+    r_perms = make_molecule_reassignments(idx_base, tag="m3d26_chiral", n_replicates=4, cell_ids_per_pair=None)
+
+    b3 = {
+        "prompt_id": "chiral_open_3",
+        "lead_in": "With group 4 in the back, the path 1 -> 2 -> 3 rotates",
+        "alpha": 1.25,
+        "t_dyn": -1.109375,
+        "D_dyn": 0.890625,
+        "arms": {
+            "unpatched": _mk([pos_txt]),
+            "tare_only_dyn": _mk([pos_txt]),
+            "hist_untared": _mk(const_t),
+            "amp_matched_untared": _mk(const_t),
+            "tared_live": _mk(perfect_t),
+            "tared_swap": _mk(swap_t),
+            "untared_sign_only": _mk(const_t),
+            "tared_sign_only": _mk(perfect_t),
+            "tared_mag_shuf": _mk(perfect_t),
+            "tared_e3_mirror_blind": _mk(const_t),
+            "tared_blind_2d": _mk(const_t),
+            **{f"tared_reassign_{k}": _mk([perfect_t[int(j)] for j in r_perms[k]]) for k in range(4)},
+        },
+        "mirror_arms": {
+            "tared_chiral_live": _mk(perfect_t),
+            "tared_e3_mirror_blind": _mk(const_t),
+            "tared_blind_2d": _mk(const_t),
+        },
+        "rep2_arms": {
+            "tared_chiral_live": _mk(perfect_t),
+            "tared_e3_mirror_blind": _mk(const_t),
+        },
+        "perturbations": {
+            src: {f"delta_{d:+.4f}": _mk(perfect_t if src == "chiral_live" else const_t) for d in (-0.125, -0.0625, 0.0625, 0.125)}
+            for src in ("chiral_live", "e3_mirror_blind")
+        },
+        "attenuation": {
+            src: {f"eps_{e:.2f}": _mk(perfect_t if src == "chiral_live" else const_t) for e in (0.01, 0.05, 0.10, 0.25)}
+            for src in ("chiral_live", "e3_mirror_blind", "reassign_0")
+        },
+        "t5_phase2": {a: _mk(perfect_t) for a in T5_P2_ARMS},
+    }
+    doses_mock = {
+        "chiral_ind__chiral_live": s_ch,
+        "chiral_rep2__chiral_live": s_ch,
+        "chiral_ind__e3_mirror_blind": e3_d,
+        "chiral_rep2__e3_mirror_blind": e3_d,
+    }
+    ch_res = _evaluate_qwen_chiral_locked(b3, s_ch, doses_mock)
+    assert ch_res["blind_mirror_identity_exact_100"] is True
+    assert ch_res["rep2_replication"]["tared_chiral_live"]["seed1_key"] == "tared_live"
+    assert ch_res["rep2_replication"]["tared_chiral_live"]["mol_text_agreement_frac"] == 1.0
+    assert ch_res["rep2_replication"]["tared_chiral_live"]["mol_tid_agreement_frac"] == 1.0
+    assert ch_res["rep2_replication"]["tared_e3_mirror_blind"]["mol_tid_agreement_frac"] == 1.0
+
+    # 3. T4 mutually-exclusive contingency partition sums to exact 1.0 (P2-3)
+    rng = np.random.default_rng(123)
+    y_c = np.tile(np.array([-1.0, 1.0]), 30)
+    t4_meta = {"slots": ["s1", "s2"], "depths": {"cut14": {"cut": 14, "depth_frac": 0.5}}}
+    raw_fc = {
+        "t4_cut14_away__unpatched__full_mean": np.zeros((1, 4)),
+        "t4_cut14_toward__unpatched__full_mean": np.zeros((1, 4)),
+    }
+    for arm in ("chiral_live", "e3_mirror_blind", "blind_2d"):
+        raw_fc[f"t4_cut14_away__{arm}__full_mean"] = rng.normal(0.0, 0.2, size=(60, 4))
+        raw_fc[f"t4_cut14_toward__{arm}__full_mean"] = rng.normal(0.0, 0.2, size=(60, 4))
+    t4_res = _evaluate_t4_descriptive(raw_fc, t4_meta, y_c, delta=0.05)
+    assert abs(t4_res["cut14"]["arms"]["chiral_live"]["contingency_mutually_exclusive"]["partition_sum"] - 1.0) <= 1e-12
 
