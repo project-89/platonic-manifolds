@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>R-J6 · The Living Harmonic Wave Sieve</title>
+<style>
+  :root {
+    --fg: var(--foreground, #e8edf4);
+    --muted-fg: var(--muted-foreground, var(--muted, #8e9bb0));
+    --card-bg: var(--card, rgba(128, 140, 160, 0.10));
+    --line: var(--border, rgba(128, 140, 160, 0.24));
+    --c1: var(--chart-1, #f59e0b);
+    --c2: var(--chart-2, #38bdf8);
+    --c3: var(--chart-3, #10b981);
+    --c4: var(--chart-4, #a78bfa);
+    --c5: var(--chart-5, #fb7185);
+    --c6: var(--chart-6, #94a3b8);
+    --ok: var(--success, #10b981);
+    --warn: var(--warning, #f59e0b);
+    --rad: var(--radius, 10px);
+    --sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--sans);
+    color: var(--fg);
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .box {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 16px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-fg);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .kpi-sub {
+    font-size: 11.5px;
+    color: var(--muted-fg);
+    margin-top: 4px;
+  }
+  .sec-title {
+    font-size: 14px;
+    font-weight: 650;
+    margin: 0 0 4px 0;
+  }
+  .sec-sub {
+    font-size: 12px;
+    color: var(--muted-fg);
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11.5px;
+    color: var(--muted-fg);
+    margin-bottom: 8px;
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  .tbl-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-fg);
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--mono);
+  }
+  td.note-cell, th.note-cell {
+    white-space: normal;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+  }
+  .pill-ok {
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+  .pill-note {
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="box">
+      <div class="kpi-label">Confirmatory Verdict</div>
+      <div class="kpi-val" style="color:var(--ok)">PASS · 4/4 Gates</div>
+      <div class="kpi-sub">43/43 checks · 72 sealed worlds</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Lean 4 + Replay</div>
+      <div class="kpi-val" style="color:var(--c2)">14 Thms · Bit-Exact</div>
+      <div class="kpi-sub">0 sorry · 4/4 SHA-256 (-B -O)</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Anonymous Graph Sieve</div>
+      <div class="kpi-val" style="color:var(--c1)">0.909 AUROC</div>
+      <div class="kpi-sub">19/24 perfect 1.0 · med dr 7.2e-5</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">4-Digit Waveguide &amp; Shift</div>
+      <div class="kpi-val" style="color:var(--c3)">0.990 / +58.8 pp</div>
+      <div class="kpi-sub">Carrier OFF AUROC / Shift SPF gain</div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="sec-title">1. Subharmonic Fabry–Pérot Wave-Sieve Map (d ∣ n Resonance vs. Prime Silence Cone d² ≤ n)</div>
+    <div class="sec-sub">Each row is a subharmonic resonator F/d (d = 2..12); each column is an integer pulse n = 2..47. Bright nodes mark constructive resonance cos(2πn/d) = 1 (d divides n); highlighted columns stand completely silent inside the Lean-proven d ≤ √n cone (primes).</div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--c2)"></span>Subharmonic divisor hit (d ∣ n, d ≤ √n)</span>
+      <span><span class="dot" style="background:var(--c4)"></span>Higher divisor echo (d ∣ n, √n &lt; d &lt; n)</span>
+      <span><span class="dot" style="background:var(--c1)"></span>Prime column (strict subharmonic silence)</span>
+    </div>
+    <svg id="sieve-svg" viewBox="0 0 680 182" height="182" aria-label="Subharmonic wave sieve interference map"></svg>
+  </div>
+
+  <div class="two-col">
+    <div class="box">
+      <div class="sec-title">2. Gate 2 · Anonymous 56-Node Graph (25% Lies, Zero ×5/×7/×11)</div>
+      <div class="sec-sub">Unseen coprime-to-6 [25..56] Prime AUROC &amp; Hidden Factor Accuracy (n = 24 sealed worlds; all Holm p ≤ 1.39e-4).</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--c1)"></span>Unseen Prime AUROC (mean)</span>
+        <span><span class="dot" style="background:var(--c3)"></span>Hidden Factor Acc</span>
+      </div>
+      <svg id="g2-svg" viewBox="0 0 320 218" height="218" aria-label="Gate 2 bar chart"></svg>
+    </div>
+
+    <div class="box">
+      <div class="sec-title">3. Gate 3 · 300-Cavity Waveguide on Unseen 4-Digit [1001..2808]</div>
+      <div class="sec-sub">Prime Absorptance Purity vs. Active Basis F1 (40% rival comb, Carrier OFF at readout; honest purity-vs-recall tradeoff).</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--c2)"></span>Prime Purity (ap_purity)</span>
+        <span><span class="dot" style="background:var(--c4)"></span>Active Basis F1</span>
+      </div>
+      <svg id="g3-svg" viewBox="0 0 320 218" height="218" aria-label="Gate 3 bar chart"></svg>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="sec-title">4. Gate 4 · Non-Stationary Medium Shift (λ₁ → 1.37 λ₁ Across 5τ Post-Shift Window, n = 24) &amp; Audit Guardrails</div>
+    <div class="sec-sub">Shifted-nucleation CLR (k_obs = 0.006) overcomes near-zero pinning lag (+58.8 pp SPF over unshifted CLR, 24W/0L). At 5τ, gifted online_simple_ac leads purity (0.774 vs 0.727) due to lower Epoch-1 saturation (K ~ 1.3 vs 8.4), reversing by 10τ (0.859 vs 0.805).</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate 4 Arm</th>
+            <th class="num">SPF Acc</th>
+            <th class="num">Prime Purity</th>
+            <th class="num">Basis F1</th>
+            <th class="num">Trans AUROC</th>
+            <th class="note-cell">Audit Finding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>living_clr_shifted</strong></td>
+            <td class="num"><strong>0.7899</strong></td>
+            <td class="num"><strong>0.7265</strong></td>
+            <td class="num">0.8156</td>
+            <td class="num">0.9914</td>
+            <td class="note-cell"><span class="pill pill-ok">24W/0L vs 4 baselines</span></td>
+          </tr>
+          <tr>
+            <td>living_clr_unshifted</td>
+            <td class="num">0.2024</td>
+            <td class="num">0.4232</td>
+            <td class="num">0.4268</td>
+            <td class="num">0.8433</td>
+            <td class="note-cell">Pinning lag (K ~ 4e-12)</td>
+          </tr>
+          <tr>
+            <td>online_simple_ac*</td>
+            <td class="num">0.7983</td>
+            <td class="num">0.7740</td>
+            <td class="num">0.8576</td>
+            <td class="num">0.9996</td>
+            <td class="note-cell"><span class="pill pill-note">Lower Ep1 residue @ 5τ</span></td>
+          </tr>
+          <tr>
+            <td>online_simple_pos</td>
+            <td class="num">0.7993</td>
+            <td class="num">0.3868</td>
+            <td class="num">0.4919</td>
+            <td class="num">1.0000</td>
+            <td class="note-cell">Wide-open background</td>
+          </tr>
+          <tr>
+            <td>batch_fft_pooled</td>
+            <td class="num">0.0330</td>
+            <td class="num">0.0205</td>
+            <td class="num">0.0198</td>
+            <td class="num">0.5935</td>
+            <td class="note-cell">Pooled λ₁ ∪ λ₂ collapse</td>
+          </tr>
+          <tr>
+            <td>frozen_after_epoch1</td>
+            <td class="num">0.0000</td>
+            <td class="num">0.0000</td>
+            <td class="num">0.0000</td>
+            <td class="num">0.5238</td>
+            <td class="note-cell">Frozen Ep1 misses λ₂</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  function isPrime(n) {
+    if (n < 2) return false;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
+    return true;
+  }
+
+  // Panel 1: Subharmonic Interference Grid
+  const sSvg = document.getElementById("sieve-svg");
+  const nMin = 2, nMax = 47, dMin = 2, dMax = 12;
+  const x0 = 36, y0 = 14, cw = 13.6, rh = 12.2;
+  for (let n = nMin; n <= nMax; n++) {
+    const x = x0 + (n - nMin) * cw;
+    const p = isPrime(n);
+    if (p) {
+      sSvg.appendChild(el("rect", {
+        x: (x - 4.8).toFixed(1), y: y0 - 6, width: 9.6, height: (dMax - dMin + 1) * rh + 4,
+        rx: 3, fill: "var(--c1)", "fill-opacity": "0.14"
+      }));
+    }
+    if (n <= 10 || p || n % 4 === 0) {
+      sSvg.appendChild(el("text", {
+        x: x.toFixed(1), y: (y0 + (dMax - dMin + 1) * rh + 12).toFixed(1),
+        "text-anchor": "middle", "font-size": "8.5", "font-family": "var(--mono)",
+        fill: p ? "var(--c1)" : "var(--muted-fg)", "font-weight": p ? "700" : "400"
+      }, String(n)));
+    }
+  }
+  for (let d = dMin; d <= dMax; d++) {
+    const y = y0 + (d - dMin) * rh + 4;
+    sSvg.appendChild(el("text", {
+      x: 28, y: (y + 3).toFixed(1), "text-anchor": "end",
+      "font-size": "8.5", "font-family": "var(--mono)", fill: "var(--muted-fg)"
+    }, "F/" + d));
+    sSvg.appendChild(el("line", {
+      x1: x0 - 6, y1: y.toFixed(1), x2: x0 + (nMax - nMin) * cw + 6, y2: y.toFixed(1),
+      stroke: "var(--line)", "stroke-width": "0.6"
+    }));
+    for (let n = nMin; n <= nMax; n++) {
+      if (n <= d) continue;
+      const x = x0 + (n - nMin) * cw;
+      if (n % d === 0) {
+        const inCone = d * d <= n;
+        sSvg.appendChild(el("circle", {
+          cx: x.toFixed(1), cy: y.toFixed(1), r: inCone ? "3.7" : "2.5",
+          fill: inCone ? "var(--c2)" : "var(--c4)",
+          "fill-opacity": inCone ? "0.95" : "0.65"
+        }));
+      }
+    }
+  }
+
+  // Helper for horizontal grouped bars
+  function renderGroupedBars(svgId, rows, cA, cB, floorA) {
+    const svg = document.getElementById(svgId);
+    const lx = 96, rw = 176, top = 12, step = 29;
+    if (floorA !== null) {
+      const fx = lx + floorA * rw;
+      svg.appendChild(el("line", {
+        x1: fx.toFixed(1), y1: 6, x2: fx.toFixed(1), y2: top + rows.length * step - 4,
+        stroke: cA, "stroke-width": "1", "stroke-dasharray": "3,3", "stroke-opacity": "0.65"
+      }));
+    }
+    rows.forEach((r, idx) => {
+      const y = top + idx * step;
+      svg.appendChild(el("text", {
+        x: lx - 6, y: y + 9, "text-anchor": "end", "font-size": "9.5",
+        "font-family": "var(--mono)", fill: r.bold ? "var(--fg)" : "var(--muted-fg)",
+        "font-weight": r.bold ? "700" : "400"
+      }, r.label));
+      const wA = Math.max(2, r.a * rw);
+      const wB = Math.max(2, r.b * rw);
+      svg.appendChild(el("rect", {
+        x: lx, y: y, width: wA.toFixed(1), height: 8.5, rx: 2, fill: cA,
+        "fill-opacity": r.bold ? "0.98" : "0.72"
+      }));
+      svg.appendChild(el("rect", {
+        x: lx, y: y + 10.5, width: wB.toFixed(1), height: 8.5, rx: 2, fill: cB,
+        "fill-opacity": r.bold ? "0.95" : "0.68"
+      }));
+      svg.appendChild(el("text", {
+        x: (lx + Math.max(wA, wB) + 5).toFixed(1), y: y + 13,
+        "font-size": "8.8", "font-family": "var(--mono)", fill: "var(--muted-fg)"
+      }, r.a.toFixed(2) + "/" + r.b.toFixed(2)));
+    });
+  }
+
+  renderGroupedBars("g2-svg", [
+    { label: "living_clr", a: 0.9092, b: 0.8229, bold: true },
+    { label: "irls_aff*", a: 0.5439, b: 0.0000, bold: false },
+    { label: "leaky_ac", a: 0.5439, b: 0.0313, bold: false },
+    { label: "leaky_pos", a: 0.5260, b: 0.0208, bold: false },
+    { label: "huber_flow", a: 0.5000, b: 0.0000, bold: false },
+    { label: "frozen_k", a: 0.5000, b: 0.0000, bold: false },
+    { label: "scrambled_k", a: 0.4814, b: 0.0313, bold: false }
+  ], "var(--c1)", "var(--c3)", 0.90);
+
+  renderGroupedBars("g3-svg", [
+    { label: "living_clr", a: 0.8254, b: 0.7802, bold: true },
+    { label: "pade_twin*", a: 0.8417, b: 0.7789, bold: false },
+    { label: "leaky_ac*", a: 0.8050, b: 0.8471, bold: false },
+    { label: "leaky_pos", a: 0.3820, b: 0.4802, bold: false },
+    { label: "fft+leaky", a: 0.3673, b: 0.4726, bold: false },
+    { label: "no_cascade", a: 0.3074, b: 0.4693, bold: false },
+    { label: "frozen_unif", a: 0.0533, b: 0.1013, bold: false }
+  ], "var(--c2)", "var(--c4)", 0.80);
+})();
+</script>
+</body>
+</html>
