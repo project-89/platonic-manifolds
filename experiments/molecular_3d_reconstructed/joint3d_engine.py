@@ -233,6 +233,7 @@ def build_1d_chat_atlas_flex(
         "mean_post_rad": float(rad_v[is_post_v].mean()),
         "min_post_rad": float(rad_v[is_post_v].min()),
         "is_post_header": is_post_v,
+        "h_neu_post_raw": h_neu_v[is_post_v],
         "h_neu_mean": h_neu_mean,
         "keys_unit": keys_unit,
         "delta_all": delta_v,
@@ -375,6 +376,44 @@ def _expand_layer_kwargs_batch(kw_1: dict, batch_size: int) -> dict:
     return out
 
 
+def _build_unified_clause_router(atlases_3: Dict[str, Dict[str, object]], device: str) -> Dict[str, object]:
+    """Exact M2D-L20 unified multi-axis balanced clause router on ONE shared `mu_all` origin."""
+    import torch
+
+    raw_list = []
+    log_priors = []
+    slices = {}
+    ofs = 0
+    for ax in JOINT_AXES_3:
+        k_raw = np.asarray(atlases_3[ax]["h_neu_post_raw"], dtype=np.float64)
+        n_a = int(k_raw.shape[0])
+        raw_list.append(k_raw)
+        log_priors.append(np.full(n_a, -math.log(float(n_a)), dtype=np.float64))
+        slices[ax] = (ofs, ofs + n_a)
+        ofs += n_a
+    all_raw = np.concatenate(raw_list, axis=0)
+    mu_all = all_raw.mean(axis=0)
+    k_unit = unit_or_zero(all_raw - mu_all[None, :])
+    return {
+        "mu_all": torch.tensor(mu_all, dtype=torch.float32, device=device),
+        "k_unit": torch.tensor(k_unit, dtype=torch.float32, device=device),
+        "log_prior": torch.tensor(np.concatenate(log_priors, axis=0), dtype=torch.float32, device=device),
+        "slices": slices,
+    }
+
+
+def _compute_unified_cr_gates(h_sub, router: Dict[str, object]):
+    """Compute balanced unified clause-routing gates `G_cr` (..., 3) summing to 3.0 per token."""
+    import torch
+
+    hc = h_sub - router["mu_all"]
+    hc = hc / torch.clamp(torch.linalg.norm(hc, dim=-1, keepdim=True), min=1e-12)
+    lg_all = torch.matmul(hc, router["k_unit"].T) * TAU_PRIMARY + router["log_prior"]
+    w_all = torch.softmax(lg_all, dim=-1)
+    gates = [w_all[..., router["slices"][ax][0] : router["slices"][ax][1]].sum(dim=-1) for ax in JOINT_AXES_3]
+    return torch.stack(gates, dim=-1) * 3.0
+
+
 def precompute_joint8_cache(
     model,
     tok,
@@ -393,8 +432,10 @@ def precompute_joint8_cache(
 
     p_str, p_ids = render_chat_prefix(tok, system_prompt, user_prompt)
     ast = len(p_ids)
+    router = _build_unified_clause_router(atlases_3, device)
 
     ax_t = {}
+    router = _build_unified_clause_router(atlases_3, device)
     for ax in JOINT_AXES_3:
         atl = atlases_3[ax]
         mask_p = np.asarray(atl["is_post_header"], dtype=bool)
@@ -440,7 +481,6 @@ def precompute_joint8_cache(
             # Precompute local per-token basis matrices on unmodified h_sub (S, D)
             h_sub = h_pre_1[0, ast:, :].float()  # (S, D)
             v_axes = []
-            lse_axes = []
             for ax in JOINT_AXES_3:
                 at = ax_t[ax]
                 hc = h_sub - at["km"][None, :]
@@ -452,7 +492,6 @@ def precompute_joint8_cache(
                 r_hat = torch.clamp(torch.linalg.norm(v_blend, dim=-1), min=1e-8)
                 gamma = torch.clamp(r_bar / r_hat, max=GAMMA_MAX)
                 v_axes.append(v_blend * gamma[:, None])
-                lse_axes.append(torch.logsumexp(lg, dim=-1) - float(math.log(at["n"])))
 
             V_add = torch.stack(v_axes, dim=-1)  # (S, D, 3)
             norms = torch.clamp(torch.linalg.norm(V_add, dim=1, keepdim=True), min=1e-8)
@@ -466,7 +505,7 @@ def precompute_joint8_cache(
             G_isq = torch.matmul(evecs_g * inv_sqrt[:, None, :], evecs_g.transpose(1, 2))
             V_ortho = torch.matmul(Vn, G_isq) * norms
 
-            G_cr = torch.softmax(torch.stack(lse_axes, dim=-1), dim=-1) * 3.0  # (S, 3)
+            G_cr = _compute_unified_cr_gates(h_sub, router)  # (S, 3)
             V_cr = V_add * G_cr[:, None, :]
             V_cr_ortho = V_ortho * G_cr[:, None, :]
 
@@ -1016,6 +1055,7 @@ def generate_3d_joint_fg(
     eos_tensor = torch.tensor(sorted(eos_ids), dtype=torch.long, device=device)
 
     ax_t = {}
+    router = _build_unified_clause_router(atlases_3, device)
     for ax in JOINT_AXES_3:
         atl = atlases_3[ax]
         mask_p = np.asarray(atl["is_post_header"], dtype=bool)
@@ -1052,7 +1092,7 @@ def generate_3d_joint_fg(
             is_pre = ctx["is_pre"]
             h_act = h[:, assist_start:, :] if is_pre else h
             h_sub = h_act.float()  # (B, S, D)
-            v_axes, lse_axes = [], []
+            v_axes = []
             for ax in JOINT_AXES_3:
                 at = ax_t[ax]
                 hc = h_sub - at["km"][None, None, :]
@@ -1064,7 +1104,6 @@ def generate_3d_joint_fg(
                 r_hat = torch.clamp(torch.linalg.norm(v_blend, dim=-1), min=1e-8)
                 gamma = torch.clamp(r_bar / r_hat, max=GAMMA_MAX)
                 v_axes.append(v_blend * gamma[:, :, None])
-                lse_axes.append(torch.logsumexp(lg, dim=-1) - float(math.log(at["n"])))
             V = torch.stack(v_axes, dim=-1)  # (B, S, D, 3)
             if "ortho" in mode:
                 norms = torch.clamp(torch.linalg.norm(V, dim=2, keepdim=True), min=1e-8)
@@ -1078,7 +1117,7 @@ def generate_3d_joint_fg(
             else:
                 V_use = V
             if "cr" in mode:
-                G_gate = torch.softmax(torch.stack(lse_axes, dim=-1), dim=-1) * 3.0
+                G_gate = _compute_unified_cr_gates(h_sub, router)  # (B, S, 3)
                 V_use = V_use * G_gate[:, :, None, :]
             delta = torch.einsum("bsdk,bk->bsd", V_use, u_b)
             if is_pre:

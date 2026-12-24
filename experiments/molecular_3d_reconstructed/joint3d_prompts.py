@@ -112,11 +112,11 @@ JOINT_PARAPHRASE_FAMILIES: Dict[str, Dict[str, object]] = {
         "suffix": ".",
         "frags": {
             "pol": (
-                "it strongly shuns water in favor of greasy organic media",
-                "it readily embraces water through abundant hydrogen-bonding sites",
+                "it exhibits waxy water-repelling behavior toward oily organic phases",
+                "it exhibits strong water-attracting behavior toward aqueous liquid phases",
             ),
             "chem": (
-                "its closed loop consists exclusively of carbon vertices",
+                "its closed loop consists exclusively of linked carbon vertices",
                 "its closed loop incorporates nitrogen or oxygen vertices",
             ),
             "ring3d": (
@@ -132,16 +132,16 @@ JOINT_PARAPHRASE_FAMILIES: Dict[str, Dict[str, object]] = {
         "suffix": ".",
         "frags": {
             "pol": (
-                "exhibits waxy water-repelling behavior toward oily phases",
-                "exhibits strong water-attracting behavior toward aqueous phases",
+                "repels aqueous media and favors greasy hydrocarbon solvents",
+                "attracts aqueous media through abundant hydrogen-bonding groups",
             ),
             "chem": (
-                "builds its central ring backbone solely from linked carbon atoms",
+                "builds its central ring backbone solely from carbon atoms",
                 "inserts nitrogen or oxygen atoms directly into its central ring backbone",
             ),
             "ring3d": (
-                "aims both ring substituents toward a single common face of the cyclic plane",
-                "aims the two ring substituents toward contrasting faces above and below the cyclic plane",
+                "positions both ring substituents together on one common half-space above the cycle plane",
+                "positions the two ring substituents on separated opposing half-spaces across the cycle plane",
             ),
         },
     },
