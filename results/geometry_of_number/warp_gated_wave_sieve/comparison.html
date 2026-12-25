@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>R-J8 · Self-Timed Warp-Gated Wave-Crystal &amp; Zero-Oracle Two-Organ Prime Sieve</title>
+<style>
+  :root {
+    --fg: var(--foreground, #e8edf4);
+    --muted-fg: var(--muted-foreground, var(--muted, #8e9bb0));
+    --card-bg: var(--card, rgba(128, 140, 160, 0.10));
+    --line: var(--border, rgba(128, 140, 160, 0.24));
+    --c1: var(--chart-1, #f59e0b);
+    --c2: var(--chart-2, #38bdf8);
+    --c3: var(--chart-3, #10b981);
+    --c4: var(--chart-4, #a78bfa);
+    --c5: var(--chart-5, #fb7185);
+    --c6: var(--chart-6, #94a3b8);
+    --ok: var(--success, #10b981);
+    --warn: var(--warning, #f59e0b);
+    --bad: var(--destructive, #fb7185);
+    --rad: var(--radius, 10px);
+    --sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--sans);
+    color: var(--fg);
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .box {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 16px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-fg);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 18.5px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .kpi-sub {
+    font-size: 11.4px;
+    color: var(--muted-fg);
+    margin-top: 4px;
+  }
+  .sec-title {
+    font-size: 13.4px;
+    font-weight: 650;
+    margin: 0 0 4px 0;
+  }
+  .sec-sub {
+    font-size: 11.6px;
+    color: var(--muted-fg);
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  svg {
+    display: block;
+    width: 100%;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--muted-fg);
+    margin-bottom: 6px;
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .tbl-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.6px;
+  }
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-fg);
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--mono);
+  }
+  td.note-cell, th.note-cell {
+    white-space: normal;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+  }
+  .pill-ok {
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+  .pill-warn {
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="box">
+      <div class="kpi-label">Confirmatory Verdict</div>
+      <div class="kpi-val" style="color:var(--warn)">PARTIAL · 2/4 Gates</div>
+      <div class="kpi-sub">45/47 checks · 16/16 Holm PASS</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Lean 4 + Replay</div>
+      <div class="kpi-val" style="color:var(--c2)">16 Thms · Bit-Exact</div>
+      <div class="kpi-sub">0 sorry · 4/4 SHA-256 (-B -O)</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Gate 2 · Self-Timed WC</div>
+      <div class="kpi-val" style="color:var(--ok)">0.966 AUC · 93.8% Fac</div>
+      <div class="kpi-sub">22/24 exact 1.0 · closes R-J7 bars</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Gate 3 · Zero-Oracle E2E</div>
+      <div class="kpi-val" style="color:var(--c3)">24/24 F1=1 · 4D 1.00</div>
+      <div class="kpi-sub">0 pulses · ζ err 0.030% · 24W/0L</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box">
+      <div class="sec-title">1. Gate 2 · Self-Timed Warp-Gated Wave ↔ Crystal (n = 24)</div>
+      <div class="sec-sub">Autonomous G_cap(λ) self-ignites at t=21.0s, lifting Log-Prime AUROC from R-J7's 0.817 / fixed-clock 0.862 to 0.9658 (22/24 = 1.00). Single miss: Stage-1 ×3 lock 22/24 = 91.7% (&lt;95%).</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--c3)"></span>Log-Prime AUROC (0.90 floor)</span>
+        <span><span class="dot" style="background:var(--c1)"></span>Factor Acc (0.80 floor)</span>
+      </div>
+      <svg id="g2-svg" viewBox="0 0 326 232" height="232" aria-label="Gate 2 self-timed warp-gated wave crystal comparison"></svg>
+    </div>
+
+    <div class="box">
+      <div class="sec-title">2. Gate 3 · Zero-Oracle End-to-End Two-Organ Bridge (n = 24)</div>
+      <div class="sec-sub">Anonymous 56-node graph (25% lies) → blind 300-tube log-cavity (0 oracle pulses). Hits 24/24 Basis F1 = 1.000 &amp; 4D Hard = 1.000 (24W/0L vs 5 rivals; 4.8× cleaner ζ≤53 than open-loop*).</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--c2)"></span>E2E Score</span>
+        <span><span class="dot" style="background:var(--c3)"></span>Prime Basis F1</span>
+        <span>ζ≤53 err / Graph AUC right</span>
+      </div>
+      <svg id="g3-svg" viewBox="0 0 326 232" height="232" aria-label="Gate 3 zero-oracle two-organ bridge comparison"></svg>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box">
+      <div class="sec-title">3. Gate 4A · 2 × 2 Causal Horizon Rescue (59/61/67 Band)</div>
+      <div class="sec-sub">4-digit composites like 3599 = 59×61 stay at chance (~0.48–0.49) unless BOTH organs expand (W=68 → Dmax=67: 0.9023, med 1.00), while ≥71-rough [5041..6499] shifts cleanly to 0.512.</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--c1)"></span>[3481..4488] 59..67 AUROC</span>
+        <span><span class="dot" style="background:var(--c6)"></span>[5041..6499] ≥71 Horizon</span>
+      </div>
+      <svg id="g4a-svg" viewBox="0 0 326 212" height="212" aria-label="Gate 4A two-by-two causal horizon expansion"></svg>
+    </div>
+
+    <div class="box">
+      <div class="sec-title">4. Gate 4B · End-to-End Medium Shift λ₁ → 1.37λ₁ (0 Pulses)</div>
+      <div class="sec-sub">Sweeps all 3 Holm rivals (med selectivity 0.986, 21/24 ≥0.95); mean purity 0.893 &amp; smooth 0.933 miss 0.94 floor due to 2/24 worlds inheriting Organ-1 drift via wave-train carrier lock.</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--c4)"></span>Ep2 Mean Purity (0.94 floor)</span>
+        <span><span class="dot" style="background:var(--c2)"></span>Ep2 4D Hard AUROC</span>
+      </div>
+      <svg id="g4b-svg" viewBox="0 0 326 212" height="212" aria-label="Gate 4B end-to-end medium shift"></svg>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="sec-title">5. Audited 4-Gate Confirmatory Ledger &amp; Mandatory Guardrails (0 P0 · 0 P1 · 7 P2)</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate</th>
+            <th>Verdict</th>
+            <th class="num">Checks</th>
+            <th class="num">Holm</th>
+            <th class="note-cell">Key Audited Metrics &amp; Epistemic Guardrails (P2-1..7)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>G1 · First Laws &amp; ODEs</strong></td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">18/18</td>
+            <td class="num">—</td>
+            <td class="note-cell">E_warp(×2,×3)=2.37e-5; WC MonotoneOn ascent (bal 8.7e-6, RK2 0.232); Log-cavity contractive non-gradient flow (|Ψ|≤0.580, RK2 0.239, P2-2)</td>
+          </tr>
+          <tr>
+            <td><strong>G2 · Warp-Gated WC</strong></td>
+            <td><span class="pill pill-warn">FAIL (9/10)</span></td>
+            <td class="num">9/10</td>
+            <td class="num">5/5</td>
+            <td class="note-cell">Closes R-J7 bars: AUROC 0.9658 (22/24=1.0), factor 0.9375, dr 0.00087 (7.8×&lt;open-loop); Stage-1 ×3 lock 22/24=0.917&lt;0.95 (both still hit 1.00, P2-5)</td>
+          </tr>
+          <tr>
+            <td><strong>G3 · Zero-Oracle E2E</strong></td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">10/10</td>
+            <td class="num">5/5</td>
+            <td class="note-cell">Blind cloud lock 1.4e-5, purity 0.9989, 24/24 F1=1.000 &amp; 4D hard=1.000; open-loop* 0.9951 shows cavity error-correction (4.8× higher ζ err, P2-4)</td>
+          </tr>
+          <tr>
+            <td><strong>G4 · 2×2 Horizon &amp; Shift</strong></td>
+            <td><span class="pill pill-warn">FAIL (8/9)</span></td>
+            <td class="num">8/9</td>
+            <td class="num">6/6</td>
+            <td class="note-cell">2×2 [3481..4488]: .486/.492/.480 → .9023 (W68+D67; ≥71 chance .512, σ&gt;1 only, P2-1); shift med sel .986, mean pur .893/sm .933&lt;.94 (2/24 drift, P2-6)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function renderDualBars(svgId, rows, cA, cB, floorA, maxH) {
+    const svg = document.getElementById(svgId);
+    const lx = 88, rw = 122, top = 10, step = Math.floor(((maxH || 222) - top) / rows.length);
+    if (floorA !== null) {
+      const fx = lx + floorA * rw;
+      svg.appendChild(el("line", {
+        x1: fx.toFixed(1), y1: 4, x2: fx.toFixed(1), y2: top + rows.length * step - 4,
+        stroke: cA, "stroke-width": "1", "stroke-dasharray": "3,3", "stroke-opacity": "0.75"
+      }));
+    }
+    rows.forEach((r, i) => {
+      const y = top + i * step;
+      svg.appendChild(el("text", {
+        x: lx - 6, y: y + 9, "text-anchor": "end", "font-size": "9.1",
+        "font-family": "var(--mono)", fill: r.bold ? "var(--fg)" : "var(--muted-fg)",
+        "font-weight": r.bold ? "700" : "400"
+      }, r.label));
+      const wA = Math.max(2, r.a * rw);
+      const wB = Math.max(2, r.b * rw);
+      svg.appendChild(el("rect", {
+        x: lx, y: y, width: wA.toFixed(1), height: 7.5, rx: 2, fill: cA,
+        "fill-opacity": r.bold ? "0.98" : "0.72"
+      }));
+      svg.appendChild(el("rect", {
+        x: lx, y: y + 9, width: wB.toFixed(1), height: 7.5, rx: 2, fill: cB,
+        "fill-opacity": r.bold ? "0.95" : "0.68"
+      }));
+      svg.appendChild(el("text", {
+        x: (lx + Math.max(wA, wB) + 5).toFixed(1), y: y + 12,
+        "font-size": "8.3", "font-family": "var(--mono)", fill: "var(--muted-fg)"
+      }, r.note));
+    });
+  }
+
+  // Panel 1: Gate 2 Self-Timed Warp-Gated Wave-Crystal
+  renderDualBars("g2-svg", [
+    { label: "warp_gated", a: 0.9658, b: 0.9375, bold: true, note: ".966/.94 dr:.0009" },
+    { label: "fixed_rj7*", a: 0.8616, b: 0.7500, bold: false, note: ".862/.75 21% slip" },
+    { label: "open_loop", a: 0.8244, b: 0.6771, bold: false, note: ".824/.68 dr:.0068" },
+    { label: "scrambled*", a: 0.6116, b: 0.2708, bold: false, note: ".612/.27 dr:.119" },
+    { label: "leaky_ac*", a: 0.5938, b: 0.0000, bold: false, note: ".594/.00 collapse" },
+    { label: "frozen_k", a: 0.5580, b: 0.0000, bold: false, note: ".558/.00 24W/0L" },
+    { label: "repel_irls", a: 0.5015, b: 0.0104, bold: false, note: ".501/.01 23W/1L" },
+    { label: "ungated_wb", a: 0.4420, b: 0.1042, bold: false, note: ".442/.10 100% slip" }
+  ], "var(--c3)", "var(--c1)", 0.90, 224);
+
+  // Panel 2: Gate 3 Zero-Oracle End-to-End Bridge
+  renderDualBars("g3-svg", [
+    { label: "e2e_warp_g", a: 0.9953, b: 1.0000, bold: true, note: "1.00 F1 ζ:.030%" },
+    { label: "e2e_open*", a: 0.9951, b: 0.9943, bold: false, note: ".994 F1 ζ:.141%" },
+    { label: "e2e_rj7*", a: 0.9927, b: 0.9987, bold: false, note: "18W/6L gr:.973" },
+    { label: "e2e_ungate", a: 0.8920, b: 0.9987, bold: false, note: "24W/0L gr:.571" },
+    { label: "e2e_irls", a: 0.8293, b: 0.9422, bold: false, note: "24W/0L gr:.540" },
+    { label: "e2e_shuf_p", a: 0.7376, b: 0.5891, bold: false, note: "24W/0L ζ:36.9%" },
+    { label: "e2e_no_mb", a: 0.6875, b: 0.4706, bold: false, note: "24W/0L ζ:55.2%" },
+    { label: "e2e_lky_p", a: 0.5415, b: 0.3697, bold: false, note: "24W/0L ζ:31.9%" }
+  ], "var(--c2)", "var(--c3)", 0.95, 224);
+
+  // Panel 3: Gate 4A 2x2 Causal Horizon Matrix
+  (function () {
+    const svg = document.getElementById("g4a-svg");
+    const lx = 94, rw = 120;
+    const chanceX = lx + 0.50 * rw;
+    const floorX = lx + 0.88 * rw;
+    svg.appendChild(el("line", {
+      x1: chanceX.toFixed(1), y1: 6, x2: chanceX.toFixed(1), y2: 198,
+      stroke: "var(--muted-fg)", "stroke-width": "1", "stroke-dasharray": "3,3"
+    }));
+    svg.appendChild(el("line", {
+      x1: floorX.toFixed(1), y1: 6, x2: floorX.toFixed(1), y2: 198,
+      stroke: "var(--c1)", "stroke-width": "1", "stroke-dasharray": "3,3", "stroke-opacity": "0.75"
+    }));
+    const rows = [
+      { label: "W56 → D53", a: 0.4865, b: 0.5473, bold: false, note: ".486 / .547 chance" },
+      { label: "W56 → D67", a: 0.4919, b: 0.5391, bold: false, note: ".492 (no 59..67 wave)" },
+      { label: "W68 → D53", a: 0.4800, b: 0.5454, bold: false, note: ".480 (no 59..67 tube)" },
+      { label: "W68 → D67", a: 0.9023, b: 0.5116, bold: true, note: ".902 (med 1.0) / .512" }
+    ];
+    rows.forEach((r, i) => {
+      const y = 14 + i * 47;
+      svg.appendChild(el("text", {
+        x: lx - 6, y: y + 12, "text-anchor": "end", "font-size": "9.3",
+        "font-family": "var(--mono)", fill: r.bold ? "var(--fg)" : "var(--muted-fg)",
+        "font-weight": r.bold ? "700" : "400"
+      }, r.label));
+      const wA = Math.max(2, r.a * rw);
+      const wB = Math.max(2, r.b * rw);
+      svg.appendChild(el("rect", {
+        x: lx, y: y, width: wA.toFixed(1), height: 12, rx: 2.5,
+        fill: r.bold ? "var(--c1)" : "var(--c5)", "fill-opacity": r.bold ? "0.98" : "0.70"
+      }));
+      svg.appendChild(el("rect", {
+        x: lx, y: y + 14, width: wB.toFixed(1), height: 10, rx: 2.5,
+        fill: "var(--c6)", "fill-opacity": "0.65"
+      }));
+      svg.appendChild(el("text", {
+        x: (lx + Math.max(wA, wB) + 5).toFixed(1), y: y + 16,
+        "font-size": "8.4", "font-family": "var(--mono)",
+        fill: r.bold ? "var(--fg)" : "var(--muted-fg)"
+      }, r.note));
+    });
+  })();
+
+  // Panel 4: Gate 4B E2E Medium Shift
+  renderDualBars("g4b-svg", [
+    { label: "shift_clr", a: 0.8930, b: 0.9383, bold: true, note: "med sel .986 (21≥.95)" },
+    { label: "unshifted", a: 0.8223, b: 0.9170, bold: false, note: "24W/0L (p=3.6e-7)" },
+    { label: "shuf_pipe", a: 0.4103, b: 0.9388, bold: false, note: "22W/2L pur .410" },
+    { label: "frozen_ep1", a: 0.0001, b: 0.4844, bold: false, note: "23W/1L misses lam2" }
+  ], "var(--c4)", "var(--c2)", 0.94, 202);
+})();
+</script>
+</body>
+</html>

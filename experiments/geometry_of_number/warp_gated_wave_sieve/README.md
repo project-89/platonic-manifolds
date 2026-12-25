@@ -1,6 +1,41 @@
 # Experiment `R-J8` — Self-Timed Warp-Gated Wave-Crystal Capture & End-to-End Anonymous-Graph-to-Unordered-Cavity Prime Sieving (`warp_gated_wave_sieve`)
 
-- **Status:** Pre-registered candidate bundle ready for cold adversarial pre-run review and `PIN` lock.
-- **Protocol:** [`PROTOCOL.md`](PROTOCOL.md)
-- **Replay Guide:** [`REPLAY.md`](REPLAY.md)
-- **Lean 4 Proof Packet:** [`../warp_gated_wave_sieve_proof/WarpGatedWaveSieve.lean`](../warp_gated_wave_sieve_proof/WarpGatedWaveSieve.lean) (`16` declarations, `0 sorry`, standard axioms only)
+- **Status:** **`MEASURED (Audited)` — Confirmatory Verdict: `PARTIAL` (`2/4` strict gates `PASS`, `45/47` literal checks `PASS`, `16/16` [`100%`] primary Holm–Bonferroni hypothesis tests `PASS`)**
+- **Formal Companion (`PROVEN (Lean 4)`):** [`WarpGatedWaveSieve.lean`](../warp_gated_wave_sieve_proof/WarpGatedWaveSieve.lean) (`16` public declarations, `0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only, Foundation pin `18f6765b378fb3f6eda61cf53f9e10a4984bac7b`, SHA-256 `0e882cec7491a68cbb98dbc33bf2cd78ae16b93af3b4d27387aaac7bd2741474`).
+- **Pre-Run Cold Review:** [`REVIEW.md`](REVIEW.md) — Gemini Neon XHigh Rounds 1–2 **`APPROVED FOR PIN` (`0 P0 / 0 P1 / 3 P2`)**.
+- **Locked Lineage & Bit-Exact Replay:**
+  - `PIN`: `c07a48fdf261412e3cecc4a3a8fbfbbf8acb50f3` (`12`-file `pre_run_bundle_sha256 = df57470efea6cac650af778e0c2101ef7bca5596f53a5a5846dccd42c010649d`)
+  - `ARCHIVE`: `252f9c59066f9763c85864df982244a479f5a690` (`ARCHIVE^ == PIN`, [`receipts.sha256`](../../../results/geometry_of_number/warp_gated_wave_sieve/receipts.sha256) `4/4 OK`)
+  - Full 72-world `-B -O` replay: `[REPLAY VERIFIED BIT-EXACT] 4/4 archive artifacts match SHA-256 (elapsed=2186.8s)`
+- **Independent Cold Post-Run Audit:** [`POST_RUN_REVIEW.md`](POST_RUN_REVIEW.md) — Gemini Neon XHigh **`AUDIT PASSED WITH GUARDRAILS` (`0 P0 / 0 P1 / 7 P2`)** (`0` bytes post-PIN drift, `216/216` `.npz` arrays & `47/47` clean-room checks `0.000e+00` diff, `3/3` `-B -O` spot replays `0.000e+00` diff).
+- **Interactive Dashboard:** [`comparison.html`](../../../results/geometry_of_number/warp_gated_wave_sieve/comparison.html)
+
+---
+
+## Story Emerging from the Data
+
+**What we tested.**  
+After `R-J7` (*Closed-Loop Wave-Crystal Co-Evolution & Logarithmic Dirichlet Scale-Wave Interference*), two sharp physical questions stood between our two separate wave-sieve doors and a genuinely autonomous, end-to-end zero-neural-network prime discovery engine. First, `R-J7`'s closed-loop crystal switched on its stiff optical-lattice washboard on a hardcoded `t = 13.0` stopwatch, trapping still-curved crystals one groove over (`log_prime_auroc = 0.8170`, `log_factor_acc = 0.6563`). Could an autonomous, multiplicative-transparent projective-warp gate ($G_{\mathrm{cap}}(\lambda) = (1 + E_{\mathrm{warp}}(\lambda))^{-1}$) hold every optical-lattice spring sub-threshold ($< 4/r_w$) while the crystal is still bent, and self-ignite lasing lock only once additive warp relaxes inside the monomodal Tomlinson capture basin? Second, `R-J7` still fed its unordered 300-resonator logarithmic cavity an external list of integer training pulses. Could we remove **every** oracle training pulse (`train_pulses` structurally absent), wire Organ 1's self-assembled anonymous graph crystal directly into Organ 2's unordered resonator cloud, prove causally via a `2 × 2` organ-growth matrix (`(W = 56 vs 68) × (D_max = 53 vs 67)`) that unseen larger-factor composites (`[3481..4488]`, e.g. `3599 = 59 × 61`) become distinguishable **if and only if** both organs expand together, and re-lock end-to-end across a `1.37×` medium stretch?
+
+**What happened.**  
+Across seventy-two fresh sealed confirmatory worlds (`1500xxx`), the formal mathematical laws and the zero-oracle End-to-End Two-Organ Bridge (Gates 1 and 3) swept every single pre-registered check (`28/28` `PASS`, including `24/24` exact `basis_f1 = 1.0000`, `24/24` exact 4-digit hard-semiprime `AUROC = 1.0000`, and `24W / 0L` sweeps against all five primary Holm rivals), while Gates 2 and 4 swept **every single head-to-head Holm test (`11/11` `PASS`)** and closed both `R-J7` capability bars (`log_prime_auroc = 0.9658`, `log_factor_acc = 0.9375`, `2 × 2` horizon rescue `0.486/0.492/0.480 → 0.9023`), missing just two strict floors (`45/47` checks `PASS`, overall pre-registered conjunction **`PARTIAL`: `2/4` gates, `16/16` primary Holm tests `PASS`**).
+
+**Mechanically, why both breakthroughs and both missed floors happened.**  
+- **Self-timed warp-gated capture closed `R-J7`'s Gate-2 capability deficit:** Raising multiplicative transparency to $(1 - \mu(\lambda))^6$ (`E_mult23 = 2.37e-5`) kept $G_{\mathrm{cap}}(\lambda)$ completely blind to true `×2, ×3` dilations while holding $c_{w,i} < 0.80 = 4/r_w$ until additive warp decayed below `lam_cap = 0.00055`, self-igniting at `mean(t_ignite) = 21.02s` (`0/24` un-ignited). That lifted `log_prime_auroc` from `R-J7`'s `0.8170` (`fixed_clock_rj7_clr` `0.8616`, `20.8%` slips; `ungated_washboard_clr` `0.4420`, `100%` slips) to **`0.9658` (`22/24 = 91.7%` exact `1.0000`)** and `log_factor_acc` from `0.6563` (`0.7500` fixed-clock) to **`0.9375`**, while sharpening `med_dr` **`7.8×`** over `open_loop_no_backaction_clr` (`0.000866` vs `0.006777`, `22W/2L`, $p_{\mathrm{Holm}} = 1.79\times 10^{-5}$). The single missed Gate-2 check (`mult_locked_frac = 22/24 = 0.9167 < 0.95`) came from Stage-1 coarse crystallization extinguishing sparse `×3` *before* Stage 2 began on `2/24` graphs (`1500116, 1500124`) — yet `warp_gated_wave_clr` still rescued **both** of those worlds to exact `1.0000 / 1.0000` prime/factor accuracy via `×2` alone (disjoint from `2/24` residual `+1` slips `1500105, 1500107`).
+- **Zero-oracle two-organ bridge, physical cavity error-correction & `2 × 2` causal horizon rescue:** Organ 2 locked its fundamental carrier blindly onto its 300-tube cloud (`1.43e-5` rel err, zero pulses), absorbed Organ 1's emergent overtone wave-train (`+40%` rival comb, `1.5%` jitter), hit **`24/24` exact `basis_f1 = 1.0000`** (`ap_purity = 0.99888`, $\zeta_{\le 53}$ rel err **`0.0296%`**) and **`24/24` exact `euler_4d_hard_auroc = 1.0000`** (`graph_euler_auroc = 0.98214`), and revealed that Organ 2's high-finesse cavity acts as a physical quantization error-corrector absorbing `~0.007` open-loop jitter on `22/24` worlds while closed-loop warp-gating prevents open-loop tail dropouts (`4.76×` lower $\zeta_{\le 53}$ error). In Gate 4A, `[3481..4488]` (`59/61/67`-composites) sat at pure chance when neither organ (`0.4865`), only the cloud (`0.4919`), or only the crystal (`0.4800`) expanded, jumping to **`0.9023` (median `1.0000`)** only when **both** expanded (`W = 68 → D_max = 67`) while shifting the new `>=71` blind horizon `[5041..6499]` cleanly to `0.5116`. In Gate 4B (`1.37×` medium shift), the bridge swept all 3 Holm rivals (`median` selectivity `0.9863`), missing only `mean >= 0.94` (`0.8930` purity, `0.9331` smooth AUROC) because locking $\hat{\omega}_2$ directly onto Organ 1's wave-train copied `~0.4–0.5%` Organ-1 scale drift on `2/24` worlds (`22/24` worlds averaged `0.9742` purity / `0.9929` F1).
+
+**What this tells us to test next.**  
+Protect sparse `×3` bonds during Stage-1 coarse settling, harden `W = 68+` high-`n` tail capture, and during a medium shift use Organ 1's wave-train only to select the coarse carrier basin while locking $\hat{\omega}_2$ onto the physical resonator cloud itself.
+
+---
+
+## Confirmatory Scorecard & Mandatory Guardrails (`7 P2`)
+
+| Gate | Verdict | Checks | Holm Tests | Headline Confirmatory Metrics (`n = 24` sealed worlds `1500xxx`) |
+|---|---|---:|---:|---|
+| **Gate 1** — First Laws & Autonomous ODEs | **PASS** | `18/18` | — | `warp_mult23_energy = 2.37e-5`, `work_auto = 0.0`, WC `bal = 8.70e-6`, `min_dF = +7.42e-4`, `RK2 = 0.2317`; Log-cavity `|Ψ| <= 0.5800`, `bal = 2.14e-6`, `RK2 = 0.2392` |
+| **Gate 2** — Self-Timed Warp-Gated `Wave ↔ Crystal` | **FAIL** (`9/10`) | `9/10` | **`5/5` PASS** | **`log_prime_auroc = 0.9658` (`22/24` exact `1.0`)**, **`log_factor_acc = 0.9375`**, `med_dr = 0.000866` (`7.8×` < open-loop `0.00678`), `t_ignite = 21.02s`; **1 miss:** `mult_locked_frac = 0.9167 < 0.95` (`22/24`, Stage-1 `×3` sparsity) |
+| **Gate 3** — Zero-Oracle End-to-End Two-Organ Bridge | **PASS** | `10/10` | **`5/5` PASS** | Blind cloud carrier `1.43e-5`, `ap_purity = 0.99888`, **`basis_f1 = 1.0000` (`24/24`)**, **`euler_4d_hard = 1.0000` (`24/24`)**, `graph_euler = 0.98214`, $\zeta_{\le 53}$ err `0.0296%`, **`24W/0L`** vs all `5` rivals |
+| **Gate 4** — `2 × 2` Causal Horizon & E2E Shift | **FAIL** (`8/9`) | `8/9` | **`6/6` PASS** | `2 × 2` `[3481..4488]`: `0.4865 / 0.4919 / 0.4800 →` **`0.9023`** (`med = 1.0`, `basis_f1 = 0.9823`, new `>=71` horizon `0.5116`); E2E `1.37×` shift `med` sel `0.9863`, `4d_hard = 0.9383`; **1 miss:** mean `ep2_ap_purity = 0.8930` / `smooth = 0.9331 < 0.94` |
+
+See [`POST_RUN_REVIEW.md`](POST_RUN_REVIEW.md) for all seven mandatory `P2` guardrails (`P2-1..7`), [`PROTOCOL.md`](PROTOCOL.md) for pre-registered gates, and [`REPLAY.md`](REPLAY.md) for bit-exact replay commands.
