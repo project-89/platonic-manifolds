@@ -36,6 +36,9 @@ L19B = ROOT / "results/molecular_2d_broader_scaffolds"
 L19B_PROTO = ROOT / "experiments/molecular_2d_broader_scaffolds/PROTOCOL.md"
 L19A = ROOT / "results/molecular_2d_free_gen"
 L19A_PROTO = ROOT / "experiments/molecular_2d_free_gen/PROTOCOL.md"
+L20 = ROOT / "results/molecular_2d_compositional_atlas"
+L20_PROTO = ROOT / "experiments/molecular_2d_compositional_atlas/PROTOCOL.md"
+L20_LEAN = ROOT / "experiments/molecular_2d_compositional_atlas/lean"
 L9_PAIRS = ROOT / "results/molecular_2d_wording/panel/pairs.json"
 PINS = {
     GRID / "receipts.sha256": "d5d8ea43ec243e3115f8e1015c328618c88ab1c7487ca0dbaa3c06bb8a91bb76",
@@ -75,6 +78,12 @@ L19A_PINS = {
     L19A_PROTO: "dfd1aa289c77b1ac1e7db43da98aaaeb17f612aaa9b06add419a732304a094f5",
     L19A / "receipts.sha256": "92bbe1d38e50bb983536a70a2c6a879195accdba97ec49d284d260317216155c",
 }
+L20_PINS = {
+    L20_PROTO: "3f10e6e582b99c46500f33ad595b76aa2af1077a7afd5b8eae7fa82235c67be2",
+    L20 / "receipts.sha256": "9cc44d69f9de7d375e5ed0ab1bfa7739c966219af0c621666d1ff02b5588dd6f",
+    L20_LEAN / "receipt.json": "9c9fadb6a2a088a82cc9480919b60430c6dc08328ce3713db4b0a7b2f82a39c2",
+    MATH / "secular.json": "c760e5efe73f1fa38e38d4a4b0ef5fe8d14609b91fa69e5f607ad63917b81d11",
+}
 
 # The original E7c script imports its GPU harness as a sibling module.
 sys.path[:0] = [str(ROOT), str(E7)]
@@ -91,6 +100,7 @@ from experiments.molecular_2d_wording_blind import analyze as l17_analyze
 from experiments.molecular_2d_wording_blind_v2 import analyze as l18_analyze
 from experiments.molecular_2d_broader_scaffolds import analyze as l19b_analyze
 from experiments.molecular_2d_free_gen import analyze as l19a_analyze
+from experiments.molecular_2d_compositional_atlas import analyze as l20_analyze
 
 
 def verify_digest(path, expected):
@@ -130,6 +140,7 @@ def inputs():
         (L18_PINS, L18),
         (L19B_PINS, L19B),
         (L19A_PINS, L19A),
+        (L20_PINS, L20),
     ):
         for path, digest in extra_pins.items():
             verify_digest(path, digest)
@@ -261,12 +272,33 @@ def first_triple():
 
 
 def formal():
-    receipt = json.loads((LEAN / "receipt.json").read_bytes())
-    verify_digest(LEAN / "AllRoles.lean", receipt["proofs"]["sha256"])
-    return dict(tier=receipt["tier"], foundation=receipt["foundation"],
-                theorem="Molecular2D.tripleWrong_eq",
-                scope="Given unit row sums, two cyclic swaps on the same rows average (1-A)/2. "
-                      "This replay checks source and receipt hashes only. No model score is proved.")
+    receipt_roles = json.loads((LEAN / "receipt.json").read_bytes())
+    verify_digest(LEAN / "AllRoles.lean", receipt_roles["proofs"]["sha256"])
+    receipt_iso = json.loads((MATH / "receipt.json").read_bytes())
+    verify_digest(MATH / "Isometry.lean", receipt_iso["proofs"]["sha256"])
+    receipt_sec = json.loads((MATH / "secular.json").read_bytes())
+    verify_digest(MATH / "Secular.lean", receipt_sec["proofs"]["sha256"])
+    receipt_comp = json.loads((L20_LEAN / "receipt.json").read_bytes())
+    verify_digest(L20_LEAN / "CompositionalAtlas.lean", receipt_comp["proofs"]["sha256"])
+    modules = {
+        "Isometry.lean": sorted(receipt_iso["proofs"]["dependencies"].keys()),
+        "Secular.lean": sorted(receipt_sec["proofs"]["dependencies"].keys()),
+        "AllRoles.lean": sorted(receipt_roles["proofs"]["dependencies"].keys()),
+        "CompositionalAtlas.lean": sorted(receipt_comp["proofs"]["dependencies"].keys()),
+    }
+    return dict(
+        tier=receipt_roles["tier"],
+        foundation=receipt_roles["foundation"],
+        foundation_l20=receipt_comp["foundation"],
+        theorem="Molecular2D.tripleWrong_eq",
+        total_theorems=sum(len(v) for v in modules.values()),
+        modules=modules,
+        scope="Sixteen kernel-checked Lean 4 theorems across four modules (0 sorry, standard axioms only): "
+              "isometry obstruction, sphere-settling global minimum, cyclic swap and constant-preference "
+              "identities, orthogonal compositional superposition, single-dial swap independence, "
+              "paired baseline cancellation, and 8-way chance. This replay checks source and receipt hashes "
+              "only; no empirical model score is proved.",
+    )
 
 
 def verify_l14_raw(summary):
@@ -1743,6 +1775,160 @@ def verify_l19a_raw(summary):
     return True
 
 
+def verify_l20_raw(summary):
+    """Verify M2D-L20 provenance, preflight parity, tracked free_gen replay, and optional raw FC replay."""
+    lock = json.loads((L20 / "bundle_lock.json").read_bytes())
+    meta = json.loads((L20 / "raw/run_meta.json").read_bytes())
+    fg_raw = json.loads((L20 / "raw/free_gen.json").read_bytes())
+    if lock.get("dirty") is not False or meta.get("provenance", {}).get("dirty") is not False:
+        raise ValueError("M2D-L20 dirty provenance rejected")
+    if summary.get("bundle_lock_commit") != lock.get("commit"):
+        raise ValueError("M2D-L20 bundle_lock_commit mismatch")
+    if meta.get("provenance", {}).get("commit") != lock.get("commit"):
+        raise ValueError("M2D-L20 execution commit mismatch")
+
+    model_keys = list(meta["models"].keys())
+    for mk in model_keys:
+        pf = meta["models"][mk]["preflight"]
+        if pf.get("zero_alpha_err") != 0.0 or pf.get("fg_zero_alpha_step1_logit_err") != 0.0:
+            raise ValueError(f"M2D-L20 non-zero zero-alpha preflight error on {mk}")
+        if pf.get("fg_zero_alpha_mismatches_2step") != 0 or pf.get("fg_oracle_tile_mismatches_6step") != 0:
+            raise ValueError(f"M2D-L20 FG zero/oracle preflight mismatch on {mk}")
+        if float(pf.get("max_tile_copy_spread", 0.0)) != 0.0:
+            raise ValueError(f"M2D-L20 non-zero tile copy spread on {mk}")
+        for an, err in pf.get("norm_match_errs", {}).items():
+            if float(err) > 5e-6:
+                raise ValueError(f"M2D-L20 norm match err > 5e-6 on {mk}/{an}: {err}")
+
+    # Deterministic 12-cell interleaved test grid (verified against molecular_l20.npz)
+    idx_300 = np.arange(300, dtype=np.int32)
+    pair_chem = (idx_300 % 12) // 6
+    pair_pol = ((idx_300 % 12) // 3) % 2
+    pair_grp = idx_300 % 3
+    strata_12 = pair_chem * 6 + pair_pol * 3 + pair_grp
+    fg_chem, fg_pol, fg_grp = pair_chem[:120], pair_pol[:120], pair_grp[:120]
+    W_fg = l20_analyze.make_stratified_boot_weights(
+        fg_chem * 6 + fg_pol * 3 + fg_grp, l20_analyze.N_BOOT, l20_analyze.SEED_BOOT + 11
+    )
+
+    # Always replay ALL tracked Block C free-gen scores, contrasts, and verdicts from raw/free_gen.json
+    for mk in model_keys:
+        for pname in ("fg_comp_open", "fg_comp_direct"):
+            sc_map = {}
+            for aname, payload in fg_raw[mk][pname].items():
+                if aname.startswith("oracle_"):
+                    parsed_o = [list(l20_analyze.parse_compositional_3axis(t, scope="first_sentence")) for t in payload["texts"]]
+                    if parsed_o != summary["models"][mk]["free_gen"][pname][aname]["parsed"]:
+                        raise ValueError(f"M2D-L20 oracle FG parse mismatch {mk}/{pname}/{aname}")
+                    continue
+                sc = l20_analyze.score_fg_arm(payload["texts"], fg_chem, fg_pol, fg_grp, scope="first_sentence")
+                sc_map[aname] = sc
+                got_arm = {
+                    "c_exact": l20_analyze.boot_mean_ci(sc["c_exact"], W_fg),
+                    "p_exact": l20_analyze.boot_mean_ci(sc["p_exact"], W_fg),
+                    "l_exact3": l20_analyze.boot_mean_ci(sc["l_exact3"], W_fg),
+                    "l_pdisc": l20_analyze.boot_mean_ci(sc["l_pdisc"], W_fg),
+                    "exact_2of3": l20_analyze.boot_mean_ci(sc["exact_2of3"], W_fg),
+                    "exact_3of3": l20_analyze.boot_mean_ci(sc["exact_3of3"], W_fg),
+                    "counts": sc["counts"],
+                }
+                if got_arm != summary["models"][mk]["free_gen"][pname][aname]:
+                    raise ValueError(f"M2D-L20 tracked FG replay mismatch {mk}/{pname}/{aname}")
+            f_prim = sc_map["stack_clause_routed"]
+            got_c = {
+                "ex2_vs_unp": l20_analyze.boot_diff_ci(f_prim["exact_2of3"], sc_map["unpatched"]["exact_2of3"], W_fg),
+                "ex3_vs_unp": l20_analyze.boot_diff_ci(f_prim["exact_3of3"], sc_map["unpatched"]["exact_3of3"], W_fg),
+                "swap_C_drop": l20_analyze.boot_diff_ci(f_prim["c_exact"], sc_map["swap_C_only"]["c_exact"], W_fg),
+                "swap_P_drop": l20_analyze.boot_diff_ci(f_prim["p_exact"], sc_map["swap_P_only"]["p_exact"], W_fg),
+                "swap_L_pdisc_drop": l20_analyze.boot_diff_ci(f_prim["l_pdisc"], sc_map["swap_L_only"]["l_pdisc"], W_fg),
+                "live_minus_static_ex2": l20_analyze.boot_diff_ci(f_prim["exact_2of3"], sc_map["static_e2e"]["exact_2of3"], W_fg),
+                "cr_minus_add_ex2": l20_analyze.boot_diff_ci(f_prim["exact_2of3"], sc_map["stack_add"]["exact_2of3"], W_fg),
+            }
+            if got_c != summary["models"][mk]["free_gen"][pname]["contrasts"]:
+                raise ValueError(f"M2D-L20 tracked FG contrast mismatch {mk}/{pname}")
+
+    raw_npz = L20 / "raw/part_compositional.npz"
+    if not raw_npz.exists():
+        return False
+
+    scores = dict(np.load(raw_npz))
+    for k, v in scores.items():
+        if np.issubdtype(v.dtype, np.floating) and not np.all(np.isfinite(v)):
+            raise ValueError(f"Non-finite values in M2D-L20 part_compositional.npz[{k}]")
+    W_fc = l20_analyze.make_stratified_boot_weights(strata_12, l20_analyze.N_BOOT, l20_analyze.SEED_BOOT)
+    tmpl_order = ["comp_1", "comp_2", "comp_3", "comp_4"]
+    arm_names = [
+        "unpatched", "stack_clause_routed", "stack_add_raw", "stack_add",
+        "stack_ortho", "stack_cr_ortho", "static_e2e", "unified_live",
+        "unified_static", "desc_15d", "only_C", "only_P", "only_L",
+        "swap_C_only", "swap_P_only", "swap_L_only",
+        "shuf_0", "shuf_1", "shuf_2", "shuf_3",
+    ]
+    for mk in model_keys:
+        s_unp = scores[f"{mk}__fc__unpatched"]
+        vecs = {}
+        for an in arm_names:
+            ev = l20_analyze.eval_8way_per_pair(
+                s_unp if an == "unpatched" else scores[f"{mk}__fc__{an}"],
+                s_unp, pair_chem, pair_pol, pair_grp, is_unpatched=(an == "unpatched"),
+            )
+            vecs[an] = ev
+            got_arm = {
+                "joint_8way": l20_analyze.boot_mean_ci(ev["joint"], W_fc),
+                "acc_C": l20_analyze.boot_mean_ci(ev["acc_c"], W_fc),
+                "acc_P": l20_analyze.boot_mean_ci(ev["acc_p"], W_fc),
+                "acc_L": l20_analyze.boot_mean_ci(ev["acc_l"], W_fc),
+                "cond_C": l20_analyze.boot_mean_ci(ev["cond_c"], W_fc),
+                "cond_P": l20_analyze.boot_mean_ci(ev["cond_p"], W_fc),
+                "cond_L": l20_analyze.boot_mean_ci(ev["cond_l"], W_fc),
+                "pair_L": l20_analyze.boot_mean_ci(ev["pair_l"], W_fc),
+                "by_template": {
+                    tn: {
+                        "joint_8way": float(np.mean(ev["joint_tp"][ti])),
+                        "acc_C": float(np.mean(ev["acc_c_tp"][ti])),
+                        "acc_P": float(np.mean(ev["acc_p_tp"][ti])),
+                        "acc_L": float(np.mean(ev["acc_l_tp"][ti])),
+                    }
+                    for ti, tn in enumerate(tmpl_order)
+                },
+                "by_stratum": {
+                    f"{'benzene' if c == 0 else 'pyridine'}_{'nonpolar' if p == 0 else 'polar'}": {
+                        "joint_8way": float(np.mean(ev["joint"][(pair_chem == c) & (pair_pol == p)])),
+                        "acc_C": float(np.mean(ev["acc_c"][(pair_chem == c) & (pair_pol == p)])),
+                        "acc_P": float(np.mean(ev["acc_p"][(pair_chem == c) & (pair_pol == p)])),
+                        "acc_L": float(np.mean(ev["acc_l"][(pair_chem == c) & (pair_pol == p)])),
+                    }
+                    for c in (0, 1) for p in (0, 1)
+                },
+            }
+            if got_arm != summary["models"][mk]["fc_arms"][an]:
+                raise ValueError(f"M2D-L20 raw FC arm replay mismatch {mk}/{an}")
+        prim = vecs["stack_clause_routed"]
+        sw_got = {
+            sw_ax: {
+                "C": l20_analyze.boot_diff_ci(prim["acc_c"], vecs[sw_name]["acc_c"], W_fc),
+                "P": l20_analyze.boot_diff_ci(prim["acc_p"], vecs[sw_name]["acc_p"], W_fc),
+                "L": l20_analyze.boot_diff_ci(prim["acc_l"], vecs[sw_name]["acc_l"], W_fc),
+            }
+            for sw_ax, sw_name in (("C", "swap_C_only"), ("P", "swap_P_only"), ("L", "swap_L_only"))
+        }
+        if sw_got != summary["models"][mk]["surgical_3x3_matrix"]:
+            raise ValueError(f"M2D-L20 raw surgical 3x3 mismatch {mk}")
+        mech_got = {
+            "clause_routing_vs_add_matched": l20_analyze.boot_diff_ci(prim["joint"], vecs["stack_add"]["joint"], W_fc),
+            "ortho_vs_add_matched": l20_analyze.boot_diff_ci(vecs["stack_ortho"]["joint"], vecs["stack_add"]["joint"], W_fc),
+            "cr_ortho_vs_cr_matched": l20_analyze.boot_diff_ci(vecs["stack_cr_ortho"]["joint"], prim["joint"], W_fc),
+            "cr_vs_ortho_matched": l20_analyze.boot_diff_ci(prim["joint"], vecs["stack_ortho"]["joint"], W_fc),
+            "cr_vs_add_raw": l20_analyze.boot_diff_ci(prim["joint"], vecs["stack_add_raw"]["joint"], W_fc),
+            "unified_live_vs_modular_live": l20_analyze.boot_diff_ci(vecs["unified_live"]["joint"], prim["joint"], W_fc),
+            "modular_live_minus_static_e2e": l20_analyze.boot_diff_ci(prim["joint"], vecs["static_e2e"]["joint"], W_fc),
+            "unified_live_minus_static_e2e": l20_analyze.boot_diff_ci(vecs["unified_live"]["joint"], vecs["unified_static"]["joint"], W_fc),
+        }
+        if mech_got != summary["models"][mk]["mech_contrasts"]:
+            raise ValueError(f"M2D-L20 raw mechanism contrasts mismatch {mk}")
+    return True
+
+
 def isomer_steering():
     """Positional-isomer causal steering progression (M2D-L11..M2D-L19B) across Qwen2.5-7B and OLMo-2-1124-7B (base & Instruct)."""
     s11 = json.loads((L11 / "summary.json").read_bytes())
@@ -1754,6 +1940,7 @@ def isomer_steering():
     s18 = json.loads((L18 / "summary.json").read_bytes())
     s19b = json.loads((L19B / "summary.json").read_bytes())
     s19a = json.loads((L19A / "summary.json").read_bytes())
+    s20 = json.loads((L20 / "summary.json").read_bytes())
     RAW_REPLAY_STATUS.clear()
     RAW_REPLAY_STATUS["M2D-L14"] = bool(verify_l14_raw(s14))
     RAW_REPLAY_STATUS["M2D-L15"] = bool(verify_l15_raw(s15))
@@ -1762,6 +1949,7 @@ def isomer_steering():
     RAW_REPLAY_STATUS["M2D-L18"] = bool(verify_l18_raw(s18))
     RAW_REPLAY_STATUS["M2D-L19B"] = bool(verify_l19b_raw(s19b))
     RAW_REPLAY_STATUS["M2D-L19A"] = bool(verify_l19a_raw(s19a))
+    RAW_REPLAY_STATUS["M2D-L20"] = bool(verify_l20_raw(s20))
 
     def pack_l11(cut, arm, sub):
         entry = s11["qwen_7"]["part_c"][cut]["arms"][arm][sub]
@@ -2678,12 +2866,87 @@ def isomer_steering():
         models=l19a_models,
     )
 
+    # ---- Pack M2D-L20 (3-Layer Compositional Multi-Axis Atlas, 7B Cross-Family Pair) ----
+    l20_lock = json.loads((L20 / "bundle_lock.json").read_bytes())
+    l20_fg_raw = json.loads((L20 / "raw/free_gen.json").read_bytes())
+    l20_models = {}
+    for mk in ("qwen7", "olmo7"):
+        mv = s20["models"][mk]
+        fg_compact = {}
+        for pname in ("fg_comp_open", "fg_comp_direct"):
+            pv = mv["free_gen"][pname]
+            fg_compact[pname] = dict(
+                verdict=pv["verdict"],
+                n_axes_reversing=int(pv["n_axes_reversing"]),
+                contrasts=pv["contrasts"],
+                arms={
+                    an: pv[an]
+                    for an in (
+                        "unpatched", "stack_clause_routed", "stack_clause_routed_a075",
+                        "stack_add", "stack_ortho", "static_e2e",
+                        "swap_C_only", "swap_P_only", "swap_L_only",
+                    )
+                    if an in pv
+                },
+            )
+        l20_models[mk] = dict(
+            geom_audit=mv["geom_audit"],
+            oracle_8way_joint=float(mv["oracle_8way_joint"]),
+            fc_verdict=mv["fc_verdict"],
+            fc_tier1_checks=mv["fc_tier1_checks"],
+            fc_tier2_extra_checks=mv["fc_tier2_extra_checks"],
+            fc_primary_diffs=mv["fc_primary_diffs"],
+            surgical_3x3_matrix=mv["surgical_3x3_matrix"],
+            mech_contrasts=mv["mech_contrasts"],
+            fc_arms=mv["fc_arms"],
+            free_gen=fg_compact,
+        )
+    # Canonical first-in-order 2-4 showcase pairs (fg indices 2/3 benzene/nonpolar, 20/21 pyridine/polar)
+    showcase_pairs = []
+    for idx, cid, formula, label in (
+        (2, 8278585, "C18H15NO2S", "benzene / nonpolar / ortho"),
+        (3, 8278355, "C18H15NO2S", "benzene / nonpolar / para"),
+        (20, 69140382, "C15H13N5O2", "pyridine / polar / ortho"),
+        (21, 69138416, "C15H13N5O2", "pyridine / polar / para"),
+    ):
+        showcase_pairs.append(dict(
+            fg_index=idx,
+            cid=cid,
+            formula=formula,
+            label=label,
+            olmo7_direct={
+                an: l20_fg_raw["olmo7"]["fg_comp_direct"][an]["texts"][idx]
+                for an in ("unpatched", "stack_clause_routed", "stack_clause_routed_a075", "swap_C_only", "swap_P_only", "swap_L_only")
+            },
+            olmo7_open={
+                an: l20_fg_raw["olmo7"]["fg_comp_open"][an]["texts"][idx]
+                for an in ("unpatched", "stack_clause_routed", "stack_clause_routed_a075")
+            },
+        ))
+    l20_out = dict(
+        tier=s20["evidence_tier"],
+        bundle_lock_commit=s20["bundle_lock_commit"],
+        execution_provenance=s20["execution_provenance"],
+        cohort_stats=dict(
+            excl_keys_total=int(l20_lock["cohort_stats"]["excl_keys_total"]),
+            excl_scaffolds_total=int(l20_lock["cohort_stats"]["excl_scaffolds_total"]),
+            n_cal_pairs=int(l20_lock["cohort_stats"]["n_cal_pairs"]),
+            n_test_pairs=int(l20_lock["cohort_stats"]["n_test_pairs"]),
+            max_mass_error_da=float(l20_lock["cohort_stats"]["test_verify"]["max_mass_error_da"]),
+            atom_order_max_err=float(max(l20_lock["manifold_diagnostics"]["atom_order_invariance"].values())),
+        ),
+        cpu_living_clr_gate=s20["cpu_living_clr_gate"],
+        models=l20_models,
+        showcase_pairs=showcase_pairs,
+        scaling_7b_to_13b_14b=s20["scaling_7b_to_13b_14b"],
+    )
+
     return dict(
         tier="PRELIMINARY / EXPLORATORY",
-        scope="Positional-isomer causal steering progression (M2D-L11 through M2D-L19B) across frozen Qwen2.5-7B and "
-              "OLMo-2-1124-7B (base and Instruct). Always verifies tracked JSON receipts and tracked free-generation "
-              "archives (M2D-L18, M2D-L19A), and replays all gates, contrasts, and 2x2 synergies directly from locally "
-              "archived raw NPZ arrays when present.",
+        scope="Positional-isomer and compositional multi-axis causal steering progression (M2D-L11 through M2D-L20) "
+              "across frozen Qwen2.5-7B and OLMo-2-1124-7B (base and Instruct). Always verifies tracked JSON receipts "
+              "and tracked free-generation archives (M2D-L18, M2D-L19A, M2D-L20), and replays all gates, contrasts, "
+              "3x3 surgical matrices, and 2x2 synergies directly from locally archived raw NPZ arrays when present.",
         panel=dict(
             l8_refs=int(s14["bundle_lock"]["n_refs"]),
             l8_pairs=int(s14["bundle_lock"]["n_l8_pairs"]),
@@ -2875,6 +3138,7 @@ def isomer_steering():
         l18=l18_out,
         l19b=l19b_out,
         l19a=l19a_out,
+        l20=l20_out,
     )
 
 
@@ -2893,7 +3157,7 @@ def main():
     else:
         ran = [k for k, v in RAW_REPLAY_STATUS.items() if v]
         skipped = [k for k, v in RAW_REPLAY_STATUS.items() if not v]
-        print("Draft evidence verified. E7c, I5 7B, first triple, scaling, language chart and M2D-L11/L13/L14/L15/L16/L17/L18/L19B/L19A checked (tracked free-gen replayed for L18/L19A). 14B unmeasured.")
+        print("Draft evidence verified. E7c, I5 7B, first triple, scaling, language chart, 16 Lean 4 proofs, and M2D-L11..M2D-L20 checked (tracked free-gen replayed for L18/L19A/L20). 13B/14B scaling pending.")
         print(f"Optional raw NPZ replays executed ({len(ran)}/{len(RAW_REPLAY_STATUS)}): {', '.join(ran) if ran else 'none'}.")
         if skipped:
             print(f"Optional raw NPZ replays skipped (absent locally): {', '.join(skipped)}.")

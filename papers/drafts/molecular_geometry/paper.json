@@ -2,8 +2,8 @@
   "schema_version": 1,
   "slug": "a-molecule-without-its-name",
   "title": "A Molecule Without Its Name",
-  "version": "0.5.0",
-  "date": "2026-12-20",
+  "version": "0.6.0",
+  "date": "2026-12-25",
   "status": "draft",
   "evidence_tiers": [
     "PROVEN (Lean 4)",
@@ -14,8 +14,8 @@
   "repo": "project-89/platonic-manifolds",
   "subpath": "papers/drafts/molecular_geometry",
   "license": "CC-BY-4.0",
-  "plain_hook": "Can a two-dimensional molecular graph steer a language model?",
-  "abstract": "Can a frozen language model act on a molecule from a vector built without words? We map a four-layer cross-modal atlas by peeling away progressively finer cues with a wordless molecular side. At Layer 1 (E7c, MEASURED (Audited)), 2D graphs elicited the donor drug's class in 34.68% of trials across five models (wrong-class 2.03%, names 30.89%, centers 41.01%). At Layer 2 (I5 and scaling), molecular vectors matched Qwen2.5-7B's name state on 44.65% of 822 drugs (chance 33.33%, +15 choices), yet subtracting spelling erased the advantage. Companion studies (I5F–I5P) probed Layer 3 bulk properties. At Layer 4, holding formula and mass fixed, excluding explicit bulk descriptors and beating a 15D descriptor control, moving one ring substituent across Qwen2.5-7B and OLMo-2-1124-7B showed origin-preserving steering on Format A (M2D-L14, 2/9), prefix decay and branch rescue (M2D-L15, 4/6), and fresh-panel/OLMo-2 transfer with ~68°–76° token-role rotation (M2D-L16, 6/6: 70.44% / 69.62%). A wording-blind 85-entry frame atlas cut angles by 5.97°–30.41° (M2D-L17: W4 62.22% OLMo-2 PASS; W2 57.62% Qwen breadth miss); calibration-only norm restoration cleared both families on reused L16_FRESH (M2D-L18: N1 61.86%, N2 67.49%, 7/8 sets; routing R1/R2 PASS). Ring-spectral geometry with concrete wording cleared Tier 2 mastery on 900 brand-new zero-halogen pairs across methyl, methoxy and pyridyl (M2D-L19B: 61.43% Qwen, 63.65% OLMo-2; synergy +4.62 / +3.74; ring-free +1.86 / +1.22; R1/R2 failed, OLMo-2 constant 65.50%). Instruct chat templates on reused L16_FRESH (M2D-L19A) reached 80.27% forced choice (FC1 Tier 2; FC2 64.34%) and Tier 1 Qwen free generation (FG1 58.61% open with para contradictions; FG3 56.11% / 42.22% term-named direct; α=1.0 diagnostic 75.00% / 72.78%), while 3-way greedy separation and living-over-static advantage remained null.",
+  "plain_hook": "Can a wordless molecular bond graph map into and causally steer frozen language models across three independent physical traits?",
+  "abstract": "Take a molecule and strip away every word attached to it: its name, its SMILES string, and its description. Keep only the bare bond graph recording which atom connects to which. We organize that graph with analytical spectral geometry (tested against spherical dispersion settling and query-time edge plasticity) using no neural network and no molecular text, then fit small linear maps on held-out single-trait pairs against textual prototypes inside a frozen language model. Can an unseen molecule, still without a word, change what the model judges and writes? It can. Drug class and name spelling explained our earliest wins, so we removed names and held exact formula and mass fixed until two isomers differed only in where one group sits on a ring. Across two independent 7B model families—including halogen-free molecules and unseen templates—the wordless graph still pushes judgments toward the true spatial arrangement. The signals also compose. Calibrating ring chemistry, polarity, and ring position separately without combined prose and summing them on 600 unseen molecules yields 46.6% and 29.7% baseline-subtracted 8-way accuracy (29.0% and 13.5% raw argmax; 12.5% chance). Flipping one dial drops its own aggregate marginal by 27–91 points while shifting the others by at most 1.1 points—though per-stratum diagnostics show that flipping ring position barely moves the other traits (<=1.5 points per stratum), whereas polarity and chemistry couple strongly in Qwen. On option-naming prompts, OLMo-2's own prose shifts across all three traits. This is a large claim and deserves skeptical testing. We report where it fails: one template per model inverts polarity, zero-hint open prose proved parser-sensitive and remains unresolved, and adaptive settling did not beat a fixed spectral baseline. Protocols, 16 Lean 4 proofs, summaries, transcripts, and replay code are released.",
   "authors": [
     {
       "name": "Michael Sharpe",
@@ -30,15 +30,25 @@
     "Molecular2D.pair_similarity_bound",
     "Molecular2D.pair_similarity_obstruction",
     "Molecular2D.perfect_retrieval_without_isometry",
+    "Molecular2D.secular_energy_gap",
+    "Molecular2D.secular_energy_minimum",
     "Molecular2D.tripleWrong_eq",
+    "Molecular2D.tripleAdvantage_eq",
     "Molecular2D.tripleAdvantage_pos_iff",
-    "Molecular2D.tripleAccuracy_constant"
+    "Molecular2D.tripleAccuracy_constant",
+    "Molecular2D.tripleAdvantage_constant",
+    "Molecular2D.orthogonal_superposition_readout",
+    "Molecular2D.single_dial_swap_exact_independence",
+    "Molecular2D.near_orthogonal_crosstalk_bound",
+    "Molecular2D.paired_baseline_cancellation",
+    "Molecular2D.eight_way_constant_chance",
+    "Molecular2D.binary_marginal_constant_chance"
   ],
   "reproducer": "papers/drafts/molecular_geometry/reproduce.py",
   "receipts": [
     {
       "path": "papers/drafts/molecular_geometry/evidence.json",
-      "sha256": "944275bf20fbdce3eee4a3690a647b75ee7a32090ed7127e3597a5fdc8521d05"
+      "sha256": "8095ede3bce8d580a2f593ba65c1d477c59e71cbb56e80e99ae32d9ab8caa185"
     },
     {
       "path": "results/molecular_2d_matrix/receipts.sha256",
@@ -143,23 +153,58 @@
     {
       "path": "results/molecular_2d_free_gen/receipts.sha256",
       "sha256": "92bbe1d38e50bb983536a70a2c6a879195accdba97ec49d284d260317216155c"
+    },
+    {
+      "path": "experiments/molecular_2d_compositional_atlas/PROTOCOL.md",
+      "sha256": "3f10e6e582b99c46500f33ad595b76aa2af1077a7afd5b8eae7fa82235c67be2"
+    },
+    {
+      "path": "results/molecular_2d_compositional_atlas/receipts.sha256",
+      "sha256": "9cc44d69f9de7d375e5ed0ab1bfa7739c966219af0c621666d1ff02b5588dd6f"
+    },
+    {
+      "path": "experiments/molecular_2d_compositional_atlas/lean/receipt.json",
+      "sha256": "9c9fadb6a2a088a82cc9480919b60430c6dc08328ce3713db4b0a7b2f82a39c2"
+    },
+    {
+      "path": "experiments/molecular_2d_matrix/lean/secular.json",
+      "sha256": "c760e5efe73f1fa38e38d4a4b0ef5fe8d14609b91fa69e5f607ad63917b81d11"
     }
   ],
   "audits": [
     {
-      "round": "R1",
+      "round": "R1 (E7c / I5 / Scaling)",
       "reviewer": "Gemini 4 Neon",
       "verdict": "Scoped evidence review with limitations",
       "path": "audits/neon.md"
     },
     {
-      "round": "R1",
+      "round": "R1 (E7c / I5 / Scaling)",
       "reviewer": "Claude Fable 5.2",
       "verdict": "Manuscript revisions recommended",
       "path": "audits/fable.md"
+    },
+    {
+      "round": "R1 (v0.6.0 Readability)",
+      "reviewer": "Claude Opus 5.6",
+      "verdict": "Revisions applied (abstract, worked example, narrative flow, figures)",
+      "path": "audits/v060_opus56_readability.md"
+    },
+    {
+      "round": "R1 (v0.6.0 Rigor + M2D-L20)",
+      "reviewer": "Astra (gpt-6.3-astra)",
+      "verdict": "Revisions applied (prior_cal vs raw_lp, choice flips, fg_comp_open parser artifact)",
+      "path": "audits/v060_astra_rigor.md"
+    },
+    {
+      "round": "R1 (v0.6.0 Architecture)",
+      "reviewer": "Gemini Neon (XHigh)",
+      "verdict": "Revisions applied (per-stratum Simpson cancellation, oracle_12 relabeling, static/living precision)",
+      "path": "audits/v060_neon_architecture.md"
     }
   ],
   "pdf": "main.pdf",
+  "interactive_lab": "/labs/a-molecule-without-its-name/",
   "honest_negatives": [
     "Class centers outperformed the molecular representation in E7c. The comparison with name features was inconclusive.",
     "The 7B state advantage disappeared after spelling adjustment. The patch added only 15 net correct choices across 822 trials.",
@@ -178,6 +223,7 @@
     "In M2D-L17 (1/6 gates PASS: W4 PASS 13/13), five pre-registered gates failed: multi-layer colon cascades W1 (Qwen 50.49% / 49.74%, 0/8 sets) and W3 (OLMo-2 50.74% / 48.31%, 3/8 sets), Qwen wording-blind frame_transport W2 (12/13, 57.62% / 66.83%, missing breadth only at 4/8 sets due to softmax field-norm damping to 34.8% of mean_rad at alpha=0.5), and end-to-end living-vs-static anchor gates W5 (Qwen -0.58 pp [-1.29, +0.16] ind, -1.25 pp [-2.28, -0.21] ass) and W6 (OLMo-2 -0.06 pp [-0.57, +0.44] ind, -0.06 pp ass), showing no demonstrated accuracy gain for Coherence Capital anchor settling + query CLR over frozen spectral eigenvectors (dK/dt = 0) on this static panel.",
     "In M2D-L18 (4/8 gates PASS: N1, N2, R1, R2), N1/N2/R1/R2 reuse the archived L16_FRESH panel (which informed alpha=0.75) and are exploratory prior-panel mechanism tests, while four gates failed: fresh zero-halogen broader scaffolds B1 (Qwen 51.08% / 51.99%, 6/14, 2/8 sets) and B2 (OLMo-2 53.86% / 57.12%, 8/14, 5/8 sets) despite causal reversal in all three families (traced to binary K_topo_general 67.06% offline separability and abstract calibration wording), and base-model greedy free generation F1/F2 on reused L16_FRESH (0/8, 0.0% parsed first-sentence stereochemical same-side boilerplate — explicit 'cis' in 118/360 live Qwen first sentences and 0/360 live OLMo-2 first sentences — even on exact text-only oracle_3). Adding a colon patch offered no demonstrated benefit in Qwen (+0.38 / +0.07 pp) and penalized OLMo-2 paired assignment (-2.89 pp [-3.81, -2.00]).",
     "In M2D-L19B (TIER_2_FULL_MASTERY_BOTH on 900 brand-new cross-family-unique zero-halogen pairs L19_BROADER_FRESH: T1/T2 PASS in both Qwen and OLMo-2), K_topo_ring_spectral explicitly computes cyclic arc distances and ring-projected spectral invariants on aromatic 6-rings (establishing causal transfer of explicitly computed general ring geometry, not unsupervised rediscovery from scratch). Independent norm-matched dynamic routing gates failed under concrete new_wording: R1_Qwen (3/4; ind +1.15 pp [+0.37, +1.92], ass +0.39 pp [-0.86, +1.64] crosses zero) and R2_OLMo2 (2/4; exact norm-matched const_post_only reached 65.50% / 73.32%, beating dyn_post_only 63.65% / 64.94% by 1.84 / 8.38 pp). In the 2x2 attribution, archived Qwen methoxy synergy (+1.56 pp [-0.56, +3.71]) crossed zero and OLMo-2's 2-4 contrast showed negative interaction (-3.08 pp fresh, -2.61 pp archived). All 8/8 end-to-end living-vs-static 95% CIs across models, metrics, and panels crossed zero.",
-    "In M2D-L19A (reused L16_FRESH in Instruct chat templates: 4/6 Tier 1 PASS FG1, FG3, FC1, FC2; 1/6 Tier 2 PASS FC1 12/12), FC2 (11/12) missed Tier 2 solely on >=5/8 breadth (4/8 sets, b1 37.5% and b4 32.6% inverted), and OLMo-2-Instruct free-generation gates FG2 (1/9; counterfactual const_post_only reached 58.89% vs 50.00%, -8.89 pp [-9.44, -8.47]) and FG4 (4/9) returned NO_SIGNAL at primary alpha=0.75. On wording-blind gen_spatial_open, FG1 (58.61% pair_disc, 33.33% exact3, 0 both-correct pairs; 0.5 credit includes 122 conflicts and 60 third-class responses) demonstrates causal steering of geometry-related wording with unresolved internal contradictions (120/120 true para opened 'orth...' before mid-sentence steering forced 'directly opposite each other', conservatively scored 'conflict', plus 26 missed meta contradictions) rather than clean three-class naming, while FG3/FG4 explicitly named ortho, meta, and para in the user prompt (FG3 received 100 third-class half-credits). Even at non-gating diagnostic alpha=1.0 (Qwen 75.00% / 66.67%, OLMo-2 72.78% / 63.33% direct; OLMo-2 58.61% open separating direct decoding threshold from FG2's parser-coverage confound), simultaneous three-way greedy separation remains open, all six living-vs-static 95% CIs included zero (several exactly [0, 0]), and secondary depths (cut18, cut20) stayed flat (50.00%)."
+    "In M2D-L19A (reused L16_FRESH in Instruct chat templates: 4/6 Tier 1 PASS FG1, FG3, FC1, FC2; 1/6 Tier 2 PASS FC1 12/12), FC2 (11/12) missed Tier 2 solely on >=5/8 breadth (4/8 sets, b1 37.5% and b4 32.6% inverted), and OLMo-2-Instruct free-generation gates FG2 (1/9; counterfactual const_post_only reached 58.89% vs 50.00%, -8.89 pp [-9.44, -8.47]) and FG4 (4/9) returned NO_SIGNAL at primary alpha=0.75. On wording-blind gen_spatial_open, FG1 (58.61% pair_disc, 33.33% exact3, 0 both-correct pairs; 0.5 credit includes 122 conflicts and 60 third-class responses) demonstrates causal steering of geometry-related wording with unresolved internal contradictions (120/120 true para opened 'orth...' before mid-sentence steering forced 'directly opposite each other', conservatively scored 'conflict', plus 26 missed meta contradictions) rather than clean three-class naming, while FG3/FG4 explicitly named ortho, meta, and para in the user prompt (FG3 received 100 third-class half-credits). Even at non-gating diagnostic alpha=1.0 (Qwen 75.00% / 66.67%, OLMo-2 72.78% / 63.33% direct; OLMo-2 58.61% open separating direct decoding threshold from FG2's parser-coverage confound), simultaneous three-way greedy separation remains open, all six living-vs-static 95% CIs included zero (several exactly [0, 0]), and secondary depths (cut18, cut20) stayed flat (50.00%).",
+    "In M2D-L20 (brand-new 600-molecule zero-halogen compositional cohort L20_COMP_FRESH across 7B Instruct pair at locked commit 329e1c7e; 13B/14B scaling pair pending), Block 0 standalone living plasticity gate G_CLR FAILED (2/5 primary checks passed; failed against uniform weights, environment-specific static controls, retention, and the 6th shadow-MSE diagnostic on env_layout). In Block B, baseline-subtracted forced choice (prior_cal: 46.58% OLMo-2, 29.67% Qwen2.5) drops under raw uncalibrated argmax (raw_lp: 29.04% OLMo-2, 13.46% Qwen2.5); template breadth cleared 55% per trait on 2/4 OLMo-2 and 1/4 Qwen2.5 templates, with polarity inverting on comp_3 (OLMo-2: 15.3% -> 84.3%) and comp_1 (Qwen2.5: 0.0% -> 100.0%) including on unit-amplitude oracle_12; and pooled 3x3 selectivity (<=1.125 pp) conceals substantial individual-trial cross-talk in Qwen2.5 swap_P_only (1,405/2,400 = 58.54% chemistry flips; 58.12 pp mean abs per-stratum swing from downstream polar<->pyridine priors) and reverse-direction swap_C_only onto layout (up to 15.17 pp / 31.25% flips), whereas flipping layout (swap_L_only) kept chemistry and polarity stratum accuracy within <=1.50 pp (3.3%–13.5% individual flips). In Block C, Qwen fg_comp_direct stayed pinned on ring chemistry (50.0%), and zero-hint fg_comp_open proved parser-sensitive and unresolved (all 52 Qwen chemistry parses came from 'than typical benzene derivatives', dropping to 0% when excluded; OLMo-2 unpatched baseline triggered polarity conflicts and 235/240 primary outputs hit max tokens without EOS). Across Block B and Block C, static_e2e matched or beat modular_live (46.38% / unified_static 47.50% vs 46.58% OLMo-2 FC; 31.13% vs 29.67% Qwen FC; 74.58% vs 69.58% OLMo-2 direct FG >=2/3)."
   ]
 }

@@ -1,0 +1,529 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PR}{\mathrm{PR}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+
+\title{\textbf{A Molecule Without Its Name:}\\
+\large Wordless Bond Graphs Causally Steer Frozen Language Models}
+
+\author{
+Michael Sharpe\\
+\small Project 89 $\cdot$ Coherence Lattice Research Programme\\
+\small \texttt{platonic-manifolds} Working Paper v0.6.0
+}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take a molecule and strip away every word attached to it: its name, its SMILES string, and its description. Keep only the bare bond graph recording which atom connects to which. We organize that graph with analytical spectral geometry (tested against spherical dispersion settling and query-time edge plasticity) using no neural network and no molecular text, then fit small linear maps on held-out single-trait pairs against textual prototypes inside a frozen language model. Can an unseen molecule, still without a word, change what the model judges and writes?
+
+It can. Drug class and name spelling explained our earliest wins, so we removed names and held exact formula and mass fixed until two isomers differed only in where one group sits on a ring. Across two independent 7B model families—including halogen-free molecules and unseen templates—the wordless graph still pushes judgments toward the true spatial arrangement.
+
+The signals also compose. Calibrating ring chemistry, polarity, and ring position separately without combined prose and summing them on 600 unseen molecules yields 46.6\% and 29.7\% baseline-subtracted 8-way accuracy (29.0\% and 13.5\% raw argmax; 12.5\% chance). Flipping one dial drops its own aggregate marginal by 27--91 points while shifting the others by at most 1.1 points—though per-stratum diagnostics show that flipping ring position barely moves the other traits ($\le 1.5$ points per stratum), whereas polarity and chemistry couple strongly in Qwen. On option-naming prompts, OLMo-2's own prose shifts across all three traits.
+
+This is a large claim and deserves skeptical testing. We report where it fails: one template per model inverts polarity, zero-hint open prose proved parser-sensitive and remains unresolved, and adaptive settling did not beat a fixed spectral baseline. Protocols, 16 Lean~4 proofs, summaries, transcripts, and replay code are released.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Give a large language model the name of a drug or a SMILES text encoding of a molecule, and its ability to describe that molecule is unsurprising: chemical names, functional-group stems, and formula tokens appear throughout pretraining text \citep{Karet2019DrugNames}. A harder question asks what happens when every linguistic handle is removed. Suppose a molecule is represented strictly as an unlabeled atom-and-bond graph with no name, no SMILES string, no molecular formula text, and no neural graph encoder trained on language. If we organize molecules purely by spectral graph geometry and map held-out graphs linearly into the residual stream of a \emph{frozen} language model, can that wordless physical structure causally steer what the model selects and generates?
+
+This question probes the cross-modal reach of the Platonic Representation Hypothesis \citep{Huh2024Platonic}: whether frozen language models trained purely on text converge onto geometric relations that already exist in non-linguistic physical structure. Because an affirmative claim is extraordinary, a skeptical reader should ask four sharp questions before accepting any headline accuracy:
+\begin{enumerate}
+  \item \textbf{Is it just category lookup?} Could steering merely inject the average direction of a broad chemical class rather than an individual molecule?
+  \item \textbf{Is it chemical spelling?} Could structural similarity correlate with shared drug-name suffixes or linguistic stems?
+  \item \textbf{Is it bulk composition?} Could heavier, larger, or more polar molecules separate trivially by atom counts, mass, or standard physicochemical descriptors?
+  \item \textbf{Is it a single scalar knob?} Even if one spatial trait transfers, can separately calibrated physical traits stack simultaneously on unseen molecules, or does the model read only one global signal?
+\end{enumerate}
+
+Across twelve staged and pre-registered studies spanning six open-weight model families (Falcon-3, Gemma-2, Llama-3, Mistral, Qwen2.5, and OLMo-2) \citep{TII2024Falcon3,Gemma2024Team,Grattafiori2024Llama3,Jiang2023Mistral,Qwen2024Technical,OLMo2025Furious}, we peel away these four confounders one by one, pairing empirical controls with 16 machine-checked Lean~4 theorems across four modules (\texttt{0 sorry}, standard axioms only). Just as importantly, we preserve every failure on equal footing: where shortcuts explained early gains, where parser artifacts invalidated an open-ended metric, where specific English phrasings inverted polarity, where downstream chemical priors coupled two traits inside one model, and where adaptive edge plasticity failed to beat a fixed spectral baseline.
+
+\subsection{A Concrete Worked Example and Core Definitions}
+\label{sec:worked-example}
+
+Before presenting any scores, Figure~\ref{fig:pipeline} illustrates the task on the first \emph{ortho/para} pyridine--polar pair in test order from our final compositional study (free-generation indices 20/21, the 11th pair overall): \textbf{CID~69140382} (\emph{ortho}, 1,2-substituted) and \textbf{CID~69138416} (\emph{para}, 1,4-substituted). Both molecules have the exact chemical formula $\mathrm{C_{15}H_{13}N_5O_2}$ and identical molecular mass to $1.14 \times 10^{-13}\,\mathrm{Da}$. Neither molecule—nor any molecule sharing its Murcko scaffold—appears anywhere in calibration.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_atlas_pipeline.pdf}
+  \caption{\textbf{End-to-end wordless steering pipeline on a concrete unseen isomer pair.} Two unseen isomers with identical formula and mass enter strictly as bare 2D bond graphs. Three separately calibrated linear maps inject a residual vector sum at 75\% transformer depth without modifying any model weight.}
+  \label{fig:pipeline}
+\end{figure}
+
+In our eight-way forced-choice evaluation, the frozen language model receives a neutral prompt naming no molecule and scores eight candidate descriptions varying independently across three traits: \textbf{Ring Chemistry ($C$)} (benzene vs.\ pyridine), \textbf{Water Polarity ($P$)} (nonpolar vs.\ polar), and \textbf{Spatial Ring Layout ($L$)} (the two active ring positions in the isomer pair, such as \emph{ortho} vs.\ \emph{para}). For CID~69138416, the correct candidate reads:
+\begin{quote}\small\itshape
+``This compound features a six-membered ring incorporating one nitrogen atom, readily dissolves in water through extensive electrostatic attraction, and places its two key sites directly across the hexagon facing each other.''
+\end{quote}
+A minimal wrong alternative matches ring chemistry and polarity while changing only the final spatial clause to \emph{``places its two key sites right next to one another on neighboring vertices''} (\emph{ortho}). To prevent ambiguity across the paper, we fix terminology and metrics once here:
+\begin{itemize}
+  \item \textbf{Terminology discipline:} We reserve \emph{Layers 1--4} strictly for the four epistemic peeling stages (category, spelling, bulk properties, positional isomers), \emph{traits} for the three molecular properties ($C$, $P$, $L$), and \emph{blocks} for transformer depth.
+  \item \textbf{Scope of ``wordless'':} Only the molecular representations are wordless (zero neural weights, zero text, zero SMILES). Cross-modal transport uses supervised linear ridge maps calibrated against textual class prototypes on held-out single-trait prompts; all twelve $(C,P,L)$ trait combinations occur in both calibration and test cohorts, so holdout novelty lies in unseen molecules, unseen scaffolds, and zero combined multi-trait prose during calibration.
+  \item \textbf{Improvement-ranked (\texttt{prior\_cal}) vs.\ raw (\texttt{raw\_lp}) forced-choice accuracy:} Let $s_{\text{steered}}(y)$ and $s_{\text{unpatched}}(y)$ be the mean token log-probability assigned to candidate $y$ with and without the molecular residual vector. Our pre-registered forced-choice endpoint ranks candidates by their molecule-independent \emph{baseline-subtracted log-probability lift}, $\arg\max_y [s_{\text{steered}}(y) - s_{\text{unpatched}}(y)]$ (\texttt{prior\_cal}), which isolates the causal push of the molecular vector from surface wording priors. Because \texttt{prior\_cal} can rise even when the model's unadjusted preference remains pinned, we report both \texttt{prior\_cal} and unadjusted \texttt{raw\_lp} ($\arg\max_y s_{\text{steered}}(y)$) in our compositional and Instruct analyses.
+  \item \textbf{Individual accuracy, paired accuracy, and swap:} \emph{Individual accuracy} scores each molecule independently (chance $50\%$ binary, $12.5\%$ eight-way). \emph{Paired accuracy} assigns the two isomers of a pair jointly to their two descriptions by choosing whichever assignment maximizes the sum of scores. A \emph{label swap} reverses the molecular trait direction before injection; genuine causal steering must invert below chance under swap.
+  \item \textbf{Unit-amplitude routed steering oracle (\texttt{oracle\_12}):} A reference arm that replaces molecular predictions with exact ground-truth unit coordinates ($\pm 1$) injected through the clause-routed steering pipeline at gain $\alpha = 0.50$. It measures the capacity of the routed steering channel itself—not a text-prompted model ceiling.
+  \item \textbf{Pre-registered Tier 1 and Tier 2 gates:} Across Layer 4 and compositional studies, \emph{Tier 1} requires statistically significant steering above chance, above bulk-descriptor and shuffled controls, and clean reversal under swap; \emph{Tier 2} adds breadth across unseen sentence templates and living-versus-static or scaling criteria (complete per-study gates in Appendix~\ref{app:logbook}).
+\end{itemize}
+
+\section{Methods Overview}
+\label{sec:methods}
+
+Our experimental pipeline separates three stages cleanly: pure-physics molecular geometry (no neural networks, no text), cross-modal linear transport into a frozen transformer, and causal residual intervention.
+
+\subsection{Pure-Physics Molecular Geometry: Static Spectral vs.\ Living Settling}
+\label{sec:mol-geom}
+
+Given a bare molecular graph $G_i = (V_i, E_i)$ with heavy-atom atomic numbers and bond orders, we construct atom-order-invariant feature vectors $\phi_a(G_i)$ for each trait $a \in \{C, P, L\}$:
+\begin{itemize}
+  \item \textbf{Ring Chemistry ($K_{\text{chem}}$, 16 raw / 14 non-degenerate features $\to$ 24D):} six-ring Pauling-electronegativity Laplacian eigenvalues and ring-heteroatom indicators (including a pyridine-nitrogen indicator; 5-fold calibration CV $95.0\%$).
+  \item \textbf{Water Polarity ($K_{\text{pol}}$ $\to$ 24D):} analytical topological hydrogen-bond donor/acceptor counts, Pauling-electronegativity dipole proxies, and polar-surface proxies (5-fold CV $100.0\%$).
+  \item \textbf{Spatial Ring Layout ($K_{\text{layout}}$ $\to$ 24D):} normalized shortest-path distance histograms, cyclic-arc harmonics around six-membered rings, and weighted resistance-distance spectra (exact atom-order invariance verified to $0.0$ error). In Section~\ref{sec:l19b}, we also test a ring-free ablation $K_{\text{count\_glob}}$ that deletes every explicit six-ring selector and cyclic-arc histogram.
+\end{itemize}
+Full feature definitions appear in Appendix~\ref{app:kernels}. From standardized features we compute a positive-semidefinite RBF similarity kernel over $N$ anchor graphs,
+\begin{equation}
+  K_{ij}^{(a)} = \exp\!\left(-\frac{\norm{\tilde{\phi}_a(G_i) - \tilde{\phi}_a(G_j)}_2^2}{2\sigma_a^2}\right),
+  \label{eq:kernel}
+\end{equation}
+and compare two ways of producing unit-sphere embeddings $Z^{(a)} \in (S^{D-1})^N$ ($D=24$):
+\begin{enumerate}
+  \item \textbf{Fixed spectral baseline ($dK/dt = 0$, \texttt{static\_e2e}):} Extract the top-$D$ normalized eigenvectors of the symmetrically normalized affinity matrix $D_K^{-1/2} K^{(a)} D_K^{-1/2}$ and project each row onto $S^{D-1}$,
+  \begin{equation}
+    z_i^{\text{spec}} = \frac{u_i}{\norm{u_i}_2} \in S^{D-1},
+    \label{eq:spectral}
+  \end{equation}
+  inserting held-out query graphs via Nystr\"om projection onto the anchor basis with fixed kernel weights.
+  \item \textbf{Spherical dispersion settling + query-edge plasticity (\texttt{live}):} Anchor coordinates first relax on $(S^{D-1})^N$ under Euclidean L-BFGS-B with post-step row normalization against \emph{strictly frozen} anchor couplings ($dK/dt = 0$), maximizing the spectral dispersion objective
+  \begin{equation}
+    J_{\text{spec}}(Z) = I_\phi(Z)\sqrt{\PR(Z)}, \qquad
+    I_\phi(Z) = \frac{\sum_{i,j} \bar{K}_{ij}\inner{z_i}{z_j}}{\sum_{i,j}\bar{K}_{ij}}, \quad
+    \PR(Z) = \frac{(\mathrm{Tr}\,C_Z)^2}{\mathrm{Tr}(C_Z^2)},
+    \label{eq:jspec}
+  \end{equation}
+  where $C_Z = N^{-1} Z^\top Z$.\footnote{We denote Eq.~\eqref{eq:jspec} by $J_{\text{spec}}(Z)$ rather than $F$ to keep it strictly distinct from canonical free coherence capital $F = A - M$ in the broader Coherence Lattice framework and from Block~0's leave-one-out objective $F_{\text{PRESS}}$.} Genuine edge plasticity ($dK/dt \neq 0$) acts \emph{only} during query insertion on the $k = 25$ nearest anchor edges via an 8-step alignment-coupled Coherence Lattice Rule (CLR) update with clipping $w_e \in [10^{-6}, 50.0]$ and sum-to-one normalization $\tilde{w}_e = w_e / \sum_{e'} w_{e'}$:
+  \begin{equation}
+    w_e^{(t+1)} = \mathrm{clip}_{[10^{-6}, 50]}\!\left(w_e^{(t)} + \eta \bigl[c_e^{(t)}\inner{z_q^{(t)}}{z_e} - \tfrac{2}{r_e} w_e^{(t)}\bigr]\right),
+    \label{eq:clr}
+  \end{equation}
+  alternating with a single-step spherical quadratic update minimizing $\mathcal{E}(z) = \tfrac{1}{2} z^\top H z - b^\top z$ over $z \in S^{D-1}$ (where $H$ is a covariance-repulsion surrogate using rescaled anchor eigenvalues $\lambda_{\text{scaled}} = 0.25\,\lambda / \bar{\lambda}$ and $b = \sum_e \tilde{w}_e z_e$). Note that contrasting \texttt{live} against \texttt{static\_e2e} therefore tests the combined effect of anchor dispersion and query-edge CLR.
+\end{enumerate}
+
+The single-step spherical quadratic solver is grounded in our first Lean~4 result (\texttt{Secular.lean}, 2 declarations, \texttt{0 sorry}):
+\begin{theorem}[Conditional Global Optimality on $S^{n-1}$; \texttt{Secular.lean}]
+\label{thm:secular}
+Let $e, b \in \R^n$ and $\mathcal{E}(z) = \frac{1}{2}\sum_i e_i z_i^2 - \sum_i b_i z_i$ on $S^{n-1}$. If $q \in S^{n-1}$ and $\mu \in \R$ satisfy $(e_i + \mu) q_i = b_i$ and $e_i + \mu \ge 0$ for all $i$, then for every $z \in S^{n-1}$,
+\[
+  \mathcal{E}(z) - \mathcal{E}(q) = \frac{1}{2}\sum_{i=1}^n (e_i + \mu)(z_i - q_i)^2 \ge 0.
+\]
+\end{theorem}
+Theorem~\ref{thm:secular} certifies conditional exact optimality when the stationarity equations hold exactly; it does not verify floating-point bisection tolerances in Python (in our earlier scaling suite, 25/25 primary fits stopped slightly short of tight solver tolerance, which we disclose explicitly).
+
+In \texttt{M2D-L20}, we also run an independent CPU living-plasticity test (\textbf{Block~0}, \texttt{G\_CLR}) that evolves a conserved-budget kernel-channel vector $x$ across sequential environments under a Bessel-mobility gradient flow on leave-one-out log-PRESS error $F_{\text{PRESS}}(x)$. Crucially, Block~0 is completely decoupled from LLM steering (Blocks~A--C) and serves purely as a standalone falsification test of multi-environment adaptive plasticity.
+
+\subsection{Cross-Modal Linear Transport, Stacking, and Frame Transport}
+\label{sec:transport}
+
+For a frozen language model with hidden dimension $d$ (e.g., $d = 3584$ in Qwen2.5-7B, $d = 4096$ in OLMo-2-7B) at 75\% block depth (block 21/28 in Qwen2.5, block 24/32 in OLMo-2), we extract hidden states on generic single-trait calibration clauses with no overlap with held-out test wording for each trait $a \in \{C, P, L\}$. On centered calibration embeddings $\tilde{z}_i^{(a)} = z_i^{(a)} - \mu_a$ alone, regularized ridge regression maps a query molecule's wordless embedding $z_q^{(a)}$ to trait coordinates:
+\begin{equation}
+  \hat{u}_a(z_q) = \begin{cases}
+    \mathrm{clip}_{[-1.5,\,1.5]}\!\left(\dfrac{w_a^\top \tilde{z}_q^{(a)}}{\mathrm{RMS}_{\text{cal}}(a)}\right) \in [-1.5, 1.5], & a \in \{C, P\},\\[8pt]
+    \dfrac{W_{L,m} z_q^{(L)}}{\norm{W_{L,m} z_q^{(L)}}_2} \in S^1, & a = L \text{ at atlas entry } m,
+  \end{cases}
+  \label{eq:ridge}
+\end{equation}
+where $\mathrm{RMS}_{\text{cal}}(a) = \sqrt{N_{\text{cal}}^{-1}\sum_{i=1}^{N_{\text{cal}}}(w_a^\top \tilde{z}_i^{(a)})^2}$ normalizes binary predictions to unit root-mean-square over the calibration cohort before clipping at $\pm 1.5$. These coordinates project along the frozen model's calibration trait basis $B_a \in \R^{d \times k_a}$ ($k_C = k_P = 1$, $k_L = 2$) scaled by calibration radius $\rho_a$ and intervention gain $\alpha$, yielding per-trait residual deltas $\delta_a(z_q) = \alpha \rho_a B_a \hat{u}_a(z_q)$ (with wording-blind linear transport matrices $T_{m \leftarrow 0}$ fitted on generic chemical calibration clauses disjoint from held-out test wording in Sections~\ref{sec:l18}--\ref{sec:l20}). During single-dial swap ablations, \texttt{swap\_C\_only} and \texttt{swap\_P\_only} negate $\hat{u}_a \mapsto -\hat{u}_a$, whereas \texttt{swap\_L\_only} applies a contrast-conditioned transposition between the two active isomer ring sites in the 2D triangle rather than global sign negation.
+
+When stacking all three traits on a compositional prompt token $t$, we compare four zero-training combination rules at fixed residual depth:
+\begin{equation}
+  h_t' = h_t + \sum_{a \in \{C,P,L\}} g_a(t)\,\tilde{\delta}_a(z_q),
+  \label{eq:stack}
+\end{equation}
+namely: \texttt{stack\_add\_raw} ($g_a \equiv 1$, unnormalized deltas), \texttt{stack\_add} ($g_a \equiv 1$, total vector norm matched to the primary routed budget), \texttt{stack\_ortho} (symmetric L\"owdin orthogonalization \citep{Lowdin1950Ortho} across the three trait vectors, norm matched), and our primary \texttt{stack\_clause\_routed} arm ($g_a(t) \in \{0,1\}$ routing each trait to its clause span, verified to match norm within $1.63 \times 10^{-7}$ relative error across full GPU runs).
+
+\section{Peeling Away Shortcuts: Layers 1 through 3}
+\label{sec:layers1to3}
+
+Our research trajectory began with apparent successes that failed stricter controls. Preserving those early failures establishes why exact positional isomers and compositional stacking were necessary.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_layers1_to_2.pdf}
+  \caption{\textbf{Early shortcut traps exposed in Layers 1 and 2.} \textbf{A.} In E7c across five open-weight models, wordless bond graphs beat wrong-class controls (34.7\% vs.\ 2.0\%), yet broad drug-class centers scored even higher (41.0\%). \textbf{B.} In I5 within-class drug triples, raw molecular states reached 44.6\% vs.\ 34.0\% shuffled, but linearly projecting out chemical name spelling collapsed transfer to 30.4\%.}
+  \label{fig:layers12}
+\end{figure}
+
+\subsection{Layer 1: Five Open-Weight Models and the Class-Center Trap}
+\label{sec:layer1}
+
+In our first cross-family test (\texttt{E7c}, 79 ChEMBL drug pairs \citep{Zdrazil2024ChEMBL} across Falcon-3-7B, Gemma-2-9B, Llama-3-8B, Mistral-7B, and Qwen2.5-7B), injecting wordless bond-graph coordinates steered held-out drug descriptions at $34.7\%$ average accuracy versus $2.0\%$ for wrong-class controls and $30.9\%$ for name-only prompts (Figure~\ref{fig:layers12}A). Yet a single simple baseline exposed a decisive confound: replacing every individual molecule with the \emph{mean vector of its broad ATC therapeutic class} jumped to $41.0\%$. Broad category alignment alone could account for the entire Layer~1 gain.
+
+\subsection{Layer 2: Chemical Spelling and the Retrieval-Isometry Obstruction}
+\label{sec:layer2}
+
+To eliminate cross-class lookup, study \texttt{I5} restricted evaluation to 274 \emph{within-class} drug triples sharing the same ATC class and naming stem (evaluating a neural-network-free language map, ZeroNN, alongside direct graph states on Qwen2.5-7B). On raw hidden states, molecular graphs reached $44.6\%$ triple accuracy ($95\%$ CI $[41.4, 47.9]\%$) versus $34.0\%$ shuffled ($[32.4, 35.6]\%$; Figure~\ref{fig:layers12}B). However, when we linearly projected out the character-level spelling subspace of the drug names, accuracy fell to $30.4\%$ ($[27.1, 33.8]\%$)—below the $34.0\%$ shuffled baseline—even though nearest-neighbor retrieval metrics remained high.
+
+Two machine-checked Lean~4 modules explain why this collapse occurred and confirm that our triple-evaluation metric had no hidden bias:
+\begin{theorem}[Retrieval Without Isometry; \texttt{Isometry.lean}, 3 decls]
+\label{thm:isometry}
+For any linear isometry $Q : E \to_{\ell i} F$ and vectors $x,z \in E$, $y,w \in F$ with $\norm{z}=\norm{y}=1$,
+$|\inner{x}{z} - \inner{y}{w}| \le \norm{Qx - y} + \norm{Qz - w}$; in particular, uniform row error $\varepsilon$ bounds any pairwise similarity gap by $2\varepsilon$. Conversely, for orthogonal unit vectors $u,v$, the explicit unit target $w = \frac{3}{5}u + \frac{4}{5}v$ achieves exact 100\% nearest-neighbor retrieval under the identity map ($\inner{u}{w} < \inner{u}{u}$ and $\inner{v}{u} < \inner{v}{w}$) while admitting no linear isometry mapping $(u,v) \mapsto (u,w)$.
+\end{theorem}
+Empirically, a single discrepant molecule pair in our scaling suite exhibits a pairwise similarity gap of $|\inner{x}{z} - \inner{y}{w}| = 1.149$, immediately obstructing any linear isometry at uniform error $\varepsilon < 0.574$ and confirming that high retrieval scores can mask metric collapse when residual variance is small. A companion module (\texttt{AllRoles.lean}, 5 declarations) proves that on balanced cyclic-role triples, any molecule-independent baseline yields exact $1/3$ chance accuracy and zero advantage (\texttt{tripleAdvantage\_constant}). While \texttt{I5} confirmed spelling-adjusted collapse under Holm correction, it cannot rule out that spelling and subtle chemical structure are partially collinear; eliminating names completely was the only clean cure.
+
+\subsection{Layer 3: Separating Bulk Properties from Pure Geometry}
+\label{sec:layer3}
+
+Between Layer~2 and our locked isomer suite, a series of unarchived exploratory pilots (\texttt{I5F--I5P}, documented in the repository \texttt{README}) probed bulk physical properties such as lipophilicity ($\log P$, oil-versus-water preference \citep{Wildman1999LogP}), polar surface area (TPSA), drug-likeness (QED \citep{Bickerton2012QED}), and structural fingerprints (MACCS, ECFP \citep{Rogers2010ECFP}). Those pilots revealed a third shortcut: molecules that differ in atom count, molecular weight, or heteroatom count separate trivially via scalar descriptors. Rather than relying on unarchived pilot numbers, we anchor Layer~3 empirically inside our locked \texttt{M2D-L20} cohort (Section~\ref{sec:l20}): a 15-descriptor bulk control (\texttt{desc\_15d}) achieves $82.6\%$ polarity accuracy and $66.8\%$ ring-chemistry accuracy on OLMo-2, yet collapses to exact $50.3\%$ coin-flip chance on positional ring layout. To isolate genuinely non-linguistic spatial geometry, we must hold chemical formula, atom counts, and molecular mass identically fixed.
+
+\section{Moving One Group at Fixed Formula and Mass (Layer 4)}
+\label{sec:layer4}
+
+In Layer~4, every evaluation pair consists of two PubChem positional isomers \citep{Kim2023PubChem}—substituted six-membered aromatic rings differing solely in the relative ring separation between two key sites (either two substituents on benzene, or a substituent relative to the ring nitrogen on pyridine): adjacent \emph{ortho} (1,2), separated \emph{meta} (1,3), or opposite \emph{para} (1,4). Every pair shares the exact chemical formula and identical molecular weight (to $1.14 \times 10^{-13}\,\mathrm{Da}$), reducing bulk descriptors to $50\%$ chance. We organize the six locked studies in Layer~4 around the five experimental questions that drove them; complete gate tables and panel counts appear in Appendix~\ref{app:logbook}.
+
+\subsection{Why Did the First Attempts Fail?}
+\label{sec:l14}
+
+Our initial isomer experiments (\texttt{M2D-L11--L14}, 900-pair \texttt{L9} panel) failed for an informative reason. Overwriting the language model's hidden state erased its neutral starting context, so it produced nearly the same choice for both isomers in a pair (same-choice rate $100\%$, individual accuracy $50.0\%$). Switching to \emph{additive} residual injection on top of the untouched hidden state unlocked clear steering on short-answer prompts (Format~A) in Qwen2.5-7B: the primary \texttt{S3\_topo} linear arm reached $61.8\%$ (inverting to $34.9\%$ under swap, with exploratory $\alpha=2.0$ rising to $71.9\%$ / $80.8\%$ paired), while the 15-descriptor bulk control sat at $50.7\%$. Yet full-sentence prompts (Format~B) still failed all six pre-registered gates (2 of 9 gates passed overall in \texttt{M2D-L14}).
+
+\subsection{Why Do Full Sentences Lose the Signal?}
+\label{sec:l15l16}
+
+In a full sentence, the prompt's final token (the colon before the answer) sits several tokens upstream of the diverging spatial words (\emph{ortho}, \emph{meta}, \emph{para}). Studies \texttt{M2D-L15} and \texttt{M2D-L16} swept the injection offset $K \in \{0, 1, 3, 6, 10\}$ tokens prior to the decision token and measured the principal angles between the 2D isomer subspace at offset $K$ and the reference subspace at $K=0$ (Figure~\ref{fig:rotation}A).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_prefix_and_rotation.pdf}
+  \caption{\textbf{Prefix decay, internal plane rotation, and full-sentence recovery.} \textbf{A.} As intervention moves $K$ tokens before the decision, mean principal angles against the $K=0$ plane swing by $46^\circ\text{--}48^\circ$ at $K=1$ and $73^\circ\text{--}79^\circ$ at $K=3\text{--}6$ (right axis), while accuracy fades (left axis). Because refitting at a single early token still fails, rotation accompanies the loss rather than explaining all of it. \textbf{B.} Injecting at the branching clause recovers unseen full-sentence steering across both model families (\texttt{M2D-L16}).}
+  \label{fig:rotation}
+\end{figure}
+
+Steering fades within a few tokens as the model's internal plane turns sharply: mean principal angles reach $45.7^\circ$ (Qwen2.5) and $47.8^\circ$ (OLMo-2) at $K=1$, $78.2^\circ$ and $72.5^\circ$ at $K=3$, and $73.0^\circ$ and $71.1^\circ$ at $K=10$. Crucially, rotation alone does not explain the loss: OLMo-2 still scores $79.0\%$ with the original fixed vector at $K=1$, and refitting the plane at a single early offset ($K=1$) fails to rescue accuracy ($51.4\%$ Qwen2.5, $56.3\%$ OLMo-2). Moving the injection to the diverging clause boundary, however, recovered strong full-sentence steering across both model families on 900 fresh unseen isomer pairs (\texttt{L16\_FRESH}) and eight unseen phrasing templates (\texttt{M2D-L16}; Figure~\ref{fig:rotation}B): $70.4\%$ in Qwen2.5-7B and $69.6\%$ in OLMo-2-7B (swapping to $30.5\%$ and $30.9\%$; bulk 15D control $50.5\%$ and $50.2\%$; matched full-span cascade in \texttt{M2D-L15} reached $70.5\%$ vs.\ $70.9\%$ tail, swap $31.1\%$, $+18.7\,\mathrm{pp}$ over the colon).
+
+\subsection{Can It Work Without Calibrating on the Target Sentence?}
+\label{sec:l18}
+
+Injecting at the diverging clause still raised a fair objection: what if calibration depended on seeing the exact target phrasing? In \texttt{M2D-L17} and \texttt{M2D-L18}, we fitted linear frame-transport operators strictly on generic chemical calibration clauses with no overlap with held-out test templates (Figure~\ref{fig:wb_zhal}A). Results split sharply by panel:
+\begin{itemize}
+  \item \textbf{Pass on reused halogenated \texttt{L16\_FRESH} (900 pairs):} In \texttt{M2D-L17}, wording-blind frame transport passed in OLMo-2 ($62.2\%$, swap $35.7\%$; 1 of 6 gates overall) while Qwen2.5 reached $57.6\%$ (swap $42.7\%$, missing breadth only on 4/8 sets). In \texttt{M2D-L18} (gates \texttt{N1/N2} PASS), tuned wording-blind transport reached $61.9\%$ in Qwen2.5-7B (swap $38.6\%$) and $67.5\%$ in OLMo-2-7B (swap $29.8\%$), against colon-only baselines of $52.1\%$ and $45.0\%$.
+  \item \textbf{Honest failures on fresh zero-halogen \texttt{L18\_BROADER} (900 pairs) and base free generation:} On the fresh halogen-free panel in \texttt{M2D-L18}, gates \texttt{B1/B2} \textbf{failed} in both families ($51.1\%$ Qwen2.5, swap $49.0\%$; $53.9\%$ OLMo-2, swap $46.6\%$) due to weak offline separability of the binary topological kernel ($67.1\%$) and abstract calibration phrasing, and base-model greedy free generation (\texttt{F1/F2}) failed outright ($0/8$, $0\%$ parsed spatial labels).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_wording_blind_and_zero_halogen.pdf}
+  \caption{\textbf{Wording-blind transport (\texttt{M2D-L18}) and fresh halogen-free + ring-free ablations (\texttt{M2D-L19B}).} \textbf{A.} In \texttt{M2D-L18}, wording-blind frame transport (fitted on generic chemical calibration clauses disjoint from test templates) passed on reused halogenated \texttt{L16\_FRESH} (61.9\% Qwen2.5, 67.5\% OLMo-2) but failed on fresh halogen-free \texttt{L18\_BROADER} (B1/B2: 51.1\%, 53.9\%). \textbf{B.} Replacing the binary kernel with general ring-spectral invariants in \texttt{M2D-L19B} recovered fresh halogen-free transfer (61.4\%--63.7\%), and deleting all explicit six-ring selectors (\texttt{count\_glob}) still retained 57.1\% (Qwen2.5) and 55.3\% (OLMo-2) against 50.1\% bulk controls.}
+  \label{fig:wb_zhal}
+\end{figure}
+
+\subsection{Does It Survive Without Halogens—or Without Explicit Ring Features?}
+\label{sec:l19b}
+
+To resolve \texttt{M2D-L18}'s halogen-free failure, study \texttt{M2D-L19B} evaluated 900 completely fresh \emph{halogen-free} pairs (\texttt{L19\_FRESH}: methyl, methoxy, and pyridyl families; zero F/Cl/Br/I) using general ring-spectral invariants alongside a strict ring-free kernel ablation ($K_{\text{count\_glob}}$) that deletes every explicit six-ring selector and cyclic-arc histogram (Figure~\ref{fig:wb_zhal}B).
+
+Wordless transfer survived cleanly on fresh halogen-free molecules in both models: $61.4\%$ in Qwen2.5-7B (swap $38.5\%$) and $63.7\%$ in OLMo-2-7B (swap $36.0\%$), with bulk descriptors at $50.2\%$ and $50.1\%$. Deleting all explicit ring features ($K_{\text{count\_glob}}$) reduced but did not eliminate transfer, holding at $57.1\%$ individual ($62.8\%$ paired) in Qwen2.5 and $55.3\%$ ($57.3\%$ paired) in OLMo-2. Equally important, \texttt{M2D-L19B} recorded two honest routing negatives: dynamic post-only routing failed its paired-interval gate over constant routing in Qwen2.5 and lost outright to constant post-only routing in OLMo-2 ($63.7\%$ vs.\ $65.5\%$).
+
+\subsection{What Happens in Instruction-Tuned Chat Models and Single-Axis Prose?}
+\label{sec:l19a}
+
+Study \texttt{M2D-L19A} moved from base models to instruction-tuned chat models (\texttt{Qwen2.5-7B-Instruct} and \texttt{OLMo-2-1124-7B-Instruct}) on the reused halogenated \texttt{L16\_FRESH} panel (fourth pass over those 900 pairs, with 180 pairs used in free generation; full reuse lineage in Appendix~\ref{app:kernels}). Under baseline-subtracted forced choice (\texttt{prior\_cal}), Qwen2.5-Instruct reached $80.3\%$ individual accuracy ($83.2\%$ paired; swap $21.8\%$), while OLMo-2-Instruct reached $64.3\%$ (a modest drop from OLMo-2 base's $67.6\%$; swap $35.8\%$; Figure~\ref{fig:l19a}A). Auditing raw patched log-probability preference (\texttt{raw\_lp}) on Qwen2.5-Instruct revealed a crucial caveat: unadjusted \texttt{raw\_lp} argmax stayed at $50.0\%$ because Qwen's surface prior favored one candidate for both isomers, even while the molecular nudge strongly shifted relative log-probabilities.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_instruct_single_axis_fg.pdf}
+  \caption{\textbf{Instruction-tuned single-axis forced choice and free generation (\texttt{M2D-L19A}, reused halogenated panel).} \textbf{A.} Baseline-subtracted forced choice reaches 80.3\% in Qwen2.5-Instruct and 64.3\% in OLMo-2-Instruct (while uncalibrated raw argmax on Qwen remains pinned at 50.0\%). \textbf{B.} Greedy free generation passes Tier~1 on Qwen2.5 (FG1, 58.6\% pair discrimination, inverting to 41.7\% under swap) but fails on OLMo-2 at $\alpha=0.75$ (FG2, 50.0\% \texttt{NO\_SIGNAL}) before responding in the $\alpha=1.0$ direct-prompt diagnostic.}
+  \label{fig:l19a}
+\end{figure}
+
+In greedy free generation (Figure~\ref{fig:l19a}B), results were sharply mixed. At $\alpha = 0.75$, Qwen2.5-Instruct passed its pre-registered pair-discrimination gate (\texttt{FG1}: $58.6\%$ vs.\ $50.0\%$ unpatched; swap $41.7\%$), yet scored $0\%$ where both members of a pair were simultaneously correct and produced $122$ total scored contradictions (including all $120$ \emph{para} outputs contradicting themselves in the same sentence). OLMo-2-Instruct failed \texttt{FG2} outright ($50.0\%$, \texttt{NO\_SIGNAL}) at $\alpha=0.75$, though an exploratory $\alpha=1.0$ direct-prompt diagnostic lifted pair discrimination to $75.0\%$ (Qwen2.5) and $72.8\%$ (OLMo-2).
+
+\section{Stacking Three Molecular Traits}
+\label{sec:l20}
+
+Single-axis success still left open whether frozen language models only read one global chemistry knob. Study \texttt{M2D-L20} is our crown-jewel compositional test: we built a completely fresh cohort of 300 calibration pairs (600 molecules) and 300 test pairs (600 molecules) balanced across all twelve $(C, P, L)$ cells—excluding $135{,}552$ historical InChIKeys and $116{,}804$ Murcko scaffolds with zero overlap—calibrated Ring Chemistry ($C$), Water Polarity ($P$), and Spatial Layout ($L$) on \emph{separate} single-trait prompts without combined prose, and stacked all three simultaneously on \texttt{OLMo-2-1124-7B-Instruct} and \texttt{Qwen2.5-7B-Instruct} (locked commit \texttt{329e1c7e}).
+
+\subsection{Calibration Subspace Geometry and Formal Superposition Baseline}
+\label{sec:l20-geom}
+
+At 75\% block depth, the three separately calibrated trait directions sit at pairwise angles of $84.33^\circ$ ($C$--$P$), $83.37^\circ$ ($C$--$L$), and $85.76^\circ$ ($P$--$L$) in OLMo-2-Instruct (mean $84.49^\circ$; clause radii $4.18 / 5.19 / 4.03$), and $87.45^\circ$, $88.03^\circ$, and $83.05^\circ$ in Qwen2.5-Instruct (mean $86.18^\circ$; radii $15.12 / 17.24 / 9.13$). Because independent random vectors in $3584\text{--}4096$-dimensional spaces already average roughly $89^\circ$, near-perpendicularity at the injection layer is expected rather than surprising on its own. To distinguish geometric orthogonality at the injection layer from functional independence after the remaining nonlinear transformer blocks, we establish an idealized linear-readout baseline in Lean~4 (\texttt{CompositionalAtlas.lean}, 6 declarations, \texttt{0 sorry}):
+\begin{theorem}[Linear Superposition and Chance Invariants; \texttt{CompositionalAtlas.lean}]
+\label{thm:comp}
+For residual state $h + \sum_{a \in \{C,P,L\}} \delta_a$ and linear readout vectors $r_b$:
+\begin{enumerate}
+  \item If $\inner{\delta_a}{r_b} = 0$ for $a \neq b$, then reversing $\delta_a \mapsto -\delta_a$ shifts $\inner{\cdot}{r_a}$ by $-2\inner{\delta_a}{r_a}$ while leaving $\inner{\cdot}{r_b}$ unchanged.
+  \item If $|\inner{\delta_a}{r_b}| \le \varepsilon \norm{\delta_a}\norm{r_b}$, off-target readout drift under $\delta_a \mapsto -\delta_a$ is bounded by $2\varepsilon\norm{\delta_a}\norm{r_b}$.
+  \item Subtracting an unpatched baseline cancels additive template offsets, and any constant choice gives exact $1/8$ joint and $1/2$ binary accuracy.
+\end{enumerate}
+\end{theorem}
+Theorem~\ref{thm:comp} holds strictly for linear inner-product readouts; whether the remaining 7--8 nonlinear transformer blocks preserve that independence is an empirical question answered below.
+
+\subsection{Eight-Way Compositional Stacking: Improvement-Ranked vs.\ Raw Preference}
+\label{sec:l20-fc}
+
+Table~\ref{tab:l20-fc} and Figure~\ref{fig:l20-stack}A report 8-way exact joint accuracy across 300 unseen pairs and four compositional templates ($2{,}400$ molecule-template evaluations per model), displaying both pre-registered baseline-subtracted accuracy (\texttt{prior\_cal}) and unadjusted raw log-probability preference (\texttt{raw\_lp}).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Eight-way compositional stacking in \texttt{M2D-L20} (300 unseen pairs $\times$ 4 templates).} Both baseline-subtracted (\texttt{prior\_cal}) and unadjusted (\texttt{raw\_lp}) joint accuracy are shown alongside \texttt{prior\_cal} trait marginals ($C / P / L$; chance $12.5\%$ joint, $50.0\%$ marginal).}
+  \label{tab:l20-fc}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    & \multicolumn{3}{c}{\textbf{OLMo-2-1124-7B-Instruct} (block 24)} & \multicolumn{3}{c}{\textbf{Qwen2.5-7B-Instruct} (block 21)} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \textbf{Intervention arm} & \texttt{prior\_cal} (95\% CI) & \texttt{raw\_lp} & $C / P / L$ (\%) & \texttt{prior\_cal} (95\% CI) & \texttt{raw\_lp} & $C / P / L$ (\%) \\
+    \midrule
+    Unpatched (chance) & 12.50\% & --- & 50.0 / 50.0 / 50.0 & 12.50\% & --- & 50.0 / 50.0 / 50.0 \\
+    Bulk 15D control (\texttt{desc\_15d}) & 28.00\% [26.0, 29.9] & --- & 66.8 / 82.6 / 50.3 & 17.21\% [16.3, 18.1] & --- & 56.0 / 63.0 / 49.9 \\
+    Max shuffle (\texttt{shuf\_0})$^\dagger$ & 21.50\% [19.2, 23.8] & --- & 66.3 / 67.6 / 46.7 & 16.62\% [14.9, 18.4] & --- & 58.6 / 58.2 / 46.8 \\
+    Single-dial \texttt{only\_C / P / L} & 24.5 / 18.5 / 15.5\% & --- & 97.7 / 76.3 / 64.7 & 22.3 / 16.3 / 20.6\% & --- & 86.9 / 64.1 / 79.7 \\
+    \midrule
+    \textbf{Clause-routed (\texttt{primary})} & \textbf{46.58\%} [45.3, 47.9] & \textbf{29.04\%} & \textbf{95.0 / 78.8 / 64.8} & \textbf{29.67\%} [28.6, 30.7] & \textbf{13.46\%} & \textbf{63.5 / 65.2 / 76.7} \\
+    Norm-matched add (\texttt{stack\_add}) & 52.46\% [50.8, 54.1] & 26.08\% & 91.5 / 89.8 / 64.3 & 24.00\% [23.0, 25.0] & 12.83\% & 58.6 / 69.2 / 67.8 \\
+    Raw add (\texttt{stack\_add\_raw}) & 58.25\% [56.6, 59.8] & 25.87\% & 91.0 / 96.1 / 66.3 & 20.67\% [19.7, 21.7] & 12.42\% & 56.4 / 67.5 / 67.8 \\
+    L\"owdin ortho (\texttt{stack\_ortho}) & 53.87\% [52.3, 55.4] & --- & 92.4 / 90.3 / 64.6 & 23.50\% [22.5, 24.6] & --- & 58.3 / 68.5 / 67.6 \\
+    \midrule
+    Static spectral (\texttt{static\_e2e}) & 46.38\% [45.3, 47.4] & 28.50\% & 95.0 / 78.5 / 64.2 & 31.13\% [30.0, 32.2] & 13.96\% & 63.8 / 65.1 / 78.9 \\
+    Unified live / unified static & 44.71\% / 47.50\% & 27.4 / 28.7\% & 92.3/76.5/65.5 & 27.75\% / 28.75\% & 14.5 / 13.8\% & 62.2/62.5/74.4 \\
+    Unit routed oracle (\texttt{oracle\_12}) & 45.83\% & 28.12\% & 97.9 / 77.1 / 62.5 & 32.29\% & 13.54\% & 65.6 / 69.8 / 75.0 \\
+    \bottomrule
+  \end{tabular}}
+  \\[3pt]
+  \raggedright\footnotesize $^\dagger$Unconstrained $\pm 1$ Rademacher sign flips of length $300$ carry nonzero sample means on \texttt{shuf\_0} ($+0.047$ on $C$, $+0.093$ on $P$), which unit-RMS rescaling amplifies into a conservative positive pseudo-predictor ($21.50\%$), while \texttt{shuf\_1--3} fall below $12.5\%$ ($8.58\%, 7.96\%, 4.21\%$).
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_l20_compositional_stacking.pdf}
+  \caption{\textbf{Compositional stacking and the hidden mechanistic split in single-dial swaps (\texttt{M2D-L20}).} \textbf{A.} Eight-way accuracy under both \texttt{prior\_cal} and unadjusted \texttt{raw\_lp}. \textbf{B--C.} Comparing pooled dataset-balanced net drops (center) against per-stratum mean absolute shifts (right) exposes strong downstream $P \to C$ chemical-prior coupling in Qwen2.5 ($58.1\,\mathrm{pp}$) that cancels out in balanced averages, contrasted with $\approx 9\times$ weaker coupling in OLMo-2 ($6.2\,\mathrm{pp}$). Reversing ring position (\texttt{swap\_L\_only}) keeps $C$ and $P$ stratum accuracy within $0.5\text{--}0.8\,\mathrm{pp}$ on average ($\le 1.5\,\mathrm{pp}$ max), while flipping $C$ in Qwen still shifts $L$ by up to $15.2\,\mathrm{pp}$.}
+  \label{fig:l20-stack}
+\end{figure}
+
+Four concrete findings emerge from Table~\ref{tab:l20-fc}:
+\begin{enumerate}
+  \item \textbf{Multi-trait stacking passes all Tier~1 gates in both families (10/10 each; 14/15 OLMo-2 and 12/15 Qwen2.5 combined):} Under \texttt{prior\_cal}, primary clause-routed stacking reaches $46.58\%$ in OLMo-2 and $29.67\%$ in Qwen2.5 ($>3.7\times$ and $>2.3\times$ chance), outperforming every single-dial arm, the 15D bulk control (which scores $50.3\%$ and $49.9\%$ on $L$), and the conservative \texttt{max\_shuf} baseline.
+  \item \textbf{Uncalibrated preference (\texttt{raw\_lp}) reveals why the two families behave differently in prose:} Without baseline subtraction, OLMo-2 still reaches $29.04\%$ 8-way accuracy ($>2.3\times$ chance across all three traits: $72.5\%$ $C$, $73.6\%$ $P$, $55.5\%$ $L$), whereas Qwen2.5 drops to $13.46\%$ ($58.7\%$ $C$, $50.0\%$ $P$, $51.2\%$ $L$)—almost pinned by its unpatched candidate phrasing prior.
+  \item \textbf{One phrasing template per model inverts polarity—including on the oracle:} Template breadth cleared the $55\%$-per-trait gate on $2/4$ templates in OLMo-2 (\texttt{comp\_4} layout $48.33\%$) and $1/4$ in Qwen2.5 (\texttt{comp\_2} chemistry $54.50\%$). Critically, polarity steers \emph{backwards} on \texttt{comp\_3} in OLMo-2 ($15.33\%$ normal, flipping to $84.33\%$ under \texttt{swap\_P\_only}) and on \texttt{comp\_1} in Qwen2.5 ($0.00\%$ normal, flipping to $100.00\%$ under swap, with $0.00\%$ joint accuracy). Because \texttt{oracle\_12} collapses on those exact templates ($8.33\%$ on OLMo-2 \texttt{comp\_3}; $0.00\%$ on Qwen2.5 \texttt{comp\_1}), the inversion is localized entirely to clause-router polarity alignment on those English phrasings rather than to the molecular embeddings.
+  \item \textbf{Architecture-dependent stacking and accurate oracle comparison:} Bypassing clause routing (\texttt{stack\_add\_raw}) fixes \texttt{comp\_3} in OLMo-2 ($59.17\%$ joint) and lifts overall \texttt{prior\_cal} to $58.25\%$, whereas Qwen2.5 benefits from clause routing ($29.67\%$ vs.\ $20.67\%$). On the matched routed arm, OLMo-2's $+0.75\,\mathrm{pp}$ difference over \texttt{oracle\_12} ($46.58\%$ vs.\ $45.83\%$) has paired 95\% CI $[-0.58, +2.04]\,\mathrm{pp}$ (descriptive parity, aided by the $\pm 1.5$ clip in Eq.~\eqref{eq:ridge} vs.\ \texttt{oracle\_12}'s unit $\pm 1$ amplitude), while OLMo-2 \texttt{unified\_static} reaches $47.50\%$.
+\end{enumerate}
+
+\subsection{Geometric Orthogonality vs.\ Downstream Chemical-Prior Coupling}
+\label{sec:l20-surgical}
+
+Table~\ref{tab:l20-surgical} and Figure~\ref{fig:l20-stack}B--C present our sharpest mechanistic discovery. Averaged across the balanced 12-cell test cohort, flipping any single dial drops its own trait marginal by $+26.83$ to $+90.75\,\mathrm{pp}$ while shifting the other two aggregate marginals by at most $1.125\,\mathrm{pp}$—passing the pre-registered aggregate selectivity gate in both models.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Single-dial swap selectivity: pooled net drops vs.\ individual decision flips and per-stratum shifts (\texttt{M2D-L20}).} Pooled balanced averages hide strong downstream $P \to C$ chemical-prior coupling in Qwen2.5; reversing ring position (\texttt{swap\_L\_only}) keeps $C$ and $P$ stratum accuracy within $\le 1.5\,\mathrm{pp}$ in both models, though reverse swaps ($C \to L$ in Qwen) shift $L$ by up to $15.2\,\mathrm{pp}$.}
+  \label{tab:l20-surgical}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Model \& Dial Flipped} & \textbf{Pooled Net $\Delta C / \Delta P / \Delta L$ (pp)} & \textbf{Choice Flip Rate $C / P / L$} & \textbf{Mean Abs Stratum $|\Delta|$ (pp)} & \textbf{Max Stratum Off-Diag (pp)} \\
+    \midrule
+    OLMo-2 \texttt{swap\_C\_only} & \textbf{+90.75} / $+0.04$ / $+0.04$ & 92.8\% / 7.2\% / 19.3\% & 90.8 / 7.0 / 1.6 & 11.0 ($P$), 2.3 ($L$) \\
+    OLMo-2 \texttt{swap\_P\_only} & $-0.71$ / \textbf{+57.75} / $-1.12$ & 6.4\% / 92.3\% / 19.9\% & 6.2 / 57.8 / 2.7 & 12.0 ($C$), 3.7 ($L$) \\
+    OLMo-2 \texttt{swap\_L\_only} & $-0.29$ / $+0.17$ / \textbf{+29.96} & 3.3\% / 5.3\% / 36.0\% & 0.5 / 0.2 / 30.0 & \textbf{1.3} ($C$), \textbf{0.7} ($P$) \\
+    \midrule
+    Qwen2.5 \texttt{swap\_C\_only} & \textbf{+26.83} / $-0.38$ / $+0.83$ & 34.6\% / 12.3\% / 31.3\% & 26.8 / 4.1 / 8.0 & 4.7 ($P$), 15.2 ($L$) \\
+    Qwen2.5 \texttt{swap\_P\_only} & $-0.62$ / \textbf{+30.25} / $+0.42$ & \textbf{58.5\%} / 82.1\% / 23.4\% & \textbf{58.1} / 30.3 / 5.9 & \textbf{73.8} ($C$), 9.7 ($L$) \\
+    Qwen2.5 \texttt{swap\_L\_only} & $-0.04$ / $-0.63$ / \textbf{+54.04} & 12.9\% / 13.5\% / 58.0\% & 0.8 / 0.6 / 54.0 & \textbf{1.5} ($C$), \textbf{1.2} ($P$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Decomposing those swaps by $(C,P)$ stratum and individual winner transitions reveals why Theorem~\ref{thm:comp}'s linear-readout bound does not automatically hold after 7--8 nonlinear transformer blocks:
+\begin{itemize}
+  \item \textbf{Simpson's cancellation of chemical priors in Qwen2.5:} Although Qwen2.5's $(C,P)$ injection angle ($87.45^\circ$) is slightly closer to $90^\circ$ than OLMo-2's ($84.33^\circ$), flipping polarity in Qwen2.5 changes individual ring-chemistry winners on $1{,}405/2{,}400$ ($58.54\%$) of decisions! Across the four balanced strata (\texttt{benzene\_nonpolar}, \texttt{benzene\_polar}, \texttt{pyridine\_nonpolar}, \texttt{pyridine\_polar}), $\Delta\mathrm{acc}_C$ swings by $+44.83, -43.67, -73.83, +70.17\,\mathrm{pp}$ (mean absolute shift $58.12\,\mathrm{pp}$) because Qwen's downstream layers enforce the real-world chemical prior linking polar molecules with nitrogen-containing pyridine rings. Across balanced strata, those opposite swings cancel algebraically to $-0.62\,\mathrm{pp}$.
+  \item \textbf{Cleaner separation in OLMo-2:} In OLMo-2, the same $P \to C$ per-stratum coupling is $\approx 9\times$ weaker (mean abs $6.21\,\mathrm{pp}$; $6.38\%$ choice flips on $C$, vs.\ $92.25\%$ on $P$), preserving clean diagonal dominance even at the individual-molecule level (while $C$ swaps still perturb $19.29\%$ of individual $L$ winners with only $1.62\,\mathrm{pp}$ mean stratum shift).
+  \item \textbf{Directional selectivity of positional ring layout ($L \not\to \{C,P\}$, while $C \to L$ still shifts in Qwen):} Because ring position has no chemical correlation with ring heteroatom identity or polarity, reversing ring position (\texttt{swap\_L\_only}) leaves chemistry and polarity stratum accuracy within $\le 1.33\,\mathrm{pp}$ in OLMo-2 and $\le 1.50\,\mathrm{pp}$ in Qwen2.5 (while still changing $3.3\%\text{--}13.5\%$ of individual off-target choices). This selectivity is directional: in the reverse direction, flipping chemistry (\texttt{swap\_C\_only}) in Qwen2.5 shifts layout stratum accuracy by $8.0\,\mathrm{pp}$ on average (up to $15.2\,\mathrm{pp}$) and flips $31.3\%$ of individual layout choices.
+\end{itemize}
+
+\subsection{Greedy Free Generation: Direct Prose vs.\ Unresolved Open Prompts}
+\label{sec:l20-fg}
+
+Block~C tested greedy free-text generation on the first 120 unseen test pairs (240 molecules) under two prompts: an option-naming direct prompt (\texttt{fg\_comp\_direct}) and a zero-hint open prompt (\texttt{fg\_comp\_open}). Because parsers can encounter conflicting or third-class spatial mentions, our scoring awards full credit only for unambiguous correct mentions and half-credit ($0.5$) for unparsed, conflicting, or third-class layout responses, defining \texttt{ex2} as scoring \emph{at least two} of the three traits right ($\ge 2/3$). Figure~\ref{fig:l20-fg} summarizes the verified direct-prompt results and canonical first-in-order unseen isomer outputs.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_l20_free_gen_and_showcase.pdf}
+  \caption{\textbf{Compositional greedy free generation (\texttt{M2D-L20}, 240 unseen molecules).} \textbf{A.} On option-naming direct prompts, OLMo-2 reaches 69.6\% ($\ge 2/3$) and 23.3\% (3/3) at $\alpha=0.50$ with zero conflicts and 3/3 swap reversals (rising to 86.7\% / 37.9\% in the $\alpha=0.75$ diagnostic without swap arms). \textbf{B.} Qwen2.5 steers $P$ and $L$ cleanly while pinning $C$ at 50.0\%. \textbf{C.} Verbatim frozen OLMo-2 direct prose on the first \emph{ortho/para} pyridine--polar pair (CID~69140382 vs.\ 69138416, indices 20/21). At primary $\alpha=0.50$, OLMo-2 still called the \emph{para} molecule ``ortho''; at diagnostic $\alpha=0.75$ (shown), all three traits flip cleanly away from the unpatched default.}
+  \label{fig:l20-fg}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Option-naming direct prose (\texttt{fg\_comp\_direct}):} At primary gain $\alpha = 0.50$, OLMo-2-Instruct reached $69.58\%$ ($\ge 2/3$) and $23.33\%$ exact $3/3$ ($C=63.8\%$, $P=82.1\%$, $L_{\text{pdisc}}=58.5\%$; zero conflicts; vs.\ $41.67\%$ / $8.33\%$ unpatched) with all three single-dial swaps reversing their target trait ($C \to 17.9\%$, $P \to 12.1\%$, $L \to 42.9\%$). Notably, norm-matched \texttt{stack\_add} scored higher on $\ge 2/3$ ($75.42\%$) yet lower on exact $3/3$ ($18.33\%$) and $L_{\text{pdisc}}$ ($50.42\%$), showing that clause routing helped OLMo-2 express the harder third spatial trait in free prose. In the $\alpha=0.75$ diagnostic arm (which had no swap controls), OLMo-2 climbed to $86.67\%$ ($\ge 2/3$) and $37.92\%$ exact $3/3$, cleanly describing all four first-in-order canonical isomers (Figure~\ref{fig:l20-fg}C). Consistent with its uncalibrated \texttt{raw\_lp} pinning, Qwen2.5-Instruct steered polarity ($82.5\%$ / $87.5\%$) and layout ($58.1\%$ / $70.8\%$) while locking ring chemistry to $50.0\%$ ($65.8\%$ / $80.4\%$ $\ge 2/3$; $17.5\%$ / $20.4\%$ exact $3/3$; $1\text{--}2$ layout conflicts).
+  \item \textbf{Zero-hint open prompts (\texttt{fg\_comp\_open}) are unresolved (post-run audit finding):} Although locked summary scripts recorded numerical passes on \texttt{fg\_comp\_open} ($22.08\%$ $\ge 2/3$ OLMo-2; $16.25\%$ Qwen2.5; $0.00\%$ exact $3/3$ in both), an independent post-run transcript audit uncovered two decisive parser artifacts: (i) all $52/240$ credited primary chemistry parses in Qwen2.5 came exclusively from the comparative phrase \emph{``than typical benzene derivatives''} (excluding that comparison drops Qwen's $\ge 2/3$ from $16.25\%$ to $0\%$ and its chemistry swap effect from $+12.08\,\mathrm{pp}$ to $0$), and (ii) OLMo-2's repeated unpatched baseline described affinity for polar water versus nonpolar oil, which the locked regex flagged as a polarity conflict ($0/240$, whereas reading it semantically as water-preferring gives a $25\%$ baseline exceeding primary $22.08\%$), while $234\text{--}235/240$ primary outputs hit the token budget before sentence termination with zero primary \AA{}ngstr\"om mentions. We preserve the locked numeric receipts in Appendix~\ref{app:logbook} and withdraw substantive claims of clean open-ended compositional transfer in both families pending a discriminating parser and fresh evaluation.
+\end{itemize}
+
+\subsection{Honest Negative on Living Plasticity (\texorpdfstring{$dK/dt \neq 0$}{dK/dt != 0})}
+\label{sec:living-neg}
+
+A central question of our broader programme is whether adaptive, living edge plasticity ($dK/dt \neq 0$) outperforms frozen static geometry. Across five consecutive studies (\texttt{M2D-L16} through \texttt{M2D-L20}), the answer on frozen molecular snapshots is \textbf{no}:
+\begin{enumerate}
+  \item \textbf{Standalone Block~0 (\texttt{G\_CLR}) FAILED:} Only $2/5$ primary gating checks passed (monotonic decrease of $F_{\text{PRESS}}$ across all three environments and improvement over the \emph{previous} environment's frozen weights). Live adaptation failed against uniform weights (\texttt{env\_layout} MSE $0.00277$ vs.\ $0.00265$), against environment-specific static controls ($0.00277$ vs.\ $0.00265$), on retention after returning to environment~1, and on the sixth shadow-MSE diagnostic ($0.00277$ vs.\ $0.00266$).
+  \item \textbf{Static spectral parity or advantage in LLM steering:} In \texttt{M2D-L20}, zero-dynamics \texttt{static\_e2e} tied OLMo-2 routed FC ($46.38\%$ vs.\ $46.58\%$; \texttt{unified\_static} reached $47.50\%$), beat live routing in Qwen2.5 FC ($31.13\%$ vs.\ $29.67\%$, $+1.46\,\mathrm{pp}$, CI $[+0.17, +2.79]$), and beat live routing in OLMo-2 direct free generation ($74.58\%$ vs.\ $69.58\%$ $\ge 2/3$, $+5.00\,\mathrm{pp}$, CI $[+2.08, +7.92]$; exact $3/3$ $25.83\%$ vs.\ $23.33\%$). On static snapshot cohorts, fixed spectral eigenvectors already capture the full equilibrium manifold.
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+
+Our findings intersect three active literatures. First, \textbf{cross-modal molecular language models} such as Text2Mol \citep{Edwards2021Text2Mol} and MolCA \citep{Liu2023MolCA} train neural graph encoders and cross-modal projectors on paired molecule--caption corpora to translate chemical graphs into text. We ask the complementary scientific question: without training any neural network or text-paired molecular encoder, how much geometric alignment already exists between analytical graph spectra and frozen language-model residual streams? Second, \textbf{representational convergence} studies measure cross-model similarity via CKA \citep{Kornblith2019CKA} and formulate the Platonic Representation Hypothesis \citep{Huh2024Platonic}, complementing our zero-NN language-alignment work \citep{Sharpe2026PlatonicManifold} and retrieval companion \citep{Sharpe2026StructureToWords}; our Theorem~\ref{thm:isometry} and Layer~2 collapse underscore why observational similarity metrics must be checked with causal controls. Third, \textbf{causal activation patching and steering} \citep{Zhang2023Patching,Turner2023ActivationAddition,Zou2023RepE} probe and steer language-model representations via linear residual interventions; our work extends activation steering to wordless physical inputs while exposing the critical gap between injection-layer orthogonality and downstream semantic-prior coupling.
+
+\section{Limitations, Reproducibility, and Next Experiments}
+\label{sec:limits}
+
+\subsection{Consolidated Limitations and Next Experiments}
+\label{sec:next}
+
+Our strongest defensible claim is that wordless molecular graph interventions selectively influence frozen language-model scoring and option-naming prose across multiple traits, subject to five explicit boundaries: (1) headline forced-choice scores measure baseline-subtracted log-probability lift (\texttt{prior\_cal}), while unadjusted preference (\texttt{raw\_lp}) stays strong in OLMo-2 ($29.0\%$) but near chance in Qwen2.5 ($13.5\%$); (2) aggregate $3 \times 3$ selectivity conceals substantial individual-trial cross-talk in Qwen2.5 driven by downstream $P \leftrightarrow C$ chemical priors; (3) one phrasing template per model inverts polarity even on the steering oracle; (4) zero-hint open-ended prose remains unresolved due to parser artifacts; and (5) adaptive edge plasticity did not beat fixed spectral geometry on frozen cohorts.
+
+Three concrete next experiments follow directly from these findings:
+\begin{enumerate}
+  \item \textbf{Matched 13B/14B scaling (locked at \texttt{329e1c7e}, awaiting GPU execution):} Tests whether doubling scale suppresses Qwen's downstream $P \to C$ prior coupling and lifts uncalibrated \texttt{raw\_lp} above surface priors.
+  \item \textbf{Layer~5 — 3D stereochemistry (\emph{cis/trans}, $E/Z$, and $R/S$ chirality):} Holds exact formula, exact mass, \emph{and} exact 2D bond graph fixed, testing whether oriented 3D parity invariants exhibit the same universal per-stratum independence seen for positional ring layout.
+  \item \textbf{True non-stationary streaming plasticity:} Moves adaptive coupling ($dK/dt \neq 0$) off frozen snapshot cohorts onto an online regime-switching molecular stream governed by canonical free coherence capital $F = A - M$, testing cumulative withheld forecast/steering loss against matched frozen-bond baselines.
+\end{enumerate}
+
+\subsection{Unified Epistemic Ledger and Offline Verification}
+\label{sec:repro}
+
+Table~\ref{tab:ledger} grades every major claim and honest negative on a six-tier epistemic scale.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Unified Epistemic and Falsification Ledger across all twelve studies and 16 Lean~4 declarations.}}
+  \label{tab:ledger}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}X@{}}
+    \toprule
+    \textbf{Result / Domain} & \textbf{Evidence Tier} & \textbf{Scope, Audited Finding, or Honest Negative} \\
+    \midrule
+    16 Lean~4 theorems (4 modules) & Proven (Lean~4) & Formal invariants only (\texttt{Isometry}, \texttt{Secular}, \texttt{AllRoles}, \texttt{CompositionalAtlas}); \texttt{0 sorry}, standard axioms only. Does not verify Python numerics or nonlinear LLM decoding. \\
+    Layer~1 (\texttt{E7c}) & Measured (Audited) & Wordless graphs steer across 5 LLMs (34.7\% vs.\ 2.0\% wrong-class), but broad drug-class centers beat graphs (41.0\%). \\
+    Layer~2 (\texttt{I5}) & Preliminary / Expl. & Raw within-class steering (44.6\% vs.\ 34.0\% shuffled) collapses to 30.4\% after spelling subtraction; high retrieval masks metric distortion. \\
+    Layer~4 (\texttt{L14--L19B}) & Preliminary / Expl. & Pure ring topology transfers at identical formula/mass across Qwen2.5 \& OLMo-2: reused wording-blind \texttt{L18} (61.9\% / 67.5\%; fresh \texttt{B1/B2} failed 51.1\% / 53.9\% and \texttt{F1/F2} failed 0/8), fresh zero-halogen \texttt{L19B} (61.4\% / 63.7\%, ring-free 57.1\% / 55.3\%, 2 routing failures), and Instruct \texttt{L19A} (\texttt{FG2} fails; 122 conflicts, 0 both-correct in \texttt{FG1}). \\
+    \texttt{M2D-L20} Stacking & Preliminary / Expl. & 46.6\% / 29.7\% \texttt{prior\_cal} (29.0\% / 13.5\% \texttt{raw\_lp}) vs.\ 12.5\% chance; Tier~1 10/10 each. One polarity-inverting template per model (\texttt{comp\_3}, \texttt{comp\_1}). Flipping $L$ keeps $C,P$ strata within $\le 1.5\,\mathrm{pp}$ (though Qwen $C\to L$ reaches $15.2\,\mathrm{pp}$ and $P\to C$ reaches $58.1\,\mathrm{pp}$). \\
+    \texttt{M2D-L20} Direct Prose & Preliminary / Expl. & OLMo-2 reaches 23.3\% (3/3) / 69.6\% ($\ge 2/3$) at $\alpha=0.50$ with 0 conflicts and 3/3 swap reversals (37.9\% / 86.7\% diag.\ $\alpha=0.75$); Qwen steers $P, L$ while pinning $C$ at 50.0\%. \\
+    \texttt{M2D-L20} Open Prose & Falsified / Unresolved & Post-run audit caught parser artifacts (all 52 Qwen $C$ parses from ``than typical benzene derivatives''; OLMo baseline polarity conflict \& 235/240 no-EOS). Substantive open-prose transfer withdrawn. \\
+    Living vs.\ Static (\texttt{G\_CLR}, \texttt{L17--L20}) & Falsified / Negative & Block~0 \texttt{G\_CLR} FAILED (2/5 checks + shadow fail); fixed spectral baseline tied or beat live maps across \texttt{L17--L20}. \\
+    13B/14B Scaling & Pending & Locked at \texttt{329e1c7e}; awaiting GPU execution. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\paragraph{Offline Verification.} Every tracked summary, SHA-256 receipt (31/31 digests), verbatim \texttt{M2D-L20} free-generation transcript (8,736 outputs in \texttt{raw/free\_gen.json}), and all 16 Lean~4 theorems replay offline on a standard CPU from a clean git checkout via:
+\begin{verbatim}
+uv run --no-project --python 3.11 --with numpy --with scipy --with rdkit \
+  python papers/drafts/molecular_geometry/reproduce.py
+\end{verbatim}
+Full recomputation of forced-choice raw score arrays across all eight steering studies (\texttt{M2D-L14} through \texttt{M2D-L20}) additionally requires the optional local raw \texttt{.npz} archive ($\approx 230\,\mathrm{MB}$, verified automatically when present; skipped gracefully when absent, while summary, Block~0, geometry, and earlier-study checks verify against locked archived summaries).
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Molecular Kernel Specifications and Cohort Disjointness Lineage}
+\label{app:kernels}
+
+Table~\ref{tab:kernels} summarizes the three zero-NN graph kernels used in \texttt{M2D-L20}, and Table~\ref{tab:cohorts} documents the exact dataset lineage and panel reuse across all twelve studies so no reused benchmark is ever mistaken for an independent sample.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Zero-NN pure-physics molecular kernels in \texttt{M2D-L20}.} All kernels are invariant to atom permutation (verified max error $0.0$) and use zero neural weights or text.}
+  \label{tab:kernels}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{1.6cm}X@{}}
+    \toprule
+    \textbf{Trait Kernel} & \textbf{Feature Dim.} & \textbf{5-Fold CV} & \textbf{Pure-Physics Graph Quantities} \\
+    \midrule
+    $K_{\text{chem}}$ ($C$) & 16 raw / 14 active $\to$ 24D & 95.0\% & Six-ring Pauling-EN Laplacian eigenvalues, ring heteroatom count, and explicit pyridine-N indicator (2 zero-variance O/S ring columns dropped). \\
+    $K_{\text{pol}}$ ($P$) & Analytical $\to$ 24D & 100.0\% & Analytical topological H-bond donor/acceptor counts, Pauling-EN polarity variance, and polar-atom surface proxies (matching \texttt{desc\_15d}'s 100\% separability). \\
+    $K_{\text{layout}}$ ($L$) & Ring-arc $\to$ 24D & 100.0\% & Shortest-path and resistance-distance histograms between substituent attachment sites and six-ring cyclic-arc harmonics. \\
+    $K_{\text{count\_glob}}$ (\texttt{L19B} ablation) & Ring-free & --- & Global heavy-atom graph-distance spectra with all explicit six-ring selectors and cyclic-arc histograms removed. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Cohort and panel disjointness lineage across all twelve studies.} Reused evaluation panels are flagged explicitly.}
+  \label{tab:cohorts}
+  \small
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.3cm}X@{}}
+    \toprule
+    \textbf{Panel ID} & \textbf{Studies Using It} & \textbf{Size / Scope} & \textbf{Disjointness and Reuse Notes} \\
+    \midrule
+    ChEMBL Drugs & \texttt{E7c}, \texttt{I5} & 79 pairs / 274 triples & Drug pairs across 5 models (\texttt{E7c}) and within-ATC-class drug triples (\texttt{I5}). \\
+    \texttt{L9} Halogenated & \texttt{M2D-L11--L15} & 900 pairs & First halogenated positional isomer panel (used during additive-vs-overwrite and prefix-decay discovery). \\
+    \texttt{L16\_FRESH} & \texttt{L16} (fresh); \texttt{L17}, \texttt{L18}, \texttt{L19A} (reused) & 900 pairs (180 FG) & Fresh holdout in \texttt{L16}; reused across \texttt{L17--L19A} (note \texttt{L18} selected $\alpha=0.75$ and routing on this panel before \texttt{L19A}'s 80.3\% Instruct pass; 180 pairs used in free generation). \\
+    \texttt{L18\_BROADER} & \texttt{L18} (fresh); \texttt{L19B} (anchors/cal reused) & 900 pairs (zero-halogen) & Halogen-free methyl, methoxy, and pyridyl isomer pairs (\texttt{L18} B1/B2 failed on this panel before \texttt{L19B} ring-spectral upgrade). \\
+    \texttt{L19\_FRESH} & \texttt{M2D-L19B} (fresh test) & 900 pairs (zero-halogen) & Fresh zero-halogen test cohort disjoint from all prior test sets. \\
+    \texttt{L20\_COMP\_FRESH} & \texttt{M2D-L20} (fully fresh cal + test) & 300 cal + 300 test pairs & Completely fresh calibration and test cohorts; 0 overlap against 135,552 historical InChIKeys and 116,804 Murcko scaffolds. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\clearpage
+\section{Complete Twelve-Study Experimental Logbook}
+\label{app:logbook}
+
+Table~\ref{tab:logbook} compiles all twelve empirical studies from \texttt{E7c} through \texttt{M2D-L20} with exact primary accuracies, swap inversions, control baselines, and pre-registered gate tallies.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Complete twelve-study experimental summary (\texttt{E7c}--\texttt{M2D-L20}).} Values follow locked \texttt{evidence.json} receipts.}
+  \label{tab:logbook}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.8cm}X@{}}
+    \toprule
+    \textbf{Study} & \textbf{Models \& Test} & \textbf{Primary (\%)} & \textbf{Swap (\%)} & \textbf{Key Control \& Verdict} \\
+    \midrule
+    \texttt{E7c} & 5 LLMs: cross-class drugs & 34.7 & --- & 41.0\% class center beats graph. \\
+    \texttt{I5} & Qwen2.5: within-class & 44.6 (raw) & --- & 30.4\% after spelling subtraction (collapse). \\
+    \texttt{L11--L13} & Qwen2.5: overwrite/Morgan & 50.0 / 47.0 & --- & \texttt{L13} cut7 46.89\% paired (0/3 gates); overwrite fails. \\
+    \texttt{M2D-L14} & Qwen2.5: Format~A vs.\ B & 61.8 (\texttt{S3\_topo}) & 34.9 & 50.7\% \texttt{desc\_15d}; 2 of 9 gates passed (Format~B 0/6). \\
+    \texttt{M2D-L15} & Qwen2.5: prefix \& full & 70.5 (full) & 31.1 & 51.8\% colon ($+18.7\,\mathrm{pp}$; tail 70.9\%); 4 of 6 gates. \\
+    \texttt{M2D-L16} & Qwen / OLMo: fresh Fmt~B & 70.4 / 69.6 & 30.5 / 30.9 & 70.7 / 70.3\% static ties live (6 of 6 gates). \\
+    \texttt{M2D-L17} & Qwen / OLMo: early WB & 57.6 / 62.2 & 42.7 / 35.7 & 52.1 / 45.0\% colon; 1 of 6 gates passed (\texttt{W4} OLMo). \\
+    \texttt{M2D-L18} & Qwen / OLMo: WB (\texttt{L16}) & 61.9 / 67.5 & 38.6 / 29.8 & 4/8 gates: \texttt{N1/N2} pass; zero-hal.\ \texttt{B1/B2} fail (51.1 / 53.9\%), \texttt{F1/F2} fail (0/8). \\
+    \texttt{M2D-L19B} & Qwen / OLMo: fresh 0-hal. & 61.4 / 63.7 & 38.5 / 36.0 & 57.1 / 55.3\% ring-free (\texttt{count\_glob}); dynamic routing fails. \\
+    \texttt{M2D-L19A} & Qwen / OLMo Instruct & 80.3 / 64.3 & 21.8 / 35.8 & Reused \texttt{L16\_FRESH}; Qwen \texttt{raw\_lp}=50\%; \texttt{FG1} 58.6\% (122 conflicts), \texttt{FG2} fails. \\
+    \texttt{M2D-L20} FC & OLMo / Qwen Instruct (8-way) & 46.6 / 29.7 & Table~\ref{tab:l20-surgical} & 29.0 / 13.5\% \texttt{raw\_lp}; Tier~1 10/10 each (14/15, 12/15); static ties/wins. \\
+    \texttt{M2D-L20} FG & OLMo / Qwen Direct Prose & 23.3 / 17.5 (3/3) & 3/3 (OLMo) & 69.6 / 65.8\% ($\ge 2/3$); direct OLMo passes (0 conflicts); open unresolved; Block~0 FAIL. \\
+    \bottomrule
+  \end{tabularx}
+  \\[4pt]
+  \raggedright\footnotesize Additional \texttt{M2D-L20} operational receipts: full-run norm-matching maxima $1.63 \times 10^{-7}$ (Qwen2.5) and $1.19 \times 10^{-7}$ (OLMo-2), both inside the $10^{-5}$ preflight tolerance; 5 sequence-level batched-vs-unbatched argmax mismatches logged in \texttt{run\_meta.json} on cloud NVIDIA L4 execution (\texttt{execution\_dirty: false}). Locked \texttt{fg\_comp\_open} numeric values preserved for provenance: OLMo-2 $22.08\%$ ($\ge 2/3$, 37 polarity conflicts), Qwen2.5 $16.25\%$ locked / $0.0\%$ sensitivity excluding ``than typical benzene derivatives.''
+\end{table}
+
+\end{document}
