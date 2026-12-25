@@ -21,9 +21,29 @@ The dark-memory recovery effect reported by Plato's Key replicates on fully inde
 | diff-entity (substituted subject), no patch | ≈0 by construction | 0/64 = 0.0% |
 | diff-entity, self-patch | — | 15/64 = 23.4% |
 | diff-entity, foreign map:rotation | **17.24%** (`diff_entity_dark_acc`) | 14/64 = **21.9%** (+1.0 SE) |
-| diff-entity, wrong-donor control | ≤1.7% (their 5-control suite max) | 3/64 = **4.7%** |
+| diff-entity (substituted subject), wrong-donor control | ≤1.7% (their 5-control suite max) | 3/64 = 4.7% — **see Erratum: clean control is 1/63 ≈ 1.6%** |
 
-SE ≈ √(p(1−p)/64) ≈ 4.7–4.9 pp per arm. Both foreign arms sit within ~1 SE of their respective published anchors; the wrong-donor control separates foreign from noise by ~4–5×.
+SE ≈ √(p(1−p)/64) ≈ 4.7–4.9 pp per arm. Both foreign arms sit within ~1 SE of their respective published anchors; the wrong-donor control separates foreign from noise (see Erratum below for the corrected control number: ~5–14×).
+
+## Erratum (2026-12-25): the wrong-donor control was contaminated — corrected control: 1/63 ≈ 1.6%
+
+Credit: an external reviewer (Neutrino) flagged that the control's key shuffle did not guarantee every fact received a *different* donor's key. Inspection of the saved key assignments (offline reproduction of the seeded permutation) showed the problem was **larger than flagged**: the shared seed across same-size relation groups plus the two singleton groups left **25/64 facts tested with their own key** — a self-patch-equivalent trial, not a control trial.
+
+A surgical re-run (recipient recall reproduced deterministically: 554/1325 = 0.418, map s = 0.6790 vs original 0.6792; only the control arm re-generated) produced:
+
+| arm | hits | composition |
+|---|---:|---|
+| A — original seeded shuffle | 4/64 = 6.2% | **all 4 hits from the 25 self-key trials; 0/39 among genuinely displaced facts** |
+| B — enforced derangement (rotation within relation groups, singletons chained) | 2/64 = 3.1% | one hit was an answer-collision (the "wrong" key carried the *same* answer: two novels by Agatha Christie); excluding it: **1/63 ≈ 1.6%** |
+
+Corrections adopted:
+
+1. The 3/64 figure from the original run should be read as a **shuffled control, not a clean wrong-fact control**; per-fact attribution shows its hits were attributable to self-key contamination.
+2. The clean control number is **1/63 ≈ 1.6%** (2/64 = 3.1% as-run, before excluding the answer-collision). The foreign-vs-control separation therefore *widens*: 21.9% vs ≈1.6–3.1%.
+3. The replication script's control is fixed to an enforced derangement (rotation-based, provably fixed-point-free), with a remaining caveat documented in the script: same-relation derangement can still pair answer-sharing facts; an answer-filtered derangement would remove the last ≈1/64 of ambiguity. The conclusion (fact-specific transfer, ~7–14× above clean control) is invariant to this choice.
+4. The foreign, self-patch, no-patch and native-context arms are unaffected — the permutation was used only in the control.
+
+The original 3/64 aggregate was not saved per-fact, so the re-run (both arms, per-fact generations archived) is the attribution evidence.
 
 ## The reference correction (verify anchors before comparing)
 

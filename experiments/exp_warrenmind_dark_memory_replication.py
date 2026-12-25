@@ -425,12 +425,21 @@ def main():
     rel_pos = {}
     for i, f in enumerate(keep):
         rel_pos.setdefault(f["relation"], []).append(i)
+    # ERRATUM (2026-12-25): the original seeded shuffle left 25/64 fixed points
+    # (facts tested with their OWN key), inflating the control. Enforced
+    # derangement: rotate every multi-member relation group by one; chain the
+    # singletons cross-group. Provably fixed-point-free. See the audit erratum.
     perm = [None] * len(keep)
+    singles = []
     for r, idxs in rel_pos.items():
-        sh = idxs[:]
-        random.Random("derange:0").shuffle(sh)
-        for a, b in zip(idxs, sh):
-            perm[a] = b
+        if len(idxs) == 1:
+            singles.append(idxs[0])
+        else:
+            for k, a in enumerate(idxs):
+                perm[a] = idxs[(k + 1) % len(idxs)]
+    for k, a in enumerate(singles):
+        perm[a] = singles[(k + 1) % len(singles)]
+    assert all(perm[i] != i for i in range(len(keep))), "derangement incomplete"
     cf_wrong = run_condition("wrong_donor", cf_prompts, poss_cf, [zhat[j] for j in perm])
 
     # native (failing-prompt) context
