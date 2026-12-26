@@ -784,12 +784,13 @@ def verify_fc_and_fg_preflight(
     d_act = combine_generic_batch(atlas, routed, u_full_batch, "clause_routed", alpha=ALPHA_PRIMARY)
     rcache = prepare_generic_device_cache(atlas, routed, device)
     d_act_dev, _ = combine_generic_batch_torch(rcache, u_full_batch, "clause_routed", device, alpha=ALPHA_PRIMARY)
-    dev_vs_np_err = float(np.max(np.abs(d_act_dev.cpu().numpy() - d_act)))
+    d_act_dev_np = d_act_dev.cpu().numpy()
+    dev_vs_np_err = float(np.max(np.abs(d_act_dev_np - d_act)))
     if dev_vs_np_err > 1e-4:
         raise RuntimeError(f"Device vs NumPy displacement mismatch on {tag}: {dev_vs_np_err}")
     del d_act_dev
 
-    sc_full_act = score_continuation_batched(model, full_ids, hdr_len, cut_layer, d_act, prod_batch_size, device)
+    sc_full_act = score_continuation_batched(model, full_ids, hdr_len, cut_layer, d_act_dev_np, prod_batch_size, device)
     sc_tail_act, _ = score_generic_tail_device(
         model, tail_ctx, rcache, hdr_len, cut_layer, u_full_batch, "clause_routed", prod_batch_size, device, alpha=ALPHA_PRIMARY
     )
