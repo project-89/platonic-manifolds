@@ -34,7 +34,7 @@
 \author{
 Michael Sharpe\\
 \small Project 89 $\cdot$ Coherence Lattice Research Programme\\
-\small \texttt{platonic-manifolds} Working Paper v0.6.0
+\small \texttt{platonic-manifolds} Working Paper v0.7.0
 }
 
 \date{December 2026}
@@ -47,9 +47,9 @@ Take a molecule and strip away every word attached to it: its name, its SMILES s
 
 It can. Drug class and name spelling explained our earliest wins, so we removed names and held exact formula and mass fixed until two isomers differed only in where one group sits on a ring. Across two independent 7B model families—including halogen-free molecules and unseen templates—the wordless graph still pushes judgments toward the true spatial arrangement.
 
-The signals also compose. Calibrating ring chemistry, polarity, and ring position separately without combined prose and summing them on 600 unseen molecules yields 46.6\% and 29.7\% baseline-subtracted 8-way accuracy (29.0\% and 13.5\% raw argmax; 12.5\% chance). Flipping one dial drops its own aggregate marginal by 27--91 points while shifting the others by at most 1.1 points—though per-stratum diagnostics show that flipping ring position barely moves the other traits ($\le 1.5$ points per stratum), whereas polarity and chemistry couple strongly in Qwen. On option-naming prompts, OLMo-2's own prose shifts across all three traits.
+The signals also compose—and scale without bespoke mini-maps. Calibrating ring chemistry, polarity, and ring position separately without combined prose and summing them on 600 unseen molecules yields 46.6\% and 29.7\% baseline-subtracted 8-way accuracy (29.0\% and 13.5\% raw argmax; 12.5\% chance). Flipping one dial drops its own aggregate marginal by 27--91 points while shifting the others by at most 1.1 points—though per-stratum diagnostics show that flipping ring position barely moves the other traits ($\le 1.5$ points per stratum), whereas polarity and chemistry couple strongly in Qwen. Dropping custom maps altogether and building a single 50,000-molecule universal PubChem sphere matches bespoke 600-molecule maps on those same surgical twins (45.7\% OLMo-2, 29.8\% Qwen2.5) while simultaneously steering 16-way four-trait organic forced choice on 400 unseen molecules in OLMo-2 (26.3\% vs.\ 6.25\% chance; clause routing beats norm-matched addition by $+6.0\,\mathrm{pp}$). On option-naming prompts, OLMo-2's own prose shifts across all three surgical traits.
 
-This is a large claim and deserves skeptical testing. We report where it fails: one template per model inverts polarity, zero-hint open prose proved parser-sensitive and remains unresolved, and adaptive settling did not beat a fixed spectral baseline. Protocols, 16 Lean~4 proofs, summaries, transcripts, and replay code are released.
+This is a large claim and deserves skeptical testing. We report where it fails: one template per model inverts polarity, zero-hint open prose proved parser-sensitive and remains unresolved, broad 16-way steering stalled on Qwen2.5 alongside its own routed oracle (12.2\% vs.\ 14.1\%), broad option-naming generation coupled polarity and nitrogen in both models, Qwen2.5's 50K surgical generation passed under an amended cache preflight, and factorized adaptive settling showed no resolved difference against fixed spectral geometry. Protocols, 16 Lean~4 proofs, summaries, transcripts, and replay code are released.
 \end{abstract}
 
 \section{Introduction}
@@ -65,7 +65,7 @@ This question probes the cross-modal reach of the Platonic Representation Hypoth
   \item \textbf{Is it a single scalar knob?} Even if one spatial trait transfers, can separately calibrated physical traits stack simultaneously on unseen molecules, or does the model read only one global signal?
 \end{enumerate}
 
-Across twelve staged and pre-registered studies spanning six open-weight model families (Falcon-3, Gemma-2, Llama-3, Mistral, Qwen2.5, and OLMo-2) \citep{TII2024Falcon3,Gemma2024Team,Grattafiori2024Llama3,Jiang2023Mistral,Qwen2024Technical,OLMo2025Furious}, we peel away these four confounders one by one, pairing empirical controls with 16 machine-checked Lean~4 theorems across four modules (\texttt{0 sorry}, standard axioms only). Just as importantly, we preserve every failure on equal footing: where shortcuts explained early gains, where parser artifacts invalidated an open-ended metric, where specific English phrasings inverted polarity, where downstream chemical priors coupled two traits inside one model, and where adaptive edge plasticity failed to beat a fixed spectral baseline.
+Across thirteen staged and pre-registered studies spanning six open-weight model families (Falcon-3, Gemma-2, Llama-3, Mistral, Qwen2.5, and OLMo-2) \citep{TII2024Falcon3,Gemma2024Team,Grattafiori2024Llama3,Jiang2023Mistral,Qwen2024Technical,OLMo2025Furious}, we peel away these four confounders one by one and then test universal scaling onto a single 50,000-molecule PubChem sphere, pairing empirical controls with 16 machine-checked Lean~4 theorems across four modules (\texttt{0 sorry}, standard axioms only). Just as importantly, we preserve every failure on equal footing: where shortcuts explained early gains, where parser artifacts invalidated an open-ended metric, where specific English phrasings inverted polarity, where downstream chemical priors coupled two traits inside one model, where broad 16-way option-naming generation coupled polarity and nitrogen, and where adaptive edge plasticity showed no resolved gain over fixed spectral geometry.
 
 \subsection{A Concrete Worked Example and Core Definitions}
 \label{sec:worked-example}
@@ -391,6 +391,52 @@ A central question of our broader programme is whether adaptive, living edge pla
   \item \textbf{Static spectral parity or advantage in LLM steering:} In \texttt{M2D-L20}, zero-dynamics \texttt{static\_e2e} tied OLMo-2 routed FC ($46.38\%$ vs.\ $46.58\%$; \texttt{unified\_static} reached $47.50\%$), beat live routing in Qwen2.5 FC ($31.13\%$ vs.\ $29.67\%$, $+1.46\,\mathrm{pp}$, CI $[+0.17, +2.79]$), and beat live routing in OLMo-2 direct free generation ($74.58\%$ vs.\ $69.58\%$ $\ge 2/3$, $+5.00\,\mathrm{pp}$, CI $[+2.08, +7.92]$; exact $3/3$ $25.83\%$ vs.\ $23.33\%$). On static snapshot cohorts, fixed spectral eigenvectors already capture the full equilibrium manifold.
 \end{enumerate}
 
+\section{Scaling to One 50,000-Molecule Universal Manifold (\texttt{M2D-L21})}
+\label{sec:l21}
+
+Studies \texttt{M2D-L11} through \texttt{M2D-L20} each built bespoke 600-molecule maps tailored to specific chemical families. Study \texttt{M2D-L21} removes bespoke mini-maps completely: we take \textbf{50,000 filtered PubChem structures} (spanning $33{,}554$ unique ordinary Murcko scaffolds across six natural organic families, including one carbon-free entry; excluding $136{,}752$ historical keys and $122{,}517$ ordinary and carbon-skeleton scaffolds across \texttt{L1--L20} with zero collisions), build \textbf{one single 512-dimensional universal ZeroNN sphere} ($k=32$, $2{,}151{,}708$ zero-diagonal sparse bond links; $0.0$ atom-order error across all seven pure-physics feature blocks; static spectral $\PR = 486.1$ with Rayleigh residuals $\le 5.15 \times 10^{-2}$; 30/30 monotone Armijo steps $J_{\text{spec}}: 16.688 \to 17.333$, $I_\phi = 0.773$, $\PR = 503.4$), and test that \emph{exact same} 50,000-molecule sphere on two benchmarks simultaneously in both \texttt{OLMo-2-1124-7B-Instruct} (block~24) and \texttt{Qwen2.5-7B-Instruct} (block~21).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig8_l21_universal_50k.pdf}
+  \caption{\textbf{Universal 50,000-molecule scaling (\texttt{M2D-L21}).} \textbf{A.} Dropping the sealed \texttt{M2D-L20} surgical twins onto one uncurated 50,000-molecule sphere matches bespoke 600-molecule clause-routed maps in both families (and edges out Qwen2.5's bespoke unified map by $+2.04\,\mathrm{pp}$). \textbf{B.} On 400 unseen broad organic molecules (16-way), OLMo-2 passes cleanly (26.3\% vs.\ 6.25\% chance; clause routing beats norm-matched addition by $+6.00\,\mathrm{pp}$), whereas Qwen2.5 lands at 12.2\% right below its routed unit oracle (14.1\%). \textbf{C.} Factorizing anchor settlement and query-edge Bessel CLR plasticity shows no resolved difference against fixed spectral eigenvectors across all contrasts.}
+  \label{fig:l21}
+\end{figure}
+
+As a scope disclosure on molecular features, the elemental block (\texttt{extract\_elem\_conj\_features}) contains declared pure-physics graph indicators for aromaticity, nitrogen, and halogens that equal the three broad binary attributes across all 800 broad calibration and test molecules (zero neural networks, zero text, zero supervised training labels, and zero split leakage). Calibration-only 5-fold CV on the single 50K sphere reaches $65.75\%$ / $66.00\%$ / $67.75\%$ (live / settled-fixedq / static) on 16-way broad chemistry (exploratory held-out test ridge-sign diagnostics: $95.0\%, 89.5\%, 89.8\%, 87.8\%$ across A/P/N/X) and $88.7\% / 89.2\% / 88.0\%$ Ring, $99.3\%$ Water, $99.3\% / 99.3\% / 99.2\%$ individual Layout, and $100.0\%$ paired Layout on \texttt{L20\_CAL}.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Dual-benchmark steering from a single 50,000-molecule universal sphere (\texttt{M2D-L21}).} Benchmark~B reuses \texttt{M2D-L20}'s 600 sealed surgical twins (12.5\% chance); Benchmark~A tests 400 unseen broad molecules (285 unique nonempty ordinary Murcko scaffolds + 115 acyclic; 6.25\% chance).}
+  \label{tab:l21}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}llcccccc@{}}
+    \toprule
+    & & \multicolumn{3}{c}{\textbf{OLMo-2-1124-7B-Instruct} (block 24)} & \multicolumn{3}{c}{\textbf{Qwen2.5-7B-Instruct} (block 21)} \\
+    \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+    \textbf{Benchmark} & \textbf{Arm} & \texttt{prior\_cal} (95\% CI) & \texttt{raw\_lp} & Marginals (\%) & \texttt{prior\_cal} (95\% CI) & \texttt{raw\_lp} & Marginals (\%) \\
+    \midrule
+    B: Surgical (8-way) & \textbf{\texttt{univ50k\_live}} & \textbf{45.67\%} [43.7, 47.7] & \textbf{28.38\%} & 90.0/81.6/63.9 & \textbf{29.79\%} [27.3, 32.4] & 14.46\% & 61.6/64.9/77.4 \\
+    B: Surgical (8-way) & \texttt{univ50k\_settled\_fixedq} & 45.54\% [43.5, 47.5] & 28.12\% & 90.0/81.0/63.8 & 29.92\% [27.3, 32.5] & 14.21\% & 61.8/65.5/77.7 \\
+    B: Surgical (8-way) & \texttt{univ50k\_static} & 45.38\% [43.4, 47.3] & 27.88\% & 90.0/81.1/63.6 & 30.21\% [27.6, 32.8] & 14.21\% & 61.6/64.9/77.8 \\
+    B: Surgical (8-way) & \texttt{desc\_15d} / \texttt{oracle\_12} & 28.50\% / 44.79\% & 21.0 / 30.2\% & $L$: 50.4 / 62.5 & 17.21\% / 31.25\% & 13.2 / 12.5\% & $L$: 50.2 / 79.2 \\
+    \midrule
+    A: Broad (16-way) & \textbf{\texttt{univ50k\_live}} & \textbf{26.25\%} [24.3, 28.2] & 7.00\% & 77.2/77.9/70.4/62.4 & 12.19\% [10.4, 14.1] & 4.81\% & 76.9/48.2/77.9/41.1 \\
+    A: Broad (16-way) & \texttt{univ50k\_static} & 26.25\% [24.3, 28.2] & 7.19\% & 77.3/78.1/69.6/62.8 & 12.06\% [10.3, 13.8] & 4.81\% & 77.2/48.6/77.8/41.9 \\
+    A: Broad (16-way) & \texttt{stack\_add} (norm-match) & 20.25\% [18.3, 22.2] & 6.25\% & 72.4/73.5/65.7/63.6 & 10.56\% [9.0, 12.3] & 5.69\% & 67.2/47.1/70.9/43.2 \\
+    A: Broad (16-way) & \texttt{desc\_15d} / \texttt{oracle\_16} & 25.81\% / 39.06\% & 8.3 / 7.8\% & --- & 11.31\% / 14.06\% & 4.8 / 4.7\% & $P,X$: 50.0, 37.5 \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+Table~\ref{tab:l21} and Figure~\ref{fig:l21} establish four sharp scaling results—paired with four explicit qualifications confirmed by an independent post-run audit (\texttt{0 P0}, byte-for-byte replay):
+\begin{enumerate}
+  \item \textbf{Surgical twins survive intact inside a 50,000-molecule sea (Benchmark~B):} OLMo-2 passed all three original preregistered surgical gates (\texttt{B1}, \texttt{B2}, \texttt{B3\_fg}), and Qwen2.5 passed \texttt{B1}, \texttt{B2}, and \texttt{B3\_fg}$^*$ (with Qwen's \texttt{B3\_fg}$^*$ obtained under an \texttt{L20}-inspired amended KV-cache preflight after $42/480 = 8.75\%$ cached-vs-uncached token mismatches exceeded the original $2\%$ ceiling while first-step logit error stayed exact at $0.50 = \text{unhooked } 0.50 \le 1.25$; commits \texttt{3b29ef76}/\texttt{80774ee7} on the byte-identical \texttt{d9a0c1be} bundle, GPU-vs-NumPy displacement error $\le 1.014 \times 10^{-6}$). On identical test rows, the 50K sphere matched bespoke 600-molecule clause-routed \texttt{M2D-L20} maps ($-0.92\,\mathrm{pp}$ $[-3.08, +1.25]$ OLMo-2; $+0.13\,\mathrm{pp}$ $[-1.21, +1.46]$ Qwen2.5) and matched/edged out bespoke 600-molecule unified maps ($+0.96\,\mathrm{pp}$ $[-1.33, +3.25]$ OLMo-2; $+2.04\,\mathrm{pp}$ $[+0.29, +3.71]$ Qwen2.5). Qwen's downstream $P \to C$ coupling also persisted on the 50K sphere ($63.6\%$ chemistry flips, up to $91.3\,\mathrm{pp}$ in one stratum), while \texttt{swap\_layout} remained clean ($\le 2.7\,\mathrm{pp}$). In option-naming surgical generation, OLMo-2 wrote both \emph{ortho} and \emph{para} layout words right on $28/40$ ($70.0\%$) pairs at diagnostic $\alpha=0.75$ ($10/40$ all three traits right) and $17/40$ layout ($7/40$ all three traits; $0$ \emph{meta} outputs; $0$ conflicts) at primary $\alpha=0.50$ (3/3 swap reversals), while Qwen2.5 reversed $P$ and $L$ ($2/3$ swaps; all $53/240$ primary exact hits were pyridine-labeled with $C$ fixed; 5 ambiguous layout conflicts).
+  \item \textbf{Broad 16-way chemistry succeeds in OLMo-2 forced choice and exposes a downstream channel bottleneck in Qwen2.5 (Benchmark~A):} Across 400 unseen diverse organic molecules ($285$ unique nonempty ordinary Murcko scaffolds + $115$ acyclic molecules), OLMo-2 passed \texttt{A1} and \texttt{A2} cleanly at $26.25\%$ ($4.2\times$ chance; shuffles $5.0\%\text{--}6.4\%$; 4/4 single-dial swaps selective: $+57.2 / +53.6 / +39.9 / +25.5\,\mathrm{pp}$). Within Benchmark~A, clause routing outperformed norm-matched simple addition in both models ($+6.00\,\mathrm{pp}$ $[4.19, 7.81]$ OLMo-2; $+1.63\,\mathrm{pp}$ $[0.25, 2.94]$ Qwen2.5). Qwen2.5 failed \texttt{A1--A4} at $12.19\%$—tracking its routed unit oracle (\texttt{oracle\_16} $14.06\%$), whose pooled $50.0\%$ polarity concealed near-complete template inversions ($0\%, 93.75\%, 100\%, 6.25\%$) and halogen inversion ($37.5\%$) despite $87.8\%\text{--}95.0\%$ held-out molecular ridge-sign accuracy on the 50K sphere (pointing to a downstream transfer bottleneck without uniquely isolating wording vs.\ subspace geometry).
+  \item \textbf{Broad option-naming generation couples polarity and nitrogen, and raw 16-way preference remains unresolved:} Neither model passed \texttt{A3\_raw\_lp} ($7.00\%$ OLMo-2, $4.81\%$ Qwen2.5) or \texttt{A4\_fg}. Independent audit of all $2{,}880$ broad option-naming generations (unrestricted prose was not tested in \texttt{M2D-L21}) showed that both models always described non-aromatic, halogen-free molecules and tightly coupled \texttt{polar} $\leftrightarrow$ \texttt{nitrogen-containing} and \texttt{nonpolar} $\leftrightarrow$ \texttt{nitrogen-free}: Qwen's polarity swap flipped both traits on $98/160$ rows ($+58.8\,\mathrm{pp}$ drop) and its nitrogen swap flipped both on $30/160$ rows ($+18.8\,\mathrm{pp}$ drop; OLMo-2 reversed only polarity at $+79.4\,\mathrm{pp}$).
+  \item \textbf{Factorized living vs.\ static shows no resolved difference (\texttt{G\_LIVE = PARITY}):} Separating anchor settlement (\texttt{univ50k\_settled\_fixedq}) from query-edge Bessel CLR plasticity (\texttt{univ50k\_live}) against fixed spectral eigenvectors (\texttt{univ50k\_static}) yielded paired 95\% CIs straddling zero across all six contrasts in both models (total \texttt{live} $-$ \texttt{static}: $+0.00\,\mathrm{pp}$ $[-1.31, +1.25]$ and $+0.29\,\mathrm{pp}$ $[-0.50, +1.12]$ in OLMo-2; $+0.12\,\mathrm{pp}$ $[-0.88, +1.19]$ and $-0.42\,\mathrm{pp}$ $[-1.46, +0.62]$ in Qwen2.5; Figure~\ref{fig:l21}C).
+\end{enumerate}
+
 \section{Related Work}
 \label{sec:related}
 
@@ -402,11 +448,12 @@ Our findings intersect three active literatures. First, \textbf{cross-modal mole
 \subsection{Consolidated Limitations and Next Experiments}
 \label{sec:next}
 
-Our strongest defensible claim is that wordless molecular graph interventions selectively influence frozen language-model scoring and option-naming prose across multiple traits, subject to five explicit boundaries: (1) headline forced-choice scores measure baseline-subtracted log-probability lift (\texttt{prior\_cal}), while unadjusted preference (\texttt{raw\_lp}) stays strong in OLMo-2 ($29.0\%$) but near chance in Qwen2.5 ($13.5\%$); (2) aggregate $3 \times 3$ selectivity conceals substantial individual-trial cross-talk in Qwen2.5 driven by downstream $P \leftrightarrow C$ chemical priors; (3) one phrasing template per model inverts polarity even on the steering oracle; (4) zero-hint open-ended prose remains unresolved due to parser artifacts; and (5) adaptive edge plasticity did not beat fixed spectral geometry on frozen cohorts.
+Our strongest defensible claim is that wordless molecular graph interventions—even from a single 50,000-molecule universal sphere without bespoke mini-maps—selectively influence frozen language-model scoring and option-naming prose across multiple traits, subject to six explicit boundaries: (1) headline forced-choice scores measure baseline-subtracted log-probability lift (\texttt{prior\_cal}), while unadjusted preference (\texttt{raw\_lp}) stays strong in OLMo-2 surgical 8-way ($28.4\%\text{--}29.0\%$) but near chance in Qwen2.5 ($13.5\%\text{--}14.5\%$) and in 16-way broad chemistry ($4.8\%\text{--}7.0\%$); (2) aggregate selectivity conceals substantial individual-trial cross-talk in Qwen2.5 driven by downstream $P \leftrightarrow C$ chemical priors; (3) specific phrasing templates invert polarity even on the routed unit oracle (including $0\%/93.8\%/100\%/6.3\%$ across templates in Qwen \texttt{M2D-L21} Benchmark~A); (4) zero-hint open-ended prose remains unresolved due to parser artifacts, and broad 16-way option-naming generation coupled polarity with nitrogen; (5) Qwen2.5's 50K surgical generation passed under an amended KV-cache preflight; and (6) factorized adaptive settling and query-edge plasticity showed no resolved difference over fixed spectral geometry on frozen cohorts.
 
-Three concrete next experiments follow directly from these findings:
+Four concrete next experiments follow directly from these findings:
 \begin{enumerate}
-  \item \textbf{Matched 13B/14B scaling (locked at \texttt{329e1c7e}, awaiting GPU execution):} Tests whether doubling scale suppresses Qwen's downstream $P \to C$ prior coupling and lifts uncalibrated \texttt{raw\_lp} above surface priors.
+  \item \textbf{Model scaling to 13B/14B and 32B (13B/14B locked at \texttt{329e1c7e}, awaiting larger GPUs):} Tests whether scaling recipient transformers suppresses Qwen's downstream $P \to C$ prior coupling, resolves its broad 16-way transfer bottleneck, and lifts uncalibrated \texttt{raw\_lp} above surface priors.
+  \item \textbf{Strict zero-stretch orthogonal rotation ($Q^* \in O(D)$):} Contrasts our current linear ridge bridge against rigid Procrustes rotation directly between ZeroNN molecular spheres and language-model concept subspaces to measure true metric overlap without feature rescaling.
   \item \textbf{Layer~5 — 3D stereochemistry (\emph{cis/trans}, $E/Z$, and $R/S$ chirality):} Holds exact formula, exact mass, \emph{and} exact 2D bond graph fixed, testing whether oriented 3D parity invariants exhibit the same universal per-stratum independence seen for positional ring layout.
   \item \textbf{True non-stationary streaming plasticity:} Moves adaptive coupling ($dK/dt \neq 0$) off frozen snapshot cohorts onto an online regime-switching molecular stream governed by canonical free coherence capital $F = A - M$, testing cumulative withheld forecast/steering loss against matched frozen-bond baselines.
 \end{enumerate}
@@ -418,7 +465,7 @@ Table~\ref{tab:ledger} grades every major claim and honest negative on a six-tie
 
 \begin{table}[t]
   \centering
-  \caption{\textbf{Unified Epistemic and Falsification Ledger across all twelve studies and 16 Lean~4 declarations.}}
+  \caption{\textbf{Unified Epistemic and Falsification Ledger across all thirteen studies and 16 Lean~4 declarations.}}
   \label{tab:ledger}
   \small
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}X@{}}
@@ -432,18 +479,19 @@ Table~\ref{tab:ledger} grades every major claim and honest negative on a six-tie
     \texttt{M2D-L20} Stacking & Preliminary / Expl. & 46.6\% / 29.7\% \texttt{prior\_cal} (29.0\% / 13.5\% \texttt{raw\_lp}) vs.\ 12.5\% chance; Tier~1 10/10 each. One polarity-inverting template per model (\texttt{comp\_3}, \texttt{comp\_1}). Flipping $L$ keeps $C,P$ strata within $\le 1.5\,\mathrm{pp}$ (though Qwen $C\to L$ reaches $15.2\,\mathrm{pp}$ and $P\to C$ reaches $58.1\,\mathrm{pp}$). \\
     \texttt{M2D-L20} Direct Prose & Preliminary / Expl. & OLMo-2 reaches 23.3\% (3/3) / 69.6\% ($\ge 2/3$) at $\alpha=0.50$ with 0 conflicts and 3/3 swap reversals (37.9\% / 86.7\% diag.\ $\alpha=0.75$); Qwen steers $P, L$ while pinning $C$ at 50.0\%. \\
     \texttt{M2D-L20} Open Prose & Falsified / Unresolved & Post-run audit caught parser artifacts (all 52 Qwen $C$ parses from ``than typical benzene derivatives''; OLMo baseline polarity conflict \& 235/240 no-EOS). Substantive open-prose transfer withdrawn. \\
-    Living vs.\ Static (\texttt{G\_CLR}, \texttt{L17--L20}) & Falsified / Negative & Block~0 \texttt{G\_CLR} FAILED (2/5 checks + shadow fail); fixed spectral baseline tied or beat live maps across \texttt{L17--L20}. \\
-    13B/14B Scaling & Pending & Locked at \texttt{329e1c7e}; awaiting GPU execution. \\
+    \texttt{M2D-L21} 50K Universal & Preliminary / Expl. & Single 50,000-structure 512D sphere matches bespoke 600-mol maps on reused surgical twins (45.7\% / 29.8\%; \texttt{B1--B3} OLMo, \texttt{B1--B2} + amended-preflight \texttt{B3\_fg}$^*$ Qwen; OLMo 28/40 layout / 10/40 all-3 at $\alpha=0.75$) and steers 16-way broad FC on OLMo-2 (26.3\%, \texttt{A1/A2} PASS; $+6.0\,\mathrm{pp}$ routing win). Qwen broad fails (12.2\% vs.\ 14.1\% oracle with template inversions); \texttt{A3/A4} fail and broad direct prose couples $P \leftrightarrow N$; \texttt{G\_LIVE} shows no resolved difference vs.\ static. \\
+    Living vs.\ Static (\texttt{G\_CLR}, \texttt{L17--L21}) & Falsified / Negative & Block~0 \texttt{G\_CLR} FAILED (2/5 checks + shadow fail); fixed spectral baseline tied or beat live maps across \texttt{L17--L21} (factorized 50K CIs all cross zero within $\pm 0.4\,\mathrm{pp}$). \\
+    13B/14B/32B \& Rigid $Q^*$ & Pending & 13B/14B locked at \texttt{329e1c7e}; awaiting larger GPU capacity. \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\paragraph{Offline Verification.} Every tracked summary, SHA-256 receipt (31/31 digests), verbatim \texttt{M2D-L20} free-generation transcript (8,736 outputs in \texttt{raw/free\_gen.json}), and all 16 Lean~4 theorems replay offline on a standard CPU from a clean git checkout via:
+\paragraph{Offline Verification.} Every tracked summary, SHA-256 receipt (33/33 digests), verbatim \texttt{M2D-L20} and \texttt{M2D-L21} direct-generation transcript ($8{,}736$ + $6{,}720$ outputs), and all 16 Lean~4 theorems replay offline on a standard CPU from a clean git checkout via:
 \begin{verbatim}
 uv run --no-project --python 3.11 --with numpy --with scipy --with rdkit \
   python papers/drafts/molecular_geometry/reproduce.py
 \end{verbatim}
-Full recomputation of forced-choice raw score arrays across all eight steering studies (\texttt{M2D-L14} through \texttt{M2D-L20}) additionally requires the optional local raw \texttt{.npz} archive ($\approx 230\,\mathrm{MB}$, verified automatically when present; skipped gracefully when absent, while summary, Block~0, geometry, and earlier-study checks verify against locked archived summaries).
+Full recomputation of forced-choice raw score arrays across all nine steering studies (\texttt{M2D-L14} through \texttt{M2D-L21}) additionally requires the optional local raw \texttt{.npz} archive ($\approx 236\,\mathrm{MB}$, verified automatically when present; skipped gracefully when absent, while summary, Block~0, geometry, and earlier-study checks verify against locked archived summaries).
 
 \clearpage
 \bibliographystyle{plainnat}
@@ -455,7 +503,7 @@ Full recomputation of forced-choice raw score arrays across all eight steering s
 \section{Molecular Kernel Specifications and Cohort Disjointness Lineage}
 \label{app:kernels}
 
-Table~\ref{tab:kernels} summarizes the three zero-NN graph kernels used in \texttt{M2D-L20}, and Table~\ref{tab:cohorts} documents the exact dataset lineage and panel reuse across all twelve studies so no reused benchmark is ever mistaken for an independent sample.
+Table~\ref{tab:kernels} summarizes the zero-NN graph kernels used in \texttt{M2D-L20} and \texttt{M2D-L21}, and Table~\ref{tab:cohorts} documents the exact dataset lineage and panel reuse across all thirteen studies so no reused benchmark is ever mistaken for an independent sample.
 
 \begin{table}[ht]
   \centering
@@ -470,13 +518,14 @@ Table~\ref{tab:kernels} summarizes the three zero-NN graph kernels used in \text
     $K_{\text{pol}}$ ($P$) & Analytical $\to$ 24D & 100.0\% & Analytical topological H-bond donor/acceptor counts, Pauling-EN polarity variance, and polar-atom surface proxies (matching \texttt{desc\_15d}'s 100\% separability). \\
     $K_{\text{layout}}$ ($L$) & Ring-arc $\to$ 24D & 100.0\% & Shortest-path and resistance-distance histograms between substituent attachment sites and six-ring cyclic-arc harmonics. \\
     $K_{\text{count\_glob}}$ (\texttt{L19B} ablation) & Ring-free & --- & Global heavy-atom graph-distance spectra with all explicit six-ring selectors and cyclic-arc histograms removed. \\
+    $K_{\text{univ50k}}$ (\texttt{M2D-L21}) & 7 blocks $\to$ 512D & 65.8\% / 100\% & Combined elemental/conjugation (with declared graph aromaticity, N, and halogen indicators), ring-chem, polarity, and ring-spectral blocks on 50,000 filtered PubChem structures ($k=32$, $2.15\mathrm{M}$ edges). \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \begin{table}[ht]
   \centering
-  \caption{\textbf{Cohort and panel disjointness lineage across all twelve studies.} Reused evaluation panels are flagged explicitly.}
+  \caption{\textbf{Cohort and panel disjointness lineage across all thirteen studies.} Reused evaluation panels are flagged explicitly.}
   \label{tab:cohorts}
   \small
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{2.3cm}X@{}}
@@ -488,20 +537,21 @@ Table~\ref{tab:kernels} summarizes the three zero-NN graph kernels used in \text
     \texttt{L16\_FRESH} & \texttt{L16} (fresh); \texttt{L17}, \texttt{L18}, \texttt{L19A} (reused) & 900 pairs (180 FG) & Fresh holdout in \texttt{L16}; reused across \texttt{L17--L19A} (note \texttt{L18} selected $\alpha=0.75$ and routing on this panel before \texttt{L19A}'s 80.3\% Instruct pass; 180 pairs used in free generation). \\
     \texttt{L18\_BROADER} & \texttt{L18} (fresh); \texttt{L19B} (anchors/cal reused) & 900 pairs (zero-halogen) & Halogen-free methyl, methoxy, and pyridyl isomer pairs (\texttt{L18} B1/B2 failed on this panel before \texttt{L19B} ring-spectral upgrade). \\
     \texttt{L19\_FRESH} & \texttt{M2D-L19B} (fresh test) & 900 pairs (zero-halogen) & Fresh zero-halogen test cohort disjoint from all prior test sets. \\
-    \texttt{L20\_COMP\_FRESH} & \texttt{M2D-L20} (fully fresh cal + test) & 300 cal + 300 test pairs & Completely fresh calibration and test cohorts; 0 overlap against 135,552 historical InChIKeys and 116,804 Murcko scaffolds. \\
+    \texttt{L20\_COMP\_FRESH} & \texttt{M2D-L20} (fresh); \texttt{M2D-L21} Bench.~B (reused) & 300 cal + 300 test pairs & Completely fresh in \texttt{L20} (0 overlap against 135,552 keys and 116,804 scaffolds); explicitly reused as Benchmark~B surgical test cohort dropped onto the 50K sphere in \texttt{M2D-L21}. \\
+    \texttt{L21\_UNIV\_50K} + \texttt{BROAD} & \texttt{M2D-L21} (fresh anchors + broad) & 50K anchors; 400 cal + 400 test & 50,000 filtered PubChem anchors (33,554 scaffolds, 1 carbon-free) + 400 unseen broad molecules (285 unique nonempty scaffolds + 115 acyclic); 0 collisions vs.\ 136,752 keys and 122,517 ordinary+skeleton scaffolds. \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \clearpage
-\section{Complete Twelve-Study Experimental Logbook}
+\section{Complete Thirteen-Study Experimental Logbook}
 \label{app:logbook}
 
-Table~\ref{tab:logbook} compiles all twelve empirical studies from \texttt{E7c} through \texttt{M2D-L20} with exact primary accuracies, swap inversions, control baselines, and pre-registered gate tallies.
+Table~\ref{tab:logbook} compiles all thirteen empirical studies from \texttt{E7c} through \texttt{M2D-L21} with exact primary accuracies, swap inversions, control baselines, and pre-registered gate tallies.
 
 \begin{table}[ht]
   \centering
-  \caption{\textbf{Complete twelve-study experimental summary (\texttt{E7c}--\texttt{M2D-L20}).} Values follow locked \texttt{evidence.json} receipts.}
+  \caption{\textbf{Complete thirteen-study experimental summary (\texttt{E7c}--\texttt{M2D-L21}).} Values follow locked \texttt{evidence.json} receipts.}
   \label{tab:logbook}
   \footnotesize
   \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.8cm}X@{}}
@@ -520,6 +570,8 @@ Table~\ref{tab:logbook} compiles all twelve empirical studies from \texttt{E7c} 
     \texttt{M2D-L19A} & Qwen / OLMo Instruct & 80.3 / 64.3 & 21.8 / 35.8 & Reused \texttt{L16\_FRESH}; Qwen \texttt{raw\_lp}=50\%; \texttt{FG1} 58.6\% (122 conflicts), \texttt{FG2} fails. \\
     \texttt{M2D-L20} FC & OLMo / Qwen Instruct (8-way) & 46.6 / 29.7 & Table~\ref{tab:l20-surgical} & 29.0 / 13.5\% \texttt{raw\_lp}; Tier~1 10/10 each (14/15, 12/15); static ties/wins. \\
     \texttt{M2D-L20} FG & OLMo / Qwen Direct Prose & 23.3 / 17.5 (3/3) & 3/3 (OLMo) & 69.6 / 65.8\% ($\ge 2/3$); direct OLMo passes (0 conflicts); open unresolved; Block~0 FAIL. \\
+    \texttt{M2D-L21} B & OLMo / Qwen: 50K Surgical & 45.7 / 29.8 & 3/3 / 3/3 & 28.4 / 14.5\% \texttt{raw\_lp}; \texttt{B1--B3} OLMo, \texttt{B1--B2} + amended \texttt{B3\_fg}$^*$ Qwen; OLMo 28/40 o/p layout ($\alpha=0.75$); \texttt{G\_LIVE} parity. \\
+    \texttt{M2D-L21} A & OLMo / Qwen: 50K 16-Way & 26.3 / 12.2 & 4/4 / 2/4 & OLMo \texttt{A1/A2} PASS ($+6.0\,\mathrm{pp}$ vs.\ add); Qwen fails alongside 14.1\% oracle; \texttt{A3/A4} fail (coupled $P \leftrightarrow N$ in broad FG). \\
     \bottomrule
   \end{tabularx}
   \\[4pt]

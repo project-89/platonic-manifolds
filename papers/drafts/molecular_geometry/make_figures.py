@@ -653,6 +653,108 @@ def make_fig7(ev: dict) -> None:
     plt.close(fig)
 
 
+# ---------------------------------------------------------------------------
+# Figure 8: M2D-L21 50,000-Molecule Universal Manifold (Surgical, Broad, Parity)
+# ---------------------------------------------------------------------------
+def make_fig8(ev: dict) -> None:
+    fig, (axA, axB, axC) = plt.subplots(1, 3, figsize=(12.2, 3.75), gridspec_kw={"width_ratios": [1.22, 1.18, 1.05]})
+    l21 = ev["isomer_steering"]["l21"]["models"]
+    l20 = ev["isomer_steering"]["l20"]["models"]
+    fmt1 = lambda v: f"{v + 1e-9:.1f}"
+
+    # Panel A: Benchmark B — Surgical Identical Twins on the 50K Sphere vs. Bespoke L20
+    cats_a = ["50K\nlive", "50K\nstatic", "L20\nrouted", "L20\nunified", "Routed\noracle", "Bulk\n15D"]
+    o_a = [
+        l21["olmo7"]["surgical_fc"]["univ50k_live"]["prior_cal_8way"]["mean"] * 100,
+        l21["olmo7"]["surgical_fc"]["univ50k_static"]["prior_cal_8way"]["mean"] * 100,
+        l20["olmo7"]["fc_arms"]["stack_clause_routed"]["joint_8way"]["val"] * 100,
+        l20["olmo7"]["fc_arms"]["unified_live"]["joint_8way"]["val"] * 100,
+        l21["olmo7"]["surgical_fc"]["oracle_12"]["prior_cal_8way"]["mean"] * 100,
+        l21["olmo7"]["surgical_fc"]["desc_15d"]["prior_cal_8way"]["mean"] * 100,
+    ]
+    q_a = [
+        l21["qwen7"]["surgical_fc"]["univ50k_live"]["prior_cal_8way"]["mean"] * 100,
+        l21["qwen7"]["surgical_fc"]["univ50k_static"]["prior_cal_8way"]["mean"] * 100,
+        l20["qwen7"]["fc_arms"]["stack_clause_routed"]["joint_8way"]["val"] * 100,
+        l20["qwen7"]["fc_arms"]["unified_live"]["joint_8way"]["val"] * 100,
+        l21["qwen7"]["surgical_fc"]["oracle_12"]["prior_cal_8way"]["mean"] * 100,
+        l21["qwen7"]["surgical_fc"]["desc_15d"]["prior_cal_8way"]["mean"] * 100,
+    ]
+    xa = np.arange(len(cats_a))
+    w = 0.36
+    axA.bar(xa - w / 2, o_a, w, color=BLUE, label="OLMo-2-7B")
+    axA.bar(xa + w / 2, q_a, w, color=TEAL, label="Qwen2.5-7B")
+    axA.axhline(12.5, color=SLATE, ls="--", lw=1.0, label="Chance (12.5%)")
+    for xi, ov, qv in zip(xa, o_a, q_a):
+        axA.text(xi - w / 2, ov + 1.0, fmt1(ov), ha="center", va="bottom", fontsize=6.8)
+        axA.text(xi + w / 2, qv + 1.0, fmt1(qv), ha="center", va="bottom", fontsize=6.8)
+    axA.set_xticks(xa)
+    axA.set_xticklabels(cats_a, fontsize=7.4)
+    axA.set_ylabel("8-way prior_cal accuracy (%)")
+    axA.set_ylim(0, 58)
+    axA.set_title("A. Surgical Twins on 50K Sphere")
+    axA.legend(loc="upper right", frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=7.0)
+
+    # Panel B: Benchmark A — Broad 16-Way Organic Chemistry on the Exact Same 50K Sphere
+    cats_b = ["50K\nrouted", "50K\nstatic", "Add\n(match)", "Bulk\n15D", "Routed\noracle"]
+    o_b = [
+        l21["olmo7"]["broad_fc"]["univ50k_live"]["prior_cal_16way"]["mean"] * 100,
+        l21["olmo7"]["broad_fc"]["univ50k_static"]["prior_cal_16way"]["mean"] * 100,
+        l21["olmo7"]["broad_fc"]["stack_add"]["prior_cal_16way"]["mean"] * 100,
+        l21["olmo7"]["broad_fc"]["desc_15d"]["prior_cal_16way"]["mean"] * 100,
+        l21["olmo7"]["broad_fc"]["oracle_16"]["prior_cal_16way"]["mean"] * 100,
+    ]
+    q_b = [
+        l21["qwen7"]["broad_fc"]["univ50k_live"]["prior_cal_16way"]["mean"] * 100,
+        l21["qwen7"]["broad_fc"]["univ50k_static"]["prior_cal_16way"]["mean"] * 100,
+        l21["qwen7"]["broad_fc"]["stack_add"]["prior_cal_16way"]["mean"] * 100,
+        l21["qwen7"]["broad_fc"]["desc_15d"]["prior_cal_16way"]["mean"] * 100,
+        l21["qwen7"]["broad_fc"]["oracle_16"]["prior_cal_16way"]["mean"] * 100,
+    ]
+    xb = np.arange(len(cats_b))
+    axB.bar(xb - w / 2, o_b, w, color=BLUE, label="OLMo-2-7B")
+    axB.bar(xb + w / 2, q_b, w, color=TEAL, label="Qwen2.5-7B")
+    axB.axhline(6.25, color=SLATE, ls="--", lw=1.0, label="Chance (6.25%)")
+    for xi, ov, qv in zip(xb, o_b, q_b):
+        axB.text(xi - w / 2, ov + 0.9, fmt1(ov), ha="center", va="bottom", fontsize=6.8)
+        axB.text(xi + w / 2, qv + 0.9, fmt1(qv), ha="center", va="bottom", fontsize=6.8)
+    axB.set_xticks(xb)
+    axB.set_xticklabels(cats_b, fontsize=7.4)
+    axB.set_ylabel("16-way prior_cal accuracy (%)")
+    axB.set_ylim(0, 48)
+    axB.set_title("B. Broad 16-Way Chemistry (Same 50K)")
+    axB.legend(loc="upper left", frameon=True, facecolor="white", edgecolor="#E2E8F0", fontsize=7.0)
+
+    # Panel C: Factorized Living-vs-Static Forest Plot (Paired 95% CIs, all crossing 0 -> no resolved difference)
+    rows_c = [
+        ("OLMo Broad: Live − Static", l21["olmo7"]["living_vs_static"]["broad_16way_live_vs_static"], BLUE),
+        ("OLMo Broad: Settle − Static", l21["olmo7"]["living_vs_static"]["broad_16way_settle_vs_static"], BLUE),
+        ("OLMo Broad: CLR − FixedQ", l21["olmo7"]["living_vs_static"]["broad_16way_clr_vs_settled_fixedq"], BLUE),
+        ("OLMo Surg.: Live − Static", l21["olmo7"]["living_vs_static"]["surgical_8way_live_vs_static"], BLUE),
+        ("Qwen Broad: Live − Static", l21["qwen7"]["living_vs_static"]["broad_16way_live_vs_static"], TEAL),
+        ("Qwen Surg.: Live − Static", l21["qwen7"]["living_vs_static"]["surgical_8way_live_vs_static"], TEAL),
+        ("Qwen Surg.: Settle − Static", l21["qwen7"]["living_vs_static"]["surgical_8way_settle_vs_static"], TEAL),
+        ("Qwen Surg.: CLR − FixedQ", l21["qwen7"]["living_vs_static"]["surgical_8way_clr_vs_settled_fixedq"], TEAL),
+    ]
+    yc = np.arange(len(rows_c))
+    axC.axvline(0.0, color=SLATE, ls="--", lw=1.1)
+    for yi, (lbl, rec, col) in enumerate(rows_c):
+        m = rec["mean"] * 100.0
+        lo = rec["ci95"][0] * 100.0
+        hi = rec["ci95"][1] * 100.0
+        axC.errorbar(m, yi, xerr=[[m - lo], [hi - m]], fmt="o", color=col, ecolor=col, capsize=3, lw=1.4, ms=4.5)
+    axC.set_yticks(yc)
+    axC.set_yticklabels([r[0] for r in rows_c], fontsize=6.9)
+    axC.invert_yaxis()
+    axC.set_xlim(-2.2, 2.2)
+    axC.set_xlabel("Paired accuracy difference (pp, 95% CI)")
+    axC.set_title("C. Living vs. Static (No Resolved Diff.)")
+
+    fig.tight_layout(w_pad=1.8)
+    fig.savefig(FIG_DIR / "fig8_l21_universal_50k.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     ev = load_ev()
     extra = compute_l20_extra_diagnostics()
@@ -663,7 +765,8 @@ def main() -> None:
     make_fig5(ev)
     make_fig6(ev, extra)
     make_fig7(ev)
-    print("Generated all 7 revised vector PDF figures in", FIG_DIR)
+    make_fig8(ev)
+    print("Generated all 8 revised vector PDF figures in", FIG_DIR)
 
 
 if __name__ == "__main__":
