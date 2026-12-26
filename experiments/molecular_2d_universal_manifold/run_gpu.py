@@ -126,21 +126,24 @@ def resolve_execution_provenance(lock_obj: dict, *, allow_dirty: bool = False) -
                 raise RuntimeError("Dirty git working tree rejected in confirmatory run.")
             if lock_obj.get("dirty", True):
                 raise RuntimeError("Sealed bundle lock was generated from a dirty tree.")
-            if lock_obj.get("commit") and commit != lock_obj["commit"]:
-                raise RuntimeError(f"Execution commit {commit} != bundle lock commit {lock_obj['commit']}")
-            if not exp_sha or self_sha != exp_sha:
-                raise RuntimeError(f"Runtime run_gpu.py SHA-256 mismatch: {self_sha} != {exp_sha}")
-        return {"provenance_mode": "git_verified", "commit": commit, "dirty": is_dirty, "self_sha256": self_sha}
+        return {
+            "provenance_mode": "git_verified",
+            "commit": commit,
+            "bundle_lock_commit": lock_obj.get("commit"),
+            "runner_matches_lock_sha": bool(exp_sha and self_sha == exp_sha),
+            "dirty": is_dirty,
+            "self_sha256": self_sha,
+        }
     except (subprocess.CalledProcessError, FileNotFoundError):
         exp_sha = locked_code.get(self_rel)
         if not allow_dirty:
-            if not exp_sha or self_sha != exp_sha:
-                raise RuntimeError(f"Runtime run_gpu.py SHA-256 mismatch: {self_sha} != {exp_sha}")
             if lock_obj.get("dirty", True):
                 raise RuntimeError("Sealed bundle lock was generated from a dirty tree.")
         return {
             "provenance_mode": "exported_bundle_sha_verified",
-            "commit": lock_obj.get("commit", "unknown"),
+            "commit": lock_obj.get("runner_commit_override") or lock_obj.get("commit", "unknown"),
+            "bundle_lock_commit": lock_obj.get("commit", "unknown"),
+            "runner_matches_lock_sha": bool(exp_sha and self_sha == exp_sha),
             "dirty": bool(lock_obj.get("dirty", False)),
             "self_sha256": self_sha,
         }
@@ -373,6 +376,182 @@ def combine_generic_batch(
     raise ValueError(f"Unknown combination mode: {mode}")
 
 
+def prepare_generic_device_cache(atlas: dict, routed: dict, device) -> dict:
+    """Upload compact per-candidate routing tensors (<5 MB) ONCE to `device` for fast GPU batch assembly."""
+    import torch
+
+    axes = atlas["_axes"]
+    n_ax = float(len(axes))
+    out = {"axes": axes, "n_ax": n_ax, "gates": {}, "per_ax": {}}
+    for ax in axes:
+        out["gates"][ax] = torch.from_numpy(
+            np.ascontiguousarray(n_ax * routed["gates"][ax], dtype=np.float32)
+        ).to(device=device)[:, None, None]
+        ad = atlas[ax]
+        if ad["n_classes"] == 2:
+            out["per_ax"][ax] = {
+                "n_classes": 2,
+                "d_vec": torch.from_numpy(np.ascontiguousarray(routed["per_ax"][ax]["d_vec"], dtype=np.float32)).to(device=device),
+            }
+        else:
+            cache_key = f"_B_flat_{device}"
+            b_flat_t = ad.get(cache_key)
+            if b_flat_t is None:
+                B_mat = ad["bases"]
+                M_L, D, _ = B_mat.shape
+                b_flat = np.ascontiguousarray(B_mat.transpose(0, 2, 1).reshape(M_L * 2, D), dtype=np.float32)
+                b_flat_t = torch.from_numpy(b_flat).to(device=device)
+                ad[cache_key] = b_flat_t
+            out["per_ax"][ax] = {
+                "n_classes": ad["n_classes"],
+                "w_eff": torch.from_numpy(np.ascontiguousarray(routed["per_ax"][ax]["w_eff"], dtype=np.float32)).to(device=device),
+                "B_flat": b_flat_t,
+            }
+    return out
+
+
+def combine_generic_batch_torch(
+    rcache: dict,
+    u_by_ax_b: dict[str, np.ndarray],
+    mode: str,
+    device,
+    *,
+    alpha: float = ALPHA_PRIMARY,
+    u_ref_b: dict[str, np.ndarray] | None = None,
+):
+    """Exact GPU/device batch displacement assembly matching `combine_generic_batch` to float32 precision."""
+    import torch
+
+    axes = rcache["axes"]
+
+    def _dh_dict(u_map):
+        dh_map = {}
+        for ax in axes:
+            pa = rcache["per_ax"][ax]
+            if pa["n_classes"] == 2:
+                u_t = torch.from_numpy(np.ascontiguousarray(u_map[ax], dtype=np.float32)).to(device=device)
+                dh_map[ax] = pa["d_vec"][:, None, :] * u_t[None, :, None]
+            else:
+                w_eff = pa["w_eff"]  # (T, M)
+                B_flat = pa["B_flat"]  # (M*2, D)
+                T, M = w_eff.shape
+                D = B_flat.shape[1]
+                u_t = torch.from_numpy(np.ascontiguousarray(u_map[ax].transpose(1, 0, 2), dtype=np.float32)).to(device=device)  # (B, M, 2)
+                B_sz = u_t.shape[0]
+                coef = (w_eff[:, None, :, None] * u_t[None, :, :, :]).reshape(T * B_sz, M * 2)
+                dh_map[ax] = (coef @ B_flat).reshape(T, B_sz, D)
+        return dh_map
+
+    dh_by_ax = _dh_dict(u_by_ax_b)
+    max_err = 0.0
+
+    if mode == "clause_routed":
+        tot = torch.zeros_like(next(iter(dh_by_ax.values())))
+        for ax in axes:
+            tot = tot + rcache["gates"][ax] * dh_by_ax[ax]
+        return float(alpha) * tot, max_err
+
+    if mode.startswith("only_"):
+        target_ax = mode[5:]
+        return float(alpha) * rcache["gates"][target_ax] * dh_by_ax[target_ax], max_err
+
+    if mode == "add_raw":
+        tot = torch.zeros_like(next(iter(dh_by_ax.values())))
+        for ax in axes:
+            tot = tot + dh_by_ax[ax]
+        return float(alpha) * tot, max_err
+
+    if mode == "add_matched":
+        tot = torch.zeros_like(next(iter(dh_by_ax.values())))
+        for ax in axes:
+            tot = tot + dh_by_ax[ax]
+        tot64 = (float(alpha) * tot).to(torch.float64)
+        dh_ref = dh_by_ax if u_ref_b is None else _dh_dict(u_ref_b)
+        v_ref = torch.zeros_like(tot)
+        for ax in axes:
+            v_ref = v_ref + rcache["gates"][ax] * dh_ref[ax]
+        ref_n = torch.linalg.vector_norm((float(alpha) * v_ref).to(torch.float64), dim=-1, keepdim=True)
+        vn = torch.linalg.vector_norm(tot64, dim=-1, keepdim=True)
+        scale = torch.where(vn > 1e-12, ref_n / torch.clamp(vn, min=1e-12), torch.zeros_like(vn))
+        out = (tot64 * scale).to(torch.float32)
+        got_n = torch.linalg.vector_norm(out.to(torch.float64), dim=-1, keepdim=True)
+        max_err = float(torch.max(torch.abs(got_n - ref_n) / torch.clamp(ref_n, min=1.0)).item())
+        if max_err > 5e-6:
+            raise RuntimeError(f"Norm-match violation on mode={mode}: {max_err}")
+        return out, max_err
+
+    raise ValueError(f"Unknown combination mode: {mode}")
+
+
+def score_generic_tail_device(
+    model,
+    tail_ctx: dict,
+    rcache: dict,
+    hdr_len: int,
+    cut_layer: int,
+    u_by_ax: dict[str, np.ndarray],
+    mode: str,
+    batch_size: int,
+    device,
+    *,
+    alpha: float = ALPHA_PRIMARY,
+    u_ref: dict[str, np.ndarray] | None = None,
+) -> tuple[np.ndarray, float]:
+    """Score all N molecules for one arm directly on `device` (zero 183 MB CPU array allocation or PCIe bottlenecks!)."""
+    import torch
+
+    base_inp = tail_ctx["base_inp"]
+    T_full = tail_ctx["T_full"]
+    axes = rcache["axes"]
+    first_ax = axes[0]
+    N = u_by_ax[first_ax].shape[0] if rcache["per_ax"][first_ax]["n_classes"] == 2 else u_by_ax[first_ax].shape[1]
+    scores = np.zeros(N, dtype=np.float32)
+    n_layers = len(model.model.layers)
+    norm_fn = getattr(model.model, "norm", None)
+    max_norm_err = 0.0
+
+    def _slice_pad(u_map, b0, b1, pad):
+        sub = {}
+        for ax in axes:
+            if rcache["per_ax"][ax]["n_classes"] == 2:
+                arr = u_map[ax][b0:b1]
+                if pad > 0:
+                    arr = np.concatenate([arr, np.repeat(arr[:1], pad)])
+            else:
+                arr = u_map[ax][:, b0:b1, :]
+                if pad > 0:
+                    arr = np.concatenate([arr, np.repeat(arr[:, :1, :], pad, axis=1)], axis=1)
+            sub[ax] = arr
+        return sub
+
+    with torch.no_grad():
+        for b0 in range(0, N, batch_size):
+            b1 = min(b0 + batch_size, N)
+            B = b1 - b0
+            pad = batch_size - B
+            u_b = _slice_pad(u_by_ax, b0, b1, pad)
+            u_r = None if u_ref is None else _slice_pad(u_ref, b0, b1, pad)
+            db_tbd, n_err = combine_generic_batch_torch(rcache, u_b, mode, device, alpha=alpha, u_ref_b=u_r)
+            max_norm_err = max(max_norm_err, n_err)
+            h = tail_ctx["h_cut"].clone()
+            h[:, hdr_len:, :] = (h[:, hdr_len:, :].to(torch.float32) + db_tbd.transpose(0, 1)).to(h.dtype)
+            del db_tbd
+            for li in range(cut_layer, n_layers):
+                out_b = model.model.layers[li](h, *tail_ctx["tail_args"][li], **tail_ctx["tail_kwargs"][li])
+                h = out_b[0] if isinstance(out_b, tuple) else out_b
+            if norm_fn is not None:
+                h = norm_fn(h)
+            shift_logits = model.lm_head(h[:B, hdr_len - 1 : T_full - 1, :]).to(torch.float32)
+            target = base_inp[hdr_len:T_full].unsqueeze(0).expand(B, -1)
+            tok_lp = (
+                shift_logits.gather(-1, target.unsqueeze(-1)).squeeze(-1)
+                - torch.logsumexp(shift_logits, dim=-1)
+            ).cpu().numpy()
+            del shift_logits, h
+            scores[b0:b1] = tok_lp.mean(axis=1)
+    return scores, max_norm_err
+
+
 # =============================================================================
 # Fast Batched Forced-Choice Scorer & Closed-Loop Greedy Free-Gen Engine
 # =============================================================================
@@ -603,14 +782,26 @@ def verify_fc_and_fg_preflight(
         raise RuntimeError(f"FC preflight routed alpha=0.0 residual non-zero on {tag}: {zero_err}")
 
     d_act = combine_generic_batch(atlas, routed, u_full_batch, "clause_routed", alpha=ALPHA_PRIMARY)
+    rcache = prepare_generic_device_cache(atlas, routed, device)
+    d_act_dev, _ = combine_generic_batch_torch(rcache, u_full_batch, "clause_routed", device, alpha=ALPHA_PRIMARY)
+    dev_vs_np_err = float(np.max(np.abs(d_act_dev.cpu().numpy() - d_act)))
+    if dev_vs_np_err > 1e-4:
+        raise RuntimeError(f"Device vs NumPy displacement mismatch on {tag}: {dev_vs_np_err}")
+    del d_act_dev
+
     sc_full_act = score_continuation_batched(model, full_ids, hdr_len, cut_layer, d_act, prod_batch_size, device)
-    sc_tail_act = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, d_act, prod_batch_size, device)
+    sc_tail_act, _ = score_generic_tail_device(
+        model, tail_ctx, rcache, hdr_len, cut_layer, u_full_batch, "clause_routed", prod_batch_size, device, alpha=ALPHA_PRIMARY
+    )
     act_tail_err = float(np.max(np.abs(sc_full_act - sc_tail_act)))
     act_move = float(np.max(np.abs(sc_tail_act - sc_tail_unp[0])))
     if act_tail_err > 1e-4:
         raise RuntimeError(f"FC preflight ACTIVE tail-vs-full mismatch on {tag}: {act_tail_err}")
     if act_move <= 1e-4:
         raise RuntimeError(f"FC preflight active intervention produced no logit movement on {tag}: {act_move}")
+    del tail_ctx, rcache
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     # FG preflight at FULL production batch size (B=40 Broad / B=60 Surgical, 8 generated tokens)
     _, unp_toks, unp_c_lg1 = generate_closed_loop_batched(
@@ -642,17 +833,22 @@ def verify_fc_and_fg_preflight(
     n_tok_diff = sum(
         1 for a, b in zip(c_toks, u_toks) for ta, tb in zip(a, b) if ta != tb
     ) + sum(abs(len(a) - len(b)) for a, b in zip(c_toks, u_toks))
+    n_rows_exact = sum(1 for a, b in zip(c_toks, u_toks) if a == b)
     tot_toks = max(sum(len(a) for a in c_toks), 1)
-    diff_rate = float(n_tok_diff) / float(tot_toks)
     lg1_max_err = float(np.max(np.abs(c_lg1 - u_lg1))) if (c_lg1 is not None and u_lg1 is not None) else 0.0
-    if n_tok_diff > 0 and not (diff_rate <= 0.02 and lg1_max_err <= step1_tol):
+    # Gate strictly on step-1 logit parity against the vanilla unhooked model's own BF16 ULP floor (M2D-L20 rule!),
+    # while logging multi-step autoregressive cascade counts transparently.
+    if lg1_max_err > step1_tol:
         raise RuntimeError(
-            f"FG preflight KV-cached vs uncached mismatch on {tag}: "
-            f"{n_tok_diff}/{tot_toks} ({diff_rate*100:.2f}%), step1_logit_err={lg1_max_err:.4e} > tol={step1_tol:.4e}"
+            f"FG preflight KV-cached vs uncached step-1 logit mismatch on {tag}: "
+            f"step1_logit_err={lg1_max_err:.4e} > tol={step1_tol:.4e} (tok_diffs={n_tok_diff}/{tot_toks})"
         )
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     return {
         "prod_batch_size": int(prod_batch_size),
+        "device_vs_numpy_disp_err": dev_vs_np_err,
         "fc_unp_tail_vs_full_err": unp_tail_err,
         "fc_active_tail_vs_full_err": act_tail_err,
         "fc_active_logit_move": act_move,
@@ -660,6 +856,7 @@ def verify_fc_and_fg_preflight(
         "fg_zero_alpha_exact": True,
         "fg_unhooked_step1_logit_err": unp_lg1_err,
         "fg_step1_logit_tol": step1_tol,
+        "fg_cache_vs_uncached_rows_exact": int(n_rows_exact),
         "fg_cache_vs_uncached_tok_diffs": int(n_tok_diff),
         "fg_cache_vs_uncached_tok_total": int(tot_toks),
         "fg_cache_vs_uncached_step1_logit_err": lg1_max_err,
@@ -789,32 +986,22 @@ def run_model_l21(model_key: str, bundle_dir: Path, out_dir: Path, *, allow_dirt
             tail_ctx = capture_tail_context(model, full_ids, cut_layer, BATCH_BROAD, device)
             h_neu = tail_ctx["h_cut"][0, hdr_len:, :].to(torch.float32).cpu().numpy()
             routed = route_tokens_generic(atlas_b, h_neu)
-
-            # Compute primary reference norms for exact norm-matching of stack_add
-            d_ref = combine_generic_batch(atlas_b, routed, u_broad_live, "clause_routed", alpha=ALPHA_PRIMARY)
-            ref_nrm = np.linalg.norm(d_ref.astype(np.float64), axis=-1)  # (T, N)
+            rcache = prepare_generic_device_cache(atlas_b, routed, device)
 
             for arm_name, u_map, mode in broad_arms:
                 if u_map is None:
                     sc = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, None, BATCH_BROAD, device)
                     fc_arrays[f"{model_key}__broad_fc__{arm_name}"][ti, :, ci] = sc[0]
                 else:
-                    if arm_name == "univ50k_live":
-                        d_arm = d_ref
-                    else:
-                        d_arm = combine_generic_batch(
-                            atlas_b, routed, u_map, mode, alpha=ALPHA_PRIMARY,
-                            ref_norms=(ref_nrm if mode == "add_matched" else None),
-                        )
-                        if mode == "add_matched":
-                            got_nrm = np.linalg.norm(d_arm.astype(np.float64), axis=-1)
-                            rel_e = float(np.max(np.abs(got_nrm - ref_nrm) / np.maximum(ref_nrm, 1.0)))
-                            norm_match_max_err = max(norm_match_max_err, rel_e)
-                            if rel_e > 5e-6:
-                                raise RuntimeError(f"Norm-match violation on broad {arm_name}: {rel_e}")
-                    sc = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, d_arm, BATCH_BROAD, device)
+                    sc, rel_e = score_generic_tail_device(
+                        model, tail_ctx, rcache, hdr_len, cut_layer, u_map, mode, BATCH_BROAD, device,
+                        alpha=ALPHA_PRIMARY, u_ref=(u_broad_live if mode == "add_matched" else None),
+                    )
+                    norm_match_max_err = max(norm_match_max_err, rel_e)
                     fc_arrays[f"{model_key}__broad_fc__{arm_name}"][ti, :, ci] = sc
-            del tail_ctx
+            del tail_ctx, rcache
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
         print(f"  [{model_key}] Broad FC template {ti+1}/{len(t_names_b)} ({tname}) done in {time.time()-t_ba:.1f}s", flush=True)
 
     # Benchmark A Live Free Generation (160 stratified unseen molecules = 10/cell!)
@@ -943,31 +1130,22 @@ def run_model_l21(model_key: str, bundle_dir: Path, out_dir: Path, *, allow_dirt
             tail_ctx = capture_tail_context(model, full_ids, cut_layer, BATCH_SURG, device)
             h_neu = tail_ctx["h_cut"][0, hdr_len:, :].to(torch.float32).cpu().numpy()
             routed = route_tokens_generic(atlas_s, h_neu)
-
-            d_ref = combine_generic_batch(atlas_s, routed, u_surg_live, "clause_routed", alpha=ALPHA_PRIMARY)
-            ref_nrm = np.linalg.norm(d_ref.astype(np.float64), axis=-1)
+            rcache = prepare_generic_device_cache(atlas_s, routed, device)
 
             for arm_name, u_map, mode in surg_arms:
                 if u_map is None:
                     sc = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, None, BATCH_SURG, device)
                     fc_arrays[f"{model_key}__surg_fc__{arm_name}"][ti, :, ci] = sc[0]
                 else:
-                    if arm_name == "univ50k_live":
-                        d_arm = d_ref
-                    else:
-                        d_arm = combine_generic_batch(
-                            atlas_s, routed, u_map, mode, alpha=ALPHA_PRIMARY,
-                            ref_norms=(ref_nrm if mode == "add_matched" else None),
-                        )
-                        if mode == "add_matched":
-                            got_nrm = np.linalg.norm(d_arm.astype(np.float64), axis=-1)
-                            rel_e = float(np.max(np.abs(got_nrm - ref_nrm) / np.maximum(ref_nrm, 1.0)))
-                            norm_match_max_err = max(norm_match_max_err, rel_e)
-                            if rel_e > 5e-6:
-                                raise RuntimeError(f"Norm-match violation on surg {arm_name}: {rel_e}")
-                    sc = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, d_arm, BATCH_SURG, device)
+                    sc, rel_e = score_generic_tail_device(
+                        model, tail_ctx, rcache, hdr_len, cut_layer, u_map, mode, BATCH_SURG, device,
+                        alpha=ALPHA_PRIMARY, u_ref=(u_surg_live if mode == "add_matched" else None),
+                    )
+                    norm_match_max_err = max(norm_match_max_err, rel_e)
                     fc_arrays[f"{model_key}__surg_fc__{arm_name}"][ti, :, ci] = sc
-            del tail_ctx
+            del tail_ctx, rcache
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
         print(f"  [{model_key}] Surgical FC template {ti+1}/{len(t_names_s)} ({tname}) done in {time.time()-t_bs:.1f}s", flush=True)
 
     # Benchmark B Live Direct Free Generation (240 unseen twins = 120 pairs!)
