@@ -8,9 +8,15 @@ Checks:
      `ZeroNNBCIFailureEdgeTheorems`, `ZeroNNBCISpeechAndCouplingLaws`, and
      `ZeroNNBrainFieldReconstructionLaws` (Edges 12-17) + su(2)_L (+) su(2)_R
      chiral gauge invariance and stationary-forgetting Sherman-Morrison.
-  2. SHA-256 inventory and exact headline numeric assertions across all 13
-     frozen JSON receipts in `experiments/zero_nn_eeg_manifold/`, including
-     both positive discoveries and equal-footing honest negatives.
+  2. Full SHA-256 inventory of all 13 frozen JSON receipts in
+     `experiments/zero_nn_eeg_manifold/` plus exact headline numeric assertions
+     on 9 of them (F3c, I2, F4c, J1, K5, H2 v3, G4 v2, L1, L2), including both
+     positive discoveries and equal-footing honest negatives. The other 4
+     receipts (H1 v2, K3, K4, H2b) are inventoried/hash-checked only and are not
+     loaded or asserted. Recorded expected SHA-256 digests exist for 8/13
+     receipts (from the Paper 09 receipt manifest); the remaining 5 have no
+     recorded expected digest, so hash comparison is unavailable for them and
+     no 13/13 hash verification is claimed.
 """
 from __future__ import annotations
 
@@ -27,8 +33,46 @@ REPO_ROOT = PAPER_DIR.parents[1]
 EXP_DIR = REPO_ROOT / "experiments" / "zero_nn_eeg_manifold"
 
 
-def _sha256_short(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+# Recorded expected SHA-256 digests for 8 of the 13 receipts below. These are
+# taken from the existing repository manifest at
+# `papers/09_zero_nn_closed_loop_eeg_language_diffusion/paper.json` and
+# `.../reproduce.py`. The other five receipts (F3c, H1 v2, K4, K5, G4 v2)
+# have no recorded expected digest in this repository, so no comparison is
+# fabricated for them.
+EXPECTED_SHA256 = {
+    "results_pilot_i2_kunz_articulatory_manifold_v2.json": "a651310df1d4de2b8710b54acad8f8132da8a95cfbdfd82348ff6f115a02abe7",
+    "results_pilot_f4c_tang_preregistered_clean.json": "7393a440ca7d59c1b6f70c5332907ef9e7dee6f20cba13066064f14f4eea5049",
+    "results_pilot_j1_cross_human_manifold_alignment.json": "ddfb2dac75e7c3bfe3dd2bd35514db9619062e17c66340c50b8e54cf33d8a317",
+    "results_pilot_k3_unified_conv_causal_living_mind.json": "1639cedb5cac790122e5e29f1e4221e79812e520ea393f5fe1bafa30a1a43a6d",
+    "results_pilot_h2_v3_audited_final.json": "6796aa748103983d9d06ec731c7bd5e0e3191a5ee490aa49e5eb453aca3340d1",
+    "results_pilot_h2b_broderick_n400_surprisal.json": "81baca25ee1550bb065c4fcd7f0977c5a0418d23ced11709f3ebead53338e0d5",
+    "results_pilot_l1_zero_nn_brain_field_reconstruction.json": "56a5c9e8021a5b568f43303fffe85e96b1bcc77d3b375eb54cd7f56122427443",
+    "results_pilot_l2_gauge_curvature_and_causal_burg_eeg.json": "914e7bad80adda6c3c5ecace76197cf3fe2192fa7a6dad6e3e78d6fcf93fd2f8",
+}
+
+# Nine of the 13 receipts are loaded and checked with exact headline numeric
+# assertions; the remaining four are inventoried/hash-checked only.
+ASSERTED_RECEIPTS = [
+    "results_pilot_f3c_kunz_preregistered_causal.json",
+    "results_pilot_i2_kunz_articulatory_manifold_v2.json",
+    "results_pilot_f4c_tang_preregistered_clean.json",
+    "results_pilot_j1_cross_human_manifold_alignment.json",
+    "results_pilot_k5_coherence_capital_living_mind.json",
+    "results_pilot_h2_v3_audited_final.json",
+    "results_pilot_g4_v2_audited_final.json",
+    "results_pilot_l1_zero_nn_brain_field_reconstruction.json",
+    "results_pilot_l2_gauge_curvature_and_causal_burg_eeg.json",
+]
+INVENTORY_ONLY_RECEIPTS = [
+    "results_pilot_h1_v2_constellation_clean.json",
+    "results_pilot_k3_unified_conv_causal_living_mind.json",
+    "results_pilot_k4_public_grounding_scaled_c0_living_mind.json",
+    "results_pilot_h2b_broderick_n400_surprisal.json",
+]
+
+
+def _sha256_hex(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def _load(name: str) -> dict:
@@ -109,7 +153,7 @@ def verify_live_lean_invariants() -> dict:
     }
 
 
-def verify_frozen_receipts() -> dict:
+def verify_frozen_receipts() -> tuple[dict[str, str], list[str], list[str]]:
     required = [
         "results_pilot_f3c_kunz_preregistered_causal.json",
         "results_pilot_i2_kunz_articulatory_manifold_v2.json",
@@ -125,7 +169,20 @@ def verify_frozen_receipts() -> dict:
         "results_pilot_l1_zero_nn_brain_field_reconstruction.json",
         "results_pilot_l2_gauge_curvature_and_causal_burg_eeg.json",
     ]
-    hashes = {fn: _sha256_short(EXP_DIR / fn) for fn in required}
+    assert set(ASSERTED_RECEIPTS) | set(INVENTORY_ONLY_RECEIPTS) == set(required)
+    assert not (set(ASSERTED_RECEIPTS) & set(INVENTORY_ONLY_RECEIPTS))
+    digests = {fn: _sha256_hex(EXP_DIR / fn) for fn in required}
+    matched: list[str] = []
+    unrecorded: list[str] = []
+    for fn, digest in digests.items():
+        expected = EXPECTED_SHA256.get(fn)
+        if expected is None:
+            unrecorded.append(fn)
+            continue
+        assert digest == expected, (
+            f"Recorded SHA-256 mismatch for {fn}: actual {digest} != expected {expected}"
+        )
+        matched.append(fn)
 
     # Track I: Kunz F3c & I2, Tang F4c & J1
     f3c = _load("results_pilot_f3c_kunz_preregistered_causal.json")
@@ -184,19 +241,34 @@ def verify_frozen_receipts() -> dict:
     assert math.isclose(l2_nat["few_shot_edge16c"]["k=4"]["prior_shrunk_auc"], 0.9603, abs_tol=1e-4)
     assert l2["part3_muse2_honest_4word_combined240"]["holm_bonferroni_leave_one_session_out"]["subset_car|gauge_chiral_only"] > 0.10
 
-    return hashes
+    return digests, matched, unrecorded
 
 
 def main() -> None:
     t0 = time.perf_counter()
     inv = verify_live_lean_invariants()
-    hashes = verify_frozen_receipts()
+    digests, matched, unrecorded = verify_frozen_receipts()
     elapsed = time.perf_counter() - t0
-    print(f"Paper 08 CPU verification PASS ({elapsed:.3f} s)")
+    print(f"Paper 08 CPU checks completed ({elapsed:.3f} s)")
     print("Live Lean algebraic self-checks:", json.dumps(inv, indent=2))
-    print(f"Verified {len(hashes)}/13 pinned JSON receipts (SHA-256 prefix):")
-    for k, v in hashes.items():
-        print(f"  {v}  {k}")
+    print(
+        f"JSON receipts inventoried: {len(digests)}/13 present; "
+        f"headline numeric assertions executed on {len(ASSERTED_RECEIPTS)}/13 receipts"
+    )
+    print(
+        f"Receipts inventoried/hash-checked only (not loaded or asserted): "
+        f"{len(INVENTORY_ONLY_RECEIPTS)}/13 -> {', '.join(INVENTORY_ONLY_RECEIPTS)}"
+    )
+    print(f"Recorded expected digest matches: {len(matched)}/{len(EXPECTED_SHA256)}")
+    print(
+        f"Receipts without a recorded expected digest: {len(unrecorded)}/13 "
+        "(expected digest not recorded; hash comparison not available)"
+    )
+    for k, v in digests.items():
+        if k in EXPECTED_SHA256:
+            print(f"  {v}  {k}  [matches recorded expected digest]")
+        else:
+            print(f"  {v}  {k}  [expected digest not recorded; hash comparison not available]")
 
 
 if __name__ == "__main__":

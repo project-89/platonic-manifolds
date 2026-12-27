@@ -2,7 +2,7 @@
 doc_id: findings-r3d-v2-001
 version: 2.1.0
 date: 2026-11-28
-status: opus_and_fable_audited_v2_1_zero_p0_p1
+status: PRELIMINARY / EXPLORATORY — AI-assisted model audits (Opus 5.5 R1 1 P0/17 P1/19 P2 remediated in v2.1; Fable 5.2 v2.1 MINOR REVISION, no closure), not human peer review
 author: Michael Sharpe
 prereg_sha256: 95e53d45ae52385d99eaa5297c9aadc498b16e57c6665a6ec8cb8f0dec8ef4b4
 lean4_companion_commit: 99783ebc09a3fb7a061a8eaafac67f85012f5063
@@ -13,7 +13,7 @@ data_attribution: Data from the ChEMBL Database (https://chembl.gitbook.io/chemb
 # `R3D v2` Findings — Matched 2D-Topological Controls, Parameter-Free Schur-Product Fusion, Localized 3D Molecular Fields & Calibrated 5-LLM Steering
 
 > **Attribution:** Data from the ChEMBL Database (https://chembl.gitbook.io/chembl-interface-documentation/about).
-> **Audit & Revision Status:** Pre-registered in `PREREGISTRATION_R3D_v2.md` (SHA-256 `95e53d45ae52385d...`, locked prior to every `v2` descriptor, CV split, and GPU forward pass) and audited by an independent Claude Opus (`--effort max`) adversarial referee (`OPUS_ADVERSARIAL_AUDIT_R3D_v2_2026-11-28.md`: `1 P0, 17 P1, 19 P2`, zero test-data leakage found, all 33 Holm values verified exact). This `v2.1` consolidated report applies **all mandatory P0/P1 and P2 remediations** programmatically via `finalize_r3d_v2_report.py` while archiving all pre-audit scripts and raw JSONs untouched.
+> **Audit & Revision Status:** Pre-registered in `PREREGISTRATION_R3D_v2.md` (SHA-256 `95e53d45ae52385d...`, locked prior to every `v2` descriptor, CV split, and GPU forward pass) and reviewed by an AI-assisted Claude Opus 5.5 (`--effort max`) model audit (not human peer review) (`OPUS_ADVERSARIAL_AUDIT_R3D_v2_2026-11-28.md`: `1 P0, 17 P1, 19 P2`, zero test-data leakage found, all 33 Holm values verified exact). This `v2.1` consolidated report applies **all mandatory P0/P1 and P2 remediations** programmatically via `finalize_r3d_v2_report.py` while archiving all pre-audit scripts and raw JSONs untouched. A subsequent AI-assisted Claude Fable 5.2 post-remediation verification (`FABLE_VERIFICATION_AUDIT_R3D_v2_1_2026-11-28.md`) returned **MINOR REVISION** (`P0 = 0, P1 = 0`, residual P2 items only); no later closure audit exists, and these are model audits, not human peer review. The empirical tier remains `PRELIMINARY / EXPLORATORY`.
 
 ---
 

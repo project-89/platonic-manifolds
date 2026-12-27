@@ -1,5 +1,7 @@
 # Paper 3 (`v1.0.2`): Dynamics on the Platonic Sphere
 
+> **Evidence tier:** `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` (AI-assisted model-audit records, not independent human peer review).
+
 Publication-ready arXiv preprint (`v1.0.2`), 3 publication-grade 300-DPI figures (`PNG` + `SVG`), 1-command CPU verifier (`reproduce.py`), and figure regeneration script (`generate_figures.py`) for real-time **dynamical geometry** on the Platonic sphere ($dK/dt \neq 0$, strictly causal $O(T D^2)$ sequence physics, and zero-NN D-optimal active anchor selection via `LivingPlatonicManifold`).
 
 - **Manuscript (`v1.0.2`):** [`MANUSCRIPT.md`](MANUSCRIPT.md)
@@ -8,7 +10,7 @@ Publication-ready arXiv preprint (`v1.0.2`), 3 publication-grade 300-DPI figures
   - `figures/fig2_causal_huber_sherman_morrison_limit.{png,svg}` — Strictly Causal Sequence Physics: Large-ridge Huber Sherman–Morrison $\to$ Quadratic Nematic limit & honest single-thread wall-clock comparison (`results_causal_sherman_morrison_burg.json`)
   - `figures/fig3_active_anchor_doptimal_and_logdet.{png,svg}` — Zero-NN D-Optimal Active Anchor Selection Across 5 Real LLMs (`N ∈ {16, 32, 64, 128, 256}`) & Subset Log-Det Volume Alignment (`Spearman ρ = 0.9597` at `N = 64`, `results_living_manifold_surprise_5llm.json`)
 - **Reusable Python Library:** `project-89/platonic-manifolds` (`zero_nn v0.4.0`, pure NumPy + SciPy: `LivingPlatonicManifold`, `causal_sherman_morrison_resolvent_force`, `causal_sherman_morrison_rollout`, `causal_prefix_nematic_force`, `select_max_surprise_subset`, `ratio_margin_score`, `scale_invariant_sep_ratio`)
-- **Lean 4 Formal Verification Spine (`2,407` unified nodes, `0 sorry`):** `project-89/Foundation` (**`main @ 1a48860a9`**, module merge `307a84a17`, `gen_views OK — 2407 nodes`, `foundationctl check PASS`), featuring `CausalBurgShermanMorrison.lean` (`19` theorems: `1 .rooted` + `18 .mathematics`, 3-round Fable 5.2 `PASS`) and `ScaleInvariantActiveProbingLaws.lean` (Module 17, `11` theorems).
+- **Lean 4 Formal Verification Spine (`2,407` unified nodes, `0 sorry`):** `project-89/Foundation` (**`main @ 1a48860a9`**, module merge `307a84a17`, `gen_views OK — 2407 nodes`, `foundationctl check PASS`), featuring `CausalBurgShermanMorrison.lean` (`19` theorems: `1 .rooted` + `18 .mathematics`, 3-round Fable 5.2 AI model-audit record; not human peer review) and `ScaleInvariantActiveProbingLaws.lean` (Module 17, `11` theorems).
 - **Companion Papers:**
   - `../00_platonic_rotation/` — Constructive orthogonal rotations across 7 text embedders
   - `../01_zero_nn_platonic_manifold/` — Paper 1: Static equilibrium unification, 5-LLM Pareto plateau, and live 5-LLM causal steering

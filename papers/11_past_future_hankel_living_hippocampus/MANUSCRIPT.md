@@ -5,6 +5,8 @@
 **Repository:** `project-89/platonic-manifolds` (`papers/11_past_future_hankel_living_hippocampus/`)  
 **Epistemic Tiers:** `PROVEN (Lean 4)` · `ALGEBRAIC IDENTITY` · `PRELIMINARY / EXPLORATORY`
 
+> **Review & Epistemic Notice:** Empirical findings are `PRELIMINARY / EXPLORATORY`. The Codex GPT-6.3 Astra R1 and R2 records (`audits/`) are automated AI model audits, not human peer review. Both R1 and R2 returned `NO-GO` pending corrections (R1: 0 P0 / 6 P1 / 6 P2; R2: 0 P0 / 1 P1 / 2 P2); the listed corrections were applied in this manuscript, but no R3 closure audit exists, so the NO-GO verdicts remain open in the audit record. The pre-lock ZN-H1/ZN-H2/ZN-H3 summary is author-compiled rather than a verbatim transcript. Lean-module audits of the two Foundation modules are formal-module audits, separate from empirical audits. **Reproducer scope:** `reproduce.py` verifies the 10 committed receipt SHA-256 hashes against `paper.json`, scans for workstation path leaks, recomputes selected summary metrics and recorded exact sign-flip/Holm–Bonferroni $p$-values from available receipt rows, and can optionally replay pure-NumPy dry runs and regenerate figures. It does not rerun live GPU inference, does not retain the validation corpus, and cannot reconstruct raw H2/H3 rows (only four example rows per twelve-swap H2 suite and aggregate H3 collateral retention are retained), so it does not recompute every table cell, p-value, or figure claim.
+
 ---
 
 ## Plain-English Executive Summary (Start Here)
@@ -46,7 +48,7 @@ This paper addresses both questions end-to-end across four interlocking pillars:
 
 ## 2. Formal Mathematical Framework (`PROVEN (Lean 4)`)
 
-All core algebraic and dynamical identities in this paper are machine-checked in Lean 4 inside `project-89/Foundation` (`main` @ `ed27b49b3`, `0 sorry`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$) across two modules: `Foundation/Rung0_Substrate/HankelRealizationEntanglement.lean` (14 theorems, Astra R2 PASS) and `Foundation/Rung0_Substrate/LivingLatticeArbitrationAndReciprocalFeedback.lean` (7 theorems, Astra R1 PASS).
+All core algebraic and dynamical identities in this paper are machine-checked in Lean 4 inside `project-89/Foundation` (`main` @ `ed27b49b3`, `0 sorry`, axioms $\subseteq \{\text{propext}, \text{Classical.choice}, \text{Quot.sound}\}$) across two modules: `Foundation/Rung0_Substrate/HankelRealizationEntanglement.lean` (14 theorems; Codex GPT-6.3 Astra Lean-module model audit R2 — AI model audit, not human peer review) and `Foundation/Rung0_Substrate/LivingLatticeArbitrationAndReciprocalFeedback.lean` (7 theorems; Codex GPT-6.3 Astra Lean-module model audit R1 — AI model audit, not human peer review).
 
 ### 2.1 Bipartite Mother Primitive & Balanced Hankel Coordinates
 
@@ -151,7 +153,7 @@ To guarantee strict zero-leakage single injection, all four branch prompts (`cap
 
 ## 5. Experiment `ZN-H3`: A Living Pure-Physics "External Hippocampus" for Frozen Language Models
 
-To isolate the causal advantage of living coupled-oscillator dynamics on real frozen 8B language models, `ZN-H3` (`zero_nn/living_hippocampus.py`, `experiments/zn_h3_living_hippocampus/exp_zn_h3_living_hippocampus.py`, locked Commit `6c4f0f3f`, `pre_run_bundle_sha256 = 8208dfe8...`, Astra R2 GO) places an external streaming physics core behind the **frozen** Procrustes bridge $R \in O(25)$ (`0.0` anchor drift at every single tick, `0` LLM weight updates, and **`0` tokens of the observation stream ever added to the LLM's prompt**).
+To isolate the causal advantage of living coupled-oscillator dynamics on real frozen 8B language models, `ZN-H3` (`zero_nn/living_hippocampus.py`, `experiments/zn_h3_living_hippocampus/exp_zn_h3_living_hippocampus.py`, locked Commit `6c4f0f3f`, `pre_run_bundle_sha256 = 8208dfe8...`; Codex GPT-6.3 Astra pre-lock model audit R2 record, author-compiled summary; AI model audit, not human peer review) places an external streaming physics core behind the **frozen** Procrustes bridge $R \in O(25)$ (`0.0` anchor drift at every single tick, `0` LLM weight updates, and **`0` tokens of the observation stream ever added to the LLM's prompt**).
 
 ### 5.1 Unannounced Three-Phase Noisy Streams & Matched-Trace Controllers
 
@@ -225,13 +227,15 @@ Following the Coherence Lattice equal-footing epistemic standard, we preserve fi
 
 ## 7. Reproducibility & Cryptographic Provenance
 
-Every table, p-value, and figure in this paper can be independently verified from the 10 committed JSON receipts (`zero` workstation path leaks, all `.sha256` sidecars verified) by running:
+The reproducer verifies the 10 committed JSON receipt SHA-256 hashes against `paper.json` (zero workstation path leaks), recomputes selected summary metrics and recorded exact sign-flip/Holm–Bonferroni $p$-values from available receipt rows, and can optionally replay pure-NumPy dry runs and regenerate figures by running:
 
 ```bash
 python3 papers/11_past_future_hankel_living_hippocampus/reproduce.py --replay-dryrun --figures
 ```
 
-- **Formal Lean 4 Spine (`project-89/Foundation` `main` @ `ed27b49b3`):** 21 verified theorems across `HankelRealizationEntanglement.lean` (14) and `LivingLatticeArbitrationAndReciprocalFeedback.lean` (7).
+**Reproducer scope caveat:** The R1/R2 reviews did not rerun live GPU inference or the original validation corpus; H2 saves only four example rows per twelve-swap suite and H3 saves aggregate collateral retention without the underlying collateral generations. The raw H2/H3 rows and validation corpus are not retained in the archive, so `reproduce.py` does not independently recompute every table cell, p-value, or figure claim. It verifies the committed receipt hashes, scans for path leaks, recomputes selected summary metrics and recorded Holm values, and optionally replays dry runs/regenerates figures; it cannot reconstruct the missing raw rows.
+
+- **Formal Lean 4 Spine (`project-89/Foundation` `main` @ `ed27b49b3`):** 21 machine-checked Lean 4 theorems across `HankelRealizationEntanglement.lean` (14) and `LivingLatticeArbitrationAndReciprocalFeedback.lean` (7).
 - **Source & Receipt Commits (`project-89/platonic-manifolds`, branch `research/living-zeronn`):**
   - `ZN-H1` & `ZN-H2` source lock `498f5eac` -> confirmatory receipts `662711ca`, `93b8eaa7`, `abef3082`.
   - `ZN-H3` source lock `6c4f0f3f` -> confirmatory receipts `e1f24072`.
@@ -251,4 +255,4 @@ python3 papers/11_past_future_hankel_living_hippocampus/reproduce.py --replay-dr
 9. M. Huh, B. Cheung, T. Wang, and P. Isola, *Position: The Platonic Representation Hypothesis*, ICML, 2024.
 10. K. Meng, D. Bau, A. Andonian, and Y. Belinkov, *Locating and editing factual associations in GPT*, NeurIPS 35:17359–17372, 2022.
 11. S. Holm, *A simple sequentially rejective multiple test procedure*, Scand. J. Stat. 6(2):65–70, 1979.
-12. M. Sharpe, *The Platonic Manifold: Closed-Form Orthogonal Geometry, Coherence Capital, and Living Coupled-Oscillator Dynamics*, Coherence Lattice Monograph Series (`project-89/platonic-manifolds`), 2026.
+12. M. Sharpe, *The Platonic Manifold: Coherence Capital Ascent, Algebraic Unification, and Sub-Millisecond Zero-NN Alignment of Language Models*, Coherence Lattice Monograph Series (`project-89/platonic-manifolds`), 2026.

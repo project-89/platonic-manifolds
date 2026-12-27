@@ -1,5 +1,7 @@
 # Paper 1 (`v2.1.0`): The Analytical Shape of Shared Representations
 
+> **Evidence tier:** `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` (AI-assisted model-audit records, not independent human peer review).
+
 Focused, zero-chemistry arXiv preprint (`v2.1.0`), 3 publication-grade 300-DPI figures (`PNG` + `SVG`), 1-command CPU verifier (`reproduce.py`), and figure generator (`generate_figures.py`) for the core static Zero-NN Platonic Manifold program.
 
 - **Manuscript (`v2.1.0`):** [`MANUSCRIPT.md`](MANUSCRIPT.md)

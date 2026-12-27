@@ -6,9 +6,9 @@ Publication-Grade Figure Generator for Paper 4 (v1.0.1):
 
 Generates 4 crisp 300-DPI PNG + vector SVG figures inside `./figures/`, loading
 every plotted series, error bar, and primary numerical callout directly from
-verified audited JSON receipts in `../../results/`, alongside a small set of
+verified JSON receipts in `../../results/`, alongside a small set of
 explicitly declared `POSTHOC_AUDIT_*` constants sourced from the archived
-independent audit reports (`../../audits/`):
+AI model-audit reports (`../../audits/`; not independent human peer review):
   1. `fig1_coherence_capital_scale_invariance_50k.{png,svg}` (`CONV-011`, `CONV-012`)
   2. `fig2_organ4_procrustes_50k_lm_and_relax.{png,svg}` (`CONV-013` Pillar 2)
   3. `fig3_r_super_npd_and_honest_english_tradeoff.{png,svg}` (`CONV-013` Pillars 1 & 3)

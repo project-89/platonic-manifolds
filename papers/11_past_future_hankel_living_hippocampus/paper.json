@@ -30,7 +30,7 @@
     {
       "name": "Codex GPT-6.3 Astra",
       "github": "",
-      "roles": ["peer_reviewer", "verifier"]
+      "roles": ["automated_model_audit", "model_verifier"]
     }
   ],
   "lean_theorems": [
@@ -112,22 +112,47 @@
     {
       "round": "Pre-Lock Process Log (ZN-H1, ZN-H2, ZN-H3)",
       "reviewer": "Codex GPT-6.3 Astra (reasoningEffort=high) — author-compiled summary",
+      "kind": "author_compiled_process_log",
       "verdict": "Pre-lock R1/R2 code audit log; empirical receipts retain tier PRELIMINARY / EXPLORATORY",
-      "path": "audits/AUDIT_SUMMARY_ZNH1_ZNH2_ZNH3_ASTRA_2026-12.md"
+      "path": "audits/AUDIT_SUMMARY_ZNH1_ZNH2_ZNH3_ASTRA_2026-12.md",
+      "reviewed_hashes": {},
+      "hash_status": "no reviewed artifact hashes recorded (author-compiled process summary; not a verbatim transcript)"
     },
     {
       "round": "Paper 11 R1 (Cold-Start Manuscript & Numbers Audit)",
       "reviewer": "Codex GPT-6.3 Astra (reasoningEffort=high)",
+      "kind": "automated_ai_model_audit",
       "verdict": "NO-GO pending 6 P1 reporting/scope corrections (0 P0; 21/21 Lean PASS; 10/10 receipts PASS)",
-      "path": "audits/AUDIT_PAPER11_R1_ASTRA_2026-12-23.md"
+      "path": "audits/AUDIT_PAPER11_R1_ASTRA_2026-12-23.md",
+      "reviewed_hashes": {
+        "MANUSCRIPT.md": "942387d49165afb4b8e97422e533272317b8bad2829ef38204b046ca9ed80e0f",
+        "main.tex": "96c1e24f8f38c1abf1457d12e632483cf4550e48cbafb21f29cc6ac0b15e66ed",
+        "main.pdf": "0ae123ded7e2f5c0a0ccdab401b9a99a6d6de96e9b6980d38c0e9178affcb589",
+        "paper.json": "4915783773d51662418b99e8e997a59219e7983ace69481f462b1b6af1eb0575"
+      },
+      "hash_status": "historical/superseded; reviewed artifact SHA-256 hashes recorded in R1 audit, and published bytes postdate the audited bytes"
     },
     {
       "round": "Paper 11 R2 (Bounded Verification Audit)",
       "reviewer": "Codex GPT-6.3 Astra (reasoningEffort=high)",
+      "kind": "automated_ai_model_audit",
       "verdict": "NO-GO pending final P1-2 formal normalization/witness text correction (0 P0; 11/12 R1 items verified closed; 10/10 receipts, 11/11 tests, H1/H2/H3 parity PASS; no further broad audit warranted; final P1-2 and 2 P2 fixes applied before commit)",
-      "path": "audits/AUDIT_PAPER11_R2_ASTRA_2026-12-23.md"
+      "path": "audits/AUDIT_PAPER11_R2_ASTRA_2026-12-23.md",
+      "reviewed_hashes": {
+        "MANUSCRIPT.md": "681e2cb2e23a9cfeb0ce832e2a81624a44cd027a9dcbb6d089056b0e0a4578e1",
+        "main.tex": "51ad659257653f3b737e9dcf3b78c1ff92afe8868ad9a210a1263308efb082c5",
+        "main.pdf": "ea23f1cd21716d7cd02f26060e05398ab601c8b22c94f42467ccab95ae8bef54",
+        "paper.json": "41312fc44dc926a50570f6a0a4028cf29e872592c224c6677aae2396c1a12a39",
+        "README.md": "b89c37ebdb115b7f26f7991f26b03296e2bbcb72d2ccbb835f0a8ea6292cabc7",
+        "reproduce.py": "298618815dd057d48d6d9def35647715a6562d5ed9d6cce14f90321013885fd5",
+        "generate_figures.py": "7bf5e8098a124c371bea9c16d8ca9e081ddf305a831027d99f90a13413b49e55",
+        "audits/AUDIT_PAPER11_R1_ASTRA_2026-12-23.md": "28a8053ef77b743ca7db8eb80dbb8051e694b25f3e59c75e92830118443115dd",
+        "audits/AUDIT_SUMMARY_ZNH1_ZNH2_ZNH3_ASTRA_2026-12.md": "191a4737a5972854c20d7d6a4761e9e4322ef4375f5a24636f06950b0e07d5b2"
+      },
+      "hash_status": "historical/superseded; reviewed artifact SHA-256 hashes recorded in R2 audit, and published bytes postdate the audited bytes"
     }
   ],
+  "review_notice": "Codex GPT-6.3 Astra R1/R2 are automated AI model audits, not human peer review. Both returned NO-GO pending corrections (R1: 0 P0 / 6 P1 / 6 P2; R2: 0 P0 / 1 P1 / 2 P2); the listed corrections were applied, but no R3 closure audit exists, so the NO-GO verdicts remain open in the audit record. Empirical results remain PRELIMINARY / EXPLORATORY.",
   "honest_negatives": [
     "Stationary real validation prose (ZN-H1 Pillar 3): online living CliffordCLR adaptation slightly degraded NLL (1.8358 vs 1.7667 Static Born-QMPS, one-sided p=0.999994; rank-16 predictors, 64-class alphabet with 38.1% in-top-63 validation coverage), demonstrating that living plasticity earns its advantage on regime/rule reversals rather than stationary text.",
     "Unique entity-ID capital lookup on held-out countries (ZN-H2 Test 1): zero_nn_physics achieved 0.0% held-out capital accuracy on 4/5 architectures and 8.3% on Meta-Llama-3.1-8B (despite a 4/4 Brazil->Portugal hit with Portuguese unchanged), with saved examples showing substitutions toward familiar training capitals such as Rome, while correlated geographic tags act as proxies for the explicitly withheld continent column.",

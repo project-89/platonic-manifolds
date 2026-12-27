@@ -11,10 +11,11 @@ Runs live analytical checks (pure NumPy + SciPy, < 1s CLI / ~0.04s post-import) 
      scale invariance, exact rigid Procrustes O(D) recovery).
   3. Sub-Millisecond Living Insertion & Causal Sherman-Morrison Precision behind frozen R_0
      (0.0 anchor drift, 0.0 Matrix Determinant Lemma telescoping error, exact prefix causality).
-  4. Exact SHA-256 & JSON integrity verification of all 15 pinned frozen experimental receipts
-     (including the 300M-token scaling receipt, Table 5 paired CI & 5-seed audit receipt,
-      live 5-LLM steering scaling receipt, 199.4M strictly 0%-Wikipedia confound receipt,
-      and 10-model Pythia/Qwen2.5 neural parameter-size ladder receipt).
+  4. 48-bit (12-hex) SHA-256 prefix & JSON integrity verification of all 16 pinned frozen
+     experimental receipts (including the 300M-token scaling receipt, Table 5 paired CI &
+     5-seed audit receipt, live 5-LLM steering scaling receipt, 199.4M strictly 0%-Wikipedia
+     confound receipt, 50M corpus-scramble receipt, and 10-model Pythia/Qwen2.5 neural
+     parameter-size ladder receipt). These are 48-bit prefixes, not full-digest authentication.
   5. Direct numeric cross-checks asserting headline manuscript table numbers (Tables 2, 3, 5,
      6, 7, 8, and Falsification Ledger) match the frozen JSON receipts verbatim.
 
@@ -49,7 +50,11 @@ from zero_nn import (  # noqa: E402
 )
 
 
-def sha256_prefix(path: Path, n: int = 12) -> str:
+# 12 hex characters = 48-bit prefix, not full SHA-256 authentication.
+SHA256_PREFIX_HEX = 12
+
+
+def sha256_prefix(path: Path, n: int = SHA256_PREFIX_HEX) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:n]
 
 
@@ -192,11 +197,12 @@ def check_frozen_json_receipts() -> dict[str, dict]:
     for fname, exp_sha in checks:
         p = res_dir / fname
         assert p.is_file(), f"Missing frozen receipt: {p}"
-        got = sha256_prefix(p, 12)
+        assert len(exp_sha) == SHA256_PREFIX_HEX, f"Expected prefix must be 12 hex/48-bit: {exp_sha}"
+        got = sha256_prefix(p, SHA256_PREFIX_HEX)
         if exp_sha is not None:
-            assert got == exp_sha, f"SHA-256 mismatch on {fname}: got {got}, expected {exp_sha}"
+            assert got == exp_sha, f"SHA-256 prefix mismatch on {fname}: got {got}, expected {exp_sha}"
         loaded[fname] = json.loads(p.read_text(encoding="utf-8"))
-        print(f"      [PASS] {fname:48s} sha256:{got}..")
+        print(f"      [PASS] {fname:48s} 48-bit sha256 prefix:{got}..")
     return loaded
 
 

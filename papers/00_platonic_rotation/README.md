@@ -6,22 +6,24 @@ Independent text embedders, trained with different objectives and dimensions, en
 
 This is a constructive, geometric extension of the Platonic Representation Hypothesis (Huh et al. 2024).
 
+> **Epistemic status: `PRELIMINARY / EXPLORATORY` — reported/unresolved.** This repository revision bundles the manuscript, figures, README, bibliography, NOTICE, and INDEX only. The raw JSON artifacts, scripts (`scripts/`), and embedding caches referenced below are not present in this checkout, so numerical results — including the reported `99.3%` held-out top-1 — are manuscript-reported values that cannot be independently recomputed here. No confidence intervals or uncertainty tests are recorded for the headline split, anchor sweep, or capability trend. The exact headline 2×2 PAS-floor ≥ 0.7 row and `data/headline_2x2.json` are also absent; the archived portal `headline_2x2` record is the PAS-floor = 0 ablation (held Procrustes 99.333%, held Procrustes+Lohe 69.5%, 74 accepted Lohe steps), while `anchor_scaling` records `lohe_pas_floor=0.7` and `steps_accepted=0` at every N.
+
 ## The headline finding
 
-For Gemini `gemini-embedding-001` (768d) and OpenAI `text-embedding-3-large` (3072d) on a 2000-text corpus spanning 10 domains, **a single orthogonal rotation aligns the two encoders with 99.3% top-1 paired retrieval on held-out text**. The rotation lives in a ~100-dimensional subspace; the remaining 668 dimensions of Gemini and 2972 dimensions of OpenAI carry model-specific noise that does not correspond between models.
+For Gemini `gemini-embedding-001` (768d) and OpenAI `text-embedding-3-large` (3072d) on a 2000-text corpus spanning 10 domains, **a single orthogonal rotation is reported to align the two encoders with 99.3% top-1 paired retrieval on held-out text (reported/unresolved; raw artifacts not bundled)**. The rotation lives in a ~100-dimensional subspace; the remaining 668 dimensions of Gemini and 2972 dimensions of OpenAI carry model-specific noise that does not correspond between models.
 
-## Capability → convergence on the Platonic manifold
+## Capability → convergence on the Platonic manifold (reported trend; capability proxy)
 
 ![Capability convergence](figures/capability_convergence.png)
 
-A direct, constructive test of the Huh+ 2024 PRH capability-scaling claim, on text embedders specifically:
+A reported, constructive pattern consistent with the Huh+ 2024 PRH capability-scaling direction across seven text embedders. Here "capability" is proxied by nominal output dimension and model size, not an independent capability benchmark; no confidence intervals or rank tests are bundled, so treat the scaling claim as preliminary/exploratory:
 
-- **(a) Centrality.** Higher-capability encoders are *more central* in the family graph — their mean alignment to every other encoder is higher. Trend: +0.022 top-1 per decade of nominal output dimension. The four highest-capacity encoders (OpenAI-3-large, BGE-large, BGE-base, E5-large) cluster at centrality 0.987; lower-capacity encoders (BGE-small, MPNet, Gemini-MRL) sit at 0.95–0.97.
-- **(b) Closure burden.** Lower-capability encoders contribute *more* to chart inconsistency. The triangles with the worst closure all involve BGE-small (384d) or the Matryoshka-truncated Gemini slice. Trend: -0.039 closure residual per decade.
-- **(c) Within-family scaling.** Inside BGE: small (384d) → base (768d) → large (1024d) shows monotonically improving alignment to a fixed external reference (OpenAI-3-large): **0.966 → 0.988 → 0.991**. Direct, single-family demonstration of the Huh+ scaling claim.
-- **(d) All-pairs alignment matrix.** Sorted by centrality: the high-capability cluster (top-left of the heatmap) shows uniform ≥ 0.99 alignment; the low-capability tail drops smoothly.
+- **(a) Centrality.** Encoders with higher nominal-dimension proxies are *more central* in the family graph — their mean pairwise top-1 alignment is higher. Reported trend: +0.022 top-1 per decade of nominal output dimension. The four highest-capacity proxies (OpenAI-3-large, BGE-large, BGE-base, E5-large) cluster at centrality 0.987; lower-capacity proxies (BGE-small, MPNet, Gemini-MRL) sit at 0.95–0.97.
+- **(b) Closure burden.** Lower-capacity proxies contribute *more* to chart inconsistency. The triangles with the worst closure all involve BGE-small (384d) or the Matryoshka-truncated Gemini slice. Reported trend: -0.039 closure residual per decade.
+- **(c) Within-family scaling.** Inside BGE: small (384d) → base (768d) → large (1024d) shows a three-point monotone trend in reported held-out alignment to a fixed external reference (OpenAI-3-large): **0.966 → 0.988 → 0.991** (held-out label unresolved without raw artifacts; no uncertainty test bundled). This is distinct from the in-sample Gemini-ref pairwise table below; it is a single-family trend, not a general scaling law.
+- **(d) All-pairs alignment matrix.** Sorted by centrality: the higher-capacity-proxy cluster (top-left of the heatmap) shows near-uniform ≥ 0.99 alignment; the lower-capacity-proxy tail drops smoothly.
 
-**The convergence is monotone with capability, visible across five distinct training paradigms, and consistent in both directions (larger → more central, larger → less chart inconsistency).** This is the most direct test of PRH-capability published on text embedders, with a constructive method (literal rotation, not just MKNN agreement) and held-out evaluation throughout.
+**Qualified reading:** Across these seven encoders, centrality and alignment rise with nominal output dimension, and the three-point BGE ladder is monotone. Capability is only a proxy (nominal output dimension / model size), six of seven encoders sit in a tight high-capability cluster, no uncertainty tests are reported, and the raw artifacts are not bundled. Treat this as preliminary/exploratory evidence consistent with PRH, not as a direct test or general monotone law.
 
 ## A new metric: Platonic Centroid Score (PCS)
 
@@ -32,7 +34,7 @@ If encoders converge with capability, then the family centroid is itself a *targ
 - ranks our family consistently with the centrality measure,
 - defines a candidate **distillation loss**: $\mathcal{L}_\text{Platonic} = \mathbb{E}_x[\,1 - \cos(\text{Procrustes}(e_\theta(x)),\, C^*(x))\,]$ — distill against the family centroid, not any single teacher.
 
-Empirical PCS ranking (held-out, 3-seed):
+Reported PCS ranking (held-out, 3-seed; raw artifacts not bundled):
 
 | Encoder | dim | PCS |
 |---|---|---|
@@ -44,13 +46,13 @@ Empirical PCS ranking (held-out, 3-seed):
 | MPNet-base | 768 | 0.989 |
 | Gemini-emb (768d MRL slice) | 768 | 0.977 |
 
-**Honest caveat on extrapolation**: with seven encoders and six of them in a tight high-capability cluster, the saturation fit (PCS vs nominal dim, $c_\infty \le 1$) achieves only $R^2 \approx 0.04$. PCS is informative for ranking, but reliable estimation of the asymptotic Platonic limit needs a wider capability range (more sub-100M-parameter encoders below saturation).
+**Honest caveat on extrapolation**: with seven encoders and six of them in a tight high-capability cluster, the saturation fit (PCS vs nominal dim, $c_\infty \le 1$) achieves only $R^2 \approx 0.04$. Capability is represented only by nominal output dimension/model size, not an independent capability benchmark; no uncertainty interval is reported for the PCS ranking in the bundled materials. PCS is informative for ranking, but reliable estimation of the asymptotic Platonic limit needs a wider capability range (more sub-100M-parameter encoders below saturation).
 
-The PCS construction generalizes: any new encoder can be scored against the bundled centroid in seconds. The metric does not depend on labeled benchmarks, only on the anchor corpus and a fixed reference family. See `scripts/11_platonic_score.py` for the implementation.
+In the upstream publication bundle, the PCS construction generalizes: any new encoder can be scored against the bundled centroid in seconds, using only the anchor corpus and a fixed reference family (see `scripts/11_platonic_score.py`). In this repository checkout the scripts, embeddings, and centroid artifacts are not present, so these reported rankings cannot be recomputed here.
 
 ## Encoder zoo
 
-Validated across **7 text embedders** spanning 4 output dimensions (384 / 768 / 1024 / 3072) and 5 model families:
+Evaluated across **7 text embedders** spanning 4 output dimensions (384 / 768 / 1024 / 3072) and 5 model families (reported; scripts/embeddings not bundled):
 
 | Encoder | dim | family |
 |---|---|---|
@@ -62,7 +64,7 @@ Validated across **7 text embedders** spanning 4 output dimensions (384 / 768 / 
 | `intfloat/e5-large-v2` | 1024 | E5 (open) |
 | `sentence-transformers/all-mpnet-base-v2` | 768 | MPNet (open) |
 
-Pairwise paired retrieval (D=128 chart, ref=Gemini, in-sample):
+Pairwise paired retrieval (D=128 chart, ref=Gemini, **in-sample** on the full 2000-text corpus; distinct from the held-out BGE ladder above):
 
 | Alt encoder | top-1 | MRR@10 | mkNN@10 | max distortion |
 |---|---|---|---|---|
@@ -73,7 +75,7 @@ Pairwise paired retrieval (D=128 chart, ref=Gemini, in-sample):
 | MPNet | 0.941 | 0.968 | 0.466 | 0.418 |
 | BGE-small | 0.939 | 0.966 | 0.426 | 0.470 |
 
-**Every pair admits a rotation**, with paired retrieval ≥ 0.94 even on the smallest open-source encoder (BGE-small at 384d).
+**Every pair admits a rotation in this in-sample evaluation**, with paired retrieval ≥ 0.94 even on the smallest open-source encoder (BGE-small at 384d). These numbers do not by themselves establish held-out generalization.
 
 D\* varies by pair, capturing the difference between within-family and cross-family alignment:
 
@@ -85,14 +87,14 @@ D\* varies by pair, capturing the difference between within-family and cross-fam
 
 Cross-family pairs have a *smaller, looser* shared manifold than within-family or both-closed-vendor pairs. The shared geometry is real but its size and tightness depend on whether the encoders share training paradigm.
 
-Triangle closure (independently-fit pairwise rotations, 35 triples): mean residual 0.66, mean effective angle 38°. The **worst** closures all involve Gemini (768d MRL) or BGE-small (384d) — the lowest-capability encoders. The **best** closures are between high-capability encoders. Higher-capability encoders agree on a more consistent global chart; lower-capability encoders pick incompatible local axes. **This is a direct empirical instance of Huh+ 2024's capability-scaling claim.**
+Triangle closure (independently-fit pairwise rotations, 35 triples): mean residual 0.66, mean effective angle 38°. The **worst** closures all involve Gemini (768d MRL) or BGE-small (384d) — the lowest-capacity proxies. The **best** closures are between higher-capacity-proxy encoders. Higher-capacity proxies agree on a more consistent global chart; lower-capacity proxies pick incompatible local axes. **This is a reported pattern consistent with Huh+ 2024's capability-scaling direction; with seven encoders, a nominal-dimension capability proxy, and no uncertainty test, it is not a general scaling law.**
 
 ## Three results
 
-**1. The rotation generalizes by topic, not just by sample.**
-Holding out an entire 200-sentence domain (astronomy, mathematics, biology, etc.) and fitting on the other 9 domains, held-out top-1 retrieval is **0.955–1.000** across all 10 leave-one-out splits. Mean ≈ 0.98, only marginally below the random by-sample baseline of 0.996. The Platonic rotation is *universal across topics*.
+**1. The rotation generalizes by topic, not just by sample (reported; raw artifacts not bundled).**
+Holding out an entire 200-sentence domain (astronomy, mathematics, biology, etc.) and fitting on the other 9 domains, held-out top-1 retrieval is **0.955–1.000** across all 10 leave-one-out splits. Mean ≈ 0.98, only marginally below the random by-sample baseline of 0.996. The reported splits indicate topic-level generalization (raw artifacts not bundled).
 
-**2. The shared geometry is low-dimensional.**
+**2. The shared geometry is low-dimensional (reported; raw artifacts not bundled).**
 Sweeping the common-chart dimension D from 2 to 768, paired alignment shows three regimes:
 
 | D | held-out top-1 | mkNN@10 | variance captured |
@@ -102,10 +104,10 @@ Sweeping the common-chart dimension D from 2 to 768, paired alignment shows thre
 | **100** | **0.987 (saturation)** | 0.516 | 56% |
 | 768 | 0.998 | 0.289 | 100% |
 
-A bisection on the held-out top-1 curve (5-seed averaged) sharpens this from a discrete-sweep estimate to **D\* = 109** at tolerance ε=0.005 and **D\* = 134** at the noise floor ε=0.002. The asymptote is 0.9957 ± 0.0023. Below D\* the rotation collapses; at D\* paired retrieval is statistically indistinguishable from the full-dimensional asymptote, using only ~56–64% of each encoder's variance. **Roughly half of each encoder's signal is model-specific noise that does not correspond between models.** This is the cross-model analog of the d_eff finding inside transformers reported in our prior coherence-guided pruning work.
+A bisection on the held-out top-1 curve (5-seed averaged) sharpens this from a discrete-sweep estimate to **D\* = 109** at tolerance ε=0.005 and **D\* = 134** at the noise floor ε=0.002. The asymptote is 0.9957 ± 0.0023. In the reported sweep, below D\* the rotation collapses; at D\* paired retrieval is statistically indistinguishable from the full-dimensional asymptote, using only ~56–64% of each encoder's variance (raw artifacts not bundled). **Roughly half of each encoder's signal is model-specific noise that does not correspond between models.** This is the cross-model analog of the d_eff finding inside transformers reported in our prior coherence-guided pruning work.
 
-**3. The rotation is overdetermined by O(D) anchors.**
-With D=128 chart, paired retrieval saturates at N≈200-400 anchors and is statistically indistinguishable from the full-anchor solution by N=800. Evidence the rotation is *discovered* (a property of the underlying geometry) rather than *fitted* (a property of the data).
+**3. Anchor dependence is consistent with an O(D) anchor requirement (reported).**
+With D=128 chart, recorded held-out top-1 rises from 0.937 at N=200 to 0.9817 at N=400, 0.9850 at N=800, and 0.9933 at N=1400 (Lohe flow accepted 0 steps at every N under `lohe_pas_floor=0.7`). The curve keeps improving from N=400 to N=1400 and no uncertainty test is recorded, so the conservative statement is that alignment improves through N≈400 and is still approaching the largest-N value at N=1400; a sharp saturation threshold at N≈200–400 or statistical indistinguishability at N≈400 is not established by these artifacts alone.
 
 ## The method
 
@@ -115,7 +117,7 @@ Canonical Resonance Transform (CRT) — three stages:
 2. **Weighted orthogonal Procrustes** — closed-form rotation R via SVD of `Aₐᵀ Aᵣ`, det(R)=+1.
 3. **Lohe / Kuramoto flow on S^(D-1)** under a coherence-floor (PAS) legality corridor — tangent-projected nearest-neighbor pull, accepts a step only if Phase-Alignment Score (the Kuramoto order parameter ‖⟨x⟩‖) does not decrease.
 
-The Lohe step *certifies* the Procrustes solution as the lawful synchronized state: in the basin where the rotation is already correct, the flow refuses to take a step (steps_accepted=0). Where Procrustes is residually misaligned (low D, few anchors, decoherent regions), the flow finds steps that improve alignment without breaking PAS coherence.
+In the reported runs, the Lohe step *certifies* the Procrustes solution as the lawful synchronized state: in the basin where the rotation is already correct, the flow refuses to take a step (steps_accepted=0). Where Procrustes is residually misaligned (low D, few anchors, decoherent regions), the flow finds steps that improve alignment without breaking PAS coherence. The exact headline 2×2 PAS-floor ≥ 0.7 row is not bundled in the current records; zero-step behavior is documented in the `anchor_scaling` rows (`lohe_pas_floor=0.7`, `steps_accepted=0` at all N).
 
 ## Connection to the coupled-oscillator paradigm
 
@@ -127,7 +129,7 @@ That the same sphere-Kuramoto physics produces (a) intelligence inside one trans
 
 ## Reproduce
 
-All experiments use only NumPy and SciPy. The `crt.py` module is self-contained — no dependency on the parent `coherence_lattice` library. Cached embeddings for the 2000-text corpus are bundled (Gemini and OpenAI). Adding more encoders requires API keys for the relevant providers.
+All experiments use only NumPy and SciPy. The `crt.py` module is self-contained — no dependency on the parent `coherence_lattice` library. In the upstream publication bundle, cached embeddings for the 2000-text corpus are bundled (Gemini and OpenAI); **in this repository checkout, however, `scripts/`, `embeddings/`, and `data/` are not present**, so the commands below cannot be run here and the reported numbers remain unresolved.
 
 ```bash
 # Regenerate every figure from cached data (no API calls)
@@ -154,35 +156,18 @@ python3 scripts/09_narrowing_dstar.py        # bisect to find D* exactly
 ## Repository contents
 
 ```
-README.md                this file
-paper.tex / paper.pdf    manuscript
-references.bib           bibliography
-Makefile                 build pipeline
-INDEX.md                 file map
-NOTICE                   license
+README.md          this file
+paper.tex          manuscript (LaTeX source; no compiled paper.pdf is tracked here)
+references.bib     bibliography
+INDEX.md           file map
+NOTICE             license
+figures/           publication figures (PNG)
 
-embeddings/
-  corpus.jsonl                            2000 sentences, 10 domains
-  domains.json                            domain block layout
-  gemini-embedding-001.npy                (2000, 768)  cached
-  openai-text-embedding-3-large.npy       (2000, 3072) cached
-
-scripts/
-  crt.py                                  self-contained CRT (no external deps)
-  01_compute_embeddings.py                fetch + cache embeddings (4 providers)
-  02_headline_2x2.py                      Procrustes vs P+Lohe, in vs held-out
-  03_dimensional_collapse.py              D-sweep — headline plot
-  04_encoder_zoo.py                       pairwise + triangle closure
-  05_anchor_scaling.py                    N-anchors curve
-  06_pas_floor_ablation.py                legality corridor sweep
-  07_domain_holdout.py                    leave-one-domain-out
-  08_negative_control.py                  random rotation + noise sweep
-  09_narrowing_dstar.py                   bisect to pin D* exactly
-  plot_all.py                             regenerate figures from data/
-  reproduce_all.py                        run every experiment end-to-end
-
-data/                                     frozen JSON artifacts per experiment
-figures/                                  publication figures
+Not present in this repository revision (upstream publication bundle only):
+  paper.pdf, Makefile,
+  embeddings/ (corpus.jsonl, domains.json, cached embedding arrays),
+  scripts/    (crt.py, 01–09 experiment scripts, plot_all.py, reproduce_all.py),
+  data/       (frozen JSON artifacts)
 ```
 
 ## License and patent

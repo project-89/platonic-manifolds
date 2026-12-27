@@ -1,6 +1,8 @@
 # Paper 4 (`v1.0.1`): Coherence Capital and Non-Abelian Procrustes Gauge Transport on a 50,257-Token English Atlas
 
-Publication-grade arXiv preprint (`v1.0.1`, integrating all independently audited `PASS: 0 P0, 0 P1` suites `CONV-011`, `CONV-012`, `CONV-013`, and `CONV-014` Tracks A & B), 4 publication-grade 300-DPI figures (`PNG` + vector `SVG`), 1-command CPU verifier (`reproduce.py`), and figure regeneration script (`generate_figures.py`) for **scale-invariant Coherence Capital geometry** ($C_p(Z) = I_\phi(Z)\cdot \mathrm{PR}(Z)^p$), **analytical Orthogonal Procrustes gauge transport** ($R_w \in O(d)$), **exact 50,257-token Fiber-Bundle hybrid language modeling**, and **compositional algebra closure** — with zero neural networks, zero backpropagation, zero SGD, and zero LLM supervision.
+> **Evidence tier:** `PROVEN (Lean 4)` + `PRELIMINARY / EXPLORATORY` (AI-assisted model-audit records, not independent human peer review).
+
+Publication-grade arXiv preprint (`v1.0.1`, integrating AI-assisted model-audit records (`PASS: 0 P0, 0 P1`; not independent human peer review; empirical results `PRELIMINARY / EXPLORATORY`) for suites `CONV-011`, `CONV-012`, `CONV-013`, and `CONV-014` Tracks A & B), 4 publication-grade 300-DPI figures (`PNG` + vector `SVG`), 1-command CPU verifier (`reproduce.py`), and figure regeneration script (`generate_figures.py`) for **scale-invariant Coherence Capital geometry** ($C_p(Z) = I_\phi(Z)\cdot \mathrm{PR}(Z)^p$), **analytical Orthogonal Procrustes gauge transport** ($R_w \in O(d)$), **exact 50,257-token Fiber-Bundle hybrid language modeling**, and **compositional algebra closure** — with zero neural networks, zero backpropagation, zero SGD, and zero LLM supervision.
 
 - **Manuscript (`v1.0.1`):** [`MANUSCRIPT.md`](MANUSCRIPT.md)
 - **Publication Figures (`300 DPI PNG + vector SVG`):**
@@ -10,7 +12,7 @@ Publication-grade arXiv preprint (`v1.0.1`, integrating all independently audite
   - `figures/fig4_fiber_bundle_50k_and_compositional_closure.{png,svg}` — Panel A1–A2: Track A 50K WikiText-103 Tier-1 standalone (`614.41 → 518.43 → 504.24` PPL; `-5.29` renorm/re-$\beta$ + `-8.90` relax) and Tier-2 exact 50,257-way Gibbs hybrids (`MKN-3 99.47 → 85.82`; non-std 4-gram `85.65` / post-hoc true recursive `MKN-4 82.14 → 76.51` PPL) (`results_fiber_bundle_50k_lm.json`). Panel B1–B2: Track B Part B1 DOF-matched non-commutativity closure (`100% / 99.87%` closed-form $O(4)^4$ vs. exact `50.0% / 16.67% / 50.0%` omniscient Adam commuting oracles within token-tied linear recurrences) and Part B2-(ii) zero-shot Depth-2 intrinsic zero-LLM role-binding on real 50K embeddings (`30.0%` vs. `10.0%–12.5%`) (`results_track_b_compositional_algebra.json`).
 - **Reusable Python Library:** `project-89/platonic-manifolds` (`zero_nn v0.5.0`, pure NumPy + SciPy: `coherence_capital.py`, `sparse_coherence_capital.py`, `procrustes_gauge.py`, `fiber_bundle_lm.py`)
 - **Lean 4 Formal Verification Spine:** `project-89/Foundation`
-  - `Foundation/Rung0_Substrate/CoherenceCapitalPlatonicLohe.lean` (`19` theorems: `2 .rooted` + `17 .mathematics`, `Foundation main @ f24a8f7b4`, `2,431` unified nodes, `0 sorry`, standard axioms only, 2-round Fable 5.2 `PASS`, receipt in `../../audits/lean4_coherence_capital_lohe_verification.txt`)
+  - `Foundation/Rung0_Substrate/CoherenceCapitalPlatonicLohe.lean` (`19` theorems: `2 .rooted` + `17 .mathematics`, `Foundation main @ f24a8f7b4`, `2,431` unified nodes, `0 sorry`, standard axioms only, 2-round Fable 5.2 AI model-audit record (not human peer review), receipt in `../../audits/lean4_coherence_capital_lohe_verification.txt`)
   - `Foundation/Rung0_Substrate/ChiralStrategyAndGaugeComposition.lean` (Wave 12 Theorems 4, 5, and 6 on `Foundation main @ 0ac350751`, `2,551` nodes cited from upstream `CONV-013`, not independently built/receipted in this repo)
 - **Companion Papers:**
   - `../00_platonic_rotation/` — Constructive orthogonal rotations across 7 text embedders
@@ -40,4 +42,4 @@ Verifies all six analytical invariants live via `zero_nn v0.5.0` AND audits pinn
 python generate_figures.py
 ```
 
-All four figures load all plotted series, error bars, and primary numerical callouts directly from `../../results/*.json` using strictly relative repository paths, alongside a small explicitly declared set of `POSTHOC_AUDIT_*` reference constants sourced from the archived independent audit reports (`../../audits/`).
+All four figures load all plotted series, error bars, and primary numerical callouts directly from `../../results/*.json` using strictly relative repository paths, alongside a small explicitly declared set of `POSTHOC_AUDIT_*` reference constants sourced from the archived AI model-audit reports (`../../audits/`; not independent human peer review).
