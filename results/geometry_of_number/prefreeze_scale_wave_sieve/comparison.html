@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>R-J10 · Pre-Freeze Fluid-Phase Channel Balancing, Courant/Rouse Multi-Scale Wave-Crystal Scaling &amp; Third-Rung Horizon Expansion</title>
+<style>
+  :root {
+    --bg: var(--background, #0b0f17);
+    --fg: var(--foreground, #e8edf4);
+    --muted-fg: var(--muted-foreground, var(--muted, #8e9bb0));
+    --card-bg: var(--card, rgba(128, 140, 160, 0.10));
+    --track-bg: var(--secondary, rgba(128, 140, 160, 0.16));
+    --line: var(--border, rgba(128, 140, 160, 0.24));
+    --c1: var(--chart-1, #f59e0b);
+    --c2: var(--chart-2, #38bdf8);
+    --c3: var(--chart-3, #10b981);
+    --c4: var(--chart-4, #a78bfa);
+    --c5: var(--chart-5, #fb7185);
+    --c6: var(--chart-6, #94a3b8);
+    --ok: var(--success, #10b981);
+    --warn: var(--warning, #f59e0b);
+    --bad: var(--destructive, #fb7185);
+    --rad: var(--radius, 10px);
+    --sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    font-family: var(--sans);
+    color: var(--fg);
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .box {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 15px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-fg);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .kpi-sub {
+    font-size: 11.3px;
+    color: var(--muted-fg);
+    margin-top: 4px;
+  }
+  .sec-title {
+    font-size: 13.4px;
+    font-weight: 650;
+    margin: 0 0 4px 0;
+  }
+  .sec-sub {
+    font-size: 11.5px;
+    color: var(--muted-fg);
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 196px;
+    overflow: visible;
+  }
+  .lbl { font-size: 10.6px; fill: var(--fg); }
+  .sublbl { font-size: 10px; fill: var(--muted-fg); }
+  .snum { font-family: var(--mono); font-size: 10.5px; font-weight: 600; fill: var(--fg); }
+  .track { fill: var(--track-bg); }
+  .tbl-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.4px;
+  }
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th {
+    font-size: 10.4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-fg);
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--mono);
+  }
+  td.note-cell, th.note-cell {
+    white-space: normal;
+    line-height: 1.38;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+  }
+  .pill-ok {
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+  .pill-warn {
+    color: var(--warn);
+    border-color: var(--warn);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="box">
+      <div class="kpi-label">Confirmatory Verdict</div>
+      <div class="kpi-val" style="color:var(--warn)">PARTIAL · 2/4 Gates</div>
+      <div class="kpi-sub">51/53 checks · 17/17 Holm PASS</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Gate 2 · W=56 &amp; 68 Closed</div>
+      <div class="kpi-val" style="color:var(--ok)">1.000 / 0.995</div>
+      <div class="kpi-sub">24/24 W=56 · 24/24 W=68 fac · 0% slips</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">W=84 Courant/Rouse vs R-J9</div>
+      <div class="kpi-val" style="color:var(--c2)">0.947 vs 0.577</div>
+      <div class="kpi-sub">16W/0L · 0% slips vs 87.5% blowup</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Lean 4 &amp; Bit-Exact Replay</div>
+      <div class="kpi-val" style="color:var(--c4)">22 Thms · 4/4 SHA</div>
+      <div class="kpi-sub">bal_prod 1.18e-6 · 232 NPZ arrays</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box">
+      <h3 class="sec-title">Organ 1 Multi-Scale Prime Sieve AUROC (W = 56, 68, 84)</h3>
+      <p class="sec-sub">Pre-freeze fluid channel balancing + Courant/Rouse scaling vs R-J9 post-freeze / legacy scaling (0% phase slips across all 3 scales)</p>
+      <svg viewBox="0 0 364 196" role="img" aria-label="Organ 1 multi-scale prime AUROC comparison">
+        <text x="0" y="18" class="lbl">W=56 R-J10 (pre-freeze)</text>
+        <rect x="136" y="7" width="168" height="14" rx="4" class="track" />
+        <rect x="136" y="7" width="168.0" height="14" rx="4" fill="var(--c3)" />
+        <text x="310" y="18" class="snum">1.000</text>
+
+        <text x="0" y="44" class="sublbl">W=56 R-J9 (post-freeze)</text>
+        <rect x="136" y="33" width="168" height="14" rx="4" class="track" />
+        <rect x="136" y="33" width="155.7" height="14" rx="4" fill="var(--c6)" opacity="0.55" />
+        <text x="310" y="44" class="snum">0.927</text>
+
+        <text x="0" y="78" class="lbl">W=68 R-J10 (Rouse)</text>
+        <rect x="136" y="67" width="168" height="14" rx="4" class="track" />
+        <rect x="136" y="67" width="167.1" height="14" rx="4" fill="var(--c2)" />
+        <text x="310" y="78" class="snum">0.995</text>
+
+        <text x="0" y="104" class="sublbl">W=68 R-J9 (unscaled)</text>
+        <rect x="136" y="93" width="168" height="14" rx="4" class="track" />
+        <rect x="136" y="93" width="158.2" height="14" rx="4" fill="var(--c6)" opacity="0.55" />
+        <text x="310" y="104" class="snum">0.941</text>
+
+        <text x="0" y="138" class="lbl">W=84 R-J10 (Rouse)</text>
+        <rect x="136" y="127" width="168" height="14" rx="4" class="track" />
+        <rect x="136" y="127" width="159.1" height="14" rx="4" fill="var(--c1)" />
+        <text x="310" y="138" class="snum">0.947</text>
+
+        <text x="0" y="164" class="sublbl">W=84 R-J9 (Courant blowup)</text>
+        <rect x="136" y="153" width="168" height="14" rx="4" class="track" />
+        <rect x="136" y="153" width="97.0" height="14" rx="4" fill="var(--bad)" opacity="0.75" />
+        <text x="310" y="164" class="snum">0.577</text>
+
+        <text x="136" y="188" class="sublbl">0.0 · · · 0.50 chance · · · 1.00 exact</text>
+      </svg>
+    </div>
+
+    <div class="box">
+      <h3 class="sec-title">Gate 4A · Third-Rung 2×2 Horizon ([5041..6889], 71..83-Composites)</h3>
+      <p class="sec-sub">Zero-oracle unordered 420-tube rescue (16W/0L vs all 3 causal controls; basis F1 = 0.9874, purity = 0.9990)</p>
+      <svg viewBox="0 0 364 196" role="img" aria-label="Third-rung 2x2 horizon expansion comparison">
+        <text x="0" y="20" class="lbl">W=84 → D=83 (both)</text>
+        <rect x="142" y="9" width="162" height="15" rx="4" class="track" />
+        <rect x="142" y="9" width="146.2" height="15" rx="4" fill="var(--c1)" />
+        <text x="310" y="20" class="snum">0.903</text>
+
+        <text x="0" y="52" class="sublbl">W=68 → D=67 (R-J9 tier)</text>
+        <rect x="142" y="41" width="162" height="15" rx="4" class="track" />
+        <rect x="142" y="41" width="98.6" height="15" rx="4" fill="var(--c6)" opacity="0.55" />
+        <text x="310" y="52" class="snum">0.609</text>
+
+        <text x="0" y="84" class="sublbl">W=68 → D=83 (crystal short)</text>
+        <rect x="142" y="73" width="162" height="15" rx="4" class="track" />
+        <rect x="142" y="73" width="95.4" height="15" rx="4" fill="var(--c6)" opacity="0.55" />
+        <text x="310" y="84" class="snum">0.589</text>
+
+        <text x="0" y="116" class="sublbl">W=84 → D=67 (cloud short)</text>
+        <rect x="142" y="105" width="162" height="15" rx="4" class="track" />
+        <rect x="142" y="105" width="98.3" height="15" rx="4" fill="var(--c6)" opacity="0.55" />
+        <text x="310" y="116" class="snum">0.607</text>
+
+        <text x="0" y="148" class="sublbl">W=84 → D=83 (R-J9 unscaled)</text>
+        <rect x="142" y="137" width="162" height="15" rx="4" class="track" />
+        <rect x="142" y="137" width="109.8" height="15" rx="4" fill="var(--bad)" opacity="0.65" />
+        <text x="310" y="148" class="snum">0.678</text>
+
+        <text x="0" y="178" class="sublbl">New ≥89 blind band [7921+]</text>
+        <rect x="142" y="167" width="162" height="13" rx="4" class="track" />
+        <rect x="142" y="167" width="81.3" height="13" rx="4" fill="var(--c4)" opacity="0.65" />
+        <text x="310" y="178" class="snum">0.502</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3 class="sec-title">Four-Gate Confirmatory Scorecard &amp; Audited Per-World Root-Cause Diagnosis (71 Worlds / 127 Sealed Seeds)</h3>
+    <p class="sec-sub">PIN 47d6d837 · ARCHIVE 7eb0eba7 · Full 71-world -B -O replay 100% BIT-EXACT (12525.0s) · Cold Post-Run Audit PASSED WITH GUARDRAILS (0 P0 / 0 P1 / 6 P2)</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate / Subgroup</th>
+            <th class="num">Checks</th>
+            <th>Verdict</th>
+            <th class="num">Primary Metric</th>
+            <th class="note-cell">Confirmed Result &amp; Audited Physical Guardrail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gate 1 · 22 Lean Laws &amp; W=56/68/84 ODE</td>
+            <td class="num">21 / 21</td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">bal_prod 1.18e-6</td>
+            <td class="note-cell">All 3 scales W=56, 68, 84 autonomous work = 0.0, quarter-dt bal ≤ 1.84e-8, RK2 0.2498; Log-Dirichlet |Ψ| = 0.5794, bal 2.11e-6</td>
+          </tr>
+          <tr>
+            <td>Gate 2 · Pre-Freeze W=56 &amp; W=68 Capture</td>
+            <td class="num">11 / 11</td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">1.000 / 0.995</td>
+            <td class="note-cell">Closes R-J8/R-J9 Gate 2: W=56 24/24 1.000 AUROC (0.990 fac) &amp; W=68 0.9948 AUROC (24/24 1.000 fac), 48/48 ×2/×3 lock &amp; ignition, 0% slips (pooled 48-seed W=56 prime detach 6/48 = 12.5%)</td>
+          </tr>
+          <tr>
+            <td>Gate 3 · Zero-Oracle W56→D53 E2E Bridge</td>
+            <td class="num">9 / 10</td>
+            <td><span class="pill pill-warn">PARTIAL</span></td>
+            <td class="num">0.9989 / 0.9829</td>
+            <td class="note-cell">5/5 Holm PASS (p ≤ 2.98e-6); purity 0.9989, F1 0.9829 (18/24 exact 1.000, 0 FP), ζ err 0.0034 PASS; 4dh 0.9384 &lt; 0.97 &amp; gp 0.9449 &lt; 0.95 from 6 early-CLR Stage-1 upper-prime/ribbon detachments (trailed RJ9 0.9457)</td>
+          </tr>
+          <tr>
+            <td>Gate 4 · W84→D83 Horizon &amp; 364-Tube Shift</td>
+            <td class="num">10 / 11</td>
+            <td><span class="pill pill-warn">PARTIAL</span></td>
+            <td class="num">0.9025 / 1.000</td>
+            <td class="note-cell">7/7 Holm 16W/0L (p = 1.07e-4); W=84 Rouse 0.9469 vs 0.5773; 364-tube shift 16/16 1.000 F1/smooth/hard (tilt 0.9917 vs 0.0073, F1 0.918); [5041..6889] 0.9025 &lt; 0.93 (-0.0718 from 7/16 W=84 tail detach; -0.0257 om83 phase blur; intact 9/16 = 0.9729)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
