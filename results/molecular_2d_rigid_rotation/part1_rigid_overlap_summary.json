@@ -1,0 +1,3639 @@
+{
+  "experiment": "M2D-L22-Part1",
+  "evidence_tier": "PRELIMINARY / EXPLORATORY",
+  "seed": 20261227,
+  "k_primary": 16,
+  "k_sweep": [
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "models": {
+    "olmo7": {
+      "repo": "allenai/OLMo-2-1124-7B",
+      "layers": 32,
+      "depth_map": {
+        "L25": 8,
+        "L50": 16,
+        "L75": 24,
+        "L100": 32
+      }
+    },
+    "qwen7": {
+      "repo": "Qwen/Qwen2.5-7B",
+      "layers": 28,
+      "depth_map": {
+        "L25": 7,
+        "L50": 14,
+        "L75": 21,
+        "L100": 28
+      }
+    },
+    "llama8": {
+      "repo": "NousResearch/Meta-Llama-3.1-8B",
+      "layers": 32,
+      "depth_map": {
+        "L25": 8,
+        "L50": 16,
+        "L75": 24,
+        "L100": 32
+      }
+    },
+    "mistral7": {
+      "repo": "mistralai/Mistral-7B-v0.3",
+      "layers": 32,
+      "depth_map": {
+        "L25": 8,
+        "L50": 16,
+        "L75": 24,
+        "L100": 32
+      }
+    }
+  },
+  "broad_depth_sweep": {
+    "olmo7": {
+      "L0_mean": {
+        "k": 16,
+        "orthogonality_fro_err": 6.289654018608109e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.000000000000001,
+        "rigid_cos_mean": 0.3289102294629688,
+        "rigid_cos_std": 0.29939204270020336,
+        "rand_Q_cos_mean": 0.0052556339274251965,
+        "shuf_Q_cos_mean": 0.032784060224083866,
+        "shuf_Q_r10_mean": 0.028000000000000004,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.0825,
+        "recall_at_10": 0.15,
+        "mrr": 0.07121866329037943,
+        "knn10_overlap": 0.1905,
+        "linear_cka_full": 0.2772378954183765,
+        "linear_cka_sub": 0.29313537761518144,
+        "spearman_rsa_unit": 0.13133665028106734,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.9725,
+            "pol": 0.9625,
+            "nitro": 0.8825,
+            "hal": 0.7825
+          },
+          "llm_ceiling_joint": 0.6475,
+          "rigid_Q_per_axis": {
+            "arom": 0.78,
+            "pol": 0.7775,
+            "nitro": 0.7325,
+            "hal": 0.675
+          },
+          "rigid_Q_mean_axis": 0.74125,
+          "rigid_Q_joint": 0.31,
+          "ridge_z2h_per_axis": {
+            "arom": 0.915,
+            "pol": 0.94,
+            "nitro": 0.855,
+            "hal": 0.7675
+          },
+          "ridge_z2h_mean_axis": 0.869375,
+          "ridge_z2h_joint": 0.5925,
+          "ridge_z2h_cos": 0.49533641927150923,
+          "shuf_Q_mean_axis": 0.585,
+          "shuf_Q_joint": 0.1175
+        }
+      },
+      "L25": {
+        "k": 16,
+        "orthogonality_fro_err": 5.121789216640826e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.3063138270301012,
+        "rigid_cos_std": 0.3010291991312678,
+        "rand_Q_cos_mean": -0.004380612108225589,
+        "shuf_Q_cos_mean": 0.058350931562961415,
+        "shuf_Q_r10_mean": 0.034749999999999996,
+        "recall_at_1": 0.0175,
+        "recall_at_5": 0.06,
+        "recall_at_10": 0.1125,
+        "mrr": 0.053307704341947995,
+        "knn10_overlap": 0.138,
+        "linear_cka_full": 0.22603787677230558,
+        "linear_cka_sub": 0.23722426420139256,
+        "spearman_rsa_unit": 0.1327275517037699,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.965,
+            "pol": 0.8675,
+            "nitro": 0.6875,
+            "hal": 0.67
+          },
+          "llm_ceiling_joint": 0.3825,
+          "rigid_Q_per_axis": {
+            "arom": 0.745,
+            "pol": 0.8025,
+            "nitro": 0.7725,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.73875,
+          "rigid_Q_joint": 0.2875,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8925,
+            "pol": 0.88,
+            "nitro": 0.7325,
+            "hal": 0.6475
+          },
+          "ridge_z2h_mean_axis": 0.788125,
+          "ridge_z2h_joint": 0.4125,
+          "ridge_z2h_cos": 0.43462845108231585,
+          "shuf_Q_mean_axis": 0.545625,
+          "shuf_Q_joint": 0.055
+        }
+      },
+      "L50": {
+        "k": 16,
+        "orthogonality_fro_err": 4.388781605048889e-15,
+        "sval_min": 0.9999999999999999,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.27949902388324,
+        "rigid_cos_std": 0.2990875796134041,
+        "rand_Q_cos_mean": 0.009530300971795067,
+        "shuf_Q_cos_mean": 0.03887430422728362,
+        "shuf_Q_r10_mean": 0.020499999999999997,
+        "recall_at_1": 0.015,
+        "recall_at_5": 0.0725,
+        "recall_at_10": 0.1425,
+        "mrr": 0.059081682199761086,
+        "knn10_overlap": 0.12225,
+        "linear_cka_full": 0.1976418588386933,
+        "linear_cka_sub": 0.1694151842420249,
+        "spearman_rsa_unit": 0.11059445260798965,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.945,
+            "pol": 0.855,
+            "nitro": 0.7625,
+            "hal": 0.75
+          },
+          "llm_ceiling_joint": 0.44,
+          "rigid_Q_per_axis": {
+            "arom": 0.75,
+            "pol": 0.73,
+            "nitro": 0.75,
+            "hal": 0.6375
+          },
+          "rigid_Q_mean_axis": 0.716875,
+          "rigid_Q_joint": 0.2275,
+          "ridge_z2h_per_axis": {
+            "arom": 0.89,
+            "pol": 0.845,
+            "nitro": 0.7275,
+            "hal": 0.655
+          },
+          "ridge_z2h_mean_axis": 0.779375,
+          "ridge_z2h_joint": 0.3925,
+          "ridge_z2h_cos": 0.38096324484330796,
+          "shuf_Q_mean_axis": 0.505625,
+          "shuf_Q_joint": 0.075
+        }
+      },
+      "L75": {
+        "k": 16,
+        "orthogonality_fro_err": 5.280318500341339e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0,
+        "rigid_cos_mean": 0.2940385886745674,
+        "rigid_cos_std": 0.28686793299310126,
+        "rand_Q_cos_mean": 0.012392008420141523,
+        "shuf_Q_cos_mean": 0.016884421833476694,
+        "shuf_Q_r10_mean": 0.027250000000000003,
+        "recall_at_1": 0.0125,
+        "recall_at_5": 0.105,
+        "recall_at_10": 0.1525,
+        "mrr": 0.06435525273492347,
+        "knn10_overlap": 0.153,
+        "linear_cka_full": 0.23272030864146614,
+        "linear_cka_sub": 0.19182896619083808,
+        "spearman_rsa_unit": 0.1073301656798956,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.89,
+            "pol": 0.85,
+            "nitro": 0.89,
+            "hal": 0.8725
+          },
+          "llm_ceiling_joint": 0.5925,
+          "rigid_Q_per_axis": {
+            "arom": 0.7275,
+            "pol": 0.7575,
+            "nitro": 0.6975,
+            "hal": 0.6775
+          },
+          "rigid_Q_mean_axis": 0.715,
+          "rigid_Q_joint": 0.2575,
+          "ridge_z2h_per_axis": {
+            "arom": 0.84,
+            "pol": 0.86,
+            "nitro": 0.855,
+            "hal": 0.7575
+          },
+          "ridge_z2h_mean_axis": 0.828125,
+          "ridge_z2h_joint": 0.5025,
+          "ridge_z2h_cos": 0.4323937032477722,
+          "shuf_Q_mean_axis": 0.534375,
+          "shuf_Q_joint": 0.085
+        }
+      },
+      "L100": {
+        "k": 16,
+        "orthogonality_fro_err": 6.081028070388898e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000002,
+        "rigid_cos_mean": 0.2754282781584702,
+        "rigid_cos_std": 0.3038311918585944,
+        "rand_Q_cos_mean": -0.011321160987941791,
+        "shuf_Q_cos_mean": 0.009847868824990733,
+        "shuf_Q_r10_mean": 0.025750000000000002,
+        "recall_at_1": 0.01,
+        "recall_at_5": 0.1,
+        "recall_at_10": 0.1575,
+        "mrr": 0.06297863933915192,
+        "knn10_overlap": 0.13699999999999998,
+        "linear_cka_full": 0.21389007917653013,
+        "linear_cka_sub": 0.17648603298376728,
+        "spearman_rsa_unit": 0.09150452366336406,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8625,
+            "pol": 0.8475,
+            "nitro": 0.8575,
+            "hal": 0.85
+          },
+          "llm_ceiling_joint": 0.5275,
+          "rigid_Q_per_axis": {
+            "arom": 0.6325,
+            "pol": 0.725,
+            "nitro": 0.75,
+            "hal": 0.7075
+          },
+          "rigid_Q_mean_axis": 0.70375,
+          "rigid_Q_joint": 0.225,
+          "ridge_z2h_per_axis": {
+            "arom": 0.845,
+            "pol": 0.865,
+            "nitro": 0.8125,
+            "hal": 0.75
+          },
+          "ridge_z2h_mean_axis": 0.818125,
+          "ridge_z2h_joint": 0.4675,
+          "ridge_z2h_cos": 0.4083484494876249,
+          "shuf_Q_mean_axis": 0.53625,
+          "shuf_Q_joint": 0.09
+        }
+      },
+      "L75_vs_L0_paired": {
+        "mean_a": 0.2940385886745674,
+        "mean_b": 0.3289102294629688,
+        "delta": -0.03487164078840136,
+        "ci95_lo": -0.06358857307673843,
+        "ci95_hi": -0.0073671027995557276,
+        "p_one_sided": 0.9912017596480703,
+        "p_two_sided": 0.01759648070385923,
+        "n_clusters": 400,
+        "n_items": 400
+      }
+    },
+    "qwen7": {
+      "L0_mean": {
+        "k": 16,
+        "orthogonality_fro_err": 5.931219845751843e-15,
+        "sval_min": 0.9999999999999994,
+        "sval_max": 1.000000000000001,
+        "rigid_cos_mean": 0.33386253853638065,
+        "rigid_cos_std": 0.28960166130828424,
+        "rand_Q_cos_mean": -0.007898843898685092,
+        "shuf_Q_cos_mean": 0.03606791234956084,
+        "shuf_Q_r10_mean": 0.02975,
+        "recall_at_1": 0.0175,
+        "recall_at_5": 0.065,
+        "recall_at_10": 0.12,
+        "mrr": 0.05943354408415551,
+        "knn10_overlap": 0.1895,
+        "linear_cka_full": 0.2637809411490004,
+        "linear_cka_sub": 0.2787100775855501,
+        "spearman_rsa_unit": 0.1413639481287988,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.965,
+            "pol": 0.945,
+            "nitro": 0.8825,
+            "hal": 0.7425
+          },
+          "llm_ceiling_joint": 0.5975,
+          "rigid_Q_per_axis": {
+            "arom": 0.7575,
+            "pol": 0.7575,
+            "nitro": 0.7425,
+            "hal": 0.665
+          },
+          "rigid_Q_mean_axis": 0.730625,
+          "rigid_Q_joint": 0.2825,
+          "ridge_z2h_per_axis": {
+            "arom": 0.905,
+            "pol": 0.9425,
+            "nitro": 0.855,
+            "hal": 0.74
+          },
+          "ridge_z2h_mean_axis": 0.860625,
+          "ridge_z2h_joint": 0.5475,
+          "ridge_z2h_cos": 0.5100763927050574,
+          "shuf_Q_mean_axis": 0.548125,
+          "shuf_Q_joint": 0.0825
+        }
+      },
+      "L25": {
+        "k": 16,
+        "orthogonality_fro_err": 4.7956154381714485e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.0000000000000002,
+        "rigid_cos_mean": 0.27704971535221207,
+        "rigid_cos_std": 0.28509045000639704,
+        "rand_Q_cos_mean": 0.003198781746046294,
+        "shuf_Q_cos_mean": 0.057850351594137116,
+        "shuf_Q_r10_mean": 0.0315,
+        "recall_at_1": 0.0075,
+        "recall_at_5": 0.0775,
+        "recall_at_10": 0.1275,
+        "mrr": 0.050005618964655635,
+        "knn10_overlap": 0.11699999999999999,
+        "linear_cka_full": 0.19822246907642518,
+        "linear_cka_sub": 0.18164799746096846,
+        "spearman_rsa_unit": 0.11358181202271511,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.93,
+            "pol": 0.855,
+            "nitro": 0.6725,
+            "hal": 0.675
+          },
+          "llm_ceiling_joint": 0.385,
+          "rigid_Q_per_axis": {
+            "arom": 0.7225,
+            "pol": 0.7425,
+            "nitro": 0.7275,
+            "hal": 0.6525
+          },
+          "rigid_Q_mean_axis": 0.71125,
+          "rigid_Q_joint": 0.2625,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8725,
+            "pol": 0.865,
+            "nitro": 0.7425,
+            "hal": 0.6425
+          },
+          "ridge_z2h_mean_axis": 0.780625,
+          "ridge_z2h_joint": 0.365,
+          "ridge_z2h_cos": 0.4155129694366914,
+          "shuf_Q_mean_axis": 0.5525,
+          "shuf_Q_joint": 0.1325
+        }
+      },
+      "L50": {
+        "k": 16,
+        "orthogonality_fro_err": 5.754719068807136e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.28607886107070263,
+        "rigid_cos_std": 0.28643799663746056,
+        "rand_Q_cos_mean": -0.006811808667388404,
+        "shuf_Q_cos_mean": 0.08382910405973883,
+        "shuf_Q_r10_mean": 0.028249999999999997,
+        "recall_at_1": 0.0175,
+        "recall_at_5": 0.0675,
+        "recall_at_10": 0.11,
+        "mrr": 0.05599043073174581,
+        "knn10_overlap": 0.1115,
+        "linear_cka_full": 0.17984660888371876,
+        "linear_cka_sub": 0.18819795991935603,
+        "spearman_rsa_unit": 0.1225920579127506,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.9375,
+            "pol": 0.885,
+            "nitro": 0.6575,
+            "hal": 0.65
+          },
+          "llm_ceiling_joint": 0.36,
+          "rigid_Q_per_axis": {
+            "arom": 0.6325,
+            "pol": 0.7425,
+            "nitro": 0.7425,
+            "hal": 0.625
+          },
+          "rigid_Q_mean_axis": 0.685625,
+          "rigid_Q_joint": 0.1825,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8575,
+            "pol": 0.8925,
+            "nitro": 0.7,
+            "hal": 0.69
+          },
+          "ridge_z2h_mean_axis": 0.785,
+          "ridge_z2h_joint": 0.405,
+          "ridge_z2h_cos": 0.3891821286028562,
+          "shuf_Q_mean_axis": 0.530625,
+          "shuf_Q_joint": 0.1025
+        }
+      },
+      "L75": {
+        "k": 16,
+        "orthogonality_fro_err": 4.933666182104619e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000002,
+        "rigid_cos_mean": 0.2740911121995497,
+        "rigid_cos_std": 0.30002635550696677,
+        "rand_Q_cos_mean": 0.004474865193271992,
+        "shuf_Q_cos_mean": 0.06315134807987752,
+        "shuf_Q_r10_mean": 0.032999999999999995,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.0775,
+        "recall_at_10": 0.115,
+        "mrr": 0.06057586422327652,
+        "knn10_overlap": 0.11125,
+        "linear_cka_full": 0.17399584406660545,
+        "linear_cka_sub": 0.1982483985020227,
+        "spearman_rsa_unit": 0.11712497223028366,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.87,
+            "pol": 0.8725,
+            "nitro": 0.7175,
+            "hal": 0.8425
+          },
+          "llm_ceiling_joint": 0.475,
+          "rigid_Q_per_axis": {
+            "arom": 0.7025,
+            "pol": 0.785,
+            "nitro": 0.705,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.706875,
+          "rigid_Q_joint": 0.2625,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8825,
+            "pol": 0.8425,
+            "nitro": 0.76,
+            "hal": 0.7125
+          },
+          "ridge_z2h_mean_axis": 0.799375,
+          "ridge_z2h_joint": 0.43,
+          "ridge_z2h_cos": 0.34831663420526665,
+          "shuf_Q_mean_axis": 0.51,
+          "shuf_Q_joint": 0.065
+        }
+      },
+      "L100": {
+        "k": 16,
+        "orthogonality_fro_err": 5.166081640596902e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0,
+        "rigid_cos_mean": 0.304313606866776,
+        "rigid_cos_std": 0.2573046157308991,
+        "rand_Q_cos_mean": -0.003797959817883924,
+        "shuf_Q_cos_mean": 0.014438584384877638,
+        "shuf_Q_r10_mean": 0.02175,
+        "recall_at_1": 0.025,
+        "recall_at_5": 0.09,
+        "recall_at_10": 0.145,
+        "mrr": 0.07080707365224369,
+        "knn10_overlap": 0.13974999999999999,
+        "linear_cka_full": 0.22936312807034917,
+        "linear_cka_sub": 0.23539587524116573,
+        "spearman_rsa_unit": 0.10264897692276596,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8425,
+            "pol": 0.8575,
+            "nitro": 0.8825,
+            "hal": 0.8925
+          },
+          "llm_ceiling_joint": 0.5825,
+          "rigid_Q_per_axis": {
+            "arom": 0.715,
+            "pol": 0.815,
+            "nitro": 0.7575,
+            "hal": 0.64
+          },
+          "rigid_Q_mean_axis": 0.731875,
+          "rigid_Q_joint": 0.285,
+          "ridge_z2h_per_axis": {
+            "arom": 0.83,
+            "pol": 0.88,
+            "nitro": 0.8475,
+            "hal": 0.8175
+          },
+          "ridge_z2h_mean_axis": 0.84375,
+          "ridge_z2h_joint": 0.545,
+          "ridge_z2h_cos": 0.43391212826233,
+          "shuf_Q_mean_axis": 0.48625,
+          "shuf_Q_joint": 0.0375
+        }
+      },
+      "L75_vs_L0_paired": {
+        "mean_a": 0.2740911121995497,
+        "mean_b": 0.33386253853638065,
+        "delta": -0.05977142633683105,
+        "ci95_lo": -0.08475546783564426,
+        "ci95_hi": -0.03454184677594394,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0001999600079984003,
+        "n_clusters": 400,
+        "n_items": 400
+      }
+    },
+    "llama8": {
+      "L0_mean": {
+        "k": 16,
+        "orthogonality_fro_err": 4.807440791848811e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.3406240269034175,
+        "rigid_cos_std": 0.2984021298501656,
+        "rand_Q_cos_mean": 0.005866850339427088,
+        "shuf_Q_cos_mean": 0.020120916634974333,
+        "shuf_Q_r10_mean": 0.026000000000000002,
+        "recall_at_1": 0.015,
+        "recall_at_5": 0.09,
+        "recall_at_10": 0.135,
+        "mrr": 0.0657901865980032,
+        "knn10_overlap": 0.19725,
+        "linear_cka_full": 0.2855609764822515,
+        "linear_cka_sub": 0.29856302372326426,
+        "spearman_rsa_unit": 0.14960271112552184,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.98,
+            "pol": 0.9625,
+            "nitro": 0.88,
+            "hal": 0.775
+          },
+          "llm_ceiling_joint": 0.64,
+          "rigid_Q_per_axis": {
+            "arom": 0.77,
+            "pol": 0.7825,
+            "nitro": 0.7475,
+            "hal": 0.675
+          },
+          "rigid_Q_mean_axis": 0.74375,
+          "rigid_Q_joint": 0.305,
+          "ridge_z2h_per_axis": {
+            "arom": 0.9175,
+            "pol": 0.935,
+            "nitro": 0.8625,
+            "hal": 0.7725
+          },
+          "ridge_z2h_mean_axis": 0.871875,
+          "ridge_z2h_joint": 0.6,
+          "ridge_z2h_cos": 0.5172981442076343,
+          "shuf_Q_mean_axis": 0.434375,
+          "shuf_Q_joint": 0.0275
+        }
+      },
+      "L25": {
+        "k": 16,
+        "orthogonality_fro_err": 6.382178842232809e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.2870841855195452,
+        "rigid_cos_std": 0.28881302578964424,
+        "rand_Q_cos_mean": -0.008804273526987844,
+        "shuf_Q_cos_mean": 0.03665630428183817,
+        "shuf_Q_r10_mean": 0.028000000000000004,
+        "recall_at_1": 0.02,
+        "recall_at_5": 0.0725,
+        "recall_at_10": 0.14,
+        "mrr": 0.06041989807220936,
+        "knn10_overlap": 0.11574999999999999,
+        "linear_cka_full": 0.1877178483900244,
+        "linear_cka_sub": 0.1812537702686056,
+        "spearman_rsa_unit": 0.12093868083526516,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.935,
+            "pol": 0.865,
+            "nitro": 0.72,
+            "hal": 0.68
+          },
+          "llm_ceiling_joint": 0.415,
+          "rigid_Q_per_axis": {
+            "arom": 0.75,
+            "pol": 0.6975,
+            "nitro": 0.6975,
+            "hal": 0.6075
+          },
+          "rigid_Q_mean_axis": 0.688125,
+          "rigid_Q_joint": 0.1875,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8775,
+            "pol": 0.865,
+            "nitro": 0.6775,
+            "hal": 0.7
+          },
+          "ridge_z2h_mean_axis": 0.78,
+          "ridge_z2h_joint": 0.395,
+          "ridge_z2h_cos": 0.40821703276044724,
+          "shuf_Q_mean_axis": 0.551875,
+          "shuf_Q_joint": 0.13
+        }
+      },
+      "L50": {
+        "k": 16,
+        "orthogonality_fro_err": 7.254640990936007e-15,
+        "sval_min": 1.0,
+        "sval_max": 1.000000000000001,
+        "rigid_cos_mean": 0.3357507689311192,
+        "rigid_cos_std": 0.2561678018924421,
+        "rand_Q_cos_mean": -0.015963394525333047,
+        "shuf_Q_cos_mean": 0.057600113402039056,
+        "shuf_Q_r10_mean": 0.0415,
+        "recall_at_1": 0.0175,
+        "recall_at_5": 0.1025,
+        "recall_at_10": 0.185,
+        "mrr": 0.07380162185364737,
+        "knn10_overlap": 0.20350000000000001,
+        "linear_cka_full": 0.30958870298486935,
+        "linear_cka_sub": 0.26102887655529405,
+        "spearman_rsa_unit": 0.14880732837555308,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.955,
+            "pol": 0.9575,
+            "nitro": 0.9225,
+            "hal": 0.9325
+          },
+          "llm_ceiling_joint": 0.7875,
+          "rigid_Q_per_axis": {
+            "arom": 0.785,
+            "pol": 0.825,
+            "nitro": 0.75,
+            "hal": 0.68
+          },
+          "rigid_Q_mean_axis": 0.76,
+          "rigid_Q_joint": 0.325,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8775,
+            "pol": 0.935,
+            "nitro": 0.8625,
+            "hal": 0.86
+          },
+          "ridge_z2h_mean_axis": 0.88375,
+          "ridge_z2h_joint": 0.6375,
+          "ridge_z2h_cos": 0.5146611396970984,
+          "shuf_Q_mean_axis": 0.563125,
+          "shuf_Q_joint": 0.105
+        }
+      },
+      "L75": {
+        "k": 16,
+        "orthogonality_fro_err": 6.218130084409965e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.3668523919996949,
+        "rigid_cos_std": 0.2579433231918488,
+        "rand_Q_cos_mean": 0.0005910756542025972,
+        "shuf_Q_cos_mean": 0.058430067048559034,
+        "shuf_Q_r10_mean": 0.03375000000000001,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.115,
+        "recall_at_10": 0.18,
+        "mrr": 0.0806570053778152,
+        "knn10_overlap": 0.22725,
+        "linear_cka_full": 0.25995082372112704,
+        "linear_cka_sub": 0.24296013341736325,
+        "spearman_rsa_unit": 0.13744950317072194,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.935,
+            "pol": 0.9625,
+            "nitro": 0.8975,
+            "hal": 0.9325
+          },
+          "llm_ceiling_joint": 0.7525,
+          "rigid_Q_per_axis": {
+            "arom": 0.71,
+            "pol": 0.82,
+            "nitro": 0.72,
+            "hal": 0.6625
+          },
+          "rigid_Q_mean_axis": 0.728125,
+          "rigid_Q_joint": 0.2425,
+          "ridge_z2h_per_axis": {
+            "arom": 0.87,
+            "pol": 0.9425,
+            "nitro": 0.8675,
+            "hal": 0.82
+          },
+          "ridge_z2h_mean_axis": 0.875,
+          "ridge_z2h_joint": 0.6025,
+          "ridge_z2h_cos": 0.5961270315414557,
+          "shuf_Q_mean_axis": 0.49125,
+          "shuf_Q_joint": 0.0575
+        }
+      },
+      "L100": {
+        "k": 16,
+        "orthogonality_fro_err": 5.614196016285558e-15,
+        "sval_min": 0.9999999999999991,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.3547352138067993,
+        "rigid_cos_std": 0.2592624848816577,
+        "rand_Q_cos_mean": 0.006174215649282231,
+        "shuf_Q_cos_mean": 0.038999574141140116,
+        "shuf_Q_r10_mean": 0.03125000000000001,
+        "recall_at_1": 0.025,
+        "recall_at_5": 0.105,
+        "recall_at_10": 0.185,
+        "mrr": 0.08216017450035772,
+        "knn10_overlap": 0.22375,
+        "linear_cka_full": 0.26086603401273095,
+        "linear_cka_sub": 0.22457930031961554,
+        "spearman_rsa_unit": 0.13130526942727058,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.94,
+            "pol": 0.9625,
+            "nitro": 0.9025,
+            "hal": 0.9075
+          },
+          "llm_ceiling_joint": 0.7375,
+          "rigid_Q_per_axis": {
+            "arom": 0.7525,
+            "pol": 0.79,
+            "nitro": 0.7375,
+            "hal": 0.655
+          },
+          "rigid_Q_mean_axis": 0.73375,
+          "rigid_Q_joint": 0.2725,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8425,
+            "pol": 0.935,
+            "nitro": 0.8675,
+            "hal": 0.8225
+          },
+          "ridge_z2h_mean_axis": 0.866875,
+          "ridge_z2h_joint": 0.585,
+          "ridge_z2h_cos": 0.5776272843206759,
+          "shuf_Q_mean_axis": 0.5075,
+          "shuf_Q_joint": 0.0775
+        }
+      },
+      "L75_vs_L0_paired": {
+        "mean_a": 0.3668523919996949,
+        "mean_b": 0.3406240269034175,
+        "delta": 0.026228365096277323,
+        "ci95_lo": 0.004423867888858916,
+        "ci95_hi": 0.04848761090460754,
+        "p_one_sided": 0.009598080383923215,
+        "p_two_sided": 0.018196360727854428,
+        "n_clusters": 400,
+        "n_items": 400
+      }
+    },
+    "mistral7": {
+      "L0_mean": {
+        "k": 16,
+        "orthogonality_fro_err": 5.187970498531394e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000002,
+        "rigid_cos_mean": 0.3591300636459895,
+        "rigid_cos_std": 0.2894459684082635,
+        "rand_Q_cos_mean": -0.0019211625157155615,
+        "shuf_Q_cos_mean": -0.008049302953792995,
+        "shuf_Q_r10_mean": 0.022,
+        "recall_at_1": 0.0175,
+        "recall_at_5": 0.09,
+        "recall_at_10": 0.16,
+        "mrr": 0.06951169594271046,
+        "knn10_overlap": 0.20800000000000002,
+        "linear_cka_full": 0.26143273120126903,
+        "linear_cka_sub": 0.2938107304913926,
+        "spearman_rsa_unit": 0.13769000186860386,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.98,
+            "pol": 0.975,
+            "nitro": 0.9325,
+            "hal": 0.8575
+          },
+          "llm_ceiling_joint": 0.7575,
+          "rigid_Q_per_axis": {
+            "arom": 0.7625,
+            "pol": 0.7575,
+            "nitro": 0.72,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.71875,
+          "rigid_Q_joint": 0.2575,
+          "ridge_z2h_per_axis": {
+            "arom": 0.9175,
+            "pol": 0.9475,
+            "nitro": 0.8625,
+            "hal": 0.7525
+          },
+          "ridge_z2h_mean_axis": 0.87,
+          "ridge_z2h_joint": 0.5925,
+          "ridge_z2h_cos": 0.5680003369797814,
+          "shuf_Q_mean_axis": 0.479375,
+          "shuf_Q_joint": 0.0375
+        }
+      },
+      "L25": {
+        "k": 16,
+        "orthogonality_fro_err": 6.119149627495281e-15,
+        "sval_min": 0.9999999999999999,
+        "sval_max": 1.0000000000000013,
+        "rigid_cos_mean": 0.27437853298801146,
+        "rigid_cos_std": 0.28032657604514805,
+        "rand_Q_cos_mean": 0.0034126727447196968,
+        "shuf_Q_cos_mean": 0.04433179182565033,
+        "shuf_Q_r10_mean": 0.03400000000000001,
+        "recall_at_1": 0.02,
+        "recall_at_5": 0.0875,
+        "recall_at_10": 0.13,
+        "mrr": 0.061480780984847695,
+        "knn10_overlap": 0.11900000000000002,
+        "linear_cka_full": 0.20471670159108388,
+        "linear_cka_sub": 0.17962150152895967,
+        "spearman_rsa_unit": 0.09909182603792539,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.9525,
+            "pol": 0.88,
+            "nitro": 0.74,
+            "hal": 0.6575
+          },
+          "llm_ceiling_joint": 0.3975,
+          "rigid_Q_per_axis": {
+            "arom": 0.755,
+            "pol": 0.765,
+            "nitro": 0.71,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.71625,
+          "rigid_Q_joint": 0.255,
+          "ridge_z2h_per_axis": {
+            "arom": 0.885,
+            "pol": 0.875,
+            "nitro": 0.7325,
+            "hal": 0.6625
+          },
+          "ridge_z2h_mean_axis": 0.78875,
+          "ridge_z2h_joint": 0.3925,
+          "ridge_z2h_cos": 0.41984378618886553,
+          "shuf_Q_mean_axis": 0.56125,
+          "shuf_Q_joint": 0.1275
+        }
+      },
+      "L50": {
+        "k": 16,
+        "orthogonality_fro_err": 5.462472945792085e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.25898750875733567,
+        "rigid_cos_std": 0.2700237064037599,
+        "rand_Q_cos_mean": 0.00443011001966833,
+        "shuf_Q_cos_mean": 0.058167228127542325,
+        "shuf_Q_r10_mean": 0.028999999999999998,
+        "recall_at_1": 0.025,
+        "recall_at_5": 0.08,
+        "recall_at_10": 0.1275,
+        "mrr": 0.06407472489330233,
+        "knn10_overlap": 0.10500000000000002,
+        "linear_cka_full": 0.17851866093196306,
+        "linear_cka_sub": 0.12447002824731639,
+        "spearman_rsa_unit": 0.09561993463259107,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8975,
+            "pol": 0.8825,
+            "nitro": 0.765,
+            "hal": 0.87
+          },
+          "llm_ceiling_joint": 0.535,
+          "rigid_Q_per_axis": {
+            "arom": 0.7375,
+            "pol": 0.76,
+            "nitro": 0.74,
+            "hal": 0.585
+          },
+          "rigid_Q_mean_axis": 0.705625,
+          "rigid_Q_joint": 0.245,
+          "ridge_z2h_per_axis": {
+            "arom": 0.86,
+            "pol": 0.9125,
+            "nitro": 0.7325,
+            "hal": 0.7975
+          },
+          "ridge_z2h_mean_axis": 0.825625,
+          "ridge_z2h_joint": 0.4775,
+          "ridge_z2h_cos": 0.4227129010884173,
+          "shuf_Q_mean_axis": 0.536875,
+          "shuf_Q_joint": 0.085
+        }
+      },
+      "L75": {
+        "k": 16,
+        "orthogonality_fro_err": 6.941995118462816e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.0000000000000013,
+        "rigid_cos_mean": 0.2953732127078776,
+        "rigid_cos_std": 0.2738755263599292,
+        "rand_Q_cos_mean": 0.004461394571083768,
+        "shuf_Q_cos_mean": 0.05473310071920236,
+        "shuf_Q_r10_mean": 0.029000000000000005,
+        "recall_at_1": 0.0325,
+        "recall_at_5": 0.075,
+        "recall_at_10": 0.13,
+        "mrr": 0.07101732235414572,
+        "knn10_overlap": 0.14225000000000002,
+        "linear_cka_full": 0.19717220529052212,
+        "linear_cka_sub": 0.14093142095087965,
+        "spearman_rsa_unit": 0.10823034807142254,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8275,
+            "pol": 0.855,
+            "nitro": 0.8725,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.5825,
+          "rigid_Q_per_axis": {
+            "arom": 0.7125,
+            "pol": 0.79,
+            "nitro": 0.7775,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.72875,
+          "rigid_Q_joint": 0.25,
+          "ridge_z2h_per_axis": {
+            "arom": 0.825,
+            "pol": 0.88,
+            "nitro": 0.8425,
+            "hal": 0.8425
+          },
+          "ridge_z2h_mean_axis": 0.8475,
+          "ridge_z2h_joint": 0.5475,
+          "ridge_z2h_cos": 0.4942381289456246,
+          "shuf_Q_mean_axis": 0.513125,
+          "shuf_Q_joint": 0.05
+        }
+      },
+      "L100": {
+        "k": 16,
+        "orthogonality_fro_err": 6.092292821876832e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.2871471089073206,
+        "rigid_cos_std": 0.2808954184243705,
+        "rand_Q_cos_mean": -0.008275650888724758,
+        "shuf_Q_cos_mean": 0.04963446011145634,
+        "shuf_Q_r10_mean": 0.029000000000000005,
+        "recall_at_1": 0.03,
+        "recall_at_5": 0.095,
+        "recall_at_10": 0.155,
+        "mrr": 0.07536580156649882,
+        "knn10_overlap": 0.13075,
+        "linear_cka_full": 0.18599765320964348,
+        "linear_cka_sub": 0.136375179666008,
+        "spearman_rsa_unit": 0.09767081821713985,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8425,
+            "pol": 0.86,
+            "nitro": 0.78,
+            "hal": 0.9225
+          },
+          "llm_ceiling_joint": 0.5425,
+          "rigid_Q_per_axis": {
+            "arom": 0.7325,
+            "pol": 0.7625,
+            "nitro": 0.745,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.71875,
+          "rigid_Q_joint": 0.2425,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8425,
+            "pol": 0.8775,
+            "nitro": 0.8175,
+            "hal": 0.8325
+          },
+          "ridge_z2h_mean_axis": 0.8425,
+          "ridge_z2h_joint": 0.52,
+          "ridge_z2h_cos": 0.4773003538803652,
+          "shuf_Q_mean_axis": 0.571875,
+          "shuf_Q_joint": 0.1225
+        }
+      },
+      "L75_vs_L0_paired": {
+        "mean_a": 0.2953732127078776,
+        "mean_b": 0.3591300636459895,
+        "delta": -0.06375685093811191,
+        "ci95_lo": -0.09227373354289863,
+        "ci95_hi": -0.035034996180344107,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0003999200159968006,
+        "n_clusters": 400,
+        "n_items": 400
+      }
+    }
+  },
+  "broad_manifold_comparison_L75": {
+    "olmo7": {
+      "live": {
+        "k": 16,
+        "orthogonality_fro_err": 5.280318500341339e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0,
+        "rigid_cos_mean": 0.2940385886745674,
+        "rigid_cos_std": 0.28686793299310126,
+        "rand_Q_cos_mean": -0.009341385575738045,
+        "shuf_Q_cos_mean": 0.008560686542612453,
+        "shuf_Q_r10_mean": 0.019250000000000007,
+        "recall_at_1": 0.0125,
+        "recall_at_5": 0.105,
+        "recall_at_10": 0.1525,
+        "mrr": 0.06435525273492347,
+        "knn10_overlap": 0.153,
+        "linear_cka_full": 0.23272030864146614,
+        "linear_cka_sub": 0.19182896619083808,
+        "spearman_rsa_unit": 0.1073301656798956,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.89,
+            "pol": 0.85,
+            "nitro": 0.89,
+            "hal": 0.8725
+          },
+          "llm_ceiling_joint": 0.5925,
+          "rigid_Q_per_axis": {
+            "arom": 0.7275,
+            "pol": 0.7575,
+            "nitro": 0.6975,
+            "hal": 0.6775
+          },
+          "rigid_Q_mean_axis": 0.715,
+          "rigid_Q_joint": 0.2575,
+          "ridge_z2h_per_axis": {
+            "arom": 0.84,
+            "pol": 0.86,
+            "nitro": 0.855,
+            "hal": 0.7575
+          },
+          "ridge_z2h_mean_axis": 0.828125,
+          "ridge_z2h_joint": 0.5025,
+          "ridge_z2h_cos": 0.4323937032477722,
+          "shuf_Q_mean_axis": 0.586875,
+          "shuf_Q_joint": 0.09
+        }
+      },
+      "settled_fixedq": {
+        "k": 16,
+        "orthogonality_fro_err": 4.691245976412404e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.29934957864838085,
+        "rigid_cos_std": 0.2849174944853894,
+        "rand_Q_cos_mean": 0.01210350239113056,
+        "shuf_Q_cos_mean": 0.028691190303887205,
+        "shuf_Q_r10_mean": 0.03325000000000001,
+        "recall_at_1": 0.015,
+        "recall_at_5": 0.105,
+        "recall_at_10": 0.155,
+        "mrr": 0.0679705694272334,
+        "knn10_overlap": 0.15150000000000002,
+        "linear_cka_full": 0.23548545734146512,
+        "linear_cka_sub": 0.1962141497311687,
+        "spearman_rsa_unit": 0.11048971506511762,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.89,
+            "pol": 0.85,
+            "nitro": 0.89,
+            "hal": 0.8725
+          },
+          "llm_ceiling_joint": 0.5925,
+          "rigid_Q_per_axis": {
+            "arom": 0.7425,
+            "pol": 0.7625,
+            "nitro": 0.7025,
+            "hal": 0.7025
+          },
+          "rigid_Q_mean_axis": 0.7275,
+          "rigid_Q_joint": 0.2725,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8375,
+            "pol": 0.86,
+            "nitro": 0.85,
+            "hal": 0.7525
+          },
+          "ridge_z2h_mean_axis": 0.825,
+          "ridge_z2h_joint": 0.4975,
+          "ridge_z2h_cos": 0.4344741879682337,
+          "shuf_Q_mean_axis": 0.466875,
+          "shuf_Q_joint": 0.03
+        }
+      },
+      "static": {
+        "k": 16,
+        "orthogonality_fro_err": 6.195046565434858e-15,
+        "sval_min": 0.9999999999999998,
+        "sval_max": 1.000000000000001,
+        "rigid_cos_mean": 0.2744329755197368,
+        "rigid_cos_std": 0.295215105868413,
+        "rand_Q_cos_mean": -0.005342753314263007,
+        "shuf_Q_cos_mean": 0.01827170368724517,
+        "shuf_Q_r10_mean": 0.028499999999999998,
+        "recall_at_1": 0.015,
+        "recall_at_5": 0.1025,
+        "recall_at_10": 0.15,
+        "mrr": 0.0644448423733175,
+        "knn10_overlap": 0.149,
+        "linear_cka_full": 0.2289351233829863,
+        "linear_cka_sub": 0.172324561396619,
+        "spearman_rsa_unit": 0.0923674110552977,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.89,
+            "pol": 0.85,
+            "nitro": 0.89,
+            "hal": 0.8725
+          },
+          "llm_ceiling_joint": 0.5925,
+          "rigid_Q_per_axis": {
+            "arom": 0.7425,
+            "pol": 0.795,
+            "nitro": 0.7225,
+            "hal": 0.655
+          },
+          "rigid_Q_mean_axis": 0.72875,
+          "rigid_Q_joint": 0.265,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8325,
+            "pol": 0.84,
+            "nitro": 0.8125,
+            "hal": 0.715
+          },
+          "ridge_z2h_mean_axis": 0.8,
+          "ridge_z2h_joint": 0.4525,
+          "ridge_z2h_cos": 0.41638012570273647,
+          "shuf_Q_mean_axis": 0.53125,
+          "shuf_Q_joint": 0.08
+        }
+      },
+      "desc15d": {
+        "k": 15,
+        "orthogonality_fro_err": 6.011456042307547e-15,
+        "sval_min": 0.999999999999999,
+        "sval_max": 1.0,
+        "rigid_cos_mean": 0.3613978262586974,
+        "rigid_cos_std": 0.3062070159773852,
+        "rand_Q_cos_mean": 0.006054143420136629,
+        "shuf_Q_cos_mean": -0.015410986649310144,
+        "shuf_Q_r10_mean": 0.020249999999999997,
+        "recall_at_1": 0.005,
+        "recall_at_5": 0.0425,
+        "recall_at_10": 0.0975,
+        "mrr": 0.042707913993090346,
+        "knn10_overlap": 0.09699999999999999,
+        "linear_cka_full": 0.24418528809975568,
+        "linear_cka_sub": 0.22160415421493437,
+        "spearman_rsa_unit": 0.25752575634415875,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.89,
+            "pol": 0.855,
+            "nitro": 0.875,
+            "hal": 0.8325
+          },
+          "llm_ceiling_joint": 0.5475,
+          "rigid_Q_per_axis": {
+            "arom": 0.87,
+            "pol": 0.77,
+            "nitro": 0.545,
+            "hal": 0.605
+          },
+          "rigid_Q_mean_axis": 0.6975,
+          "rigid_Q_joint": 0.1975,
+          "ridge_z2h_per_axis": {
+            "arom": 0.87,
+            "pol": 1.0,
+            "nitro": 0.53,
+            "hal": 0.725
+          },
+          "ridge_z2h_mean_axis": 0.78125,
+          "ridge_z2h_joint": 0.32,
+          "ridge_z2h_cos": 0.45730559920653474,
+          "shuf_Q_mean_axis": 0.39625,
+          "shuf_Q_joint": 0.0225
+        }
+      },
+      "live_vs_static_paired": {
+        "mean_a": 0.2940385886745674,
+        "mean_b": 0.2744329755197368,
+        "delta": 0.019605613154830684,
+        "ci95_lo": 0.005921879583370046,
+        "ci95_hi": 0.03363892404381444,
+        "p_one_sided": 0.0023995200959808036,
+        "p_two_sided": 0.004599080183963208,
+        "n_clusters": 400,
+        "n_items": 400
+      },
+      "live_vs_desc15d_paired": {
+        "mean_a": 0.2940385886745674,
+        "mean_b": 0.3613978262586974,
+        "delta": -0.06735923758412996,
+        "ci95_lo": -0.10424972246098789,
+        "ci95_hi": -0.03072258204494679,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0005998800239952009,
+        "n_clusters": 400,
+        "n_items": 400
+      }
+    },
+    "qwen7": {
+      "live": {
+        "k": 16,
+        "orthogonality_fro_err": 4.933666182104619e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000002,
+        "rigid_cos_mean": 0.2740911121995497,
+        "rigid_cos_std": 0.30002635550696677,
+        "rand_Q_cos_mean": 0.0012610041566146779,
+        "shuf_Q_cos_mean": 0.07376098077463046,
+        "shuf_Q_r10_mean": 0.03225,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.0775,
+        "recall_at_10": 0.115,
+        "mrr": 0.06057586422327652,
+        "knn10_overlap": 0.11125,
+        "linear_cka_full": 0.17399584406660545,
+        "linear_cka_sub": 0.1982483985020227,
+        "spearman_rsa_unit": 0.11712497223028366,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.87,
+            "pol": 0.8725,
+            "nitro": 0.7175,
+            "hal": 0.8425
+          },
+          "llm_ceiling_joint": 0.475,
+          "rigid_Q_per_axis": {
+            "arom": 0.7025,
+            "pol": 0.785,
+            "nitro": 0.705,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.706875,
+          "rigid_Q_joint": 0.2625,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8825,
+            "pol": 0.8425,
+            "nitro": 0.76,
+            "hal": 0.7125
+          },
+          "ridge_z2h_mean_axis": 0.799375,
+          "ridge_z2h_joint": 0.43,
+          "ridge_z2h_cos": 0.34831663420526665,
+          "shuf_Q_mean_axis": 0.56,
+          "shuf_Q_joint": 0.07
+        }
+      },
+      "settled_fixedq": {
+        "k": 16,
+        "orthogonality_fro_err": 5.451834997621723e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.2779561956739378,
+        "rigid_cos_std": 0.2976991644184797,
+        "rand_Q_cos_mean": 0.00889605529083635,
+        "shuf_Q_cos_mean": 0.06488585707679458,
+        "shuf_Q_r10_mean": 0.026250000000000002,
+        "recall_at_1": 0.0175,
+        "recall_at_5": 0.08,
+        "recall_at_10": 0.1225,
+        "mrr": 0.05893264748496852,
+        "knn10_overlap": 0.11199999999999999,
+        "linear_cka_full": 0.1759660706231797,
+        "linear_cka_sub": 0.20232975838699513,
+        "spearman_rsa_unit": 0.1194607154301609,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.87,
+            "pol": 0.8725,
+            "nitro": 0.7175,
+            "hal": 0.8425
+          },
+          "llm_ceiling_joint": 0.475,
+          "rigid_Q_per_axis": {
+            "arom": 0.7125,
+            "pol": 0.795,
+            "nitro": 0.7175,
+            "hal": 0.6175
+          },
+          "rigid_Q_mean_axis": 0.710625,
+          "rigid_Q_joint": 0.265,
+          "ridge_z2h_per_axis": {
+            "arom": 0.885,
+            "pol": 0.8425,
+            "nitro": 0.75,
+            "hal": 0.7125
+          },
+          "ridge_z2h_mean_axis": 0.7975,
+          "ridge_z2h_joint": 0.4225,
+          "ridge_z2h_cos": 0.34979477487867106,
+          "shuf_Q_mean_axis": 0.534375,
+          "shuf_Q_joint": 0.0625
+        }
+      },
+      "static": {
+        "k": 16,
+        "orthogonality_fro_err": 5.604766309844441e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.2575810867538108,
+        "rigid_cos_std": 0.3155499119322888,
+        "rand_Q_cos_mean": -0.0011667895841417347,
+        "shuf_Q_cos_mean": 0.05646147244499742,
+        "shuf_Q_r10_mean": 0.03125000000000001,
+        "recall_at_1": 0.0125,
+        "recall_at_5": 0.08,
+        "recall_at_10": 0.125,
+        "mrr": 0.05476461583996933,
+        "knn10_overlap": 0.11,
+        "linear_cka_full": 0.17424460510863427,
+        "linear_cka_sub": 0.18938018870302667,
+        "spearman_rsa_unit": 0.10474875561011324,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.87,
+            "pol": 0.8725,
+            "nitro": 0.7175,
+            "hal": 0.8425
+          },
+          "llm_ceiling_joint": 0.475,
+          "rigid_Q_per_axis": {
+            "arom": 0.7075,
+            "pol": 0.775,
+            "nitro": 0.69,
+            "hal": 0.6125
+          },
+          "rigid_Q_mean_axis": 0.69625,
+          "rigid_Q_joint": 0.23,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8675,
+            "pol": 0.8425,
+            "nitro": 0.725,
+            "hal": 0.6875
+          },
+          "ridge_z2h_mean_axis": 0.780625,
+          "ridge_z2h_joint": 0.4,
+          "ridge_z2h_cos": 0.33988502550271915,
+          "shuf_Q_mean_axis": 0.530625,
+          "shuf_Q_joint": 0.0675
+        }
+      },
+      "desc15d": {
+        "k": 15,
+        "orthogonality_fro_err": 4.122064332972066e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.0000000000000002,
+        "rigid_cos_mean": 0.4309711186858647,
+        "rigid_cos_std": 0.317442080876543,
+        "rand_Q_cos_mean": -0.003533368427744742,
+        "shuf_Q_cos_mean": -0.016426906513337718,
+        "shuf_Q_r10_mean": 0.026250000000000002,
+        "recall_at_1": 0.015,
+        "recall_at_5": 0.07,
+        "recall_at_10": 0.13,
+        "mrr": 0.057221542047434897,
+        "knn10_overlap": 0.09875,
+        "linear_cka_full": 0.3329401390661243,
+        "linear_cka_sub": 0.33799936285120075,
+        "spearman_rsa_unit": 0.3513988790040661,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.875,
+            "pol": 0.88,
+            "nitro": 0.7175,
+            "hal": 0.8325
+          },
+          "llm_ceiling_joint": 0.4725,
+          "rigid_Q_per_axis": {
+            "arom": 0.87,
+            "pol": 0.8475,
+            "nitro": 0.5125,
+            "hal": 0.6775
+          },
+          "rigid_Q_mean_axis": 0.726875,
+          "rigid_Q_joint": 0.2525,
+          "ridge_z2h_per_axis": {
+            "arom": 0.865,
+            "pol": 1.0,
+            "nitro": 0.52,
+            "hal": 0.7075
+          },
+          "ridge_z2h_mean_axis": 0.773125,
+          "ridge_z2h_joint": 0.325,
+          "ridge_z2h_cos": 0.4803130827151665,
+          "shuf_Q_mean_axis": 0.494375,
+          "shuf_Q_joint": 0.055
+        }
+      },
+      "live_vs_static_paired": {
+        "mean_a": 0.2740911121995497,
+        "mean_b": 0.2575810867538108,
+        "delta": 0.016510025445738884,
+        "ci95_lo": 0.0027993801662330167,
+        "ci95_hi": 0.030472992937356155,
+        "p_one_sided": 0.010397920415916816,
+        "p_two_sided": 0.01979604079184163,
+        "n_clusters": 400,
+        "n_items": 400
+      },
+      "live_vs_desc15d_paired": {
+        "mean_a": 0.2740911121995497,
+        "mean_b": 0.4309711186858647,
+        "delta": -0.15688000648631498,
+        "ci95_lo": -0.19665452390789265,
+        "ci95_hi": -0.11583228617356209,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0001999600079984003,
+        "n_clusters": 400,
+        "n_items": 400
+      }
+    },
+    "llama8": {
+      "live": {
+        "k": 16,
+        "orthogonality_fro_err": 6.218130084409965e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.3668523919996949,
+        "rigid_cos_std": 0.2579433231918488,
+        "rand_Q_cos_mean": -0.00911991580355628,
+        "shuf_Q_cos_mean": 0.061457919089737245,
+        "shuf_Q_r10_mean": 0.025500000000000002,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.115,
+        "recall_at_10": 0.18,
+        "mrr": 0.0806570053778152,
+        "knn10_overlap": 0.22725,
+        "linear_cka_full": 0.25995082372112704,
+        "linear_cka_sub": 0.24296013341736325,
+        "spearman_rsa_unit": 0.13744950317072194,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.935,
+            "pol": 0.9625,
+            "nitro": 0.8975,
+            "hal": 0.9325
+          },
+          "llm_ceiling_joint": 0.7525,
+          "rigid_Q_per_axis": {
+            "arom": 0.71,
+            "pol": 0.82,
+            "nitro": 0.72,
+            "hal": 0.6625
+          },
+          "rigid_Q_mean_axis": 0.728125,
+          "rigid_Q_joint": 0.2425,
+          "ridge_z2h_per_axis": {
+            "arom": 0.87,
+            "pol": 0.9425,
+            "nitro": 0.8675,
+            "hal": 0.82
+          },
+          "ridge_z2h_mean_axis": 0.875,
+          "ridge_z2h_joint": 0.6025,
+          "ridge_z2h_cos": 0.5961270315414557,
+          "shuf_Q_mean_axis": 0.5625,
+          "shuf_Q_joint": 0.085
+        }
+      },
+      "settled_fixedq": {
+        "k": 16,
+        "orthogonality_fro_err": 6.077548578020061e-15,
+        "sval_min": 1.0000000000000002,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.3726439095256332,
+        "rigid_cos_std": 0.25396037215575107,
+        "rand_Q_cos_mean": -0.0034720709389881492,
+        "shuf_Q_cos_mean": 0.038654728274397046,
+        "shuf_Q_r10_mean": 0.028500000000000004,
+        "recall_at_1": 0.025,
+        "recall_at_5": 0.1075,
+        "recall_at_10": 0.1925,
+        "mrr": 0.08233458641521076,
+        "knn10_overlap": 0.22950000000000004,
+        "linear_cka_full": 0.2637110498864579,
+        "linear_cka_sub": 0.24942591188582117,
+        "spearman_rsa_unit": 0.14142535674237222,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.935,
+            "pol": 0.9625,
+            "nitro": 0.8975,
+            "hal": 0.9325
+          },
+          "llm_ceiling_joint": 0.7525,
+          "rigid_Q_per_axis": {
+            "arom": 0.715,
+            "pol": 0.8225,
+            "nitro": 0.725,
+            "hal": 0.6675
+          },
+          "rigid_Q_mean_axis": 0.7325,
+          "rigid_Q_joint": 0.2475,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8725,
+            "pol": 0.945,
+            "nitro": 0.8725,
+            "hal": 0.82
+          },
+          "ridge_z2h_mean_axis": 0.8775,
+          "ridge_z2h_joint": 0.615,
+          "ridge_z2h_cos": 0.5976170624077696,
+          "shuf_Q_mean_axis": 0.560625,
+          "shuf_Q_joint": 0.08
+        }
+      },
+      "static": {
+        "k": 16,
+        "orthogonality_fro_err": 5.3896434082071005e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.34296900521742885,
+        "rigid_cos_std": 0.27010242732973316,
+        "rand_Q_cos_mean": -0.0025417864277544914,
+        "shuf_Q_cos_mean": 0.04605106458911858,
+        "shuf_Q_r10_mean": 0.028750000000000005,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.1075,
+        "recall_at_10": 0.19,
+        "mrr": 0.08183745478239779,
+        "knn10_overlap": 0.21975,
+        "linear_cka_full": 0.2553696922934486,
+        "linear_cka_sub": 0.22596329119139386,
+        "spearman_rsa_unit": 0.11957394001832759,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.935,
+            "pol": 0.9625,
+            "nitro": 0.8975,
+            "hal": 0.9325
+          },
+          "llm_ceiling_joint": 0.7525,
+          "rigid_Q_per_axis": {
+            "arom": 0.7425,
+            "pol": 0.7825,
+            "nitro": 0.72,
+            "hal": 0.665
+          },
+          "rigid_Q_mean_axis": 0.7275,
+          "rigid_Q_joint": 0.275,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8725,
+            "pol": 0.915,
+            "nitro": 0.87,
+            "hal": 0.82
+          },
+          "ridge_z2h_mean_axis": 0.869375,
+          "ridge_z2h_joint": 0.605,
+          "ridge_z2h_cos": 0.5742862716020681,
+          "shuf_Q_mean_axis": 0.48375,
+          "shuf_Q_joint": 0.0875
+        }
+      },
+      "desc15d": {
+        "k": 15,
+        "orthogonality_fro_err": 5.427537165568905e-15,
+        "sval_min": 0.9999999999999991,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.4490395031559922,
+        "rigid_cos_std": 0.30353192850691746,
+        "rand_Q_cos_mean": -0.00688624606629281,
+        "shuf_Q_cos_mean": -0.053349497261793256,
+        "shuf_Q_r10_mean": 0.015750000000000004,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.065,
+        "recall_at_10": 0.1175,
+        "mrr": 0.06163402869593283,
+        "knn10_overlap": 0.127,
+        "linear_cka_full": 0.35758803904637126,
+        "linear_cka_sub": 0.31606650467790615,
+        "spearman_rsa_unit": 0.35057650030359155,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.9325,
+            "pol": 0.96,
+            "nitro": 0.9025,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.76,
+          "rigid_Q_per_axis": {
+            "arom": 0.85,
+            "pol": 0.8225,
+            "nitro": 0.5675,
+            "hal": 0.6275
+          },
+          "rigid_Q_mean_axis": 0.716875,
+          "rigid_Q_joint": 0.22,
+          "ridge_z2h_per_axis": {
+            "arom": 0.87,
+            "pol": 1.0,
+            "nitro": 0.585,
+            "hal": 0.765
+          },
+          "ridge_z2h_mean_axis": 0.805,
+          "ridge_z2h_joint": 0.3625,
+          "ridge_z2h_cos": 0.5804923142767047,
+          "shuf_Q_mean_axis": 0.575625,
+          "shuf_Q_joint": 0.105
+        }
+      },
+      "live_vs_static_paired": {
+        "mean_a": 0.3668523919996949,
+        "mean_b": 0.34296900521742885,
+        "delta": 0.02388338678226604,
+        "ci95_lo": 0.01232218729674283,
+        "ci95_hi": 0.035861066420382635,
+        "p_one_sided": 0.0001999600079984003,
+        "p_two_sided": 0.0001999600079984003,
+        "n_clusters": 400,
+        "n_items": 400
+      },
+      "live_vs_desc15d_paired": {
+        "mean_a": 0.3668523919996949,
+        "mean_b": 0.4490395031559922,
+        "delta": -0.08218711115629737,
+        "ci95_lo": -0.12165720741232536,
+        "ci95_hi": -0.044749481119073224,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0001999600079984003,
+        "n_clusters": 400,
+        "n_items": 400
+      }
+    },
+    "mistral7": {
+      "live": {
+        "k": 16,
+        "orthogonality_fro_err": 6.941995118462816e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.0000000000000013,
+        "rigid_cos_mean": 0.2953732127078776,
+        "rigid_cos_std": 0.2738755263599292,
+        "rand_Q_cos_mean": 0.005806794449971739,
+        "shuf_Q_cos_mean": 0.03794799132677905,
+        "shuf_Q_r10_mean": 0.027250000000000003,
+        "recall_at_1": 0.0325,
+        "recall_at_5": 0.075,
+        "recall_at_10": 0.13,
+        "mrr": 0.07101732235414572,
+        "knn10_overlap": 0.14225000000000002,
+        "linear_cka_full": 0.19717220529052212,
+        "linear_cka_sub": 0.14093142095087965,
+        "spearman_rsa_unit": 0.10823034807142254,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8275,
+            "pol": 0.855,
+            "nitro": 0.8725,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.5825,
+          "rigid_Q_per_axis": {
+            "arom": 0.7125,
+            "pol": 0.79,
+            "nitro": 0.7775,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.72875,
+          "rigid_Q_joint": 0.25,
+          "ridge_z2h_per_axis": {
+            "arom": 0.825,
+            "pol": 0.88,
+            "nitro": 0.8425,
+            "hal": 0.8425
+          },
+          "ridge_z2h_mean_axis": 0.8475,
+          "ridge_z2h_joint": 0.5475,
+          "ridge_z2h_cos": 0.4942381289456246,
+          "shuf_Q_mean_axis": 0.495,
+          "shuf_Q_joint": 0.025
+        }
+      },
+      "settled_fixedq": {
+        "k": 16,
+        "orthogonality_fro_err": 4.5982801008878955e-15,
+        "sval_min": 0.9999999999999998,
+        "sval_max": 1.000000000000001,
+        "rigid_cos_mean": 0.2988955475253286,
+        "rigid_cos_std": 0.27126597337581543,
+        "rand_Q_cos_mean": -0.00518633504721437,
+        "shuf_Q_cos_mean": 0.05645609718760101,
+        "shuf_Q_r10_mean": 0.03325,
+        "recall_at_1": 0.0275,
+        "recall_at_5": 0.0775,
+        "recall_at_10": 0.1325,
+        "mrr": 0.07020713767241964,
+        "knn10_overlap": 0.14300000000000002,
+        "linear_cka_full": 0.19970799651513588,
+        "linear_cka_sub": 0.14450079094052476,
+        "spearman_rsa_unit": 0.11113109721379838,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8275,
+            "pol": 0.855,
+            "nitro": 0.8725,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.5825,
+          "rigid_Q_per_axis": {
+            "arom": 0.7275,
+            "pol": 0.8,
+            "nitro": 0.77,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.733125,
+          "rigid_Q_joint": 0.26,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8075,
+            "pol": 0.88,
+            "nitro": 0.84,
+            "hal": 0.8475
+          },
+          "ridge_z2h_mean_axis": 0.84375,
+          "ridge_z2h_joint": 0.54,
+          "ridge_z2h_cos": 0.49586856050739614,
+          "shuf_Q_mean_axis": 0.483125,
+          "shuf_Q_joint": 0.0625
+        }
+      },
+      "static": {
+        "k": 16,
+        "orthogonality_fro_err": 5.164149384873874e-15,
+        "sval_min": 0.9999999999999991,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.27653460286350734,
+        "rigid_cos_std": 0.2802706689773453,
+        "rand_Q_cos_mean": 0.006691131262078027,
+        "shuf_Q_cos_mean": 0.05635907628078002,
+        "shuf_Q_r10_mean": 0.03175,
+        "recall_at_1": 0.015,
+        "recall_at_5": 0.0775,
+        "recall_at_10": 0.155,
+        "mrr": 0.06262922066093748,
+        "knn10_overlap": 0.13724999999999998,
+        "linear_cka_full": 0.1927230962581944,
+        "linear_cka_sub": 0.12524364712546474,
+        "spearman_rsa_unit": 0.0940506906674283,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8275,
+            "pol": 0.855,
+            "nitro": 0.8725,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.5825,
+          "rigid_Q_per_axis": {
+            "arom": 0.7075,
+            "pol": 0.74,
+            "nitro": 0.71,
+            "hal": 0.6625
+          },
+          "rigid_Q_mean_axis": 0.705,
+          "rigid_Q_joint": 0.2475,
+          "ridge_z2h_per_axis": {
+            "arom": 0.7975,
+            "pol": 0.8575,
+            "nitro": 0.83,
+            "hal": 0.8175
+          },
+          "ridge_z2h_mean_axis": 0.825625,
+          "ridge_z2h_joint": 0.505,
+          "ridge_z2h_cos": 0.4798224869252961,
+          "shuf_Q_mean_axis": 0.468125,
+          "shuf_Q_joint": 0.055
+        }
+      },
+      "desc15d": {
+        "k": 15,
+        "orthogonality_fro_err": 4.528820574374017e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.4347214881616729,
+        "rigid_cos_std": 0.375302229791851,
+        "rand_Q_cos_mean": 0.018733240891441884,
+        "shuf_Q_cos_mean": -0.019214537155667538,
+        "shuf_Q_r10_mean": 0.021,
+        "recall_at_1": 0.0125,
+        "recall_at_5": 0.065,
+        "recall_at_10": 0.1175,
+        "mrr": 0.054083055630772384,
+        "knn10_overlap": 0.0995,
+        "linear_cka_full": 0.3705519891896614,
+        "linear_cka_sub": 0.31194114658853084,
+        "spearman_rsa_unit": 0.33531724037428495,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.825,
+            "pol": 0.855,
+            "nitro": 0.8675,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.5775,
+          "rigid_Q_per_axis": {
+            "arom": 0.87,
+            "pol": 0.8875,
+            "nitro": 0.5525,
+            "hal": 0.605
+          },
+          "rigid_Q_mean_axis": 0.72875,
+          "rigid_Q_joint": 0.2475,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8675,
+            "pol": 1.0,
+            "nitro": 0.53,
+            "hal": 0.735
+          },
+          "ridge_z2h_mean_axis": 0.783125,
+          "ridge_z2h_joint": 0.3225,
+          "ridge_z2h_cos": 0.5139869357044656,
+          "shuf_Q_mean_axis": 0.454375,
+          "shuf_Q_joint": 0.0325
+        }
+      },
+      "live_vs_static_paired": {
+        "mean_a": 0.2953732127078776,
+        "mean_b": 0.27653460286350734,
+        "delta": 0.018838609844370233,
+        "ci95_lo": 0.005315139672525901,
+        "ci95_hi": 0.03243746410762362,
+        "p_one_sided": 0.002999400119976005,
+        "p_two_sided": 0.005398920215956809,
+        "n_clusters": 400,
+        "n_items": 400
+      },
+      "live_vs_desc15d_paired": {
+        "mean_a": 0.2953732127078776,
+        "mean_b": 0.4347214881616729,
+        "delta": -0.13934827545379533,
+        "ci95_lo": -0.18335219699597918,
+        "ci95_hi": -0.09548493695222245,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0001999600079984003,
+        "n_clusters": 400,
+        "n_items": 400
+      }
+    }
+  },
+  "broad_k_sweep_L75": {
+    "olmo7": {
+      "k4": {
+        "k": 4,
+        "orthogonality_fro_err": 1.9924261123940104e-15,
+        "sval_min": 1.0,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.24272358295230473,
+        "rigid_cos_std": 0.5002888995107487,
+        "rand_Q_cos_mean": 0.022321027719229055,
+        "shuf_Q_cos_mean": -0.04941757198364934,
+        "shuf_Q_r10_mean": 0.01925,
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0325,
+        "recall_at_10": 0.065,
+        "mrr": 0.025993697493390932,
+        "knn10_overlap": 0.153,
+        "linear_cka_full": 0.23272030864146614,
+        "linear_cka_sub": 0.16909480928425494,
+        "spearman_rsa_unit": 0.1073301656798956,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.7925,
+            "pol": 0.815,
+            "nitro": 0.7725,
+            "hal": 0.715
+          },
+          "llm_ceiling_joint": 0.3725,
+          "rigid_Q_per_axis": {
+            "arom": 0.66,
+            "pol": 0.7025,
+            "nitro": 0.65,
+            "hal": 0.6025
+          },
+          "rigid_Q_mean_axis": 0.65375,
+          "rigid_Q_joint": 0.19,
+          "ridge_z2h_per_axis": {
+            "arom": 0.77,
+            "pol": 0.8125,
+            "nitro": 0.735,
+            "hal": 0.7
+          },
+          "ridge_z2h_mean_axis": 0.754375,
+          "ridge_z2h_joint": 0.35,
+          "ridge_z2h_cos": 0.5115660879453673,
+          "shuf_Q_mean_axis": 0.420625,
+          "shuf_Q_joint": 0.01
+        }
+      },
+      "k8": {
+        "k": 8,
+        "orthogonality_fro_err": 2.5363829359540818e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.0000000000000002,
+        "rigid_cos_mean": 0.2937316432284042,
+        "rigid_cos_std": 0.38717336099426836,
+        "rand_Q_cos_mean": -0.02625813793205691,
+        "shuf_Q_cos_mean": 0.037391984470247566,
+        "shuf_Q_r10_mean": 0.0245,
+        "recall_at_1": 0.0125,
+        "recall_at_5": 0.0625,
+        "recall_at_10": 0.1,
+        "mrr": 0.050315540143548214,
+        "knn10_overlap": 0.153,
+        "linear_cka_full": 0.23272030864146614,
+        "linear_cka_sub": 0.19036348973068284,
+        "spearman_rsa_unit": 0.1073301656798956,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8125,
+            "pol": 0.8575,
+            "nitro": 0.8625,
+            "hal": 0.765
+          },
+          "llm_ceiling_joint": 0.4575,
+          "rigid_Q_per_axis": {
+            "arom": 0.725,
+            "pol": 0.785,
+            "nitro": 0.7125,
+            "hal": 0.5825
+          },
+          "rigid_Q_mean_axis": 0.70125,
+          "rigid_Q_joint": 0.2475,
+          "ridge_z2h_per_axis": {
+            "arom": 0.79,
+            "pol": 0.8325,
+            "nitro": 0.8325,
+            "hal": 0.72
+          },
+          "ridge_z2h_mean_axis": 0.79375,
+          "ridge_z2h_joint": 0.39,
+          "ridge_z2h_cos": 0.47024494609541423,
+          "shuf_Q_mean_axis": 0.45125,
+          "shuf_Q_joint": 0.025
+        }
+      },
+      "k16": {
+        "k": 16,
+        "orthogonality_fro_err": 5.280318500341339e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0,
+        "rigid_cos_mean": 0.2940385886745674,
+        "rigid_cos_std": 0.28686793299310126,
+        "rand_Q_cos_mean": -0.006583048097093064,
+        "shuf_Q_cos_mean": 0.022309473291536222,
+        "shuf_Q_r10_mean": 0.0235,
+        "recall_at_1": 0.0125,
+        "recall_at_5": 0.105,
+        "recall_at_10": 0.1525,
+        "mrr": 0.06435525273492347,
+        "knn10_overlap": 0.153,
+        "linear_cka_full": 0.23272030864146614,
+        "linear_cka_sub": 0.19182896619083808,
+        "spearman_rsa_unit": 0.1073301656798956,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.89,
+            "pol": 0.85,
+            "nitro": 0.89,
+            "hal": 0.8725
+          },
+          "llm_ceiling_joint": 0.5925,
+          "rigid_Q_per_axis": {
+            "arom": 0.7275,
+            "pol": 0.7575,
+            "nitro": 0.6975,
+            "hal": 0.6775
+          },
+          "rigid_Q_mean_axis": 0.715,
+          "rigid_Q_joint": 0.2575,
+          "ridge_z2h_per_axis": {
+            "arom": 0.84,
+            "pol": 0.86,
+            "nitro": 0.855,
+            "hal": 0.7575
+          },
+          "ridge_z2h_mean_axis": 0.828125,
+          "ridge_z2h_joint": 0.5025,
+          "ridge_z2h_cos": 0.4323937032477722,
+          "shuf_Q_mean_axis": 0.581875,
+          "shuf_Q_joint": 0.1125
+        }
+      },
+      "k32": {
+        "k": 32,
+        "orthogonality_fro_err": 9.824818191003699e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.29259656897625436,
+        "rigid_cos_std": 0.21457374992129982,
+        "rand_Q_cos_mean": -0.013466630715436795,
+        "shuf_Q_cos_mean": 0.0169625363543738,
+        "shuf_Q_r10_mean": 0.027250000000000003,
+        "recall_at_1": 0.0375,
+        "recall_at_5": 0.135,
+        "recall_at_10": 0.2425,
+        "mrr": 0.10317583468354986,
+        "knn10_overlap": 0.153,
+        "linear_cka_full": 0.23272030864146614,
+        "linear_cka_sub": 0.2213127708536093,
+        "spearman_rsa_unit": 0.1073301656798956,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.935,
+            "pol": 0.905,
+            "nitro": 0.89,
+            "hal": 0.8875
+          },
+          "llm_ceiling_joint": 0.6625,
+          "rigid_Q_per_axis": {
+            "arom": 0.7675,
+            "pol": 0.7275,
+            "nitro": 0.7975,
+            "hal": 0.685
+          },
+          "rigid_Q_mean_axis": 0.744375,
+          "rigid_Q_joint": 0.285,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8925,
+            "pol": 0.9025,
+            "nitro": 0.8575,
+            "hal": 0.795
+          },
+          "ridge_z2h_mean_axis": 0.861875,
+          "ridge_z2h_joint": 0.5725,
+          "ridge_z2h_cos": 0.40619778148245134,
+          "shuf_Q_mean_axis": 0.528125,
+          "shuf_Q_joint": 0.05
+        }
+      },
+      "k64": {
+        "k": 64,
+        "orthogonality_fro_err": 1.8360256404611464e-14,
+        "sval_min": 0.9999999999999988,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.24789739215391152,
+        "rigid_cos_std": 0.17999951378067094,
+        "rand_Q_cos_mean": -0.0022446736972599715,
+        "shuf_Q_cos_mean": -0.004564022395201183,
+        "shuf_Q_r10_mean": 0.025,
+        "recall_at_1": 0.0675,
+        "recall_at_5": 0.19,
+        "recall_at_10": 0.33,
+        "mrr": 0.15031033005238503,
+        "knn10_overlap": 0.153,
+        "linear_cka_full": 0.23272030864146614,
+        "linear_cka_sub": 0.22782968983575755,
+        "spearman_rsa_unit": 0.1073301656798956,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.9525,
+            "pol": 0.915,
+            "nitro": 0.91,
+            "hal": 0.9
+          },
+          "llm_ceiling_joint": 0.7125,
+          "rigid_Q_per_axis": {
+            "arom": 0.8075,
+            "pol": 0.7675,
+            "nitro": 0.81,
+            "hal": 0.7175
+          },
+          "rigid_Q_mean_axis": 0.775625,
+          "rigid_Q_joint": 0.315,
+          "ridge_z2h_per_axis": {
+            "arom": 0.89,
+            "pol": 0.92,
+            "nitro": 0.87,
+            "hal": 0.81
+          },
+          "ridge_z2h_mean_axis": 0.8725,
+          "ridge_z2h_joint": 0.6075,
+          "ridge_z2h_cos": 0.388455669918248,
+          "shuf_Q_mean_axis": 0.500625,
+          "shuf_Q_joint": 0.0775
+        }
+      }
+    },
+    "qwen7": {
+      "k4": {
+        "k": 4,
+        "orthogonality_fro_err": 7.77637437679967e-16,
+        "sval_min": 0.9999999999999994,
+        "sval_max": 1.0,
+        "rigid_cos_mean": 0.23412709771149237,
+        "rigid_cos_std": 0.4740232296078541,
+        "rand_Q_cos_mean": -0.0069823102352824535,
+        "shuf_Q_cos_mean": 0.09379744244820498,
+        "shuf_Q_r10_mean": 0.026000000000000002,
+        "recall_at_1": 0.0025,
+        "recall_at_5": 0.0175,
+        "recall_at_10": 0.0375,
+        "mrr": 0.022645853360823826,
+        "knn10_overlap": 0.11125,
+        "linear_cka_full": 0.17399584406660545,
+        "linear_cka_sub": 0.1405859312625098,
+        "spearman_rsa_unit": 0.11712497223028366,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8075,
+            "pol": 0.8125,
+            "nitro": 0.645,
+            "hal": 0.5925
+          },
+          "llm_ceiling_joint": 0.2375,
+          "rigid_Q_per_axis": {
+            "arom": 0.67,
+            "pol": 0.645,
+            "nitro": 0.6725,
+            "hal": 0.59
+          },
+          "rigid_Q_mean_axis": 0.644375,
+          "rigid_Q_joint": 0.1475,
+          "ridge_z2h_per_axis": {
+            "arom": 0.815,
+            "pol": 0.805,
+            "nitro": 0.6125,
+            "hal": 0.6175
+          },
+          "ridge_z2h_mean_axis": 0.7125,
+          "ridge_z2h_joint": 0.2275,
+          "ridge_z2h_cos": 0.37993454531596,
+          "shuf_Q_mean_axis": 0.46625,
+          "shuf_Q_joint": 0.0375
+        }
+      },
+      "k8": {
+        "k": 8,
+        "orthogonality_fro_err": 2.770023848353746e-15,
+        "sval_min": 0.9999999999999994,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.2759441456156656,
+        "rigid_cos_std": 0.38484193557128626,
+        "rand_Q_cos_mean": -0.026132347111359033,
+        "shuf_Q_cos_mean": 0.08575520302961838,
+        "shuf_Q_r10_mean": 0.029750000000000006,
+        "recall_at_1": 0.005,
+        "recall_at_5": 0.04,
+        "recall_at_10": 0.075,
+        "mrr": 0.037248445745347226,
+        "knn10_overlap": 0.11125,
+        "linear_cka_full": 0.17399584406660545,
+        "linear_cka_sub": 0.174609049173591,
+        "spearman_rsa_unit": 0.11712497223028366,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8725,
+            "pol": 0.855,
+            "nitro": 0.6375,
+            "hal": 0.645
+          },
+          "llm_ceiling_joint": 0.3,
+          "rigid_Q_per_axis": {
+            "arom": 0.645,
+            "pol": 0.775,
+            "nitro": 0.69,
+            "hal": 0.5725
+          },
+          "rigid_Q_mean_axis": 0.670625,
+          "rigid_Q_joint": 0.1575,
+          "ridge_z2h_per_axis": {
+            "arom": 0.83,
+            "pol": 0.8325,
+            "nitro": 0.6675,
+            "hal": 0.66
+          },
+          "ridge_z2h_mean_axis": 0.7475,
+          "ridge_z2h_joint": 0.3225,
+          "ridge_z2h_cos": 0.363300538489235,
+          "shuf_Q_mean_axis": 0.608125,
+          "shuf_Q_joint": 0.09
+        }
+      },
+      "k16": {
+        "k": 16,
+        "orthogonality_fro_err": 4.933666182104619e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000002,
+        "rigid_cos_mean": 0.2740911121995497,
+        "rigid_cos_std": 0.30002635550696677,
+        "rand_Q_cos_mean": 0.010843044725430087,
+        "shuf_Q_cos_mean": 0.03531354119182021,
+        "shuf_Q_r10_mean": 0.025,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.0775,
+        "recall_at_10": 0.115,
+        "mrr": 0.06057586422327652,
+        "knn10_overlap": 0.11125,
+        "linear_cka_full": 0.17399584406660545,
+        "linear_cka_sub": 0.1982483985020227,
+        "spearman_rsa_unit": 0.11712497223028366,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.87,
+            "pol": 0.8725,
+            "nitro": 0.7175,
+            "hal": 0.8425
+          },
+          "llm_ceiling_joint": 0.475,
+          "rigid_Q_per_axis": {
+            "arom": 0.7025,
+            "pol": 0.785,
+            "nitro": 0.705,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.706875,
+          "rigid_Q_joint": 0.2625,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8825,
+            "pol": 0.8425,
+            "nitro": 0.76,
+            "hal": 0.7125
+          },
+          "ridge_z2h_mean_axis": 0.799375,
+          "ridge_z2h_joint": 0.43,
+          "ridge_z2h_cos": 0.34831663420526665,
+          "shuf_Q_mean_axis": 0.498125,
+          "shuf_Q_joint": 0.0775
+        }
+      },
+      "k32": {
+        "k": 32,
+        "orthogonality_fro_err": 1.0533417903467737e-14,
+        "sval_min": 0.9999999999999991,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.267946380669984,
+        "rigid_cos_std": 0.2263518246131419,
+        "rand_Q_cos_mean": 0.008812902053317157,
+        "shuf_Q_cos_mean": 0.019866800223690563,
+        "shuf_Q_r10_mean": 0.025,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.13,
+        "recall_at_10": 0.2125,
+        "mrr": 0.0892401136603123,
+        "knn10_overlap": 0.11125,
+        "linear_cka_full": 0.17399584406660545,
+        "linear_cka_sub": 0.2193892854953758,
+        "spearman_rsa_unit": 0.11712497223028366,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.94,
+            "pol": 0.915,
+            "nitro": 0.825,
+            "hal": 0.8725
+          },
+          "llm_ceiling_joint": 0.6175,
+          "rigid_Q_per_axis": {
+            "arom": 0.7975,
+            "pol": 0.805,
+            "nitro": 0.7625,
+            "hal": 0.665
+          },
+          "rigid_Q_mean_axis": 0.7575,
+          "rigid_Q_joint": 0.31,
+          "ridge_z2h_per_axis": {
+            "arom": 0.885,
+            "pol": 0.9075,
+            "nitro": 0.8425,
+            "hal": 0.79
+          },
+          "ridge_z2h_mean_axis": 0.85625,
+          "ridge_z2h_joint": 0.5575,
+          "ridge_z2h_cos": 0.33349796318137576,
+          "shuf_Q_mean_axis": 0.476875,
+          "shuf_Q_joint": 0.025
+        }
+      },
+      "k64": {
+        "k": 64,
+        "orthogonality_fro_err": 1.9665357923147463e-14,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.2228544573405184,
+        "rigid_cos_std": 0.17461357244473147,
+        "rand_Q_cos_mean": 0.004592921644333671,
+        "shuf_Q_cos_mean": 0.005541486758673965,
+        "shuf_Q_r10_mean": 0.029500000000000005,
+        "recall_at_1": 0.0625,
+        "recall_at_5": 0.195,
+        "recall_at_10": 0.2625,
+        "mrr": 0.13430905863376777,
+        "knn10_overlap": 0.11125,
+        "linear_cka_full": 0.17399584406660545,
+        "linear_cka_sub": 0.21435337280535374,
+        "spearman_rsa_unit": 0.11712497223028366,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.97,
+            "pol": 0.94,
+            "nitro": 0.86,
+            "hal": 0.86
+          },
+          "llm_ceiling_joint": 0.6825,
+          "rigid_Q_per_axis": {
+            "arom": 0.8025,
+            "pol": 0.7575,
+            "nitro": 0.85,
+            "hal": 0.6925
+          },
+          "rigid_Q_mean_axis": 0.775625,
+          "rigid_Q_joint": 0.3175,
+          "ridge_z2h_per_axis": {
+            "arom": 0.92,
+            "pol": 0.925,
+            "nitro": 0.8775,
+            "hal": 0.8375
+          },
+          "ridge_z2h_mean_axis": 0.89,
+          "ridge_z2h_joint": 0.6475,
+          "ridge_z2h_cos": 0.32127298832901796,
+          "shuf_Q_mean_axis": 0.5475,
+          "shuf_Q_joint": 0.0875
+        }
+      }
+    },
+    "llama8": {
+      "k4": {
+        "k": 4,
+        "orthogonality_fro_err": 1.9987100545338002e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.29256691925601436,
+        "rigid_cos_std": 0.4438985575952582,
+        "rand_Q_cos_mean": -0.029611220269088752,
+        "shuf_Q_cos_mean": -0.00909901746798364,
+        "shuf_Q_r10_mean": 0.0195,
+        "recall_at_1": 0.01,
+        "recall_at_5": 0.04,
+        "recall_at_10": 0.0575,
+        "mrr": 0.03656948343978603,
+        "knn10_overlap": 0.22725,
+        "linear_cka_full": 0.25995082372112704,
+        "linear_cka_sub": 0.19556439841079068,
+        "spearman_rsa_unit": 0.13744950317072194,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.865,
+            "pol": 0.945,
+            "nitro": 0.83,
+            "hal": 0.8075
+          },
+          "llm_ceiling_joint": 0.5575,
+          "rigid_Q_per_axis": {
+            "arom": 0.635,
+            "pol": 0.7225,
+            "nitro": 0.615,
+            "hal": 0.5775
+          },
+          "rigid_Q_mean_axis": 0.6375,
+          "rigid_Q_joint": 0.1725,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8425,
+            "pol": 0.935,
+            "nitro": 0.8275,
+            "hal": 0.7225
+          },
+          "ridge_z2h_mean_axis": 0.831875,
+          "ridge_z2h_joint": 0.495,
+          "ridge_z2h_cos": 0.7105587904479074,
+          "shuf_Q_mean_axis": 0.4725,
+          "shuf_Q_joint": 0.0675
+        }
+      },
+      "k8": {
+        "k": 8,
+        "orthogonality_fro_err": 2.5295703862919488e-15,
+        "sval_min": 0.9999999999999998,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.34953151786494685,
+        "rigid_cos_std": 0.35836281281642446,
+        "rand_Q_cos_mean": 0.007969868369065585,
+        "shuf_Q_cos_mean": 0.021708146237507473,
+        "shuf_Q_r10_mean": 0.023,
+        "recall_at_1": 0.02,
+        "recall_at_5": 0.075,
+        "recall_at_10": 0.14,
+        "mrr": 0.062413337356083655,
+        "knn10_overlap": 0.22725,
+        "linear_cka_full": 0.25995082372112704,
+        "linear_cka_sub": 0.22841888017340303,
+        "spearman_rsa_unit": 0.13744950317072194,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.9075,
+            "pol": 0.955,
+            "nitro": 0.9,
+            "hal": 0.9075
+          },
+          "llm_ceiling_joint": 0.715,
+          "rigid_Q_per_axis": {
+            "arom": 0.76,
+            "pol": 0.7925,
+            "nitro": 0.715,
+            "hal": 0.5775
+          },
+          "rigid_Q_mean_axis": 0.71125,
+          "rigid_Q_joint": 0.2475,
+          "ridge_z2h_per_axis": {
+            "arom": 0.845,
+            "pol": 0.95,
+            "nitro": 0.8675,
+            "hal": 0.8375
+          },
+          "ridge_z2h_mean_axis": 0.875,
+          "ridge_z2h_joint": 0.595,
+          "ridge_z2h_cos": 0.6349620516796184,
+          "shuf_Q_mean_axis": 0.4975,
+          "shuf_Q_joint": 0.05
+        }
+      },
+      "k16": {
+        "k": 16,
+        "orthogonality_fro_err": 6.218130084409965e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.3668523919996949,
+        "rigid_cos_std": 0.2579433231918488,
+        "rand_Q_cos_mean": -0.007991893919750625,
+        "shuf_Q_cos_mean": 0.0784149289657389,
+        "shuf_Q_r10_mean": 0.03075,
+        "recall_at_1": 0.0225,
+        "recall_at_5": 0.115,
+        "recall_at_10": 0.18,
+        "mrr": 0.0806570053778152,
+        "knn10_overlap": 0.22725,
+        "linear_cka_full": 0.25995082372112704,
+        "linear_cka_sub": 0.24296013341736325,
+        "spearman_rsa_unit": 0.13744950317072194,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.935,
+            "pol": 0.9625,
+            "nitro": 0.8975,
+            "hal": 0.9325
+          },
+          "llm_ceiling_joint": 0.7525,
+          "rigid_Q_per_axis": {
+            "arom": 0.71,
+            "pol": 0.82,
+            "nitro": 0.72,
+            "hal": 0.6625
+          },
+          "rigid_Q_mean_axis": 0.728125,
+          "rigid_Q_joint": 0.2425,
+          "ridge_z2h_per_axis": {
+            "arom": 0.87,
+            "pol": 0.9425,
+            "nitro": 0.8675,
+            "hal": 0.82
+          },
+          "ridge_z2h_mean_axis": 0.875,
+          "ridge_z2h_joint": 0.6025,
+          "ridge_z2h_cos": 0.5961270315414557,
+          "shuf_Q_mean_axis": 0.46875,
+          "shuf_Q_joint": 0.045
+        }
+      },
+      "k32": {
+        "k": 32,
+        "orthogonality_fro_err": 1.1108091140137217e-14,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.3696788995349485,
+        "rigid_cos_std": 0.20643605241086535,
+        "rand_Q_cos_mean": 0.0015863373815749953,
+        "shuf_Q_cos_mean": 0.0450543905899729,
+        "shuf_Q_r10_mean": 0.028000000000000004,
+        "recall_at_1": 0.0725,
+        "recall_at_5": 0.21,
+        "recall_at_10": 0.3375,
+        "mrr": 0.1555248256077638,
+        "knn10_overlap": 0.22725,
+        "linear_cka_full": 0.25995082372112704,
+        "linear_cka_sub": 0.28536628954690746,
+        "spearman_rsa_unit": 0.13744950317072194,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.955,
+            "pol": 0.9675,
+            "nitro": 0.915,
+            "hal": 0.945
+          },
+          "llm_ceiling_joint": 0.8,
+          "rigid_Q_per_axis": {
+            "arom": 0.785,
+            "pol": 0.7625,
+            "nitro": 0.7725,
+            "hal": 0.7225
+          },
+          "rigid_Q_mean_axis": 0.760625,
+          "rigid_Q_joint": 0.28,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8625,
+            "pol": 0.9375,
+            "nitro": 0.8825,
+            "hal": 0.85
+          },
+          "ridge_z2h_mean_axis": 0.883125,
+          "ridge_z2h_joint": 0.6425,
+          "ridge_z2h_cos": 0.5702207643545754,
+          "shuf_Q_mean_axis": 0.531875,
+          "shuf_Q_joint": 0.0925
+        }
+      },
+      "k64": {
+        "k": 64,
+        "orthogonality_fro_err": 1.8070497738031014e-14,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.31916178888451285,
+        "rigid_cos_std": 0.1645496962081252,
+        "rand_Q_cos_mean": -0.00793033408426248,
+        "shuf_Q_cos_mean": -0.00018824142280269695,
+        "shuf_Q_r10_mean": 0.026250000000000002,
+        "recall_at_1": 0.095,
+        "recall_at_5": 0.31,
+        "recall_at_10": 0.435,
+        "mrr": 0.2033167554449303,
+        "knn10_overlap": 0.22725,
+        "linear_cka_full": 0.25995082372112704,
+        "linear_cka_sub": 0.28612773147790654,
+        "spearman_rsa_unit": 0.13744950317072194,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.9625,
+            "pol": 0.9775,
+            "nitro": 0.9275,
+            "hal": 0.9625
+          },
+          "llm_ceiling_joint": 0.835,
+          "rigid_Q_per_axis": {
+            "arom": 0.7925,
+            "pol": 0.7075,
+            "nitro": 0.76,
+            "hal": 0.6825
+          },
+          "rigid_Q_mean_axis": 0.735625,
+          "rigid_Q_joint": 0.275,
+          "ridge_z2h_per_axis": {
+            "arom": 0.895,
+            "pol": 0.93,
+            "nitro": 0.885,
+            "hal": 0.8525
+          },
+          "ridge_z2h_mean_axis": 0.890625,
+          "ridge_z2h_joint": 0.6475,
+          "ridge_z2h_cos": 0.5542131111774842,
+          "shuf_Q_mean_axis": 0.545,
+          "shuf_Q_joint": 0.0775
+        }
+      }
+    },
+    "mistral7": {
+      "k4": {
+        "k": 4,
+        "orthogonality_fro_err": 1.520377869963329e-15,
+        "sval_min": 1.0000000000000002,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.24485512226716458,
+        "rigid_cos_std": 0.4709548896408679,
+        "rand_Q_cos_mean": 0.022301495662341245,
+        "shuf_Q_cos_mean": 0.11187065582471763,
+        "shuf_Q_r10_mean": 0.036750000000000005,
+        "recall_at_1": 0.0,
+        "recall_at_5": 0.0175,
+        "recall_at_10": 0.05,
+        "mrr": 0.022401895200193738,
+        "knn10_overlap": 0.14225000000000002,
+        "linear_cka_full": 0.19717220529052212,
+        "linear_cka_sub": 0.11754883107048422,
+        "spearman_rsa_unit": 0.10823034807142254,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.675,
+            "pol": 0.7975,
+            "nitro": 0.675,
+            "hal": 0.8425
+          },
+          "llm_ceiling_joint": 0.33,
+          "rigid_Q_per_axis": {
+            "arom": 0.6625,
+            "pol": 0.71,
+            "nitro": 0.665,
+            "hal": 0.585
+          },
+          "rigid_Q_mean_axis": 0.655625,
+          "rigid_Q_joint": 0.1825,
+          "ridge_z2h_per_axis": {
+            "arom": 0.7,
+            "pol": 0.8425,
+            "nitro": 0.6625,
+            "hal": 0.78
+          },
+          "ridge_z2h_mean_axis": 0.74625,
+          "ridge_z2h_joint": 0.315,
+          "ridge_z2h_cos": 0.526853536220887,
+          "shuf_Q_mean_axis": 0.585625,
+          "shuf_Q_joint": 0.1
+        }
+      },
+      "k8": {
+        "k": 8,
+        "orthogonality_fro_err": 3.17520290417524e-15,
+        "sval_min": 0.9999999999999994,
+        "sval_max": 1.000000000000001,
+        "rigid_cos_mean": 0.2792183279353771,
+        "rigid_cos_std": 0.345831026067497,
+        "rand_Q_cos_mean": -0.022294164840791938,
+        "shuf_Q_cos_mean": 0.06189225702066794,
+        "shuf_Q_r10_mean": 0.028749999999999998,
+        "recall_at_1": 0.015,
+        "recall_at_5": 0.0525,
+        "recall_at_10": 0.09,
+        "mrr": 0.04484208304554677,
+        "knn10_overlap": 0.14225000000000002,
+        "linear_cka_full": 0.19717220529052212,
+        "linear_cka_sub": 0.13788222268258743,
+        "spearman_rsa_unit": 0.10823034807142254,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.785,
+            "pol": 0.83,
+            "nitro": 0.795,
+            "hal": 0.8975
+          },
+          "llm_ceiling_joint": 0.4675,
+          "rigid_Q_per_axis": {
+            "arom": 0.7375,
+            "pol": 0.79,
+            "nitro": 0.675,
+            "hal": 0.595
+          },
+          "rigid_Q_mean_axis": 0.699375,
+          "rigid_Q_joint": 0.235,
+          "ridge_z2h_per_axis": {
+            "arom": 0.815,
+            "pol": 0.865,
+            "nitro": 0.775,
+            "hal": 0.8175
+          },
+          "ridge_z2h_mean_axis": 0.818125,
+          "ridge_z2h_joint": 0.4825,
+          "ridge_z2h_cos": 0.5151273773667474,
+          "shuf_Q_mean_axis": 0.504375,
+          "shuf_Q_joint": 0.06
+        }
+      },
+      "k16": {
+        "k": 16,
+        "orthogonality_fro_err": 6.941995118462816e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.0000000000000013,
+        "rigid_cos_mean": 0.2953732127078776,
+        "rigid_cos_std": 0.2738755263599292,
+        "rand_Q_cos_mean": -0.0042754190085813,
+        "shuf_Q_cos_mean": 0.056239903309952745,
+        "shuf_Q_r10_mean": 0.03,
+        "recall_at_1": 0.0325,
+        "recall_at_5": 0.075,
+        "recall_at_10": 0.13,
+        "mrr": 0.07101732235414572,
+        "knn10_overlap": 0.14225000000000002,
+        "linear_cka_full": 0.19717220529052212,
+        "linear_cka_sub": 0.14093142095087965,
+        "spearman_rsa_unit": 0.10823034807142254,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8275,
+            "pol": 0.855,
+            "nitro": 0.8725,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.5825,
+          "rigid_Q_per_axis": {
+            "arom": 0.7125,
+            "pol": 0.79,
+            "nitro": 0.7775,
+            "hal": 0.635
+          },
+          "rigid_Q_mean_axis": 0.72875,
+          "rigid_Q_joint": 0.25,
+          "ridge_z2h_per_axis": {
+            "arom": 0.825,
+            "pol": 0.88,
+            "nitro": 0.8425,
+            "hal": 0.8425
+          },
+          "ridge_z2h_mean_axis": 0.8475,
+          "ridge_z2h_joint": 0.5475,
+          "ridge_z2h_cos": 0.4942381289456246,
+          "shuf_Q_mean_axis": 0.560625,
+          "shuf_Q_joint": 0.105
+        }
+      },
+      "k32": {
+        "k": 32,
+        "orthogonality_fro_err": 9.251198893148576e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.29536346963447857,
+        "rigid_cos_std": 0.2057149168329438,
+        "rand_Q_cos_mean": 0.0011657230467106328,
+        "shuf_Q_cos_mean": 0.03372987623701914,
+        "shuf_Q_r10_mean": 0.03225,
+        "recall_at_1": 0.04,
+        "recall_at_5": 0.1475,
+        "recall_at_10": 0.2625,
+        "mrr": 0.11063540426894153,
+        "knn10_overlap": 0.14225000000000002,
+        "linear_cka_full": 0.19717220529052212,
+        "linear_cka_sub": 0.17208060044604115,
+        "spearman_rsa_unit": 0.10823034807142254,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8675,
+            "pol": 0.8925,
+            "nitro": 0.8825,
+            "hal": 0.9475
+          },
+          "llm_ceiling_joint": 0.645,
+          "rigid_Q_per_axis": {
+            "arom": 0.8125,
+            "pol": 0.795,
+            "nitro": 0.7975,
+            "hal": 0.64
+          },
+          "rigid_Q_mean_axis": 0.76125,
+          "rigid_Q_joint": 0.2975,
+          "ridge_z2h_per_axis": {
+            "arom": 0.88,
+            "pol": 0.915,
+            "nitro": 0.8225,
+            "hal": 0.865
+          },
+          "ridge_z2h_mean_axis": 0.870625,
+          "ridge_z2h_joint": 0.59,
+          "ridge_z2h_cos": 0.4767459022625306,
+          "shuf_Q_mean_axis": 0.530625,
+          "shuf_Q_joint": 0.0575
+        }
+      },
+      "k64": {
+        "k": 64,
+        "orthogonality_fro_err": 1.975783143649096e-14,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.2637688900397901,
+        "rigid_cos_std": 0.17202066730253815,
+        "rand_Q_cos_mean": 0.002647400022127059,
+        "shuf_Q_cos_mean": 0.0173687395186342,
+        "shuf_Q_r10_mean": 0.029250000000000005,
+        "recall_at_1": 0.06,
+        "recall_at_5": 0.2425,
+        "recall_at_10": 0.3725,
+        "mrr": 0.1564093776582281,
+        "knn10_overlap": 0.14225000000000002,
+        "linear_cka_full": 0.19717220529052212,
+        "linear_cka_sub": 0.19054858133229552,
+        "spearman_rsa_unit": 0.10823034807142254,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.945,
+            "pol": 0.8875,
+            "nitro": 0.915,
+            "hal": 0.9575
+          },
+          "llm_ceiling_joint": 0.7325,
+          "rigid_Q_per_axis": {
+            "arom": 0.7475,
+            "pol": 0.7475,
+            "nitro": 0.755,
+            "hal": 0.655
+          },
+          "rigid_Q_mean_axis": 0.72625,
+          "rigid_Q_joint": 0.29,
+          "ridge_z2h_per_axis": {
+            "arom": 0.8975,
+            "pol": 0.93,
+            "nitro": 0.8625,
+            "hal": 0.8625
+          },
+          "ridge_z2h_mean_axis": 0.888125,
+          "ridge_z2h_joint": 0.6475,
+          "ridge_z2h_cos": 0.46415916626973897,
+          "shuf_Q_mean_axis": 0.469375,
+          "shuf_Q_joint": 0.0525
+        }
+      }
+    }
+  },
+  "twins_L75": {
+    "olmo7": {
+      "molecule_level_600": {
+        "k": 16,
+        "orthogonality_fro_err": 5.665407368601708e-15,
+        "sval_min": 0.9999999999999998,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.23699958073156807,
+        "rigid_cos_std": 0.25010760055856773,
+        "rand_Q_cos_mean": 0.003497400497314798,
+        "shuf_Q_cos_mean": 0.00966570132076271,
+        "shuf_Q_r10_mean": 0.0185,
+        "recall_at_1": 0.011666666666666667,
+        "recall_at_5": 0.06666666666666667,
+        "recall_at_10": 0.1,
+        "mrr": 0.04549300746406651,
+        "knn10_overlap": 0.088,
+        "linear_cka_full": 0.16741454019996727,
+        "linear_cka_sub": 0.17475070877934254,
+        "spearman_rsa_unit": 0.10865826677010118,
+        "zero_label_semantic_transfer": null
+      },
+      "within_pair_delta_live_L75": {
+        "k": 16,
+        "orthogonality_fro_err": 5.0525201651113314e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.3124243425925395,
+        "rigid_cos_std": 0.2624320854765262,
+        "rand_Q_cos_mean": -0.0003378034649195422,
+        "shuf_Q_cos_mean": -0.0006522961608494474,
+        "shuf_Q_r10_mean": 0.028666666666666667,
+        "recall_at_1": 0.03666666666666667,
+        "recall_at_5": 0.17,
+        "recall_at_10": 0.25,
+        "mrr": 0.11135152863883387,
+        "knn10_overlap": 0.19,
+        "linear_cka_full": 0.2994160826189971,
+        "linear_cka_sub": 0.2417642452683613,
+        "spearman_rsa_unit": 0.13063876706821317,
+        "zero_label_semantic_transfer": null,
+        "pair_orientation_acc": 0.8633333333333333
+      },
+      "within_pair_delta_static_L75": {
+        "k": 16,
+        "orthogonality_fro_err": 4.786126908964179e-15,
+        "sval_min": 0.9999999999999994,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.31154969156464196,
+        "rigid_cos_std": 0.2684858946943513,
+        "rand_Q_cos_mean": -0.007077522342392356,
+        "shuf_Q_cos_mean": 0.008929772781477965,
+        "shuf_Q_r10_mean": 0.030666666666666665,
+        "recall_at_1": 0.04666666666666667,
+        "recall_at_5": 0.13,
+        "recall_at_10": 0.28,
+        "mrr": 0.11417805816667487,
+        "knn10_overlap": 0.18933333333333335,
+        "linear_cka_full": 0.30053885213579123,
+        "linear_cka_sub": 0.2522703792735589,
+        "spearman_rsa_unit": 0.11657431757716577,
+        "zero_label_semantic_transfer": null
+      },
+      "within_pair_delta_live_L0_mean": {
+        "k": 16,
+        "orthogonality_fro_err": 6.7489392878255e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.000000000000001,
+        "rigid_cos_mean": 0.3708876981637343,
+        "rigid_cos_std": 0.20629787600216026,
+        "rand_Q_cos_mean": -0.009635884796964048,
+        "shuf_Q_cos_mean": -0.01915519889454845,
+        "shuf_Q_r10_mean": 0.025333333333333336,
+        "recall_at_1": 0.02666666666666667,
+        "recall_at_5": 0.15666666666666668,
+        "recall_at_10": 0.32666666666666666,
+        "mrr": 0.11851396503329963,
+        "knn10_overlap": 0.19766666666666666,
+        "linear_cka_full": 0.298655674250896,
+        "linear_cka_sub": 0.24731820949924835,
+        "spearman_rsa_unit": 0.17576496665660832,
+        "zero_label_semantic_transfer": null,
+        "pair_orientation_acc": 0.9333333333333333
+      },
+      "delta_L75_vs_L0_paired": {
+        "mean_a": 0.3124243425925395,
+        "mean_b": 0.3708876981637343,
+        "delta": -0.058463355571194836,
+        "ci95_lo": -0.08309332914951574,
+        "ci95_hi": -0.03384910571709011,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0001999600079984003,
+        "n_clusters": 300,
+        "n_items": 300
+      },
+      "delta_live_vs_static_paired": {
+        "mean_a": 0.3124243425925395,
+        "mean_b": 0.31154969156464196,
+        "delta": 0.0008746510278974995,
+        "ci95_lo": -0.012212843610661658,
+        "ci95_hi": 0.014403218516502907,
+        "p_one_sided": 0.4589082183563287,
+        "p_two_sided": 0.8972205558888222,
+        "n_clusters": 300,
+        "n_items": 300
+      }
+    },
+    "qwen7": {
+      "molecule_level_600": {
+        "k": 16,
+        "orthogonality_fro_err": 5.669217741731999e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.16959205384151915,
+        "rigid_cos_std": 0.2526742381546892,
+        "rand_Q_cos_mean": -0.001453721310823369,
+        "shuf_Q_cos_mean": -0.005401473782980079,
+        "shuf_Q_r10_mean": 0.016,
+        "recall_at_1": 0.006666666666666667,
+        "recall_at_5": 0.025,
+        "recall_at_10": 0.058333333333333334,
+        "mrr": 0.030068360150804795,
+        "knn10_overlap": 0.067,
+        "linear_cka_full": 0.1149516796830209,
+        "linear_cka_sub": 0.09759233199108644,
+        "spearman_rsa_unit": 0.06996372120372686,
+        "zero_label_semantic_transfer": null
+      },
+      "within_pair_delta_live_L75": {
+        "k": 16,
+        "orthogonality_fro_err": 4.3568276393836e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.26632439745898684,
+        "rigid_cos_std": 0.24617981481580695,
+        "rand_Q_cos_mean": -0.001314521599748549,
+        "shuf_Q_cos_mean": -0.003177828168588094,
+        "shuf_Q_r10_mean": 0.03233333333333333,
+        "recall_at_1": 0.02666666666666667,
+        "recall_at_5": 0.11,
+        "recall_at_10": 0.21333333333333335,
+        "mrr": 0.08647209499249411,
+        "knn10_overlap": 0.16166666666666665,
+        "linear_cka_full": 0.25745343558544836,
+        "linear_cka_sub": 0.210577048879347,
+        "spearman_rsa_unit": 0.112169831100204,
+        "zero_label_semantic_transfer": null,
+        "pair_orientation_acc": 0.8566666666666667
+      },
+      "within_pair_delta_static_L75": {
+        "k": 16,
+        "orthogonality_fro_err": 5.408641855856012e-15,
+        "sval_min": 0.9999999999999998,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.27912069646879656,
+        "rigid_cos_std": 0.2476257398227833,
+        "rand_Q_cos_mean": 0.004251035562462433,
+        "shuf_Q_cos_mean": 0.0006114151108987491,
+        "shuf_Q_r10_mean": 0.035666666666666666,
+        "recall_at_1": 0.03,
+        "recall_at_5": 0.12333333333333334,
+        "recall_at_10": 0.23,
+        "mrr": 0.09355330343798068,
+        "knn10_overlap": 0.15699999999999997,
+        "linear_cka_full": 0.25963022811547837,
+        "linear_cka_sub": 0.2106675953194819,
+        "spearman_rsa_unit": 0.09799122538023526,
+        "zero_label_semantic_transfer": null
+      },
+      "within_pair_delta_live_L0_mean": {
+        "k": 16,
+        "orthogonality_fro_err": 4.688685857503017e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000002,
+        "rigid_cos_mean": 0.3807236676519509,
+        "rigid_cos_std": 0.205733152316712,
+        "rand_Q_cos_mean": 0.007679189185295934,
+        "shuf_Q_cos_mean": 0.009474016082758677,
+        "shuf_Q_r10_mean": 0.034666666666666665,
+        "recall_at_1": 0.04,
+        "recall_at_5": 0.16,
+        "recall_at_10": 0.30333333333333334,
+        "mrr": 0.12579764639370572,
+        "knn10_overlap": 0.20299999999999999,
+        "linear_cka_full": 0.32372404597287086,
+        "linear_cka_sub": 0.27194270855896807,
+        "spearman_rsa_unit": 0.18763823455665185,
+        "zero_label_semantic_transfer": null,
+        "pair_orientation_acc": 0.93
+      },
+      "delta_L75_vs_L0_paired": {
+        "mean_a": 0.26632439745898684,
+        "mean_b": 0.3807236676519509,
+        "delta": -0.1143992701929641,
+        "ci95_lo": -0.13912819618543446,
+        "ci95_hi": -0.09012599166665945,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0001999600079984003,
+        "n_clusters": 300,
+        "n_items": 300
+      },
+      "delta_live_vs_static_paired": {
+        "mean_a": 0.26632439745898684,
+        "mean_b": 0.27912069646879656,
+        "delta": -0.012796299009809735,
+        "ci95_lo": -0.02371252911527973,
+        "ci95_hi": -0.0016019348151070701,
+        "p_one_sided": 0.9878024395120976,
+        "p_two_sided": 0.022795440911817635,
+        "n_clusters": 300,
+        "n_items": 300
+      }
+    },
+    "llama8": {
+      "molecule_level_600": {
+        "k": 16,
+        "orthogonality_fro_err": 6.928668124424123e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.000000000000001,
+        "rigid_cos_mean": 0.27822292181266206,
+        "rigid_cos_std": 0.21711571679502997,
+        "rand_Q_cos_mean": 0.0035515763020672166,
+        "shuf_Q_cos_mean": -0.004289579786854912,
+        "shuf_Q_r10_mean": 0.01633333333333333,
+        "recall_at_1": 0.016666666666666666,
+        "recall_at_5": 0.06333333333333334,
+        "recall_at_10": 0.12,
+        "mrr": 0.0541572279864982,
+        "knn10_overlap": 0.09983333333333333,
+        "linear_cka_full": 0.24256022533554994,
+        "linear_cka_sub": 0.20836345407448034,
+        "spearman_rsa_unit": 0.17485294103072635,
+        "zero_label_semantic_transfer": null
+      },
+      "within_pair_delta_live_L75": {
+        "k": 16,
+        "orthogonality_fro_err": 5.5588019378598834e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.3171498190251119,
+        "rigid_cos_std": 0.2648872882996799,
+        "rand_Q_cos_mean": -0.006702001312773166,
+        "shuf_Q_cos_mean": -0.013112589530413169,
+        "shuf_Q_r10_mean": 0.03233333333333333,
+        "recall_at_1": 0.03333333333333333,
+        "recall_at_5": 0.16666666666666666,
+        "recall_at_10": 0.28,
+        "mrr": 0.11165012397015076,
+        "knn10_overlap": 0.18766666666666665,
+        "linear_cka_full": 0.3195279405149598,
+        "linear_cka_sub": 0.25745218853136326,
+        "spearman_rsa_unit": 0.15942326706121804,
+        "zero_label_semantic_transfer": null,
+        "pair_orientation_acc": 0.8833333333333333
+      },
+      "within_pair_delta_static_L75": {
+        "k": 16,
+        "orthogonality_fro_err": 4.4955954386235805e-15,
+        "sval_min": 0.9999999999999994,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.3290434309042839,
+        "rigid_cos_std": 0.27649510091243773,
+        "rand_Q_cos_mean": -0.01019021768307779,
+        "shuf_Q_cos_mean": 0.01512400805434346,
+        "shuf_Q_r10_mean": 0.033666666666666664,
+        "recall_at_1": 0.06,
+        "recall_at_5": 0.19,
+        "recall_at_10": 0.3233333333333333,
+        "mrr": 0.13966255804060296,
+        "knn10_overlap": 0.18300000000000002,
+        "linear_cka_full": 0.3170934971870781,
+        "linear_cka_sub": 0.25930273343599425,
+        "spearman_rsa_unit": 0.13044040614614683,
+        "zero_label_semantic_transfer": null
+      },
+      "within_pair_delta_live_L0_mean": {
+        "k": 16,
+        "orthogonality_fro_err": 6.032008718004494e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.000000000000001,
+        "rigid_cos_mean": 0.3790057523776214,
+        "rigid_cos_std": 0.20758779130109756,
+        "rand_Q_cos_mean": -0.0038038039268863872,
+        "shuf_Q_cos_mean": -0.021001541467875577,
+        "shuf_Q_r10_mean": 0.028333333333333332,
+        "recall_at_1": 0.043333333333333335,
+        "recall_at_5": 0.17333333333333334,
+        "recall_at_10": 0.35333333333333333,
+        "mrr": 0.1383375013462025,
+        "knn10_overlap": 0.19533333333333336,
+        "linear_cka_full": 0.3214637071629405,
+        "linear_cka_sub": 0.2704230060089734,
+        "spearman_rsa_unit": 0.19282883709734952,
+        "zero_label_semantic_transfer": null,
+        "pair_orientation_acc": 0.9366666666666666
+      },
+      "delta_L75_vs_L0_paired": {
+        "mean_a": 0.3171498190251119,
+        "mean_b": 0.3790057523776214,
+        "delta": -0.061855933352509496,
+        "ci95_lo": -0.08388421238722273,
+        "ci95_hi": -0.04007409692841929,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0001999600079984003,
+        "n_clusters": 300,
+        "n_items": 300
+      },
+      "delta_live_vs_static_paired": {
+        "mean_a": 0.3171498190251119,
+        "mean_b": 0.3290434309042839,
+        "delta": -0.011893611879171945,
+        "ci95_lo": -0.026012144238365082,
+        "ci95_hi": 0.0021389269565061744,
+        "p_one_sided": 0.9482103579284143,
+        "p_two_sided": 0.10017996400719856,
+        "n_clusters": 300,
+        "n_items": 300
+      }
+    },
+    "mistral7": {
+      "molecule_level_600": {
+        "k": 16,
+        "orthogonality_fro_err": 5.378914405558849e-15,
+        "sval_min": 0.9999999999999996,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.20093173085002766,
+        "rigid_cos_std": 0.2541675309582357,
+        "rand_Q_cos_mean": 0.0011905707954910805,
+        "shuf_Q_cos_mean": 0.004090248559266297,
+        "shuf_Q_r10_mean": 0.020166666666666666,
+        "recall_at_1": 0.006666666666666667,
+        "recall_at_5": 0.04833333333333333,
+        "recall_at_10": 0.085,
+        "mrr": 0.038582920723208056,
+        "knn10_overlap": 0.064,
+        "linear_cka_full": 0.10735972338603132,
+        "linear_cka_sub": 0.09320605591701377,
+        "spearman_rsa_unit": 0.06810062826953642,
+        "zero_label_semantic_transfer": null
+      },
+      "within_pair_delta_live_L75": {
+        "k": 16,
+        "orthogonality_fro_err": 5.484919378409242e-15,
+        "sval_min": 0.9999999999999997,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.288813762097262,
+        "rigid_cos_std": 0.2649626835944254,
+        "rand_Q_cos_mean": 0.008575759947947428,
+        "shuf_Q_cos_mean": 0.02343835935670932,
+        "shuf_Q_r10_mean": 0.03166666666666666,
+        "recall_at_1": 0.04,
+        "recall_at_5": 0.15666666666666668,
+        "recall_at_10": 0.26,
+        "mrr": 0.11180365384084529,
+        "knn10_overlap": 0.15833333333333333,
+        "linear_cka_full": 0.2581495159665045,
+        "linear_cka_sub": 0.20458713793460157,
+        "spearman_rsa_unit": 0.131315885883596,
+        "zero_label_semantic_transfer": null,
+        "pair_orientation_acc": 0.8366666666666667
+      },
+      "within_pair_delta_static_L75": {
+        "k": 16,
+        "orthogonality_fro_err": 7.974919105038498e-15,
+        "sval_min": 0.999999999999999,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.2881414698229753,
+        "rigid_cos_std": 0.26951948461842556,
+        "rand_Q_cos_mean": -0.010909171656499937,
+        "shuf_Q_cos_mean": -0.022703518236233063,
+        "shuf_Q_r10_mean": 0.028000000000000004,
+        "recall_at_1": 0.03666666666666667,
+        "recall_at_5": 0.16333333333333333,
+        "recall_at_10": 0.26666666666666666,
+        "mrr": 0.11409154633119409,
+        "knn10_overlap": 0.15366666666666667,
+        "linear_cka_full": 0.25973502991531033,
+        "linear_cka_sub": 0.2170716624297742,
+        "spearman_rsa_unit": 0.10969597710321694,
+        "zero_label_semantic_transfer": null
+      },
+      "within_pair_delta_live_L0_mean": {
+        "k": 16,
+        "orthogonality_fro_err": 5.371989902367234e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.3688667924249634,
+        "rigid_cos_std": 0.21098693428848878,
+        "rand_Q_cos_mean": -0.007774631157978379,
+        "shuf_Q_cos_mean": 0.02262671930236685,
+        "shuf_Q_r10_mean": 0.039,
+        "recall_at_1": 0.02666666666666667,
+        "recall_at_5": 0.16333333333333333,
+        "recall_at_10": 0.31333333333333335,
+        "mrr": 0.1202515850646067,
+        "knn10_overlap": 0.21966666666666668,
+        "linear_cka_full": 0.3075556729711262,
+        "linear_cka_sub": 0.2585668242956494,
+        "spearman_rsa_unit": 0.1861784793852527,
+        "zero_label_semantic_transfer": null,
+        "pair_orientation_acc": 0.9133333333333333
+      },
+      "delta_L75_vs_L0_paired": {
+        "mean_a": 0.288813762097262,
+        "mean_b": 0.3688667924249634,
+        "delta": -0.08005303032770149,
+        "ci95_lo": -0.10479863494736977,
+        "ci95_hi": -0.055524185355468644,
+        "p_one_sided": 1.0,
+        "p_two_sided": 0.0001999600079984003,
+        "n_clusters": 300,
+        "n_items": 300
+      },
+      "delta_live_vs_static_paired": {
+        "mean_a": 0.288813762097262,
+        "mean_b": 0.2881414698229753,
+        "delta": 0.0006722922742866465,
+        "ci95_lo": -0.01402095526506766,
+        "ci95_hi": 0.014874036604916267,
+        "p_one_sided": 0.4709058188362327,
+        "p_two_sided": 0.9254149170165967,
+        "n_clusters": 300,
+        "n_items": 300
+      }
+    }
+  },
+  "platonic_hub_L75": {
+    "olmo7__to__qwen7": {
+      "direct_rigid_Q": {
+        "k": 16,
+        "orthogonality_fro_err": 5.6688828743509586e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000009,
+        "rigid_cos_mean": 0.573652070112355,
+        "rigid_cos_std": 0.19991702262792563,
+        "rand_Q_cos_mean": 0.0028882623407932803,
+        "shuf_Q_cos_mean": 0.02010658455455854,
+        "shuf_Q_r10_mean": 0.027500000000000004,
+        "recall_at_1": 0.1625,
+        "recall_at_5": 0.4075,
+        "recall_at_10": 0.5825,
+        "mrr": 0.28797348759441577,
+        "knn10_overlap": 0.22925,
+        "linear_cka_full": 0.39222480937486176,
+        "linear_cka_sub": 0.4408901344237639,
+        "spearman_rsa_unit": 0.43365972388701696,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.87,
+            "pol": 0.8725,
+            "nitro": 0.7175,
+            "hal": 0.8425
+          },
+          "llm_ceiling_joint": 0.475,
+          "rigid_Q_per_axis": {
+            "arom": 0.8025,
+            "pol": 0.8625,
+            "nitro": 0.735,
+            "hal": 0.7575
+          },
+          "rigid_Q_mean_axis": 0.789375,
+          "rigid_Q_joint": 0.39,
+          "ridge_z2h_per_axis": {
+            "arom": 0.87,
+            "pol": 0.86,
+            "nitro": 0.735,
+            "hal": 0.7875
+          },
+          "ridge_z2h_mean_axis": 0.813125,
+          "ridge_z2h_joint": 0.4325,
+          "ridge_z2h_cos": 0.8364266452412443,
+          "shuf_Q_mean_axis": 0.508125,
+          "shuf_Q_joint": 0.055
+        }
+      },
+      "hub_composed_Q": {
+        "orthogonality_fro_err": 7.826377852341286e-15,
+        "rigid_cos_mean": 0.4579448248414589,
+        "recall_at_1": 0.0775,
+        "recall_at_5": 0.2475,
+        "recall_at_10": 0.3475,
+        "mrr": 0.16881313466120232,
+        "fraction_of_direct_cos": 0.7982971712309279
+      }
+    },
+    "olmo7__to__llama8": {
+      "direct_rigid_Q": {
+        "k": 16,
+        "orthogonality_fro_err": 4.498082072834075e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.6255172081379284,
+        "rigid_cos_std": 0.19580451946563487,
+        "rand_Q_cos_mean": -0.0023421047609859633,
+        "shuf_Q_cos_mean": 0.011463868017230028,
+        "shuf_Q_r10_mean": 0.027500000000000004,
+        "recall_at_1": 0.1875,
+        "recall_at_5": 0.4925,
+        "recall_at_10": 0.6275,
+        "mrr": 0.3322713446276073,
+        "knn10_overlap": 0.26325,
+        "linear_cka_full": 0.4864333330015152,
+        "linear_cka_sub": 0.5055315660276799,
+        "spearman_rsa_unit": 0.4963044158601704,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.935,
+            "pol": 0.9625,
+            "nitro": 0.8975,
+            "hal": 0.9325
+          },
+          "llm_ceiling_joint": 0.7525,
+          "rigid_Q_per_axis": {
+            "arom": 0.7725,
+            "pol": 0.84,
+            "nitro": 0.8375,
+            "hal": 0.7875
+          },
+          "rigid_Q_mean_axis": 0.809375,
+          "rigid_Q_joint": 0.4275,
+          "ridge_z2h_per_axis": {
+            "arom": 0.9475,
+            "pol": 0.9325,
+            "nitro": 0.9125,
+            "hal": 0.895
+          },
+          "ridge_z2h_mean_axis": 0.921875,
+          "ridge_z2h_joint": 0.735,
+          "ridge_z2h_cos": 0.8686551858204388,
+          "shuf_Q_mean_axis": 0.498125,
+          "shuf_Q_joint": 0.0675
+        }
+      },
+      "hub_composed_Q": {
+        "orthogonality_fro_err": 8.567251990498914e-15,
+        "rigid_cos_mean": 0.5544280121916971,
+        "recall_at_1": 0.1275,
+        "recall_at_5": 0.3325,
+        "recall_at_10": 0.46,
+        "mrr": 0.23488335614925815,
+        "fraction_of_direct_cos": 0.8863513345094801
+      }
+    },
+    "olmo7__to__mistral7": {
+      "direct_rigid_Q": {
+        "k": 16,
+        "orthogonality_fro_err": 5.053785199430737e-15,
+        "sval_min": 0.9999999999999999,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.6460195522712181,
+        "rigid_cos_std": 0.1892761124128145,
+        "rand_Q_cos_mean": 0.008426444122970236,
+        "shuf_Q_cos_mean": 0.049343048137818216,
+        "shuf_Q_r10_mean": 0.027500000000000004,
+        "recall_at_1": 0.205,
+        "recall_at_5": 0.465,
+        "recall_at_10": 0.65,
+        "mrr": 0.336483341597585,
+        "knn10_overlap": 0.2625,
+        "linear_cka_full": 0.5434362907015793,
+        "linear_cka_sub": 0.5281714852828048,
+        "spearman_rsa_unit": 0.5181673311263492,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8275,
+            "pol": 0.855,
+            "nitro": 0.8725,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.5825,
+          "rigid_Q_per_axis": {
+            "arom": 0.8425,
+            "pol": 0.84,
+            "nitro": 0.82,
+            "hal": 0.805
+          },
+          "rigid_Q_mean_axis": 0.826875,
+          "rigid_Q_joint": 0.4675,
+          "ridge_z2h_per_axis": {
+            "arom": 0.84,
+            "pol": 0.8675,
+            "nitro": 0.8575,
+            "hal": 0.915
+          },
+          "ridge_z2h_mean_axis": 0.87,
+          "ridge_z2h_joint": 0.565,
+          "ridge_z2h_cos": 0.8163429593886832,
+          "shuf_Q_mean_axis": 0.5925,
+          "shuf_Q_joint": 0.12
+        }
+      },
+      "hub_composed_Q": {
+        "orthogonality_fro_err": 8.971533011001849e-15,
+        "rigid_cos_mean": 0.5459788882002665,
+        "recall_at_1": 0.095,
+        "recall_at_5": 0.285,
+        "recall_at_10": 0.4225,
+        "mrr": 0.20211342113531924,
+        "fraction_of_direct_cos": 0.845142977918799
+      }
+    },
+    "qwen7__to__llama8": {
+      "direct_rigid_Q": {
+        "k": 16,
+        "orthogonality_fro_err": 5.12024821377642e-15,
+        "sval_min": 0.9999999999999993,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.6081410476851685,
+        "rigid_cos_std": 0.18924540036126847,
+        "rand_Q_cos_mean": 0.023446731453316605,
+        "shuf_Q_cos_mean": 0.033790183386752506,
+        "shuf_Q_r10_mean": 0.03375,
+        "recall_at_1": 0.16,
+        "recall_at_5": 0.41,
+        "recall_at_10": 0.56,
+        "mrr": 0.2821045832445372,
+        "knn10_overlap": 0.24850000000000003,
+        "linear_cka_full": 0.4516955425509818,
+        "linear_cka_sub": 0.4737037091918106,
+        "spearman_rsa_unit": 0.46570670521482793,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.935,
+            "pol": 0.9625,
+            "nitro": 0.8975,
+            "hal": 0.9325
+          },
+          "llm_ceiling_joint": 0.7525,
+          "rigid_Q_per_axis": {
+            "arom": 0.8375,
+            "pol": 0.8075,
+            "nitro": 0.6575,
+            "hal": 0.7375
+          },
+          "rigid_Q_mean_axis": 0.76,
+          "rigid_Q_joint": 0.3575,
+          "ridge_z2h_per_axis": {
+            "arom": 0.96,
+            "pol": 0.96,
+            "nitro": 0.885,
+            "hal": 0.895
+          },
+          "ridge_z2h_mean_axis": 0.925,
+          "ridge_z2h_joint": 0.73,
+          "ridge_z2h_cos": 0.8696252187428902,
+          "shuf_Q_mean_axis": 0.581875,
+          "shuf_Q_joint": 0.105
+        }
+      },
+      "hub_composed_Q": {
+        "orthogonality_fro_err": 8.636839324677151e-15,
+        "rigid_cos_mean": 0.5031015043522153,
+        "recall_at_1": 0.0625,
+        "recall_at_5": 0.2175,
+        "recall_at_10": 0.3325,
+        "mrr": 0.1510036116970378,
+        "fraction_of_direct_cos": 0.827277662422597
+      }
+    },
+    "qwen7__to__mistral7": {
+      "direct_rigid_Q": {
+        "k": 16,
+        "orthogonality_fro_err": 5.043462614797469e-15,
+        "sval_min": 0.9999999999999992,
+        "sval_max": 1.0000000000000007,
+        "rigid_cos_mean": 0.5993097389782828,
+        "rigid_cos_std": 0.1852436683453515,
+        "rand_Q_cos_mean": -0.011787672315894226,
+        "shuf_Q_cos_mean": 0.014825514270005868,
+        "shuf_Q_r10_mean": 0.028499999999999998,
+        "recall_at_1": 0.1225,
+        "recall_at_5": 0.3675,
+        "recall_at_10": 0.53,
+        "mrr": 0.24419512306983354,
+        "knn10_overlap": 0.20450000000000002,
+        "linear_cka_full": 0.4422117462231531,
+        "linear_cka_sub": 0.4790162947334031,
+        "spearman_rsa_unit": 0.47804486433119747,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8275,
+            "pol": 0.855,
+            "nitro": 0.8725,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.5825,
+          "rigid_Q_per_axis": {
+            "arom": 0.805,
+            "pol": 0.8375,
+            "nitro": 0.64,
+            "hal": 0.7175
+          },
+          "rigid_Q_mean_axis": 0.75,
+          "rigid_Q_joint": 0.34,
+          "ridge_z2h_per_axis": {
+            "arom": 0.83,
+            "pol": 0.88,
+            "nitro": 0.805,
+            "hal": 0.8625
+          },
+          "ridge_z2h_mean_axis": 0.844375,
+          "ridge_z2h_joint": 0.51,
+          "ridge_z2h_cos": 0.8005707398972919,
+          "shuf_Q_mean_axis": 0.465625,
+          "shuf_Q_joint": 0.0375
+        }
+      },
+      "hub_composed_Q": {
+        "orthogonality_fro_err": 7.528514049685039e-15,
+        "rigid_cos_mean": 0.4972694970226116,
+        "recall_at_1": 0.0575,
+        "recall_at_5": 0.21,
+        "recall_at_10": 0.3,
+        "mrr": 0.141211909472319,
+        "fraction_of_direct_cos": 0.8297370536149942
+      }
+    },
+    "llama8__to__mistral7": {
+      "direct_rigid_Q": {
+        "k": 16,
+        "orthogonality_fro_err": 6.017113919557191e-15,
+        "sval_min": 0.9999999999999994,
+        "sval_max": 1.0000000000000004,
+        "rigid_cos_mean": 0.6306004112558408,
+        "rigid_cos_std": 0.1953043298853679,
+        "rand_Q_cos_mean": 0.0251767580966968,
+        "shuf_Q_cos_mean": 0.03294156343169824,
+        "shuf_Q_r10_mean": 0.031,
+        "recall_at_1": 0.19,
+        "recall_at_5": 0.4675,
+        "recall_at_10": 0.6,
+        "mrr": 0.32496914057764154,
+        "knn10_overlap": 0.22625,
+        "linear_cka_full": 0.473047863484187,
+        "linear_cka_sub": 0.4727062012236221,
+        "spearman_rsa_unit": 0.4664269145299211,
+        "zero_label_semantic_transfer": {
+          "llm_ceiling_per_axis": {
+            "arom": 0.8275,
+            "pol": 0.855,
+            "nitro": 0.8725,
+            "hal": 0.9425
+          },
+          "llm_ceiling_joint": 0.5825,
+          "rigid_Q_per_axis": {
+            "arom": 0.87,
+            "pol": 0.9275,
+            "nitro": 0.885,
+            "hal": 0.855
+          },
+          "rigid_Q_mean_axis": 0.884375,
+          "rigid_Q_joint": 0.62,
+          "ridge_z2h_per_axis": {
+            "arom": 0.825,
+            "pol": 0.8925,
+            "nitro": 0.855,
+            "hal": 0.9125
+          },
+          "ridge_z2h_mean_axis": 0.87125,
+          "ridge_z2h_joint": 0.57,
+          "ridge_z2h_cos": 0.8141949723755292,
+          "shuf_Q_mean_axis": 0.473125,
+          "shuf_Q_joint": 0.0475
+        }
+      },
+      "hub_composed_Q": {
+        "orthogonality_fro_err": 7.820289332938046e-15,
+        "rigid_cos_mean": 0.530442943015761,
+        "recall_at_1": 0.0875,
+        "recall_at_5": 0.275,
+        "recall_at_10": 0.4025,
+        "mrr": 0.18768298799717825,
+        "fraction_of_direct_cos": 0.8411712608296336
+      }
+    }
+  },
+  "holm_adjusted": {
+    "broad_L75_gt_L0_p_holm": {
+      "olmo7": 1.0,
+      "qwen7": 1.0,
+      "llama8": 0.03839232153569286,
+      "mistral7": 1.0
+    },
+    "broad_live_vs_static_p_holm": {
+      "olmo7": 0.013797240551889623,
+      "qwen7": 0.01979604079184163,
+      "llama8": 0.0007998400319936012,
+      "mistral7": 0.013797240551889623
+    }
+  }
+}
