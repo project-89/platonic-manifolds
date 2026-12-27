@@ -1,0 +1,239 @@
+{
+  "alpha_fg_diag": 0.75,
+  "alpha_primary": 0.5,
+  "attn_implementation": "sdpa",
+  "batch_size": 60,
+  "bundle_manifest": {
+    "l20_comp_cohort.json": "a6077a2fbb033a6f234397913795dc42a90969f6c2da77043c532bfc9835d180",
+    "lock.json": "ea335c40788591d7a66e2e5d564105c0ac0a79382077a7058226638bb25ece3c",
+    "molecular_l20.npz": "6bc5014b5e73caf7e0bccece6e86ded3ca088715890c6f74f1dd6376305abfd3",
+    "texts.json": "c960952c382dd752f1b35a3d2964268c39bb76a28f1e8b4c9c208e2b14956f01"
+  },
+  "device": "cuda",
+  "experiment": "M2D-L20",
+  "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "models": {
+    "qwen14": {
+      "clause_gate_means": {
+        "comp_1": {
+          "chem": 0.30044016677626906,
+          "layout": 0.31653342041475124,
+          "pol": 0.38302641280897975
+        },
+        "comp_2": {
+          "chem": 0.3079001709078521,
+          "layout": 0.3384120670375203,
+          "pol": 0.3536877620546275
+        },
+        "comp_3": {
+          "chem": 0.32366740434921293,
+          "layout": 0.33466917849984884,
+          "pol": 0.3416634171509383
+        },
+        "comp_4": {
+          "chem": 0.33044547412536585,
+          "layout": 0.30782439162196157,
+          "pol": 0.3617301342526727
+        }
+      },
+      "cut_layer": 36,
+      "elapsed_sec": 1722.9251651763916,
+      "fg_diag": {
+        "fg_comp_direct__stack_add": {
+          "gamma_capped": 4800,
+          "gamma_max": 4.673093773108183,
+          "max_norm_err": 1.1893413898178551e-07
+        },
+        "fg_comp_direct__stack_clause_routed": {
+          "gamma_capped": 4800,
+          "gamma_max": 4.673093773108183,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_direct__stack_clause_routed_a075": {
+          "gamma_capped": 4800,
+          "gamma_max": 4.673093773108183,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_direct__stack_ortho": {
+          "gamma_capped": 4800,
+          "gamma_max": 4.673093773108183,
+          "max_norm_err": 1.1909919805930258e-07
+        },
+        "fg_comp_direct__static_e2e": {
+          "gamma_capped": 4800,
+          "gamma_max": 4.673093773108183,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_direct__swap_C_only": {
+          "gamma_capped": 4800,
+          "gamma_max": 4.673093773108183,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_direct__swap_L_only": {
+          "gamma_capped": 4800,
+          "gamma_max": 4.673093773108183,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_direct__swap_P_only": {
+          "gamma_capped": 4800,
+          "gamma_max": 4.673093773108183,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_direct__unpatched": {
+          "gamma_capped": 0,
+          "gamma_max": 0.0,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_open__stack_add": {
+          "gamma_capped": 6727,
+          "gamma_max": 4.775628923939884,
+          "max_norm_err": 1.189277725188731e-07
+        },
+        "fg_comp_open__stack_clause_routed": {
+          "gamma_capped": 6778,
+          "gamma_max": 4.773539596886567,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_open__stack_clause_routed_a075": {
+          "gamma_capped": 6493,
+          "gamma_max": 4.7953398866244115,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_open__stack_ortho": {
+          "gamma_capped": 6723,
+          "gamma_max": 4.775628923939884,
+          "max_norm_err": 1.1899664542625032e-07
+        },
+        "fg_comp_open__static_e2e": {
+          "gamma_capped": 6833,
+          "gamma_max": 4.773539596886567,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_open__swap_C_only": {
+          "gamma_capped": 6718,
+          "gamma_max": 4.773539596886567,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_open__swap_L_only": {
+          "gamma_capped": 6812,
+          "gamma_max": 4.773539596886567,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_open__swap_P_only": {
+          "gamma_capped": 6717,
+          "gamma_max": 4.792015885546231,
+          "max_norm_err": 0.0
+        },
+        "fg_comp_open__unpatched": {
+          "gamma_capped": 0,
+          "gamma_max": 0.0,
+          "max_norm_err": 0.0
+        }
+      },
+      "geom_audit": {
+        "header_principal_angles_deg": {
+          "chem_vs_layout": [
+            77.94710877700656
+          ],
+          "chem_vs_pol": [
+            87.90808020562365
+          ],
+          "pol_vs_layout": [
+            86.19819047941235
+          ]
+        },
+        "mean_clause_principal_angles_deg": {
+          "chem_vs_layout": [
+            79.45485255102895
+          ],
+          "chem_vs_pol": [
+            88.27009071034581
+          ],
+          "pol_vs_layout": [
+            82.44637788727064
+          ]
+        },
+        "radii": {
+          "chem": {
+            "clause_max_rad": 67.74170378316086,
+            "clause_mean_rad": 34.931977095238075,
+            "clause_min_rad": 11.902732366722153,
+            "header_rad": 14.276324779296948,
+            "n_entries": 91
+          },
+          "layout": {
+            "clause_max_rad": 66.75859734280606,
+            "clause_mean_rad": 26.021731573354327,
+            "clause_min_rad": 9.390127342537888,
+            "header_rad": 15.750626811752603,
+            "n_entries": 88
+          },
+          "pol": {
+            "clause_max_rad": 90.59941380757418,
+            "clause_mean_rad": 41.2499625544163,
+            "clause_min_rad": 10.842398803225272,
+            "header_rad": 14.575798753677901,
+            "n_entries": 97
+          }
+        }
+      },
+      "max_gamma_observed": 4.7953398866244115,
+      "max_norm_match_err": 1.1920890585770394e-07,
+      "max_oracle_tile_spread": 0.0,
+      "preflight": {
+        "active_cached_vs_uncached_step1_max_logit_err": 0.33984375,
+        "active_cached_vs_uncached_token_mismatches_6step": 0,
+        "active_shift": 0.49500131607055664,
+        "active_step1_logit_tol": 0.6484375,
+        "device_vs_numpy_disp_errs": {
+          "stack_add": 1.9073486328125e-06,
+          "stack_clause_routed": 9.5367431640625e-07,
+          "stack_cr_ortho": 1.9073486328125e-06,
+          "stack_ortho": 5.632638931274414e-06
+        },
+        "fg_oracle_tile_mismatches_6step": 0,
+        "fg_sdpa_backend": "MATH",
+        "fg_zero_alpha_mismatches_2step": 0,
+        "fg_zero_alpha_step1_logit_err": 0.0,
+        "max_tile_copy_spread": 0.0,
+        "norm_match_errs": {
+          "stack_add": 1.1655662035536807e-07,
+          "stack_cr_ortho": 7.854573169652213e-08,
+          "stack_ortho": 1.0902250835442828e-07
+        },
+        "tail_vs_full_active_err": 0.0,
+        "tail_vs_full_zero_err": 0.0,
+        "unhooked_cached_vs_uncached_step1_max_logit_err": 0.26171875,
+        "zero_alpha_err": 4.76837158203125e-07
+      },
+      "repo": "Qwen/Qwen2.5-14B-Instruct",
+      "revision": "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8",
+      "total_gamma_capped": 93490,
+      "verified_safetensors_sha256": {
+        "model-00001-of-00008.safetensors": "b477be7572f0ab3ae3cbba38d508cc33e70600b2045669c4ad848051c3432094",
+        "model-00002-of-00008.safetensors": "eb356aacae443e30f52712b1e98fadf206976365e2f5ee886321b0bb38c7cea8",
+        "model-00003-of-00008.safetensors": "cee9dbdf738ce61adb21c70ad5c5585747caaab6457c9ffc3bfa20d73127c2c6",
+        "model-00004-of-00008.safetensors": "b1201a6edcac8ef96a37040524fe37a5a84e446513ed40491e764a37302385fa",
+        "model-00005-of-00008.safetensors": "fbbda3cdee31895d0c57d617449af5579d219df34f3d63f7a23acbfe7fb0a647",
+        "model-00006-of-00008.safetensors": "f7ac652aa101717c97cfeccf5109985cca5b04529b57d3f4d2ec7a802266296b",
+        "model-00007-of-00008.safetensors": "e9115e615b575acb6e8b3a06524b32cbf7f680f07517125e4334f62c3f4acb0d",
+        "model-00008-of-00008.safetensors": "a77f603d8368749c19d3ac9cf2a300e476edcc794ea41af8e473ee12935eadb8"
+      }
+    }
+  },
+  "precision": "bfloat16",
+  "provenance": {
+    "commit": "329e1c7e4f3a38c86b2eb22e22da94f83ee6f92e",
+    "dirty": false,
+    "provenance_mode": "exported_bundle_sha_verified",
+    "self_sha256": "b13a998f2792c125e4ae27e2c9850db05519f79b277ec45e9397ffdca4318070"
+  },
+  "seed": 20261225,
+  "tau_primary": 10.0,
+  "total_elapsed_sec": 1742.7145845890045,
+  "versions": {
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1"
+  }
+}

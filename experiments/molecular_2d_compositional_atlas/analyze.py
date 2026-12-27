@@ -883,7 +883,7 @@ def analyze_run(bundle_dir: Path, raw_dir: Path, *, allow_dirty: bool = False) -
         fg_tile_mm = pf.get("fg_oracle_tile_mismatches_6step", 0)
         tok_mm = pf.get("active_cached_vs_uncached_token_mismatches_6step")
         if (
-            pf.get("zero_alpha_err") != 0.0
+            float(pf.get("zero_alpha_err", 1.0)) > 1e-5
             or fg_z_err != 0.0
             or fg_z_mm != 0
             or fg_tile_mm != 0

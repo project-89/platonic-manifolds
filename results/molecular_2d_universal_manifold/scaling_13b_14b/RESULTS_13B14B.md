@@ -1,0 +1,38 @@
+# M2D-L21 · 50,000-Molecule Universal Sphere Scaling (`7B → 13B/14B`: `olmo13` + `qwen14`)
+
+- **Evidence Tier:** `PRELIMINARY / EXPLORATORY`
+- **Sealed 50K Sphere Bundle (Bundle Provenance):** Exact byte-identical `M2D-L21` bundle (`manifest.json` SHA-256 `fb5b32cfa3a024ebf71b85255ca370228a85a8fde5a7b62c27a7920cb12ff563`, locked at commit `d9a0c1be`, `dirty: false`, zero edits to molecular physics, zero scaffold overlap: Benchmark A `400` CAL → `400` unseen 16-way TEST; Benchmark B `300` CAL pairs → `300` unseen identical-formula TEST pairs).
+- **Hardware:** NVIDIA RTX PRO 6000 Blackwell Server Edition (`G4`, native `bfloat16`, `torch 2.14.1+cu130`, `transformers 5.24.1`).
+- **Runner Provenance & Preflight Disclosures (Including Broad Free-Gen KV-Cache Parity):**
+  - `olmo13` (`cut30`) ran on locked commit `80774ee7` (`sha256: aff5072d4371...`, `fc_routed_zero_alpha_err = 0.0` on both Benchmark A & B, `max_norm_err = 6.34e-09`, surgical FG cached-vs-uncached diffs `0/480`).
+  - `qwen14` (`cut36`) ran on commit `d07c97b48d5e16459139c317ed9f6446269f5959` (`sha256: ecf6c8f7ada7...`, 1-line preflight-only tolerance `0.0 → 1e-5` for the 1-ULP Blackwell float32 residual — zero changes to physics, steering, or scoring math: Benchmark A `fc_routed_zero_alpha_err = 0.0`, Benchmark B `fc_routed_zero_alpha_err = 4.768e-07`, `max_norm_err = 1.83e-08`, surgical FG diffs `0/480`).
+  - **Material Benchmark A broad free-generation preflight disclosure:** In option-naming broad generation (`B = 40`, 8-token preflight), cached-vs-uncached token differences were **`14/320` (`4.375%`)** on `olmo13` (active step-1 logit error `0.25` vs `0.3125` tol) and **`20/320` (`6.25%`)** on `qwen14` (active step-1 logit error `0.50` vs `0.78125` tol). Both exceed the original `d9a0c1be` 2% token-diff ceiling while passing the amended `3b29ef76` step-1 BF16 logit rule; both `A4_fg` passes below are qualified accordingly (whereas Benchmark B surgical preflight achieved `0/480` token diffs on both models).
+- **Independent Audit:** Cold-start post-run audit by Astra (`gpt-6.3-astra`) verified `0 P0`, byte-for-byte replay of `summary_4models.json`, and all SHA-256 receipts (see `AUDIT_ASTRA_13B14B.md`).
+
+## Headline 7B → 13B/14B Findings on the Single 50,000-Molecule ZeroNN Sphere
+
+1. **Benchmark B (Surgical Identical-Formula Twins Driven by the Single 50K Sphere) Surged in Both Families:**
+   - **`Qwen2.5-7B → 14B`:** `29.79% → 59.58%` (**literally doubled: `+29.79 pp`**, `95.3%` of its `62.50%` oracle; `raw_lp` climbed `14.46% → 19.83%`).
+   - **`OLMo-2-7B → 13B`:** `45.67% → 55.08%` (**`+9.42 pp`** [`+9.4167 pp`], `88.1%` of its `62.50%` oracle; `raw_lp = 22.17%`).
+   - **First Statistically Significant Living > Static Win on Benchmark B (`OLMo-2-13B`) — Mechanistically Decomposed:**
+     - `univ50k_live` (`55.08%`) beat `univ50k_static` (`53.75%`) by **`+1.33 pp` (`95% CI [+0.62, +2.04]`, `LIVE_WIN`)**.
+     - Crucially, the exact three-way causal decomposition (`live` vs `settled_fixedq` vs `static`) shows **`settled_fixedq` (`55.58%`) beat `static` (`53.75%`) by `+1.83 pp [+1.12, +2.58]`**, while `live − settled_fixedq = -0.50 pp [-1.12, +0.08]` (`PARITY`). Matching `M2D-L22` Part 1, the gain over `static` comes from **coupled-oscillator phase settling on the 50K sphere**, with no independently resolved extra benefit from query-edge plasticity (`dK/dt`) here. All other `live` vs `static` cells across Benchmark A and `qwen14` remain at `PARITY`.
+2. **Benchmark A (16-Way Broad Organic Chemistry): `Qwen2.5-14B` Passed `A1`, and BOTH 13B/14B Models Passed `A4_fg` (`3/4` Swaps) — With Crucial Decoupling Contrast Between OLMo and Qwen:**
+   - **Forced Choice (`A1`):** `qwen14` lifted `12.19% → 17.63%` (`17.625%`, `oracle 14.06% → 20.31%`, `raw_lp 4.81% → 8.38%`), flipping `A1` from `False → True`. `olmo13` held `25.75%` (`raw_lp` rose `7.00% → 8.50%`, beating `desc_15d` `22.56%` by `+3.19 pp`), though `A2` (`False` on both 13B/14B) still misses full 4-axis threshold simultaneously.
+   - **Option-Naming Direct Broad Generation (`A4_fg`, qualified by the broad BF16 KV-cache preflight above):** At 7B, BOTH `olmo7` and `qwen7` failed `A4_fg` (`False`), stayed frozen at `arom = 50.0%`, emitted only **2** distinct semantic 4-tuples (`olmo7` used `non-halogenated` and `halogen-free` synonymously), and locked polarity and nitrogen together **`160/160` (`100%`)** of the time. At 13B/14B, **BOTH models passed `A4_fg = True` (`3/4` single-dial swaps reversing; `olmo13` passes arom/pol/nitro; `qwen14` passes arom/nitro/hal while polarity misses its required lower CI)**, and both tripled semantic diversity (`2 → 6` distinct 4-tuples) — **but their polarity–nitrogen decoupling differed sharply**:
+     - **`OLMo-2-13B` (convincing joint decoupling):** `exact_4of4` jumped **`11.2% → 19.4%`** (unpatched `6.2%`), **unlocked aromaticity (`50.0% → 90.6%`)**, and produced **`20/160` (`12.5%`) `pol != nitro` outputs — of which `17/20` got BOTH differing traits right!**
+     - **`Qwen2.5-14B` (literal coupling break only, `0/11` joint accuracy on discordant rows):** Unlocked aromaticity (`50.0% → 70.0%`), `exact_4of4 = 8.8%` (`9.4%` at `a075`), and produced **`11/160` (`6.875%`) `pol != nitro` outputs — of which `0/11` got both differing traits right** (all 11 were polar/nitrogen-free descriptions of nonpolar/nitrogen-free molecules; row 97 says *"nonpolar and oil-loving, does not contain nitrogen"* = both negative).
+3. **Honest Failure on Benchmark B Surgical Direct Free-Gen (`B3_fg = False` on Both 13B/14B):**
+   - Mirroring `M2D-L20 fg_comp_direct`, `olmo13` hedged layout in `240/240` outputs (`161` `"ortho or para"` vs `79` `"ortho or meta"` → `0.0%` conflict-rejected exact 3/3) and `qwen14` locked onto its greedy `"pyridine ring, is polar and water-loving"` opening prior in `240/240` outputs (`8.3%` [`20/240`] exact 3/3, `0/40` ortho/para pair mastery).
+
+## Compact 4-Model Summary Table (`M2D-L21`, Same Sealed 50K Sphere)
+
+| Model | Bench A 16-Way `live` (`oracle` / `raw` / `stat` / `desc15d`) | Bench A Gates (`A1/A2/A3/A4`) | Bench A Option-Naming `FG 4/4` (`arom/pol/nitro/hal`, `pol!=nitro` [both right]) | Bench B 8-Way Twins `live` (`oracle` / `raw` / `sfq` / `stat`) | Bench B `Live − Stat` (`Settle − Stat` / `CLR − SFQ`) | Bench B `FG 3/3` (`a075`) |
+|---|---|---|---|---|---|---|
+| `OLMo-2-7B` | `26.25%` (`39.06` / `7.00` / `26.25` / `25.81%`) | `T / T / F / F` | `11.2%` (`50/89/43/50%`, `0/160`) | `45.67%` (`44.79` / `28.38` / `45.54` / `45.38%`) | `+0.29 pp` (`+0.17` / `+0.12`) | `20.4%` (`30.8%`) |
+| **`OLMo-2-13B`** | `25.75%` (`37.50` / `8.50` / `26.31` / `22.56%`) | `T / F / F / T†` | **`19.4%` (`91/70/63/50%`, `20/160` [17/20])** | **`55.08%`** (`62.50` / `22.17` / `55.58` / `53.75%`) | **`+1.33 pp*` (`+1.83*` / `-0.50`)** | `0.0%` (`0.0%`) |
+| `Qwen2.5-7B` | `12.19%` (`14.06` / `4.81` / `12.06` / `11.31%`) | `F / F / F / F` | `12.5%` (`50/79/64/50%`, `0/160`) | `29.79%` (`31.25` / `14.46` / `29.92` / `30.21%`) | `-0.42 pp` (`-0.29` / `-0.12`) | `22.1%` (`21.7%`) |
+| **`Qwen2.5-14B`** | **`17.63%`** (`20.31` / `8.38` / `17.44` / `17.19%`) | **`T / F / F / T†`** | `8.8%` (`70/51/58/53%`, `11/160` [0/11]) | **`59.58%`** (`62.50` / `19.83` / `59.71` / `59.13%`) | `+0.46 pp` (`+0.58` / `-0.12`) | `8.3%` (`9.2%`) |
+
+*\*95% CI strictly above 0 (`LIVE_WIN`: `[+0.62, +2.04]`, `settle_vs_static`: `[+1.12, +2.58]`, `clr_vs_sfq`: `[-1.12, +0.08]` parity).*  
+*†Qualified by broad BF16 KV-cache preflight token differences (`olmo13`: `14/320` = `4.375%`, `qwen14`: `20/320` = `6.25%`, both passing the amended `3b29ef76` step-1 logit rule).*
