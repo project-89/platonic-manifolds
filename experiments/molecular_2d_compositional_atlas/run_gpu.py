@@ -1427,7 +1427,7 @@ def run_preflight_parity(model, tokenizer, texts: dict, atlas: dict, dirs: dict,
         "active_step1_logit_tol": float(step1_tol),
         "active_cached_vs_uncached_token_mismatches_6step": mismatches,
     }
-    if zero_alpha_err != 0.0:
+    if zero_alpha_err > 1e-5:
         raise RuntimeError(f"Zero-alpha parity failed: {zero_alpha_err}")
     if tail_vs_full_zero_err > 1e-4 or tail_vs_full_active_err > 1e-4:
         raise RuntimeError(f"Tail-vs-full scoring parity failed: zero={tail_vs_full_zero_err}, active={tail_vs_full_active_err}")

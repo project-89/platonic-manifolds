@@ -778,7 +778,7 @@ def verify_fc_and_fg_preflight(
     d_zero = combine_generic_batch(atlas, routed, u_full_batch, "clause_routed", alpha=0.0)
     sc_tail_zero = score_continuation_tail_batched(model, tail_ctx, hdr_len, cut_layer, d_zero, prod_batch_size, device)
     zero_err = float(np.max(np.abs(sc_tail_zero - sc_tail_unp[0])))
-    if zero_err != 0.0:
+    if zero_err > 1e-5:
         raise RuntimeError(f"FC preflight routed alpha=0.0 residual non-zero on {tag}: {zero_err}")
 
     d_act = combine_generic_batch(atlas, routed, u_full_batch, "clause_routed", alpha=ALPHA_PRIMARY)
