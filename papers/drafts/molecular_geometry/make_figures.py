@@ -755,6 +755,281 @@ def make_fig8(ev: dict) -> None:
     plt.close(fig)
 
 
+# ---------------------------------------------------------------------------
+# Figure 9: 7B -> 13B/14B Scaling on M2D-L20 & M2D-L21 (2x2 readable layout)
+# ---------------------------------------------------------------------------
+def make_fig9(ev: dict) -> None:
+    root_res = HERE.parent.parent.parent / "results"
+    s20 = json.loads((root_res / "molecular_2d_compositional_atlas/scaling_13b_14b/summary_4models.json").read_text())
+    s21 = json.loads((root_res / "molecular_2d_universal_manifold/scaling_13b_14b/summary_4models.json").read_text())
+
+    fig = plt.figure(figsize=(7.9, 5.75))
+    gs_outer = fig.add_gridspec(2, 1, height_ratios=[1.05, 1.0], hspace=0.46)
+    gs_top = gs_outer[0].subgridspec(1, 2, width_ratios=[1.18, 1.0], wspace=0.34)
+    gs_bot = gs_outer[1].subgridspec(1, 3, width_ratios=[0.88, 0.46, 1.12], wspace=0.10)
+    axA = fig.add_subplot(gs_top[0, 0])
+    axB = fig.add_subplot(gs_top[0, 1])
+    axC = fig.add_subplot(gs_bot[0, 0])
+    axD = fig.add_subplot(gs_bot[0, 2])
+
+    BLUE_LT = "#93C5FD"
+    TEAL_LT = "#5EEAD4"
+
+    # ---- Panel A: 8-Way Compositional Jump (7B -> 13B/14B) ----
+    groups = ["OLMo-2\nL20", "Qwen2.5\nL20", "OLMo-2\n50K", "Qwen2.5\n50K"]
+    v7 = [
+        s20["models"]["olmo7"]["fc_arms"]["stack_clause_routed"]["joint_8way"]["val"] * 100,
+        s20["models"]["qwen7"]["fc_arms"]["stack_clause_routed"]["joint_8way"]["val"] * 100,
+        s21["models"]["olmo7"]["benchmark_B_surgical_8way_on_50k"]["fc_table"]["univ50k_live"]["prior_cal_8way"]["mean"] * 100,
+        s21["models"]["qwen7"]["benchmark_B_surgical_8way_on_50k"]["fc_table"]["univ50k_live"]["prior_cal_8way"]["mean"] * 100,
+    ]
+    v14 = [
+        s20["models"]["olmo13"]["fc_arms"]["stack_clause_routed"]["joint_8way"]["val"] * 100,
+        s20["models"]["qwen14"]["fc_arms"]["stack_clause_routed"]["joint_8way"]["val"] * 100,
+        s21["models"]["olmo13"]["benchmark_B_surgical_8way_on_50k"]["fc_table"]["univ50k_live"]["prior_cal_8way"]["mean"] * 100,
+        s21["models"]["qwen14"]["benchmark_B_surgical_8way_on_50k"]["fc_table"]["univ50k_live"]["prior_cal_8way"]["mean"] * 100,
+    ]
+    o7 = [
+        s20["models"]["olmo7"]["oracle_8way_joint"] * 100,
+        s20["models"]["qwen7"]["oracle_8way_joint"] * 100,
+        s21["models"]["olmo7"]["benchmark_B_surgical_8way_on_50k"]["fc_table"]["oracle_12"]["prior_cal_8way"]["mean"] * 100,
+        s21["models"]["qwen7"]["benchmark_B_surgical_8way_on_50k"]["fc_table"]["oracle_12"]["prior_cal_8way"]["mean"] * 100,
+    ]
+    o14 = [
+        s20["models"]["olmo13"]["oracle_8way_joint"] * 100,
+        s20["models"]["qwen14"]["oracle_8way_joint"] * 100,
+        s21["models"]["olmo13"]["benchmark_B_surgical_8way_on_50k"]["fc_table"]["oracle_12"]["prior_cal_8way"]["mean"] * 100,
+        s21["models"]["qwen14"]["benchmark_B_surgical_8way_on_50k"]["fc_table"]["oracle_12"]["prior_cal_8way"]["mean"] * 100,
+    ]
+    xa = np.arange(len(groups))
+    w = 0.36
+    axA.bar(xa - w / 2, v7, w, color=[BLUE_LT, TEAL_LT, BLUE_LT, TEAL_LT], edgecolor=DARK, lw=0.6)
+    axA.bar(xa + w / 2, v14, w, color=[BLUE, TEAL, BLUE, TEAL], edgecolor=DARK, lw=0.6)
+    axA.scatter(xa - w / 2, o7, marker="D", s=22, facecolor="white", edgecolor=DARK, lw=1.0, zorder=5)
+    axA.scatter(xa + w / 2, o14, marker="D", s=22, facecolor="white", edgecolor=DARK, lw=1.0, zorder=5)
+    axA.axhline(12.5, color=SLATE, ls="--", lw=1.0)
+    for xi, a7, a14, or7, or14 in zip(xa, v7, v14, o7, o14):
+        top_pair = max(a7, a14, or7, or14)
+        axA.text(xi - w / 2, a7 - 4.2, f"{a7:.1f}", ha="center", va="top", fontsize=7.0, fontweight="bold", color=DARK)
+        axA.text(xi + w / 2, a14 - 4.2, f"{a14:.1f}", ha="center", va="top", fontsize=7.1, fontweight="bold", color="white")
+        axA.text(xi, top_pair + 3.4, f"+{a14 - a7:.1f}", ha="center", va="bottom",
+                 fontsize=7.3, fontweight="bold", color=RUST,
+                 bbox=dict(boxstyle="round,pad=0.14", fc="#FFF7ED", ec="#FDBA74", lw=0.7))
+    axA.set_xticks(xa)
+    axA.set_xticklabels(groups, fontsize=8.0)
+    axA.set_ylabel("8-way prior_cal (%)")
+    axA.set_ylim(0, 92)
+    axA.set_title("A. 8-Way Compositional Jump (pp gain)", fontsize=9.2)
+    h_7 = mpatches.Patch(facecolor="#CBD5E1", edgecolor=DARK, lw=0.6, label="7B")
+    h_14 = mpatches.Patch(facecolor=SLATE, edgecolor=DARK, lw=0.6, label="13B / 14B")
+    h_ora = plt.Line2D([0], [0], marker="D", color="none", markerfacecolor="white", markeredgecolor=DARK, ms=4.6, label="Oracle")
+    h_ch = plt.Line2D([0], [0], color=SLATE, ls="--", lw=1.0, label="Chance")
+    axA.legend(handles=[h_7, h_14, h_ora, h_ch], loc="upper center", ncol=4, frameon=True,
+               facecolor="white", edgecolor="#E2E8F0", fontsize=6.7, columnspacing=0.65, handlelength=1.1, handletextpad=0.35)
+
+    # ---- Panel B: Downstream P -> C Coupling Collapse (L20) ----
+    def pc_swing(mk: str) -> float:
+        pri = s20["models"][mk]["fc_arms"]["stack_clause_routed"]["by_stratum"]
+        swp = s20["models"][mk]["fc_arms"]["swap_P_only"]["by_stratum"]
+        return float(np.mean([abs(swp[st]["acc_C"] - pri[st]["acc_C"]) * 100.0 for st in pri]))
+
+    sw_o7, sw_o13 = pc_swing("olmo7"), pc_swing("olmo13")
+    sw_q7, sw_q14 = pc_swing("qwen7"), pc_swing("qwen14")
+    xb = np.array([0.0, 1.0])
+    wb = 0.30
+    axB.bar(xb - wb / 2, [sw_q7, sw_o7], wb, color=[TEAL_LT, BLUE_LT], edgecolor=DARK, lw=0.6)
+    axB.bar(xb + wb / 2, [sw_q14, sw_o13], wb, color=[TEAL, BLUE], edgecolor=DARK, lw=0.6)
+    axB.text(0 - wb / 2, sw_q7 + 1.5, f"{sw_q7:.1f}", ha="center", va="bottom", fontsize=7.6, color=SLATE)
+    axB.text(0 + wb / 2, sw_q14 + 1.5, f"{sw_q14:.1f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=DARK)
+    axB.text(1 - wb / 2, sw_o7 + 1.5, f"{sw_o7:.1f}", ha="center", va="bottom", fontsize=7.6, color=SLATE)
+    axB.text(1 + wb / 2, sw_o13 + 1.5, f"{sw_o13:.1f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=DARK)
+    axB.text(0.28, 37.0, "8.2× drop", ha="center", va="center", fontsize=7.6, fontweight="bold", color=TEAL,
+             bbox=dict(boxstyle="round,pad=0.18", fc="#F0FDFA", ec="#5EEAD4", lw=0.8))
+    axB.text(1.00, 25.0, "7.5× drop", ha="center", va="center", fontsize=7.6, fontweight="bold", color=BLUE,
+             bbox=dict(boxstyle="round,pad=0.18", fc="#EFF6FF", ec="#93C5FD", lw=0.8))
+    axB.set_xticks(xb)
+    axB.set_xticklabels(["Qwen2.5\n7B → 14B", "OLMo-2\n7B → 13B"], fontsize=8.0)
+    axB.set_ylabel("Mean |ΔC| (pp)")
+    axB.set_xlim(-0.48, 1.48)
+    axB.set_ylim(0, 72)
+    axB.set_title("B. P → C Prior Cross-Talk (L20)", fontsize=9.2)
+
+    # ---- Panel C: Clause Routing vs. Norm-Matched Addition (L20) ----
+    def cr_stat(mk: str):
+        c = s20["models"][mk]["mech_contrasts"]["clause_routing_vs_add_matched"]
+        return c["val"] * 100.0, c["lo"] * 100.0, c["hi"] * 100.0
+
+    cr_o7, cr_o13 = cr_stat("olmo7"), cr_stat("olmo13")
+    cr_q7, cr_q14 = cr_stat("qwen7"), cr_stat("qwen14")
+    axC.axhline(0.0, color=SLATE, ls="--", lw=1.0)
+    vals_c7 = [cr_q7[0], cr_o7[0]]
+    vals_c14 = [cr_q14[0], cr_o13[0]]
+    err7 = [[cr_q7[0] - cr_q7[1], cr_o7[0] - cr_o7[1]], [cr_q7[2] - cr_q7[0], cr_o7[2] - cr_o7[0]]]
+    err14 = [[cr_q14[0] - cr_q14[1], cr_o13[0] - cr_o13[1]], [cr_q14[2] - cr_q14[0], cr_o13[2] - cr_o13[0]]]
+    axC.bar(xb - wb / 2, vals_c7, wb, yerr=err7, capsize=2.8, error_kw={"lw": 1.0},
+            color=[TEAL_LT, BLUE_LT], edgecolor=DARK, lw=0.6)
+    axC.bar(xb + wb / 2, vals_c14, wb, yerr=err14, capsize=2.8, error_kw={"lw": 1.0},
+            color=[TEAL, BLUE], edgecolor=DARK, lw=0.6)
+    axC.text(0 - wb / 2, cr_q7[2] + 1.0, f"{cr_q7[0]:+.1f}", ha="center", va="bottom", fontsize=7.6, color=SLATE)
+    axC.text(0 + wb / 2, cr_q14[2] + 1.0, f"{cr_q14[0]:+.1f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=DARK)
+    axC.text(1 - wb / 2, cr_o7[1] - 1.2, f"{cr_o7[0]:+.1f}", ha="center", va="top", fontsize=7.6, color=SLATE)
+    axC.text(1 + wb / 2, cr_o13[2] + 1.0, f"{cr_o13[0]:+.1f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=DARK)
+    axC.set_xticks(xb)
+    axC.set_xticklabels(["Qwen2.5\n7B → 14B", "OLMo-2\n7B → 13B"], fontsize=8.0)
+    axC.set_ylabel("Δ vs. Add (pp)")
+    axC.set_xlim(-0.48, 1.48)
+    axC.set_ylim(-13, 22)
+    axC.set_title("C. Clause Routing vs. Add (L20)", fontsize=9.2)
+
+    # ---- Panel D: 50K Sphere Settling Decomposition (L21 Surgical) ----
+    rows_d = [
+        ("OLMo-13B: Live − Static", s21["models"]["olmo13"]["living_vs_static"]["surgical_8way_live_vs_static"], BLUE, True),
+        ("OLMo-13B: Settle − Static", s21["models"]["olmo13"]["living_vs_static"]["surgical_8way_settle_vs_static"], BLUE, True),
+        ("OLMo-13B: Live − Settled", s21["models"]["olmo13"]["living_vs_static"]["surgical_8way_clr_vs_settled_fixedq"], BLUE, False),
+        ("Qwen-14B: Live − Static", s21["models"]["qwen14"]["living_vs_static"]["surgical_8way_live_vs_static"], TEAL, False),
+        ("Qwen-14B: Settle − Static", s21["models"]["qwen14"]["living_vs_static"]["surgical_8way_settle_vs_static"], TEAL, False),
+        ("Qwen-14B: Live − Settled", s21["models"]["qwen14"]["living_vs_static"]["surgical_8way_clr_vs_settled_fixedq"], TEAL, False),
+        ("OLMo-7B: Live − Static", s21["models"]["olmo7"]["living_vs_static"]["surgical_8way_live_vs_static"], "#60A5FA", False),
+        ("Qwen-7B: Live − Static", s21["models"]["qwen7"]["living_vs_static"]["surgical_8way_live_vs_static"], "#2DD4BF", False),
+    ]
+    yd = np.arange(len(rows_d))
+    axD.axhspan(-0.45, 1.45, color="#EFF6FF", alpha=0.85, zorder=0)
+    axD.axhline(5.5, color="#CBD5E1", ls=":", lw=1.0)
+    axD.axvline(0.0, color=SLATE, ls="--", lw=1.1)
+    for yi, (lbl, rec, col, sig) in enumerate(rows_d):
+        m = rec["mean"] * 100.0
+        lo = rec["ci95"][0] * 100.0
+        hi = rec["ci95"][1] * 100.0
+        mk = "s" if sig else "o"
+        axD.errorbar(m, yi, xerr=[[m - lo], [hi - m]], fmt=mk, color=col, ecolor=col,
+                     capsize=2.8, lw=1.5 if sig else 1.2, ms=4.8 if sig else 4.0, zorder=4)
+        if sig:
+            axD.text(hi + 0.14, yi, f"{m:+.2f}*", va="center", ha="left", fontsize=7.5, fontweight="bold", color=BLUE)
+    axD.set_yticks(yd)
+    axD.set_yticklabels([r[0] for r in rows_d], fontsize=7.4)
+    axD.invert_yaxis()
+    axD.set_xlim(-1.75, 4.10)
+    axD.set_xlabel("Paired accuracy diff (pp, 95% CI)")
+    axD.set_title("D. 50K Sphere Settling Decomposition", fontsize=9.2)
+
+    fig.savefig(FIG_DIR / "fig9_scaling_7b_to_14b.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
+# ---------------------------------------------------------------------------
+# Figure 10: M2D-L22 Orthogonal Rotation & 4-Family Composition (2-row readable layout)
+# ---------------------------------------------------------------------------
+def make_fig10(ev: dict) -> None:
+    root_res = HERE.parent.parent.parent / "results/molecular_2d_rigid_rotation"
+    p1 = json.loads((root_res / "part1_rigid_overlap_summary.json").read_text())
+    p2 = json.loads((root_res / "part2_causal_rigid_steering_summary.json").read_text())
+
+    fig = plt.figure(figsize=(7.8, 5.95))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.02, 1.08], height_ratios=[1.05, 1.0],
+                          hspace=0.46, wspace=0.34)
+    axA = fig.add_subplot(gs[0, 0])
+    axB = fig.add_subplot(gs[0, 1])
+    axC = fig.add_subplot(gs[1, :])
+
+    # Distinct palette for Panels A-B so Blue/Teal belong strictly to OLMo/Qwen in Panel C!
+    INDIGO = "#4F46E5"
+    VIOLET = "#8B5CF6"
+    NAVY = "#1E1B4B"
+
+    # ---- Panel A: Shared-Map Composition (4 Families, L75, k=16) ----
+    pairs = [
+        ("olmo7__to__llama8", "OLMo → Llama"),
+        ("olmo7__to__mistral7", "OLMo → Mistral"),
+        ("llama8__to__mistral7", "Llama → Mistral"),
+        ("qwen7__to__mistral7", "Qwen → Mistral"),
+        ("qwen7__to__llama8", "Qwen → Llama"),
+        ("olmo7__to__qwen7", "OLMo → Qwen"),
+    ]
+    ya = np.arange(len(pairs))
+    h = 0.36
+    direct_cos = [p1["platonic_hub_L75"][k]["direct_rigid_Q"]["rigid_cos_mean"] for k, _ in pairs]
+    hub_cos = [p1["platonic_hub_L75"][k]["hub_composed_Q"]["rigid_cos_mean"] for k, _ in pairs]
+    fracs = [p1["platonic_hub_L75"][k]["hub_composed_Q"]["fraction_of_direct_cos"] * 100.0 for k, _ in pairs]
+    shuf_mean = float(np.mean([p1["platonic_hub_L75"][k]["direct_rigid_Q"]["shuf_Q_cos_mean"] for k, _ in pairs]))
+
+    axA.barh(ya - h / 2, direct_cos, h, color="#CBD5E1", edgecolor=DARK, lw=0.6, label="Direct Q*")
+    axA.barh(ya + h / 2, hub_cos, h, color=INDIGO, edgecolor=DARK, lw=0.6, label="Via 50K sphere")
+    axA.axvline(shuf_mean, color=SLATE, ls="--", lw=1.0, label="Shuffled")
+    for yi, dc, hc, fr in zip(ya, direct_cos, hub_cos, fracs):
+        axA.text(max(dc, hc) + 0.015, yi + 0.02, f"{fr:.1f}%", va="center", ha="left",
+                 fontsize=7.3, fontweight="bold", color=INDIGO)
+    axA.set_yticks(ya)
+    axA.set_yticklabels([lbl for _, lbl in pairs], fontsize=7.8)
+    axA.set_ylim(5.65, -1.90)
+    axA.set_xlim(0, 0.84)
+    axA.set_xlabel("Mean rigid O(16) cosine (400 unseen)")
+    axA.set_title("A. Shared-Map Composition (L75)", fontsize=9.2)
+    axA.legend(loc="upper center", ncol=3, frameon=True, facecolor="white", edgecolor="#E2E8F0",
+               fontsize=6.6, columnspacing=0.6, handlelength=1.1, handletextpad=0.35)
+
+    # ---- Panel B: L0 Control, Static/Live/Settled & Desc15D Baseline ----
+    m_keys = [("olmo7", "OLMo-2\n7B"), ("qwen7", "Qwen2.5\n7B"),
+              ("llama8", "Llama-3.1\n8B"), ("mistral7", "Mistral\nv0.3")]
+    xb = np.arange(len(m_keys))
+    wb = 0.16
+    v_l0 = [p1["broad_depth_sweep"][m]["L0_mean"]["rigid_cos_mean"] for m, _ in m_keys]
+    v_st = [p1["broad_manifold_comparison_L75"][m]["static"]["rigid_cos_mean"] for m, _ in m_keys]
+    v_lv = [p1["broad_manifold_comparison_L75"][m]["live"]["rigid_cos_mean"] for m, _ in m_keys]
+    v_sq = [p1["broad_manifold_comparison_L75"][m]["settled_fixedq"]["rigid_cos_mean"] for m, _ in m_keys]
+    v_d15 = [p1["broad_manifold_comparison_L75"][m]["desc15d"]["rigid_cos_mean"] for m, _ in m_keys]
+
+    axB.bar(xb - 2.0 * wb, v_l0, wb, color="#E2E8F0", edgecolor=SLATE, lw=0.55, hatch="///", label="L0 prompt")
+    axB.bar(xb - 1.0 * wb, v_st, wb, color="#94A3B8", edgecolor=DARK, lw=0.55, label="Static")
+    axB.bar(xb + 0.0 * wb, v_lv, wb, color=VIOLET, edgecolor=DARK, lw=0.55, label="Live (*4/4>Stat)")
+    axB.bar(xb + 1.0 * wb, v_sq, wb, color=NAVY, edgecolor=DARK, lw=0.55, label="Settled")
+    axB.bar(xb + 2.0 * wb, v_d15, wb, color=AMBER, edgecolor=DARK, lw=0.55, label="Desc15D (4/4)")
+    for xi, lv in zip(xb, v_lv):
+        axB.text(xi, lv + 0.009, "*", ha="center", va="bottom", fontsize=9.2, fontweight="bold", color=VIOLET)
+    axB.set_xticks(xb)
+    axB.set_xticklabels([lbl for _, lbl in m_keys], fontsize=7.8)
+    axB.set_ylabel("Rigid cosine (Mol → LLM)")
+    axB.set_ylim(0, 0.62)
+    axB.set_title("B. Controls & Spherical Settling (L75)", fontsize=9.2)
+    axB.legend(loc="upper center", ncol=3, frameon=True, facecolor="white", edgecolor="#E2E8F0",
+               fontsize=6.3, columnspacing=0.45, handlelength=1.0, handletextpad=0.3)
+
+    # ---- Panel C: Part 2 Causal 16-Way Score Shifts (Full Width, All 7 Key Arms) ----
+    arms_c = [
+        ("ridge_W_live", "Ridge"),
+        ("rigid_stiefel_live", "Stiefel Live\n(VᵀV = I)"),
+        ("rigid_stiefel_static", "Stiefel\nStatic"),
+        ("rigid_pca4_live", "Top-4 PCA\nO(4)"),
+        ("rigid_Q_zero_label_routed", "Routed Q*\n(Unlabeled)"),
+        ("rigid_Q_zero_label_direct", "Direct Q*\n(Sup. Norm)"),
+        ("shuf_stiefel_live", "Shuffled\nStiefel"),
+    ]
+    xc = np.arange(len(arms_c))
+    wc = 0.36
+    oc = [p2["models"]["olmo7"]["arms"][k]["delta_lp_joint_16"] * 100.0 for k, _ in arms_c]
+    qc = [p2["models"]["qwen7"]["arms"][k]["delta_lp_joint_16"] * 100.0 for k, _ in arms_c]
+    ora_o = p2["models"]["olmo7"]["arms"]["oracle_16"]["delta_lp_joint_16"] * 100.0
+    ora_q = p2["models"]["qwen7"]["arms"]["oracle_16"]["delta_lp_joint_16"] * 100.0
+
+    axC.bar(xc - wc / 2, oc, wc, color=BLUE, edgecolor=DARK, lw=0.6, label="OLMo-2-7B")
+    axC.bar(xc + wc / 2, qc, wc, color=TEAL, edgecolor=DARK, lw=0.6, label="Qwen2.5-7B")
+    axC.axhline(6.25, color=SLATE, ls="--", lw=1.0, label="Chance (6.25%)")
+    axC.axhline(ora_o, color=BLUE, ls=":", lw=1.1, alpha=0.8, label=f"OLMo ref. ({ora_o:.1f}%)")
+    axC.axhline(ora_q, color=TEAL, ls=":", lw=1.1, alpha=0.8, label=f"Qwen ref. ({ora_q:.1f}%)")
+    for xi, ov, qv in zip(xc, oc, qc):
+        axC.text(xi - wc / 2, ov + 0.9, f"{ov:.1f}", ha="center", va="bottom", fontsize=7.6, color=DARK)
+        axC.text(xi + wc / 2, qv + 0.9, f"{qv:.1f}", ha="center", va="bottom", fontsize=7.6, color=DARK)
+    axC.set_xticks(xc)
+    axC.set_xticklabels([lbl for _, lbl in arms_c], fontsize=7.7)
+    axC.set_ylabel("16-way prior_cal (%)")
+    axC.set_ylim(0, 48.0)
+    axC.set_title("C. Causal 16-Way Score Shifts Without Names or SMILES (raw_lp: 4.4–10.0%)", fontsize=9.2)
+    axC.legend(loc="upper center", ncol=5, frameon=True, facecolor="white", edgecolor="#E2E8F0",
+               fontsize=6.9, columnspacing=0.75, handlelength=1.2, handletextpad=0.35)
+
+    fig.savefig(FIG_DIR / "fig10_rigid_rotation_hub.pdf", bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     ev = load_ev()
     extra = compute_l20_extra_diagnostics()
@@ -766,7 +1041,9 @@ def main() -> None:
     make_fig6(ev, extra)
     make_fig7(ev)
     make_fig8(ev)
-    print("Generated all 8 revised vector PDF figures in", FIG_DIR)
+    make_fig9(ev)
+    make_fig10(ev)
+    print("Generated all 10 vector PDF figures in", FIG_DIR)
 
 
 if __name__ == "__main__":

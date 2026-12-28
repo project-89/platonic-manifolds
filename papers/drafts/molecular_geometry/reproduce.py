@@ -41,6 +41,9 @@ L20_PROTO = ROOT / "experiments/molecular_2d_compositional_atlas/PROTOCOL.md"
 L20_LEAN = ROOT / "experiments/molecular_2d_compositional_atlas/lean"
 L21 = ROOT / "results/molecular_2d_universal_manifold"
 L21_PROTO = ROOT / "experiments/molecular_2d_universal_manifold/PROTOCOL.md"
+L20_SCALE = ROOT / "results/molecular_2d_compositional_atlas/scaling_13b_14b"
+L21_SCALE = ROOT / "results/molecular_2d_universal_manifold/scaling_13b_14b"
+L22 = ROOT / "results/molecular_2d_rigid_rotation"
 L9_PAIRS = ROOT / "results/molecular_2d_wording/panel/pairs.json"
 PINS = {
     GRID / "receipts.sha256": "d5d8ea43ec243e3115f8e1015c328618c88ab1c7487ca0dbaa3c06bb8a91bb76",
@@ -89,6 +92,15 @@ L20_PINS = {
 L21_PINS = {
     L21_PROTO: "0eafcabb61b370a2174344eb37458510a888be146afdfa9674e8501b53d5b4a4",
     L21 / "receipts.sha256": "02044723f02093c4eb53845566c90f51867e79adc20f7c390ff7a8f14bc5dc7a",
+}
+L20_SCALE_PINS = {
+    L20_SCALE / "receipts.sha256": "d42342b48ff98323cba311c03377aedbb624d19760c78327b75fe0b95e1fdcab",
+}
+L21_SCALE_PINS = {
+    L21_SCALE / "receipts.sha256": "597531a7755ffacd1fe0049a03dded0729a77f7e46bdef7a2953fb2c733e1089",
+}
+L22_PINS = {
+    L22 / "receipts.sha256": "e479e97f391ef0c6f753e168a93d04cc26276221cef07eddcbfc492ecdd65594",
 }
 
 # The original E7c script imports its GPU harness as a sibling module.
@@ -158,6 +170,22 @@ def inputs():
             path = folder / name
             if path.suffix == ".npz" and not path.exists():
                 continue
+            verify_digest(path, digest)
+            if path.suffix == ".json":
+                pins[path] = digest
+    for extra_pins, folder in (
+        (L20_SCALE_PINS, L20_SCALE),
+        (L21_SCALE_PINS, L21_SCALE),
+        (L22_PINS, L22),
+    ):
+        for path, digest in extra_pins.items():
+            verify_digest(path, digest)
+            pins[path] = digest
+        for line in (folder / "receipts.sha256").read_text().splitlines():
+            if not line.strip():
+                continue
+            digest, name = line.split("  ", 1)
+            path = ROOT / name
             verify_digest(path, digest)
             if path.suffix == ".json":
                 pins[path] = digest
@@ -1965,8 +1993,94 @@ def verify_l21_raw(summary):
     return True
 
 
+def verify_l20_scaling_raw(s20s):
+    """Verify tracked M2D-L20 13B/14B scaling NPZ/FG/meta artifacts (digest, schema, norm tolerance, finiteness)."""
+    for mk in ("olmo13", "qwen14"):
+        raw_dir = L20_SCALE / "raw" / mk
+        meta = json.loads((raw_dir / "run_meta.json").read_bytes())
+        if float(meta["models"][mk]["max_norm_match_err"]) > 1e-5:
+            raise ValueError(f"M2D-L20 scaling norm error out of tolerance for {mk}")
+        fg = json.loads((raw_dir / "free_gen.json").read_bytes())
+        if mk not in fg or "fg_comp_open" not in fg[mk] or "fg_comp_direct" not in fg[mk]:
+            raise ValueError(f"M2D-L20 scaling free_gen.json missing expected prompts for {mk}")
+        npz_path = raw_dir / "part_compositional.npz"
+        if not npz_path.exists():
+            raise FileNotFoundError(f"Tracked M2D-L20 scaling NPZ missing: {npz_path}")
+        with np.load(npz_path) as z:
+            if len(z.files) < 10:
+                raise ValueError(f"Unexpected M2D-L20 scaling NPZ array count for {mk}: {len(z.files)}")
+            for k in z.files:
+                if not np.all(np.isfinite(z[k])):
+                    raise ValueError(f"Non-finite values in M2D-L20 scaling {mk}[{k}]")
+    return True
+
+
+def verify_l21_scaling_raw(s21s):
+    """Verify tracked M2D-L21 13B/14B scaling NPZ/FG/meta artifacts (digest, schema, norm tolerance, finiteness)."""
+    for mk in ("olmo13", "qwen14"):
+        meta = json.loads((L21_SCALE / f"raw/meta_{mk}.json").read_bytes())
+        if float(meta["norm_match_max_err"]) > 1e-5:
+            raise ValueError(f"M2D-L21 scaling norm error out of tolerance for {mk}")
+        fg = json.loads((L21_SCALE / f"raw/fg_{mk}.json").read_bytes())
+        if "broad_direct" not in fg or "surgical_direct" not in fg:
+            raise ValueError(f"M2D-L21 scaling fg_{mk}.json missing expected sections")
+        npz_path = L21_SCALE / f"raw/fc_{mk}.npz"
+        if not npz_path.exists():
+            raise FileNotFoundError(f"Tracked M2D-L21 scaling NPZ missing: {npz_path}")
+        with np.load(npz_path) as z:
+            if len(z.files) < 30:
+                raise ValueError(f"Unexpected M2D-L21 scaling NPZ array count for {mk}: {len(z.files)}")
+            for k in z.files:
+                if not np.all(np.isfinite(z[k])):
+                    raise ValueError(f"Non-finite values in M2D-L21 scaling {mk}[{k}]")
+    return True
+
+
+def verify_l22_raw(s22p1, s22p2):
+    """Replay all 20 M2D-L22 Part 2 causal arms from tracked NPZ score tensors and verify orthogonality bounds."""
+    for pair_v in s22p1["platonic_hub_L75"].values():
+        if float(pair_v["direct_rigid_Q"]["orthogonality_fro_err"]) > 1e-12:
+            raise ValueError("M2D-L22 Part 1 direct orthogonality bound exceeded")
+        if float(pair_v["hub_composed_Q"]["orthogonality_fro_err"]) > 1e-12:
+            raise ValueError("M2D-L22 Part 1 hub orthogonality bound exceeded")
+    true_cls = np.repeat(np.arange(16, dtype=np.int64), 5)  # 80 stratified unseen molecules, 5/cell in CELLS_16 order
+    bits = np.array([[(c >> 3) & 1, (c >> 2) & 1, (c >> 1) & 1, c & 1] for c in range(16)], dtype=np.int64)
+    true_bits = bits[true_cls]  # (80, 4)
+    for mk in ("olmo7", "qwen7"):
+        m2 = s22p2["models"][mk]
+        for an, oa in m2["orthogonality_audits"].items():
+            if float(oa["orth_fro_err"]) > 1e-12:
+                raise ValueError(f"M2D-L22 Part 2 orthogonality bound exceeded for {mk}/{an}")
+        npz_path = L22 / f"causal_scores_{mk}.npz"
+        if not npz_path.exists():
+            raise FileNotFoundError(f"Tracked M2D-L22 score NPZ missing: {npz_path}")
+        with np.load(npz_path) as z:
+            unp = z["unpatched"].astype(np.float64)
+            for arm_name, rec in m2["arms"].items():
+                sc = z[arm_name].astype(np.float64)
+                if sc.shape != (2, 80, 16) or not np.all(np.isfinite(sc)):
+                    raise ValueError(f"Invalid M2D-L22 score tensor {mk}/{arm_name}")
+                diff = sc - unp
+                pred_d = np.argmax(diff, axis=-1)  # (2, 80)
+                pred_r = np.argmax(sc, axis=-1)    # (2, 80)
+                d16 = float((pred_d == true_cls[None, :]).mean())
+                r16 = float((pred_r == true_cls[None, :]).mean())
+                d_ax = float((bits[pred_d] == true_bits[None, :, :]).mean())
+                # True cell margin over mean of the 15 other cells on diff
+                true_val = diff[:, np.arange(80), true_cls]
+                other_mean = (diff.sum(axis=-1) - true_val) / 15.0
+                margin = float((true_val - other_mean).mean())
+                np.testing.assert_allclose(
+                    [d16, r16, d_ax, margin],
+                    [rec["delta_lp_joint_16"], rec["raw_lp_joint_16"], rec["delta_lp_mean_axis"], rec["mean_true_cell_margin"]],
+                    rtol=0.0, atol=1e-7,
+                    err_msg=f"M2D-L22 Part 2 replay mismatch for {mk}/{arm_name}",
+                )
+    return True
+
+
 def isomer_steering():
-    """Positional-isomer, compositional, and 50K universal steering progression (M2D-L11..M2D-L21)."""
+    """Positional-isomer, compositional, 50K universal, 13B/14B scaling, and rigid-rotation progression (M2D-L11..M2D-L22)."""
     s11 = json.loads((L11 / "summary.json").read_bytes())
     s13 = json.loads((L13 / "summary.json").read_bytes())
     s14 = json.loads((L14 / "summary.json").read_bytes())
@@ -1978,6 +2092,10 @@ def isomer_steering():
     s19a = json.loads((L19A / "summary.json").read_bytes())
     s20 = json.loads((L20 / "summary.json").read_bytes())
     s21 = json.loads((L21 / "summary.json").read_bytes())
+    s20s = json.loads((L20_SCALE / "summary_4models.json").read_bytes())
+    s21s = json.loads((L21_SCALE / "summary_4models.json").read_bytes())
+    s22p1 = json.loads((L22 / "part1_rigid_overlap_summary.json").read_bytes())
+    s22p2 = json.loads((L22 / "part2_causal_rigid_steering_summary.json").read_bytes())
     RAW_REPLAY_STATUS.clear()
     RAW_REPLAY_STATUS["M2D-L14"] = bool(verify_l14_raw(s14))
     RAW_REPLAY_STATUS["M2D-L15"] = bool(verify_l15_raw(s15))
@@ -1988,6 +2106,9 @@ def isomer_steering():
     RAW_REPLAY_STATUS["M2D-L19A"] = bool(verify_l19a_raw(s19a))
     RAW_REPLAY_STATUS["M2D-L20"] = bool(verify_l20_raw(s20))
     RAW_REPLAY_STATUS["M2D-L21"] = bool(verify_l21_raw(s21))
+    RAW_REPLAY_STATUS["M2D-L20-13B14B"] = bool(verify_l20_scaling_raw(s20s))
+    RAW_REPLAY_STATUS["M2D-L21-13B14B"] = bool(verify_l21_scaling_raw(s21s))
+    RAW_REPLAY_STATUS["M2D-L22"] = bool(verify_l22_raw(s22p1, s22p2))
 
     def pack_l11(cut, arm, sub):
         entry = s11["qwen_7"]["part_c"][cut]["arms"][arm][sub]
@@ -3029,11 +3150,132 @@ def isomer_steering():
         models=l21_models,
     )
 
+    # ---- Pack M2D-L20 & M2D-L21 13B/14B Scaling (olmo13, qwen14) ----
+    l20_scale_models = {}
+    for mk in ("olmo13", "qwen14"):
+        mv = s20s["models"][mk]
+        l20_scale_models[mk] = dict(
+            geom_audit=mv["geom_audit"],
+            oracle_8way_joint=float(mv["oracle_8way_joint"]),
+            fc_verdict=mv["fc_verdict"],
+            fc_tier1_checks=mv["fc_tier1_checks"],
+            fc_tier2_extra_checks=mv["fc_tier2_extra_checks"],
+            fc_primary_diffs=mv["fc_primary_diffs"],
+            surgical_3x3_matrix=mv["surgical_3x3_matrix"],
+            mech_contrasts=mv["mech_contrasts"],
+            fc_arms={
+                an: mv["fc_arms"][an]
+                for an in ("stack_clause_routed", "stack_add", "stack_add_raw", "stack_ortho",
+                           "static_e2e", "unified_live", "unified_static", "desc_15d", "oracle_12",
+                           "swap_C_only", "swap_P_only", "swap_L_only")
+                if an in mv["fc_arms"]
+            },
+            free_gen={
+                pn: dict(
+                    verdict=mv["free_gen"][pn]["verdict"],
+                    n_axes_reversing=int(mv["free_gen"][pn]["n_axes_reversing"]),
+                    arms={an: mv["free_gen"][pn][an]
+                          for an in ("unpatched", "stack_clause_routed", "swap_C_only", "swap_P_only", "swap_L_only")
+                          if an in mv["free_gen"][pn]},
+                )
+                for pn in ("fg_comp_open", "fg_comp_direct")
+            },
+        )
+    l20_scaling_out = dict(
+        tier=s20s["evidence_tier"],
+        bundle_lock_commit=s20s["bundle_lock_commit"],
+        scaling_7b_to_13b_14b=s20s["scaling_7b_to_13b_14b"],
+        models=l20_scale_models,
+    )
+
+    l21_scale_models = {}
+    for mk in ("olmo13", "qwen14"):
+        mv = s21s["models"][mk]
+        ba = mv["benchmark_A_broad_16way"]
+        bb = mv["benchmark_B_surgical_8way_on_50k"]
+        l21_scale_models[mk] = dict(
+            broad_gates=ba["gates"],
+            broad_fc={an: ba["fc_table"][an]
+                      for an in ("unpatched", "univ50k_live", "univ50k_settled_fixedq", "univ50k_static",
+                                 "stack_add", "desc_15d", "oracle_16")
+                      if an in ba["fc_table"]},
+            broad_fg={an: ba["fg_direct"][an]
+                      for an in ("unpatched", "univ50k_live", "univ50k_static", "univ50k_live_a075")
+                      if an in ba["fg_direct"]},
+            surgical_gates=bb["gates"],
+            surgical_fc={an: bb["fc_table"][an]
+                         for an in ("unpatched", "univ50k_live", "univ50k_settled_fixedq", "univ50k_static",
+                                    "stack_add", "desc_15d", "oracle_12")
+                         if an in bb["fc_table"]},
+            surgical_fg={an: bb["fg_direct"][an]
+                         for an in ("unpatched", "univ50k_live", "univ50k_settled_fixedq", "univ50k_static", "univ50k_live_a075")
+                         if an in bb["fg_direct"]},
+            living_vs_static=mv["living_vs_static"],
+        )
+    l21_scaling_out = dict(
+        tier=s21s["evidence_tier"],
+        provenance=s21s["provenance"],
+        models=l21_scale_models,
+    )
+
+    # ---- Pack M2D-L22 (Rigid Orthogonal Rotation & 4-Family Platonic Hub + Causal Stiefel Steering) ----
+    l22_out = dict(
+        tier=s22p1["evidence_tier"],
+        part1_models=s22p1["models"],
+        part1_holm=s22p1["holm_adjusted"],
+        part1_L75_comparison={
+            mk: {
+                an: {
+                    k: float(s22p1["broad_manifold_comparison_L75"][mk][an][k])
+                    for k in ("rigid_cos_mean", "recall_at_1", "recall_at_10", "linear_cka_full", "orthogonality_fro_err")
+                }
+                for an in ("live", "settled_fixedq", "static", "desc15d")
+            }
+            for mk in ("olmo7", "qwen7", "llama8", "mistral7")
+        },
+        part1_L0_mean={
+            mk: float(s22p1["broad_depth_sweep"][mk]["L0_mean"]["rigid_cos_mean"])
+            for mk in ("olmo7", "qwen7", "llama8", "mistral7")
+        },
+        part1_k64_L75={
+            mk: {
+                k: float(s22p1["broad_k_sweep_L75"][mk]["k64"][k])
+                for k in ("rigid_cos_mean", "recall_at_1", "recall_at_10")
+            }
+            for mk in ("olmo7", "qwen7", "llama8", "mistral7")
+        },
+        part1_platonic_hub_L75={
+            pk: dict(
+                direct_cos=float(pv["direct_rigid_Q"]["rigid_cos_mean"]),
+                direct_r1=float(pv["direct_rigid_Q"]["recall_at_1"]),
+                direct_r10=float(pv["direct_rigid_Q"]["recall_at_10"]),
+                direct_cka=float(pv["direct_rigid_Q"]["linear_cka_full"]),
+                hub_cos=float(pv["hub_composed_Q"]["rigid_cos_mean"]),
+                hub_r1=float(pv["hub_composed_Q"]["recall_at_1"]),
+                hub_r10=float(pv["hub_composed_Q"]["recall_at_10"]),
+                fraction_of_direct_cos=float(pv["hub_composed_Q"]["fraction_of_direct_cos"]),
+                hub_orth_fro_err=float(pv["hub_composed_Q"]["orthogonality_fro_err"]),
+            )
+            for pk, pv in s22p1["platonic_hub_L75"].items()
+        },
+        part2_causal={
+            mk: dict(
+                repo=s22p2["models"][mk]["repo"],
+                cut_layer=int(s22p2["models"][mk]["cut_layer"]),
+                preflight=s22p2["models"][mk]["preflight"],
+                orthogonality_audits=s22p2["models"][mk]["orthogonality_audits"],
+                arms=s22p2["models"][mk]["arms"],
+                contrasts=s22p2["models"][mk]["contrasts"],
+            )
+            for mk in ("olmo7", "qwen7")
+        },
+    )
+
     return dict(
         tier="PRELIMINARY / EXPLORATORY",
-        scope="Positional-isomer, compositional multi-axis, and 50K universal manifold causal steering progression (M2D-L11 through M2D-L21) "
-              "across frozen Qwen2.5-7B and OLMo-2-1124-7B (base and Instruct). Always verifies tracked JSON receipts "
-              "and tracked free-generation archives (M2D-L18, M2D-L19A, M2D-L20, M2D-L21), and replays raw NPZ arrays when present.",
+        scope="Positional-isomer, compositional multi-axis, 50K universal manifold, 13B/14B scaling, and rigid orthogonal rotation progression (M2D-L11 through M2D-L22) "
+              "across frozen Qwen2.5 (7B/14B), OLMo-2 (7B/13B), Llama-3.1-8B, and Mistral-7B-v0.3. Always verifies tracked JSON receipts, "
+              "tracked free-generation archives (M2D-L18, M2D-L19A, M2D-L20, M2D-L21, 13B/14B scaling), and tracked M2D-L22 causal score NPZs, and replays optional raw NPZ arrays when present.",
         panel=dict(
             l8_refs=int(s14["bundle_lock"]["n_refs"]),
             l8_pairs=int(s14["bundle_lock"]["n_l8_pairs"]),
@@ -3227,6 +3469,9 @@ def isomer_steering():
         l19a=l19a_out,
         l20=l20_out,
         l21=l21_out,
+        l20_scaling=l20_scaling_out,
+        l21_scaling=l21_scaling_out,
+        l22=l22_out,
     )
 
 
@@ -3245,7 +3490,7 @@ def main():
     else:
         ran = [k for k, v in RAW_REPLAY_STATUS.items() if v]
         skipped = [k for k, v in RAW_REPLAY_STATUS.items() if not v]
-        print("Draft evidence verified. E7c, I5 7B, first triple, scaling, language chart, 16 Lean 4 proofs, and M2D-L11..M2D-L21 checked (tracked FG replayed for L18/L19A/L20/L21). 13B/14B scaling pending.")
+        print("Draft evidence verified. E7c, I5 7B, first triple, scaling, language chart, 16 Lean 4 proofs, and M2D-L11..M2D-L22 (including 13B/14B scaling & rigid rotation) checked.")
         print(f"Optional raw NPZ replays executed ({len(ran)}/{len(RAW_REPLAY_STATUS)}): {', '.join(ran) if ran else 'none'}.")
         if skipped:
             print(f"Optional raw NPZ replays skipped (absent locally): {', '.join(skipped)}.")
