@@ -1,0 +1,13 @@
+# Experiment `R-J11` — Metallurgical Defect-Healing Convex Re-Annealing, High-Finesse Airy Blind Carrier Polishing, and Three-Rung Two-Organ Wave-Sieve Closure (`convex_capture_wave_sieve`)
+
+- **Status:** Pre-registered candidate ready for cold pre-run review (`>= 1800000` confirmatory worlds sealed and unopened)
+- **Formal Lean 4 Companion:** [`ConvexCaptureWaveSieve.lean`](../convex_capture_wave_sieve_proof/ConvexCaptureWaveSieve.lean) (`PROVEN (Lean 4)` — `25` verified declarations, `0 sorry`, standard axioms `[propext, Classical.choice, Quot.sound]` only on `Foundation` `18f6765b378fb3f6eda61cf53f9e10a4984bac7b`)
+- **Pre-Registration Protocol:** [`PROTOCOL.md`](PROTOCOL.md) (`4` gates, `56` literal primary checks, `18` primary Holm–Bonferroni paired sign tests)
+- **Replay Guide:** [`REPLAY.md`](REPLAY.md)
+
+## Overview
+
+`R-J11` directly tests the two physics-native, zero-oracle mechanisms derived from the audited `R-J10` post-run root-cause decomposition to close both remaining two-organ bottlenecks (`Gate 3` `W = 56 → D_max = 53` and `Gate 4` `W = 84 → D_max = 83`):
+
+1. **Metallurgical Defect-Healing Convex Re-Annealing (`Organ 1 Stage 1B`):** After Cycle-1 pre-freeze channel-balanced `CliffordCLR` lie-cauterization has starved `~99.9%` of planted shortcut lies and locked all `6` affine operator channels, a single smooth scale-invariant bell pulse $w_{\mathrm{heal}}(t) = \sin^2(\pi t / t_{\mathrm{bell}}(W))$ re-warms spatial capture reach to unscaled $\sigma_{\mathrm{heal}} = 2.20$ (placing macroscopic displacements $|\Delta| < \sigma_{\mathrm{heal}}/\sqrt{3}$ back inside the strictly convex Hookean basin $V_\sigma''(\Delta) > 0$), widens exclusion range $\beta(t) = \beta_{\mathrm{cold}}(W)/(1 + 16\,w_{\mathrm{heal}}(t))$, and gently boosts shifted-CLR nucleation $k_{\mathrm{obs}}(t) = k_{\mathrm{obs}} + 0.06\,w_{\mathrm{heal}}(t)$ so prematurely pruned upper primes and folded upper ribbons re-nucleate and unfold onto the clean backbone before re-freezing across an autonomous zero-work settle $[t_{\mathrm{bell}}(W), t_{\mathrm{bell}}(W) + t_{\mathrm{settle}}(W)]$.
+2. **Zero-Knob High-Finesse Fabry–Pérot Airy Blind Carrier Phase-Lock Polishing (`Organ 2`, $\gamma = \gamma_{\mathrm{carrier}} = 0.965$):** Refines coarse 4-harmonic carrier capture directly on the zero-DC Fabry–Pérot Airy cavity kernel $\widetilde{\mathcal{A}}_{\gamma_{\mathrm{car}}}(\omega L_a)$, starving all `80.5%` non-integer defect tubes (and stale cross-epoch near-harmonics during `1.37×` medium shifts) to zero while locking blind carrier pitch to sub-ppm accuracy and suppressing $m$-factor sum-frequency echo phase blur quadratically by $1/\kappa^2$.
