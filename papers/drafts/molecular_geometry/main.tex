@@ -14,7 +14,7 @@
 \captionsetup[table]{skip=6pt}
 \usepackage{xcolor}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdftitle={A Molecule Without Its Name: Wordless Bond Graphs Causally Steer Frozen Language Models},pdfauthor={Michael Sharpe}]{hyperref}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black,pdftitle={The Platonic Manifold II: A Molecule Without Its Name},pdfauthor={Michael Sharpe}]{hyperref}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -30,8 +30,10 @@
 \newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
 \newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
 
-\title{\textbf{A Molecule Without Its Name:}\\
-\large Wordless Bond Graphs Causally Steer Frozen Language Models}
+\title{\textbf{The Platonic Manifold II:}\\
+\textbf{A Molecule Without Its Name}\\[5pt]
+\large Wordless Molecular Geometry, Orthogonal Rotation, and Causal Steering\\
+Inside Frozen Language Models}
 
 \author{
 Michael Sharpe\\
@@ -58,7 +60,7 @@ The limits are substantial. Unadjusted eight-way accuracy is 19.9--23.8\% at 13B
 
 Give a large language model the name of a drug or a SMILES text encoding of a molecule, and its ability to describe that molecule is unsurprising: chemical names, functional-group stems, and formula tokens appear throughout pretraining text \citep{Karet2019DrugNames}. A harder question asks what happens when every linguistic handle is removed. Suppose a molecule is represented strictly as an unlabeled atom-and-bond graph with no name, no SMILES string, no molecular formula text, and no neural graph encoder trained on language. If we organize molecules purely by spectral graph geometry and map held-out graphs linearly into the residual stream of a \emph{frozen} language model, can that wordless physical structure causally steer what the model selects and generates?
 
-This question probes the cross-modal reach of the Platonic Representation Hypothesis \citep{Huh2024Platonic}: whether frozen language models trained purely on text converge onto geometric relations that already exist in non-linguistic physical structure. Because an affirmative claim is extraordinary, a skeptical reader should ask four sharp questions before accepting any headline accuracy:
+Continuing our companion study \emph{The Platonic Manifold} \citep{Sharpe2026PlatonicManifold}, which recovered neural language-model embedding geometry from text co-occurrence using coupled oscillators, this work probes whether that shared geometry extends beyond text into non-linguistic physical structure \citep{Huh2024Platonic}: whether frozen language models trained purely on text converge onto geometric relations that already exist in molecular bond graphs. Because an affirmative claim is extraordinary, a skeptical reader should ask four sharp questions before accepting any headline accuracy:
 \begin{enumerate}
   \item \textbf{Is it just category lookup?} Could steering merely inject the average direction of a broad chemical class rather than an individual molecule?
   \item \textbf{Is it chemical spelling?} Could structural similarity correlate with shared drug-name suffixes or linguistic stems?

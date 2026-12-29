@@ -1,6 +1,6 @@
-# A Molecule Without Its Name (`v0.8.0`)
+# The Platonic Manifold II: A Molecule Without Its Name (`v0.8.0`)
 
-**Subtitle:** *Wordless Bond Graphs Causally Steer Frozen Language Models*
+**Subtitle:** *Wordless Molecular Geometry, Orthogonal Rotation, and Causal Steering Inside Frozen Language Models*
 **Evidence Tiers:** `PROVEN (Lean 4)` (16 formal invariants across 4 modules, `0 sorry`) · `MEASURED (Audited)` (Layer 1 `E7c`) · `PRELIMINARY / EXPLORATORY` (Layer 2 `I5`, Layer 4, `M2D-L20`, 50K Universal `M2D-L21`, 13B/14B Scaling, & 4-Family Orthogonal Rotation `M2D-L22`) · `FALSIFIED / NEGATIVE` (Block 0 `G_CLR`, query-edge `dK/dt` advantage over fixed spherical settling, `Desc15D` outperforming ZeroNN on broad orthogonal cosine 4/4, unlabeled SMILES-to-English causal transfer, 13B/14B fixed-gain isomer direct prose failure, and open-ended chemistry prose completeness)
 
 This directory contains the mainstream arXiv LaTeX source (`main.tex`), BibTeX bibliography (`references.bib`), figure generator (`make_figures.py`), compiled PDF (`main.pdf`), offline verification script (`reproduce.py`), locked evidence bundle (`evidence.json`), paper manifest (`paper.json`), and verbatim independent audit reports (`audits/`).
