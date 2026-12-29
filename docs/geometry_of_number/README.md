@@ -78,7 +78,7 @@ Then we tested why naive late link pruning alone could not solve larger crystals
 
 **HYPOTHESIS · Research notebook, 17 December 2026.** Named for Bernhard Riemann. This is an edited reconstruction of the questions that opened the Riemann program. It preserves the reasoning, changes of mind, counterexamples and open conjectures. The linked reports and proof receipts are the evidence of record. This is a working document, with no publication or priority claim.
 
-[Portable illustrated edition](../../results/geometry_of_number/notebook.html) · [Research plan](PROGRAM.md) · [Prime-Manifold Gap Map](PRIME_MANIFOLD_ROADMAP.md) · [Lean map](LEAN.md) · [Charter](../GEOMETRY_OF_NUMBER.md) · [How to extend this record](../../experiments/geometry_of_number/notebook/README.md)
+[Portable illustrated edition](../../results/geometry_of_number/notebook.html) · [Research plan](PROGRAM.md) · [Prime-Manifold Gap Map](PRIME_MANIFOLD_ROADMAP.md) · [Scale-Up & Cross-Domain Applications](WAVE_SIEVE_SCALE_AND_APPLICATIONS.md) · [Lean map](LEAN.md) · [Charter](../GEOMETRY_OF_NUMBER.md) · [How to extend this record](../../experiments/geometry_of_number/notebook/README.md)
 
 ### From the language map to unnamed groups
 
