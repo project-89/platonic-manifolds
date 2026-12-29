@@ -1,0 +1,379 @@
+{
+  "checks": {
+    "g1_airy_deriv_and_int_eq": true,
+    "g1_comb_ortho_err": true,
+    "g1_crt_roundtrip_and_million_witness": true,
+    "g1_debye_horizon_and_sign": true,
+    "g1_koopman_closure_err": true,
+    "g1_lorentz_starve_ok": true,
+    "g1_ode_bal_quarter_and_prod": true,
+    "g1_ode_bit_exact_restore": true,
+    "g1_ode_positive_k_and_ascent": true,
+    "g1_ode_rk2_refine_ratio": true,
+    "g1_ode_zero_work_and_ej": true,
+    "g1_rayleigh_zero_and_sub_floor": true,
+    "g1_unitary_ej_err": true,
+    "g1_vernier_fold_err": true,
+    "g2_consensus_bond_ratio_floor": true,
+    "g2_exact_recovery_floor": true,
+    "g2_glitch_starve_auroc_floor": true,
+    "g2_holm_vs_classical_fft": true,
+    "g2_holm_vs_frozen_k": true,
+    "g2_holm_vs_non_byzantine_crt": true,
+    "g2_holm_vs_simple_leaky": true,
+    "g2_holm_vs_single_comb": true,
+    "g2_jammed_comb_detect_floor": true,
+    "g3_ep2_clock_rel_err_ceil": true,
+    "g3_ep2_exact_recovery_floor": true,
+    "g3_freq_rel_err_ceil": true,
+    "g3_fundamental_f1_floor": true,
+    "g3_holm_vs_frozen_k": true,
+    "g3_holm_vs_lomb_scargle": true,
+    "g3_holm_vs_no_overtone_inh": true,
+    "g3_holm_vs_simple_leaky": true,
+    "g3_holm_vs_untracked_stretch": true,
+    "g3_overtone_purity_floor": true,
+    "g4_active_common_mode_rescue": true,
+    "g4_hierarchical_zoom_resolved_and_budget": true,
+    "g4_holm_active_vs_frozen": true,
+    "g4_holm_active_vs_super": true,
+    "g4_holm_active_vs_white": true,
+    "g4_holm_sub_vs_super": true,
+    "g4_holm_zoom_vs_coarse_only": true,
+    "g4_holm_zoom_vs_sub_rayleigh": true,
+    "g4_sub_horizon_lock": true,
+    "g4_sub_rayleigh_honest_blur": true,
+    "g4_super_horizon_honest_extinction": true,
+    "g4_white_jitter_honest_extinction": true
+  },
+  "checks_passed": 45,
+  "checks_total": 45,
+  "gate2_summary": {
+    "bond_purity": 0.8492922072234634,
+    "consensus_bond_ratio_median": 23.205220773996793,
+    "exact_recovery_frac": 1.0,
+    "glitch_starve_auroc": 1.0,
+    "holm": {
+      "vs_classical_fft_direct": {
+        "losses": 0,
+        "mean_a": 0.9547876621670391,
+        "mean_b": 0.075,
+        "mean_diff": 0.8797876621670392,
+        "median_diff": 0.8792439698288721,
+        "n": 24,
+        "p_holm": 2.980232238769531e-07,
+        "p_raw": 5.960464477539063e-08,
+        "pass": true,
+        "ties": 0,
+        "wins": 24
+      },
+      "vs_frozen_k_comb": {
+        "losses": 0,
+        "mean_a": 0.9547876621670391,
+        "mean_b": 0.1056326947105976,
+        "mean_diff": 0.8491549674564416,
+        "median_diff": 0.8598730977714588,
+        "n": 24,
+        "p_holm": 2.980232238769531e-07,
+        "p_raw": 5.960464477539063e-08,
+        "pass": true,
+        "ties": 0,
+        "wins": 24
+      },
+      "vs_non_byzantine_full_crt": {
+        "losses": 0,
+        "mean_a": 0.9547876621670391,
+        "mean_b": 0.075,
+        "mean_diff": 0.8797876621670392,
+        "median_diff": 0.8792439698288721,
+        "n": 24,
+        "p_holm": 2.980232238769531e-07,
+        "p_raw": 5.960464477539063e-08,
+        "pass": true,
+        "ties": 0,
+        "wins": 24
+      },
+      "vs_simple_leaky_comb": {
+        "losses": 1,
+        "mean_a": 0.9547876621670391,
+        "mean_b": 0.9256640136995481,
+        "mean_diff": 0.029123648467490965,
+        "median_diff": 0.030952846960048574,
+        "n": 24,
+        "p_holm": 1.4901161193847656e-06,
+        "p_raw": 1.4901161193847656e-06,
+        "pass": true,
+        "ties": 0,
+        "wins": 23
+      },
+      "vs_single_comb_no_vernier": {
+        "losses": 0,
+        "mean_a": 0.9547876621670391,
+        "mean_b": 0.075,
+        "mean_diff": 0.8797876621670392,
+        "median_diff": 0.8792439698288721,
+        "n": 24,
+        "p_holm": 2.980232238769531e-07,
+        "p_raw": 5.960464477539063e-08,
+        "pass": true,
+        "ties": 0,
+        "wins": 24
+      }
+    },
+    "jammed_comb_detect_frac": 1.0,
+    "rivals": {
+      "classical_fft_direct": {
+        "bond_purity": 0.0,
+        "composite_score": 0.075,
+        "exact": 0.0
+      },
+      "frozen_k_comb": {
+        "bond_purity": 0.08127564903532526,
+        "composite_score": 0.1056326947105976,
+        "exact": 0.0
+      },
+      "living_vernier_airy_clr": {
+        "bond_purity": 0.8492922072234634,
+        "composite_score": 0.9547876621670391,
+        "exact": 1.0
+      },
+      "non_byzantine_full_crt": {
+        "bond_purity": 0.0,
+        "composite_score": 0.075,
+        "exact": 0.0
+      },
+      "simple_leaky_comb": {
+        "bond_purity": 0.7522133789984936,
+        "composite_score": 0.9256640136995481,
+        "exact": 1.0
+      },
+      "single_comb_no_vernier": {
+        "bond_purity": 0.0,
+        "composite_score": 0.075,
+        "exact": 0.0
+      }
+    }
+  },
+  "gate3_summary": {
+    "ep2_clock_rel_err": 4.2603012230635746e-05,
+    "ep2_exact_recovery_frac": 1.0,
+    "freq_rel_err": 9.19678317112748e-05,
+    "fundamental_f1": 1.0,
+    "holm": {
+      "vs_classical_lomb_scargle": {
+        "losses": 0,
+        "mean_a": 0.9974378391641135,
+        "mean_b": 0.12770417584941726,
+        "mean_diff": 0.8697336633146963,
+        "median_diff": 0.8724925865808928,
+        "n": 24,
+        "p_holm": 2.980232238769531e-07,
+        "p_raw": 5.960464477539063e-08,
+        "pass": true,
+        "ties": 0,
+        "wins": 24
+      },
+      "vs_frozen_k_multirhythm": {
+        "losses": 0,
+        "mean_a": 0.9974378391641135,
+        "mean_b": 0.5887154786811623,
+        "mean_diff": 0.4087223604829513,
+        "median_diff": 0.41612641133244505,
+        "n": 24,
+        "p_holm": 2.980232238769531e-07,
+        "p_raw": 5.960464477539063e-08,
+        "pass": true,
+        "ties": 0,
+        "wins": 24
+      },
+      "vs_no_overtone_inhibition": {
+        "losses": 0,
+        "mean_a": 0.9974378391641135,
+        "mean_b": 0.6521586913927782,
+        "mean_diff": 0.3452791477713353,
+        "median_diff": 0.3483962095514652,
+        "n": 24,
+        "p_holm": 2.980232238769531e-07,
+        "p_raw": 5.960464477539063e-08,
+        "pass": true,
+        "ties": 0,
+        "wins": 24
+      },
+      "vs_simple_leaky_multirhythm": {
+        "losses": 0,
+        "mean_a": 0.9974378391641135,
+        "mean_b": 0.920794398851827,
+        "mean_diff": 0.0766434403122865,
+        "median_diff": 0.07721820982025784,
+        "n": 24,
+        "p_holm": 2.980232238769531e-07,
+        "p_raw": 5.960464477539063e-08,
+        "pass": true,
+        "ties": 0,
+        "wins": 24
+      },
+      "vs_untracked_clock_stretch": {
+        "losses": 0,
+        "mean_a": 1.0,
+        "mean_b": 0.0,
+        "mean_diff": 1.0,
+        "median_diff": 1.0,
+        "n": 24,
+        "p_holm": 2.980232238769531e-07,
+        "p_raw": 5.960464477539063e-08,
+        "pass": true,
+        "ties": 0,
+        "wins": 24
+      }
+    },
+    "overtone_extinction_purity": 0.9948756783282272,
+    "rivals": {
+      "classical_lomb_scargle": {
+        "f1": 0.1301542589981752,
+        "purity": 0.12525409270065932
+      },
+      "frozen_k_multirhythm": {
+        "f1": 0.6070075757575757,
+        "purity": 0.5704233816047487
+      },
+      "living_multibounce_airy_clr": {
+        "f1": 1.0,
+        "purity": 0.9948756783282272
+      },
+      "no_overtone_inhibition_clr": {
+        "f1": 0.6746031746031745,
+        "purity": 0.6297142081823818
+      },
+      "simple_leaky_multirhythm": {
+        "f1": 1.0,
+        "purity": 0.841588797703654
+      }
+    },
+    "untracked_ep2_exact": 0.0
+  },
+  "gate4_summary": {
+    "active_rescue_exact": 1.0,
+    "active_rescue_k_selectivity": 0.9659435698167251,
+    "coarse_only_resolved": 0.0,
+    "frozen_k_active_selectivity": 0.6249830013825665,
+    "hierarchical_zoom_freq_rel_err": 7.283191246709484e-05,
+    "hierarchical_zoom_max_osc": 64,
+    "hierarchical_zoom_resolved": 1.0,
+    "holm": {
+      "active_rescue_vs_frozen_k": {
+        "losses": 0,
+        "mean_a": 0.9659435698167251,
+        "mean_b": 0.6249830013825665,
+        "mean_diff": 0.3409605684341587,
+        "median_diff": 0.34305387528788056,
+        "n": 16,
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "pass": true,
+        "ties": 0,
+        "wins": 16
+      },
+      "active_rescue_vs_super": {
+        "losses": 0,
+        "mean_a": 1.0,
+        "mean_b": 0.0,
+        "mean_diff": 1.0,
+        "median_diff": 1.0,
+        "n": 16,
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "pass": true,
+        "ties": 0,
+        "wins": 16
+      },
+      "active_rescue_vs_white_jitter": {
+        "losses": 0,
+        "mean_a": 1.0,
+        "mean_b": 0.0,
+        "mean_diff": 1.0,
+        "median_diff": 1.0,
+        "n": 16,
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "pass": true,
+        "ties": 0,
+        "wins": 16
+      },
+      "sub_vs_super_horizon": {
+        "losses": 0,
+        "mean_a": 1.0,
+        "mean_b": 0.0,
+        "mean_diff": 1.0,
+        "median_diff": 1.0,
+        "n": 16,
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "pass": true,
+        "ties": 0,
+        "wins": 16
+      },
+      "zoom_vs_coarse_only": {
+        "losses": 0,
+        "mean_a": 1.0,
+        "mean_b": 0.0,
+        "mean_diff": 1.0,
+        "median_diff": 1.0,
+        "n": 16,
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "pass": true,
+        "ties": 0,
+        "wins": 16
+      },
+      "zoom_vs_sub_rayleigh": {
+        "losses": 0,
+        "mean_a": 1.0,
+        "mean_b": 0.0,
+        "mean_diff": 1.0,
+        "median_diff": 1.0,
+        "n": 16,
+        "p_holm": 9.1552734375e-05,
+        "p_raw": 1.52587890625e-05,
+        "pass": true,
+        "ties": 0,
+        "wins": 16
+      }
+    },
+    "sub_horizon_exact": 1.0,
+    "sub_horizon_k_mean": 2.056791715738956,
+    "sub_rayleigh_resolved": 0.0,
+    "super_horizon_exact": 0.0,
+    "super_horizon_k_mean": 0.014966239023550418,
+    "white_jitter_control_exact": 0.0,
+    "white_jitter_k_mean": 0.007449974644918653
+  },
+  "gates_pass": {
+    "gate1": true,
+    "gate2": true,
+    "gate3": true,
+    "gate4": true
+  },
+  "gates_passed": 4,
+  "gates_total": 4,
+  "overall_verdict": "PASS",
+  "provenance": {
+    "bundle_files": {
+      "experiments/geometry_of_number/vernier_comb_period_resonance/PROTOCOL.md": "fee7b08675cfe2e3d75ebe874c0e1d0c31942d337d02e20602634e4fd06ee891",
+      "experiments/geometry_of_number/vernier_comb_period_resonance/REPLAY.md": "0f47c724a116a69d624df41b5091c518bde019969e9a362726fd800047c0973a",
+      "experiments/geometry_of_number/vernier_comb_period_resonance/__init__.py": "71b52f30a1efe89a811855eb40a43b36fc670383bf1069c9fe9e3bdfcd486bed",
+      "experiments/geometry_of_number/vernier_comb_period_resonance/physics.py": "b8c3034607dc45fc7a0d57a42a68e263155dc86c7f507dca77ae9dec3973d2b2",
+      "experiments/geometry_of_number/vernier_comb_period_resonance/run.py": "74ca0d83ee2275c4ca3d52e00f912585fa31163dfd75699dab30266c4224c499",
+      "experiments/geometry_of_number/vernier_comb_period_resonance/score.py": "a9c4edc195c2715872f340251a30eab07105c52eb9506683b3b046937963b375",
+      "experiments/geometry_of_number/vernier_comb_period_resonance/test_vernier_comb_period_resonance.py": "77cef8f42b858a1b3207823a5e49e300483f01d631fa2fa9eaaf2bc28d5e613a",
+      "experiments/geometry_of_number/vernier_comb_period_resonance/worlds.py": "8f1476b03b52ec714c0c818de326560e175e4b844bf4a6f3ba424e6ec38acd76",
+      "experiments/geometry_of_number/vernier_comb_period_resonance_proof/README.md": "9a2b2e71ae720b4bff08e464d8bb6bc92c3a15edbe7e36bde258c5fb5a6bac3d",
+      "experiments/geometry_of_number/vernier_comb_period_resonance_proof/VernierCombPeriodResonance.lean": "7e6f04f66f7d7617a4fbba7cd6079ea1e25c6da34950787c09580f6ea6db3877",
+      "experiments/geometry_of_number/vernier_comb_period_resonance_proof/check.py": "d41b755a6226809f305e0a6526d725ad0c1f8a4db5394c958cd3ad289c3ba29c",
+      "experiments/geometry_of_number/vernier_comb_period_resonance_proof/receipt.json": "520694fa4ff9141090cadc41c1392e97a8967392fe0a5becf1c65255871f0eac"
+    },
+    "git_clean_at_run": true,
+    "git_head_at_run": "b077a79572b7dd5d3f780f5a550888690e371097",
+    "pre_run_bundle_sha256": "5276b4fea2821d819d13b133dd9aacdfd128663a9a0cb3e27c6fcbd540ec79ef",
+    "python_optimize": 0
+  }
+}
