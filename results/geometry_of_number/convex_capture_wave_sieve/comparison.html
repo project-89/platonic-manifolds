@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>R-J11 · Metallurgical Defect-Healing Convex Re-Annealing, High-Finesse Airy Blind Carrier Polishing &amp; Three-Rung Wave-Sieve Closure</title>
+<style>
+  :root {
+    --bg: var(--background, #0b0f17);
+    --fg: var(--foreground, #e8edf4);
+    --muted-fg: var(--muted-foreground, var(--muted, #8e9bb0));
+    --card-bg: var(--card, rgba(128, 140, 160, 0.10));
+    --track-bg: var(--secondary, rgba(128, 140, 160, 0.16));
+    --line: var(--border, rgba(128, 140, 160, 0.24));
+    --c1: var(--chart-1, #f59e0b);
+    --c2: var(--chart-2, #38bdf8);
+    --c3: var(--chart-3, #10b981);
+    --c4: var(--chart-4, #a78bfa);
+    --c5: var(--chart-5, #fb7185);
+    --c6: var(--chart-6, #94a3b8);
+    --ok: var(--success, #10b981);
+    --warn: var(--warning, #f59e0b);
+    --bad: var(--destructive, #fb7185);
+    --rad: var(--radius, 10px);
+    --sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    --mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    font-family: var(--sans);
+    color: var(--fg);
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .box {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 15px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-fg);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .kpi-sub {
+    font-size: 11.3px;
+    color: var(--muted-fg);
+    margin-top: 4px;
+  }
+  .sec-title {
+    font-size: 13.4px;
+    font-weight: 650;
+    margin: 0 0 4px 0;
+  }
+  .sec-sub {
+    font-size: 11.5px;
+    color: var(--muted-fg);
+    margin: 0 0 10px 0;
+    line-height: 1.4;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 202px;
+    overflow: visible;
+  }
+  .lbl { font-size: 10.6px; fill: var(--fg); }
+  .sublbl { font-size: 10px; fill: var(--muted-fg); }
+  .snum { font-family: var(--mono); font-size: 10.5px; font-weight: 600; fill: var(--fg); }
+  .track { fill: var(--track-bg); }
+  .tbl-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.3px;
+  }
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th {
+    font-size: 10.4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-fg);
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--mono);
+  }
+  td.note-cell, th.note-cell {
+    white-space: normal;
+    line-height: 1.38;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    border: 1px solid var(--line);
+  }
+  .pill-ok {
+    color: var(--ok);
+    border-color: var(--ok);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="box">
+      <div class="kpi-label">Confirmatory Verdict</div>
+      <div class="kpi-val" style="color:var(--ok)">PASS · 4/4 Gates</div>
+      <div class="kpi-sub">56/56 checks · 18/18 Holm PASS</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Gate 3 · W56→D53 Closed</div>
+      <div class="kpi-val" style="color:var(--c2)">0.979 / 0.991</div>
+      <div class="kpi-sub">4D-hard &amp; graph Euler · 23/24 F1=1.0</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Gate 4A · [5041..6889] Closed</div>
+      <div class="kpi-val" style="color:var(--c3)">0.988 (15/16 1.0)</div>
+      <div class="kpi-sub">420-tube F1 = 0.9986 · Airy 5.49e-7</div>
+    </div>
+    <div class="box">
+      <div class="kpi-label">Lean 4 &amp; Bit-Exact Replay</div>
+      <div class="kpi-val" style="color:var(--c4)">25 Thms · 4/4 SHA</div>
+      <div class="kpi-sub">0 sorry · -B -O replay 10495.7s</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="box">
+      <h3 class="sec-title">Gate 4A · 2×2 Orthogonal Double Dissociation (W=84 → D=83)</h3>
+      <p class="sec-sub">Common-random-numbers factorial ablation on [5041..6889]: Re-Anneal rescues 3/3 crystal creases; Airy Polish rescues 4/4 carrier wobbles; BOTH rescue 7/7 (15/16 exact 1.000)</p>
+      <svg viewBox="0 0 364 202" role="img" aria-label="2x2 mechanism ablation and horizon matrix on W=84 to D=83">
+        <text x="0" y="18" class="lbl">Full R-J11 (Heal + Airy)</text>
+        <rect x="144" y="7" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="7" width="158.0" height="14" rx="4" fill="var(--c3)" />
+        <text x="310" y="18" class="snum">0.988</text>
+
+        <text x="0" y="46" class="lbl">Re-Anneal Only (3/3 folds)</text>
+        <rect x="144" y="35" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="35" width="156.4" height="14" rx="4" fill="var(--c2)" />
+        <text x="310" y="46" class="snum">0.977</text>
+
+        <text x="0" y="74" class="lbl">Airy Polish Only (4/4 blur)</text>
+        <rect x="144" y="63" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="63" width="149.8" height="14" rx="4" fill="var(--c4)" />
+        <text x="310" y="74" class="snum">0.937</text>
+
+        <text x="0" y="102" class="sublbl">R-J10 Base (neither)</text>
+        <rect x="144" y="91" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="91" width="148.7" height="14" rx="4" fill="var(--c1)" opacity="0.80" />
+        <text x="310" y="102" class="snum">0.929</text>
+
+        <text x="0" y="130" class="sublbl">Mismatched (W68/D67 max)</text>
+        <rect x="144" y="119" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="119" width="93.6" height="14" rx="4" fill="var(--c6)" opacity="0.55" />
+        <text x="310" y="130" class="snum">0.585</text>
+
+        <text x="0" y="158" class="sublbl">New ≥89 blind band [7921+]</text>
+        <rect x="144" y="147" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="147" width="89.5" height="14" rx="4" fill="var(--bad)" opacity="0.65" />
+        <text x="310" y="158" class="snum">0.559</text>
+
+        <text x="144" y="190" class="sublbl">0.0 · · · 0.50 chance · · · 0.94 floor · · 1.00</text>
+      </svg>
+    </div>
+
+    <div class="box">
+      <h3 class="sec-title">Multi-Scale Crystal Healing &amp; Sub-ppm Blind Carrier Lock</h3>
+      <p class="sec-sub">Organ-1 upper-tail / overall detachment collapse across W=56, 68, 84 &amp; Organ-2 zero-knob γ=0.965 Airy blind pitch-lock sharpening (18.5×–18.9×)</p>
+      <svg viewBox="0 0 364 202" role="img" aria-label="Organ 1 multi-scale AUROC and defect reduction comparison">
+        <text x="0" y="18" class="lbl">W=56 Organ-1 AUROC</text>
+        <rect x="144" y="7" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="7" width="159.5" height="14" rx="4" fill="var(--c3)" />
+        <text x="310" y="18" class="snum">0.997</text>
+
+        <text x="0" y="46" class="lbl">W=68 Organ-1 AUROC</text>
+        <rect x="144" y="35" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="35" width="159.2" height="14" rx="4" fill="var(--c2)" />
+        <text x="310" y="46" class="snum">0.995</text>
+
+        <text x="0" y="74" class="lbl">W=84 R-J11 vs R-J10/J9</text>
+        <rect x="144" y="63" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="63" width="156.2" height="14" rx="4" fill="var(--c3)" />
+        <text x="310" y="74" class="snum">0.977</text>
+
+        <text x="0" y="102" class="sublbl">W=84 Tail Detach (J10→J11)</text>
+        <rect x="144" y="91" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="91" width="40.0" height="14" rx="4" fill="var(--c6)" opacity="0.45" />
+        <rect x="144" y="91" width="10.0" height="14" rx="4" fill="var(--c3)" />
+        <text x="310" y="102" class="snum">6.3%</text>
+
+        <text x="0" y="130" class="lbl">364-Tube 1.37× Shift F1</text>
+        <rect x="144" y="119" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="119" width="160.0" height="14" rx="4" fill="var(--c2)" />
+        <text x="310" y="130" class="snum">1.000</text>
+
+        <text x="0" y="158" class="lbl">+0.6% Tilt Purity (vs 0.008)</text>
+        <rect x="144" y="147" width="160" height="14" rx="4" class="track" />
+        <rect x="144" y="147" width="158.5" height="14" rx="4" fill="var(--c4)" />
+        <text x="310" y="158" class="snum">0.990</text>
+
+        <text x="0" y="190" class="sublbl">Blind Airy Carrier Lock: D=53 1.44e-5 → 7.78e-7 (24/0) · D=83 1.04e-5 → 5.49e-7 (16/0)</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3 class="sec-title">Four-Gate Confirmatory Closure &amp; Audited Guardrails (71 Top-Level Worlds / 127 Sealed Seeds ≥ 1800000)</h3>
+    <p class="sec-sub">PIN e082a47c · ARCHIVE 46d2de5b · Full -B -O replay 100% BIT-EXACT (10495.7s) · Cold Post-Run Audit PASSED WITH GUARDRAILS (0 P0 / 0 P1 / 4 P2)</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate / Subgroup</th>
+            <th class="num">Checks</th>
+            <th>Verdict</th>
+            <th class="num">Primary Metric</th>
+            <th class="note-cell">Confirmed Result &amp; Audited Physical Guardrail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gate 1 · 25 Lean Laws &amp; W=56/68/84 ODE</td>
+            <td class="num">23 / 23</td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">bal_prod 1.17e-6</td>
+            <td class="note-cell">Convex Hookean re-anneal, Airy deriv/extinction &amp; 1/κ² wobble theorems exact; W=56, 68, 84 work=0.0, bal_q ≤ 1.83e-8, RK2 0.2498; Log-Dirichlet |Ψ|=0.5799</td>
+          </tr>
+          <tr>
+            <td>Gate 2 · Convex Re-Anneal W=56 &amp; W=68</td>
+            <td class="num">11 / 11</td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">0.997 / 0.995</td>
+            <td class="note-cell">5/5 Holm PASS (p ≤ 3.05e-5); W=56 23/24 exact 1.000 (med_dr 0.00090, 0% slips, any-detach 3.3× lower); W=68 23/24 exact 1.000, 100% held, 0% tail detach (1 lower-prime p=7 lie capture on 1810113)</td>
+          </tr>
+          <tr>
+            <td>Gate 3 · Zero-Oracle W56→D53 E2E Bridge</td>
+            <td class="num">10 / 10</td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">0.9791 / 0.9911</td>
+            <td class="note-cell">Closes R-J10 Gate 3: 5/5 Holm PASS (p ≤ 1.49e-6); Airy carrier 7.78e-7 (18.5× &lt; R-J10, 24/0), purity 0.9989, F1 0.9940 (23/24 1.0), ζ err 0.00083, 4D-hard 0.9791 ≥ 0.97, graph 0.9911 ≥ 0.95 (pooled 48-seed W=56 prime detach 2/48 = 4.17%)</td>
+          </tr>
+          <tr>
+            <td>Gate 4 · W84→D83 Closure &amp; 364-Tube Shift</td>
+            <td class="num">12 / 12</td>
+            <td><span class="pill pill-ok">PASS</span></td>
+            <td class="num">0.9876 / 1.000</td>
+            <td class="note-cell">Closes R-J10 Gate 4: 8/8 Holm PASS (p ≤ 2.59e-4); W=84 0.9766 AUROC (6.25% tail detach); D=83 Airy 5.49e-7 (16/0), [5041..6889] 0.9876 ≥ 0.94 (15/16 1.0, F1 0.9986; 2×2 rescues 3/3 folds + 4/4 wobbles; 1800307 p=83 2-lie conspiracy); 364-tube shift 16/16 1.000 F1/smooth/hard</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>
