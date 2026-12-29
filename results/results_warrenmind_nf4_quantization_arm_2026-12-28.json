@@ -1,0 +1,72 @@
+{
+ "config": {
+  "n_chunks": 500,
+  "lengths": [
+   384
+  ],
+  "ks": [
+   10,
+   50,
+   100,
+   250,
+   400
+  ],
+  "pca_d": 256,
+  "anchors": "shakespeare+blake+crowley",
+  "treatment": "A7B NF4 bnb double-quant compute-bf16, GPU; B15B bf16 GPU (control=banked rung3_v4.json L=384)"
+ },
+ "per_length": {
+  "384": {
+   "L": 384,
+   "n_train": 400,
+   "layers": {
+    "17": {
+     "top1@10": 6,
+     "top1@50": 25,
+     "top1@100": 36,
+     "top1@250": 59,
+     "top1@400": 78,
+     "mrr": 0.0243,
+     "test_cos_mean": 0.7693
+    },
+    "18": {
+     "top1@10": 5,
+     "top1@50": 25,
+     "top1@100": 38,
+     "top1@250": 62,
+     "top1@400": 81,
+     "mrr": 0.0225,
+     "test_cos_mean": 0.7497
+    },
+    "19": {
+     "top1@10": 6,
+     "top1@50": 24,
+     "top1@100": 40,
+     "top1@250": 62,
+     "top1@400": 82,
+     "mrr": 0.0249,
+     "test_cos_mean": 0.733
+    },
+    "26": {
+     "top1@10": 4,
+     "top1@50": 26,
+     "top1@100": 45,
+     "top1@250": 66,
+     "top1@400": 83,
+     "mrr": 0.0247,
+     "test_cos_mean": 0.6986
+    },
+    "27": {
+     "top1@10": 3,
+     "top1@50": 20,
+     "top1@100": 49,
+     "top1@250": 71,
+     "top1@400": 87,
+     "mrr": 0.0167,
+     "test_cos_mean": 0.6611
+    }
+   }
+  }
+ },
+ "wall_s": 139.02578449249268
+}

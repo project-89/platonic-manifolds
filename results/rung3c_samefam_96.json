@@ -1,0 +1,97 @@
+{
+ "config": {
+  "L": 96,
+  "n_chunks": 500,
+  "ks": [
+   10,
+   50,
+   100,
+   250,
+   400
+  ],
+  "pca_d": 256,
+  "chance@k": {
+   "10": 0.02,
+   "50": 0.1,
+   "100": 0.2,
+   "250": 0.5,
+   "400": 0.8
+  },
+  "n_train": 400,
+  "n_test": 100,
+  "metric": "true_match=n_train+i (Neutrino-corrected)",
+  "donor": "/home/warrenmind/models/Qwen2.5-7B-base",
+  "recipient": "/home/warrenmind/models/Qwen2.5-1.5B-base",
+  "per_model_tokenization": false,
+  "layer_pairs": [
+   [
+    17,
+    17
+   ],
+   [
+    18,
+    18
+   ],
+   [
+    19,
+    19
+   ],
+   [
+    26,
+    26
+   ],
+   [
+    27,
+    27
+   ]
+  ]
+ },
+ "layers": {
+  "D17~R17": {
+   "top1@10": 91,
+   "top1@50": 95,
+   "top1@100": 98,
+   "top1@250": 99,
+   "top1@400": 100,
+   "mrr": 0.8472,
+   "test_cos_mean": 0.7154
+  },
+  "D18~R18": {
+   "top1@10": 92,
+   "top1@50": 96,
+   "top1@100": 99,
+   "top1@250": 99,
+   "top1@400": 100,
+   "mrr": 0.8785,
+   "test_cos_mean": 0.7218
+  },
+  "D19~R19": {
+   "top1@10": 95,
+   "top1@50": 98,
+   "top1@100": 99,
+   "top1@250": 100,
+   "top1@400": 100,
+   "mrr": 0.9068,
+   "test_cos_mean": 0.7274
+  },
+  "D26~R26": {
+   "top1@10": 99,
+   "top1@50": 100,
+   "top1@100": 100,
+   "top1@250": 100,
+   "top1@400": 100,
+   "mrr": 0.9755,
+   "test_cos_mean": 0.7943
+  },
+  "D27~R27": {
+   "top1@10": 98,
+   "top1@50": 99,
+   "top1@100": 100,
+   "top1@250": 100,
+   "top1@400": 100,
+   "mrr": 0.9618,
+   "test_cos_mean": 0.8171
+  }
+ },
+ "wall_s": 79.27933812141418
+}

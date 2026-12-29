@@ -1,0 +1,95 @@
+{
+ "config": {
+  "n_chunks": 500,
+  "lengths": [
+   384
+  ],
+  "ks": [
+   10,
+   50,
+   100,
+   250,
+   400
+  ],
+  "pca_d": 256,
+  "anchors": "shakespeare+blake+crowley",
+  "treatment": "A=Gemma4-12B NF4 bnb double-quant GPU; B=Qwen2.5-1.5B bf16 GPU; cross-family",
+  "hs_offset": 0
+ },
+ "per_length": {
+  "384": {
+   "L": 384,
+   "n_train": 400,
+   "layers": {
+    "A30~B17": {
+     "top1@10": 3,
+     "top1@50": 11,
+     "top1@100": 23,
+     "top1@250": 59,
+     "top1@400": 80,
+     "mrr": 0.0207,
+     "test_cos_mean": 0.0492
+    },
+    "A31~B18": {
+     "top1@10": 3,
+     "top1@50": 13,
+     "top1@100": 23,
+     "top1@250": 60,
+     "top1@400": 81,
+     "mrr": 0.0158,
+     "test_cos_mean": 0.0618
+    },
+    "A32~B19": {
+     "top1@10": 4,
+     "top1@50": 18,
+     "top1@100": 32,
+     "top1@250": 65,
+     "top1@400": 90,
+     "mrr": 0.0263,
+     "test_cos_mean": 0.0626
+    },
+    "A46~B26": {
+     "top1@10": 6,
+     "top1@50": 31,
+     "top1@100": 41,
+     "top1@250": 70,
+     "top1@400": 88,
+     "mrr": 0.0452,
+     "test_cos_mean": 0.1131
+    },
+    "A47~B27": {
+     "top1@10": 7,
+     "top1@50": 16,
+     "top1@100": 30,
+     "top1@250": 64,
+     "top1@400": 87,
+     "mrr": 0.0356,
+     "test_cos_mean": 0.0972
+    }
+   }
+  }
+ },
+ "layer_pairs": [
+  [
+   30,
+   17
+  ],
+  [
+   31,
+   18
+  ],
+  [
+   32,
+   19
+  ],
+  [
+   46,
+   26
+  ],
+  [
+   47,
+   27
+  ]
+ ],
+ "wall_s": 214.10276532173157
+}
