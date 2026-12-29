@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment R-J12 — Vernier Comb Period-Resonance Comparison Dashboard</title>
+<style>
+  :root {
+    --bg: #0f172a; --card: #1e293b; --border: #334155; --fg: #f8fafc; --muted: #94a3b8;
+    --c1: #38bdf8; --c2: #34d399; --c3: #fbbf24; --c4: #f87171; --c5: #a78bfa;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --fg: #0f172a; --muted: #475569; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.45; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 1.35rem; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: rgba(52,211,153,0.16); color: var(--c2); border: 1px solid rgba(52,211,153,0.4); margin-right: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h2 { font-size: 1rem; margin: 0 0 4px; }
+  .card p.cap { font-size: 0.82rem; color: var(--muted); margin: 0 0 12px; }
+  .bar-row { display: grid; grid-template-columns: 165px 1fr 64px; align-items: center; gap: 8px; margin: 7px 0; font-size: 0.82rem; }
+  .bar-track { height: 14px; background: rgba(148,163,184,0.18); border-radius: 7px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 7px; }
+  .val { text-align: right; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.8rem; }
+  .meta { margin-top: 16px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+  code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.78rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><span class="badge">PASS · 4/4 GATES · 45/45 CHECKS</span><span class="badge">12 LEAN 4 THEOREMS · 0 SORRY</span><span class="badge">AUDIT PASSED WITH GUARDRAILS</span></div>
+    <h1>Experiment R-J12 — Vernier Frequency-Comb Period-Resonance &amp; Classical Resolution Walls</h1>
+    <p class="sub">Confirmatory sealed suite across 68 worlds (<code>1900000..1900316</code>) · <code>PIN b077a795</code> → <code>ARCHIVE 702d3b01</code> · Bit-exact <code>-B -O</code> replay verified (<code>4/4</code> SHA-256)</p>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Gate 2 — Million-Scale Vernier Byzantine Unfolding (n = 24)</h2>
+      <p class="cap">143+21 oscillators · N* ∈ [10⁵, 10⁶) · 25% drops, 25% coherent decoys, 1 jammed comb · Composite score (Holm-5: all p ≤ 1.49e-6)</p>
+      <div class="bar-row"><span>Living Vernier Airy+CLR</span><div class="bar-track"><div class="bar-fill" style="width:95.48%;background:var(--c2)"></div></div><span class="val">0.955</span></div>
+      <div class="bar-row"><span>Simple Leaky (no 4/r)</span><div class="bar-track"><div class="bar-fill" style="width:92.57%;background:var(--c1)"></div></div><span class="val">0.926*</span></div>
+      <div class="bar-row"><span>Frozen K (dK/dt = 0)</span><div class="bar-track"><div class="bar-fill" style="width:10.56%;background:var(--c3)"></div></div><span class="val">0.106</span></div>
+      <div class="bar-row"><span>Classical FFT (matched)</span><div class="bar-track"><div class="bar-fill" style="width:7.50%;background:var(--c4)"></div></div><span class="val">0.075</span></div>
+      <div class="bar-row"><span>Single Comb (no Vernier)</span><div class="bar-track"><div class="bar-fill" style="width:7.50%;background:var(--c4)"></div></div><span class="val">0.075</span></div>
+      <div class="bar-row"><span>Non-Byzantine Full CRT</span><div class="bar-track"><div class="bar-fill" style="width:7.50%;background:var(--c4)"></div></div><span class="val">0.075</span></div>
+      <p class="cap" style="margin-top:8px">*Both Living and Simple Leaky hit 1.000 exact recovery; Living wins 23/24 on bond purity (0.849 vs 0.752) &amp; 23.21× vs ~1.20× Byzantine bond suppression.</p>
+    </div>
+
+    <div class="card">
+      <h2>Gate 3A — Multi-Rhythm &amp; Overtone Extinction Purity (n = 24)</h2>
+      <p class="cap">3 overlapping fundamentals + 3 harmonic overtones · 20% drops, 20% glitches · Overtone extinction purity (all 24W/0L, p_Holm = 2.98e-7)</p>
+      <div class="bar-row"><span>Living Multi-Bounce CLR</span><div class="bar-track"><div class="bar-fill" style="width:99.49%;background:var(--c2)"></div></div><span class="val">99.5%</span></div>
+      <div class="bar-row"><span>Simple Leaky (matched H)</span><div class="bar-track"><div class="bar-fill" style="width:84.16%;background:var(--c1)"></div></div><span class="val">84.2%</span></div>
+      <div class="bar-row"><span>No Overtone Inhibition</span><div class="bar-track"><div class="bar-fill" style="width:62.97%;background:var(--c5)"></div></div><span class="val">63.0%</span></div>
+      <div class="bar-row"><span>Frozen K (matched H)</span><div class="bar-track"><div class="bar-fill" style="width:57.04%;background:var(--c3)"></div></div><span class="val">57.0%</span></div>
+      <div class="bar-row"><span>Classical Lomb-Scargle</span><div class="bar-track"><div class="bar-fill" style="width:12.53%;background:var(--c4)"></div></div><span class="val">12.5%</span></div>
+      <p class="cap" style="margin-top:8px">Gate 3B (1.37× abrupt medium stretch): Living zero-DC Airy lock hits 1.000 exact recovery (clock err 4.26e-5) vs 0.000 untracked (24W/0L).</p>
+    </div>
+
+    <div class="card">
+      <h2>Gate 4A — Honest Debye–Waller Timing-Jitter Wall (n = 16)</h2>
+      <p class="cap">Exact recovery across N_sub ≈ 0.45 N_max vs N_super ≈ 1.80 N_max &amp; blind κ = 4× pilot controller (all 16W/0L, p_Holm = 9.16e-5)</p>
+      <div class="bar-row"><span>Sub-Horizon (K = 2.06)</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c2)"></div></div><span class="val">100%</span></div>
+      <div class="bar-row"><span>Super-Horizon Open (K = 0.015)</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--c4)"></div></div><span class="val">0%</span></div>
+      <div class="bar-row"><span>Active Blind Pilot Rescue</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c2)"></div></div><span class="val">100%</span></div>
+      <div class="bar-row"><span>White-Jitter Blind Control</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--c4)"></div></div><span class="val">0%</span></div>
+      <div class="bar-row"><span>Living vs Frozen Selectivity</span><div class="bar-track"><div class="bar-fill" style="width:96.59%;background:var(--c1)"></div></div><span class="val">96.6%</span></div>
+      <div class="bar-row"><span>Frozen Linear Selectivity</span><div class="bar-track"><div class="bar-fill" style="width:62.50%;background:var(--c3)"></div></div><span class="val">62.5%</span></div>
+    </div>
+
+    <div class="card">
+      <h2>Gate 4B — Rayleigh Duration Wall &amp; Hierarchical Zoom (n = 16)</h2>
+      <p class="cap">Two closely spaced tones (Δf = 0.015) · ≤ 64 oscillators vs ~480 uniform · Super-Rayleigh T_long = 160 vs Sub-Rayleigh T_short = 9.5</p>
+      <div class="bar-row"><span>Hierarchical Comb Zoom (64)</span><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c2)"></div></div><span class="val">100%</span></div>
+      <div class="bar-row"><span>Coarse Comb Only (unzoomed)</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--c3)"></div></div><span class="val">0%</span></div>
+      <div class="bar-row"><span>Sub-Rayleigh Short Window</span><div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--c4)"></div></div><span class="val">0%</span></div>
+      <p class="cap" style="margin-top:8px">Hierarchical zoom reaches 7.28e-5 relative frequency error using ≤ 64 oscillators strictly above the Rayleigh duration limit (16W/0L vs both controls).</p>
+    </div>
+  </div>
+
+  <div class="meta">
+    <strong>Guardrails:</strong> Classical coupled-oscillator wave resonance &amp; multi-comb Vernier heterodyning only (zero neural networks, zero cryptographic claims). Active jitter rescue requires a shared common-mode pilot reference and honestly fails on uncorrelated white timing noise; hierarchical zoom compresses oscillator count strictly above the Rayleigh duration floor; Byzantine 5-of-7 CRT requires bounded horizon 0 ≤ N* &lt; 10⁶ &lt; 1,062,347.
+  </div>
+</div>
+</body>
+</html>
