@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experiment MS-1 — Bidirectional Living Adaptive Scale-Coupling</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background: transparent;
+    color: var(--foreground, #0f172a);
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .dash {
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .kpi {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, rgba(15, 23, 42, 0.14));
+    border-radius: var(--radius, 8px);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #64748b);
+  }
+  .kpi-val {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+    margin-top: 2px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .panel {
+    background: var(--card, #f8fafc);
+    border: 1px solid var(--border, rgba(15, 23, 42, 0.14));
+    border-radius: var(--radius, 8px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    margin: 0 0 2px 0;
+    color: var(--card-foreground, var(--foreground, #0f172a));
+  }
+  .panel-note {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+    margin: 0 0 8px 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 10.5px;
+    color: var(--muted-foreground, #64748b);
+    margin-top: 6px;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .axis-lbl {
+    fill: var(--muted-foreground, #64748b);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 9.5px;
+  }
+  .val-lbl {
+    fill: var(--foreground, #0f172a);
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 9.5px;
+    font-weight: 600;
+  }
+  .grid-line {
+    stroke: var(--border, rgba(15, 23, 42, 0.14));
+    stroke-dasharray: 2, 3;
+    stroke-width: 1;
+  }
+  .guardrail {
+    font-size: 11px;
+    color: var(--muted-foreground, #64748b);
+    padding: 4px 2px 0 2px;
+  }
+  @media (max-width: 600px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="dash">
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Audited Sealed Verdict</div>
+      <div class="kpi-val" style="color:var(--success, #059669)">44 / 44</div>
+      <div class="kpi-sub">4/4 gates · 11/11 Holm (0L)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 2 Clean-Twin RMS</div>
+      <div class="kpi-val" style="color:var(--info, #2563eb)">0.0503</div>
+      <div class="kpi-sub">5.5× vs leaky · 19.4× vs coord</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 3 Split Handoff</div>
+      <div class="kpi-val" style="color:var(--chart-1, #7c3aed)">−65.4%</div>
+      <div class="kpi-sub">0.0439 vs 0.1267 rigid CF</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 4 Expander Safety</div>
+      <div class="kpi-val" style="color:var(--success, #059669)">0.0025</div>
+      <div class="kpi-sub">vs 0.4579 coarse · 0 silent fail</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Gate 2 — Scrambled Organogenesis (24 Sealed)</div>
+      <div class="panel-note">9× compression · 25% adversarial links · clean-twin RMS (lower better)</div>
+      <svg viewBox="0 0 320 165" height="165" aria-label="Gate 2 Clean-Twin Forecast RMS">
+        <line x1="80" y1="10" x2="80" y2="140" stroke="var(--border, #cbd5e1)" stroke-width="1"/>
+        <line x1="150" y1="10" x2="150" y2="140" class="grid-line"/>
+        <line x1="220" y1="10" x2="220" y2="140" class="grid-line"/>
+        <line x1="290" y1="10" x2="290" y2="140" class="grid-line"/>
+        <text x="74" y="32" text-anchor="end" class="axis-lbl">Living CLR</text>
+        <rect x="80" y="19" width="11" height="18" rx="3" fill="var(--info, #2563eb)"/>
+        <text x="96" y="32" class="val-lbl">0.050 (adv 2.7%)</text>
+        <text x="74" y="64" text-anchor="end" class="axis-lbl">Leaky RK2</text>
+        <rect x="80" y="51" width="58" height="18" rx="3" fill="var(--warning, #d97706)"/>
+        <text x="143" y="64" class="val-lbl">0.278 (adv 28.2%)</text>
+        <text x="74" y="96" text-anchor="end" class="axis-lbl">Frozen-K</text>
+        <rect x="80" y="83" width="182" height="18" rx="3" fill="var(--chart-1, #7c3aed)"/>
+        <text x="266" y="96" class="val-lbl">0.865</text>
+        <text x="74" y="128" text-anchor="end" class="axis-lbl">Coord Blk</text>
+        <rect x="80" y="115" width="205" height="18" rx="3" fill="var(--destructive, #dc2626)"/>
+        <text x="289" y="128" class="val-lbl">0.977</text>
+        <text x="80" y="155" text-anchor="middle" class="axis-lbl">0.0</text>
+        <text x="150" y="155" text-anchor="middle" class="axis-lbl">0.33</text>
+        <text x="220" y="155" text-anchor="middle" class="axis-lbl">0.67</text>
+        <text x="290" y="155" text-anchor="middle" class="axis-lbl">1.00</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--info, #2563eb)"></span>AUROC 0.990 · ARI 1.00</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--warning, #d97706)"></span>ARI 1.00 · weak purge</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--destructive, #dc2626)"></span>ARI 0.00</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Gate 3 — Moving Vortices &amp; Fluxons (24 Sealed)</div>
+      <div class="panel-note">Matched-event split RMS, native endpoint RMS &amp; living bond K RMS</div>
+      <svg viewBox="0 0 320 165" height="165" aria-label="Gate 3 Split Handoff, Native Endpoint, and Bond Errors">
+        <line x1="86" y1="8" x2="86" y2="142" stroke="var(--border, #cbd5e1)" stroke-width="1"/>
+        <line x1="154" y1="8" x2="154" y2="142" class="grid-line"/>
+        <line x1="222" y1="8" x2="222" y2="142" class="grid-line"/>
+        <line x1="290" y1="8" x2="290" y2="142" class="grid-line"/>
+        <text x="80" y="22" text-anchor="end" class="axis-lbl">Split Kirch</text>
+        <rect x="86" y="11" width="10" height="14" rx="2" fill="var(--info, #2563eb)"/>
+        <text x="101" y="22" class="val-lbl">0.044 (−65.4%)</text>
+        <text x="80" y="42" text-anchor="end" class="axis-lbl">Split RigCF</text>
+        <rect x="86" y="31" width="29" height="14" rx="2" fill="var(--warning, #d97706)"/>
+        <text x="120" y="42" class="val-lbl">0.127 (24W/0L)</text>
+        <text x="80" y="67" text-anchor="end" class="axis-lbl">End Kirch</text>
+        <rect x="86" y="56" width="37" height="14" rx="2" fill="var(--info, #2563eb)"/>
+        <text x="128" y="67" class="val-lbl">0.162 (Rig 0.156)</text>
+        <text x="80" y="87" text-anchor="end" class="axis-lbl">End Static</text>
+        <rect x="86" y="76" width="164" height="14" rx="2" fill="var(--chart-1, #7c3aed)"/>
+        <text x="255" y="87" class="val-lbl">0.725</text>
+        <text x="80" y="107" text-anchor="end" class="axis-lbl">End Coarse</text>
+        <rect x="86" y="96" width="199" height="14" rx="2" fill="var(--destructive, #dc2626)"/>
+        <text x="289" y="107" class="val-lbl">0.876</text>
+        <text x="80" y="132" text-anchor="end" class="axis-lbl">Bond K Err</text>
+        <rect x="86" y="121" width="14" height="14" rx="2" fill="var(--success, #059669)"/>
+        <rect x="104" y="121" width="77" height="14" rx="2" fill="var(--destructive, #dc2626)" opacity="0.72"/>
+        <text x="186" y="132" class="val-lbl">0.061 vs 0.338 Frz</text>
+        <text x="86" y="155" text-anchor="middle" class="axis-lbl">0.0</text>
+        <text x="154" y="155" text-anchor="middle" class="axis-lbl">0.30</text>
+        <text x="222" y="155" text-anchor="middle" class="axis-lbl">0.60</text>
+        <text x="290" y="155" text-anchor="middle" class="axis-lbl">0.90</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--info, #2563eb)"></span>DOF 44.2% (peak 64.8%)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--success, #059669)"></span>XY Save +1.48 · Dwell 216</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Gate 4 — Error vs. Rewiring p (108 Graphs)</div>
+      <div class="panel-note">Uniform coarse explodes 3.5× on expanders; adaptive alarms prevent silent blowup</div>
+      <svg viewBox="0 0 320 165" height="165" aria-label="Gate 4 Error vs Rewiring Probability">
+        <line x1="36" y1="16" x2="306" y2="16" class="grid-line"/>
+        <line x1="36" y1="46" x2="306" y2="46" class="grid-line"/>
+        <line x1="36" y1="76" x2="306" y2="76" class="grid-line"/>
+        <line x1="36" y1="106" x2="306" y2="106" class="grid-line"/>
+        <line x1="36" y1="136" x2="306" y2="136" stroke="var(--border, #cbd5e1)" stroke-width="1"/>
+        <text x="30" y="20" text-anchor="end" class="axis-lbl">0.50</text>
+        <text x="30" y="50" text-anchor="end" class="axis-lbl">0.38</text>
+        <text x="30" y="80" text-anchor="end" class="axis-lbl">0.25</text>
+        <text x="30" y="110" text-anchor="end" class="axis-lbl">0.12</text>
+        <text x="30" y="140" text-anchor="end" class="axis-lbl">0.00</text>
+        <!-- X: 44, 95, 146, 197, 248, 299 -->
+        <polyline fill="none" stroke="var(--destructive, #dc2626)" stroke-width="2.4"
+          points="44,104.5 95,103.9 146,100.6 197,91.6 248,62.4 299,26.1"/>
+        <circle cx="44" cy="104.5" r="3.2" fill="var(--destructive, #dc2626)"/>
+        <circle cx="95" cy="103.9" r="3.2" fill="var(--destructive, #dc2626)"/>
+        <circle cx="146" cy="100.6" r="3.2" fill="var(--destructive, #dc2626)"/>
+        <circle cx="197" cy="91.6" r="3.2" fill="var(--destructive, #dc2626)"/>
+        <circle cx="248" cy="62.4" r="3.2" fill="var(--destructive, #dc2626)"/>
+        <circle cx="299" cy="26.1" r="3.2" fill="var(--destructive, #dc2626)"/>
+        <text x="290" y="21" text-anchor="end" class="val-lbl" style="fill:var(--destructive, #dc2626)">0.458</text>
+        <polyline fill="none" stroke="var(--info, #2563eb)" stroke-width="2.4"
+          points="44,104.5 95,104.0 146,105.0 197,109.5 248,125.2 299,135.4"/>
+        <circle cx="44" cy="104.5" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="95" cy="104.0" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="146" cy="105.0" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="197" cy="109.5" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="248" cy="125.2" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="299" cy="135.4" r="3.2" fill="var(--info, #2563eb)"/>
+        <polyline fill="none" stroke="var(--chart-1, #7c3aed)" stroke-width="2.1" stroke-dasharray="5,3"
+          points="44,99.1 95,99.4 146,100.2 197,109.0 248,131.6 299,134.4"/>
+        <circle cx="44" cy="99.1" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="95" cy="99.4" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="146" cy="100.2" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="197" cy="109.0" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="248" cy="131.6" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="299" cy="134.4" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <text x="302" y="121" text-anchor="end" class="val-lbl" style="fill:var(--info, #2563eb)">0.0025</text>
+        <text x="44" y="152" text-anchor="middle" class="axis-lbl">0.00</text>
+        <text x="95" y="152" text-anchor="middle" class="axis-lbl">0.03</text>
+        <text x="146" y="152" text-anchor="middle" class="axis-lbl">0.10</text>
+        <text x="197" y="152" text-anchor="middle" class="axis-lbl">0.25</text>
+        <text x="248" y="152" text-anchor="middle" class="axis-lbl">0.60</text>
+        <text x="299" y="152" text-anchor="middle" class="axis-lbl">1.00</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--destructive, #dc2626)"></span>Uniform Coarse</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--info, #2563eb)"></span>Spatial Adaptive</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1, #7c3aed)"></span>Intrinsic Adaptive</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Gate 4 — Post-Probe Active DOF vs. Rewiring p</div>
+      <div class="panel-note">Pure Module 92 dispersion (1 − R_A) drives 16× local compression → full expander fallback</div>
+      <svg viewBox="0 0 320 165" height="165" aria-label="Gate 4 Post-Probe Active Phase DOF">
+        <line x1="36" y1="16" x2="306" y2="16" class="grid-line"/>
+        <line x1="36" y1="46" x2="306" y2="46" class="grid-line"/>
+        <line x1="36" y1="76" x2="306" y2="76" class="grid-line"/>
+        <line x1="36" y1="106" x2="306" y2="106" class="grid-line"/>
+        <line x1="36" y1="136" x2="306" y2="136" stroke="var(--border, #cbd5e1)" stroke-width="1"/>
+        <text x="30" y="20" text-anchor="end" class="axis-lbl">100%</text>
+        <text x="30" y="50" text-anchor="end" class="axis-lbl">75%</text>
+        <text x="30" y="80" text-anchor="end" class="axis-lbl">50%</text>
+        <text x="30" y="110" text-anchor="end" class="axis-lbl">25%</text>
+        <text x="30" y="140" text-anchor="end" class="axis-lbl">0%</text>
+        <polyline fill="none" stroke="var(--info, #2563eb)" stroke-width="2.4"
+          points="44,128.5 95,128.3 146,116.3 197,81.8 248,24.2 299,16.2"/>
+        <circle cx="44" cy="128.5" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="95" cy="128.3" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="146" cy="116.3" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="197" cy="81.8" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="248" cy="24.2" r="3.2" fill="var(--info, #2563eb)"/>
+        <circle cx="299" cy="16.2" r="3.2" fill="var(--info, #2563eb)"/>
+        <polyline fill="none" stroke="var(--chart-1, #7c3aed)" stroke-width="2.1" stroke-dasharray="5,3"
+          points="44,128.5 95,128.4 146,118.2 197,76.0 248,18.1 299,16.5"/>
+        <circle cx="44" cy="128.5" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="95" cy="128.4" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="146" cy="118.2" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="197" cy="76.0" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="248" cy="18.1" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <circle cx="299" cy="16.5" r="2.8" fill="var(--chart-1, #7c3aed)"/>
+        <text x="50" y="121" class="val-lbl" style="fill:var(--success, #059669)">6.25% (16×)</text>
+        <text x="184" y="64" text-anchor="end" class="val-lbl">45–50%</text>
+        <text x="292" y="34" text-anchor="end" class="val-lbl" style="fill:var(--info, #2563eb)">99.9%</text>
+        <text x="44" y="152" text-anchor="middle" class="axis-lbl">0.00</text>
+        <text x="95" y="152" text-anchor="middle" class="axis-lbl">0.03</text>
+        <text x="146" y="152" text-anchor="middle" class="axis-lbl">0.10</text>
+        <text x="197" y="152" text-anchor="middle" class="axis-lbl">0.25</text>
+        <text x="248" y="152" text-anchor="middle" class="axis-lbl">0.60</text>
+        <text x="299" y="152" text-anchor="middle" class="axis-lbl">1.00</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--info, #2563eb)"></span>Spatial (17/18 full at p=1)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1, #7c3aed)"></span>Intrinsic (11/18 full at p=1)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="guardrail">
+    <strong>Audited Guardrails (Astra Post-Run Audit, 0 P0 / 0 P1 / 0 P2):</strong> Gate 3 establishes matched-event split-handoff superiority (−65.4%, 24W/0L) and live-bond XY saving (+0.22 min / +1.48 mean), while matched native endpoints converged closely (rigid 0.1557 vs. Kirchhoff 0.1622; fluxons 0.0501 vs. 0.0634). Gate 4 active DOF reflects post-probe phase DOFs after 30 fine probe steps (+90 intrinsic warm-up). Finite-lattice scope (N ∈ {16..1024}); Lean companion (12/12 decls, 0 sorry) retains separate PROVEN (Lean 4) status.
+  </div>
+</div>
+</body>
+</html>
