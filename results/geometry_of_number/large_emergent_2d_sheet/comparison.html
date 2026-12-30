@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Experiment R-J18 — Large Emergent Living 2D Sheets (256x256), Both Noise Units & Nonlocal Cloak</title>
+<style>
+  :root {
+    --background: transparent;
+    --foreground: #e6edf3;
+    --muted: #8b949e;
+    --card: #161b22;
+    --secondary: #21262d;
+    --border: #30363d;
+    --primary: #58a6ff;
+    --accent: #3fb950;
+    --destructive: #f85149;
+    --warning: #d29922;
+    --info: #a371f7;
+    --chart-1: #3fb950;
+    --chart-2: #58a6ff;
+    --chart-3: #d29922;
+    --chart-4: #f85149;
+    --chart-5: #a371f7;
+    --chart-6: #79c0ff;
+    --radius: 10px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr !important; }
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .kpi .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kpi .val {
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 3px;
+    color: var(--chart-1);
+  }
+  .kpi .sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .panel h3 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .panel .desc {
+    margin: 0 0 10px 0;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  svg.chart {
+    width: 100%;
+    height: 235px;
+    display: block;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+  }
+  th, td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+  th:first-child, td:first-child { text-align: left; font-family: var(--font-sans); }
+  th { color: var(--muted); font-weight: 600; }
+  .pass-tag { color: var(--chart-1); font-weight: 700; }
+  .warn-tag { color: var(--chart-3); font-weight: 600; }
+  .foot {
+    font-size: 11px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="lbl">Sealed Verdict (v2 / v1)</div>
+      <div class="val">40/40 PASS</div>
+      <div class="sub">4/4 gates · +10/10 invariants · 10 Lean thms</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">256x256 Living Sheet</div>
+      <div class="val" style="color:var(--chart-2)">99.94%</div>
+      <div class="sub">65,536 live sites · 254.8x over rigid</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">128x128 Noisy Zoom</div>
+      <div class="val">16/16 BOTH</div>
+      <div class="sub">100% Fixed-Abs &amp; Fixed-Rel noise</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Nonlocal Cloak (L=128)</div>
+      <div class="val" style="color:var(--chart-4)">0.11% &alpha;</div>
+      <div class="sub">Drops 2D signal to 2.5% · 44.3x scramble</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Gate 2: O(1) Emergence up to 256&times;256 (K<sub>0</sub>=K*)</h3>
+      <p class="desc">Relative drop &amp; 25-draw fixed-absolute noisy AUROC across sheet size L (n=6/band)</p>
+      <svg id="chart-g2" class="chart" viewBox="0 0 330 235"></svg>
+      <div class="legend">
+        <span class="leg-item"><span class="dot" style="background:var(--chart-1)"></span>Living-Schur (rel drop &amp; AUROC=1.00)</span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-3)"></span>Living-Rigid AUROC (abs noise)</span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-4)"></span>Living-Fourier AUROC (abs noise)</span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-5)"></span>Decoy (healed K&ge;0.97K*)</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Gate 3A: 128&times;128 Exact 3-Level Zoom (Both Noise Units)</h3>
+      <p class="desc">Exact (row-band, 1-column) recovery on 16 emergent sheets (&sigma;<sub>0</sub>=0.045, 28 tile solves)</p>
+      <svg id="chart-g3a" class="chart" viewBox="0 0 330 235"></svg>
+      <div class="legend">
+        <span class="leg-item"><span class="dot" style="background:var(--chart-1)"></span>Living-Schur</span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-3)"></span>Living-Rigid</span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-4)"></span>Living-Fourier</span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-5)"></span>Frozen-Schur (fooled by decoy)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h3>Gate 4A: Emergent 2D Slit-Length Amplification (128&times;128)</h3>
+      <p class="desc">Schur/Rigid gain vs crack length &ell; (K<sub>0</sub>=K*); &ell;=64 includes incomplete tearing</p>
+      <svg id="chart-g4a" class="chart" viewBox="0 0 330 235"></svg>
+      <div class="legend">
+        <span class="leg-item"><span class="dot" style="background:var(--chart-2)"></span><span>Measured Living Gain (&Delta;G<sub>S</sub>/&Delta;G<sub>R</sub>)</span></span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-3)"></span><span>Continuum Dipole Reference (&pi;/4)&middot;&ell;</span></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Gate 4B: 2D Weyl Shortcut Screening Collapse (L=32..128)</h3>
+      <p class="desc">Post-evolution shortcuts vs u=L/&xi;<sub>MF</sub>(&alpha;) (&alpha; shown at u=6); v1 18.8x, v2 428x</p>
+      <svg id="chart-g4b" class="chart" viewBox="0 0 330 235"></svg>
+      <div class="legend">
+        <span class="leg-item"><span class="dot" style="background:var(--chart-1)"></span><span>L=32 (&alpha;=1.73%)</span></span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-2)"></span><span>L=64 (&alpha;=0.44%)</span></span>
+        <span class="leg-item"><span class="dot" style="background:var(--chart-5)"></span><span>L=128 (&alpha;=0.11%)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Audited Gate Summary &amp; v2 / v1 Consistency (Opus 5.6: AUDIT PASSED WITH GUARDRAILS)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate / Readout</th>
+            <th>v2 Scored (600k, bit-exact)</th>
+            <th>v1 Preserved (500k)</th>
+            <th>Mandatory Audit Scope Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Gate 2 · L=256 Schur / Rigid Gain</td>
+            <td class="pass-tag">0.99945 (254.8x)</td>
+            <td>0.99971 (254.9x)</td>
+            <td>Noise-free Rigid &amp; Fourier also AUROC=1.0; n=6/band</td>
+          </tr>
+          <tr>
+            <td>Gate 3A · 128&times;128 Abs / Rel Zoom</td>
+            <td class="pass-tag">16/16 vs 5/16 &middot; 16/16 vs 1/16</td>
+            <td>16/16 vs 2/16 &middot; 16/16 vs 0/16</td>
+            <td>Equal coarse readout noise; noise-free 16/16 all 3</td>
+          </tr>
+          <tr>
+            <td>Gate 3B · 64&times;64 Coarse DtN Error</td>
+            <td class="pass-tag">2.11% vs 134,373%</td>
+            <td>4.81% vs 157,240%</td>
+            <td>Coarse Rigid misses soft mode; zoomed ties at 7.9e-5</td>
+          </tr>
+          <tr>
+            <td>Gate 4A · 128&times;128 Slit Slope / Gain</td>
+            <td class="pass-tag">1.843 / 39.4x (&ell;=64)</td>
+            <td>1.818 / 43.9x (&ell;=64)</td>
+            <td>gain/&ell; falls 1.07&rarr;0.615; &ell;=64 tearing incomplete</td>
+          </tr>
+          <tr>
+            <td>Gate 4B · Weyl Collapse / Scramble</td>
+            <td class="warn-tag">428x (CI ~26-538x) / 44.3x</td>
+            <td>18.8x / 48.1x</td>
+            <td>Post-evolution shortcuts; &alpha;=0.11% drops L=128 to 2.5%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot">
+      Experiment R-J18 &middot; ARCHIVE-v2 ff737688 over PIN-v2 4e1d1e3d &middot; Bundle d5546eb2 &middot; 4/4 bit-exact replay (-B -O &amp; -B) &middot; Zero claims on factoring complexity, expanders, or RH.
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function gridAndAxes(svg, { x0, y0, w, h, yTicks, yFmt, xLabels }) {
+    yTicks.forEach(t => {
+      const y = y0 + h * (1 - t.pos);
+      svg.appendChild(el("line", { x1: x0, y1: y, x2: x0 + w, y2: y, stroke: "var(--border)", "stroke-dasharray": "2,3" }));
+      svg.appendChild(el("text", { x: x0 - 6, y: y + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 10, "font-family": "var(--font-mono)" }, yFmt(t.val)));
+    });
+    svg.appendChild(el("line", { x1: x0, y1: y0 + h, x2: x0 + w, y2: y0 + h, stroke: "var(--muted)", "stroke-width": 1 }));
+    svg.appendChild(el("line", { x1: x0, y1: y0, x2: x0, y2: y0 + h, stroke: "var(--muted)", "stroke-width": 1 }));
+    xLabels.forEach(lb => {
+      svg.appendChild(el("text", { x: lb.x, y: y0 + h + 15, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10, "font-family": "var(--font-mono)" }, lb.text));
+    });
+  }
+
+  // Chart 1: Gate 2 scaling (L = 32, 64, 128, 256)
+  {
+    const svg = document.getElementById("chart-g2");
+    const x0 = 40, y0 = 14, w = 276, h = 186;
+    const Ls = ["32", "64", "128", "256"];
+    const xs = Ls.map((_, i) => x0 + 24 + i * ((w - 48) / 3));
+    gridAndAxes(svg, {
+      x0, y0, w, h,
+      yTicks: [0, 0.25, 0.5, 0.75, 1.0].map(v => ({ val: v, pos: v })),
+      yFmt: v => v.toFixed(2),
+      xLabels: Ls.map((t, i) => ({ x: xs[i], text: "L=" + t }))
+    });
+    // Chance line at 0.50
+    const y50 = y0 + h * 0.5;
+    svg.appendChild(el("line", { x1: x0, y1: y50, x2: x0 + w, y2: y50, stroke: "var(--muted)", "stroke-dasharray": "4,3", opacity: 0.7 }));
+    const series = [
+      { vals: [0.9989, 0.9996, 0.9996, 0.99945], color: "var(--chart-1)", dash: "" },
+      { vals: [0.6644, 0.6122, 0.5289, 0.5322], color: "var(--chart-3)", dash: "" },
+      { vals: [0.5678, 0.5611, 0.5167, 0.5222], color: "var(--chart-4)", dash: "4,2" },
+      { vals: [0.0040, 0.0011, 0.0004, 0.00015], color: "var(--chart-5)", dash: "" },
+    ];
+    series.forEach(s => {
+      const pts = s.vals.map((v, i) => `${xs[i].toFixed(1)},${(y0 + h * (1 - v)).toFixed(1)}`).join(" ");
+      svg.appendChild(el("polyline", { points: pts, fill: "none", stroke: s.color, "stroke-width": 2.2, "stroke-dasharray": s.dash }));
+      s.vals.forEach((v, i) => {
+        svg.appendChild(el("circle", { cx: xs[i], cy: y0 + h * (1 - v), r: 3.6, fill: s.color }));
+      });
+    });
+    svg.appendChild(el("text", { x: xs[3] - 4, y: y0 + 16, "text-anchor": "end", fill: "var(--chart-1)", "font-size": 10, "font-family": "var(--font-mono)" }, "0.9995 / AUROC 1.00"));
+    svg.appendChild(el("text", { x: xs[3] - 4, y: y0 + h * (1 - 0.532) - 8, "text-anchor": "end", fill: "var(--chart-3)", "font-size": 9.5, "font-family": "var(--font-mono)" }, "0.53 / 0.52"));
+  }
+
+  // Chart 2: Gate 3A grouped bars (Noise-Free, Fixed-Abs, Fixed-Rel, L1-MC Abs)
+  {
+    const svg = document.getElementById("chart-g3a");
+    const x0 = 40, y0 = 14, w = 276, h = 186;
+    const cats = ["Noise-Free", "Fixed-Abs", "Fixed-Rel", "L1 MC Abs"];
+    const gw = w / cats.length;
+    gridAndAxes(svg, {
+      x0, y0, w, h,
+      yTicks: [0, 0.25, 0.5, 0.75, 1.0].map(v => ({ val: v, pos: v })),
+      yFmt: v => Math.round(v * 100) + "%",
+      xLabels: cats.map((c, i) => ({ x: x0 + (i + 0.5) * gw, text: c }))
+    });
+    const data = [
+      [1.0, 1.0, 1.0, 0.0],        // Noise-Free: Schur, Rigid, Fourier, Frozen
+      [1.0, 0.3125, 0.1875, 0.0],  // Fixed-Abs 3-level zoom
+      [1.0, 0.0625, 0.0625, 0.0],  // Fixed-Rel 3-level zoom
+      [1.0, 0.100, 0.0719, 0.0],   // L1 20-draw MC Abs
+    ];
+    const colors = ["var(--chart-1)", "var(--chart-3)", "var(--chart-4)", "var(--chart-5)"];
+    const bw = 12, gap = 2;
+    data.forEach((grp, gi) => {
+      const gx = x0 + (gi + 0.5) * gw - ((4 * bw + 3 * gap) / 2);
+      grp.forEach((val, bi) => {
+        const bh = Math.max(val > 0 ? 2 : 0, h * val);
+        const bx = gx + bi * (bw + gap);
+        const by = y0 + h - bh;
+        svg.appendChild(el("rect", { x: bx, y: by, width: bw, height: bh, rx: 2, fill: colors[bi] }));
+      });
+    });
+    svg.appendChild(el("text", { x: x0 + 1.5 * gw, y: y0 + h * (1 - 0.3125) - 6, "text-anchor": "middle", fill: "var(--chart-3)", "font-size": 9.5, "font-family": "var(--font-mono)" }, "5/16"));
+    svg.appendChild(el("text", { x: x0 + 2.5 * gw, y: y0 + h * (1 - 0.0625) - 6, "text-anchor": "middle", fill: "var(--chart-3)", "font-size": 9.5, "font-family": "var(--font-mono)" }, "1/16"));
+  }
+
+  // Chart 3: Gate 4A conformal slit gain vs crack length ell
+  {
+    const svg = document.getElementById("chart-g4a");
+    const x0 = 40, y0 = 14, w = 276, h = 186;
+    const ells = [4, 8, 16, 32, 64];
+    const gains = [4.28, 7.39, 13.53, 24.50, 39.39];
+    const cont = ells.map(e => (Math.PI / 4) * e);
+    const maxY = 55;
+    const xs = ells.map(e => x0 + 14 + (e / 64) * (w - 28));
+    gridAndAxes(svg, {
+      x0, y0, w, h,
+      yTicks: [0, 10, 20, 30, 40, 50].map(v => ({ val: v, pos: v / maxY })),
+      yFmt: v => v + "x",
+      xLabels: ells.map((e, i) => ({ x: xs[i], text: String(e) }))
+    });
+    const ptsC = cont.map((v, i) => `${xs[i].toFixed(1)},${(y0 + h * (1 - v / maxY)).toFixed(1)}`).join(" ");
+    svg.appendChild(el("polyline", { points: ptsC, fill: "none", stroke: "var(--chart-3)", "stroke-width": 1.8, "stroke-dasharray": "5,3" }));
+    const ptsM = gains.map((v, i) => `${xs[i].toFixed(1)},${(y0 + h * (1 - v / maxY)).toFixed(1)}`).join(" ");
+    svg.appendChild(el("polyline", { points: ptsM, fill: "none", stroke: "var(--chart-2)", "stroke-width": 2.4 }));
+    gains.forEach((v, i) => {
+      const cy = y0 + h * (1 - v / maxY);
+      svg.appendChild(el("circle", { cx: xs[i], cy, r: 3.8, fill: "var(--chart-2)" }));
+      if (i >= 2) {
+        svg.appendChild(el("text", { x: xs[i] - 4, y: cy - 7, "text-anchor": "end", fill: "var(--chart-2)", "font-size": 9.5, "font-family": "var(--font-mono)" }, v.toFixed(1) + "x"));
+      }
+    });
+    svg.appendChild(el("text", { x: xs[4] - 2, y: y0 + h * (1 - cont[4] / maxY) - 6, "text-anchor": "end", fill: "var(--chart-3)", "font-size": 9.5, "font-family": "var(--font-mono)" }, "(\u03c0/4)\u00b764 = 50.3x"));
+  }
+
+  // Chart 4: Gate 4B Weyl screening collapse across u = 0.5, 1, 2, 4, 6
+  {
+    const svg = document.getElementById("chart-g4b");
+    const x0 = 40, y0 = 14, w = 276, h = 186;
+    const us = [0.5, 1.0, 2.0, 4.0, 6.0];
+    const xs = us.map(u => x0 + 14 + ((u - 0.5) / 5.5) * (w - 28));
+    gridAndAxes(svg, {
+      x0, y0, w, h,
+      yTicks: [0, 0.25, 0.5, 0.75, 1.0].map(v => ({ val: v, pos: v })),
+      yFmt: v => v.toFixed(2),
+      xLabels: us.map((u, i) => ({ x: xs[i], text: String(u) }))
+    });
+    const curves = [
+      { vals: [0.9481, 0.8179, 0.4863, 0.1143, 0.0264], color: "var(--chart-1)", r: 4.4 },
+      { vals: [0.9484, 0.8177, 0.4853, 0.1140, 0.0268], color: "var(--chart-2)", r: 3.3 },
+      { vals: [0.9489, 0.8186, 0.4868, 0.1134, 0.0248], color: "var(--chart-5)", r: 2.3 },
+    ];
+    curves.forEach(c => {
+      const pts = c.vals.map((v, i) => `${xs[i].toFixed(1)},${(y0 + h * (1 - v)).toFixed(1)}`).join(" ");
+      svg.appendChild(el("polyline", { points: pts, fill: "none", stroke: c.color, "stroke-width": 2 }));
+      c.vals.forEach((v, i) => {
+        svg.appendChild(el("circle", { cx: xs[i], cy: y0 + h * (1 - v), r: c.r, fill: c.color }));
+      });
+    });
+    svg.appendChild(el("text", { x: xs[3] + 6, y: y0 + 28, fill: "var(--muted)", "font-size": 9.5, "font-family": "var(--font-mono)" }, "RMSE_int: 0.00048"));
+    svg.appendChild(el("text", { x: xs[3] + 6, y: y0 + 42, fill: "var(--muted)", "font-size": 9.5, "font-family": "var(--font-mono)" }, "u=6 drop: 2.5%"));
+  }
+})();
+</script>
+</body>
+</html>
