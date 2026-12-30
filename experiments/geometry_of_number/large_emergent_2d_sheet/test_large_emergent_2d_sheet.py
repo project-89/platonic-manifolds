@@ -44,7 +44,12 @@ class TestLargeEmergent2DSheet(unittest.TestCase):
         self.assertLess(float(clr_drift_u1(K_STAR, math.cos(math.pi / 4.0), R_EFF)), 0.0)
 
     def test_g3b_coarse_win_and_zoomed_parity(self) -> None:
-        row, _ = evaluate_g3b_world({"gate": "G3B", "L": 32, "M": 8, "rep": 0, "seed": 990001})
+        task = {"gate": "G3B", "L": 32, "M": 8, "rep": 0, "seed": 990001}
+        row, arrs = evaluate_g3b_world(task)
+        row2, arrs2 = evaluate_g3b_world(task)
+        self.assertEqual(row, row2)
+        for k in arrs:
+            self.assertTrue(np.array_equal(arrs[k], arrs2[k]))
         self.assertLess(row["err_schur_coarse"], 0.15)
         self.assertGreater(row["err_improvement_ratio_coarse"], 1000.0)
         self.assertLess(row["err_schur_zoomed"], 0.01)

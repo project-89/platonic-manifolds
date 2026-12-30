@@ -32,3 +32,14 @@
   3. `g1_thm2` tests the implementation of Lean Theorem 2 (numerical/solver verification, not independent empirical evidence).
   4. In Gate 3A noise-free zoom, disclose that `Living-Fourier` also achieves `100%` noise-free recovery alongside `Living-Schur` and `Living-Rigid`.
   5. Gate 3B's `err_rigid / err_schur_coarse` ratio grows with severing depth as `λ_1^(fine) → 0`; frame it as coarse Rigid missing the soft mode rather than a universal constant factor.
+
+---
+
+## Replay Determinism Incident & Fresh Unseen-Seed Re-Pin (`PIN-v2`)
+
+- **Incident (`PIN-v1 = 4d98aba8`, `ARCHIVE-v1 = 1f5d1bdd`):** The initial sealed confirmatory run on seeds `500,000..599,999` completed in `120.82s` with **`PASS` (`4/4` gates, `40/40` empirical checks, `10/10` structural invariants)**, but bit-exact `--replay-verify` failed on `summary.json` due to a `8.89e-21` (1 ULP) difference in Gate 3B's `lam1_fine` caused by `scipy.sparse.linalg.eigsh` using ARPACK's unseeded default starting vector `v0`. All other gates (`G1`, `G2`, `G3A`, `G4A`, `G4B`) verified bit-exact deterministic.
+- **Transparent Remediation (zero physics, math, or threshold changes):**
+  1. Preserved all 4 `v1` receipts untouched in git history (`1f5d1bdd`) and moved them via `git mv` to `results/geometry_of_number/large_emergent_2d_sheet_v1_unseeded_eigsh/` (zero bytes deleted).
+  2. Passed explicit deterministic `v0 = np.random.default_rng(seed + 860000).standard_normal(L_fine.shape[0])` into `eigsh` in `physics.py` and added a bit-exact repeat check to `test_g3b_coarse_win_and_zoomed_parity`.
+  3. Permanently retired `500,000..599,999` (guarded in `assert_disjoint_splits`) and rotated `CONFIRM` to a brand-new unseen seed pool `600,000..699,999` for clean `PIN-v2` → `ARCHIVE-v2` execution and `-B -O` / `-B` bit-exact replay verification.
+

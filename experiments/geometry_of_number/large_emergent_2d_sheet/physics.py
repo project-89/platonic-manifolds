@@ -1103,9 +1103,10 @@ def evaluate_g3b_world(task: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[str, 
     _, Kh, Kv = evolve_2d_strang(theta0, Kh0, Kv0, Ah, Av, T=T_log, periodic_y=True)
 
     # 1. Exact fine-grid lowest NONZERO (Fiedler) Neumann-LR eigenvalue lambda_1^(fine)
-    #    Shift slightly by -1e-10 so shift-invert targets the two smallest eigenvalues (0 and lambda_1)
+    #    Pass an explicit deterministic ARPACK starting vector v0 for bit-exact replayability.
     L_fine = _build_full_2d_neumann_laplacian(Kh, Kv)
-    evals_fine = np.sort(eigsh(L_fine, k=2, sigma=-1e-10, which="LM", return_eigenvectors=False))
+    v0 = np.random.default_rng(seed + 860000).standard_normal(L_fine.shape[0])
+    evals_fine = np.sort(eigsh(L_fine, k=2, sigma=-1e-10, which="LM", v0=v0, return_eigenvectors=False))
     lam1_fine = float(evals_fine[1])
 
     # 2. Exact 2D multi-slab Schur/DtN coarse-graining onto the M + 1 coarse boundary columns
