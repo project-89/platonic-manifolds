@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>R-J13 Adelic Metriplectic Coherence Ascent — Sealed Confirmatory Results</title>
+<style>
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground);
+    line-height: 1.4;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 2px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--foreground);
+    margin: 0 0 2px 0;
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    margin: 0 0 12px 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 640px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-bottom: 8px;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .leg-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  svg { display: block; width: 100%; }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 122px 1fr 56px;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-name {
+    color: var(--foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-track {
+    height: 14px;
+    background: var(--secondary);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+  .bar-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-align: right;
+    color: var(--muted-foreground);
+  }
+  .foot-note {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Sealed Verdict</div>
+      <div class="kpi-val">4/4 · 47/47</div>
+      <div class="kpi-sub">Astra Audited · 0 P0 / 0 P1</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 2 · Artin CLR</div>
+      <div class="kpi-val">1.000 F1</div>
+      <div class="kpi-sub">Zero relChain · 24/24 Holm</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 3 · Schur Purity</div>
+      <div class="kpi-val">0.9999996</div>
+      <div class="kpi-sub">vs 0.0978 Additive (10.2×)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 4 · Chiral GUE</div>
+      <div class="kpi-val">0.5974 ⟨r⟩</div>
+      <div class="kpi-sub">16/16 vs GOE 0.5317 &amp; Melted</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Gate 4 — Deterministic Living Adelic Bulk Gap Ratio ⟨r⟩ Across 16 Held-Out Prime Clocks (307–397)</div>
+    <div class="panel-sub">Zero random matrix draws · Living CliffordCLR autonomously melts (r = 3.2 → K ≈ 2.1×10⁻⁵) or self-ignites (r = 6.5 → K* = 2.4786) · 16/16 unanimous separation on all 5 contrasts</div>
+    <div class="legend">
+      <span class="leg-item"><span class="leg-swatch" style="background: var(--chart-1);"></span>Living Chiral GUE (mean 0.5974 · ref 0.5996)</span>
+      <span class="leg-item"><span class="leg-swatch" style="background: var(--chart-2);"></span>Living Symmetric GOE (mean 0.5317 · ref 0.5307)</span>
+      <span class="leg-item"><span class="leg-swatch" style="background: var(--chart-3);"></span>Frozen K₀=0.25 Chiral (mean 0.4079)</span>
+      <span class="leg-item"><span class="leg-swatch" style="background: var(--muted-foreground);"></span>1D Chiral Ring Matched (mean 0.3950)</span>
+      <span class="leg-item"><span class="leg-swatch" style="background: var(--chart-5);"></span>Melted CLR Poisson (mean 0.3950 · ref 0.3863)</span>
+    </div>
+    <svg id="g4-svg" viewBox="0 0 680 235" style="height: 235px;"></svg>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-title">Gate 3 — Schur Intersection Bond Purity (n = 24)</div>
+      <div class="panel-sub">Archimedean ⊙ Modular vs Additive &amp; Single-Place (p_holm = 2.98×10⁻⁷)</div>
+      <div id="g3-bars"></div>
+      <div class="foot-note">Target-centered 96-candidate bank (fixed σ_R = 0.0012); Additive &amp; Leaky also hit 24/24 exact peak, separated sharply on bond purity.</div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">Gate 2 — Normalizer &amp; Zero-relChain Artin Composite (n = 24)</div>
+      <div class="panel-sub">Pure bare-{1} Artin symmetry breaking vs Mechanistic Rivals (p_holm = 2.98×10⁻⁷)</div>
+      <div id="g2-bars"></div>
+      <div class="foot-note">Honest boundaries: unconditioned scrambled order triggers 1.58 false composite ignitions (22/24 worlds); witness bank saturates before d = 17.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const primes = [307,311,313,317,331,337,347,349,353,359,367,373,379,383,389,397];
+  const melted = [0.3778,0.3990,0.4100,0.4061,0.3838,0.3739,0.3945,0.4067,0.3865,0.3823,0.4240,0.3902,0.3901,0.3834,0.4036,0.4078];
+  const ring1d = [0.3848,0.4182,0.3487,0.3735,0.3898,0.3742,0.3911,0.3665,0.4430,0.3883,0.3902,0.4271,0.4048,0.4041,0.4052,0.4107];
+  const frozk  = [0.4233,0.3508,0.4362,0.3988,0.3987,0.3993,0.4004,0.4241,0.4118,0.4377,0.3991,0.4375,0.3834,0.4170,0.3905,0.4187];
+  const goe    = [0.5362,0.5218,0.5215,0.5224,0.5485,0.5426,0.5088,0.5544,0.5380,0.5137,0.5134,0.5188,0.5522,0.5214,0.5411,0.5524];
+  const gue    = [0.6068,0.5591,0.5934,0.5525,0.6183,0.5969,0.6152,0.6072,0.6018,0.6122,0.5901,0.6086,0.5876,0.5821,0.6033,0.6236];
+
+  const svg = document.getElementById("g4-svg");
+  const ns = "http://www.w3.org/2000/svg";
+  const padL = 44, padR = 54, padT = 14, padB = 30;
+  const W = 680, H = 235;
+  const yMin = 0.32, yMax = 0.65;
+  const xPos = i => padL + (i / (primes.length - 1)) * (W - padL - padR);
+  const yPos = v => padT + ((yMax - v) / (yMax - yMin)) * (H - padT - padB);
+
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  // Horizontal grid + y ticks
+  [0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65].forEach(yv => {
+    const y = yPos(yv);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "var(--border)", "stroke-width": "1", opacity: "0.7" }));
+    svg.appendChild(el("text", { x: padL - 7, y: y + 3.5, "text-anchor": "end", fill: "var(--muted-foreground)", "font-size": "10", "font-family": "var(--font-mono)" }, yv.toFixed(2)));
+  });
+
+  // Reference bands: Poisson 0.3863, GOE 0.5307, GUE 0.5996
+  [
+    { v: 0.5996, label: "GUE 0.600", col: "var(--chart-1)" },
+    { v: 0.5307, label: "GOE 0.531", col: "var(--chart-2)" },
+    { v: 0.3863, label: "Pois 0.386", col: "var(--chart-5)" },
+  ].forEach(ref => {
+    const y = yPos(ref.v);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: ref.col, "stroke-width": "1.2", "stroke-dasharray": "4 3", opacity: "0.85" }));
+    svg.appendChild(el("text", { x: W - padR + 5, y: y + 3.5, fill: ref.col, "font-size": "9.5", "font-family": "var(--font-mono)" }, ref.label));
+  });
+
+  // X ticks (primes)
+  primes.forEach((p, i) => {
+    const x = xPos(i);
+    svg.appendChild(el("text", { x, y: H - 10, "text-anchor": "middle", fill: "var(--muted-foreground)", "font-size": "9.5", "font-family": "var(--font-mono)" }, String(p)));
+  });
+
+  function drawSeries(vals, col, width, radius, opacity) {
+    const d = vals.map((v, i) => `${i === 0 ? "M" : "L"}${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+    svg.appendChild(el("path", { d, fill: "none", stroke: col, "stroke-width": String(width), opacity: String(opacity) }));
+    vals.forEach((v, i) => {
+      svg.appendChild(el("circle", { cx: xPos(i).toFixed(1), cy: yPos(v).toFixed(1), r: String(radius), fill: col, opacity: String(opacity) }));
+    });
+  }
+
+  drawSeries(melted, "var(--chart-5)", 1.5, 2.4, 0.78);
+  drawSeries(ring1d, "var(--muted-foreground)", 1.4, 2.2, 0.80);
+  drawSeries(frozk,  "var(--chart-3)", 1.5, 2.4, 0.72);
+  drawSeries(goe,    "var(--chart-2)", 2.2, 3.1, 0.96);
+  drawSeries(gue,    "var(--chart-1)", 2.5, 3.4, 1.0);
+
+  function renderBars(containerId, items) {
+    const host = document.getElementById(containerId);
+    items.forEach(it => {
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML =
+        `<div class="bar-name" title="${it.name}">${it.name}</div>` +
+        `<div class="bar-track"><div class="bar-fill" style="width:${(it.val * 100).toFixed(2)}%;background:${it.col};"></div></div>` +
+        `<div class="bar-num">${it.fmt}</div>`;
+      host.appendChild(row);
+    });
+  }
+
+  renderBars("g3-bars", [
+    { name: "Living Schur CLR", val: 0.9999996, fmt: "1.0000", col: "var(--chart-1)" },
+    { name: "Simple Leaky Schur", val: 0.8986, fmt: "0.8986", col: "var(--chart-2)" },
+    { name: "Additive Sum CLR", val: 0.0978, fmt: "0.0978", col: "var(--chart-5)" },
+    { name: "Modular Only CLR", val: 0.0399, fmt: "0.0399", col: "var(--chart-4)" },
+    { name: "Archimedean Only", val: 0.0394, fmt: "0.0394", col: "var(--chart-3)" },
+    { name: "Frozen K Schur", val: 0.0104, fmt: "0.0104", col: "var(--muted-foreground)" },
+  ]);
+
+  renderBars("g2-bars", [
+    { name: "Living Artin CLR", val: 1.0000, fmt: "1.0000", col: "var(--chart-1)" },
+    { name: "Simple Leaky", val: 0.9798, fmt: "0.9798", col: "var(--chart-2)" },
+    { name: "Raw Commutator", val: 0.9072, fmt: "0.9072", col: "var(--chart-3)" },
+    { name: "Scrambled Order", val: 0.8219, fmt: "0.8219", col: "var(--chart-4)" },
+    { name: "Frozen K", val: 0.3000, fmt: "0.3000", col: "var(--muted-foreground)" },
+    { name: "Commuting Shifts", val: 0.1607, fmt: "0.1607", col: "var(--chart-5)" },
+  ]);
+})();
+</script>
+</body>
+</html>
