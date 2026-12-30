@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment R-J14 — Blind Adelic Interference &amp; 24-Prime Multi-Diagnostic Spectral Bank</title>
+<style>
+  :root {
+    --gap: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    line-height: 1.15;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 3px;
+  }
+  .kpi-warn .kpi-val { color: var(--warning, #d97706); }
+  .kpi-ok .kpi-val { color: var(--success, #16a34a); }
+  .panel {
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 650;
+    margin: 0;
+  }
+  .panel-note {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #6b7280);
+    margin: 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    margin-bottom: 8px;
+    font-size: 11.5px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .swatch-line {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  svg {
+    width: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 650;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    border: 1px solid var(--border, rgba(127,127,127,0.3));
+  }
+  .badge-ok {
+    background: var(--accent-surface, rgba(22,163,74,0.14));
+    color: var(--success, #16a34a);
+    border-color: var(--success, #16a34a);
+  }
+  .badge-fail {
+    background: var(--destructive-surface, rgba(220,38,38,0.14));
+    color: var(--destructive, #dc2626);
+    border-color: var(--destructive, #dc2626);
+  }
+  .foot-note {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi kpi-warn">
+      <div class="kpi-label">Sealed Verdict</div>
+      <div class="kpi-val">47 / 48</div>
+      <div class="kpi-sub">3/4 Gates · FAIL on Flux Ramp</div>
+    </div>
+    <div class="kpi kpi-ok">
+      <div class="kpi-label">Blind Window G2</div>
+      <div class="kpi-val">100% vs 0%</div>
+      <div class="kpi-sub">Schur vs Additive Exact (W=2400)</div>
+    </div>
+    <div class="kpi kpi-ok">
+      <div class="kpi-label">Blind 2-Target G3</div>
+      <div class="kpi-val">0.972 F1</div>
+      <div class="kpi-sub">vs 0.373 Additive · 1.000 Purity</div>
+    </div>
+    <div class="kpi kpi-ok">
+      <div class="kpi-label">KS 3×3 Bank G4</div>
+      <div class="kpi-val">72 / 72</div>
+      <div class="kpi-sub">24 Unseen Primes · 0 Random Draws</div>
+    </div>
+  </div>
+
+  <!-- Panel 1: 24 Unseen Prime Clocks <r> -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Gate 4 · 24 Unseen Prime Clocks (q = 503…653): Nearest-Neighbor Gap Ratio ⟨r⟩</h2>
+      <span class="badge badge-ok">24/24 WINS ON ALL 9 BANK CONTRASTS</span>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch-line" style="background:var(--chart-1, #2563eb)"></span>Living Chiral GUE (0.601)</span>
+      <span class="leg-item"><span class="swatch-line" style="background:var(--chart-2, #16a34a)"></span>Living Sym GOE (0.535)</span>
+      <span class="leg-item"><span class="swatch-line" style="background:var(--chart-3, #d97706)"></span>Frozen 6-Ch K₀ (0.470)</span>
+      <span class="leg-item"><span class="swatch-line" style="background:var(--muted-foreground, #9ca3af); border-top:2px dashed var(--muted-foreground, #9ca3af); height:0"></span>1D Chiral Ring (0.394)</span>
+      <span class="leg-item"><span class="swatch-line" style="background:var(--chart-5, #ec4899)"></span>Melted Poisson (0.390)</span>
+    </div>
+    <svg id="svg-primes" viewBox="0 0 680 215" style="height:215px"></svg>
+    <div class="foot-note">Dashed guides show RMT benchmarks: GUE 0.600, GOE 0.531, Poisson 0.386. Autonomous 6-ch Weyl purity = 1.00000 vs 0.500 blind mixed (blind mixed ⟨r⟩ = 0.6005; matched frozen endpoint diff = 0.0).</div>
+  </div>
+
+  <!-- Panel 2: Multi-Diagnostic RMT + Honest Failed Flux Ramp -->
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Complementary Unfolded RMT Diagnostics</h2>
+        <span class="badge badge-ok">96/96 MONOTONIC</span>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-5, #ec4899)"></span>Melted</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground, #9ca3af)"></span>1D Ring</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-2, #16a34a)"></span>Living GOE</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1, #2563eb)"></span>Living GUE</span>
+      </div>
+      <svg id="svg-rmt" viewBox="0 0 320 190" style="height:190px"></svg>
+      <div class="foot-note">Left: small-gap P(s&lt;0.25) (Poisson 0.221 · GOE 0.048 · GUE 0.016). Right: rigidity Σ²(L=3) (Poisson 3.00 · GOE 0.58 · GUE 0.46).</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Honest Failed Check: 4-Point Flux Ramp</h2>
+        <span class="badge badge-fail">FAIL (−0.0016 REVERSAL)</span>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch-line" style="background:var(--chart-3, #d97706)"></span>DEV Clocks (q = 71…97)</span>
+        <span class="leg-item"><span class="swatch-line" style="background:var(--destructive, #dc2626)"></span>Sealed Clocks (q = 503…653)</span>
+      </div>
+      <svg id="svg-flux" viewBox="0 0 320 190" style="height:190px"></svg>
+      <div class="foot-note">On 7× larger clocks, ⟨r⟩ already hit 0.5971 at Φ=0.15, leaving 0.15 &amp; 0.40 flat on the GUE plateau (0.5971 &gt; 0.5954). Post-hoc Φ_c ∝ 1/√q scaling remains an untested hypothesis.</div>
+    </div>
+  </div>
+
+  <!-- Panel 3: Blind Contiguous Window Gates 2 & 3 -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Gates 2 &amp; 3 · Target-Independent Contiguous Window (W = 2400): Recovery &amp; Bond Purity</h2>
+      <span class="badge badge-ok">10/10 HOLM WINS (p ≤ 1.49e-6)</span>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1, #2563eb)"></span>G2 Exact Recovery</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2, #16a34a)"></span>G2 Bond Purity</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3, #d97706)"></span>G3 2-Target F1</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-5, #ec4899)"></span>G3 Bond Purity</span>
+    </div>
+    <svg id="svg-blind" viewBox="0 0 680 200" style="height:200px"></svg>
+    <div class="foot-note">Living Schur CLR beats Additive CLR on both point recovery and bond purity; Simple Leaky Schur matches G2 exact (1.000) and nears G3 F1 (0.958), isolating living CLR's gain to sharp bond concentration (1.000 vs 0.615 / 0.799).</div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const ns = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  const fg = "var(--foreground, #111827)";
+  const muted = "var(--muted-foreground, #6b7280)";
+  const border = "var(--border, rgba(127,127,127,0.28))";
+  const c1 = "var(--chart-1, #2563eb)";
+  const c2 = "var(--chart-2, #16a34a)";
+  const c3 = "var(--chart-3, #d97706)";
+  const c4 = "var(--chart-4, #9333ea)";
+  const c5 = "var(--chart-5, #64748b)";
+  const cFail = "var(--destructive, #dc2626)";
+
+  // 1. 24-Prime <r> trajectories
+  const primes = [503,509,521,523,541,547,557,563,569,571,577,587,593,599,601,607,613,617,619,631,641,643,647,653];
+  const rMelt = [0.3724,0.3901,0.3751,0.3684,0.3623,0.3921,0.3908,0.3932,0.4067,0.402,0.3959,0.3783,0.4016,0.3974,0.3851,0.3733,0.3922,0.3859,0.3906,0.4089,0.3993,0.3749,0.4171,0.398];
+  const rRing = [0.4037,0.4115,0.3666,0.3858,0.3857,0.3853,0.3747,0.4287,0.417,0.3814,0.4098,0.4108,0.3921,0.3736,0.3884,0.4082,0.3901,0.3808,0.3767,0.3968,0.3786,0.4097,0.4066,0.3971];
+  const rFroz = [0.4832,0.4723,0.4868,0.4605,0.4502,0.4672,0.4698,0.4596,0.4812,0.4738,0.4572,0.4791,0.4625,0.488,0.4576,0.4682,0.4839,0.469,0.4662,0.4862,0.4743,0.4685,0.4626,0.4633];
+  const rGoe  = [0.5514,0.5044,0.5201,0.5041,0.5618,0.528,0.5359,0.5496,0.5469,0.5396,0.5533,0.5427,0.524,0.5624,0.5224,0.5441,0.5352,0.5302,0.5417,0.5175,0.5389,0.5238,0.5283,0.5354];
+  const rGue  = [0.5959,0.6053,0.6118,0.5998,0.598,0.5876,0.5992,0.5847,0.6196,0.5809,0.6257,0.5888,0.5965,0.6074,0.6072,0.6073,0.6072,0.6147,0.5937,0.6046,0.5884,0.5988,0.5902,0.603];
+
+  const s1 = document.getElementById("svg-primes");
+  const pL = 42, pR = 648, pT = 14, pB = 186;
+  const yMin = 0.34, yMax = 0.65;
+  const xAt = i => pL + (i / (primes.length - 1)) * (pR - pL);
+  const yAt = v => pB - ((v - yMin) / (yMax - yMin)) * (pB - pT);
+
+  [0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65].forEach(yv => {
+    const y = yAt(yv);
+    s1.appendChild(el("line", {x1: pL, y1: y, x2: pR, y2: y, stroke: border, "stroke-width": 0.8}));
+    s1.appendChild(el("text", {x: pL - 6, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 10}, yv.toFixed(2)));
+  });
+  [[0.3863, "Pois"], [0.5307, "GOE"], [0.5996, "GUE"]].forEach(([rv, lbl]) => {
+    const y = yAt(rv);
+    s1.appendChild(el("line", {x1: pL, y1: y, x2: pR, y2: y, stroke: muted, "stroke-width": 1, "stroke-dasharray": "4,3", opacity: 0.7}));
+    s1.appendChild(el("text", {x: pR + 5, y: y + 3, fill: muted, "font-size": 9.5}, lbl));
+  });
+  [0, 5, 11, 17, 23].forEach(idx => {
+    s1.appendChild(el("text", {x: xAt(idx), y: pB + 16, "text-anchor": "middle", fill: muted, "font-size": 10}, "q=" + primes[idx]));
+  });
+
+  function drawSeries(svg, vals, color, w, dash) {
+    const pts = vals.map((v, i) => xAt(i).toFixed(1) + "," + yAt(v).toFixed(1)).join(" ");
+    const attrs = {points: pts, fill: "none", stroke: color, "stroke-width": w, "stroke-linejoin": "round", "stroke-linecap": "round"};
+    if (dash) attrs["stroke-dasharray"] = dash;
+    svg.appendChild(el("polyline", attrs));
+    vals.forEach((v, i) => {
+      svg.appendChild(el("circle", {cx: xAt(i), cy: yAt(v), r: dash ? 1.9 : 2.3, fill: color}));
+    });
+  }
+  drawSeries(s1, rRing, muted, 1.7, "4,2");
+  drawSeries(s1, rMelt, c5, 1.9);
+  drawSeries(s1, rFroz, c3, 1.9);
+  drawSeries(s1, rGoe, c2, 2.2);
+  drawSeries(s1, rGue, c1, 2.4);
+
+  // 2. Dual-metric RMT bar panel (normalized subplots side by side)
+  const s2 = document.getElementById("svg-rmt");
+  const rmtColors = [c5, muted, c2, c1];
+  const pVals = [0.2231, 0.2110, 0.0472, 0.0161];
+  const sigVals = [3.011, 2.647, 0.644, 0.464];
+
+  function drawSubBars(svg, x0, x1, yTop, yBot, maxV, vals, title, fmt) {
+    svg.appendChild(el("text", {x: (x0 + x1) / 2, y: yTop - 4, "text-anchor": "middle", fill: fg, "font-size": 10.5, "font-weight": 600}, title));
+    svg.appendChild(el("line", {x1: x0, y1: yBot, x2: x1, y2: yBot, stroke: border, "stroke-width": 1}));
+    const bw = (x1 - x0) / vals.length - 6;
+    vals.forEach((v, i) => {
+      const h = (v / maxV) * (yBot - yTop - 16);
+      const bx = x0 + 3 + i * (bw + 6);
+      const by = yBot - h;
+      svg.appendChild(el("rect", {x: bx, y: by, width: bw, height: Math.max(h, 2), rx: 3, fill: rmtColors[i]}));
+      svg.appendChild(el("text", {x: bx + bw / 2, y: by - 4, "text-anchor": "middle", fill: fg, "font-size": 9.2, "font-weight": 600}, fmt(v)));
+    });
+  }
+  drawSubBars(s2, 12, 150, 18, 168, 0.26, pVals, "P(s < 0.25) Repulsion", v => v.toFixed(3));
+  drawSubBars(s2, 170, 308, 18, 168, 3.45, sigVals, "Σ²(L=3) Rigidity", v => v.toFixed(2));
+  s2.appendChild(el("text", {x: 81, y: 184, "text-anchor": "middle", fill: muted, "font-size": 9.5}, "Lower = Stronger Repulsion"));
+  s2.appendChild(el("text", {x: 239, y: 184, "text-anchor": "middle", fill: muted, "font-size": 9.5}, "Lower = Higher Rigidity"));
+
+  // 3. Flux ramp DEV vs SEALED
+  const s3 = document.getElementById("svg-flux");
+  const fxL = 38, fxR = 292, fxT = 16, fxB = 162;
+  const fMin = 0.50, fMax = 0.63;
+  const fluxLabels = ["0.00", "0.15", "0.40", "1.00"];
+  const fDev = [0.5252, 0.5734, 0.6063, 0.6141];
+  const fSeal = [0.5351, 0.5971, 0.5954, 0.6007];
+  const fxAt = i => fxL + (i / 3) * (fxR - fxL);
+  const fyAt = v => fxB - ((v - fMin) / (fMax - fMin)) * (fxB - fxT);
+
+  [0.52, 0.56, 0.60].forEach(yv => {
+    const y = fyAt(yv);
+    s3.appendChild(el("line", {x1: fxL, y1: y, x2: fxR, y2: y, stroke: border, "stroke-width": 0.8}));
+    s3.appendChild(el("text", {x: fxL - 5, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 9.5}, yv.toFixed(2)));
+  });
+  // GUE line
+  s3.appendChild(el("line", {x1: fxL, y1: fyAt(0.5996), x2: fxR, y2: fyAt(0.5996), stroke: muted, "stroke-width": 1, "stroke-dasharray": "4,3", opacity: 0.7}));
+  fluxLabels.forEach((lbl, i) => {
+    s3.appendChild(el("text", {x: fxAt(i), y: fxB + 15, "text-anchor": "middle", fill: muted, "font-size": 9.8}, "Φ=" + lbl));
+  });
+  function drawFlux(vals, color, yOff) {
+    const pts = vals.map((v, i) => fxAt(i).toFixed(1) + "," + fyAt(v).toFixed(1)).join(" ");
+    s3.appendChild(el("polyline", {points: pts, fill: "none", stroke: color, "stroke-width": 2.4, "stroke-linejoin": "round"}));
+    vals.forEach((v, i) => {
+      const cx = fxAt(i), cy = fyAt(v);
+      s3.appendChild(el("circle", {cx, cy, r: 3.5, fill: color}));
+      s3.appendChild(el("text", {x: cx, y: cy + yOff[i], "text-anchor": "middle", fill: color, "font-size": 9.2, "font-weight": 650}, v.toFixed(4)));
+    });
+  }
+  drawFlux(fDev, c3, [14, 14, -8, -8]);
+  drawFlux(fSeal, cFail, [-8, -8, 14, 14]);
+
+  // 4. Blind contiguous window Gates 2 & 3 grouped bar chart
+  const s4 = document.getElementById("svg-blind");
+  const arms = [
+    {name: "Living Schur", g2e: 1.000, g2p: 0.9999, g3f: 0.9722, g3p: 1.000},
+    {name: "Leaky Schur",  g2e: 1.000, g2p: 0.6148, g3f: 0.9583, g3p: 0.7988},
+    {name: "Modular Only", g2e: 0.000, g2p: 0.1473, g3f: 0.6587, g3p: 0.4917},
+    {name: "Additive CLR", g2e: 0.000, g2p: 0.0078, g3f: 0.3733, g3p: 0.0132},
+    {name: "Real Only",    g2e: 0.000, g2p: 0.0029, g3f: 0.0667, g3p: 0.0045},
+    {name: "Frozen K",     g2e: 0.000, g2p: 0.0004, g3f: 0.0000, g3p: 0.0008},
+  ];
+  const bL = 36, bR = 668, bT = 16, bB = 166;
+  const byAt = v => bB - v * (bB - bT);
+  [0, 0.25, 0.50, 0.75, 1.0].forEach(yv => {
+    const y = byAt(yv);
+    s4.appendChild(el("line", {x1: bL, y1: y, x2: bR, y2: y, stroke: border, "stroke-width": 0.8}));
+    s4.appendChild(el("text", {x: bL - 5, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 9.8}, yv.toFixed(2)));
+  });
+  const groupW = (bR - bL) / arms.length;
+  const barColors = [c1, c2, c3, c5];
+  arms.forEach((a, gi) => {
+    const gx = bL + gi * groupW + 10;
+    const bw = (groupW - 24) / 4;
+    const vals = [a.g2e, a.g2p, a.g3f, a.g3p];
+    vals.forEach((v, bi) => {
+      const h = v * (bB - bT);
+      const bx = gx + bi * (bw + 1.5);
+      const by = bB - h;
+      s4.appendChild(el("rect", {x: bx, y: by, width: bw, height: Math.max(h, 1.5), rx: 2, fill: barColors[bi]}));
+    });
+    s4.appendChild(el("text", {x: bL + (gi + 0.5) * groupW, y: bB + 15, "text-anchor": "middle", fill: fg, "font-size": 10.5, "font-weight": gi === 0 ? 700 : 500}, a.name));
+    s4.appendChild(el("text", {x: bL + (gi + 0.5) * groupW, y: bB + 28, "text-anchor": "middle", fill: muted, "font-size": 9.2},
+      `${a.g2e.toFixed(2)}/${a.g2p.toFixed(2)} · ${a.g3f.toFixed(2)}/${a.g3p.toFixed(2)}`));
+  });
+})();
+</script>
+</body>
+</html>
