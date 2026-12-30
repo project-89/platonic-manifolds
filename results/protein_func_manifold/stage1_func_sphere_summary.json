@@ -1,0 +1,148 @@
+{
+  "experiment": "PROT-P02 Stage 1 \u2014 Pure-Physics Sequence-Blind 3D Protein Function Sphere",
+  "epistemic_tier": "PRELIMINARY / EXPLORATORY",
+  "seed": 20261230,
+  "classes": [
+    "dna_rna_binding",
+    "proteolysis_peptidase",
+    "redox_oxygen_heme",
+    "kinase_gtpase_atp"
+  ],
+  "n_proteins": 320,
+  "n_cal": 160,
+  "n_test": 160,
+  "feature_dims": {
+    "3d_ca_darboux_spectral_cleft": 406,
+    "bulk4d": 4,
+    "aacomp20d": 20,
+    "sphere_dim": 64
+  },
+  "invariance_audit": {
+    "max_se3_abs_err": 3.064215547965432e-14,
+    "mirror_mean_l2": 15.840121202180459,
+    "sequence_invariance_exact": 0.0
+  },
+  "seq_identity_audit": {
+    "median": 0.132006600660066,
+    "p95": 0.21428571428571427,
+    "max": 0.3469387755102041
+  },
+  "sphere_settling": {
+    "capital_init": 1.4515230178828893,
+    "capital_final": 2.6238507278683088,
+    "capital_monotone": true,
+    "I_phi_final": 0.5413368921527993,
+    "pr_final": 23.493244458918177,
+    "settle_steps_run": 120,
+    "test_clr_rel_motion": 0.2945858679244374,
+    "cal_clr_rel_motion": 0.3607444283191182
+  },
+  "function_separation": {
+    "zeronn_3d_live": {
+      "nc_4way": 0.34375,
+      "knn5_4way": 0.325,
+      "ridge_4way": 0.38125,
+      "ridge_per_class": [
+        0.375,
+        0.4,
+        0.5,
+        0.25
+      ],
+      "ridge_remote_homolog_lt28": 0.6,
+      "ridge_unseen_superfamily": 0.30833333333333335,
+      "n_remote_homolog": 40,
+      "n_unseen_superfamily": 120
+    },
+    "zeronn_3d_settled": {
+      "nc_4way": 0.3625,
+      "knn5_4way": 0.375,
+      "ridge_4way": 0.4125,
+      "ridge_per_class": [
+        0.325,
+        0.4,
+        0.625,
+        0.3
+      ],
+      "ridge_remote_homolog_lt28": 0.75,
+      "ridge_unseen_superfamily": 0.3,
+      "n_remote_homolog": 40,
+      "n_unseen_superfamily": 120
+    },
+    "zeronn_3d_static": {
+      "nc_4way": 0.35,
+      "knn5_4way": 0.34375,
+      "ridge_4way": 0.35625,
+      "ridge_per_class": [
+        0.5,
+        0.425,
+        0.175,
+        0.325
+      ],
+      "ridge_remote_homolog_lt28": 0.675,
+      "ridge_unseen_superfamily": 0.25,
+      "n_remote_homolog": 40,
+      "n_unseen_superfamily": 120
+    },
+    "raw_3d_406d": {
+      "nc_4way": 0.425,
+      "knn5_4way": 0.40625,
+      "ridge_4way": 0.41875,
+      "ridge_per_class": [
+        0.5,
+        0.525,
+        0.375,
+        0.275
+      ],
+      "ridge_remote_homolog_lt28": 0.625,
+      "ridge_unseen_superfamily": 0.35,
+      "n_remote_homolog": 40,
+      "n_unseen_superfamily": 120
+    },
+    "bulk4d_control": {
+      "nc_4way": 0.31875,
+      "knn5_4way": 0.325,
+      "ridge_4way": 0.34375,
+      "ridge_per_class": [
+        0.475,
+        0.525,
+        0.175,
+        0.2
+      ],
+      "ridge_remote_homolog_lt28": 0.475,
+      "ridge_unseen_superfamily": 0.3,
+      "n_remote_homolog": 40,
+      "n_unseen_superfamily": 120
+    },
+    "aacomp20d_seq_only": {
+      "nc_4way": 0.4625,
+      "knn5_4way": 0.38125,
+      "ridge_4way": 0.44375,
+      "ridge_per_class": [
+        0.425,
+        0.625,
+        0.525,
+        0.2
+      ],
+      "ridge_remote_homolog_lt28": 0.5,
+      "ridge_unseen_superfamily": 0.425,
+      "n_remote_homolog": 40,
+      "n_unseen_superfamily": 120
+    },
+    "shuffled_labels": {
+      "nc_4way": 0.25,
+      "knn5_4way": 0.25625,
+      "ridge_4way": 0.275,
+      "ridge_per_class": [
+        0.325,
+        0.15,
+        0.3,
+        0.325
+      ],
+      "ridge_remote_homolog_lt28": 0.325,
+      "ridge_unseen_superfamily": 0.25833333333333336,
+      "n_remote_homolog": 40,
+      "n_unseen_superfamily": 120
+    }
+  },
+  "elapsed_sec": 405.8562602996826
+}
