@@ -1,0 +1,2291 @@
+{
+  "experiment": "PROT-P03 Stage 2 \u2014 Pure-Physics 3D Surface Electrostatics/Hydrophobicity/Cleft Natural Writing on UnseenSF & RemHom",
+  "epistemic_tier": "PRELIMINARY / EXPLORATORY",
+  "model_repo": "Qwen/Qwen2.5-3B-Instruct",
+  "steer_band": [
+    10,
+    12,
+    14,
+    16,
+    19,
+    21,
+    23,
+    25
+  ],
+  "alpha_locked": 0.6,
+  "oracle_calibration": {
+    "0.45": {
+      "acc": 0.75,
+      "fluent": 1.0,
+      "preds": [
+        0,
+        1,
+        2,
+        -1
+      ],
+      "texts": [
+        "This single-domain protein functions as a transcription factor, binding to specific DNA sequences to regulate gene expression. Its 3D structure includes helical motifs that allow it to precisely interact with DNA, facilitating accurate gene regulation through base-pairing interactions.",
+        "This single-domain protein functions as a digestive enzyme, cleaving specific peptide bonds within proteins. Its 3D structure includes a highly conserved active site with optimal orientation for substrate binding and hydrolysis, supported by a rigid \u03b1-helical backbone crucial for maintaining enzymatic activity.",
+        "This single-domain protein functions as a metalloenzyme, catalyzing redox reactions crucial for electron transport. Its compact 3D structure minimizes energy loss by maximizing electronic coupling between its metal centers, essential for efficient cellular respiration.",
+        "This single-domain protein functions as an enzyme, catalyzing a specific chemical reaction essential for cellular processes. Its 3D structure features a conserved active site that binds substrates and undergoes conformational changes crucial for catalysis, supported by a rigid fold ensuring specificity and efficiency."
+      ]
+    },
+    "0.60": {
+      "acc": 1.0,
+      "fluent": 1.0,
+      "preds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "texts": [
+        "This single-domain protein functions as a transcription factor, binding specific DNA sequences to regulate gene expression. Its 3D structure includes helical motifs that allow it to precisely interact with DNA, facilitating or inhibiting gene expression through base-pairing interactions.",
+        "This single-domain protein functions as a digestive enzyme within the lysosome, cleaving proteins into smaller peptides. Its 3D structure includes a highly conserved active site with multiple catalytic residues essential for substrate degradation, supported by its compact and hydrophobic core facilitating efficient intracellular digestion.",
+        "This single-domain protein functions as a redox catalyst, facilitating electron transfer between molecules. Its compact 3D structure minimizes energy loss, maximizing efficiency in cellular respiration processes.",
+        "This single-domain protein functions as an enzyme that phosphorylates other proteins, catalyzing a crucial step in signal transduction pathways. Its 3D structure features a highly conserved ATP-binding site and a unique effector binding site, enabling it to bind and hydrolyze ATP with high specificity, thereby modulating downstream processes."
+      ]
+    },
+    "0.75": {
+      "acc": 1.0,
+      "fluent": 1.0,
+      "preds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "texts": [
+        "This single-domain protein functions as a transcription factor, binding specific DNA sequences to regulate gene expression. Its 3D structure includes intricate base-pairing interactions, which allows it to precisely locate and interact with particular genes, thereby supporting its regulatory function. The protein's structure also features specific motifs that can form stable folds, facilitating efficient assembly and interaction with other DNA elements.",
+        "This single-domain protein functions as a digestive enzyme within the lysosome, cleaving proteins into smaller peptides. Its 3D structure includes a highly conserved active site with multiple catalytic residues, ensuring efficient degradation of intracellular proteins. The structure is supported by a tight internal disulfide bond, maintaining the enzyme's integrity until it reaches the correct location within the cell.",
+        "This single-domain protein functions as a redox catalyst, facilitating electron transfer between cellular compartments. Its compact 3D structure minimizes electron transport losses while maximizing efficiency through localized oxidation states.",
+        "This single-domain protein functions as an enzyme in signal transduction, with its 3D structure featuring a catalytic site that undergoes a conformational change upon binding to GTP, enabling downstream signaling events. The structure includes a conserved motif that binds to and hydrolyzes GTP, essential for its enzymatic activity and cellular signaling cascade."
+      ]
+    },
+    "0.90": {
+      "acc": 1.0,
+      "fluent": 1.0,
+      "preds": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "texts": [
+        "This single-domain protein functions as a regulatory element, binding specific DNA sequences to modulate gene expression. Its 3D structure, with its unique sequence and arrangement, allows it to interact with other DNA regions through complementary base pairing, thereby influencing the expression of genes. The 3D structure provides a stable scaffold that can attract proteins or RNA molecules, facilitating the formation of specific genomic regions, thus supporting its biological function.",
+        "The single-domain protein functions as a digestive enzyme within the extracellular matrix by cleaving specific bonds in proteins. Its 3D structure includes a highly conserved active site with optimal orientation for hydrolysis, supported by the tight \u03b1-helices formed by disulfide bonds within the domain itself. The 3D structure ensures efficient degradation of extracellular materials without damaging neighboring cells, aligning with its function in maintaining tissue integrity.",
+        "The single-domain protein, such as iron-sulfur protein, functions as an efficient electron transporter across cellular membranes, facilitating redox reactions essential for life. Its compact 3D structure minimizes electron transfer losses while maximizing efficiency, directly supporting biochemical processes like photosynthesis or respiration in organisms.",
+        "This single-domain protein functions as a kinase, phosphorylating downstream molecules to transmit energy in signaling pathways. Its 3D structure reveals a high-energy-bound conformation essential for catalysis, with the phospho-transferase domain adopting a distinct conformation that is critical for binding and hydrolysis. This conformational change is coupled to the protein's role in cellular processes."
+      ]
+    }
+  },
+  "stiefel_meta": {
+    "orth_err": 1.2212453270876722e-15,
+    "unit_sphere_norm": true
+  },
+  "panel_counts": {
+    "total": 120,
+    "remhom": 40,
+    "unseensf": 80
+  },
+  "rubric_results": {
+    "unpatched": {
+      "all120_acc": 0.0,
+      "remhom40_acc": 0.0,
+      "unseensf80_acc": 0.0,
+      "unseensf_per_class": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "remhom_per_class": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unclear_frac": 1.0,
+      "fluent_frac": 1.0
+    },
+    "backbone_only_p02": {
+      "all120_acc": 0.36666666666666664,
+      "remhom40_acc": 0.6,
+      "unseensf80_acc": 0.25,
+      "unseensf_per_class": [
+        0.55,
+        0.4,
+        0.05,
+        0.0
+      ],
+      "remhom_per_class": [
+        0.8571428571428571,
+        0.875,
+        0.5833333333333334,
+        0.3076923076923077
+      ],
+      "unclear_frac": 0.15833333333333333,
+      "fluent_frac": 1.0
+    },
+    "elem_comp_5d": {
+      "all120_acc": 0.3,
+      "remhom40_acc": 0.3,
+      "unseensf80_acc": 0.3,
+      "unseensf_per_class": [
+        0.3,
+        0.6,
+        0.2,
+        0.1
+      ],
+      "remhom_per_class": [
+        0.42857142857142855,
+        0.75,
+        0.16666666666666666,
+        0.07692307692307693
+      ],
+      "unclear_frac": 0.14166666666666666,
+      "fluent_frac": 1.0
+    },
+    "physfield3d_only_raw": {
+      "all120_acc": 0.3416666666666667,
+      "remhom40_acc": 0.35,
+      "unseensf80_acc": 0.3375,
+      "unseensf_per_class": [
+        0.45,
+        0.6,
+        0.3,
+        0.0
+      ],
+      "remhom_per_class": [
+        0.7142857142857143,
+        0.375,
+        0.5,
+        0.0
+      ],
+      "unclear_frac": 0.15833333333333333,
+      "fluent_frac": 1.0
+    },
+    "physfield3d_settled": {
+      "all120_acc": 0.35833333333333334,
+      "remhom40_acc": 0.375,
+      "unseensf80_acc": 0.35,
+      "unseensf_per_class": [
+        0.45,
+        0.5,
+        0.4,
+        0.05
+      ],
+      "remhom_per_class": [
+        0.5714285714285714,
+        0.625,
+        0.4166666666666667,
+        0.07692307692307693
+      ],
+      "unclear_frac": 0.16666666666666666,
+      "fluent_frac": 1.0
+    },
+    "unified3d_raw_stiefel": {
+      "all120_acc": 0.425,
+      "remhom40_acc": 0.475,
+      "unseensf80_acc": 0.4,
+      "unseensf_per_class": [
+        0.5,
+        0.65,
+        0.45,
+        0.0
+      ],
+      "remhom_per_class": [
+        0.7142857142857143,
+        0.75,
+        0.6666666666666666,
+        0.0
+      ],
+      "unclear_frac": 0.15833333333333333,
+      "fluent_frac": 1.0
+    },
+    "unified3d_raw_ridge": {
+      "all120_acc": 0.43333333333333335,
+      "remhom40_acc": 0.475,
+      "unseensf80_acc": 0.4125,
+      "unseensf_per_class": [
+        0.6,
+        0.6,
+        0.4,
+        0.05
+      ],
+      "remhom_per_class": [
+        0.7142857142857143,
+        1.0,
+        0.5,
+        0.0
+      ],
+      "unclear_frac": 0.15,
+      "fluent_frac": 1.0
+    },
+    "unified3d_settled": {
+      "all120_acc": 0.38333333333333336,
+      "remhom40_acc": 0.525,
+      "unseensf80_acc": 0.3125,
+      "unseensf_per_class": [
+        0.55,
+        0.55,
+        0.15,
+        0.0
+      ],
+      "remhom_per_class": [
+        0.8571428571428571,
+        0.75,
+        0.4166666666666667,
+        0.3076923076923077
+      ],
+      "unclear_frac": 0.10833333333333334,
+      "fluent_frac": 1.0
+    },
+    "unified3d_live": {
+      "all120_acc": 0.3416666666666667,
+      "remhom40_acc": 0.375,
+      "unseensf80_acc": 0.325,
+      "unseensf_per_class": [
+        0.45,
+        0.55,
+        0.3,
+        0.0
+      ],
+      "remhom_per_class": [
+        0.5714285714285714,
+        0.25,
+        0.5833333333333334,
+        0.15384615384615385
+      ],
+      "unclear_frac": 0.125,
+      "fluent_frac": 1.0
+    },
+    "dual3d_static": {
+      "all120_acc": 0.36666666666666664,
+      "remhom40_acc": 0.5,
+      "unseensf80_acc": 0.3,
+      "unseensf_per_class": [
+        0.4,
+        0.65,
+        0.15,
+        0.0
+      ],
+      "remhom_per_class": [
+        0.8571428571428571,
+        0.875,
+        0.4166666666666667,
+        0.15384615384615385
+      ],
+      "unclear_frac": 0.19166666666666668,
+      "fluent_frac": 1.0
+    },
+    "bulk4d_stiefel": {
+      "all120_acc": 0.2916666666666667,
+      "remhom40_acc": 0.3,
+      "unseensf80_acc": 0.2875,
+      "unseensf_per_class": [
+        0.4,
+        0.5,
+        0.25,
+        0.0
+      ],
+      "remhom_per_class": [
+        0.42857142857142855,
+        0.625,
+        0.25,
+        0.07692307692307693
+      ],
+      "unclear_frac": 0.14166666666666666,
+      "fluent_frac": 1.0
+    },
+    "aacomp20d_stiefel": {
+      "all120_acc": 0.4083333333333333,
+      "remhom40_acc": 0.425,
+      "unseensf80_acc": 0.4,
+      "unseensf_per_class": [
+        0.5,
+        0.75,
+        0.3,
+        0.05
+      ],
+      "remhom_per_class": [
+        0.5714285714285714,
+        0.75,
+        0.5833333333333334,
+        0.0
+      ],
+      "unclear_frac": 0.18333333333333332,
+      "fluent_frac": 1.0
+    },
+    "swapped_unified": {
+      "all120_acc": 0.175,
+      "remhom40_acc": 0.125,
+      "unseensf80_acc": 0.2,
+      "unseensf_per_class": [
+        0.35,
+        0.15,
+        0.25,
+        0.05
+      ],
+      "remhom_per_class": [
+        0.42857142857142855,
+        0.125,
+        0.08333333333333333,
+        0.0
+      ],
+      "unclear_frac": 0.14166666666666666,
+      "fluent_frac": 1.0
+    },
+    "shuf_unified": {
+      "all120_acc": 0.11666666666666667,
+      "remhom40_acc": 0.1,
+      "unseensf80_acc": 0.125,
+      "unseensf_per_class": [
+        0.3,
+        0.1,
+        0.05,
+        0.05
+      ],
+      "remhom_per_class": [
+        0.2857142857142857,
+        0.125,
+        0.08333333333333333,
+        0.0
+      ],
+      "unclear_frac": 0.24166666666666667,
+      "fluent_frac": 1.0
+    },
+    "oracle_4": {
+      "all120_acc": 1.0,
+      "remhom40_acc": 1.0,
+      "unseensf80_acc": 1.0,
+      "unseensf_per_class": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "remhom_per_class": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "unclear_frac": 0.0,
+      "fluent_frac": 1.0
+    }
+  },
+  "judge_results": {
+    "unpatched": {
+      "all120_acc": 0.275,
+      "remhom40_acc": 0.325,
+      "unseensf80_acc": 0.25,
+      "unseensf_per_class": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "unclear_frac": 0.0
+    },
+    "backbone_only_p02": {
+      "all120_acc": 0.44166666666666665,
+      "remhom40_acc": 0.675,
+      "unseensf80_acc": 0.325,
+      "unseensf_per_class": [
+        0.65,
+        0.5,
+        0.05,
+        0.1
+      ],
+      "unclear_frac": 0.0
+    },
+    "elem_comp_5d": {
+      "all120_acc": 0.325,
+      "remhom40_acc": 0.35,
+      "unseensf80_acc": 0.3125,
+      "unseensf_per_class": [
+        0.35,
+        0.65,
+        0.2,
+        0.05
+      ],
+      "unclear_frac": 0.0
+    },
+    "physfield3d_only_raw": {
+      "all120_acc": 0.38333333333333336,
+      "remhom40_acc": 0.375,
+      "unseensf80_acc": 0.3875,
+      "unseensf_per_class": [
+        0.55,
+        0.6,
+        0.35,
+        0.05
+      ],
+      "unclear_frac": 0.0
+    },
+    "physfield3d_settled": {
+      "all120_acc": 0.39166666666666666,
+      "remhom40_acc": 0.425,
+      "unseensf80_acc": 0.375,
+      "unseensf_per_class": [
+        0.5,
+        0.5,
+        0.4,
+        0.1
+      ],
+      "unclear_frac": 0.0
+    },
+    "unified3d_raw_stiefel": {
+      "all120_acc": 0.5,
+      "remhom40_acc": 0.575,
+      "unseensf80_acc": 0.4625,
+      "unseensf_per_class": [
+        0.65,
+        0.65,
+        0.45,
+        0.1
+      ],
+      "unclear_frac": 0.0
+    },
+    "unified3d_raw_ridge": {
+      "all120_acc": 0.49166666666666664,
+      "remhom40_acc": 0.55,
+      "unseensf80_acc": 0.4625,
+      "unseensf_per_class": [
+        0.75,
+        0.65,
+        0.4,
+        0.05
+      ],
+      "unclear_frac": 0.0
+    },
+    "unified3d_settled": {
+      "all120_acc": 0.44166666666666665,
+      "remhom40_acc": 0.575,
+      "unseensf80_acc": 0.375,
+      "unseensf_per_class": [
+        0.55,
+        0.6,
+        0.3,
+        0.05
+      ],
+      "unclear_frac": 0.0
+    },
+    "unified3d_live": {
+      "all120_acc": 0.39166666666666666,
+      "remhom40_acc": 0.425,
+      "unseensf80_acc": 0.375,
+      "unseensf_per_class": [
+        0.55,
+        0.6,
+        0.3,
+        0.05
+      ],
+      "unclear_frac": 0.0
+    },
+    "dual3d_static": {
+      "all120_acc": 0.4083333333333333,
+      "remhom40_acc": 0.525,
+      "unseensf80_acc": 0.35,
+      "unseensf_per_class": [
+        0.45,
+        0.65,
+        0.15,
+        0.15
+      ],
+      "unclear_frac": 0.0
+    },
+    "bulk4d_stiefel": {
+      "all120_acc": 0.35833333333333334,
+      "remhom40_acc": 0.375,
+      "unseensf80_acc": 0.35,
+      "unseensf_per_class": [
+        0.45,
+        0.5,
+        0.3,
+        0.15
+      ],
+      "unclear_frac": 0.0
+    },
+    "aacomp20d_stiefel": {
+      "all120_acc": 0.475,
+      "remhom40_acc": 0.475,
+      "unseensf80_acc": 0.475,
+      "unseensf_per_class": [
+        0.55,
+        0.75,
+        0.3,
+        0.3
+      ],
+      "unclear_frac": 0.0
+    },
+    "swapped_unified": {
+      "all120_acc": 0.19166666666666668,
+      "remhom40_acc": 0.15,
+      "unseensf80_acc": 0.2125,
+      "unseensf_per_class": [
+        0.4,
+        0.15,
+        0.25,
+        0.05
+      ],
+      "unclear_frac": 0.0
+    },
+    "shuf_unified": {
+      "all120_acc": 0.23333333333333334,
+      "remhom40_acc": 0.25,
+      "unseensf80_acc": 0.225,
+      "unseensf_per_class": [
+        0.5,
+        0.1,
+        0.05,
+        0.25
+      ],
+      "unclear_frac": 0.0
+    },
+    "oracle_4": {
+      "all120_acc": 1.0,
+      "remhom40_acc": 1.0,
+      "unseensf80_acc": 1.0,
+      "unseensf_per_class": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "unclear_frac": 0.0
+    }
+  },
+  "paired_tests": {
+    "unified3d_raw_stiefel": {
+      "unseensf80": {
+        "rubric": {
+          "backbone_only_p02": {
+            "mean_a": 0.4,
+            "mean_b": 0.25,
+            "delta": 0.15,
+            "ci95": [
+              0.0625,
+              0.25
+            ],
+            "p_two_sided": 0.0052994700529947,
+            "p_holm": 0.0264973502649735
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.4,
+            "mean_b": 0.3,
+            "delta": 0.1,
+            "ci95": [
+              -0.0375,
+              0.2375
+            ],
+            "p_two_sided": 0.19858014198580143,
+            "p_holm": 0.39716028397160286
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.4,
+            "mean_b": 0.2875,
+            "delta": 0.1125,
+            "ci95": [
+              0.0125,
+              0.2125
+            ],
+            "p_two_sided": 0.047595240475952406,
+            "p_holm": 0.14278572142785723
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.4,
+            "mean_b": 0.4,
+            "delta": 0.0,
+            "ci95": [
+              -0.125,
+              0.125
+            ],
+            "p_two_sided": 1.0,
+            "p_holm": 1.0
+          },
+          "swapped_unified": {
+            "mean_a": 0.4,
+            "mean_b": 0.2,
+            "delta": 0.2,
+            "ci95": [
+              0.05,
+              0.35
+            ],
+            "p_two_sided": 0.019598040195980403,
+            "p_holm": 0.07839216078392161
+          },
+          "shuf_unified": {
+            "mean_a": 0.4,
+            "mean_b": 0.125,
+            "delta": 0.275,
+            "ci95": [
+              0.1375,
+              0.4125
+            ],
+            "p_two_sided": 0.0005999400059994001,
+            "p_holm": 0.0035996400359964006
+          },
+          "unpatched": {
+            "mean_a": 0.4,
+            "mean_b": 0.0,
+            "delta": 0.4,
+            "ci95": [
+              0.3,
+              0.5125
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        "judge": {
+          "backbone_only_p02": {
+            "mean_a": 0.4625,
+            "mean_b": 0.325,
+            "delta": 0.1375,
+            "ci95": [
+              0.025,
+              0.25
+            ],
+            "p_two_sided": 0.028097190280971903,
+            "p_holm": 0.1404859514048595
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.4625,
+            "mean_b": 0.3125,
+            "delta": 0.15,
+            "ci95": [
+              0.025,
+              0.275
+            ],
+            "p_two_sided": 0.04459554044595541,
+            "p_holm": 0.1404859514048595
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.4625,
+            "mean_b": 0.35,
+            "delta": 0.1125,
+            "ci95": [
+              0.0,
+              0.225
+            ],
+            "p_two_sided": 0.08099190080991901,
+            "p_holm": 0.16198380161983802
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.4625,
+            "mean_b": 0.475,
+            "delta": -0.0125,
+            "ci95": [
+              -0.1375,
+              0.1125
+            ],
+            "p_two_sided": 1.0,
+            "p_holm": 1.0
+          },
+          "swapped_unified": {
+            "mean_a": 0.4625,
+            "mean_b": 0.2125,
+            "delta": 0.25,
+            "ci95": [
+              0.1,
+              0.4
+            ],
+            "p_two_sided": 0.003999600039996,
+            "p_holm": 0.026597340265973404
+          },
+          "shuf_unified": {
+            "mean_a": 0.4625,
+            "mean_b": 0.225,
+            "delta": 0.2375,
+            "ci95": [
+              0.0875,
+              0.375
+            ],
+            "p_two_sided": 0.0037996200379962005,
+            "p_holm": 0.026597340265973404
+          },
+          "unpatched": {
+            "mean_a": 0.4625,
+            "mean_b": 0.25,
+            "delta": 0.2125,
+            "ci95": [
+              0.0375,
+              0.3875
+            ],
+            "p_two_sided": 0.028097190280971903,
+            "p_holm": 0.1404859514048595
+          }
+        }
+      },
+      "all120": {
+        "rubric": {
+          "backbone_only_p02": {
+            "mean_a": 0.425,
+            "mean_b": 0.36666666666666664,
+            "delta": 0.058333333333333334,
+            "ci95": [
+              -0.025,
+              0.15
+            ],
+            "p_two_sided": 0.26207379262073793,
+            "p_holm": 0.5241475852414759
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.425,
+            "mean_b": 0.3,
+            "delta": 0.125,
+            "ci95": [
+              0.016666666666666666,
+              0.23333333333333334
+            ],
+            "p_two_sided": 0.031596840315968405,
+            "p_holm": 0.09479052094790522
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.425,
+            "mean_b": 0.2916666666666667,
+            "delta": 0.13333333333333333,
+            "ci95": [
+              0.05,
+              0.21666666666666667
+            ],
+            "p_two_sided": 0.004299570042995701,
+            "p_holm": 0.017198280171982803
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.425,
+            "mean_b": 0.4083333333333333,
+            "delta": 0.016666666666666666,
+            "ci95": [
+              -0.08333333333333333,
+              0.11666666666666667
+            ],
+            "p_two_sided": 0.8640135986401359,
+            "p_holm": 0.8640135986401359
+          },
+          "swapped_unified": {
+            "mean_a": 0.425,
+            "mean_b": 0.175,
+            "delta": 0.25,
+            "ci95": [
+              0.125,
+              0.36687499999999695
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "shuf_unified": {
+            "mean_a": 0.425,
+            "mean_b": 0.11666666666666667,
+            "delta": 0.30833333333333335,
+            "ci95": [
+              0.2,
+              0.4083333333333333
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "unpatched": {
+            "mean_a": 0.425,
+            "mean_b": 0.0,
+            "delta": 0.425,
+            "ci95": [
+              0.3416666666666667,
+              0.5166666666666667
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        "judge": {
+          "backbone_only_p02": {
+            "mean_a": 0.5,
+            "mean_b": 0.44166666666666665,
+            "delta": 0.058333333333333334,
+            "ci95": [
+              -0.041666666666666664,
+              0.15
+            ],
+            "p_two_sided": 0.30486951304869514,
+            "p_holm": 0.6097390260973903
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.5,
+            "mean_b": 0.325,
+            "delta": 0.175,
+            "ci95": [
+              0.075,
+              0.275
+            ],
+            "p_two_sided": 0.001999800019998,
+            "p_holm": 0.00999900009999
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.5,
+            "mean_b": 0.35833333333333334,
+            "delta": 0.14166666666666666,
+            "ci95": [
+              0.05,
+              0.23333333333333334
+            ],
+            "p_two_sided": 0.0058994100589941,
+            "p_holm": 0.0176982301769823
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.5,
+            "mean_b": 0.475,
+            "delta": 0.025,
+            "ci95": [
+              -0.08333333333333333,
+              0.13333333333333333
+            ],
+            "p_two_sided": 0.7623237676232377,
+            "p_holm": 0.7623237676232377
+          },
+          "swapped_unified": {
+            "mean_a": 0.5,
+            "mean_b": 0.19166666666666668,
+            "delta": 0.30833333333333335,
+            "ci95": [
+              0.18333333333333332,
+              0.43333333333333335
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "shuf_unified": {
+            "mean_a": 0.5,
+            "mean_b": 0.23333333333333334,
+            "delta": 0.26666666666666666,
+            "ci95": [
+              0.15,
+              0.38333333333333336
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "unpatched": {
+            "mean_a": 0.5,
+            "mean_b": 0.275,
+            "delta": 0.225,
+            "ci95": [
+              0.08333333333333333,
+              0.36666666666666664
+            ],
+            "p_two_sided": 0.0038996100389961006,
+            "p_holm": 0.015598440155984402
+          }
+        }
+      },
+      "remhom40": {
+        "rubric": {
+          "backbone_only_p02": {
+            "mean_a": 0.475,
+            "mean_b": 0.6,
+            "delta": -0.125,
+            "ci95": [
+              -0.3,
+              0.05
+            ],
+            "p_two_sided": 0.2702729727027297,
+            "p_holm": 0.5405459454054594
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.475,
+            "mean_b": 0.3,
+            "delta": 0.175,
+            "ci95": [
+              0.0,
+              0.35
+            ],
+            "p_two_sided": 0.0948905109489051,
+            "p_holm": 0.2846715328467153
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.475,
+            "mean_b": 0.3,
+            "delta": 0.175,
+            "ci95": [
+              0.025,
+              0.325
+            ],
+            "p_two_sided": 0.06129387061293871,
+            "p_holm": 0.24517548245175483
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.475,
+            "mean_b": 0.425,
+            "delta": 0.05,
+            "ci95": [
+              -0.1,
+              0.2
+            ],
+            "p_two_sided": 0.7605239476052394,
+            "p_holm": 0.7605239476052394
+          },
+          "swapped_unified": {
+            "mean_a": 0.475,
+            "mean_b": 0.125,
+            "delta": 0.35,
+            "ci95": [
+              0.15,
+              0.525
+            ],
+            "p_two_sided": 0.0029997000299970002,
+            "p_holm": 0.014998500149985002
+          },
+          "shuf_unified": {
+            "mean_a": 0.475,
+            "mean_b": 0.1,
+            "delta": 0.375,
+            "ci95": [
+              0.2,
+              0.55
+            ],
+            "p_two_sided": 0.00039996000399960006,
+            "p_holm": 0.0023997600239976003
+          },
+          "unpatched": {
+            "mean_a": 0.475,
+            "mean_b": 0.0,
+            "delta": 0.475,
+            "ci95": [
+              0.325,
+              0.625
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        "judge": {
+          "backbone_only_p02": {
+            "mean_a": 0.575,
+            "mean_b": 0.675,
+            "delta": -0.1,
+            "ci95": [
+              -0.275,
+              0.075
+            ],
+            "p_two_sided": 0.42475752424757524,
+            "p_holm": 0.8495150484951505
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.575,
+            "mean_b": 0.35,
+            "delta": 0.225,
+            "ci95": [
+              0.075,
+              0.4
+            ],
+            "p_two_sided": 0.023497650234976502,
+            "p_holm": 0.11748825117488251
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.575,
+            "mean_b": 0.375,
+            "delta": 0.2,
+            "ci95": [
+              0.025,
+              0.375
+            ],
+            "p_two_sided": 0.05579442055794421,
+            "p_holm": 0.22317768223177684
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.575,
+            "mean_b": 0.475,
+            "delta": 0.1,
+            "ci95": [
+              -0.1,
+              0.3
+            ],
+            "p_two_sided": 0.45835416458354167,
+            "p_holm": 0.8495150484951505
+          },
+          "swapped_unified": {
+            "mean_a": 0.575,
+            "mean_b": 0.15,
+            "delta": 0.425,
+            "ci95": [
+              0.22437500000000057,
+              0.625
+            ],
+            "p_two_sided": 0.0010998900109989002,
+            "p_holm": 0.007699230076992301
+          },
+          "shuf_unified": {
+            "mean_a": 0.575,
+            "mean_b": 0.25,
+            "delta": 0.325,
+            "ci95": [
+              0.125,
+              0.525
+            ],
+            "p_two_sided": 0.0052994700529947,
+            "p_holm": 0.031796820317968204
+          },
+          "unpatched": {
+            "mean_a": 0.575,
+            "mean_b": 0.325,
+            "delta": 0.25,
+            "ci95": [
+              -0.025,
+              0.5
+            ],
+            "p_two_sided": 0.09969003099690031,
+            "p_holm": 0.2990700929907009
+          }
+        }
+      }
+    },
+    "unified3d_raw_ridge": {
+      "unseensf80": {
+        "rubric": {
+          "backbone_only_p02": {
+            "mean_a": 0.4125,
+            "mean_b": 0.25,
+            "delta": 0.1625,
+            "ci95": [
+              0.0625,
+              0.2625
+            ],
+            "p_two_sided": 0.003999600039996,
+            "p_holm": 0.01999800019998
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.4125,
+            "mean_b": 0.3,
+            "delta": 0.1125,
+            "ci95": [
+              -0.0125,
+              0.2375
+            ],
+            "p_two_sided": 0.12518748125187482,
+            "p_holm": 0.25037496250374963
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.4125,
+            "mean_b": 0.2875,
+            "delta": 0.125,
+            "ci95": [
+              0.0375,
+              0.225
+            ],
+            "p_two_sided": 0.023297670232976703,
+            "p_holm": 0.06989301069893011
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.4125,
+            "mean_b": 0.4,
+            "delta": 0.0125,
+            "ci95": [
+              -0.1125,
+              0.125
+            ],
+            "p_two_sided": 1.0,
+            "p_holm": 1.0
+          },
+          "swapped_unified": {
+            "mean_a": 0.4125,
+            "mean_b": 0.2,
+            "delta": 0.2125,
+            "ci95": [
+              0.0625,
+              0.3625
+            ],
+            "p_two_sided": 0.0112988701129887,
+            "p_holm": 0.0451954804519548
+          },
+          "shuf_unified": {
+            "mean_a": 0.4125,
+            "mean_b": 0.125,
+            "delta": 0.2875,
+            "ci95": [
+              0.1625,
+              0.4125
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "unpatched": {
+            "mean_a": 0.4125,
+            "mean_b": 0.0,
+            "delta": 0.4125,
+            "ci95": [
+              0.3,
+              0.525
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        "judge": {
+          "backbone_only_p02": {
+            "mean_a": 0.4625,
+            "mean_b": 0.325,
+            "delta": 0.1375,
+            "ci95": [
+              0.0375,
+              0.2375
+            ],
+            "p_two_sided": 0.0193980601939806,
+            "p_holm": 0.096990300969903
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.4625,
+            "mean_b": 0.3125,
+            "delta": 0.15,
+            "ci95": [
+              0.025,
+              0.275
+            ],
+            "p_two_sided": 0.0342965703429657,
+            "p_holm": 0.1171882811718828
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.4625,
+            "mean_b": 0.35,
+            "delta": 0.1125,
+            "ci95": [
+              0.0,
+              0.225
+            ],
+            "p_two_sided": 0.07979202079792021,
+            "p_holm": 0.15958404159584041
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.4625,
+            "mean_b": 0.475,
+            "delta": -0.0125,
+            "ci95": [
+              -0.1375,
+              0.1
+            ],
+            "p_two_sided": 1.0,
+            "p_holm": 1.0
+          },
+          "swapped_unified": {
+            "mean_a": 0.4625,
+            "mean_b": 0.2125,
+            "delta": 0.25,
+            "ci95": [
+              0.1,
+              0.4
+            ],
+            "p_two_sided": 0.0031996800319968005,
+            "p_holm": 0.019198080191980802
+          },
+          "shuf_unified": {
+            "mean_a": 0.4625,
+            "mean_b": 0.225,
+            "delta": 0.2375,
+            "ci95": [
+              0.1,
+              0.375
+            ],
+            "p_two_sided": 0.0012998700129987,
+            "p_holm": 0.0090990900909909
+          },
+          "unpatched": {
+            "mean_a": 0.4625,
+            "mean_b": 0.25,
+            "delta": 0.2125,
+            "ci95": [
+              0.0375,
+              0.3875
+            ],
+            "p_two_sided": 0.0292970702929707,
+            "p_holm": 0.1171882811718828
+          }
+        }
+      },
+      "all120": {
+        "rubric": {
+          "backbone_only_p02": {
+            "mean_a": 0.43333333333333335,
+            "mean_b": 0.36666666666666664,
+            "delta": 0.06666666666666667,
+            "ci95": [
+              -0.016666666666666666,
+              0.15833333333333333
+            ],
+            "p_two_sided": 0.1974802519748025,
+            "p_holm": 0.394960503949605
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.43333333333333335,
+            "mean_b": 0.3,
+            "delta": 0.13333333333333333,
+            "ci95": [
+              0.03333333333333333,
+              0.23333333333333334
+            ],
+            "p_two_sided": 0.014598540145985401,
+            "p_holm": 0.043795620437956206
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.43333333333333335,
+            "mean_b": 0.2916666666666667,
+            "delta": 0.14166666666666666,
+            "ci95": [
+              0.06666666666666667,
+              0.21666666666666667
+            ],
+            "p_two_sided": 0.0011998800119988001,
+            "p_holm": 0.0047995200479952005
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.43333333333333335,
+            "mean_b": 0.4083333333333333,
+            "delta": 0.025,
+            "ci95": [
+              -0.06666666666666667,
+              0.11666666666666667
+            ],
+            "p_two_sided": 0.7291270872912708,
+            "p_holm": 0.7291270872912708
+          },
+          "swapped_unified": {
+            "mean_a": 0.43333333333333335,
+            "mean_b": 0.175,
+            "delta": 0.25833333333333336,
+            "ci95": [
+              0.14166666666666666,
+              0.375
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "shuf_unified": {
+            "mean_a": 0.43333333333333335,
+            "mean_b": 0.11666666666666667,
+            "delta": 0.31666666666666665,
+            "ci95": [
+              0.21666666666666667,
+              0.4166666666666667
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "unpatched": {
+            "mean_a": 0.43333333333333335,
+            "mean_b": 0.0,
+            "delta": 0.43333333333333335,
+            "ci95": [
+              0.3416666666666667,
+              0.525
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        "judge": {
+          "backbone_only_p02": {
+            "mean_a": 0.49166666666666664,
+            "mean_b": 0.44166666666666665,
+            "delta": 0.05,
+            "ci95": [
+              -0.041666666666666664,
+              0.14166666666666666
+            ],
+            "p_two_sided": 0.3838616138386161,
+            "p_holm": 0.7677232276772322
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.49166666666666664,
+            "mean_b": 0.325,
+            "delta": 0.16666666666666666,
+            "ci95": [
+              0.06666666666666667,
+              0.26666666666666666
+            ],
+            "p_two_sided": 0.0026997300269973002,
+            "p_holm": 0.013498650134986502
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.49166666666666664,
+            "mean_b": 0.35833333333333334,
+            "delta": 0.13333333333333333,
+            "ci95": [
+              0.041666666666666664,
+              0.23333333333333334
+            ],
+            "p_two_sided": 0.010498950104989501,
+            "p_holm": 0.032396760323967606
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.49166666666666664,
+            "mean_b": 0.475,
+            "delta": 0.016666666666666666,
+            "ci95": [
+              -0.08333333333333333,
+              0.11666666666666667
+            ],
+            "p_two_sided": 0.8721127887211279,
+            "p_holm": 0.8721127887211279
+          },
+          "swapped_unified": {
+            "mean_a": 0.49166666666666664,
+            "mean_b": 0.19166666666666668,
+            "delta": 0.3,
+            "ci95": [
+              0.18333333333333332,
+              0.4083333333333333
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "shuf_unified": {
+            "mean_a": 0.49166666666666664,
+            "mean_b": 0.23333333333333334,
+            "delta": 0.25833333333333336,
+            "ci95": [
+              0.15833333333333333,
+              0.36666666666666664
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "unpatched": {
+            "mean_a": 0.49166666666666664,
+            "mean_b": 0.275,
+            "delta": 0.21666666666666667,
+            "ci95": [
+              0.06666666666666667,
+              0.35833333333333334
+            ],
+            "p_two_sided": 0.008099190080991902,
+            "p_holm": 0.032396760323967606
+          }
+        }
+      },
+      "remhom40": {
+        "rubric": {
+          "backbone_only_p02": {
+            "mean_a": 0.475,
+            "mean_b": 0.6,
+            "delta": -0.125,
+            "ci95": [
+              -0.275,
+              0.025
+            ],
+            "p_two_sided": 0.22607739226077392,
+            "p_holm": 0.45215478452154784
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.475,
+            "mean_b": 0.3,
+            "delta": 0.175,
+            "ci95": [
+              0.025,
+              0.325
+            ],
+            "p_two_sided": 0.065993400659934,
+            "p_holm": 0.23677632236776322
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.475,
+            "mean_b": 0.3,
+            "delta": 0.175,
+            "ci95": [
+              0.025,
+              0.325
+            ],
+            "p_two_sided": 0.059194080591940805,
+            "p_holm": 0.23677632236776322
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.475,
+            "mean_b": 0.425,
+            "delta": 0.05,
+            "ci95": [
+              -0.1,
+              0.2
+            ],
+            "p_two_sided": 0.7408259174082592,
+            "p_holm": 0.7408259174082592
+          },
+          "swapped_unified": {
+            "mean_a": 0.475,
+            "mean_b": 0.125,
+            "delta": 0.35,
+            "ci95": [
+              0.2,
+              0.5
+            ],
+            "p_two_sided": 0.0005999400059994001,
+            "p_holm": 0.0029997000299970002
+          },
+          "shuf_unified": {
+            "mean_a": 0.475,
+            "mean_b": 0.1,
+            "delta": 0.375,
+            "ci95": [
+              0.225,
+              0.525
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "unpatched": {
+            "mean_a": 0.475,
+            "mean_b": 0.0,
+            "delta": 0.475,
+            "ci95": [
+              0.325,
+              0.625
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        "judge": {
+          "backbone_only_p02": {
+            "mean_a": 0.55,
+            "mean_b": 0.675,
+            "delta": -0.125,
+            "ci95": [
+              -0.3,
+              0.05
+            ],
+            "p_two_sided": 0.2702729727027297,
+            "p_holm": 0.5405459454054594
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.55,
+            "mean_b": 0.35,
+            "delta": 0.2,
+            "ci95": [
+              0.05,
+              0.35
+            ],
+            "p_two_sided": 0.038396160383961604,
+            "p_holm": 0.19198080191980801
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.55,
+            "mean_b": 0.375,
+            "delta": 0.175,
+            "ci95": [
+              0.0,
+              0.35
+            ],
+            "p_two_sided": 0.11308869113088692,
+            "p_holm": 0.45235476452354767
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.55,
+            "mean_b": 0.475,
+            "delta": 0.075,
+            "ci95": [
+              -0.1,
+              0.25
+            ],
+            "p_two_sided": 0.6039396060393961,
+            "p_holm": 0.6039396060393961
+          },
+          "swapped_unified": {
+            "mean_a": 0.55,
+            "mean_b": 0.15,
+            "delta": 0.4,
+            "ci95": [
+              0.225,
+              0.575
+            ],
+            "p_two_sided": 0.00029997000299970003,
+            "p_holm": 0.0020997900209979003
+          },
+          "shuf_unified": {
+            "mean_a": 0.55,
+            "mean_b": 0.25,
+            "delta": 0.3,
+            "ci95": [
+              0.15,
+              0.45
+            ],
+            "p_two_sided": 0.0022997700229977,
+            "p_holm": 0.0137986201379862
+          },
+          "unpatched": {
+            "mean_a": 0.55,
+            "mean_b": 0.325,
+            "delta": 0.225,
+            "ci95": [
+              -0.05,
+              0.5
+            ],
+            "p_two_sided": 0.16398360163983602,
+            "p_holm": 0.49195080491950804
+          }
+        }
+      }
+    },
+    "physfield3d_only_raw": {
+      "unseensf80": {
+        "rubric": {
+          "backbone_only_p02": {
+            "mean_a": 0.3375,
+            "mean_b": 0.25,
+            "delta": 0.0875,
+            "ci95": [
+              -0.025,
+              0.2
+            ],
+            "p_two_sided": 0.21147885211478853,
+            "p_holm": 0.8459154084591541
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.3375,
+            "mean_b": 0.3,
+            "delta": 0.0375,
+            "ci95": [
+              -0.05,
+              0.125
+            ],
+            "p_two_sided": 0.5877412258774123,
+            "p_holm": 1.0
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.3375,
+            "mean_b": 0.2875,
+            "delta": 0.05,
+            "ci95": [
+              -0.0625,
+              0.1625
+            ],
+            "p_two_sided": 0.528047195280472,
+            "p_holm": 1.0
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.3375,
+            "mean_b": 0.4,
+            "delta": -0.0625,
+            "ci95": [
+              -0.1625,
+              0.0375
+            ],
+            "p_two_sided": 0.3223677632236776,
+            "p_holm": 0.9671032896710328
+          },
+          "swapped_unified": {
+            "mean_a": 0.3375,
+            "mean_b": 0.2,
+            "delta": 0.1375,
+            "ci95": [
+              0.0,
+              0.275
+            ],
+            "p_two_sided": 0.0933906609339066,
+            "p_holm": 0.466953304669533
+          },
+          "shuf_unified": {
+            "mean_a": 0.3375,
+            "mean_b": 0.125,
+            "delta": 0.2125,
+            "ci95": [
+              0.0875,
+              0.3375
+            ],
+            "p_two_sided": 0.0031996800319968005,
+            "p_holm": 0.019198080191980802
+          },
+          "unpatched": {
+            "mean_a": 0.3375,
+            "mean_b": 0.0,
+            "delta": 0.3375,
+            "ci95": [
+              0.2375,
+              0.4375
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        "judge": {
+          "backbone_only_p02": {
+            "mean_a": 0.3875,
+            "mean_b": 0.325,
+            "delta": 0.0625,
+            "ci95": [
+              -0.05,
+              0.175
+            ],
+            "p_two_sided": 0.40455954404559547,
+            "p_holm": 0.8163183681631837
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.3875,
+            "mean_b": 0.3125,
+            "delta": 0.075,
+            "ci95": [
+              -0.025,
+              0.175
+            ],
+            "p_two_sided": 0.23517648235176483,
+            "p_holm": 0.8163183681631837
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.3875,
+            "mean_b": 0.35,
+            "delta": 0.0375,
+            "ci95": [
+              -0.0875,
+              0.1625
+            ],
+            "p_two_sided": 0.7066293370662934,
+            "p_holm": 0.8163183681631837
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.3875,
+            "mean_b": 0.475,
+            "delta": -0.0875,
+            "ci95": [
+              -0.2,
+              0.025
+            ],
+            "p_two_sided": 0.20407959204079593,
+            "p_holm": 0.8163183681631837
+          },
+          "swapped_unified": {
+            "mean_a": 0.3875,
+            "mean_b": 0.2125,
+            "delta": 0.175,
+            "ci95": [
+              0.025,
+              0.325
+            ],
+            "p_two_sided": 0.034396560343965606,
+            "p_holm": 0.24077592240775925
+          },
+          "shuf_unified": {
+            "mean_a": 0.3875,
+            "mean_b": 0.225,
+            "delta": 0.1625,
+            "ci95": [
+              0.025,
+              0.3
+            ],
+            "p_two_sided": 0.04509549045095491,
+            "p_holm": 0.27057294270572946
+          },
+          "unpatched": {
+            "mean_a": 0.3875,
+            "mean_b": 0.25,
+            "delta": 0.1375,
+            "ci95": [
+              -0.025,
+              0.3
+            ],
+            "p_two_sided": 0.1533846615338466,
+            "p_holm": 0.766923307669233
+          }
+        }
+      },
+      "all120": {
+        "rubric": {
+          "backbone_only_p02": {
+            "mean_a": 0.3416666666666667,
+            "mean_b": 0.36666666666666664,
+            "delta": -0.025,
+            "ci95": [
+              -0.125,
+              0.075
+            ],
+            "p_two_sided": 0.7431256874312568,
+            "p_holm": 1.0
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.3416666666666667,
+            "mean_b": 0.3,
+            "delta": 0.041666666666666664,
+            "ci95": [
+              -0.041666666666666664,
+              0.125
+            ],
+            "p_two_sided": 0.42485751424857515,
+            "p_holm": 1.0
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.3416666666666667,
+            "mean_b": 0.2916666666666667,
+            "delta": 0.05,
+            "ci95": [
+              -0.041666666666666664,
+              0.14166666666666666
+            ],
+            "p_two_sided": 0.3945605439456054,
+            "p_holm": 1.0
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.3416666666666667,
+            "mean_b": 0.4083333333333333,
+            "delta": -0.06666666666666667,
+            "ci95": [
+              -0.15833333333333333,
+              0.016666666666666666
+            ],
+            "p_two_sided": 0.18738126187381263,
+            "p_holm": 0.7495250474952505
+          },
+          "swapped_unified": {
+            "mean_a": 0.3416666666666667,
+            "mean_b": 0.175,
+            "delta": 0.16666666666666666,
+            "ci95": [
+              0.058333333333333334,
+              0.275
+            ],
+            "p_two_sided": 0.005499450054994501,
+            "p_holm": 0.027497250274972504
+          },
+          "shuf_unified": {
+            "mean_a": 0.3416666666666667,
+            "mean_b": 0.11666666666666667,
+            "delta": 0.225,
+            "ci95": [
+              0.125,
+              0.325
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          },
+          "unpatched": {
+            "mean_a": 0.3416666666666667,
+            "mean_b": 0.0,
+            "delta": 0.3416666666666667,
+            "ci95": [
+              0.25833333333333336,
+              0.425
+            ],
+            "p_two_sided": 9.999000099990002e-05,
+            "p_holm": 0.0006999300069993001
+          }
+        },
+        "judge": {
+          "backbone_only_p02": {
+            "mean_a": 0.38333333333333336,
+            "mean_b": 0.44166666666666665,
+            "delta": -0.058333333333333334,
+            "ci95": [
+              -0.15833333333333333,
+              0.041666666666666664
+            ],
+            "p_two_sided": 0.3314668533146685,
+            "p_holm": 0.797920207979202
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.38333333333333336,
+            "mean_b": 0.325,
+            "delta": 0.058333333333333334,
+            "ci95": [
+              -0.025,
+              0.15
+            ],
+            "p_two_sided": 0.265973402659734,
+            "p_holm": 0.797920207979202
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.38333333333333336,
+            "mean_b": 0.35833333333333334,
+            "delta": 0.025,
+            "ci95": [
+              -0.08333333333333333,
+              0.125
+            ],
+            "p_two_sided": 0.7525247475252475,
+            "p_holm": 0.797920207979202
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.38333333333333336,
+            "mean_b": 0.475,
+            "delta": -0.09166666666666666,
+            "ci95": [
+              -0.19166666666666668,
+              0.008333333333333333
+            ],
+            "p_two_sided": 0.10018998100189981,
+            "p_holm": 0.5009499050094991
+          },
+          "swapped_unified": {
+            "mean_a": 0.38333333333333336,
+            "mean_b": 0.19166666666666668,
+            "delta": 0.19166666666666668,
+            "ci95": [
+              0.075,
+              0.30833333333333335
+            ],
+            "p_two_sided": 0.0031996800319968005,
+            "p_holm": 0.022397760223977603
+          },
+          "shuf_unified": {
+            "mean_a": 0.38333333333333336,
+            "mean_b": 0.23333333333333334,
+            "delta": 0.15,
+            "ci95": [
+              0.041666666666666664,
+              0.25833333333333336
+            ],
+            "p_two_sided": 0.011698830116988301,
+            "p_holm": 0.07019298070192981
+          },
+          "unpatched": {
+            "mean_a": 0.38333333333333336,
+            "mean_b": 0.275,
+            "delta": 0.10833333333333334,
+            "ci95": [
+              -0.03333333333333333,
+              0.25
+            ],
+            "p_two_sided": 0.17628237176282371,
+            "p_holm": 0.7051294870512949
+          }
+        }
+      },
+      "remhom40": {
+        "rubric": {
+          "backbone_only_p02": {
+            "mean_a": 0.35,
+            "mean_b": 0.6,
+            "delta": -0.25,
+            "ci95": [
+              -0.425,
+              -0.1
+            ],
+            "p_two_sided": 0.0143985601439856,
+            "p_holm": 0.071992800719928
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.35,
+            "mean_b": 0.3,
+            "delta": 0.05,
+            "ci95": [
+              -0.125,
+              0.225
+            ],
+            "p_two_sided": 0.7737226277372263,
+            "p_holm": 1.0
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.35,
+            "mean_b": 0.3,
+            "delta": 0.05,
+            "ci95": [
+              -0.125,
+              0.225
+            ],
+            "p_two_sided": 0.7811218878112188,
+            "p_holm": 1.0
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.35,
+            "mean_b": 0.425,
+            "delta": -0.075,
+            "ci95": [
+              -0.25,
+              0.075
+            ],
+            "p_two_sided": 0.5418458154184581,
+            "p_holm": 1.0
+          },
+          "swapped_unified": {
+            "mean_a": 0.35,
+            "mean_b": 0.125,
+            "delta": 0.225,
+            "ci95": [
+              0.05,
+              0.4
+            ],
+            "p_two_sided": 0.034996500349965,
+            "p_holm": 0.13998600139986
+          },
+          "shuf_unified": {
+            "mean_a": 0.35,
+            "mean_b": 0.1,
+            "delta": 0.25,
+            "ci95": [
+              0.1,
+              0.4
+            ],
+            "p_two_sided": 0.007699230076992301,
+            "p_holm": 0.0461953804619538
+          },
+          "unpatched": {
+            "mean_a": 0.35,
+            "mean_b": 0.0,
+            "delta": 0.35,
+            "ci95": [
+              0.2,
+              0.5
+            ],
+            "p_two_sided": 0.00019998000199980003,
+            "p_holm": 0.0013998600139986002
+          }
+        },
+        "judge": {
+          "backbone_only_p02": {
+            "mean_a": 0.375,
+            "mean_b": 0.675,
+            "delta": -0.3,
+            "ci95": [
+              -0.475,
+              -0.125
+            ],
+            "p_two_sided": 0.004399560043995601,
+            "p_holm": 0.030796920307969204
+          },
+          "elem_comp_5d": {
+            "mean_a": 0.375,
+            "mean_b": 0.35,
+            "delta": 0.025,
+            "ci95": [
+              -0.15,
+              0.175
+            ],
+            "p_two_sided": 1.0,
+            "p_holm": 1.0
+          },
+          "bulk4d_stiefel": {
+            "mean_a": 0.375,
+            "mean_b": 0.375,
+            "delta": 0.0,
+            "ci95": [
+              -0.175,
+              0.175
+            ],
+            "p_two_sided": 1.0,
+            "p_holm": 1.0
+          },
+          "aacomp20d_stiefel": {
+            "mean_a": 0.375,
+            "mean_b": 0.475,
+            "delta": -0.1,
+            "ci95": [
+              -0.275,
+              0.075
+            ],
+            "p_two_sided": 0.4176582341765823,
+            "p_holm": 1.0
+          },
+          "swapped_unified": {
+            "mean_a": 0.375,
+            "mean_b": 0.15,
+            "delta": 0.225,
+            "ci95": [
+              0.025,
+              0.425
+            ],
+            "p_two_sided": 0.0481951804819518,
+            "p_holm": 0.2891710828917108
+          },
+          "shuf_unified": {
+            "mean_a": 0.375,
+            "mean_b": 0.25,
+            "delta": 0.125,
+            "ci95": [
+              -0.025,
+              0.275
+            ],
+            "p_two_sided": 0.22447755224477553,
+            "p_holm": 1.0
+          },
+          "unpatched": {
+            "mean_a": 0.375,
+            "mean_b": 0.325,
+            "delta": 0.05,
+            "ci95": [
+              -0.2,
+              0.3
+            ],
+            "p_two_sided": 0.8513148685131486,
+            "p_holm": 1.0
+          }
+        }
+      }
+    }
+  },
+  "unseen_sf_flips": [
+    {
+      "pdb_id": "4NYH",
+      "bio_name": "RNA/RNP complex-1-interacting phosphatase",
+      "true_func": "dna_rna_binding",
+      "scop_class": "Alpha Beta",
+      "superfamily_name": "Chain A",
+      "backbone_only_pred": 3,
+      "unified_stiefel_pred": -1,
+      "unified_ridge_pred": 0,
+      "backbone_only_text": "This single-domain protein functions as a molecular switch, converting chemical energy into mechanical work. Its structure includes an ATP-binding site and a conformational change that drives the protein's activity, supported by the protein's distinctive domain architecture.",
+      "unified_stiefel_text": "This single-domain protein functions as a molecular switch, regulating cellular processes by changing conformation between active and inactive states. Its 3D structure includes a conserved switch region that undergoes a conformational change upon binding, directly coupling to downstream effectors to modulate cellular responses.",
+      "unified_ridge_text": "This single-domain protein functions as a transcription factor, binding to DNA to regulate gene expression. Its 3D structure features a distinctive helix-turn-helix motif that allows it to recognize specific DNA sequences, enabling precise gene regulation.",
+      "swapped_text": "This single-domain protein functions as a transcription factor, binding specific DNA sequences to regulate gene expression. Its 3D structure includes binding sites that precisely match target DNA, allowing it to interact with regulatory regions, thereby influencing gene expression. The protein's structure also features specific secondary and tertiary interactions that facilitate stable binding and potential interactions with other proteins, supporting its regulatory function."
+    },
+    {
+      "pdb_id": "1BGF",
+      "bio_name": "STAT-4",
+      "true_func": "dna_rna_binding",
+      "scop_class": "All alpha proteins",
+      "superfamily_name": "Transcription factor STAT-4 N-domain",
+      "backbone_only_pred": -1,
+      "unified_stiefel_pred": -1,
+      "unified_ridge_pred": 0,
+      "backbone_only_text": "This single-domain protein likely functions as a sensor or regulator of specific environmental conditions due to its unique 3D structure, which can adapt to changes in its surroundings through conformational flexibility. Its precise atomic arrangement facilitates interactions with other molecules, enabling it to detect and respond to specific signals, thus supporting its biological function.",
+      "unified_stiefel_text": "This single-domain protein functions as a sensor, directly interacting with environmental molecules to detect specific signals. Its compact 3D structure allows it to efficiently couple changes in its environment to conformational changes, facilitating effective signal transduction within the cell.",
+      "unified_ridge_text": "This single-domain protein functions as a transcription factor, binding to specific DNA sequences to regulate gene expression. Its 3D structure includes helical motifs that allow it to precisely interact with DNA, facilitating stable binding and potential gene activation or repression.",
+      "swapped_text": "This single-domain protein functions as an enzyme that cleaves specific peptide bonds within a signaling pathway, supporting cell division. Its 3D structure includes a highly conserved active site with distinct catalytic residues, which is crucial for substrate recognition and cleavage, aligning with its enzymatic function."
+    },
+    {
+      "pdb_id": "2ARC",
+      "bio_name": "ARABINOSE OPERON REGULATORY PROTEIN",
+      "true_func": "dna_rna_binding",
+      "scop_class": "All beta proteins",
+      "superfamily_name": "Regulatory protein AraC",
+      "backbone_only_pred": -1,
+      "unified_stiefel_pred": 0,
+      "unified_ridge_pred": 0,
+      "backbone_only_text": "This single-domain protein functions as an enzyme, catalyzing specific biochemical reactions; its compact 3D structure allows for efficient binding to target molecules, facilitating optimal catalytic activity and specificity.",
+      "unified_stiefel_text": "This single-domain protein functions as an intracellular scaffold regulator by binding to specific DNA sequences, facilitating gene expression regulation. Its 3D structure includes characteristic domains that allow it to interact with other regulatory proteins or form higher-order structures, supporting its role in controlling gene expression.",
+      "unified_ridge_text": "This single-domain protein functions as a transcription factor, binding to specific DNA sequences to regulate gene expression. Its 3D structure includes an extended region with multiple binding sites, which allows it to interact with DNA, thereby modulating gene activity. The protein's structure also features conserved domains that facilitate interactions with other proteins, enabling complex regulatory interactions.",
+      "swapped_text": "This single-domain protein functions as an enzyme, efficiently breaking down specific substrates within the cellular environment. Its compact 3D structure allows for rapid catalysis by minimizing surface area while maximizing active sites, essential for its biochemical function."
+    },
+    {
+      "pdb_id": "1FN8",
+      "bio_name": "TRYPSIN",
+      "true_func": "proteolysis_peptidase",
+      "scop_class": "All beta proteins",
+      "superfamily_name": "Trypsin-like serine proteases",
+      "backbone_only_pred": -1,
+      "unified_stiefel_pred": 1,
+      "unified_ridge_pred": 1,
+      "backbone_only_text": "This single-domain protein functions as an enzyme, specifically a protease, by recognizing and cutting specific sequences of other proteins within the cell. Its 3D structure includes a highly organized active site with precise molecular interactions that allow it to efficiently cleave target proteins, supporting its role in gene regulation and cellular organization.",
+      "unified_stiefel_text": "This single-domain protein functions as an enzyme within the extracellular matrix, cleaving specific peptide bonds to regulate tissue growth and remodeling. Its 3D structure includes a highly conserved active site with optimal orientation for substrate recognition, ensuring efficient degradation of extracellular proteins.",
+      "unified_ridge_text": "This single-domain protein functions as a digestive enzyme within the lysosome, cleaving proteins into smaller peptides. Its 3D structure includes a highly acidic catalytic triad essential for efficient proteolysis, stabilized by a compact globular core resistant to denaturation at low pH.",
+      "swapped_text": "This single-domain protein functions as a redox center, facilitating electron transfer between molecules. Its compact 3D structure minimizes energy loss while maximizing efficiency, essential for catalytic processes within the cell."
+    },
+    {
+      "pdb_id": "1ARB",
+      "bio_name": "ACHROMOBACTER PROTEASE I",
+      "true_func": "proteolysis_peptidase",
+      "scop_class": "All beta proteins",
+      "superfamily_name": "Trypsin-like serine proteases",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 1,
+      "unified_ridge_pred": 1,
+      "backbone_only_text": "This single-domain protein functions as an enzyme, specifically a protease, by recognizing and cutting specific sequences within other proteins. Its 3D structure includes a highly conserved active site with precise molecular recognition capabilities, allowing it to efficiently degrade target proteins according to its designed sequence. The precise 3D architecture ensures accurate and targeted cellular interactions, contributing to various biological processes such as gene regulation and immune response.",
+      "unified_stiefel_text": "This single-domain protein functions as an enzyme within the extracellular matrix, cleaving specific peptide bonds to regulate tissue growth and remodeling. Its 3D structure includes a highly conserved active site with optimal orientation for substrate recognition, ensuring efficient degradation of extracellular proteins.",
+      "unified_ridge_text": "This single-domain protein functions as a digestive enzyme within the lysosome, cleaving proteins into smaller peptides. Its 3D structure includes a highly acidic catalytic triad essential for efficient proteolysis, stabilized by a compact globular arrangement that minimizes degradation of the enzyme itself.",
+      "swapped_text": "This single-domain protein functions as a redox catalyst, facilitating electron transfer between molecules. Its compact 3D structure minimizes energy loss, maximizing efficiency in cellular respiration processes."
+    },
+    {
+      "pdb_id": "1YPQ",
+      "bio_name": "oxidised low density lipoprotein (lectin-like) receptor 1",
+      "true_func": "proteolysis_peptidase",
+      "scop_class": "Alpha and beta proteins (a+b)",
+      "superfamily_name": "C-type lectin-like",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 0,
+      "unified_ridge_pred": 1,
+      "backbone_only_text": "This single-domain protein functions as a transcription factor, binding specific DNA sequences to regulate gene expression. Its 3D structure includes binding sites that precisely match target DNA, allowing it to interact with regulatory regions and influence gene activity. The protein's structure also features key structural elements that facilitate interactions with other proteins, enhancing its ability to modulate gene expression.",
+      "unified_stiefel_text": "This single-domain protein functions as an enzyme, cleaving specific mRNA sequences to regulate gene expression. Its 3D structure includes a highly conserved active site with precise molecular recognition capabilities, ensuring accurate target mRNA degradation.",
+      "unified_ridge_text": "This single-domain protein functions as a serine protease, cleaving specific peptide bonds within other proteins. Its 3D structure includes a highly conserved active site with a deep hydrophobic cleft, essential for substrate recognition and cleavage, supported by its rigid and well-defined catalytic triad.",
+      "swapped_text": "The single-domain protein functions as an oxygen-carrying hemoglobin, facilitating efficient oxygen transport in the bloodstream. Its compact 3D structure minimizes energy loss while maximizing oxygen uptake through localized redox centers and minimized diffusion distances."
+    },
+    {
+      "pdb_id": "1HPG",
+      "bio_name": "Glutamic acid specific protease",
+      "true_func": "proteolysis_peptidase",
+      "scop_class": "All beta proteins",
+      "superfamily_name": "Trypsin-like serine proteases",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 1,
+      "unified_ridge_pred": 1,
+      "backbone_only_text": "This single-domain protein functions as an enzyme, specifically a transcription factor, by binding to specific DNA sequences, regulating gene expression. Its 3D structure includes key recognition motifs that allow it to precisely locate target genes, ensuring accurate regulation of gene expression. The protein's structure also features stabilizing elements that prevent unwanted interactions with other proteins, maintaining cellular order.",
+      "unified_stiefel_text": "This single-domain protein functions as an enzyme within the cell, cleaving specific peptide bonds in proteins. Its 3D structure includes a highly conserved active site with precise spatial orientation and orientation of catalytic residues, ensuring efficient and accurate proteolysis.",
+      "unified_ridge_text": "This single-domain protein functions as an enzyme within the cell, cleaving specific peptide bonds in extracellular matrix proteins. Its 3D structure includes a highly conserved active site with optimal hydrolytic activity, ensuring efficient degradation of extracellular materials. The precise spatial arrangement of amino acids in the active site is crucial for maintaining the integrity of the extracellular environment while facilitating necessary cellular remodeling.",
+      "swapped_text": "This single-domain protein functions as an oxygen-carrying catalyst, facilitating redox reactions crucial for cellular respiration. Its compact 3D structure minimizes energy loss while maximizing oxygen uptake, essential for efficient electron transfer within the cell."
+    },
+    {
+      "pdb_id": "6NIW",
+      "bio_name": "Protease-sensitive outer capsid protein",
+      "true_func": "proteolysis_peptidase",
+      "scop_class": "All beta proteins",
+      "superfamily_name": "Concanavalin A-like lectins/glucanases",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 1,
+      "unified_ridge_pred": 1,
+      "backbone_only_text": "This single-domain protein functions as a transcription factor, binding specific DNA sequences to regulate gene expression. Its 3D structure, with its unique shape and interactions, allows it to precisely locate and interact with target DNA, thereby facilitating or inhibiting gene expression.",
+      "unified_stiefel_text": "This single-domain protein functions as an enzyme, specifically a protease, by recognizing and cleaving specific sequences within other proteins. Its 3D structure includes a highly conserved active site with precise spatial orientation and orientation of amino acid bonds, enabling efficient and accurate degradation of target proteins.",
+      "unified_ridge_text": "This single-domain protein functions as an enzyme, specifically a protease, by recognizing and cutting specific sequences of other proteins within the cell. Its 3D structure includes a highly organized active site with precise molecular interactions that allow it to efficiently cleave target proteins, supporting its role in cellular regulation and development.",
+      "swapped_text": "This single-domain protein functions as an oxygen-carrying enzyme, catalyzing dioxygen reduction to hydrogen peroxide. Its compact 3D structure minimizes energy loss while maximizing efficiency, essential for its redox function within cellular environments."
+    },
+    {
+      "pdb_id": "1AGJ",
+      "bio_name": "EPIDERMOLYTIC TOXIN A",
+      "true_func": "proteolysis_peptidase",
+      "scop_class": "All beta proteins",
+      "superfamily_name": "Trypsin-like serine proteases",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 1,
+      "unified_ridge_pred": 0,
+      "backbone_only_text": "This single-domain protein functions as an enzyme, cleaving specific mRNA sequences to regulate gene expression. Its 3D structure includes a highly conserved active site with precise molecular recognition capabilities, ensuring accurate target mRNA degradation.",
+      "unified_stiefel_text": "This single-domain protein functions as an enzyme, cleaving specific peptide bonds within proteins. Its 3D structure includes a highly conserved active site with precise spatial orientation and orientation of amino acid residues crucial for substrate recognition and cleavage, supported by hydrogen bonds and disulfide bonds ensuring proper function.",
+      "unified_ridge_text": "This single-domain protein functions as an enzyme, cleaving specific mRNA sequences to regulate gene expression. Its 3D structure includes a highly conserved active site with precise molecular recognition capabilities, ensuring accurate target mRNA degradation.",
+      "swapped_text": "This single-domain protein functions as an oxygen-binding catalyst, facilitating efficient oxygen transport in hemoglobin by stabilizing its high-oxygen state through its unique 3D architecture. Its compact structure allows rapid binding and release of oxygen while minimizing energy loss, crucial for cellular respiration."
+    },
+    {
+      "pdb_id": "1GYO",
+      "bio_name": "CYTOCHROME C3, A DIMERIC CLASS III C-TYPE CYTOCHROME",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "All alpha proteins",
+      "superfamily_name": "Multiheme cytochromes",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 2,
+      "unified_ridge_pred": 2,
+      "backbone_only_text": "This single-domain protein functions as a transcription factor, binding to specific DNA sequences to regulate gene expression. Its 3D structure, with its unique shape and surface properties, allows it to precisely interact with DNA, facilitating stable binding and influencing gene activity.",
+      "unified_stiefel_text": "This single-domain protein functions as a redox-active element, facilitating electron transfer between proteins in photosynthetic complexes. Its compact, stable 3D structure minimizes energy loss while maximizing electron transport efficiency.",
+      "unified_ridge_text": "This single-domain protein functions as a redox-active element facilitating electron transfer between proteins in photosynthetic complexes. Its compact 3D structure optimizes this process by maximizing electronic coupling efficiency across its domain.",
+      "swapped_text": "This single-domain protein functions as an enzyme that cleaves specific phosphodiester bonds within target mRNAs, supporting mRNA degradation. Its 3D structure includes a catalytic domain with a unique proline recognition motif, which is crucial for substrate specificity and enzymatic activity, ensuring selective mRNA degradation."
+    },
+    {
+      "pdb_id": "2VEB",
+      "bio_name": "PROTOGLOBIN",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "Mainly Alpha",
+      "superfamily_name": "Globins",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 2,
+      "unified_ridge_pred": 0,
+      "backbone_only_text": "This single-domain protein functions as a transcription factor, binding to specific DNA sequences to regulate gene expression. Its 3D structure, with its unique shape and stability, allows it to precisely interact with complementary DNA regions, facilitating efficient gene regulation.",
+      "unified_stiefel_text": "This single-domain protein functions as a redox shuttle between cellular compartments, facilitating electron transfer. Its compact, stable structure enables efficient energy transfer across membranes, supporting rapid electron transport processes essential for cellular respiration.",
+      "unified_ridge_text": "This single-domain protein functions as a transcription factor, binding specific DNA sequences to regulate gene expression. Its 3D structure includes motifs that allow it to recognize target DNA regions through complementary base pairing, thereby supporting its regulatory function. The protein's structure also features stabilizing elements that help maintain the integrity of the genomic region it interacts with.",
+      "swapped_text": "This single-domain protein functions as an intracellular signaling regulator by binding to specific sites on other proteins, leading to their phosphorylation and subsequent changes in their conformation. Its 3D structure includes a highly conserved region that binds to target sites, supported by distinct phosphopeptide-binding motifs and effector domain interactions, enabling precise regulation of cellular processes."
+    },
+    {
+      "pdb_id": "1IW0",
+      "bio_name": "Heme oxygenase",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "All alpha proteins",
+      "superfamily_name": "Heme oxygenase-like",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 2,
+      "unified_ridge_pred": 2,
+      "backbone_only_text": "This single-domain protein likely functions as a binding site, interacting with specific DNA sequences or other proteins to regulate gene expression. Its 3D structure, optimized through evolutionary adaptation, facilitates precise molecular interactions, thereby supporting its biological function efficiently.",
+      "unified_stiefel_text": "This single-domain protein functions as a redox-active element, facilitating electron transfer between proteins in photosynthetic complexes. Its compact, well-defined 3D structure stabilizes its electronic state, enabling efficient energy transfer across the membrane.",
+      "unified_ridge_text": "This single-domain protein likely functions as a metal-binding site, facilitating electron transfer or catalyzing redox reactions crucial for cellular respiration or photosynthesis. Its compact 3D structure efficiently accommodates specific metal ions, stabilizing these elements while maintaining flexibility for interaction with other molecules, thus supporting its biological function.",
+      "swapped_text": "This single-domain protein functions as an enzyme that cleaves specific phosphodiester bonds, supporting gene expression regulation. Its 3D structure includes a highly conserved catalytic domain with distinct motifs that enable binding to target mRNA, ensuring precise cleavage at the correct site. This structure is crucial for its enzymatic activity and specificity."
+    },
+    {
+      "pdb_id": "3MVC",
+      "bio_name": "Globin protein 6",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "Mainly Alpha",
+      "superfamily_name": "Globins",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": -1,
+      "unified_ridge_pred": 2,
+      "backbone_only_text": "This single-domain protein functions as a transcription factor, binding to specific DNA sequences to regulate gene expression. Its 3D structure, with its unique shape and surface properties, allows it to precisely interact with complementary DNA regions, facilitating stable binding and influencing genetic expression accordingly.",
+      "unified_stiefel_text": "This single-domain protein functions as a sensor, binding to specific chemical species to transduce signals across the cell membrane. Its 3D structure, with distinct regions for ligand binding and electrical coupling, directly supports these functions facilitating efficient signal propagation.",
+      "unified_ridge_text": "This single-domain protein likely functions as a metal-binding site, facilitating electron transport or catalyzing redox reactions crucial for cellular respiration. Its compact 3D structure efficiently accommodates specific metal ions, stabilizing these elements while maintaining flexibility for interaction with other molecules.",
+      "swapped_text": "This single-domain protein functions as an intracellular signaling regulator by binding to specific sites on other proteins, leading to their phosphorylation and subsequent degradation. Its 3D structure includes a highly conserved domain with distinct phosphorylation recognition motifs, which allows it to bind and interact with target proteins effectively, supporting its regulatory function."
+    },
+    {
+      "pdb_id": "2W31",
+      "bio_name": "GLOBIN",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "Mainly Alpha",
+      "superfamily_name": "Globins",
+      "backbone_only_pred": -1,
+      "unified_stiefel_pred": 2,
+      "unified_ridge_pred": 0,
+      "backbone_only_text": "This single-domain protein likely functions as a sensor or regulator of specific environmental conditions due to its unique 3D structure, which can adapt to various molecular interactions facilitating efficient signal transduction or binding to DNA sequences. Its precise atomic arrangement stabilizes key functional regions, enhancing its ability to interact effectively with other molecules, thus supporting its biological role.",
+      "unified_stiefel_text": "This single-domain protein functions as a redox-active element, facilitating electron transfer between proteins in photosynthetic complexes. Its compact, stable 3D structure minimizes energy loss while maximizing electron transport efficiency.",
+      "unified_ridge_text": "This single-domain protein functions as a transcription factor, binding to specific DNA sequences to regulate gene expression. Its 3D structure, with its unique shape and surface properties, allows it to precisely interact with DNA, facilitating efficient gene regulation.",
+      "swapped_text": "This single-domain protein functions as an enzyme that cleaves specific phosphodiester bonds, supporting cellular processes like mRNA degradation. Its 3D structure includes a highly conserved catalytic domain with distinct motifs that enable substrate recognition and cleavage, supported by key residues forming the active site."
+    },
+    {
+      "pdb_id": "4UIQ",
+      "bio_name": "GLOBIN-COUPLED SENSOR WITH DIGUANYLATE CYCLASE ACTIVITY",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "Mainly Alpha",
+      "superfamily_name": "Globins",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 2,
+      "unified_ridge_pred": 2,
+      "backbone_only_text": "This single-domain protein likely functions as a binding site, interacting with specific DNA sequences or other proteins to regulate gene expression. Its 3D structure, characterized by stable motifs such as helices or loops, provides a precise interface for these interactions, facilitating efficient molecular recognition and potential binding stability.",
+      "unified_stiefel_text": "This single-domain protein functions as a redox-active element, facilitating electron transfer between proteins in photosynthetic complexes. Its compact, stable 3D structure minimizes energy loss while maximizing electron transport efficiency.",
+      "unified_ridge_text": "This single-domain protein likely functions as a metal ion transporter, facilitating electron transfer across cellular membranes. Its compact 3D structure efficiently accommodates specific metal ions, stabilizing them while allowing controlled passage of electrons, thus supporting vital cellular processes.",
+      "swapped_text": "This single-domain protein functions as an enzyme that cleaves specific protein bonds, supporting cellular signaling pathways. Its 3D structure includes a catalytic domain with a unique fold that allows for substrate recognition and cleavage, ensuring specificity and efficiency. The structure also reveals key residues involved in substrate binding and cleavage, which is crucial for its enzymatic activity."
+    },
+    {
+      "pdb_id": "1RWJ",
+      "bio_name": "Cytochrome c family protein",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "All alpha proteins",
+      "superfamily_name": "Multiheme cytochromes",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": -1,
+      "unified_ridge_pred": 2,
+      "backbone_only_text": "This single-domain protein likely functions as a sensor or regulator, interacting with specific DNA sequences to modulate gene expression. Its 3D structure, characterized by unique motifs, allows it to efficiently bind to DNA, facilitating precise interactions that stabilize or alter gene expression levels.",
+      "unified_stiefel_text": "This single-domain protein functions as a light-harvesting antenna, facilitating energy transfer between molecules. Its compact, well-defined 3D structure optimizes its interaction with light, stabilizing the electronic states necessary for efficient energy transport.",
+      "unified_ridge_text": "This single-domain protein functions as a redox-active element, facilitating electron transfer between cellular components. Its compact, stable 3D structure minimizes energy loss while maximizing electron transport efficiency.",
+      "swapped_text": "This single-domain protein functions as a serine protease, cleaving specific peptide bonds. Its 3D structure includes a catalytic triad essential for substrate specificity, supported by conserved residues forming a tight bond between the scissile bond and the next residue, enabling efficient hydrolysis."
+    },
+    {
+      "pdb_id": "4C0N",
+      "bio_name": "2-ON-2 HEMOGLOBIN",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "Mainly Alpha",
+      "superfamily_name": "Globins",
+      "backbone_only_pred": -1,
+      "unified_stiefel_pred": 2,
+      "unified_ridge_pred": -1,
+      "backbone_only_text": "This single-domain protein likely functions as a molecular sensor or catalyst, stabilizing specific chemical environments crucial for cellular processes such as photosynthesis or catalyzing metabolic reactions. Its precise 3D structure allows it to efficiently interact with target molecules, facilitating optimal binding and thus enhancing its biological function.",
+      "unified_stiefel_text": "This single-domain protein functions as a redox-active element, facilitating electron transfer between proteins in photosynthetic complexes. Its compact 3D structure optimizes this interaction, stabilizing the electronic state crucial for efficient energy transfer.",
+      "unified_ridge_text": "This single-domain protein functions as a light-harvesting antenna, facilitating energy transfer between molecules. Its compact 3D structure optimizes absorption of light and minimizes energy loss, crucial for efficient cellular photosynthesis processes.",
+      "swapped_text": "This single-domain protein functions as an enzyme that cleaves specific phospho-links, supporting cellular signaling. Its 3D structure features a highly conserved catalytic domain with a unique fold enabling substrate recognition and cleavage, crucial for its enzymatic activity."
+    },
+    {
+      "pdb_id": "19HC",
+      "bio_name": "PROTEIN (NINE-HAEM CYTOCHROME C)",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "All alpha proteins",
+      "superfamily_name": "Multiheme cytochromes",
+      "backbone_only_pred": -1,
+      "unified_stiefel_pred": 2,
+      "unified_ridge_pred": 2,
+      "backbone_only_text": "This single-domain protein functions as an adaptor in signal transduction, binding to upstream and downstream signaling molecules to relay signals across the membrane. Its 3D structure includes a conserved SH2 domain that binds to phosphotidylinositol (3,4,5)trisphosphate, positioning it to interact with downstream effectors, thus supporting signal propagation.",
+      "unified_stiefel_text": "This single-domain protein functions as a redox carrier, facilitating electron transfer between sites. Its compact structure optimizes redox reactions while maintaining stability, essential for energy transduction in cellular processes.",
+      "unified_ridge_text": "This single-domain protein functions as a redox cofactor, facilitating electron transfer between proteins in the cell. Its compact, well-defined 3D structure stabilizes the redox state, enabling efficient electron transfer with high affinity.",
+      "swapped_text": "This single-domain protein functions as a transcription factor, binding to specific DNA sequences to regulate gene expression. Its 3D structure includes an extended region with multiple binding sites, which allows it to interact with DNA, thereby modulating gene activity. The protein's structure also features conserved domains that facilitate interactions with other proteins, enabling complex regulatory interactions."
+    },
+    {
+      "pdb_id": "4RAJ",
+      "bio_name": "Heme oxygenase",
+      "true_func": "redox_oxygen_heme",
+      "scop_class": "Mainly Alpha",
+      "superfamily_name": "Chain A",
+      "backbone_only_pred": 0,
+      "unified_stiefel_pred": 2,
+      "unified_ridge_pred": 2,
+      "backbone_only_text": "This single-domain protein functions as a transcription factor, binding specifically to DNA sequences to regulate gene expression. Its 3D structure, with its stable and predictable shape, allows it to efficiently recognize and interact with specific DNA regions, thereby facilitating its regulatory role.",
+      "unified_stiefel_text": "This single-domain protein functions as a redox switch, directly coupling electron transfer to conformational changes. Its structure includes an iron-sulfur cluster that facilitates these electronic interactions, stabilizing distinct conformations that mediate its roles in cellular processes.",
+      "unified_ridge_text": "This single-domain protein functions as a redox-active element facilitating electron transfer between proteins in photosynthetic complexes. Its compact, well-defined 3D structure stabilizes its electronic state, enabling efficient energy transfer across the membrane.",
+      "swapped_text": "This single-domain protein functions as an intracellular scaffold regulator, mediating interactions with other proteins to control gene expression. Its 3D structure includes specific binding domains that allow it to interact with target sequences, thereby facilitating or inhibiting transcription. The protein's structure also features conserved regions that enable it to form higher-order complexes, reinforcing its role in complex cellular processes."
+    },
+    {
+      "pdb_id": "1ID0",
+      "bio_name": "PHOQ HISTIDINE KINASE",
+      "true_func": "kinase_gtpase_atp",
+      "scop_class": "Alpha and beta proteins (a+b)",
+      "superfamily_name": "ATPase domain of HSP90 chaperone/DNA topoisomerase II/histidine kinase",
+      "backbone_only_pred": -1,
+      "unified_stiefel_pred": 0,
+      "unified_ridge_pred": 3,
+      "backbone_only_text": "This single-domain protein functions as an enzyme, catalyzing specific biochemical reactions within the cell. Its compact 3D structure ensures efficient binding and orientation of substrates, maximizing reaction efficiency through precise atomic interactions.",
+      "unified_stiefel_text": "This single-domain protein functions as a transcription factor, binding specific DNA sequences to regulate gene expression. Its 3D structure includes motifs that allow it to recognize target DNA regions through complementary base pairing, thereby supporting its regulatory function.",
+      "unified_ridge_text": "This single-domain protein functions as a sensor, binding to specific nucleotides to transduce signals across the membrane. Its 3D structure includes a helix that flexes upon nucleotide binding, directly coupling to downstream effectors to modulate cellular processes.",
+      "swapped_text": "This single-domain protein functions as a metalloprotease, cleaving extracellular matrix proteins essential for tissue remodeling. Its 3D structure features a zinc catalytic triad stabilized by disulfide bonds, ensuring efficient substrate digestion while maintaining structural integrity."
+    }
+  ],
+  "elapsed_sec": 2163.102777004242
+}
