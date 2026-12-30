@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment R-J15 — Universal Finite-Size Chiral Scaling Collapse &amp; Closed-Loop Spectral Back-Action</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 11px 12px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 16.5px;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .kpi-sub {
+    font-size: 10.8px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .kpi-ok .kpi-val { color: var(--success, #16a34a); }
+  .kpi-accent .kpi-val { color: var(--chart-1, #2563eb); }
+  .panel {
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-bottom: 10px;
+  }
+  .panel-title {
+    font-size: 13.8px;
+    font-weight: 650;
+    margin: 0;
+  }
+  .panel-note {
+    font-size: 11.2px;
+    color: var(--muted-foreground, #6b7280);
+    margin: 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .swatch-line {
+    width: 14px;
+    height: 3px;
+    border-radius: 2px;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .swatch-dash {
+    width: 14px;
+    height: 0;
+    border-top: 2.5px dashed currentColor;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  svg {
+    width: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .tbl-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 5.5px 6px;
+    border-bottom: 1px solid var(--border, rgba(127,127,127,0.2));
+    white-space: nowrap;
+  }
+  th {
+    font-size: 10.2px;
+    letter-spacing: 0.02em;
+    color: var(--muted-foreground, #6b7280);
+    font-weight: 600;
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  }
+  .badge {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    font-size: 10.2px;
+    font-weight: 600;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+  }
+  .b-ok { background: rgba(22, 163, 74, 0.16); color: var(--success, #16a34a); }
+  .b-info { background: rgba(59, 130, 246, 0.16); color: var(--info, #3b82f6); }
+  .foot {
+    font-size: 10.8px;
+    color: var(--muted-foreground, #6b7280);
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- KPI Row -->
+  <div class="kpi-row">
+    <div class="kpi kpi-ok">
+      <div class="kpi-label">SEALED VERDICT (36 PRIMES)</div>
+      <div class="kpi-val">49 / 49 PASS</div>
+      <div class="kpi-sub">4/4 gates · 11/11 paired 36–0 sweeps</div>
+    </div>
+    <div class="kpi kpi-accent">
+      <div class="kpi-label">SCALING COLLAPSE (α = 0.5)</div>
+      <div class="kpi-val">0.0021 / 0.0026</div>
+      <div class="kpi-sub">2.3×–3.4× tighter · α<sub>μ</sub> = 0.484 / 0.487</div>
+    </div>
+    <div class="kpi kpi-ok">
+      <div class="kpi-label">CLOSED-LOOP HOMEOSTASIS</div>
+      <div class="kpi-val">+0.375 vs +0.023</div>
+      <div class="kpi-sub">16.3× frozen-t₀ · 99.9999% Weyl purity</div>
+    </div>
+    <div class="kpi kpi-ok">
+      <div class="kpi-label">3×3 KS ENSEMBLE BANK</div>
+      <div class="kpi-val">108 / 108</div>
+      <div class="kpi-sub">36 Poisson · 36 GOE · 36 Self-Org GUE</div>
+    </div>
+  </div>
+
+  <!-- Gate 2 Panel -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Gate 2 — Finite-Size Chiral Twist-Scaling Collapse Across 3 Prime Octaves (q = 211..877)</h2>
+      <p class="panel-note">Oct 1 (mean 245.0) · Oct 2 (435.5) · Oct 3 (839.0) · 12 unseen primes per octave</p>
+    </div>
+    <div class="grid-2">
+      <div>
+        <div class="legend">
+          <span class="leg-item"><span class="swatch-line" style="background:var(--chart-1,#2563eb)"></span>Oct 1</span>
+          <span class="leg-item"><span class="swatch-line" style="background:var(--success,#16a34a)"></span>Oct 2</span>
+          <span class="leg-item"><span class="swatch-line" style="background:var(--info,#0ea5e9)"></span>Oct 3 (α=0.5)</span>
+          <span class="leg-item"><span class="swatch-dash" style="color:var(--warning,#f59e0b)"></span>Bare α=0 splay</span>
+        </div>
+        <svg id="svg-collapse" viewBox="0 0 340 205" style="height:205px"></svg>
+      </div>
+      <div>
+        <div class="legend">
+          <span class="leg-item"><span class="swatch" style="background:var(--success,#16a34a)"></span>Rescaled α=0.5</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--warning,#f59e0b)"></span>Bare α=0.0</span>
+          <span class="leg-item"><span class="swatch" style="background:var(--destructive,#dc2626)"></span>Linear α=1.0</span>
+        </div>
+        <svg id="svg-rmse" viewBox="0 0 340 205" style="height:205px"></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gate 3 & Gate 4 Row -->
+  <div class="grid-2">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Gate 3 — Closed-Loop Homeostasis vs Controls</h2>
+        <p class="panel-note">Amplitude lift 1.05 → 1.95 (36/36 wins)</p>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--success,#16a34a)"></span>Living Closed-Loop ΔK*</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#6366f1)"></span>Frozen-t₀ Drive</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground,#6b7280)"></span>Static Open-Loop</span>
+      </div>
+      <svg id="svg-g3" viewBox="0 0 340 205" style="height:205px"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Gate 4 — Self-Organized Chiral Chaos ⟨r⟩</h2>
+        <p class="panel-note">Zero warmup · seeded ±0.04/√q · 38 updates</p>
+      </div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--success,#16a34a)"></span>Ascent</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#6366f1)"></span>Sym / Descent</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--warning,#f59e0b)"></span>1D Ring</span>
+        <span class="leg-item"><span class="swatch-dash" style="color:var(--muted-foreground,#6b7280)"></span>RMT refs</span>
+      </div>
+      <svg id="svg-g4-r" viewBox="0 0 340 205" style="height:205px"></svg>
+    </div>
+  </div>
+
+  <!-- Gate 4 Multi-Diagnostic Summary Table -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Gate 4 — Complete Multi-Diagnostic Spectral Bank (36 Unseen Primes)</h2>
+      <p class="panel-note">Raw bulk ⟨r⟩ · Smooth Gaussian-CDF unfolded P(s&lt;0.25), KS &amp; Σ²(3)</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Experimental Arm</th>
+            <th class="num">Mean ⟨r⟩</th>
+            <th class="num">P(s&lt;.25)</th>
+            <th class="num">Σ²(3)</th>
+            <th class="num">‖Hᵀ−H‖<sub>F</sub></th>
+            <th>Nearest-KS / Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Melted Subcritical (r = 3.2)</td>
+            <td class="num">0.3851</td>
+            <td class="num">0.2382</td>
+            <td class="num">4.015</td>
+            <td class="num">0.000</td>
+            <td><span class="badge b-info">36/36 POISSON</span></td>
+          </tr>
+          <tr>
+            <td>Matched 1D Ring (38 upd)</td>
+            <td class="num">0.3904</td>
+            <td class="num">—</td>
+            <td class="num">0.989</td>
+            <td class="num">0.000</td>
+            <td><span class="badge b-info">34/36 POISSON · 2 GOE</span></td>
+          </tr>
+          <tr>
+            <td>Symmetric Frozen Φ = 0</td>
+            <td class="num">0.5262</td>
+            <td class="num">0.0515</td>
+            <td class="num">0.798</td>
+            <td class="num">0.000</td>
+            <td><span class="badge b-info">36/36 GOE</span></td>
+          </tr>
+          <tr>
+            <td>Sign-Flipped Descent (−S<sub>spec</sub>)</td>
+            <td class="num">0.5262</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">7.91e-8</td>
+            <td><span class="badge b-ok">|r<sub>desc</sub>−r<sub>sym</sub>| ≤ 1.45e-12</span></td>
+          </tr>
+          <tr>
+            <td><strong>Living Self-Org Ascent (+S<sub>spec</sub>)</strong></td>
+            <td class="num"><strong>0.6102</strong></td>
+            <td class="num"><strong>0.0164</strong></td>
+            <td class="num"><strong>0.588</strong></td>
+            <td class="num"><strong>4.818</strong></td>
+            <td><span class="badge b-ok">36/36 GUE (36–0)</span></td>
+          </tr>
+          <tr>
+            <td>Fixed-Chiral Ref (π/3,π/5,π/7)</td>
+            <td class="num">0.5995</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td class="num">—</td>
+            <td>asc−fix: +.012 / +.014 / +.007</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="foot" style="margin:10px 0 0">
+      <strong>MEASURED (Audited)</strong> (Astra cold post-run audit <em>AUDIT PASSED WITH GUARDRAILS</em>, 0 P0 / 0 P1 / 3 P2; <code>PIN 35d6682e</code> → <code>ARCHIVE fb14c0a0</code>; 4/4 bit-exact replay under <code>-B -O</code> &amp; <code>-B</code>) · <strong>PROVEN (Lean 4)</strong> companion (10/10 decls, 0 sorry, standard axioms only). Scope guardrails: finite-size deterministic behavior across q ∈ [211..877], seeded perturbation amplification/suppression, computational-basis transpose break paired with basis-invariant spectral diagnostics, and endpoint-recorded ring matching error (≤ 3.66×10⁻¹³).
+    </p>
+  </div>
+
+</div>
+
+<script>
+(function() {
+  const ns = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  const fg = "var(--foreground, #111827)";
+  const muted = "var(--muted-foreground, #6b7280)";
+  const border = "var(--border, rgba(127,127,127,0.28))";
+  const c1 = "var(--chart-1, #2563eb)";
+  const cInfo = "var(--info, #0ea5e9)";
+  const cWarn = "var(--warning, #f59e0b)";
+  const cOk = "var(--success, #16a34a)";
+  const cBad = "var(--destructive, #dc2626)";
+  const c4 = "var(--chart-4, #8b5cf6)";
+
+  // 1. Gate 2 Collapse Curve (Smooth {1,4,7} Potential active ramp lambda = 0..2.0)
+  (function drawCollapse() {
+    const svg = document.getElementById("svg-collapse");
+    const L = 44, R = 326, T = 16, B = 172;
+    const xVals = [0.0, 0.30, 0.65, 1.15, 2.00];
+    const xMap = x => L + (x / 2.0) * (R - L);
+    const yMap = y => B - (y / 0.064) * (B - T);
+
+    [0.0, 0.02, 0.04, 0.06].forEach(yv => {
+      const y = yMap(yv);
+      svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: border, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 9.8 }, yv.toFixed(2)));
+    });
+    xVals.forEach(xv => {
+      const x = xMap(xv);
+      svg.appendChild(el("text", { x, y: B + 14, "text-anchor": "middle", fill: muted, "font-size": 9.8 }, xv.toFixed(2)));
+    });
+    svg.appendChild(el("text", { x: (L + R) / 2, y: B + 28, "text-anchor": "middle", fill: muted, "font-size": 10.2 }, "Rescaled Twist λ (Smooth {1,4,7} Δ⟨r⟩)"));
+    svg.appendChild(el("text", { x: 11, y: (T + B) / 2, "text-anchor": "middle", fill: muted, "font-size": 9.8, transform: `rotate(-90 11 ${(T+B)/2})` }, "Δ⟨r⟩ = ⟨r⟩(λ) − ⟨r⟩(0)"));
+
+    const bareOct1 = [0, 0.00201, 0.00843, 0.02053, 0.03713];
+    const bareOct3 = [0, 0.00614, 0.02192, 0.04245, 0.05770];
+    const polyPts = xVals.map((x, i) => `${xMap(x).toFixed(1)},${yMap(bareOct3[i]).toFixed(1)}`)
+      .concat(xVals.slice().reverse().map((x, i) => `${xMap(x).toFixed(1)},${yMap(bareOct1[4 - i]).toFixed(1)}`)).join(" ");
+    svg.appendChild(el("polygon", { points: polyPts, fill: cWarn, opacity: 0.14 }));
+
+    [bareOct1, bareOct3].forEach((arr, idx) => {
+      const d = arr.map((y, i) => `${i === 0 ? "M" : "L"}${xMap(xVals[i]).toFixed(1)},${yMap(y).toFixed(1)}`).join(" ");
+      svg.appendChild(el("path", { d, fill: "none", stroke: cWarn, "stroke-width": 1.6, "stroke-dasharray": "4,3" }));
+    });
+    svg.appendChild(el("text", { x: xMap(1.62), y: yMap(0.0565), "text-anchor": "end", fill: cWarn, "font-size": 9.3, "font-weight": 650 }, "bare Oct 3"));
+    svg.appendChild(el("text", { x: xMap(1.98), y: yMap(0.0322), "text-anchor": "end", fill: cWarn, "font-size": 9.3, "font-weight": 650 }, "bare Oct 1"));
+
+    const resCurves = [
+      { arr: [0, 0.00350, 0.01367, 0.02885, 0.04532], col: c1 },
+      { arr: [0, 0.00310, 0.01255, 0.02962, 0.05526], col: cOk },
+      { arr: [0, 0.00339, 0.01332, 0.03017, 0.05078], col: cInfo }
+    ];
+    resCurves.forEach(c => {
+      const d = c.arr.map((y, i) => `${i === 0 ? "M" : "L"}${xMap(xVals[i]).toFixed(1)},${yMap(y).toFixed(1)}`).join(" ");
+      svg.appendChild(el("path", { d, fill: "none", stroke: c.col, "stroke-width": 2.1 }));
+      c.arr.forEach((y, i) => {
+        if (i > 0) svg.appendChild(el("circle", { cx: xMap(xVals[i]), cy: yMap(y), r: 2.5, fill: c.col }));
+      });
+    });
+    svg.appendChild(el("text", { x: L + 6, y: T + 11, fill: cOk, "font-size": 9.8, "font-weight": 650 }, "α=0.5 collapse: RMSE = 0.00207"));
+  })();
+
+  // 2. Gate 2 RMSE Comparison Bars
+  (function drawRmse() {
+    const svg = document.getElementById("svg-rmse");
+    const L = 52, R = 330, T = 16, B = 166;
+    const maxY = 0.010;
+    const yMap = y => B - (y / maxY) * (B - T);
+
+    [0.0, 0.003, 0.006, 0.009].forEach(yv => {
+      const y = yMap(yv);
+      svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: border, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 9.6 }, yv.toFixed(3)));
+    });
+    svg.appendChild(el("text", { x: 11, y: (T + B) / 2, "text-anchor": "middle", fill: muted, "font-size": 9.6, transform: `rotate(-90 11 ${(T+B)/2})` }, "Cross-Octave RMSE (lower = tighter)"));
+
+    const groups = [
+      { label: "Canonical (R-J14)", sub: "α_μ 0.484 · α_m 0.485", vals: [0.00257, 0.00593, 0.00877], cx: 122 },
+      { label: "Smooth {1,4,7}", sub: "α_μ 0.487 · α_m 0.411", vals: [0.00207, 0.00707, 0.00590], cx: 262 }
+    ];
+    const cols = [cOk, cWarn, cBad];
+    const bw = 27, gap = 7;
+
+    groups.forEach(g => {
+      g.vals.forEach((v, i) => {
+        const x = g.cx - (1.5 * bw + gap) + i * (bw + gap);
+        const y = yMap(v);
+        svg.appendChild(el("rect", { x, y, width: bw, height: B - y, rx: 3, fill: cols[i] }));
+        svg.appendChild(el("text", { x: x + bw / 2, y: y - 4, "text-anchor": "middle", fill: fg, "font-size": 9.3, "font-weight": i === 0 ? 700 : 500 }, v.toFixed(4).slice(1)));
+      });
+      svg.appendChild(el("text", { x: g.cx, y: B + 14, "text-anchor": "middle", fill: fg, "font-size": 10.2, "font-weight": 600 }, g.label));
+      svg.appendChild(el("text", { x: g.cx, y: B + 27, "text-anchor": "middle", fill: muted, "font-size": 9.3 }, g.sub));
+    });
+  })();
+
+  // 3. Gate 3 Closed-Loop Homeostasis Bars + Octave Shift Decay Inset
+  (function drawG3() {
+    const svg = document.getElementById("svg-g3");
+    const L = 44, R = 328, T = 16, B = 166;
+    const maxY = 0.44;
+    const yMap = y => B - (y / maxY) * (B - T);
+
+    [0.0, 0.1, 0.2, 0.3, 0.4].forEach(yv => {
+      const y = yMap(yv);
+      svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: border, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 9.8 }, "+" + yv.toFixed(1)));
+    });
+    svg.appendChild(el("text", { x: 11, y: (T + B) / 2, "text-anchor": "middle", fill: muted, "font-size": 9.8, transform: `rotate(-90 11 ${(T+B)/2})` }, "Mean Weyl Lift ΔK*"));
+
+    const bars = [
+      { label: "Living CLR", sub: "36/36 wins", v: 0.3752, col: cOk, x: 84 },
+      { label: "Frozen-t₀", sub: "16.3× smaller", v: 0.0230, col: c1, x: 174 },
+      { label: "Open-Loop", sub: "exact 0.0", v: 0.0000, col: muted, x: 264 }
+    ];
+    bars.forEach(b => {
+      const bw = 46;
+      const h = Math.max(2, B - yMap(b.v));
+      const y = B - h;
+      svg.appendChild(el("rect", { x: b.x - bw / 2, y, width: bw, height: h, rx: 4, fill: b.col }));
+      svg.appendChild(el("text", { x: b.x, y: y - 5, "text-anchor": "middle", fill: fg, "font-size": 10.2, "font-weight": 700 }, "+" + b.v.toFixed(4)));
+      svg.appendChild(el("text", { x: b.x, y: B + 14, "text-anchor": "middle", fill: fg, "font-size": 10.2, "font-weight": 600 }, b.label));
+      svg.appendChild(el("text", { x: b.x, y: B + 27, "text-anchor": "middle", fill: muted, "font-size": 9.3 }, b.sub));
+    });
+
+    svg.appendChild(el("rect", { x: 142, y: 20, width: 184, height: 48, rx: 6, fill: "var(--card, rgba(127,127,127,0.08))", stroke: border, "stroke-width": 1 }));
+    svg.appendChild(el("text", { x: 150, y: 34, fill: fg, "font-size": 9.4, "font-weight": 650 }, "Shift Commutator Decay (Oct 1→2→3)"));
+    svg.appendChild(el("text", { x: 150, y: 47, fill: muted, "font-size": 9.1 }, "Pure H₀: 0.0208 → 0.0065 → 0.0018"));
+    svg.appendChild(el("text", { x: 150, y: 59, fill: muted, "font-size": 9.1 }, "Live t₀:  0.0296 → 0.0157 → 0.0110"));
+  })();
+
+  // 4. Gate 4 Self-Organized Chiral Chaos <r> Ladder
+  (function drawG4R() {
+    const svg = document.getElementById("svg-g4-r");
+    const L = 42, R = 292, T = 16, B = 166;
+    const minY = 0.34, maxY = 0.65;
+    const yMap = y => B - ((y - minY) / (maxY - minY)) * (B - T);
+
+    [0.35, 0.45, 0.55, 0.65].forEach(yv => {
+      const y = yMap(yv);
+      svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: border, "stroke-width": 1 }));
+      svg.appendChild(el("text", { x: L - 6, y: y + 3.5, "text-anchor": "end", fill: muted, "font-size": 9.8 }, yv.toFixed(2)));
+    });
+    svg.appendChild(el("text", { x: 11, y: (T + B) / 2, "text-anchor": "middle", fill: muted, "font-size": 9.8, transform: `rotate(-90 11 ${(T+B)/2})` }, "Mean Bulk Gap Ratio ⟨r⟩"));
+
+    [
+      { y: 0.3863, lbl: "Poisson" },
+      { y: 0.5307, lbl: "GOE" },
+      { y: 0.6027, lbl: "GUE" }
+    ].forEach(ref => {
+      const y = yMap(ref.y);
+      svg.appendChild(el("line", { x1: L, x2: R, y1: y, y2: y, stroke: muted, "stroke-width": 1.1, "stroke-dasharray": "4,3", opacity: 0.78 }));
+      svg.appendChild(el("text", { x: R + 5, y: y + 3.2, "text-anchor": "start", fill: muted, "font-size": 9.2, "font-weight": 600 }, ref.lbl));
+    });
+
+    const arms = [
+      { l1: "Melted", v: 0.3851, col: muted },
+      { l1: "1D Ring", v: 0.3904, col: cWarn },
+      { l1: "Sym Φ=0", v: 0.5262, col: c1 },
+      { l1: "Descent", v: 0.5262, col: c4 },
+      { l1: "Ascent", v: 0.6102, col: cOk }
+    ];
+    const step = (R - L - 8) / arms.length;
+    arms.forEach((a, i) => {
+      const cx = L + 4 + i * step + step / 2;
+      const bw = 32;
+      const y = yMap(a.v);
+      svg.appendChild(el("rect", { x: cx - bw / 2, y, width: bw, height: B - y, rx: 3.5, fill: a.col }));
+      svg.appendChild(el("text", { x: cx, y: y - 4, "text-anchor": "middle", fill: fg, "font-size": 9.5, "font-weight": i === 4 ? 700 : 600 }, a.v.toFixed(3)));
+      svg.appendChild(el("text", { x: cx, y: B + 14, "text-anchor": "middle", fill: fg, "font-size": 9.4, "font-weight": i === 4 ? 700 : 500 }, a.l1));
+    });
+    svg.appendChild(el("text", { x: (L + R + 24) / 2, y: B + 28, "text-anchor": "middle", fill: muted, "font-size": 9.2 }, "Fixed-chiral ref = 0.5995 · Ascent beats Sym, Desc & Ring 36/36"));
+  })();
+})();
+</script>
+</body>
+</html>
