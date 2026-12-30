@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment R-J16 — CRT Invariant-Subspace Splitting, Archimedean Crack-Healing &amp; Classical Compression Wall</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    color: var(--foreground, #111827);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 600px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 11px 12px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-size: 16px;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .kpi-sub {
+    font-size: 10.6px;
+    color: var(--muted-foreground, #6b7280);
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+  .kpi-ok .kpi-val { color: var(--success, #16a34a); }
+  .kpi-warn .kpi-val { color: var(--warning, #d97706); }
+  .kpi-info .kpi-val { color: var(--info, #0284c7); }
+  .kpi-wall .kpi-val { color: var(--destructive, #dc2626); }
+
+  .panel {
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-bottom: 10px;
+  }
+  .panel-title {
+    font-size: 13.6px;
+    font-weight: 650;
+    margin: 0;
+  }
+  .panel-note {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    margin: 0;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 640px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .swatch-line {
+    width: 14px;
+    height: 2.5px;
+    display: inline-block;
+    border-radius: 2px;
+  }
+  .swatch-dash {
+    width: 14px;
+    height: 0;
+    border-top: 2px dashed var(--warning, #d97706);
+    display: inline-block;
+  }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.6px;
+  }
+  th, td {
+    text-align: left;
+    padding: 7px 8px;
+    border-bottom: 1px solid var(--border, rgba(127,127,127,0.2));
+    vertical-align: top;
+  }
+  th {
+    font-size: 10.5px;
+    font-weight: 650;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--muted-foreground, #6b7280);
+  }
+  code {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-size: 10.9px;
+    background: var(--code-background, rgba(127,127,127,0.14));
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 1.5px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    white-space: nowrap;
+  }
+  .pill-pass {
+    background: var(--accent-surface, rgba(22,163,74,0.14));
+    color: var(--success, #16a34a);
+  }
+  .pill-fail {
+    background: var(--destructive-surface, rgba(220,38,38,0.14));
+    color: var(--destructive, #dc2626);
+  }
+  .callout {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius, 8px);
+    background: var(--warning-surface, rgba(217,119,6,0.11));
+    border: 1px solid var(--border, rgba(127,127,127,0.24));
+    font-size: 11.3px;
+    line-height: 1.48;
+  }
+  .callout strong { color: var(--foreground, #111827); }
+  svg text {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+    fill: var(--foreground, #111827);
+  }
+  svg .ax-lbl {
+    font-size: 9.8px;
+    fill: var(--muted-foreground, #6b7280);
+  }
+  svg .mono-lbl {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, monospace);
+    font-size: 10px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- KPI Strip -->
+  <div class="kpi-row">
+    <div class="kpi kpi-warn">
+      <div class="kpi-label">PRE-REGISTERED VERDICT</div>
+      <div class="kpi-val">FAIL · 41/44</div>
+      <div class="kpi-sub">2/4 strict gates · MEASURED (Audited) · 10/10 Lean 4</div>
+    </div>
+    <div class="kpi kpi-ok">
+      <div class="kpi-label">FULL BARE CLOCK (V = 0)</div>
+      <div class="kpi-val">1.000 / 0.995</div>
+      <div class="kpi-sub">&lt;r&gt; / S_spec AUROC · O(1/√N) crack shrinks</div>
+    </div>
+    <div class="kpi kpi-info">
+      <div class="kpi-label">SMOOTH HEALED (AMP 1.05)</div>
+      <div class="kpi-val">0.510</div>
+      <div class="kpi-sub">Closed-loop living S_spec AUROC · gap +0.002</div>
+    </div>
+    <div class="kpi kpi-wall">
+      <div class="kpi-label">5 COMPRESSED (M = 25)</div>
+      <div class="kpi-val">0.44 – 0.52</div>
+      <div class="kpi-sub">S_spec AUROC wall vs 0.995 Full N</div>
+    </div>
+  </div>
+
+  <!-- Panel 1: Gate 2 Full-Clock CRT Split & Size Contraction -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Gate 2 (12/12 PASS) — Full-Clock CRT Invariant Splitting, Unit-Block GUE &amp; O(1/√N) Shrinkage (V = 0)</h2>
+      <p class="panel-note">45 unseen clocks (437..1711) · max off-block Fourier leakage ≤ 1.46e-15</p>
+    </div>
+    <div class="grid-2">
+      <!-- Left: <r> across strata -->
+      <div>
+        <svg viewBox="0 0 340 206" width="100%" height="206" aria-label="Mean gap ratio across ring strata">
+          <!-- x(r) = 112 + (r - 0.35) / 0.31 * 210 -->
+          <!-- Pois 0.386 -> 136.4; GOE 0.531 -> 234.6; GUE 0.600 -> 281.4 -->
+          <line x1="112" y1="20" x2="112" y2="174" stroke="var(--border, rgba(127,127,127,0.3))" stroke-width="1" />
+          <line x1="136.4" y1="20" x2="136.4" y2="174" stroke="var(--muted-foreground, #6b7280)" stroke-width="1" stroke-dasharray="3,3" opacity="0.65" />
+          <line x1="234.6" y1="20" x2="234.6" y2="174" stroke="var(--warning, #d97706)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.85" />
+          <line x1="281.4" y1="20" x2="281.4" y2="174" stroke="var(--success, #16a34a)" stroke-width="1.2" stroke-dasharray="3,3" opacity="0.85" />
+
+          <text x="136.4" y="13" text-anchor="middle" class="ax-lbl">Pois 0.386</text>
+          <text x="231" y="13" text-anchor="end" class="ax-lbl">GOE 0.531</text>
+          <text x="284" y="13" text-anchor="start" class="ax-lbl">GUE 0.60</text>
+
+          <!-- Bar 1: #orb=1 Primes (0.6114) -> x = 289.1 -->
+          <text x="106" y="42" text-anchor="end" font-size="10.5" font-weight="600">#orb=1 Primes</text>
+          <text x="106" y="53" text-anchor="end" class="ax-lbl">n=20 · 20/20 GUE</text>
+          <rect x="112" y="33" width="177.1" height="18" rx="3" fill="var(--success, #16a34a)" opacity="0.9" />
+          <text x="294" y="46" class="mono-lbl">0.611</text>
+
+          <!-- Bar 2: Composite Unit Block V_x (0.5883) -> x = 273.4 -->
+          <text x="106" y="81" text-anchor="end" font-size="10.5" font-weight="600">Comp Unit V×</text>
+          <text x="106" y="92" text-anchor="end" class="ax-lbl">(p₁−1)(p₂−1) pure</text>
+          <rect x="112" y="72" width="161.4" height="18" rx="3" fill="var(--info, #0284c7)" opacity="0.9" />
+          <text x="278" y="85" class="mono-lbl">0.588</text>
+
+          <!-- Bar 3: Full Composites (0.5594) -> x = 253.9 -->
+          <text x="106" y="120" text-anchor="end" font-size="10.5" font-weight="600">Full Composites</text>
+          <text x="106" y="131" text-anchor="end" class="ax-lbl">n=20 · +pockets</text>
+          <rect x="112" y="111" width="141.9" height="18" rx="3" fill="var(--warning, #d97706)" opacity="0.9" />
+          <text x="259" y="124" class="mono-lbl">0.559</text>
+
+          <!-- Bar 4: #orb=2 Reducible Primes (0.4323) -> x = 167.8 -->
+          <text x="106" y="159" text-anchor="end" font-size="10.5" font-weight="600">#orb=2 Primes</text>
+          <text x="106" y="170" text-anchor="end" class="ax-lbl">n=5 · 2 QR cosets</text>
+          <rect x="112" y="150" width="55.8" height="18" rx="3" fill="var(--destructive, #dc2626)" opacity="0.9" />
+          <text x="173" y="163" class="mono-lbl">0.432</text>
+
+          <!-- X axis ticks -->
+          <line x1="112" y1="174" x2="322" y2="174" stroke="var(--border, rgba(127,127,127,0.35))" stroke-width="1" />
+          <text x="112" y="188" text-anchor="middle" class="ax-lbl">0.35</text>
+          <text x="180" y="188" text-anchor="middle" class="ax-lbl">0.45</text>
+          <text x="247" y="188" text-anchor="middle" class="ax-lbl">0.55</text>
+          <text x="315" y="188" text-anchor="middle" class="ax-lbl">0.65</text>
+          <text x="217" y="202" text-anchor="middle" class="ax-lbl">Mean Nearest-Neighbor Gap Ratio &lt;r&gt;</text>
+        </svg>
+      </div>
+
+      <!-- Right: Band 1 -> Band 2 O(1/sqrt(N)) Shrinkage -->
+      <div>
+        <svg viewBox="0 0 340 206" width="100%" height="206" aria-label="Band 1 to Band 2 O(1/sqrt(N)) crack shrinkage">
+          <line x1="36" y1="26" x2="326" y2="26" stroke="var(--border, rgba(127,127,127,0.22))" stroke-dasharray="3,3" />
+          <line x1="36" y1="60" x2="326" y2="60" stroke="var(--border, rgba(127,127,127,0.18))" stroke-dasharray="2,3" />
+          <line x1="36" y1="94" x2="326" y2="94" stroke="var(--border, rgba(127,127,127,0.18))" stroke-dasharray="2,3" />
+          <line x1="36" y1="162" x2="326" y2="162" stroke="var(--border, rgba(127,127,127,0.4))" stroke-width="1" />
+          <text x="31" y="29" text-anchor="end" class="ax-lbl">100%</text>
+          <text x="31" y="63" text-anchor="end" class="ax-lbl">75%</text>
+          <text x="31" y="97" text-anchor="end" class="ax-lbl">50%</text>
+          <text x="31" y="165" text-anchor="end" class="ax-lbl">0%</text>
+
+          <!-- Group 1: Pocket Fraction (0.0827 -> 0.0591 = 71.5%) -->
+          <rect x="52" y="26" width="32" height="136" rx="3" fill="var(--info, #0284c7)" opacity="0.88" />
+          <text x="68" y="21" text-anchor="middle" class="mono-lbl">8.27%</text>
+          <rect x="88" y="64.8" width="32" height="97.2" rx="3" fill="var(--chart-1, #7c3aed)" opacity="0.92" />
+          <text x="104" y="59.8" text-anchor="middle" class="mono-lbl">5.91%</text>
+          <text x="86" y="177" text-anchor="middle" font-size="10.4" font-weight="600">Pocket Share</text>
+          <text x="86" y="189" text-anchor="middle" class="ax-lbl">0.715× (O(1/√N))</text>
+
+          <!-- Group 2: Delta S_spec (0.0758 -> 0.0661 = 87.2%) -->
+          <rect x="150" y="26" width="32" height="136" rx="3" fill="var(--info, #0284c7)" opacity="0.88" />
+          <text x="166" y="21" text-anchor="middle" class="mono-lbl">0.076</text>
+          <rect x="186" y="43.4" width="32" height="118.6" rx="3" fill="var(--chart-1, #7c3aed)" opacity="0.92" />
+          <text x="202" y="38.4" text-anchor="middle" class="mono-lbl">0.066</text>
+          <text x="184" y="177" text-anchor="middle" font-size="10.4" font-weight="600">ΔS_spec Gap</text>
+          <text x="184" y="189" text-anchor="middle" class="ax-lbl">0.872× (shrinks)</text>
+
+          <!-- Group 3: Delta P(s<0.25) (0.0406 -> 0.0321 = 79.0%) -->
+          <rect x="248" y="26" width="32" height="136" rx="3" fill="var(--info, #0284c7)" opacity="0.88" />
+          <text x="264" y="21" text-anchor="middle" class="mono-lbl">0.041</text>
+          <rect x="284" y="54.5" width="32" height="107.5" rx="3" fill="var(--chart-1, #7c3aed)" opacity="0.92" />
+          <text x="300" y="49.5" text-anchor="middle" class="mono-lbl">0.032</text>
+          <text x="282" y="177" text-anchor="middle" font-size="10.4" font-weight="600">ΔP(s&lt;0.25)</text>
+          <text x="282" y="189" text-anchor="middle" class="ax-lbl">0.790× (shrinks)</text>
+
+          <text x="184" y="203" text-anchor="middle" class="ax-lbl">Relative to Band 1 (mean N = 614) → Band 2 (mean N = 1356)</text>
+        </svg>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--info, #0284c7)"></span>Band 1 (437..779)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1, #7c3aed)"></span>Band 2 (941..1711)</span>
+      <span class="leg-item">Control: #orb=2 reducible primes (&lt;r&gt; = 0.432) crack deeper than composites (0.559), proving invariant-subspace superposition rather than primality.</span>
+    </div>
+  </div>
+
+  <!-- Panel 2: Gate 3 Crack-Healing & Gate 4 Compression Wall -->
+  <div class="grid-2">
+
+    <!-- Gate 3: Archimedean Crack-Healing -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Gate 3 (7/8 FAIL) — Smooth-Potential Crack-Healing</h2>
+        <p class="panel-note">AUROC vs smooth {1,4,7} amplitude</p>
+      </div>
+      <svg viewBox="0 0 330 224" width="100%" height="224" aria-label="Archimedean crack-healing curve">
+        <!-- x positions: 44, 108, 172, 236, 300; y(a) = 186 - (a - 0.30) / 0.75 * 164 -->
+        <rect x="40" y="102.9" width="272" height="78.7" fill="var(--muted, rgba(127,127,127,0.12))" rx="3" />
+        <line x1="40" y1="142.3" x2="312" y2="142.3" stroke="var(--muted-foreground, #6b7280)" stroke-width="1" stroke-dasharray="4,3" />
+        <text x="45" y="137" text-anchor="start" class="ax-lbl">Chance 0.50</text>
+
+        <line x1="40" y1="32.9" x2="312" y2="32.9" stroke="var(--border, rgba(127,127,127,0.2))" />
+        <line x1="40" y1="87.6" x2="312" y2="87.6" stroke="var(--border, rgba(127,127,127,0.18))" />
+        <line x1="40" y1="186" x2="312" y2="186" stroke="var(--border, rgba(127,127,127,0.4))" />
+
+        <text x="34" y="36" text-anchor="end" class="ax-lbl">1.00</text>
+        <text x="34" y="91" text-anchor="end" class="ax-lbl">0.75</text>
+        <text x="34" y="145" text-anchor="end" class="ax-lbl">0.50</text>
+        <text x="34" y="189" text-anchor="end" class="ax-lbl">0.30</text>
+
+        <!-- Sigma^2(3) frozen -->
+        <polyline fill="none" stroke="var(--warning, #d97706)" stroke-width="2" stroke-dasharray="4,3"
+                  points="44,58.3 108,95.8 172,131.3 236,112.7 300,174.5" />
+        <!-- <r> frozen -->
+        <polyline fill="none" stroke="var(--success, #16a34a)" stroke-width="2.2"
+                  points="44,32.9 108,129.7 172,124.8 236,152.7 300,158.7" />
+        <!-- S_spec frozen -->
+        <polyline fill="none" stroke="var(--chart-1, #7c3aed)" stroke-width="2.4"
+                  points="44,34.0 108,50.4 172,125.9 236,131.9 300,159.8" />
+
+        <circle cx="44" cy="34.0" r="3.5" fill="var(--chart-1, #7c3aed)" />
+        <circle cx="108" cy="50.4" r="3.5" fill="var(--chart-1, #7c3aed)" />
+        <circle cx="172" cy="125.9" r="3.5" fill="var(--chart-1, #7c3aed)" />
+        <circle cx="236" cy="131.9" r="3.5" fill="var(--chart-1, #7c3aed)" />
+        <circle cx="300" cy="159.8" r="3.5" fill="var(--chart-1, #7c3aed)" />
+
+        <circle cx="44" cy="32.9" r="3" fill="var(--success, #16a34a)" />
+        <circle cx="108" cy="129.7" r="3" fill="var(--success, #16a34a)" />
+        <circle cx="172" cy="124.8" r="3" fill="var(--success, #16a34a)" />
+        <circle cx="236" cy="152.7" r="3" fill="var(--success, #16a34a)" />
+        <circle cx="300" cy="158.7" r="3" fill="var(--success, #16a34a)" />
+
+        <circle cx="44" cy="58.3" r="3" fill="var(--warning, #d97706)" />
+        <circle cx="108" cy="95.8" r="3" fill="var(--warning, #d97706)" />
+        <circle cx="172" cy="131.3" r="3" fill="var(--warning, #d97706)" />
+        <circle cx="236" cy="112.7" r="3" fill="var(--warning, #d97706)" />
+        <circle cx="300" cy="174.5" r="3.8" fill="var(--destructive, #dc2626)" />
+
+        <!-- Closed-loop living amp=1.05 diamond: S_spec = 0.510 -> y = 140.1 -->
+        <polygon points="300,134.1 305.8,140.1 300,146.1 294.2,140.1" fill="var(--info, #0284c7)" stroke="var(--card, #fff)" stroke-width="1.2" />
+        <text x="311" y="126" text-anchor="end" class="mono-lbl" fill="var(--info, #0284c7)">Living 0.510</text>
+        <text x="291" y="180" text-anchor="end" class="ax-lbl">Σ² gap −0.097*</text>
+
+        <text x="44" y="201" text-anchor="middle" class="mono-lbl">0.00</text>
+        <text x="108" y="201" text-anchor="middle" class="mono-lbl">0.02</text>
+        <text x="172" y="201" text-anchor="middle" class="mono-lbl">0.08</text>
+        <text x="236" y="201" text-anchor="middle" class="mono-lbl">0.25</text>
+        <text x="300" y="201" text-anchor="middle" class="mono-lbl">1.05</text>
+        <text x="176" y="218" text-anchor="middle" class="ax-lbl">Smooth Potential Amplitude (amp)</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch-line" style="background:var(--chart-1, #7c3aed)"></span>S_spec</span>
+        <span class="leg-item"><span class="swatch-line" style="background:var(--success, #16a34a)"></span>&lt;r&gt;</span>
+        <span class="leg-item"><span class="swatch-dash"></span>Σ²(3) frozen</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--info, #0284c7); transform:rotate(45deg); width:8px; height:8px;"></span>Closed-loop 1.05</span>
+      </div>
+    </div>
+
+    <!-- Gate 4: Classical Compression Wall -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2 class="panel-title">Gate 4 (10/12 FAIL) — Classical Compression Wall</h2>
+        <p class="panel-note">M = 25 compressed vs Full N (V = 0)</p>
+      </div>
+      <svg viewBox="0 0 330 224" width="100%" height="224" aria-label="Classical compression wall across 5 modes">
+        <!-- x(a) = 96 + (a - 0.30) / 0.74 * 218 -->
+        <rect x="101.9" y="16" width="106.0" height="170" fill="var(--muted, rgba(127,127,127,0.12))" rx="3" />
+        <line x1="154.9" y1="16" x2="154.9" y2="186" stroke="var(--muted-foreground, #6b7280)" stroke-width="1.2" stroke-dasharray="4,3" />
+        <text x="154.9" y="11" text-anchor="middle" class="ax-lbl">Chance 0.50</text>
+        <line x1="96" y1="186" x2="318" y2="186" stroke="var(--border, rgba(127,127,127,0.4))" />
+
+        <!-- Row 1: Full N -->
+        <text x="90" y="32" text-anchor="end" font-size="10.5" font-weight="700">Full N (living)</text>
+        <rect x="154.9" y="21" width="145.8" height="14" rx="2.5" fill="var(--success, #16a34a)" opacity="0.92" />
+        <circle cx="302.2" cy="28" r="3.8" fill="var(--foreground, #111827)" stroke="var(--card, #fff)" stroke-width="1.2" />
+        <text x="302" y="47" text-anchor="end" class="mono-lbl" fill="var(--success, #16a34a)">0.995 / 1.000</text>
+
+        <!-- Row 2: fourier -->
+        <text x="90" y="67" text-anchor="end" font-size="10.3" font-weight="600">fourier (K*10)</text>
+        <rect x="154.9" y="57" width="2" height="13" rx="1" fill="var(--info, #0284c7)" />
+        <circle cx="155.6" cy="63.5" r="3.6" fill="var(--foreground, #111827)" stroke="var(--card, #fff)" stroke-width="1.1" />
+        <text x="215" y="67" class="mono-lbl">0.503 / 0.503</text>
+
+        <!-- Row 3: block -->
+        <text x="90" y="95" text-anchor="end" font-size="10.3" font-weight="600">block (K*8.8)</text>
+        <rect x="149.0" y="85" width="5.9" height="13" rx="2" fill="var(--info, #0284c7)" opacity="0.9" />
+        <circle cx="146.1" cy="91.5" r="3.6" fill="var(--foreground, #111827)" stroke="var(--card, #fff)" stroke-width="1.1" />
+        <text x="215" y="95" class="mono-lbl">0.480 / 0.470</text>
+
+        <!-- Row 4: haar -->
+        <text x="90" y="123" text-anchor="end" font-size="10.3" font-weight="600">haar (K*15.4)</text>
+        <rect x="142.4" y="113" width="12.5" height="13" rx="2" fill="var(--info, #0284c7)" opacity="0.9" />
+        <circle cx="154.9" cy="119.5" r="3.6" fill="var(--foreground, #111827)" stroke="var(--card, #fff)" stroke-width="1.1" />
+        <text x="215" y="123" class="mono-lbl">0.458 / 0.500</text>
+
+        <!-- Row 5: krylov_e1 -->
+        <text x="90" y="151" text-anchor="end" font-size="10.3" font-weight="600">krylov_e1†</text>
+        <rect x="154.9" y="141" width="5.9" height="13" rx="2" fill="var(--warning, #d97706)" opacity="0.92" />
+        <circle cx="168.9" cy="147.5" r="3.6" fill="var(--foreground, #111827)" stroke="var(--card, #fff)" stroke-width="1.1" />
+        <text x="215" y="151" class="mono-lbl">0.520 / 0.548</text>
+
+        <!-- Row 6: krylov_smooth -->
+        <text x="90" y="179" text-anchor="end" font-size="10.3" font-weight="600">krylov_sm†</text>
+        <rect x="137.2" y="169" width="17.7" height="13" rx="2" fill="var(--warning, #d97706)" opacity="0.92" />
+        <circle cx="197.6" cy="175.5" r="3.6" fill="var(--foreground, #111827)" stroke="var(--card, #fff)" stroke-width="1.1" />
+        <text x="215" y="179" class="mono-lbl">0.440 / 0.645</text>
+
+        <text x="96" y="200" text-anchor="middle" class="ax-lbl">0.30</text>
+        <text x="154.9" y="200" text-anchor="middle" class="ax-lbl">0.50</text>
+        <text x="213.8" y="200" text-anchor="middle" class="ax-lbl">0.70</text>
+        <text x="302.2" y="200" text-anchor="middle" class="ax-lbl">1.00</text>
+        <text x="206" y="216" text-anchor="middle" class="ax-lbl">Pooled AUROC (Bar = S_spec, Dot = &lt;r&gt;)</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--info, #0284c7)"></span>Ignited (K* ≥ 8.2)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--warning, #d97706)"></span>†Krylov commutator collapse</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Panel 3: Band-1 Resolution Sweep + Compact 4-Gate & Failed-Check Ledger -->
+  <div class="panel">
+    <div class="panel-head">
+      <h2 class="panel-title">Band-1 Resolution Sweep (M = 15..95 → Full N) &amp; Audited 4-Gate Ledger</h2>
+      <p class="panel-note">Immutable ARCHIVE c2af6ec3 · PIN e6501eb1 · 4/4 bit-exact replay</p>
+    </div>
+
+    <svg viewBox="0 0 680 112" width="100%" height="112" aria-label="Band 1 resolution sweep from M=15 to Full N">
+      <line x1="42" y1="21.1" x2="660" y2="21.1" stroke="var(--border, rgba(127,127,127,0.22))" />
+      <line x1="42" y1="72.6" x2="660" y2="72.6" stroke="var(--muted-foreground, #6b7280)" stroke-width="1" stroke-dasharray="4,3" />
+      <line x1="42" y1="88" x2="660" y2="88" stroke="var(--border, rgba(127,127,127,0.4))" />
+      <text x="36" y="24" text-anchor="end" class="ax-lbl">1.00</text>
+      <text x="36" y="76" text-anchor="end" class="ax-lbl">0.50</text>
+
+      <!-- M=15 -->
+      <rect x="68" y="67.4" width="32" height="20.6" rx="2.5" fill="var(--info, #0284c7)" opacity="0.9" />
+      <text x="84" y="63" text-anchor="middle" class="mono-lbl">0.55</text>
+      <rect x="104" y="73.6" width="32" height="14.4" rx="2.5" fill="var(--warning, #d97706)" opacity="0.9" />
+      <text x="120" y="69" text-anchor="middle" class="mono-lbl">0.49</text>
+      <text x="102" y="102" text-anchor="middle" class="mono-lbl">M = 15</text>
+
+      <!-- M=25 -->
+      <rect x="188" y="60.2" width="32" height="27.8" rx="2.5" fill="var(--info, #0284c7)" opacity="0.9" />
+      <text x="204" y="56" text-anchor="middle" class="mono-lbl">0.62</text>
+      <rect x="224" y="74.6" width="32" height="13.4" rx="2.5" fill="var(--warning, #d97706)" opacity="0.9" />
+      <text x="240" y="70" text-anchor="middle" class="mono-lbl">0.48</text>
+      <text x="222" y="102" text-anchor="middle" class="mono-lbl">M = 25</text>
+
+      <!-- M=45 -->
+      <rect x="308" y="69.5" width="32" height="18.5" rx="2.5" fill="var(--info, #0284c7)" opacity="0.9" />
+      <text x="324" y="65" text-anchor="middle" class="mono-lbl">0.53</text>
+      <rect x="344" y="62.3" width="32" height="25.7" rx="2.5" fill="var(--warning, #d97706)" opacity="0.9" />
+      <text x="360" y="58" text-anchor="middle" class="mono-lbl">0.60</text>
+      <text x="342" y="102" text-anchor="middle" class="mono-lbl">M = 45</text>
+
+      <!-- M=95 -->
+      <rect x="428" y="73.6" width="32" height="14.4" rx="2.5" fill="var(--info, #0284c7)" opacity="0.9" />
+      <text x="444" y="69" text-anchor="middle" class="mono-lbl">0.49</text>
+      <rect x="464" y="57.1" width="32" height="30.9" rx="2.5" fill="var(--warning, #d97706)" opacity="0.9" />
+      <text x="480" y="53" text-anchor="middle" class="mono-lbl">0.65</text>
+      <text x="462" y="102" text-anchor="middle" class="mono-lbl">M = 95</text>
+
+      <!-- Full N -->
+      <rect x="556" y="21.1" width="66" height="66.9" rx="3" fill="var(--success, #16a34a)" opacity="0.92" />
+      <text x="589" y="16" text-anchor="middle" class="mono-lbl" fill="var(--success, #16a34a)">Full = 1.000</text>
+      <text x="589" y="102" text-anchor="middle" class="mono-lbl">Full N (437..779)</text>
+    </svg>
+    <div class="legend" style="margin-bottom: 12px;">
+      <span class="leg-item"><span class="swatch" style="background:var(--info, #0284c7)"></span>Block spatial projection (S_spec AUROC)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--warning, #d97706)"></span>Krylov-e1 projection (S_spec AUROC)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--success, #16a34a)"></span>Full N bare clock</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gate</th>
+            <th>Status</th>
+            <th>Key Audited Sealed Metrics (45 Unseen Clocks 437..1711)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gate 1</strong> · Formal &amp; J+M ODE</td>
+            <td><span class="pill pill-pass">12/12 PASS</span></td>
+            <td>10 Lean 4 proofs (<code>0 sorry</code>) + spot checks <code>≤ 1.24e-14</code>; 3-scale ODE <code>bal_prod = 8.93e-11</code>, <code>RK2 = 0.2001</code>, <code>work_auto = 0.0</code>, <code>restore_diff = 0.0</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Gate 2</strong> · Full-Clock CRT Split</td>
+            <td><span class="pill pill-pass">12/12 PASS</span></td>
+            <td>Zero off-block leak (<code>≤ 1.46e-15</code>); <code>V×</code> GUE (<code>0.588</code>); full <code>&lt;r&gt; = 1.000</code> / <code>S_spec = 0.995</code> AUROC; Band 1→2 pocket <code>8.27% → 5.91%</code>; <code>#orb=2</code> primes <code>0.432</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Gate 3</strong> · Crack-Healing</td>
+            <td><span class="pill pill-fail">7/8 FAIL</span></td>
+            <td>Off-block leak <code>0 → 11.66</code>; frozen <code>S_spec</code>/<code>&lt;r&gt;</code> heal (<code>0.420 / 0.425</code>); fresh living <code>1.05</code> heals all (<code>S_spec 0.510</code>, <code>Σ² gap +0.015</code>). <strong>1 miss:</strong> frozen <code>Σ²(3)</code> gap <code>−0.097</code> vs <code>±0.08</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Gate 4</strong> · Compression Wall</td>
+            <td><span class="pill pill-fail">10/12 FAIL</span></td>
+            <td>All 5 <code>M = 25</code> modes hit chance (<code>0.44–0.52</code>, Band 2 <code>0.37–0.57</code>) vs Full <code>0.995</code>; <code>fourier/block/haar</code> ignited (<code>K* 8.2–16.4</code>). <strong>2 misses:</strong> Arnoldi <code>8.6e-11 &gt; 1e-11</code>; Krylov commutator collapse (<code>K* ↓ 0.06</code>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>Honest Audit Guardrails (AUDIT PASSED WITH GUARDRAILS, 0 P0 / 0 P1 / 4 P2):</strong>
+      Literal pre-registered verdict remains <strong>FAIL (2/4 gates, 41/44 checks)</strong> under <code>MEASURED (Audited)</code> + <code>PROVEN (Lean 4)</code>.
+      The compression wall applies strictly to the 5 tested fixed-dimension (<code>M = 25</code>) linear / Rayleigh–Ritz projections across 45 finite clocks (<code>437..1711</code>) — zero claims of general complexity lower bounds, arbitrary nonlinear impossibility, cryptographic factorization, or the Riemann Hypothesis.
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
