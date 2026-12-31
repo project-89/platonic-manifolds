@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>M3D-27 (joint3d01) Confirmatory Results Overview</title>
+<style>
+  :root {
+    --gap: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground, #111827);
+  }
+  .wrap {
+    width: 100%;
+    max-width: 712px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .gates-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 540px) {
+    .gates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .gate-card {
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 12px 12px 10px;
+  }
+  .gate-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .gate-id {
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .pill {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-pass {
+    background: color-mix(in srgb, var(--success, #16a34a) 18%, transparent);
+    color: var(--success, #16a34a);
+    border: 1px solid color-mix(in srgb, var(--success, #16a34a) 45%, transparent);
+  }
+  .pill-fail {
+    background: color-mix(in srgb, var(--destructive, #dc2626) 14%, transparent);
+    color: var(--destructive, #dc2626);
+    border: 1px solid color-mix(in srgb, var(--destructive, #dc2626) 38%, transparent);
+  }
+  .gate-title {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .gate-meta {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .panel {
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 560px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    margin-bottom: 8px;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .ax-label {
+    fill: var(--muted-foreground, #6b7280);
+    font-size: 10.5px;
+    font-family: var(--font-sans, system-ui, sans-serif);
+  }
+  .val-label {
+    fill: var(--foreground, #111827);
+    font-size: 10px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 600;
+  }
+  .hm-val {
+    font-size: 11px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+  .grid-line {
+    stroke: var(--border, rgba(127,127,127,0.25));
+    stroke-dasharray: 2 3;
+    stroke-width: 1;
+  }
+  .foot-note {
+    font-size: 11px;
+    color: var(--muted-foreground, #6b7280);
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Row 1: Holm-4 Confirmatory Gate Strip -->
+  <div class="gates-grid">
+    <div class="gate-card">
+      <div class="gate-top">
+        <span class="gate-id">Gate J1</span>
+        <span class="pill pill-fail">FAIL</span>
+      </div>
+      <div class="gate-title">Dual-7B 2D+3D Joint</div>
+      <div class="gate-meta">p_holm = 1.0000</div>
+    </div>
+    <div class="gate-card">
+      <div class="gate-top">
+        <span class="gate-id">Gate J2</span>
+        <span class="pill pill-pass">PASS</span>
+      </div>
+      <div class="gate-title">OLMo-2 2D Tare Rep.</div>
+      <div class="gate-meta">p_holm = 0.0004</div>
+    </div>
+    <div class="gate-card">
+      <div class="gate-top">
+        <span class="gate-id">Gate J3</span>
+        <span class="pill pill-fail">FAIL_UNQ</span>
+      </div>
+      <div class="gate-title">Qwen Affine 2D Rescue</div>
+      <div class="gate-meta">meta = 0/120</div>
+    </div>
+    <div class="gate-card">
+      <div class="gate-top">
+        <span class="gate-id">Gate J4</span>
+        <span class="pill pill-fail">FAIL</span>
+      </div>
+      <div class="gate-title">Living CLR Switching</div>
+      <div class="gate-meta">J4a ✓ · J4b/c ✗</div>
+    </div>
+  </div>
+
+  <!-- Row 2: Track B (J2 PASS vs J3 FAIL_UNQUALIFIED) -->
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Track B · Fresh 2D Benzene Free Generation (180 unseen pairs = 360 mols)</div>
+      <div class="panel-sub">OLMo-2 J2 PASS (98.6% exact3) vs Qwen J3 FAIL (0% meta across all maps)</div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#2563eb)"></span>exact3</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2,#16a34a)"></span>both_correct</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4,#d97706)"></span>meta recall</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-5,#9333ea)"></span>reversed both_correct</span>
+    </div>
+    <svg id="chart-track-b" viewBox="0 0 680 218" style="height:218px"></svg>
+  </div>
+
+  <!-- Row 3: Track A Surgical Selectivity Heatmaps (OLMo-2 vs Qwen) -->
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Track A · OLMo-2 Real 3×3 Flip Matrix</div>
+        <div class="panel-sub">fam_a: joint8 81.5%, chem 100%, 3D 100%</div>
+      </div>
+      <svg id="hm-olmo2" viewBox="0 0 308 192" style="height:192px"></svg>
+    </div>
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">Track A · Qwen Real 3×3 Flip Matrix</div>
+        <div class="panel-sub">fam_a: joint8 46.1%, pol→3D leak 62.0%</div>
+      </div>
+      <svg id="hm-qwen" viewBox="0 0 308 192" style="height:192px"></svg>
+    </div>
+  </div>
+
+  <!-- Row 4: Track C Living CliffordCLR Switching (Phase 2 vs Phase 3 CPU MSE) -->
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Track C · Living CliffordCLR Switching Held-Out CPU MSE (96 unseen ring pairs)</div>
+      <div class="panel-sub">Phase 2 (pol→chem): 2.39× lower MSE vs frozen · Phase 3 (chem→stereo): beats uniform, mixed vs frozen</div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2,#16a34a)"></span>Living CLR (dK/dt ≠ 0)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3,#dc2626)"></span>Prev-Env Frozen</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4,#d97706)"></span>Static Uniform</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#2563eb)"></span>KTA Static</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-5,#9333ea)"></span>Shuffled CLR</span>
+    </div>
+    <svg id="chart-track-c" viewBox="0 0 680 198" style="height:198px"></svg>
+  </div>
+
+  <div class="foot-note">
+    Locked commit <code>dcb21a70</code> · Apple Silicon MPS BF16 (<code>BATCH_SIZE=60</code>) · Exact replay <code>--verify</code> PASS · Holm-4 familywise α = 0.05.
+    *Qwen Track B arms use the prespecified non-qualified fallback center <code>[0.1875, 0.0]</code> (<code>QUAL=False</code>). Zero neural networks or model training in any physical substrate.
+  </div>
+</div>
+
+<script>
+(function() {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  // --- Track B Grouped Bar Chart ---
+  const tbSvg = document.getElementById("chart-track-b");
+  const tbGroups = [
+    { label: "OLMo-2\nHist. Tare", vals: [98.6, 97.2, 100.0, 0.0] },
+    { label: "OLMo-2\nAffine",     vals: [98.9, 97.8, 100.0, 0.0] },
+    { label: "OLMo-2\nUntared .75",vals: [33.6,  0.0, 100.0, 0.0] },
+    { label: "OLMo-2\nPartner Ex.",vals: [ 0.8,  0.0,   0.8, 97.2] },
+    { label: "Qwen\nAffine*",      vals: [66.4, 32.8,   0.0, 0.0] },
+    { label: "Qwen\nEquilat.*",    vals: [66.4, 33.3,   0.0, 0.0] },
+    { label: "Qwen\nUntared .75",  vals: [33.6,  0.6,   0.0, 0.0] },
+  ];
+  const tbColors = ["var(--chart-1,#2563eb)", "var(--chart-2,#16a34a)", "var(--chart-4,#d97706)", "var(--chart-5,#9333ea)"];
+  const pL = 36, pR = 10, pT = 16, pB = 42, W = 680, H = 218;
+  const plotW = W - pL - pR, plotH = H - pT - pB;
+
+  for (let pct = 0; pct <= 100; pct += 25) {
+    const y = pT + plotH * (1 - pct / 100);
+    tbSvg.appendChild(el("line", { x1: pL, x2: W - pR, y1: y, y2: y, class: "grid-line" }));
+    tbSvg.appendChild(el("text", { x: pL - 6, y: y + 3.5, "text-anchor": "end", class: "ax-label" }, pct + "%"));
+  }
+  const gW = plotW / tbGroups.length;
+  const barW = 14, barGap = 3;
+  tbGroups.forEach((g, gi) => {
+    const gx = pL + gi * gW + gW / 2;
+    const totalW = 4 * barW + 3 * barGap;
+    g.vals.forEach((v, bi) => {
+      const x = gx - totalW / 2 + bi * (barW + barGap);
+      const bh = Math.max(v > 0 ? 2 : 0, (v / 100) * plotH);
+      const y = pT + plotH - bh;
+      tbSvg.appendChild(el("rect", { x, y, width: barW, height: bh, rx: 2, fill: tbColors[bi] }));
+      if ((bi === 0) || (bi === 3 && v > 50) || (bi === 2 && v === 0 && gi === 4)) {
+        const lbl = v === 0 ? "0%" : (v >= 95 ? v.toFixed(1) + "%" : Math.round(v) + "%");
+        tbSvg.appendChild(el("text", { x: x + barW / 2, y: Math.max(10, y - 4), "text-anchor": "middle", class: "val-label" }, lbl));
+      }
+    });
+    const lines = g.label.split("\n");
+    lines.forEach((ln, li) => {
+      tbSvg.appendChild(el("text", { x: gx, y: pT + plotH + 15 + li * 13, "text-anchor": "middle", class: "ax-label" }, ln));
+    });
+  });
+
+  // --- Track A 3x3 Surgical Flip Heatmaps ---
+  function drawHeatmap(svgId, mat, isGoodDiag) {
+    const svg = document.getElementById(svgId);
+    const axes = ["Pol", "Chem", "3D"];
+    const x0 = 62, y0 = 26, cw = 72, ch = 46, gap = 5;
+    svg.appendChild(el("text", { x: x0 + (3 * cw + 2 * gap) / 2, y: 12, "text-anchor": "middle", class: "ax-label" }, "Output Bit Flipped →"));
+    for (let j = 0; j < 3; j++) {
+      svg.appendChild(el("text", { x: x0 + j * (cw + gap) + cw / 2, y: y0 + 3 * (ch + gap) + 14, "text-anchor": "middle", class: "ax-label" }, axes[j]));
+    }
+    for (let i = 0; i < 3; i++) {
+      svg.appendChild(el("text", { x: x0 - 8, y: y0 + i * (ch + gap) + ch / 2 + 3.5, "text-anchor": "end", class: "ax-label" }, "Flip " + axes[i]));
+      for (let j = 0; j < 3; j++) {
+        const v = mat[i][j];
+        const x = x0 + j * (cw + gap);
+        const y = y0 + i * (ch + gap);
+        let fill, txtColor;
+        if (i === j) {
+          const op = (0.18 + 0.72 * v).toFixed(2);
+          fill = v >= 0.75 ? `color-mix(in srgb, var(--success,#16a34a) ${Math.round(v*78+12)}%, transparent)` : `color-mix(in srgb, var(--warning,#d97706) ${Math.round(v*60+18)}%, transparent)`;
+          txtColor = "var(--foreground,#111827)";
+        } else {
+          fill = v > 0.10 ? `color-mix(in srgb, var(--destructive,#dc2626) ${Math.round(Math.min(0.65, v)*55+14)}%, transparent)` : `color-mix(in srgb, var(--muted-foreground,#6b7280) 10%, transparent)`;
+          txtColor = v > 0.35 ? "var(--foreground,#111827)" : (v > 0.10 ? "var(--destructive,#dc2626)" : "var(--muted-foreground,#6b7280)");
+        }
+        svg.appendChild(el("rect", { x, y, width: cw, height: ch, rx: 6, fill, stroke: "var(--border,rgba(127,127,127,0.22))" }));
+        svg.appendChild(el("text", { x: x + cw / 2, y: y + ch / 2, class: "hm-val", fill: txtColor }, (v * 100).toFixed(1) + "%"));
+      }
+    }
+  }
+  drawHeatmap("hm-olmo2", [[0.9453, 0.0, 0.0052], [0.0703, 1.0, 0.0], [0.0469, 0.0, 0.9974]], true);
+  drawHeatmap("hm-qwen",  [[0.6536, 0.0026, 0.6198], [0.2396, 1.0, 0.2161], [0.1979, 0.0, 0.2943]], false);
+
+  // --- Track C Horizontal Comparison Bars (Phase 2 & Phase 3 Held-Out CPU MSE) ---
+  const tcSvg = document.getElementById("chart-track-c");
+  const armsC = [
+    { name: "Living CLR",  c: "var(--chart-2,#16a34a)", p2: 0.004309, p3: 0.018894 },
+    { name: "Prev Frozen", c: "var(--chart-3,#dc2626)", p2: 0.010293, p3: 0.019054 },
+    { name: "Static Unif", c: "var(--chart-4,#d97706)", p2: 0.008557, p3: 0.021622 },
+    { name: "KTA Static",  c: "var(--chart-1,#2563eb)", p2: 0.004413, p3: 0.018666 },
+    { name: "Shuffled",    c: "var(--chart-5,#9333ea)", p2: 0.007959, p3: 0.018762 },
+  ];
+  function drawPhaseBars(xOff, title, key, maxVal, subNote) {
+    const bwMax = 185, yStart = 34, rh = 28;
+    tcSvg.appendChild(el("text", { x: xOff + 82, y: 15, class: "val-label" }, title));
+    tcSvg.appendChild(el("text", { x: xOff + 82, y: 27, class: "ax-label" }, subNote));
+    armsC.forEach((a, idx) => {
+      const y = yStart + idx * rh;
+      const v = a[key];
+      const w = (v / maxVal) * bwMax;
+      tcSvg.appendChild(el("text", { x: xOff + 76, y: y + 14, "text-anchor": "end", class: "ax-label" }, a.name));
+      tcSvg.appendChild(el("rect", { x: xOff + 82, y: y + 4, width: w, height: 15, rx: 3, fill: a.c }));
+      tcSvg.appendChild(el("text", { x: xOff + 88 + w, y: y + 15, class: "val-label" }, v.toFixed(4)));
+    });
+  }
+  drawPhaseBars(0,   "Phase 2 (Pol → Ring-Chem MSE ↓)", "p2", 0.012, "Living beats Frozen 87/9 (p=1.8e-17)");
+  drawPhaseBars(345, "Phase 3 (Chem → 3D Stereo MSE ↓)", "p3", 0.025, "Beats Unif 68/28; 40/56 vs Frozen");
+})();
+</script>
+</body>
+</html>

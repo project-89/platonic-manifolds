@@ -96,3 +96,40 @@ All 2 P1 blockers and all 5 P2 notes fixed in Commit-2b:
 - **P2-3 FIXED:** Enforced `gpu_replay_equiv_ok` (`replay_equiv_max_err <= 1e-4` across all 4 `reassign_0..3` runs) inside `joint3d_analyze.py` `det_ok_m`.
 - **P2-4 FIXED:** Updated `lean/Joint3DClosure.lean` doc header to match the exact 11 declared theorems (recompiled with `-DwarningAsError=true`, `0 sorry`, standard axioms only).
 - **P2-5 FIXED:** Narrowed lexical-independence wording in `JOINT3D_PROTOCOL.md` to accurately distinguish continuation-clause verifier guarantees from the shared `"nitrogen or oxygen"` phrase in the chemistry positive instruction prompt, and explicitly noted the contrast-conditioned secondary diagnostic `B_test__u_cal_swap` inside `doses_bundle.npz`.
+
+---
+
+## Round 2 (R2) — Verification of Commit-2b (`dcb21a701a40916532e4d7e090841ec81140b841`)
+
+### Story / Conceptual Verdict
+
+The repairs passed verification. The study now reproduces the historical molecular similarity calculation exactly, and the analysis checks the actual unmodified baseline for inconsistencies.
+
+The corrected inputs preserve the original molecule selection and leave the other experimental tracks untouched. The earlier screening failures remain recorded, and no held-out outcomes were examined.
+
+The locked real-molecule evaluation can proceed without further changes.
+
+### Technical Details & Receipts
+
+**R2 verdict — `APPROVE FOR GPU RUN`**
+
+**P0 — 0 · P1 — 0 · All seven R1 findings resolved**
+
+- Base commit `da3e19adbeb79d185cc999fbe65e563c25c70519`
+- Verified target `dcb21a701a40916532e4d7e090841ec81140b841`
+- Foundation `36afff400ce929cda658c86b19389b1cd113ab7e`
+- Read-only audit completed against the exact committed files. Clean Git status and `git diff --check` passed.
+
+| Finding | Verdict | Independent verification |
+|---|---|---|
+| P1-1 Historical RBF | PASS | Restored `exp(-d²/sc)`. Historical live and swap vectors reproduced bit-exactly (`0.000e+00`). Regenerated sealed doses byte-for-byte in memory. |
+| P1-2 Unpatched consistency | PASS | J2 and J3 read the actual unpatched counters. Synthetic mismatch and missing-counter checks behaved correctly. |
+| P2-1 Source digests | PASS | All 11 manifest SHA-256 entries match committed and working-tree bytes. |
+| P2-2 OLMo-2 disclosure | PASS | Receipt confirms `zero_parity_passed=false`, cross-width error `0.0074467659`, matched-width error `0`, and zero KV-cache mismatches. |
+| P2-3 GPU replay enforcement | PASS | All four reassignment replays enter the deterministic gate. All 64 synthetic checks passed. |
+| P2-4 Lean documentation | PASS | Undeclared uniqueness reference removed. Transported-eigenbasis equivariance accurately described. |
+| P2-5 Prompt and diagnostic disclosure | PASS | Shared chemistry phrase explicitly disclosed. Primary doses remain invariant under contrast reassignment. Calibration-swap diagnostic excluded from gate adjudication. |
+
+- Lean 4 (`experiments/molecular_3d_reconstructed/lean/Joint3DClosure.lean`, `-DwarningAsError=true`): exit code `0`, zero proof holes, all 11 `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`.
+- Pytest suite: **15/15 passed in 4.21 seconds**.
+- **R2 closed: approved for locked MPS evaluation at `dcb21a70`.**
