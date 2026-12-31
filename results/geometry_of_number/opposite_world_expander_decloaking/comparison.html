@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>R-J20 — The Opposite World: Dense Merger Wall &amp; Non-Abelian Expander De-Cloaking</title>
+<style>
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    color: var(--foreground, #e6edf3);
+    line-height: 1.45;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.25));
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .hero .sub {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--muted-foreground, #8b949e);
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .badge-fail {
+    background: var(--destructive-surface, rgba(239,68,68,0.16));
+    color: var(--destructive, #f87171);
+    border-color: var(--destructive, #f87171);
+  }
+  .badge-ok {
+    background: var(--accent-surface, rgba(16,185,129,0.14));
+    color: var(--success, #34d399);
+    border-color: var(--success, #34d399);
+  }
+  .badge-info {
+    background: var(--secondary, rgba(127,127,127,0.14));
+    color: var(--foreground, #e6edf3);
+    border-color: var(--border, rgba(127,127,127,0.3));
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 620px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    padding: 12px 14px;
+    border-radius: var(--radius);
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted-foreground, #8b949e);
+  }
+  .kpi-val {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 3px;
+    white-space: nowrap;
+  }
+  .kpi-note {
+    font-size: 11px;
+    color: var(--muted-foreground, #8b949e);
+    margin-top: 2px;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 660px) {
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  .panel {
+    padding: 14px 16px;
+    border-radius: var(--radius);
+    background: var(--card, rgba(127,127,127,0.08));
+    border: 1px solid var(--border, rgba(127,127,127,0.22));
+  }
+  .panel h2 {
+    margin: 0 0 2px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .panel .cap {
+    margin: 0 0 10px;
+    font-size: 11.5px;
+    color: var(--muted-foreground, #8b949e);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+    font-size: 11px;
+    color: var(--muted-foreground, #8b949e);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  svg {
+    width: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .tbl-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+  }
+  th, td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border, rgba(127,127,127,0.2));
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:first-child, td:first-child {
+    text-align: left;
+    font-family: var(--font-sans);
+  }
+  th {
+    font-size: 10.5px;
+    color: var(--muted-foreground, #8b949e);
+    font-weight: 600;
+  }
+  .tag-pass { color: var(--success, #34d399); font-weight: 700; }
+  .tag-fail { color: var(--destructive, #f87171); font-weight: 700; }
+  .tag-warn { color: var(--warning, #fbbf24); font-weight: 700; }
+  .foot {
+    font-size: 11px;
+    color: var(--muted-foreground, #8b949e);
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    background: var(--card, rgba(127,127,127,0.06));
+    border: 1px solid var(--border, rgba(127,127,127,0.2));
+  }
+  .foot strong { color: var(--foreground, #e6edf3); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Experiment R-J20 — The Opposite World (Sealed Confirmatory Archive)</h1>
+      <p class="sub">Degree-Balanced Living CLR (N = 256) &amp; Non-Abelian SO(D) Expander De-Cloaking (L = 16, N = 256) · PIN 0d355f5f · ARCHIVE bc8b37db</p>
+    </div>
+    <div class="badges">
+      <span class="badge badge-fail">VERDICT: FAIL (3/4 GATES · 37/38)</span>
+      <span class="badge badge-ok">10/10 LEAN 4</span>
+      <span class="badge badge-info">163 SEALED WORLDS · 4/4 BIT-EXACT</span>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Gate 2 · Dense Wall</div>
+      <div class="kpi-val" style="color:var(--success,#34d399)">36/36 · 0/24</div>
+      <div class="kpi-note">Dense cleaved · Expander nulls</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 3A · SO(8) 2×</div>
+      <div class="kpi-val" style="color:var(--chart-1,#38bdf8)">0.9996 F1</div>
+      <div class="kpi-note">0.0% clutter · G = 9.59e-6</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 3B · SO(8) vs SO(2)⁴</div>
+      <div class="kpi-val" style="color:var(--chart-2,#a78bfa)">1.08e-5 vs 4.47</div>
+      <div class="kpi-note">Var 1/64 vs 1/8 at fixed D = 8</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 4 · 4× Miss</div>
+      <div class="kpi-val" style="color:var(--destructive,#f87171)">0.00568 med</div>
+      <div class="kpi-note">F1 0.983 ok · 3/6 rim captures</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="panel">
+      <h2>Gate 3A · Dimensionality Evaporation Transition (2× Clutter)</h2>
+      <p class="cap">Clutter survival collapses with D as random alignment variance shrinks as 1/D² (n = 6/D, random U(0)).</p>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#38bdf8)"></span>Living F1 (fixed K &gt; 0.5K*)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--destructive,#f87171)"></span>Clutter survival (%)</span>
+      </div>
+      <svg id="chart-g3a" viewBox="0 0 340 195" style="height:195px"></svg>
+    </div>
+
+    <div class="panel">
+      <h2>Gate 3B · Four-Way Causal Controls (D = 8, 3× Clutter)</h2>
+      <p class="cap">Log₁₀ DC conductance G/G_hom and active triangles (n = 6/arm, all 4 Holm p = 0.00433).</p>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-2,#a78bfa)"></span>G_liv / G_hom (log scale)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground,#8b949e)"></span>Frozen-Wall-Torn ref (~66)</span>
+      </div>
+      <svg id="chart-g3b" viewBox="0 0 340 195" style="height:195px"></svg>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Gate 4 · Heavy-Clutter Stress (2×–6×): Living SO(8) vs. All Static &amp; Frozen Baselines</h2>
+    <p class="cap">Transparent side-by-side comparison: Living sweeps Frozen &amp; Polar Top-D (18/18 in 2×–4×, p_holm = 1.53e-5); noise-free triangle holonomy hits 1.000 everywhere, and unrounded Rank-4D overtakes on AUROC at 4× and F1 at 5×–6×.</p>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#38bdf8)"></span>Living SO(8) (fixed thr)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3,#fbbf24)"></span>Unrounded Proj-4D (oracle)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2,#a78bfa)"></span>Unrounded Proj-2D (oracle)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4,#34d399)"></span>Frozen SO(8) (oracle)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-5,#fb7185)"></span>Polar Top-D Sync (oracle)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground,#8b949e)"></span>Triangle Holonomy (1.000, noise-free)</span>
+    </div>
+    <svg id="chart-g4" viewBox="0 0 690 215" style="height:215px"></svg>
+  </div>
+
+  <div class="panel">
+    <h2>Gate 2 · Dense Merger Wall &amp; Degree-Heterogeneous SBM (N = 256, n = 12/regime)</h2>
+    <p class="cap">Living matches Frozen &amp; L_sym on het_hard labels (+13.0 pp over plain unnormalized L) while physically severing bridging bonds (λ₂ → 10⁻⁸).</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Regime</th><th>Cleaved</th><th>Plain L</th><th>L_sym</th><th>Frozen</th><th>Living</th><th>λ₂ ratio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>hom_wall (R-J19 wall, 10.5/1.5)</td><td class="tag-pass">12/12</td><td>0.9974</td><td>0.9974</td><td>0.9980</td><td>0.9967</td><td>5.2e-9</td></tr>
+          <tr><td>hom_dense (14.0/2.5)</td><td class="tag-pass">12/12</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>5.1e-9</td></tr>
+          <tr><td>het_hard (13.0/3.0, skewed deg)</td><td class="tag-pass">12/12</td><td class="tag-warn">0.8548</td><td>0.9831</td><td>0.9844</td><td class="tag-pass">0.9844</td><td>1.1e-8</td></tr>
+          <tr><td>exp_hom / exp_het (matched nulls)</td><td class="tag-pass">0/12 · 0/12</td><td>—</td><td>—</td><td>mag 1.00</td><td>mag 1.00</td><td>0.998</td></tr>
+          <tr><td>Thm 4 sub-bifurcation (γ/K* = 0.16)</td><td class="tag-pass">12/12 vs 0/12</td><td>—</td><td>—</td><td>mag 1.00</td><td>1.0000</td><td>8.3e-13</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Forensics · Gate 4 (4× Clutter, dc = 32) Per-World Conductance Leak</h2>
+    <p class="cap">All 6 seams tore cleanly (k_seam ≤ 7.1e-10), yet captured low-degree rim/electrode vertices (5 healthy neighbors vs. 8 bulk) shorted 3/6 worlds (median 0.00568 &gt; 0.001).</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>World</th><th>F1</th><th>k_seam</th><th>G (T=110)</th><th>G (T=880*)</th><th style="text-align:left">Diagnosis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>g4_dc32_r3</td><td>0.9808</td><td>2.69e-10</td><td class="tag-pass">1.19e-6</td><td>~5e-10</td><td class="tag-pass" style="text-align:left;font-family:var(--font-sans)">Clean</td></tr>
+          <tr><td>g4_dc32_r5</td><td>0.9864</td><td>2.76e-10</td><td class="tag-pass">3.53e-6</td><td>~5e-10</td><td class="tag-pass" style="text-align:left;font-family:var(--font-sans)">Clean</td></tr>
+          <tr><td>g4_dc32_r0</td><td>0.9863</td><td>1.11e-10</td><td class="tag-pass">4.52e-6</td><td>~5e-10</td><td class="tag-pass" style="text-align:left;font-family:var(--font-sans)">Clean</td></tr>
+          <tr><td>g4_dc32_r4</td><td>0.9836</td><td>8.31e-11</td><td class="tag-fail">0.0114</td><td class="tag-fail">0.432 (grows)</td><td class="tag-fail" style="text-align:left;font-family:var(--font-sans)">Forming electrode capture</td></tr>
+          <tr><td>g4_dc32_r1</td><td>0.9902</td><td>7.14e-10</td><td class="tag-fail">0.2360</td><td class="tag-fail">0.236 (trapped)</td><td class="tag-fail" style="text-align:left;font-family:var(--font-sans)">1 trapped electrode (100%)</td></tr>
+          <tr><td>g4_dc32_r2</td><td>0.9719</td><td>5.61e-10</td><td class="tag-fail">0.5238</td><td class="tag-fail">0.530 (trapped)</td><td class="tag-fail" style="text-align:left;font-family:var(--font-sans)">2 trapped electrodes (59%+41%)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">
+    <strong>Guardrails &amp; Scope:</strong> Sealed confirmatory verdict is <strong>FAIL (3/4 gates, 37/38 checks, 5/5 invariants)</strong>; exploratory T = 880* and finer-dt audits (Opus 5.6) do not alter the locked verdict. Uncloaking holds cleanly at <strong>2×–3× only</strong> (per-world drops ~5×10⁵× to ~1×10⁸× vs. Frozen-Wall-Torn; worst 4× world drops to 171×). SO(8) vs. SO(2)⁴ reflects trace-variance concentration (1/64 vs. 1/8 at D = 8), not non-commutativity per se. Pure-expander null yields 0 active triangles (~246 forest edges, G = 1.51). Synthetic N = 256 noise-free sheet; zero factoring, cryptography, or Riemann Hypothesis claims.
+  </div>
+</div>
+
+<script>
+(function() {
+  const ns = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  const fg = "var(--foreground, #e6edf3)";
+  const mut = "var(--muted-foreground, #8b949e)";
+  const brd = "var(--border, rgba(127,127,127,0.25))";
+
+  // --- Chart 1: Gate 3A Dimensionality Phase Transition ---
+  {
+    const svg = document.getElementById("chart-g3a");
+    const data = [
+      { D: 2, f1: 0.5360, surv: 40.23 },
+      { D: 3, f1: 0.7603, surv: 12.89 },
+      { D: 4, f1: 0.9238, surv: 1.81 },
+      { D: 6, f1: 0.9939, surv: 0.016 },
+      { D: 8, f1: 0.9996, surv: 0.0 }
+    ];
+    const x0 = 38, x1 = 292, y0 = 18, y1 = 162;
+    const xs = i => x0 + (i / (data.length - 1)) * (x1 - x0);
+    const yF1 = v => y1 - ((v - 0.4) / 0.65) * (y1 - y0);
+    const ySv = v => y1 - (v / 45) * (y1 - y0);
+
+    [0.5, 0.7, 0.9, 1.0].forEach(v => {
+      const y = yF1(v);
+      el("line", { x1: x0, x2: x1, y1: y, y2: y, stroke: brd, "stroke-dasharray": "3,3" }, svg);
+      el("text", { x: x0 - 6, y: y + 3, fill: mut, "font-size": 9.5, "text-anchor": "end", "font-family": "var(--font-mono)" }, svg).textContent = v.toFixed(1);
+    });
+    [0, 20, 40].forEach(v => {
+      const y = ySv(v);
+      el("text", { x: x1 + 6, y: y + 3, fill: "var(--destructive,#f87171)", "font-size": 9.5, "text-anchor": "start", "font-family": "var(--font-mono)" }, svg).textContent = v + "%";
+    });
+    el("line", { x1: x0, x2: x1, y1: y1, y2: y1, stroke: brd }, svg);
+    data.forEach((d, i) => {
+      el("text", { x: xs(i), y: y1 + 15, fill: fg, "font-size": 10, "text-anchor": "middle", "font-family": "var(--font-mono)" }, svg).textContent = "D=" + d.D;
+    });
+    // Clutter bars
+    data.forEach((d, i) => {
+      const h = Math.max(1.5, y1 - ySv(d.surv));
+      el("rect", { x: xs(i) - 12, y: y1 - h, width: 24, height: h, rx: 3, fill: "var(--destructive,#f87171)", opacity: 0.35 }, svg);
+    });
+    // F1 polyline
+    const pts = data.map((d, i) => `${xs(i)},${yF1(d.f1)}`).join(" ");
+    el("polyline", { points: pts, fill: "none", stroke: "var(--chart-1,#38bdf8)", "stroke-width": 2.4 }, svg);
+    data.forEach((d, i) => {
+      el("circle", { cx: xs(i), cy: yF1(d.f1), r: 3.6, fill: "var(--chart-1,#38bdf8)" }, svg);
+      el("text", { x: xs(i) - (i === data.length - 1 ? 8 : 0), y: yF1(d.f1) - 8, fill: fg, "font-size": 9, "text-anchor": "middle", "font-family": "var(--font-mono)" }, svg).textContent = d.f1.toFixed(3);
+    });
+    el("text", { x: x0, y: 189, fill: mut, "font-size": 9 }, svg).textContent = "Left axis: Sheet F1 · Right axis: Clutter survival (%)";
+  }
+
+  // --- Chart 2: Gate 3B Four-Way Causal Controls ---
+  {
+    const svg = document.getElementById("chart-g3b");
+    const arms = [
+      { label: "Seam SO(8)", g: 1.079e-5, tri: "891 Δ", col: "var(--success,#34d399)" },
+      { label: "Intact SO(8)", g: 0.964, tri: "945 Δ", col: "var(--chart-1,#38bdf8)" },
+      { label: "Expander Null", g: 1.515, tri: "0 Δ", col: "var(--warning,#fbbf24)" },
+      { label: "Torus SO(2)⁴", g: 4.471, tri: "416 Δ", col: "var(--destructive,#f87171)" }
+    ];
+    const x0 = 44, x1 = 325, y0 = 18, y1 = 156;
+    const minL = -6, maxL = 2.2;
+    const yL = val => y1 - ((Math.log10(val) - minL) / (maxL - minL)) * (y1 - y0);
+
+    [-5, -3, -1, 0, 1, 2].forEach(p => {
+      const y = yL(Math.pow(10, p));
+      el("line", { x1: x0, x2: x1, y1: y, y2: y, stroke: brd, "stroke-dasharray": "3,3" }, svg);
+      el("text", { x: x0 - 6, y: y + 3, fill: mut, "font-size": 9.5, "text-anchor": "end", "font-family": "var(--font-mono)" }, svg).textContent = "1e" + p;
+    });
+    // Frozen reference line ~66
+    const yFrz = yL(66.2);
+    el("line", { x1: x0, x2: x1, y1: yFrz, y2: yFrz, stroke: mut, "stroke-dasharray": "5,3", "stroke-width": 1.3 }, svg);
+    el("text", { x: x1 - 2, y: yFrz - 4, fill: mut, "font-size": 8.5, "text-anchor": "end", "font-family": "var(--font-mono)" }, svg).textContent = "Frozen-Wall-Torn ~66";
+
+    const bw = 42;
+    const step = (x1 - x0) / arms.length;
+    arms.forEach((a, i) => {
+      const cx = x0 + step * (i + 0.5);
+      const y = yL(a.g);
+      el("rect", { x: cx - bw/2, y: y, width: bw, height: Math.max(2, y1 - y), rx: 4, fill: a.col, opacity: 0.85 }, svg);
+      const valTxt = a.g < 1e-2 ? a.g.toExponential(1) : a.g.toFixed(2);
+      el("text", { x: cx, y: y - 5, fill: fg, "font-size": 9.2, "font-weight": "700", "text-anchor": "middle", "font-family": "var(--font-mono)" }, svg).textContent = valTxt;
+      el("text", { x: cx, y: y1 + 13, fill: fg, "font-size": 9.2, "text-anchor": "middle" }, svg).textContent = a.label;
+      el("text", { x: cx, y: y1 + 25, fill: mut, "font-size": 8.8, "text-anchor": "middle", "font-family": "var(--font-mono)" }, svg).textContent = a.tri;
+    });
+    el("line", { x1: x0, x2: x1, y1: y1, y2: y1, stroke: brd }, svg);
+  }
+
+  // --- Chart 3: Gate 4 Heavy-Clutter Stress (2x..6x) ---
+  {
+    const svg = document.getElementById("chart-g4");
+    const dcs = ["2× (16)", "3× (24)", "4× (32)", "5× (40)", "6× (48)"];
+    const series = [
+      { name: "Triangle (1.000)", col: mut, dash: "4,3", w: 1.4, vals: [1.0, 1.0, 1.0, 1.0, 1.0] },
+      { name: "Living SO(8)", col: "var(--chart-1,#38bdf8)", dash: "", w: 2.8, vals: [0.9995, 0.9969, 0.9832, 0.9129, 0.8160] },
+      { name: "Proj-4D", col: "var(--chart-3,#fbbf24)", dash: "6,3", w: 2.0, vals: [0.9965, 0.9878, 0.9686, 0.9314, 0.8877] },
+      { name: "Proj-2D", col: "var(--chart-2,#a78bfa)", dash: "3,2", w: 1.7, vals: [0.9837, 0.9570, 0.9148, 0.8466, 0.7780] },
+      { name: "Frozen SO(8)", col: "var(--chart-4,#34d399)", dash: "", w: 2.0, vals: [0.9863, 0.9344, 0.8334, 0.6845, 0.5706] },
+      { name: "Polar Top-D", col: "var(--chart-5,#fb7185)", dash: "", w: 2.0, vals: [0.8547, 0.7572, 0.6492, 0.5479, 0.4892] }
+    ];
+    const x0 = 46, x1 = 620, y0 = 14, y1 = 178;
+    const xs = i => x0 + (i / (dcs.length - 1)) * (x1 - x0);
+    const ys = v => y1 - ((v - 0.45) / 0.58) * (y1 - y0);
+
+    // Highlight 4x median conductance fail column
+    el("rect", { x: xs(2) - 24, y: y0, width: 48, height: y1 - y0, rx: 4, fill: "var(--destructive,#f87171)", opacity: 0.08 }, svg);
+    el("text", { x: xs(2), y: y1 - 5, fill: "var(--destructive,#f87171)", "font-size": 8.8, "text-anchor": "middle", "font-family": "var(--font-mono)" }, svg).textContent = "med G FAIL";
+
+    [0.5, 0.6, 0.7, 0.8, 0.9, 1.0].forEach(v => {
+      const y = ys(v);
+      el("line", { x1: x0, x2: x1, y1: y, y2: y, stroke: brd, "stroke-dasharray": "3,3" }, svg);
+      el("text", { x: x0 - 7, y: y + 3, fill: mut, "font-size": 9.5, "text-anchor": "end", "font-family": "var(--font-mono)" }, svg).textContent = v.toFixed(1);
+    });
+    el("line", { x1: x0, x2: x1, y1: y1, y2: y1, stroke: brd }, svg);
+    dcs.forEach((lbl, i) => {
+      el("text", { x: xs(i), y: y1 + 16, fill: fg, "font-size": 10.5, "text-anchor": "middle", "font-family": "var(--font-mono)" }, svg).textContent = lbl;
+    });
+
+    series.forEach(s => {
+      const pts = s.vals.map((v, i) => `${xs(i)},${ys(v)}`).join(" ");
+      const attrs = { points: pts, fill: "none", stroke: s.col, "stroke-width": s.w };
+      if (s.dash) attrs["stroke-dasharray"] = s.dash;
+      el("polyline", attrs, svg);
+      s.vals.forEach((v, i) => {
+        el("circle", { cx: xs(i), cy: ys(v), r: s.w > 2.4 ? 3.8 : 2.8, fill: s.col }, svg);
+      });
+      // End labels on right
+      const yEnd = ys(s.vals[4]);
+      const dy = s.name === "Triangle (1.000)" ? -2 : (s.name === "Proj-4D" ? 3 : (s.name === "Living SO(8)" ? 3 : (s.name === "Proj-2D" ? 5 : 3)));
+      el("text", { x: x1 + 6, y: yEnd + dy, fill: s.col, "font-size": 9.2, "font-family": "var(--font-mono)", "font-weight": s.w > 2.4 ? "700" : "500" }, svg).textContent = s.vals[4].toFixed(3);
+    });
+    el("text", { x: x0, y: 207, fill: mut, "font-size": 9.2 }, svg).textContent = "Y-axis: Healthy-sheet edge F1 · Right annotations: 6× clutter F1 · Living uses fixed K > 0.5K* (zero oracle threshold)";
+  }
+})();
+</script>
+</body>
+</html>
