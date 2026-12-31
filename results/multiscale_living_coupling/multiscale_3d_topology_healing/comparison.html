@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS-4B Sealed Confirmatory Dashboard — 3D Gauge Topology, Extended Healing &amp; Transient Self-Pinning</title>
+<style>
+  :root {
+    --bg: #0f1419; --panel: #161d26; --panel-2: #1c2531; --border: #2a3646;
+    --text: #e6edf3; --muted: #9aa7b6; --accent: #58a6ff; --green: #3fb950;
+    --amber: #d29922; --red: #f85149; --purple: #bc8cff; --teal: #39d0c8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 48px; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 22px; }
+  h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13.5px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); }
+  .badge.pass { border-color: rgba(63,185,80,.45); color: var(--green); background: rgba(63,185,80,.1); }
+  .badge.fail { border-color: rgba(248,81,73,.45); color: var(--red); background: rgba(248,81,73,.1); }
+  .badge.info { border-color: rgba(88,166,255,.45); color: var(--accent); background: rgba(88,166,255,.1); }
+  .badge.warn { border-color: rgba(210,153,34,.45); color: var(--amber); background: rgba(210,153,34,.1); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .card h2 { margin: 0 0 4px; font-size: 15.5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .card p.desc { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tab { background: var(--panel-2); color: var(--muted); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+  .tab.active { color: var(--text); border-color: var(--accent); background: rgba(88,166,255,.14); }
+  svg { width: 100%; height: auto; display: block; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .kpi .lbl { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .kpi .note { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+  .guardrails { margin-top: 22px; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .guardrails h2 { margin: 0 0 8px; font-size: 15px; }
+  .guardrails ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; }
+  .guardrails li { margin-bottom: 4px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #c9d1d9; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Experiment MS-4B — 3D Living-Lattice Gauge Topology, Extended Healing &amp; Transient Self-Pinning</h1>
+    <div class="sub">Zero-CDN static dashboard generated directly from immutable <code>SEALED_CONFIRM</code> archive <code>be957975</code> (<code>PIN = ed2b9e7b</code>, bundle <code>05602e78</code>)</div>
+    <div class="badges">
+      <span class="badge fail">Immutable Verdict: FAIL (3/4 Gates · 19/20 Checks)</span>
+      <span class="badge pass">Physics Gates 2–4: 14/14 PASS · 13/13 Holm (104W/0L)</span>
+      <span class="badge info">PROVEN (Lean 4): 8/8 Theorems · 0 sorry</span>
+      <span class="badge warn">Audit: PASSED WITH GUARDRAILS (0 P0 · 0 P1 · 2 P2)</span>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="lbl">Gate 2 Extended Healing</div><div class="val" style="color:var(--green)">0.9824 K*</div><div class="note">Min 0.9777 at T=16.8 (8W/0L)</div></div>
+    <div class="kpi"><div class="lbl">Gate 3 Topology Gap</div><div class="val" style="color:var(--teal)">422.6&times;</div><div class="note">ThinPG 0.956 vs Fault 0.0023</div></div>
+    <div class="kpi"><div class="lbl">Gate 4A Self-Pinning</div><div class="val" style="color:var(--purple)">162.0&times;</div><div class="note">Slow vs Fast RampPG at T=16</div></div>
+    <div class="kpi"><div class="lbl">Gate 4A Matched Force</div><div class="val" style="color:var(--accent)">2.25&times;</div><div class="note">HalfPeriodPG vs FlatWilson (8W/0L)</div></div>
+    <div class="kpi"><div class="lbl">Gate 1 Sole Miss</div><div class="val" style="color:var(--red)">3.69&times;10<sup>-4</sup></div><div class="note">vs 10<sup>-4</sup> cap (O(dt&sup2;) 4.0000&times;)</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2><span>Gate 2 — Extended-Horizon Smooth Decoy Healing</span><span class="badge pass">PASS 5/5</span></h2>
+      <p class="desc">All 8 unseen 32&sup3; smooth pure-gauge decoys cross cleanly past 0.965 K* from T=8.8 to T=16.8; mid-rollout sparse-vs-dense fault error &le; 1.34&times;10<sup>-5</sup>.</p>
+      <div id="chart-g2"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--amber)"></i>MS-4 Window (T = 8.8)</span>
+        <span><i class="dot" style="background:var(--green)"></i>MS-4B Extended (T = 16.8)</span>
+        <span><i class="dot" style="background:var(--muted)"></i>Pre-registered 0.965 K* target</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span>Gate 3 — Matched-Seam-Mismatch Dip &amp; Rebound</span><span class="badge pass">PASS 5/5</span></h2>
+      <p class="desc">Identical K<sub>0</sub>=0.50 K* and &Delta;<sub>cov</sub>&theta;(0)=&minus;&delta;<sub>0</sub> (cos &lt; 0) on every seam bond: pure-gauge controls dip first, then rebound while Fault tears.</p>
+      <div id="chart-g3"></div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--red)"></i>Fault final (0.0023)</span>
+        <span><i class="dot" style="background:var(--amber)"></i>RampPG dip &rarr; final (0.341 &rarr; 0.871)</span>
+        <span><i class="dot" style="background:var(--teal)"></i>ThinPG dip &rarr; final (0.420 &rarr; 0.956)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span>Gate 4A — Self-Pinning &amp; Cohomology Controls</span><span class="badge pass">PASS 3/3</span></h2>
+      <p class="desc">Switch between matched-time paradoxical plasticity slowdown (T=16 / T=28) and matched-local-force return-path / H&sup1;(T&sup3;) contrast (T=20).</p>
+      <div class="tabs">
+        <button class="tab active" onclick="renderG4A('pin', this)">Rate-Controlled Self-Pinning</button>
+        <button class="tab" onclick="renderG4A('cohom', this)">Matched-Force H&sup1;(T&sup3;) Hierarchy</button>
+      </div>
+      <div id="chart-g4a"></div>
+    </div>
+
+    <div class="card">
+      <h2><span>Gate 1 Diagnosis &amp; Gate 4B Locality Horizon</span><span class="badge fail">G1 5/6 · G4B 1/1</span></h2>
+      <p class="desc">Switch between the lone Gate 1 Hamiltonian step-refinement diagnosis (exploratory dt..dt/32) and Gate 4B collision-free 3D locality horizon.</p>
+      <div class="tabs">
+        <button class="tab active" onclick="renderG14B('g1', this)">Gate 1 O(dt&sup2;) Scaling (6400102)</button>
+        <button class="tab" onclick="renderG14B('g4b', this)">Gate 4B 3D Locality Horizon</button>
+      </div>
+      <div id="chart-g14b"></div>
+    </div>
+  </section>
+
+  <section class="guardrails">
+    <h2>Audited Guardrails &amp; Provenance Summary</h2>
+    <ul>
+      <li><strong>Immutable FAIL preserved:</strong> <code>3/4</code> gates, <code>19/20</code> checks, <code>13/13</code> Holm (<code>104W/0L</code>); original thresholds and 4 archived files unchanged; <code>4/4 BIT-EXACT OK</code> in both <code>-B -O</code> and <code>-B</code>.</li>
+      <li><strong>Gate 1 Hamiltonian miss:</strong> <code>g1_ode3axis_6400102</code> measured <code>3.6947&times;10<sup>-4</sup></code> absolute drift at locked <code>dt/4</code> vs <code>10<sup>-4</sup></code> cap (relative error <code>1.465&times;10<sup>-6</sup></code>); exploratory <code>dt/8..dt/32</code> scaling confirms exact <code>4.0000&times;</code> second-order convergence and confers no retrospective credit.</li>
+      <li><strong>Sparse-grid &amp; causal boundaries:</strong> Gauge-touching regions were pinned at <code>L0</code> (<code>1,712</code> sealed adaptation calls produced <code>0</code> mesh changes; split/merge symmetry is verified separately by unit regressions). Gates 3 and 4A establish finite-horizon named-geometry and matched-local-force contrasts rather than return-path-independent topological isolation.</li>
+    </ul>
+  </section>
+</div>
+<script>
+const G2_MS4 = [0.9573, 0.9477, 0.9697, 0.9704, 0.9549, 0.9504, 0.9729, 0.9485];
+const G2_EXT = [0.9815, 0.9777, 0.9869, 0.9872, 0.9807, 0.9788, 0.9884, 0.9780];
+const G3_D0 = [1.734, 1.878, 1.693, 1.785, 1.729, 1.656, 1.688, 1.735];
+const G3_THIN_MIN = [0.4204, 0.3992, 0.4260, 0.4134, 0.4212, 0.4308, 0.4266, 0.4203];
+const G3_THIN_FIN = [0.9563, 0.9519, 0.9574, 0.9549, 0.9565, 0.9583, 0.9575, 0.9563];
+const G3_RAMP_MIN = [0.3433, 0.2937, 0.3552, 0.3269, 0.3448, 0.3658, 0.3566, 0.3426];
+const G3_RAMP_FIN = [0.8758, 0.8093, 0.8876, 0.8574, 0.8775, 0.8971, 0.8891, 0.8752];
+const G3_FAULT = [0.00194, 0.00047, 0.00297, 0.00116, 0.00204, 0.00446, 0.00314, 0.00191];
+const G4A_D0 = [1.866, 1.864, 1.863, 1.880, 1.866, 1.925, 1.920, 1.937];
+const G4A_RS16 = [0.7120, 0.7134, 0.7133, 0.7060, 0.7128, 0.6873, 0.6890, 0.6809];
+const G4A_RF16 = [0.00625, 0.00661, 0.00655, 0.00430, 0.00645, 0.00159, 0.00175, 0.00117];
+const G4A_RS28 = [0.9269, 0.9274, 0.9274, 0.9251, 0.9272, 0.9191, 0.9197, 0.9171];
+const G4A_RF28 = [0.4318, 0.4533, 0.4510, 0.2478, 0.4407, 0.0555, 0.0641, 0.0365];
+const G4A_TF16 = [0.9951, 0.9953, 0.9955, 0.9937, 0.9948, 0.9727, 0.9788, 0.9693];
+const G4A_RMID = [0.8980, 0.8996, 0.8994, 0.8909, 0.8989, 0.8657, 0.8683, 0.8561];
+const G4A_HMID = [0.3493, 0.3586, 0.3579, 0.3027, 0.3549, 0.1682, 0.1802, 0.1307];
+const G4A_WMID = [0.1698, 0.1768, 0.1755, 0.1346, 0.1736, 0.0526, 0.0590, 0.0356];
+
+function svgWrap(w, h, inner) {
+  return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
+}
+
+function renderG2() {
+  const W = 520, H = 220, L = 46, R = 16, T = 16, B = 32;
+  const yMin = 0.935, yMax = 0.995;
+  const sx = i => L + (i + 0.5) * (W - L - R) / 8;
+  const sy = v => T + (yMax - v) / (yMax - yMin) * (H - T - B);
+  let out = '';
+  for (const tick of [0.94, 0.95, 0.965, 0.98, 0.99]) {
+    const y = sy(tick);
+    const dash = tick === 0.965 ? '4,3' : '2,4';
+    const col = tick === 0.965 ? '#9aa7b6' : '#2a3646';
+    out += `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${col}" stroke-dasharray="${dash}" stroke-width="${tick===0.965?1.3:1}"/>`;
+    out += `<text x="${L-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#9aa7b6">${tick.toFixed(3)}</text>`;
+  }
+  for (let i = 0; i < 8; i++) {
+    const x = sx(i), y1 = sy(G2_MS4[i]), y2 = sy(G2_EXT[i]);
+    out += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="#3fb950" stroke-width="2.2" opacity="0.8"/>`;
+    out += `<circle cx="${x}" cy="${y1}" r="4.5" fill="#d29922"/>`;
+    out += `<circle cx="${x}" cy="${y2}" r="4.8" fill="#3fb950"/>`;
+    out += `<text x="${x}" y="${H-10}" text-anchor="middle" font-size="10" fill="#9aa7b6">W${i}</text>`;
+  }
+  document.getElementById('chart-g2').innerHTML = svgWrap(W, H, out);
+}
+
+function renderG3() {
+  const W = 520, H = 220, L = 46, R = 16, T = 16, B = 32;
+  const sx = i => L + (i + 0.5) * (W - L - R) / 8;
+  const sy = v => T + (1.02 - v) / 1.04 * (H - T - B);
+  let out = '';
+  for (const tick of [0.0, 0.25, 0.50, 0.75, 1.0]) {
+    const y = sy(tick);
+    out += `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${tick===0.5?'#9aa7b6':'#2a3646'}" stroke-dasharray="${tick===0.5?'4,3':'2,4'}"/>`;
+    out += `<text x="${L-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#9aa7b6">${tick.toFixed(2)}</text>`;
+  }
+  for (let i = 0; i < 8; i++) {
+    const x = sx(i);
+    // ThinPG dip -> rebound
+    out += `<line x1="${x-8}" y1="${sy(G3_THIN_MIN[i])}" x2="${x-8}" y2="${sy(G3_THIN_FIN[i])}" stroke="#39d0c8" stroke-width="2.2"/>`;
+    out += `<circle cx="${x-8}" cy="${sy(G3_THIN_MIN[i])}" r="3.4" fill="#0f1419" stroke="#39d0c8" stroke-width="1.8"/>`;
+    out += `<circle cx="${x-8}" cy="${sy(G3_THIN_FIN[i])}" r="4.2" fill="#39d0c8"/>`;
+    // RampPG dip -> rebound
+    out += `<line x1="${x}" y1="${sy(G3_RAMP_MIN[i])}" x2="${x}" y2="${sy(G3_RAMP_FIN[i])}" stroke="#d29922" stroke-width="2.2"/>`;
+    out += `<circle cx="${x}" cy="${sy(G3_RAMP_MIN[i])}" r="3.4" fill="#0f1419" stroke="#d29922" stroke-width="1.8"/>`;
+    out += `<circle cx="${x}" cy="${sy(G3_RAMP_FIN[i])}" r="4.2" fill="#d29922"/>`;
+    // Fault torn final
+    out += `<circle cx="${x+8}" cy="${sy(G3_FAULT[i])}" r="4.2" fill="#f85149"/>`;
+    out += `<text x="${x}" y="${H-10}" text-anchor="middle" font-size="10" fill="#9aa7b6">W${i}</text>`;
+  }
+  document.getElementById('chart-g3').innerHTML = svgWrap(W, H, out);
+}
+
+function renderG4A(mode, btn) {
+  if (btn) { btn.parentElement.querySelectorAll('.tab').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  const W = 520, H = 220, L = 46, R = 16, T = 16, B = 36;
+  const sy = v => T + (1.03 - v) / 1.06 * (H - T - B);
+  let out = '';
+  for (const tick of [0.0, 0.25, 0.50, 0.75, 1.0]) {
+    const y = sy(tick);
+    out += `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#2a3646" stroke-dasharray="2,4"/>`;
+    out += `<text x="${L-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#9aa7b6">${tick.toFixed(2)}</text>`;
+  }
+  if (mode === 'pin') {
+    const cats = [
+      { lbl: 'Thin Fast\nT=16', vals: G4A_TF16, col: '#39d0c8' },
+      { lbl: 'Ramp Slow\nT=16', vals: G4A_RS16, col: '#3fb950' },
+      { lbl: 'Ramp Fast\nT=16', vals: G4A_RF16, col: '#f85149' },
+      { lbl: 'Ramp Slow\nT=28', vals: G4A_RS28, col: '#58a6ff' },
+      { lbl: 'Ramp Fast\nT=28', vals: G4A_RF28, col: '#bc8cff' },
+    ];
+    const bw = 42;
+    cats.forEach((c, idx) => {
+      const cx = L + (idx + 0.5) * (W - L - R) / cats.length;
+      const mean = c.vals.reduce((a, b) => a + b, 0) / c.vals.length;
+      const yTop = sy(mean), yZero = sy(0);
+      out += `<rect x="${cx - bw/2}" y="${yTop}" width="${bw}" height="${Math.max(2, yZero - yTop)}" rx="4" fill="${c.col}" opacity="0.28" stroke="${c.col}" stroke-width="1.5"/>`;
+      c.vals.forEach((v, j) => {
+        const jx = cx + (j - 3.5) * 3.2;
+        out += `<circle cx="${jx}" cy="${sy(v)}" r="2.7" fill="${c.col}"/>`;
+      });
+      out += `<text x="${cx}" y="${Math.max(12, yTop - 6)}" text-anchor="middle" font-size="10.5" font-weight="600" fill="${c.col}">${mean.toFixed(3)}</text>`;
+      const lines = c.lbl.split('\n');
+      out += `<text x="${cx}" y="${H-17}" text-anchor="middle" font-size="9.5" fill="#9aa7b6">${lines[0]}</text>`;
+      out += `<text x="${cx}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#9aa7b6">${lines[1]}</text>`;
+    });
+  } else {
+    const order = G4A_D0.map((d, i) => [d, i]).sort((a, b) => a[0] - b[0]);
+    const sx = k => L + (k + 0.5) * (W - L - R) / 8;
+    const series = [
+      { vals: G4A_RMID, col: '#3fb950', lbl: 'RampPG (0.885)' },
+      { vals: G4A_HMID, col: '#58a6ff', lbl: 'HalfPeriodPG (0.275)' },
+      { vals: G4A_WMID, col: '#f85149', lbl: 'FlatWilson H1 (0.122)' },
+    ];
+    series.forEach(s => {
+      const pts = order.map(([_, i], k) => `${sx(k)},${sy(s.vals[i])}`).join(' ');
+      out += `<polyline fill="none" stroke="${s.col}" stroke-width="2.2" points="${pts}"/>`;
+      order.forEach(([_, i], k) => { out += `<circle cx="${sx(k)}" cy="${sy(s.vals[i])}" r="3.8" fill="${s.col}"/>`; });
+    });
+    order.forEach(([d, _], k) => {
+      out += `<text x="${sx(k)}" y="${H-16}" text-anchor="middle" font-size="9.5" fill="#9aa7b6">${d.toFixed(2)}</text>`;
+    });
+    out += `<text x="${W/2+15}" y="${H-3}" text-anchor="middle" font-size="9.5" fill="#9aa7b6">Initial seam angle &delta;0 (rad) — matched &eta;=1.20, T=20.0 (0.0 initial force diff HalfP vs FlatW)</text>`;
+  }
+  document.getElementById('chart-g4a').innerHTML = svgWrap(W, H, out);
+}
+
+function renderG14B(mode, btn) {
+  if (btn) { btn.parentElement.querySelectorAll('.tab').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+  const W = 520, H = 220, L = 56, R = 18, T = 18, B = 36;
+  let out = '';
+  if (mode === 'g1') {
+    const steps = ['dt', 'dt/2', 'dt/4 (LOCKED)', 'dt/8*', 'dt/16*', 'dt/32*'];
+    const errs = [5.9115e-3, 1.4779e-3, 3.6947e-4, 9.2366e-5, 2.3092e-5, 5.7729e-6];
+    const logMin = -5.5, logMax = -2.0;
+    const sx = i => L + (i + 0.5) * (W - L - R) / steps.length;
+    const sy = v => T + (logMax - Math.log10(v)) / (logMax - logMin) * (H - T - B);
+    for (const p of [-5, -4, -3, -2]) {
+      const y = sy(Math.pow(10, p));
+      const isCap = p === -4;
+      out += `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="${isCap?'#f85149':'#2a3646'}" stroke-dasharray="${isCap?'5,3':'2,4'}" stroke-width="${isCap?1.5:1}"/>`;
+      out += `<text x="${L-6}" y="${y+4}" text-anchor="end" font-size="10" fill="${isCap?'#f85149':'#9aa7b6'}">10^${p}</text>`;
+    }
+    const pts = errs.map((e, i) => `${sx(i)},${sy(e)}`).join(' ');
+    out += `<polyline fill="none" stroke="#58a6ff" stroke-width="2.2" points="${pts}"/>`;
+    errs.forEach((e, i) => {
+      const col = i === 2 ? '#f85149' : (i >= 3 ? '#3fb950' : '#58a6ff');
+      out += `<circle cx="${sx(i)}" cy="${sy(e)}" r="${i===2?5.5:4}" fill="${col}"/>`;
+      out += `<text x="${sx(i)}" y="${H-16}" text-anchor="middle" font-size="9.5" fill="${i===2?'#f85149':'#9aa7b6'}">${steps[i]}</text>`;
+    });
+    out += `<text x="${W-R}" y="${sy(1e-4)-6}" text-anchor="end" font-size="9.5" fill="#f85149">Pre-registered 1e-4 ceiling (*dt/8..dt/32 exploratory)</text>`;
+  } else {
+    const pvals = ['0.00', '0.05', '0.20', '0.50'];
+    const worlds = [
+      [7.33, 29.82, 50.01, 100.0],
+      [8.10, 28.48, 52.70, 99.23],
+      [7.52, 30.79, 60.78, 98.65],
+      [7.33, 28.86, 59.43, 99.23],
+    ];
+    const cols = ['#58a6ff', '#39d0c8', '#bc8cff', '#d29922'];
+    const sx = i => L + (i + 0.5) * (W - L - R) / 4;
+    const sy = v => T + (104 - v) / 108 * (H - T - B);
+    for (const tick of [0, 25, 50, 75, 100]) {
+      const y = sy(tick);
+      out += `<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" stroke="#2a3646" stroke-dasharray="2,4"/>`;
+      out += `<text x="${L-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#9aa7b6">${tick}%</text>`;
+    }
+    worlds.forEach((arr, wi) => {
+      const pts = arr.map((v, i) => `${sx(i)},${sy(v)}`).join(' ');
+      out += `<polyline fill="none" stroke="${cols[wi]}" stroke-width="2" points="${pts}"/>`;
+      arr.forEach((v, i) => { out += `<circle cx="${sx(i)}" cy="${sy(v)}" r="3.6" fill="${cols[wi]}"/>`; });
+    });
+    pvals.forEach((p, i) => { out += `<text x="${sx(i)}" y="${H-16}" text-anchor="middle" font-size="10" fill="#9aa7b6">p = ${p}</text>`; });
+    out += `<text x="${W/2+15}" y="${H-3}" text-anchor="middle" font-size="9.5" fill="#9aa7b6">Nonlocal rewiring fraction (24/24 collision-free SHA-256 streams, 100% monotone)</text>`;
+  }
+  document.getElementById('chart-g14b').innerHTML = svgWrap(W, H, out);
+}
+
+renderG2(); renderG3(); renderG4A('pin'); renderG14B('g1');
+</script>
+</body>
+</html>
