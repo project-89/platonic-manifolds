@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MS-5 Sealed Confirmatory Dashboard — 3D Living Dynamic Remeshing & Causal Light Cone</title>
+<style>
+  :root {
+    --bg: #0b1018;
+    --panel: #121a26;
+    --border: #233044;
+    --fg: #e7edf6;
+    --muted: #93a4bc;
+    --accent: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --rose: #fb7185;
+    --violet: #a78bfa;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --border: #d7e0ec;
+      --fg: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --green: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --violet: #7c3aed;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: var(--bg); color: var(--fg); font-family: var(--font); line-height: 1.45; }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge { font-family: var(--mono); font-size: 11px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); }
+  .badge.pass { border-color: var(--green); color: var(--green); }
+  .badge.lean { border-color: var(--accent); color: var(--accent); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .kpi .lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+  .kpi .val { font-size: 24px; font-weight: 700; margin-top: 4px; font-family: var(--mono); }
+  .kpi .note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 16px; margin-bottom: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .card h2 { margin: 0 0 4px 0; font-size: 15px; font-weight: 600; }
+  .card .desc { margin: 0 0 12px 0; font-size: 12px; color: var(--muted); }
+  svg { width: 100%; height: auto; display: block; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 10px; }
+  .tab { font-family: var(--mono); font-size: 11px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; }
+  .tab.active { border-color: var(--accent); color: var(--accent); background: rgba(56, 189, 248, 0.1); }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; font-family: var(--mono); }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; }
+  .foot { font-size: 11px; font-family: var(--mono); color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; margin-top: 10px; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Experiment MS-5 — Sealed Confirmatory Archive Dashboard</h1>
+      <div class="sub">3D Living Multiscale Dynamic Remeshing, Goldilocks Plasticity Window, &amp; Parametric Causal Light Cone</div>
+    </div>
+    <div class="badges">
+      <span class="badge pass">SEALED PASS · 4/4 GATES · 19/19 CHECKS</span>
+      <span class="badge pass">10/10 HOLM · 80W/0L</span>
+      <span class="badge lean">PROVEN (Lean 4) · 10/10 THEOREMS</span>
+      <span class="badge">AUDIT PASSED WITH GUARDRAILS</span>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi">
+      <div class="lbl">Gate 2 Accuracy Gain</div>
+      <div class="val" style="color:var(--green)">2.93×</div>
+      <div class="note">RMS 0.00574 adaptive vs 0.01679 matched static (8W/0L)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Gate 2 Wake Compression</div>
+      <div class="val" style="color:var(--accent)">31.18×</div>
+      <div class="note">Final DOF 0.34% vs 10.50% static (mean DOF 10.75% vs 10.50%)</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Gate 3 Goldilocks Peak</div>
+      <div class="val" style="color:var(--amber)">0.7866 K*</div>
+      <div class="note">vs Slow 0.5633, Frozen 0.5000, Fast 0.0018, Fault 0.0004</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Gate 4A Light-Cone Horizon</div>
+      <div class="val" style="color:var(--violet)">0.20 → 5.73</div>
+      <div class="note">Strict onset rise &amp; recovery drop (0.933 → 0.006, D=1..∞)</div>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>Gate 2 — 3D Adaptive Remeshing vs Matched Static Control</h2>
+      <p class="desc">8 unseen 32³ worlds · zero atomic ledger error across 480 adapt calls &amp; 959 merges</p>
+      <div class="tabs">
+        <button class="tab active" onclick="renderG2('rms', this)">Terminal Phase RMS</button>
+        <button class="tab" onclick="renderG2('dof', this)">Final Active DOF (%)</button>
+      </div>
+      <svg id="svg-g2" viewBox="0 0 540 240"></svg>
+    </div>
+
+    <div class="card">
+      <h2>Gate 3 — Goldilocks Inverted-U Living Plasticity Window</h2>
+      <p class="desc">8 unseen 16³ matched-seam RampPG walls · mean ± per-world dots (K_final / K*)</p>
+      <svg id="svg-g3" viewBox="0 0 540 272"></svg>
+    </div>
+
+    <div class="card">
+      <h2>Gate 4A — Parametric D-Layer Causal Light Cone</h2>
+      <p class="desc">8 unseen 16³ worlds · exact 0.0 sub-light-cone discrepancy · onset delay vs final recovery</p>
+      <svg id="svg-g4a" viewBox="0 0 540 250"></svg>
+    </div>
+
+    <div class="card">
+      <h2>Gate 4B — Theorem 9 Exact Rewiring Horizon (Locality → Volume Law)</h2>
+      <p class="desc">4 unseen 32³ worlds · exact 0.0 accounting residual across all 16 evaluations</p>
+      <svg id="svg-g4b" viewBox="0 0 540 250"></svg>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px; overflow-x:auto;">
+    <h2>Gate 1 — Sealed ODE Verification &amp; 10-Theorem Formal Spot Panel</h2>
+    <p class="desc">Relative excitation-energy bound (&le; 1e-5), strict O(dt²) balance refinement, RK2 scaling, &amp; exact checkpoint restart</p>
+    <table>
+      <thead>
+        <tr><th>World</th><th>Regime</th><th>r_eff</th><th>Rel Ham Drift (dt/4)</th><th>Rel Bal Err (dt/4)</th><th>Bal Ratio (1→4)</th><th>RK2 Ratio</th><th>Restart Diff</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>g1_ode3axis_6700100</td><td>Damped Living</td><td>12.0</td><td>—</td><td>7.64e-8</td><td>16.0000</td><td>0.24998</td><td>0.0</td></tr>
+        <tr><td>g1_ode3axis_6700101</td><td>Damped Living</td><td>12.0</td><td>—</td><td>4.62e-7</td><td>16.0001</td><td>0.24998</td><td>0.0</td></tr>
+        <tr><td>g1_ode3axis_6700102</td><td>Hamiltonian Frozen</td><td>12.0</td><td>5.69e-7</td><td>5.69e-7</td><td>16.0003</td><td>0.24998</td><td>0.0</td></tr>
+        <tr><td>g1_ode3axis_6700103</td><td>Hamiltonian Frozen</td><td>16.0</td><td>2.70e-7</td><td>2.56e-7</td><td>15.9976</td><td>0.24997</td><td>0.0</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="foot">
+    PIN: b2eb82a3a3255383fe6e00986f6b44adf5c03939 · ARCHIVE: 754dde4e33465ab1bccacac50dd4dab351808c0b · pre_run_bundle_sha256: 7ae5c69e4019b20088ef793fe09682fefb96f8151a81aec4b4ead044bdfd8e44 · Dual-mode replay: 4/4 BIT-EXACT OK (-B -O &amp; -B) · Scope: see POST_RUN_REVIEW.md for verbatim audit guardrails.
+  </div>
+</div>
+
+<script>
+const G2 = [
+  {w:"W0", rmsAd:0.007149, rmsSt:0.019574, dofAd:0.0244, dofSt:10.5988},
+  {w:"W1", rmsAd:0.005302, rmsSt:0.017354, dofAd:0.2167, dofSt:11.1755},
+  {w:"W2", rmsAd:0.005956, rmsSt:0.016101, dofAd:0.4089, dofSt:10.9833},
+  {w:"W3", rmsAd:0.005496, rmsSt:0.014195, dofAd:0.4089, dofSt:10.7910},
+  {w:"W4", rmsAd:0.005657, rmsSt:0.018053, dofAd:0.4089, dofSt:10.2142},
+  {w:"W5", rmsAd:0.005203, rmsSt:0.016628, dofAd:0.4089, dofSt:9.2529},
+  {w:"W6", rmsAd:0.005329, rmsSt:0.013891, dofAd:0.4089, dofSt:10.7910},
+  {w:"W7", rmsAd:0.005794, rmsSt:0.018564, dofAd:0.4089, dofSt:10.2142}
+];
+const G3 = [
+  {lbl:"Slow\nη=0.08", mean:0.56333, pts:[0.56153,0.56346,0.56218,0.56468,0.56305,0.56460,0.56310,0.56401], col:"var(--accent)"},
+  {lbl:"Goldilocks\nη=0.65", mean:0.78656, pts:[0.76182,0.78890,0.77141,0.80387,0.78349,0.80289,0.78421,0.79588], col:"var(--green)"},
+  {lbl:"Fast\nη=3.40", mean:0.00183, pts:[0.00091,0.00181,0.00114,0.00277,0.00155,0.00267,0.00159,0.00217], col:"var(--rose)"},
+  {lbl:"Fault\n(Control)", mean:0.00038, pts:[0.00030,0.00038,0.00032,0.00045,0.00036,0.00044,0.00036,0.00041], col:"var(--muted)"}
+];
+const G4A_D = ["D=1","D=2","D=4","D=6","D=8","FlatW"];
+const G4A_HEAL = [0.93326, 0.87835, 0.50600, 0.11103, 0.06227, 0.00605];
+const G4A_ONSET = [0.20, 0.64, 2.12, 3.965, 5.725, null];
+const G4B_P = [0.00, 0.05, 0.20, 0.50];
+const G4B_WORLDS = [
+  [10.214, 15.213, 49.435, 98.654],
+  [10.599, 13.483, 49.435, 99.423],
+  [10.599, 18.674, 54.434, 99.808],
+  [10.214, 10.983, 45.782, 99.231]
+];
+const G4B_MEAN = [10.406, 14.588, 49.772, 99.279];
+
+function el(tag, attrs, text) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k,v] of Object.entries(attrs||{})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function renderG2(mode, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  const svg = document.getElementById("svg-g2");
+  svg.innerHTML = "";
+  const pad = {l:54, r:16, t:22, b:34}, W=540, H=240, pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;
+  const maxV = mode === "rms" ? 0.022 : 12.5;
+  const ticks = mode === "rms" ? [0, 0.005, 0.010, 0.015, 0.020] : [0, 3, 6, 9, 12];
+  ticks.forEach(t => {
+    const y = pad.t + ph * (1 - t/maxV);
+    svg.appendChild(el("line", {x1:pad.l, x2:W-pad.r, y1:y, y2:y, stroke:"var(--border)", "stroke-dasharray":"2,3"}));
+    svg.appendChild(el("text", {x:pad.l-8, y:y+4, "text-anchor":"end", fill:"var(--muted)", "font-size":10, "font-family":"var(--mono)"}, mode==="rms" ? t.toFixed(3) : t+"%"));
+  });
+  const gw = pw / G2.length;
+  G2.forEach((d, i) => {
+    const x0 = pad.l + i*gw + gw*0.16;
+    const bw = gw*0.32;
+    const vSt = mode==="rms" ? d.rmsSt : d.dofSt;
+    const vAd = mode==="rms" ? d.rmsAd : d.dofAd;
+    const hSt = ph * (vSt/maxV), hAd = ph * (vAd/maxV);
+    svg.appendChild(el("rect", {x:x0, y:pad.t+ph-hSt, width:bw, height:hSt, rx:3, fill:"var(--muted)", opacity:"0.45"}));
+    svg.appendChild(el("rect", {x:x0+bw+3, y:pad.t+ph-hAd, width:bw, height:Math.max(hAd,2), rx:3, fill:"var(--green)"}));
+    svg.appendChild(el("text", {x:x0+bw, y:H-12, "text-anchor":"middle", fill:"var(--muted)", "font-size":10, "font-family":"var(--mono)"}, d.w));
+  });
+  // Legend
+  svg.appendChild(el("rect", {x:pad.l+4, y:4, width:10, height:10, rx:2, fill:"var(--muted)", opacity:"0.45"}));
+  svg.appendChild(el("text", {x:pad.l+18, y:13, fill:"var(--muted)", "font-size":11}, "Matched Static Mesh"));
+  svg.appendChild(el("rect", {x:pad.l+152, y:4, width:10, height:10, rx:2, fill:"var(--green)"}));
+  svg.appendChild(el("text", {x:pad.l+166, y:13, fill:"var(--fg)", "font-size":11}, "Dynamic Adaptive Remesh (8W/0L)"));
+}
+
+function renderG3() {
+  const svg = document.getElementById("svg-g3");
+  const pad = {l:50, r:18, t:22, b:46}, W=540, H=272, pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;
+  [0, 0.25, 0.50, 0.75, 1.0].forEach(t => {
+    const y = pad.t + ph*(1-t);
+    svg.appendChild(el("line", {x1:pad.l, x2:W-pad.r, y1:y, y2:y, stroke:"var(--border)", "stroke-dasharray":"2,3"}));
+    svg.appendChild(el("text", {x:pad.l-8, y:y+4, "text-anchor":"end", fill:"var(--muted)", "font-size":10, "font-family":"var(--mono)"}, t.toFixed(2)));
+  });
+  // Frozen 0.50 reference line
+  const yFr = pad.t + ph*(1-0.50);
+  svg.appendChild(el("line", {x1:pad.l, x2:W-pad.r, y1:yFr, y2:yFr, stroke:"var(--amber)", "stroke-width":1.5, "stroke-dasharray":"6,4"}));
+  svg.appendChild(el("text", {x:W-pad.r-4, y:yFr-5, "text-anchor":"end", fill:"var(--amber)", "font-size":10, "font-family":"var(--mono)"}, "Frozen Ref (0.50 K*)"));
+  const gw = pw / G3.length;
+  G3.forEach((d, i) => {
+    const cx = pad.l + i*gw + gw*0.5;
+    const bw = gw*0.44;
+    const h = ph * d.mean;
+    svg.appendChild(el("rect", {x:cx-bw/2, y:pad.t+ph-h, width:bw, height:Math.max(h,2), rx:4, fill:d.col, opacity:"0.82"}));
+    d.pts.forEach((p, j) => {
+      const px = cx + (j - 3.5)*4.5;
+      const py = pad.t + ph*(1-p);
+      svg.appendChild(el("circle", {cx:px, cy:py, r:2.4, fill:"var(--fg)", opacity:"0.85"}));
+    });
+    svg.appendChild(el("text", {x:cx, y:pad.t+ph-h-7, "text-anchor":"middle", fill:"var(--fg)", "font-size":11, "font-family":"var(--mono)"}, d.mean.toFixed(3)));
+    const lines = d.lbl.split("\n");
+    lines.forEach((ln, k) => {
+      svg.appendChild(el("text", {x:cx, y:H-24+k*13, "text-anchor":"middle", fill:"var(--muted)", "font-size":10, "font-family":"var(--mono)"}, ln));
+    });
+  });
+}
+
+function renderG4A() {
+  const svg = document.getElementById("svg-g4a");
+  const pad = {l:50, r:52, t:24, b:36}, W=540, H=250, pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;
+  [0, 0.25, 0.50, 0.75, 1.0].forEach(t => {
+    const y = pad.t + ph*(1-t);
+    svg.appendChild(el("line", {x1:pad.l, x2:W-pad.r, y1:y, y2:y, stroke:"var(--border)", "stroke-dasharray":"2,3"}));
+    svg.appendChild(el("text", {x:pad.l-8, y:y+4, "text-anchor":"end", fill:"var(--green)", "font-size":10, "font-family":"var(--mono)"}, t.toFixed(2)));
+    svg.appendChild(el("text", {x:W-pad.r+8, y:y+4, "text-anchor":"start", fill:"var(--violet)", "font-size":10, "font-family":"var(--mono)"}, (t*6.0).toFixed(1)+"s"));
+  });
+  const xs = G4A_D.map((_, i) => pad.l + (i/(G4A_D.length-1))*pw);
+  let pHeal = "", pOn = "";
+  G4A_HEAL.forEach((v, i) => {
+    const x = xs[i], y = pad.t + ph*(1-v);
+    pHeal += (i===0?"M":"L") + x + "," + y;
+  });
+  G4A_ONSET.forEach((v, i) => {
+    if (v===null) return;
+    const x = xs[i], y = pad.t + ph*(1 - v/6.0);
+    pOn += (i===0?"M":"L") + x + "," + y;
+  });
+  svg.appendChild(el("path", {d:pHeal, fill:"none", stroke:"var(--green)", "stroke-width":2.5}));
+  svg.appendChild(el("path", {d:pOn, fill:"none", stroke:"var(--violet)", "stroke-width":2.5, "stroke-dasharray":"5,3"}));
+  G4A_D.forEach((lbl, i) => {
+    const x = xs[i], yh = pad.t + ph*(1-G4A_HEAL[i]);
+    svg.appendChild(el("circle", {cx:x, cy:yh, r:4, fill:"var(--green)"}));
+    if (G4A_ONSET[i] !== null) {
+      const yo = pad.t + ph*(1 - G4A_ONSET[i]/6.0);
+      svg.appendChild(el("circle", {cx:x, cy:yo, r:4, fill:"var(--violet)"}));
+    }
+    svg.appendChild(el("text", {x:x, y:H-12, "text-anchor":"middle", fill:"var(--muted)", "font-size":10, "font-family":"var(--mono)"}, lbl));
+  });
+  svg.appendChild(el("line", {x1:pad.l, x2:pad.l+18, y1:10, y2:10, stroke:"var(--green)", "stroke-width":2.5}));
+  svg.appendChild(el("text", {x:pad.l+24, y:14, fill:"var(--fg)", "font-size":11}, "Final Recovery (K/K*, left)"));
+  svg.appendChild(el("line", {x1:pad.l+206, x2:pad.l+224, y1:10, y2:10, stroke:"var(--violet)", "stroke-width":2.5, "stroke-dasharray":"5,3"}));
+  svg.appendChild(el("text", {x:pad.l+230, y:14, fill:"var(--fg)", "font-size":11}, "Causal Onset Time (right)"));
+}
+
+function renderG4B() {
+  const svg = document.getElementById("svg-g4b");
+  const pad = {l:54, r:20, t:24, b:36}, W=540, H=250, pw=W-pad.l-pad.r, ph=H-pad.t-pad.b;
+  [0, 25, 50, 75, 100].forEach(t => {
+    const y = pad.t + ph*(1-t/100);
+    svg.appendChild(el("line", {x1:pad.l, x2:W-pad.r, y1:y, y2:y, stroke:"var(--border)", "stroke-dasharray":"2,3"}));
+    svg.appendChild(el("text", {x:pad.l-8, y:y+4, "text-anchor":"end", fill:"var(--muted)", "font-size":10, "font-family":"var(--mono)"}, t+"%"));
+  });
+  const xs = G4B_P.map(p => pad.l + (p/0.50)*pw);
+  G4B_WORLDS.forEach(ws => {
+    let d = "";
+    ws.forEach((v, i) => { d += (i===0?"M":"L") + xs[i] + "," + (pad.t + ph*(1-v/100)); });
+    svg.appendChild(el("path", {d, fill:"none", stroke:"var(--accent)", "stroke-width":1.2, opacity:"0.38"}));
+  });
+  let dm = "";
+  G4B_MEAN.forEach((v, i) => { dm += (i===0?"M":"L") + xs[i] + "," + (pad.t + ph*(1-v/100)); });
+  svg.appendChild(el("path", {d:dm, fill:"none", stroke:"var(--accent)", "stroke-width":2.8}));
+  G4B_MEAN.forEach((v, i) => {
+    const x = xs[i], y = pad.t + ph*(1-v/100);
+    svg.appendChild(el("circle", {cx:x, cy:y, r:4.2, fill:"var(--accent)"}));
+    svg.appendChild(el("text", {x: i===3 ? x-14 : x, y: i===3 ? y+16 : y-9, "text-anchor":"middle", fill:"var(--fg)", "font-size":10, "font-family":"var(--mono)"}, v.toFixed(1)+"%"));
+    svg.appendChild(el("text", {x:x, y:H-12, "text-anchor":"middle", fill:"var(--muted)", "font-size":10, "font-family":"var(--mono)"}, "p="+G4B_P[i].toFixed(2)));
+  });
+  svg.appendChild(el("text", {x:pad.l+4, y:14, fill:"var(--fg)", "font-size":11}, "Active DOF (%) vs Added Nonlocal Link Density (4 sealed worlds + mean)"));
+}
+
+renderG2("rms");
+renderG3();
+renderG4A();
+renderG4B();
+</script>
+</body>
+</html>
