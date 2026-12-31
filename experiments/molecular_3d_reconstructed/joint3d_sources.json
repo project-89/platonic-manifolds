@@ -1,0 +1,52 @@
+{
+  "study_id": "M3D-27",
+  "run_id": "joint3d01",
+  "hardware_execution": "Apple Silicon MPS (arm64, BF16, unified BATCH_SIZE=60 across Commit-1a and Commit-2)",
+  "commits": {
+    "commit_1a_screen_engine": "89946fc5839aefca93ba4e948bbe6134c3f51417",
+    "commit_1b_screen_receipt": "9969d007b8e0e25c76777ad8bf13bcd93f69d1a5"
+  },
+  "commit_1a_and_1b_pins_sha256": {
+    "experiments/molecular_3d_reconstructed/JOINT3D_SCREEN_PROTOCOL.md": "944d27f7b01ed2ff9367f8241128cb085947e0fcf0524dae230776ee2f271e9b",
+    "experiments/molecular_3d_reconstructed/JOINT3D_STAGE1_CODESIGN.md": "dabebe94949fecb3fbf98d566de2488d1247b15d192eda461176ded1c6bc351b",
+    "experiments/molecular_3d_reconstructed/joint3d_prompts.py": "3dd259fb033042ba410a6f789b0066ca383401e88fe3cc12e9d9b7cce9104bd4",
+    "experiments/molecular_3d_reconstructed/joint3d_engine.py": "56ebd44ca8eff555324591b82e0a5100baa11f049a4aee68d0a540a7f6b554f8",
+    "experiments/molecular_3d_reconstructed/joint3d_screen.py": "f5bb160e80b8615224e6f1ee6f6c922f814fab30723a3d030960a156d6864e71",
+    "results/molecular_3d_reconstructed/joint3d01/joint3d_screen_receipt.json": "5eb122fa24bd9ba8c4c172d132fc4ef1289060924225ba6c037d3cbc8a700448"
+  },
+  "lean_proof_pins_sha256": {
+    "experiments/molecular_3d_reconstructed/lean/Joint3DClosure.lean": "44dd13dec0ea9b19c791defac0efdbc531c14edd566aabf323583e4027588628"
+  },
+  "sealed_cohort_and_dose_pins_sha256": {
+    "results/molecular_3d_reconstructed/joint3d01/cohort_bundle.npz": "c494df3dd4a0fd7396eb7ed136851976c98f51685432981ebdcf40cf07b6f7fa",
+    "results/molecular_3d_reconstructed/joint3d01/doses_bundle.npz": "344fcbe201fb7b0bfa0bff675a0407ac40832350145b9a01d072c04c0fab00be",
+    "results/molecular_3d_reconstructed/joint3d01/cohort_lock.json": "c91af2428463cd33e749484da02d31f67d2932f00c40a3009724099bd7343b79"
+  },
+  "commit_1a_molecule_blind_outcomes": {
+    "qwen": {
+      "synth_joint8_stack_cr_ortho_12tpl": 0.3854,
+      "u0_self_parity_err": 0.0,
+      "full_b1_tail_lp_diff": 9.5367431640625e-07,
+      "kv_cache_2d_parity_mismatch": 0,
+      "optional_3d_tare_status": "UNAVAILABLE",
+      "track_b_gen_term_direct_equilateral_qualified": false,
+      "track_b_gen_term_direct_affine_qualified": false,
+      "track_b_gen_term_direct_affine_nm_qualified": false,
+      "track_b_fallback_center": [0.1875, 0.0],
+      "track_b_box2_meta_count_affine": 0
+    },
+    "olmo2": {
+      "synth_joint8_stack_cr_ortho_12tpl": 1.0,
+      "u0_self_parity_err": 0.0,
+      "full_b1_tail_lp_diff": 0.007446765899658203,
+      "kv_cache_2d_parity_mismatch": 0,
+      "optional_3d_tare_status": "UNAVAILABLE",
+      "track_b_gen_term_direct_equilateral_qualified": true,
+      "track_b_gen_term_direct_affine_qualified": true,
+      "track_b_gen_term_direct_affine_nm_qualified": true,
+      "track_b_selected_center": [0.75, 0.0],
+      "track_b_locked_historical_tare": [0.5625, -0.1875],
+      "track_b_locked_historical_oracle_hits": 3
+    }
+  }
+}
