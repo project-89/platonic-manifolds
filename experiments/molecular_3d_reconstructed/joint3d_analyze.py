@@ -449,6 +449,7 @@ def run_analysis(out_dir: Path = OUT_DIR, verify: bool = False) -> Dict[str, obj
         # Physical GPU reassignment replay checks (4 runs) + exact replay invariance + 9,999 within-order permutation test
         gpu_reass = []
         gpu_reass_pvals = []
+        gpu_replay_equiv_ok = True
         reassign_perms_m = gpu_meta["models"][mk]["track_a_diagnostics"].get("reassign_perms", {})
         for ri in range(4):
             rp_r = ta_npz[f"fam_a__delta_prim__reassign_{ri}"]
@@ -462,6 +463,8 @@ def run_analysis(out_dir: Path = OUT_DIR, verify: bool = False) -> Dict[str, obj
                     np.max(np.abs(rp_r - dp_live[perm_m])),
                     np.max(np.abs(rr_r - dr_live[perm_m])),
                 ))
+            if replay_err is None or replay_err > 1e-4:
+                gpu_replay_equiv_ok = False
             gpu_reass.append({"id": f"reassign_{ri}", "joint8": ev_r["joint8"], "vs_live": cmp_r, "replay_equiv_max_err": replay_err})
             gpu_reass_pvals.append(cmp_r["p_value"])
         perm_9999 = _reassignment_perm_test_track_a(dp_live, dr_live, true_idx, prim_ord, f"M3D-27/perm_a/{mk}")
@@ -488,7 +491,7 @@ def run_analysis(out_dir: Path = OUT_DIR, verify: bool = False) -> Dict[str, obj
         p_st = bernoulli_kl_upper_pval(ev_live["comp_stereo"], 0.75)
         p_reass_max = max(max(gpu_reass_pvals), perm_9999["p_value"])
 
-        det_ok_m = bool(synth_ok and diag_ok and off_ok and all_strata_pos)
+        det_ok_m = bool(synth_ok and diag_ok and off_ok and all_strata_pos and gpu_replay_equiv_ok)
         if not det_ok_m:
             j1_det_all_ok = False
         j1_pvals_all.extend([p_j8, p_bc, p_pol, p_chem, p_st, p_reass_max])
@@ -518,6 +521,7 @@ def run_analysis(out_dir: Path = OUT_DIR, verify: bool = False) -> Dict[str, obj
                 "diag_M_ge_75": diag_ok,
                 "offdiag_M_le_10": off_ok,
                 "all_order_strata_gt_unpatched": all_strata_pos,
+                "gpu_replay_equiv_ok": gpu_replay_equiv_ok,
             },
         }
     p_J1 = max(j1_pvals_all) if j1_det_all_ok else 1.0
@@ -567,8 +571,8 @@ def run_analysis(out_dir: Path = OUT_DIR, verify: bool = False) -> Dict[str, obj
     }
     j2_det_ok = bool(
         tb_olmo["eq_hist_tare_only"]["tile_mismatch_60"] == 0
-        and tb_olmo.get("eq_hist_tare_live_rev_mismatch", 0) == 0
-        and tb_olmo["eq_hist_tare_live"].get("tile_mismatch_unpatched", 0) == 0
+        and tb_olmo["eq_hist_tare_live_rev_mismatch"] == 0
+        and tb_olmo["unpatched"]["tile_mismatch_unpatched"] == 0
     )
     p_J2 = max(j2_pvals.values()) if j2_det_ok else 1.0
 
@@ -601,8 +605,8 @@ def run_analysis(out_dir: Path = OUT_DIR, verify: bool = False) -> Dict[str, obj
         }
         j3_det_ok = bool(
             tb_qwen["aff_screen_tare_only"]["tile_mismatch_60"] == 0
-            and tb_qwen.get("aff_screen_tare_live_rev_mismatch", 0) == 0
-            and tb_qwen["aff_screen_tare_live"].get("tile_mismatch_unpatched", 0) == 0
+            and tb_qwen["aff_screen_tare_live_rev_mismatch"] == 0
+            and tb_qwen["unpatched"]["tile_mismatch_unpatched"] == 0
         )
         p_J3 = max(j3_pvals.values()) if j3_det_ok else 1.0
     else:

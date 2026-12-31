@@ -21,11 +21,10 @@ standard axioms `[propext, Classical.choice, Quot.sound]` only):
 2. **Symmetric Löwdin Orthogonalization (`lowdin_*`):**
    - `lowdin_orthonormal`: Given `G = Vᵀ V = U diag(λ) Uᵀ` (`Uᵀ U = U Uᵀ = I`, `λ_i > 0`) and
      `S = U diag(λ_i^{-1/2}) Uᵀ`, the symmetric Löwdin transport `Q = V S` satisfies `Qᵀ Q = I`.
-   - `lowdin_inv_sqrt_unique`: Any symmetric positive-definite `S'` (represented in any orthogonal
-     eigenbasis with positive eigenvalues) satisfying `S' * S' = G⁻¹` is unique — in particular,
-     conjugating `S` by any orthogonal permutation matrix `P` yields the exact Löwdin inverse
-     square root of `Pᵀ G P`, giving exact column-permutation equivariance:
-     `lowdin_column_permutation_equivariant`: `(V P) (Pᵀ S P) = (V S) P`.
+   - `lowdin_column_permutation_equivariant`: Given any orthogonal permutation matrix `P`
+     (`Pᵀ P = P Pᵀ = I`) and transported eigenbasis `U' = Pᵀ U`, the transported Löwdin
+     inverse square root `S' = U' diag(λ_i^{-1/2}) U'ᵀ = Pᵀ S P` gives exact column-permutation
+     equivariance `(V P) S' = (V S) P`.
    - `lowdin_distortion_bound`: Under spectral cross-talk bound `∀ i, |λ_i - 1| ≤ ρ` with
      `0 ≤ ρ < 1`, for every vector `x ∈ ℝ^K`,
      `√(∑_d ((Q - V) x)_d^2) ≤ (ρ / (1 + √(1 - ρ))) * √(∑_j x_j^2)`.

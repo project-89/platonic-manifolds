@@ -112,3 +112,25 @@ def test_balanced_derangement_preserves_counts_and_has_zero_fixed_points() -> No
     ys = balanced_derangement_labels(y, "test_seed_1")
     assert np.sum(ys == 1.0) == 32 and np.sum(ys == -1.0) == 32
     assert not np.array_equal(ys, y)
+
+
+def test_track_b_historical_rbf_denominator_matches_prepare_py() -> None:
+    from experiments.molecular_3d_reconstructed.joint3d_physics import _std_rbf_2d
+
+    rng = np.random.default_rng(12345)
+    Xc = rng.standard_normal((24, 6))
+    Xt = rng.standard_normal((12, 6))
+    K_cc, K_tc = _std_rbf_2d(Xc, Xt)
+
+    mu = Xc.mean(axis=0, keepdims=True)
+    sd = np.maximum(Xc.std(axis=0, keepdims=True), 1e-8)
+    Zc = (Xc - mu) / sd
+    Zt = (Xt - mu) / sd
+    d2_cc = np.maximum(np.sum(Zc ** 2, axis=1, keepdims=True) + np.sum(Zc ** 2, axis=1, keepdims=True).T - 2.0 * (Zc @ Zc.T), 0.0)
+    d2_tc = np.maximum(np.sum(Zt ** 2, axis=1, keepdims=True) + np.sum(Zc ** 2, axis=1, keepdims=True).T - 2.0 * (Zt @ Zc.T), 0.0)
+    sc = max(float(np.sqrt(np.median(d2_cc[d2_cc > 0]))), 1.0)
+    # Exact historical molecular_2d_compositional_atlas/prepare.py:589 formula exp(-d^2 / sc)
+    expected_cc = 0.5 * (np.exp(-d2_cc / sc) + np.exp(-d2_cc / sc).T)
+    expected_tc = np.exp(-d2_tc / sc)
+    assert np.allclose(K_cc, expected_cc, atol=1e-15, rtol=0.0)
+    assert np.allclose(K_tc, expected_tc, atol=1e-15, rtol=0.0)

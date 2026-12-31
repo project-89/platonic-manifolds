@@ -113,3 +113,13 @@ def test_within_stratum_reassignments_and_gpu_perm_invariance() -> None:
     assert pb["observed_exact3"] == 1.0
     assert pb["p_value"] < 0.001
     assert pb["stratified_by"] == "halogen_element"
+
+
+def test_j2_j3_unpatched_tile_mismatch_and_j1_replay_equiv_enforced() -> None:
+    # Verify analyzer source inspects `unpatched.tile_mismatch_unpatched` (NOT patched arm) and enforces gpu_replay_equiv_ok!
+    from pathlib import Path
+
+    src = Path(__file__).with_name("joint3d_analyze.py").read_text(encoding="utf-8")
+    assert 'tb_olmo["unpatched"]["tile_mismatch_unpatched"] == 0' in src
+    assert 'tb_qwen["unpatched"]["tile_mismatch_unpatched"] == 0' in src
+    assert "and gpu_replay_equiv_ok" in src

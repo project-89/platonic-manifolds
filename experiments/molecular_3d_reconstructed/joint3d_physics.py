@@ -669,8 +669,10 @@ def _std_rbf_2d(Xc: np.ndarray, Xt: np.ndarray) -> Tuple[np.ndarray, np.ndarray]
     d2_tc = np.maximum(nt2 + nc2.T - 2.0 * (Zt @ Zc.T), 0.0)
     pos = d2_cc[d2_cc > 0]
     sc = max(float(np.sqrt(np.median(pos))) if len(pos) > 0 else 1.0, 1.0)
-    K_cc = np.exp(-d2_cc / (2.0 * sc * sc))
-    K_tc = np.exp(-d2_tc / (2.0 * sc * sc))
+    # Exact historical RBF denominator `exp(-d^2 / sc)` matching molecular_2d_compositional_atlas/prepare.py:589
+    # and probe_2d3d_prep.py:59 for bit-exact Track B J2 replication!
+    K_cc = np.exp(-d2_cc / sc)
+    K_tc = np.exp(-d2_tc / sc)
     return 0.5 * (K_cc + K_cc.T), K_tc
 
 

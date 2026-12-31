@@ -716,11 +716,66 @@ def _select_track_b_benzene_pairs(
     return cal_pairs, tst_pairs
 
 
+def _rebuild_track_b_doses_from_sealed_cohort(out_dir: Path) -> None:
+    """Strictly outcome-blind Track B dose regeneration from the existing sealed `cohort_bundle.npz`.
+
+    Preserves `cohort_bundle.npz` and ALL Track A/C arrays bit-exact; archives any prior
+    `doses_bundle.npz` as `doses_bundle_commit2a_superseded.npz` before writing the restored
+    historical-RBF Track B doses and updating `cohort_lock.json`. Zero test metrics inspected!
+    """
+    cohort_npz = out_dir / "cohort_bundle.npz"
+    doses_npz = out_dir / "doses_bundle.npz"
+    lock_path = out_dir / "cohort_lock.json"
+    require(cohort_npz.exists() and doses_npz.exists() and lock_path.exists(), "Missing sealed cohort artifacts")
+
+    lock_doc = json.loads(lock_path.read_text(encoding="utf-8"))
+    require(digest(cohort_npz) == lock_doc["cohort_bundle_sha256"], "cohort_bundle SHA mismatch")
+    old_doses_sha = digest(doses_npz)
+    superseded_path = out_dir / "doses_bundle_commit2a_superseded.npz"
+    if not superseded_path.exists():
+        superseded_path.write_bytes(doses_npz.read_bytes())
+
+    cohort = np.load(cohort_npz)
+    old_doses = np.load(doses_npz)
+    payload = {k: old_doses[k] for k in old_doses.files}
+
+    b_doses_4th = compute_track_b_2d_doses(
+        cohort["B_cal__ap"], cohort["B_cal__tt"], cohort["B_cal__gl"], cohort["B_cal__rs"],
+        cohort["B_test__ap"], cohort["B_test__tt"], cohort["B_test__gl"], cohort["B_test__rs"],
+        cohort["B_cal__g"], cohort["B_test__g"], apply_extra_sqrt=True,
+    )
+    b_doses_1st = compute_track_b_2d_doses(
+        cohort["B_cal__ap"], cohort["B_cal__tt"], cohort["B_cal__gl"], cohort["B_cal__rs"],
+        cohort["B_test__ap"], cohort["B_test__tt"], cohort["B_test__gl"], cohort["B_test__rs"],
+        cohort["B_cal__g"], cohort["B_test__g"], apply_extra_sqrt=False,
+    )
+    payload["B_test__u_live"] = b_doses_4th["u_live"]
+    payload["B_test__u_partner_exchange"] = b_doses_4th["u_partner_exchange"]
+    payload["B_test__u_cal_swap"] = b_doses_4th["u_cal_swap"]
+    payload["B_test__u_live_single_sqrt"] = b_doses_1st["u_live"]
+    np.savez_compressed(doses_npz, **payload)
+
+    new_doses_sha = digest(doses_npz)
+    lock_doc["superseded_commit2a_doses_bundle_sha256"] = old_doses_sha
+    lock_doc["doses_bundle_sha256"] = new_doses_sha
+    lock_doc["track_b_rbf_formula"] = "exp(-d2 / sc) [restored historical molecular_2d_compositional_atlas/prepare.py:589]"
+    lock_path.write_text(json.dumps(lock_doc, indent=2) + "\n", encoding="utf-8")
+    print(f"[REBUILT Track B doses only (cohort & Track A/C bit-exact)]", flush=True)
+    print(f"  superseded_doses sha256={old_doses_sha}", flush=True)
+    print(f"  new doses_bundle sha256={new_doses_sha}", flush=True)
+    print(f"  new cohort_lock  sha256={digest(lock_path)}", flush=True)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="M3D-27 (joint3d01) Cohort Miner & Label-Free Dose Exporter")
     ap.add_argument("--workers", type=int, default=max(4, min(10, os.cpu_count() or 8)))
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    ap.add_argument("--rebuild-track-b-doses", action="store_true")
     args = ap.parse_args()
+
+    if args.rebuild_track_b_doses:
+        _rebuild_track_b_doses_from_sealed_cohort(args.out_dir)
+        return
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     sources = json.loads(M3D26_SOURCES_PATH.read_text(encoding="utf-8"))
