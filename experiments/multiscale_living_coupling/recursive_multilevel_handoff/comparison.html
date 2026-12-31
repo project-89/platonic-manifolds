@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment MS-3 — Recursive Multi-Level Living Wave Hierarchy &amp; Sparse Speedup</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    color: var(--foreground, #e5e7eb);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .dash {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi {
+    background: var(--card, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    border-radius: var(--radius, 10px);
+    padding: 12px 13px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted-foreground, #9ca3af);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    margin-bottom: 4px;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+  }
+  .c-blue { color: var(--chart-1, #38bdf8); }
+  .c-green { color: var(--success, #22c55e); }
+  .c-amber { color: var(--warning, #f59e0b); }
+  .c-purple { color: var(--chart-5, #a78bfa); }
+  .c-red { color: var(--destructive, #ef4444); }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .panel {
+    background: var(--card, rgba(255, 255, 255, 0.04));
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
+    border-radius: var(--radius, 10px);
+    padding: 14px 15px 12px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--foreground, #f3f4f6);
+  }
+  .badge {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-pass {
+    background: rgba(34, 197, 94, 0.15);
+    color: var(--success, #22c55e);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+  }
+  .badge-warn {
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--warning, #f59e0b);
+    border: 1px solid rgba(245, 158, 11, 0.38);
+  }
+  .panel-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    margin-bottom: 8px;
+  }
+  svg.chart {
+    width: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .ax-lbl {
+    fill: var(--muted-foreground, #9ca3af);
+    font-size: 10px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .val-lbl {
+    fill: var(--foreground, #f3f4f6);
+    font-size: 10px;
+    font-weight: 600;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .grid-line {
+    stroke: var(--border, rgba(255, 255, 255, 0.10));
+    stroke-width: 1;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+    font-size: 10.5px;
+    color: var(--muted-foreground, #9ca3af);
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .foot-note {
+    font-size: 10.5px;
+    color: var(--muted-foreground, #9ca3af);
+    padding: 0 2px;
+    line-height: 1.45;
+  }
+  @media (max-width: 580px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="dash">
+
+  <!-- 4 KPI Cards -->
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">256&times;256 Wall-Clock Speedup</div>
+      <div class="kpi-val c-blue">9.42&times; / 8.02&times;</div>
+      <div class="kpi-sub">Uniform / het slab (1-thread; 4.15&ndash;4.55&times; vs 2-lvl)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">256&times;256 Compression</div>
+      <div class="kpi-val c-green">12.8&times; / 53.9&times;</div>
+      <div class="kpi-sub">0-omission mem / force evals (1.51% active DOF)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Interface Weighted Lift</div>
+      <div class="kpi-val c-purple">16W / 0L</div>
+      <div class="kpi-sub">1.275&times; vs unweighted MS-2 &middot; 6.24&times; vs rigid</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Audited Sealed Status</div>
+      <div class="kpi-val c-amber">45 / 46</div>
+      <div class="kpi-sub">3/4 gates &middot; 14/14 Holm PASS &middot; 12/12 Lean 4</div>
+    </div>
+  </div>
+
+  <!-- Row 1: Speedup Curve + Gate 2 Recursive Kinetic Paradox -->
+  <div class="grid-2">
+
+    <!-- Panel 1: Single-Threaded Wall-Clock Speedup Scaling -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">1. Live Wall-Clock Speedup vs. Dense Fine GT</div>
+        <span class="badge badge-pass">BENCH PASS 6/6</span>
+      </div>
+      <div class="panel-sub">Single-threaded A-B-C / C-B-A medians (including all splits, merges &amp; rebuilds)</div>
+      <svg class="chart" viewBox="0 0 320 185" height="185" role="img" aria-label="Wall-clock speedup across lattice sizes">
+        <!-- Grid lines y = 0, 2.5, 5, 7.5, 10 (y_px = 152 - val * 13.5) -->
+        <line class="grid-line" x1="36" y1="152" x2="308" y2="152" />
+        <line class="grid-line" x1="36" y1="118.25" x2="308" y2="118.25" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="36" y1="84.5" x2="308" y2="84.5" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="36" y1="50.75" x2="308" y2="50.75" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="36" y1="17" x2="308" y2="17" />
+        <text class="ax-lbl" x="30" y="155" text-anchor="end">0&times;</text>
+        <text class="ax-lbl" x="30" y="121" text-anchor="end">2.5&times;</text>
+        <text class="ax-lbl" x="30" y="88" text-anchor="end">5&times;</text>
+        <text class="ax-lbl" x="30" y="54" text-anchor="end">7.5&times;</text>
+        <text class="ax-lbl" x="30" y="20" text-anchor="end">10&times;</text>
+
+        <!-- 1x baseline -->
+        <line x1="36" y1="138.5" x2="308" y2="138.5" stroke="var(--muted-foreground, #6b7280)" stroke-width="1" stroke-dasharray="2,2" />
+
+        <!-- Bars: 5 groups centered at x = 64, 118, 172, 228, 282 -->
+        <!-- Group 1: 64^2 unif: 3lvl 1.10, 2lvl 1.24 -->
+        <rect x="49" y="137.15" width="14" height="14.85" rx="2.5" fill="var(--chart-1, #38bdf8)" />
+        <rect x="65" y="135.26" width="14" height="16.74" rx="2.5" fill="var(--muted-foreground, #64748b)" opacity="0.65" />
+        <text class="val-lbl" x="56" y="133" text-anchor="middle">1.1</text>
+        <text class="ax-lbl" x="64" y="167" text-anchor="middle">64&sup2;</text>
+        <text class="ax-lbl" x="64" y="179" text-anchor="middle">unif</text>
+
+        <!-- Group 2: 128^2 unif: 3lvl 3.67, 2lvl 1.66 -->
+        <rect x="103" y="102.45" width="14" height="49.55" rx="2.5" fill="var(--chart-1, #38bdf8)" />
+        <rect x="119" y="129.59" width="14" height="22.41" rx="2.5" fill="var(--muted-foreground, #64748b)" opacity="0.65" />
+        <text class="val-lbl" x="110" y="98" text-anchor="middle">3.67</text>
+        <text class="ax-lbl" x="118" y="167" text-anchor="middle">128&sup2;</text>
+        <text class="ax-lbl" x="118" y="179" text-anchor="middle">unif</text>
+
+        <!-- Group 3: 128^2 slab: 3lvl 2.79, 2lvl 1.33 -->
+        <rect x="157" y="114.34" width="14" height="37.66" rx="2.5" fill="var(--chart-5, #a78bfa)" />
+        <rect x="173" y="134.05" width="14" height="17.95" rx="2.5" fill="var(--muted-foreground, #64748b)" opacity="0.65" />
+        <text class="val-lbl" x="164" y="110" text-anchor="middle">2.79</text>
+        <text class="ax-lbl" x="172" y="167" text-anchor="middle">128&sup2;</text>
+        <text class="ax-lbl" x="172" y="179" text-anchor="middle">slab</text>
+
+        <!-- Group 4: 256^2 unif: 3lvl 9.42, 2lvl 2.27 -->
+        <rect x="213" y="24.83" width="14" height="127.17" rx="2.5" fill="var(--chart-1, #38bdf8)" />
+        <rect x="229" y="121.35" width="14" height="30.65" rx="2.5" fill="var(--muted-foreground, #64748b)" opacity="0.65" />
+        <text class="val-lbl" x="220" y="20" text-anchor="middle">9.42&times;</text>
+        <text class="ax-lbl" x="228" y="167" text-anchor="middle">256&sup2;</text>
+        <text class="ax-lbl" x="228" y="179" text-anchor="middle">unif</text>
+
+        <!-- Group 5: 256^2 slab: 3lvl 8.02, 2lvl 1.76 -->
+        <rect x="267" y="43.73" width="14" height="108.27" rx="2.5" fill="var(--chart-5, #a78bfa)" />
+        <rect x="283" y="128.24" width="14" height="23.76" rx="2.5" fill="var(--muted-foreground, #64748b)" opacity="0.65" />
+        <text class="val-lbl" x="274" y="39" text-anchor="middle">8.02&times;</text>
+        <text class="ax-lbl" x="282" y="167" text-anchor="middle">256&sup2;</text>
+        <text class="ax-lbl" x="282" y="179" text-anchor="middle">slab</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#38bdf8)"></span>3-lvl uniform</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-5,#a78bfa)"></span>3-lvl het slab</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground,#64748b);opacity:0.65"></span>2-lvl baseline</span>
+      </div>
+    </div>
+
+    <!-- Panel 2: Gate 2 Recursive 3-Level Equal-DOF Error & 2-Stage Kinetic Paradox -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">2. Gate 2 (128&sup2;): Equal-DOF Terminal Error</div>
+        <span class="badge badge-pass">PASS 12/12</span>
+      </div>
+      <div class="panel-sub">16 sealed worlds &middot; 5/5 Holm 16W/0L (p = 7.6e-5) &middot; lower is better</div>
+      <svg class="chart" viewBox="0 0 320 185" height="185" role="img" aria-label="Gate 2 equal-DOF terminal error energy comparison">
+        <!-- Horizontal bars: max 24 for first 3, with callout for uniform_l2=60.89 -->
+        <!-- Scale: x_start = 104, width_max = 172 for 22.0 -->
+        <line class="grid-line" x1="104" y1="12" x2="104" y2="152" />
+        <line class="grid-line" x1="143" y1="12" x2="143" y2="152" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="182" y1="12" x2="182" y2="152" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="221" y1="12" x2="221" y2="152" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="260" y1="12" x2="260" y2="152" stroke-dasharray="3,3" />
+
+        <text class="ax-lbl" x="104" y="166" text-anchor="middle">0</text>
+        <text class="ax-lbl" x="143" y="166" text-anchor="middle">5</text>
+        <text class="ax-lbl" x="182" y="166" text-anchor="middle">10</text>
+        <text class="ax-lbl" x="221" y="166" text-anchor="middle">15</text>
+        <text class="ax-lbl" x="260" y="166" text-anchor="middle">20</text>
+        <text class="ax-lbl" x="182" y="179" text-anchor="middle">Terminal Mechanical Error E_rad / E_highk</text>
+
+        <!-- Row 1: 3lvl_kn (12.74 E_rad, 9.84 E_highk) -->
+        <text class="ax-lbl" x="98" y="31" text-anchor="end">3-lvl KN (&Delta;T=0)</text>
+        <rect x="104" y="18" width="99.6" height="11" rx="2.5" fill="var(--success, #22c55e)" />
+        <rect x="104" y="31" width="76.9" height="9" rx="2" fill="var(--chart-1, #38bdf8)" opacity="0.85" />
+        <text class="val-lbl" x="208" y="27">12.74</text>
+        <text class="ax-lbl" x="185" y="39">9.84</text>
+
+        <!-- Row 2: 3lvl_full_mm (14.64 E_rad, 11.34 E_highk) -->
+        <text class="ax-lbl" x="98" y="69" text-anchor="end">3-lvl Full (&Delta;T&gt;0)</text>
+        <rect x="104" y="56" width="114.5" height="11" rx="2.5" fill="var(--warning, #f59e0b)" />
+        <rect x="104" y="69" width="88.7" height="9" rx="2" fill="var(--chart-1, #38bdf8)" opacity="0.6" />
+        <text class="val-lbl" x="223" y="65">14.64</text>
+        <text class="ax-lbl" x="197" y="77">11.34</text>
+
+        <!-- Row 3: rigid_mm (20.38 E_rad, 17.25 E_highk) -->
+        <text class="ax-lbl" x="98" y="107" text-anchor="end">Rigid Flat (MM)</text>
+        <rect x="104" y="94" width="159.3" height="11" rx="2.5" fill="var(--destructive, #ef4444)" />
+        <rect x="104" y="107" width="134.9" height="9" rx="2" fill="var(--destructive, #ef4444)" opacity="0.55" />
+        <text class="val-lbl" x="268" y="103">20.38</text>
+        <text class="ax-lbl" x="243" y="115">17.25</text>
+
+        <!-- Row 4: uniform_l2 (60.89 clipped bar) -->
+        <text class="ax-lbl" x="98" y="141" text-anchor="end">Uniform L2</text>
+        <rect x="104" y="131" width="166" height="12" rx="2.5" fill="var(--muted-foreground, #64748b)" opacity="0.45" />
+        <text class="val-lbl" x="274" y="141">60.9</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--success,#22c55e)"></span>E_rad (KN 1.60&times; vs rigid)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1,#38bdf8)"></span>E_highk (1.75&times; vs rigid)</span>
+      </div>
+    </div>
+
+    <!-- Panel 3: Gate 3 Heterogeneous Interface Lift (Weighted vs Unweighted vs Rigid) -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">3. Gate 3: Interface-Straddling Split Error</div>
+        <span class="badge badge-pass">HOLM 16W/0L</span>
+      </div>
+      <div class="panel-sub">40-bond heterogeneous elastic mismatch across r_fast=22 / r_slow=7.5 (lower is better)</div>
+      <svg class="chart" viewBox="0 0 320 185" height="185" role="img" aria-label="Gate 3 weighted vs unweighted vs rigid interface split error">
+        <!-- Y axis: 0 to 0.35 (y_px = 150 - val * 380) -->
+        <line class="grid-line" x1="42" y1="150" x2="308" y2="150" />
+        <line class="grid-line" x1="42" y1="112" x2="308" y2="112" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="42" y1="74" x2="308" y2="74" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="42" y1="36" x2="308" y2="36" stroke-dasharray="3,3" />
+        <text class="ax-lbl" x="36" y="153" text-anchor="end">0.00</text>
+        <text class="ax-lbl" x="36" y="115" text-anchor="end">0.10</text>
+        <text class="ax-lbl" x="36" y="77" text-anchor="end">0.20</text>
+        <text class="ax-lbl" x="36" y="39" text-anchor="end">0.30</text>
+
+        <!-- Group 1: Oblique Slab (8 worlds): W=0.0460, U=0.0554, R=0.2499 -->
+        <rect x="64" y="132.5" width="24" height="17.5" rx="2.5" fill="var(--success, #22c55e)" />
+        <rect x="92" y="128.9" width="24" height="21.1" rx="2.5" fill="var(--warning, #f59e0b)" />
+        <rect x="120" y="55.0" width="24" height="95.0" rx="2.5" fill="var(--destructive, #ef4444)" />
+        <text class="val-lbl" x="76" y="128" text-anchor="middle">.046</text>
+        <text class="val-lbl" x="104" y="124" text-anchor="middle">.055</text>
+        <text class="val-lbl" x="132" y="50" text-anchor="middle">.250</text>
+        <text class="ax-lbl" x="104" y="166" text-anchor="middle">Oblique Slab (8)</text>
+        <text class="ax-lbl" x="104" y="178" text-anchor="middle">1.21&times; U &middot; 5.4&times; R</text>
+
+        <!-- Group 2: Focusing Lens (8 worlds): W=0.0458, U=0.0616, R=0.3227 -->
+        <rect x="194" y="132.6" width="24" height="17.4" rx="2.5" fill="var(--success, #22c55e)" />
+        <rect x="222" y="126.6" width="24" height="23.4" rx="2.5" fill="var(--warning, #f59e0b)" />
+        <rect x="250" y="27.4" width="24" height="122.6" rx="2.5" fill="var(--destructive, #ef4444)" />
+        <text class="val-lbl" x="206" y="128" text-anchor="middle">.046</text>
+        <text class="val-lbl" x="234" y="122" text-anchor="middle">.062</text>
+        <text class="val-lbl" x="262" y="22" text-anchor="middle">.323</text>
+        <text class="ax-lbl" x="234" y="166" text-anchor="middle">Focusing Lens (8)</text>
+        <text class="ax-lbl" x="234" y="178" text-anchor="middle">1.35&times; U &middot; 7.0&times; R</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--success,#22c55e)"></span>Weighted KKT (MS-3)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--warning,#f59e0b)"></span>Unweighted (MS-2)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--destructive,#ef4444)"></span>Rigid Flat</span>
+      </div>
+    </div>
+
+    <!-- Panel 4: Honest Gate 3 Single-Check Failure & Causal Localization -->
+    <div class="panel">
+      <div class="panel-head">
+        <div class="panel-title">4. Honest Single-Check Miss Diagnosis</div>
+        <span class="badge badge-warn">15W/1L &middot; FAIL 1/46</span>
+      </div>
+      <div class="panel-sub">Gate 3 living vs. frozen k_act_rms: 15/16 win (1.41&ndash;3.85&times;), 1 outlier swaps on step 219</div>
+      <svg class="chart" viewBox="0 0 320 185" height="185" role="img" aria-label="Gate 3 living vs frozen active bond RMS and causal outlier diagnosis">
+        <!-- Horizontal bars, scale 0 to 0.42 (x_start = 114, width = 166 -> 395 px/unit) -->
+        <line class="grid-line" x1="114" y1="12" x2="114" y2="152" />
+        <line class="grid-line" x1="153.5" y1="12" x2="153.5" y2="152" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="193" y1="12" x2="193" y2="152" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="232.5" y1="12" x2="232.5" y2="152" stroke-dasharray="3,3" />
+        <line class="grid-line" x1="272" y1="12" x2="272" y2="152" stroke-dasharray="3,3" />
+        <text class="ax-lbl" x="114" y="166" text-anchor="middle">0.0</text>
+        <text class="ax-lbl" x="153.5" y="166" text-anchor="middle">0.1</text>
+        <text class="ax-lbl" x="193" y="166" text-anchor="middle">0.2</text>
+        <text class="ax-lbl" x="232.5" y="166" text-anchor="middle">0.3</text>
+        <text class="ax-lbl" x="272" y="166" text-anchor="middle">0.4</text>
+        <text class="ax-lbl" x="166" y="179" text-anchor="middle">Active-Core Bond RMS (lower better)</text>
+
+        <!-- Row 1: 15 other worlds mean: Living 0.0295, Frozen 0.0578 -->
+        <text class="ax-lbl" x="108" y="30" text-anchor="end">Other 15 Worlds</text>
+        <rect x="114" y="17" width="11.7" height="10" rx="2" fill="var(--success, #22c55e)" />
+        <rect x="114" y="29" width="22.8" height="10" rx="2" fill="var(--muted-foreground, #64748b)" opacity="0.75" />
+        <text class="val-lbl" x="142" y="32">0.030 vs 0.058 (1.96&times;)</text>
+
+        <!-- Row 2: All 16 worlds mean (immutable): Living 0.0514, Frozen 0.0561 -->
+        <text class="ax-lbl" x="108" y="68" text-anchor="end">All 16 (Sealed)</text>
+        <rect x="114" y="55" width="20.3" height="10" rx="2" fill="var(--warning, #f59e0b)" />
+        <rect x="114" y="67" width="22.2" height="10" rx="2" fill="var(--muted-foreground, #64748b)" opacity="0.75" />
+        <text class="val-lbl" x="142" y="70">0.051 vs 0.056 (1.09&times;)</text>
+
+        <!-- Row 3: Outlier 5200256 original: Living 0.3803, Frozen 0.0305 -->
+        <text class="ax-lbl" x="108" y="106" text-anchor="end">5200256 (Orig)</text>
+        <rect x="114" y="93" width="150.2" height="10" rx="2" fill="var(--destructive, #ef4444)" />
+        <rect x="114" y="105" width="12.1" height="10" rx="2" fill="var(--muted-foreground, #64748b)" opacity="0.75" />
+        <text class="val-lbl" x="268" y="102">0.380</text>
+        <text class="ax-lbl" x="131" y="114">0.031</text>
+
+        <!-- Row 4: Outlier 5200256 swapped block (12,16) at step 219: Living 0.0256, Frozen 0.3809 -->
+        <text class="ax-lbl" x="108" y="144" text-anchor="end">5200256 (Swap*)</text>
+        <rect x="114" y="131" width="10.1" height="10" rx="2" fill="var(--success, #22c55e)" />
+        <rect x="114" y="143" width="150.5" height="10" rx="2" fill="var(--muted-foreground, #64748b)" opacity="0.75" />
+        <text class="ax-lbl" x="129" y="140">0.026</text>
+        <text class="val-lbl" x="268" y="152">0.381</text>
+      </svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--success,#22c55e)"></span>Living CLR</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--destructive,#ef4444)"></span>Coarse k_int outlier</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--muted-foreground,#64748b);opacity:0.75"></span>Frozen control</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="foot-note">
+    <strong>Provenance:</strong> PIN <code>68ab6a73</code> &rarr; immutable ARCHIVE <code>fe119290</code> (47 unseen sealed worlds + 1 formal spot panel, bit-exact replay 4/4 SHA-256).
+    *Swap diagnostic is Astra&rsquo;s post-run exploratory counterfactual on block (12, 16) at step 219 (no confirmatory credit; sealed verdict remains immutable FAIL 3/4, 45/46, 14/14 Holm PASS).
+  </div>
+
+</div>
+</body>
+</html>
