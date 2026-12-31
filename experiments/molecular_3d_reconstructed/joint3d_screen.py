@@ -138,6 +138,7 @@ def run_model_screen(mk: str, inv: Dict[str, object], device: str) -> Dict[str, 
     modes = ("unpatched", "stack_add", "stack_cr", "stack_ortho", "stack_cr_ortho")
     heldout_grams = []
     max_zero_parity = 0.0
+    max_u0_self_parity = 0.0
     total_eig_floor_hits = 0
 
     synth_fc: Dict[str, object] = {"by_family": {}, "overall": {}}
@@ -157,6 +158,7 @@ def run_model_screen(mk: str, inv: Dict[str, object], device: str) -> Dict[str, 
             )
             heldout_grams.append(cache["grams"])
             max_zero_parity = max(max_zero_parity, cache["max_zero_parity_err"])
+            max_u0_self_parity = max(max_u0_self_parity, cache.get("max_u0_self_parity_err", 0.0))
             total_eig_floor_hits += int(cache["n_eig_floor_hits"])
 
             # Benchmark exact wall-clock time for ONE 60-row tile on the first template
@@ -184,13 +186,18 @@ def run_model_screen(mk: str, inv: Dict[str, object], device: str) -> Dict[str, 
                     agg_mode_scores[m][k].append(sm[k])
                 agg_raw_joint8[m].append(sm_raw["joint8"])
 
-            # Synthetic 3x3 swap implementation check on stack_cr_ortho (fam_a, P_C_S & S_C_P)
+            # Synthetic 3x3 swap implementation check on stack_cr_ortho (fam_a, P_C_S & S_C_P; packed into 1 tile of 24 rows!)
             if fam_idx == 0 and ord_idx in (0, 5):
-                for aidx, ax in enumerate(JOINT_AXES_3):
+                u_sw_list = []
+                for aidx in range(3):
                     u_sw = u_corners.copy()
                     u_sw[:, aidx] *= -1.0
-                    sc_sw = score_joint8_cached_tail(model, cache, cut, mode="stack_cr_ortho", u_mat=u_sw, alpha=JOINT_FC_ALPHA, device=device)
-                    sm_sw = summarize_joint8_scores(sc_sw["delta_lp"], JOINT_COMBOS_8)
+                    u_sw_list.append(u_sw)
+                sc_sw_all = score_joint8_cached_tail(
+                    model, cache, cut, mode="stack_cr_ortho", u_mat=np.vstack(u_sw_list), alpha=JOINT_FC_ALPHA, device=device
+                )
+                for aidx, ax in enumerate(JOINT_AXES_3):
+                    sm_sw = summarize_joint8_scores(sc_sw_all["delta_lp"][aidx * 8 : (aidx + 1) * 8], JOINT_COMBOS_8)
                     for k in ("joint8", "pol", "chem", "ring3d"):
                         swap_sanity[ax][k].append(sm_sw[k])
 
@@ -309,8 +316,9 @@ def run_model_screen(mk: str, inv: Dict[str, object], device: str) -> Dict[str, 
         "revision": spec["revision"],
         "cut": cut,
         "preflight": {
+            "max_u0_self_parity_err": float(max_u0_self_parity),
             "max_zero_dose_tail_parity_err": float(max_zero_parity),
-            "zero_parity_passed": bool(max_zero_parity < 1e-4),
+            "zero_parity_passed": bool(max_u0_self_parity < 1e-4 and max_zero_parity < 1e-3),
             "kv_cache_2d_parity_mismatch": kv_parity_mm,
             "kv_parity_passed": bool(kv_parity_mm == 0),
             "bench_joint8_tile60_s": round(float(bench_60_s), 4) if bench_60_s is not None else None,

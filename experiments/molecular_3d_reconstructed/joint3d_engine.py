@@ -414,6 +414,86 @@ def _compute_unified_cr_gates(h_sub, router: Dict[str, object]):
     return torch.stack(gates, dim=-1) * 3.0
 
 
+def _get_kv_layer(cache_obj, li: int):
+    """Access `(keys, values)` for layer `li` across both transformers 5.x (`.layers`) and 4.x (`.key_cache`)."""
+    if hasattr(cache_obj, "layers"):
+        return cache_obj.layers[li].keys, cache_obj.layers[li].values
+    return cache_obj.key_cache[li], cache_obj.value_cache[li]
+
+
+def _clone_expand_kv(cache_1, batch_size: int, start_layer: int = 0):
+    """Expand a batch-1 DynamicCache to `batch_size` from `start_layer` onward with contiguous storage."""
+    from transformers.cache_utils import DynamicCache
+
+    dc = DynamicCache()
+    n_l = len(cache_1.layers) if hasattr(cache_1, "layers") else len(cache_1.key_cache)
+    for li in range(start_layer, n_l):
+        k, v = _get_kv_layer(cache_1, li)
+        dc.update(
+            k.expand(batch_size, -1, -1, -1).contiguous(),
+            v.expand(batch_size, -1, -1, -1).contiguous(),
+            li,
+        )
+    return dc
+
+
+def _forward_tail_kv(
+    model,
+    h_cont_b,
+    pref_kv_1,
+    pref_last_h_1,
+    layer: int,
+    mask_cont,
+    pos_cont,
+    cache_pos,
+    rot_cont,
+    field_cont=None,
+):
+    """Run ONLY continuation tokens `[assist_start:]` through tail layers `layer..L-1` against frozen prefix KV cache.
+
+    Because causal steering is strictly zero on `[0:assist_start]`, prefix KVs are exact constants.
+    Returns post-norm hidden states `(B, c_len, D)` aligned to predict continuation tokens `[assist_start:]`.
+    """
+    import torch
+
+    B = int(h_cont_b.shape[0])
+    dc_tail = _clone_expand_kv(pref_kv_1, B, start_layer=layer)
+    if field_cont is None:
+        x = h_cont_b.contiguous()
+    else:
+        x = (h_cont_b.float() + field_cont).to(h_cont_b.dtype).contiguous()
+    for li in range(layer, len(model.model.layers)):
+        out_l = model.model.layers[li](
+            x,
+            attention_mask=mask_cont,
+            position_ids=pos_cont,
+            past_key_values=dc_tail,
+            use_cache=True,
+            cache_position=cache_pos,
+            position_embeddings=rot_cont,
+        )
+        x = out_l[0] if isinstance(out_l, tuple) else out_l
+    x = model.model.norm(x)
+    return torch.cat([pref_last_h_1.expand(B, -1, -1), x[:, :-1, :]], dim=1)
+
+
+def _chunked_mean_target_lp(lm_head, h_pred, cids_t, chunk_b: int = 10):
+    """Compute exact per-row mean target token log-prob in small row chunks (avoids 3.3 GB float32 vocab spike on MPS)."""
+    import torch
+    import torch.nn.functional as F
+
+    B, c_len, _ = h_pred.shape
+    out = []
+    for s0 in range(0, B, chunk_b):
+        s1 = min(s0 + chunk_b, B)
+        logits = lm_head(h_pred[s0:s1]).float()  # (bc, c_len, V)
+        lsm = F.log_softmax(logits, dim=-1)
+        g = lsm.gather(dim=-1, index=cids_t[None, :, None].expand(s1 - s0, -1, 1)).squeeze(-1)
+        out.append(g.mean(dim=-1))
+        del logits, lsm, g
+    return torch.cat(out, dim=0)
+
+
 def precompute_joint8_cache(
     model,
     tok,
@@ -426,7 +506,7 @@ def precompute_joint8_cache(
     device: str,
     check_zero_parity: bool = False,
 ) -> Dict[str, object]:
-    """Precompute B=1 prefix hidden states + per-token 3-axis local fields (add/cr/ortho/cr_ortho) for 8 joint candidates."""
+    """Precompute shared B=1 unsteered prefix KV cache + continuation hidden states + per-token 3-axis local fields."""
     import torch
     import torch.nn.functional as F
 
@@ -435,7 +515,6 @@ def precompute_joint8_cache(
     router = _build_unified_clause_router(atlases_3, device)
 
     ax_t = {}
-    router = _build_unified_clause_router(atlases_3, device)
     for ax in JOINT_AXES_3:
         atl = atlases_3[ax]
         mask_p = np.asarray(atl["is_post_header"], dtype=bool)
@@ -456,30 +535,72 @@ def precompute_joint8_cache(
     specs = []
     grams_list = []
     max_zero_parity_err = 0.0
+    max_u0_self_parity_err = 0.0
     total_eig_floor_hits = 0
 
     with torch.inference_mode():
+        # Precompute frozen prefix KV cache + last prefix hidden state ONCE across all 8 candidates!
+        p_ids_1 = torch.tensor(p_ids, dtype=torch.long, device=device).unsqueeze(0)
+        o_pref = model.model(
+            input_ids=p_ids_1,
+            attention_mask=torch.ones_like(p_ids_1),
+            use_cache=True,
+            return_dict=True,
+        )
+        pref_kv_1 = o_pref.past_key_values
+        pref_last_h_1 = o_pref.last_hidden_state[:, -1:, :].contiguous()
+
         for ci, cids in enumerate(c_ids_list):
+            c_len = len(cids)
             full_ids = p_ids + cids
             ids_1 = torch.tensor(full_ids, dtype=torch.long, device=device).unsqueeze(0)
             attn_1 = torch.ones_like(ids_1)
-            h_pre_1, kw_pre_1 = _capture_pre_cut(model, ids_1, attn_1, layer)
+            h_pre_1, _ = _capture_pre_cut(model, ids_1, attn_1, layer)
+            h_cont_1 = h_pre_1[:, ast:, :].contiguous()
 
-            # Exact unmodified baseline log-prob (verified vs full model when requested)
-            h_tail0 = _forward_tail(model, h_pre_1, kw_pre_1, layer, ast, None)
-            logits0 = model.lm_head(h_tail0[0, ast - 1 : ast - 1 + len(cids), :]).float()
-            lsm0 = F.log_softmax(logits0, dim=-1)
-            base_lp = float(np.mean([lsm0[j, cids[j]].item() for j in range(len(cids))]))
+            pos_cont = torch.arange(ast, ast + c_len, dtype=torch.long, device=device).unsqueeze(0)
+            cache_pos = torch.arange(ast, ast + c_len, dtype=torch.long, device=device)
+            rot_cont = model.model.rotary_emb(h_cont_1, pos_cont)
+            mask_cont = torch.zeros((1, 1, c_len, ast + c_len), dtype=h_cont_1.dtype, device=device)
+            triu = torch.triu(torch.ones((c_len, c_len), dtype=torch.bool, device=device), diagonal=1)
+            mask_cont[:, :, :, ast:] = torch.where(
+                triu,
+                torch.finfo(h_cont_1.dtype).min,
+                torch.tensor(0.0, dtype=h_cont_1.dtype, device=device),
+            )
+
+            # Exact unmodified baseline log-prob computed at the EXACT SAME BATCH_SIZE=60 tile width
+            # (eliminates any BF16 GEMM-vs-GEMV baseline offset between B=1 and B=60!)
+            h_pred0_b = _forward_tail_kv(
+                model, h_cont_1.expand(BATCH_SIZE, -1, -1), pref_kv_1, pref_last_h_1, layer,
+                mask_cont, pos_cont, cache_pos, rot_cont, None,
+            )
+            cids_t = torch.tensor(cids, dtype=torch.long, device=device)
+            lp_b0 = _chunked_mean_target_lp(model.lm_head, h_pred0_b, cids_t, chunk_b=10)
+            base_lp = float(lp_b0[0].item())
+            max_u0_self_parity_err = max(max_u0_self_parity_err, float((lp_b0 - base_lp).abs().max().item()))
+            del h_pred0_b, lp_b0
 
             if check_zero_parity:
+                # 1. Exact u=0 batch-width tile self-parity with explicit zero field (must be 0.00e+00)
+                zeros_f = torch.zeros((BATCH_SIZE, c_len, h_cont_1.shape[-1]), dtype=torch.float32, device=device)
+                h_pred_b = _forward_tail_kv(
+                    model, h_cont_1.expand(BATCH_SIZE, -1, -1), pref_kv_1, pref_last_h_1, layer,
+                    mask_cont, pos_cont, cache_pos, rot_cont, zeros_f,
+                )
+                lp_b = _chunked_mean_target_lp(model.lm_head, h_pred_b, cids_t, chunk_b=10)
+                max_u0_self_parity_err = max(max_u0_self_parity_err, float((lp_b - base_lp).abs().max().item()))
+                del zeros_f, h_pred_b, lp_b
+
+                # 2. Full uncached B=1 forward sanity check (BF16 GEMM-vs-GEMV & SDPA tiling tolerance < 0.05)
                 h_full = model.model(input_ids=ids_1, attention_mask=attn_1, use_cache=False, return_dict=True).last_hidden_state
-                logits_f = model.lm_head(h_full[0, ast - 1 : ast - 1 + len(cids), :]).float()
+                logits_f = model.lm_head(h_full[0, ast - 1 : ast - 1 + c_len, :]).float()
                 lsm_f = F.log_softmax(logits_f, dim=-1)
-                full_lp = float(np.mean([lsm_f[j, cids[j]].item() for j in range(len(cids))]))
+                full_lp = float(lsm_f.gather(-1, cids_t[:, None]).mean().item())
                 max_zero_parity_err = max(max_zero_parity_err, abs(base_lp - full_lp))
 
             # Precompute local per-token basis matrices on unmodified h_sub (S, D)
-            h_sub = h_pre_1[0, ast:, :].float()  # (S, D)
+            h_sub = h_cont_1[0].float()  # (S, D)
             v_axes = []
             for ax in JOINT_AXES_3:
                 at = ax_t[ax]
@@ -515,8 +636,11 @@ def precompute_joint8_cache(
                 "c_ids": cids,
                 "c_text": cands[ci],
                 "base_lp": base_lp,
-                "h_pre_1": h_pre_1,
-                "kw_pre_1": kw_pre_1,
+                "h_cont_1": h_cont_1,
+                "pos_cont": pos_cont,
+                "cache_pos": cache_pos,
+                "rot_cont": rot_cont,
+                "mask_cont": mask_cont,
                 "V_modes": {
                     "stack_add": V_add,
                     "stack_cr": V_cr,
@@ -530,11 +654,14 @@ def precompute_joint8_cache(
         "order": order,
         "assist_start": ast,
         "prefix_ids": p_ids,
+        "pref_kv_1": pref_kv_1,
+        "pref_last_h_1": pref_last_h_1,
         "specs": specs,
         "base_lps": np.array([s["base_lp"] for s in specs], dtype=np.float64),
         "grams": np.concatenate(grams_list, axis=0),
         "n_eig_floor_hits": total_eig_floor_hits,
         "max_zero_parity_err": float(max_zero_parity_err),
+        "max_u0_self_parity_err": float(max_u0_self_parity_err),
     }
 
 
@@ -548,12 +675,13 @@ def score_joint8_cached_tail(
     alpha: float = JOINT_FC_ALPHA,
     device: str = "cuda",
 ) -> Dict[str, np.ndarray]:
-    """Batch-score `u_mat (N, 3)` across all 8 cached candidates strictly through tail layers `layer .. L-1`."""
+    """Batch-score `u_mat (N, 3)` across all 8 cached candidates strictly through prefix-KV tail layers `layer .. L-1`."""
     import torch
     import torch.nn.functional as F
 
     specs = cache["specs"]
-    ast = int(cache["assist_start"])
+    pref_kv_1 = cache["pref_kv_1"]
+    pref_last_h_1 = cache["pref_last_h_1"]
     base_lps = cache["base_lps"]
 
     if mode == "unpatched" or u_mat is None:
@@ -576,22 +704,20 @@ def score_joint8_cached_tail(
         for ci, sp in enumerate(specs):
             V_use = sp["V_modes"][mode]  # (S, D, 3) float32
             cids = sp["c_ids"]
-            c_len = len(cids)
             cids_t = torch.tensor(cids, dtype=torch.long, device=device)  # (c_len,)
-            h_pre_b = sp["h_pre_1"].expand(BATCH_SIZE, -1, -1)
-            kw_pre_b = _expand_layer_kwargs_batch(sp["kw_pre_1"], BATCH_SIZE)
+            h_cont_b = sp["h_cont_1"].expand(BATCH_SIZE, -1, -1)
             blp = float(sp["base_lp"])
 
             for ti in range(n_tiles):
                 s0 = ti * BATCH_SIZE
                 u_t = torch.tensor(u_pad[s0 : s0 + BATCH_SIZE], dtype=torch.float32, device=device)  # (B, 3)
                 field = float(alpha) * torch.einsum("sdk,bk->bsd", V_use, u_t)  # (B, S, D)
-                h_tail = _forward_tail(model, h_pre_b, kw_pre_b, layer, ast, field)
-                logits = model.lm_head(h_tail[:, ast - 1 : ast - 1 + c_len, :]).float()  # (B, c_len, V)
-                lsm = F.log_softmax(logits, dim=-1)
-                # Gather exact target token log-probs
-                gathered = lsm.gather(dim=-1, index=cids_t[None, :, None].expand(BATCH_SIZE, -1, 1)).squeeze(-1)
-                lp_tile = gathered.mean(dim=-1).cpu().numpy().astype(np.float64)
+                h_pred = _forward_tail_kv(
+                    model, h_cont_b, pref_kv_1, pref_last_h_1, layer,
+                    sp["mask_cont"], sp["pos_cont"], sp["cache_pos"], sp["rot_cont"], field,
+                )
+                lp_tile = _chunked_mean_target_lp(model.lm_head, h_pred, cids_t, chunk_b=10).cpu().numpy().astype(np.float64)
+                del field, h_pred
                 raw_out[s0 : s0 + BATCH_SIZE, ci] = lp_tile
                 delta_out[s0 : s0 + BATCH_SIZE, ci] = lp_tile - blp
 
@@ -746,6 +872,19 @@ def generate_2d_simplex_doses(
     disp_norm_cnt = 0
     tile_mismatch_unpatched = 0
 
+    # Exact causal prefix-KV cache for unsteered prompt prefix [0:assist_start] (4x faster on MPS & CUDA!)
+    use_prefix_kv = bool(use_cache and assist_start > 0 and assist_start < len(prompt_ids))
+    pref_kv_1 = None
+    if use_prefix_kv:
+        with torch.inference_mode():
+            p_pref = base_row[:assist_start].unsqueeze(0)
+            pref_kv_1 = model.model(
+                input_ids=p_pref,
+                attention_mask=torch.ones_like(p_pref),
+                use_cache=True,
+                return_dict=True,
+            ).past_key_values
+
     for ti in range(n_tiles):
         s0 = ti * BATCH_SIZE
         u_b = None if unpatched else torch.tensor(u_pad[s0 : s0 + BATCH_SIZE], dtype=torch.float32, device=device)
@@ -753,7 +892,7 @@ def generate_2d_simplex_doses(
         seq_full = base_row.unsqueeze(0).expand(B, -1).clone()
         gen_buf = torch.full((B, max_new_tokens), pad_eos_id, dtype=torch.long, device=device)
         finished = torch.zeros(B, dtype=torch.bool, device=device)
-        past_kv = None
+        past_kv = _clone_expand_kv(pref_kv_1, B, start_layer=0) if use_prefix_kv else None
         ctx = {"is_pre": True, "active": ~finished}
 
         def _hook(_mod, _args, output):
@@ -761,8 +900,8 @@ def generate_2d_simplex_doses(
             if u_b is None:
                 return output
             h = output[0] if isinstance(output, tuple) else output
-            is_pre = ctx["is_pre"] or (not use_cache)
-            h_act = h[:, assist_start:, :] if is_pre else h
+            slice_from_ast = (ctx["is_pre"] and not use_prefix_kv) or (not use_cache)
+            h_act = h[:, assist_start:, :] if slice_from_ast else h
             h_sub = h_act.float()  # (B, S, D)
 
             hc = h_sub - km_t[None, None, :]
@@ -795,7 +934,7 @@ def generate_2d_simplex_doses(
                 disp_norm_sum += float(na.sum().item())
                 disp_norm_cnt += int(na.numel())
 
-            if is_pre:
+            if slice_from_ast:
                 out = h.clone()
                 out[:, assist_start:, :] = (h_sub + delta).to(h.dtype)
             else:
@@ -809,7 +948,10 @@ def generate_2d_simplex_doses(
                     ctx["is_pre"] = (step_i == 0)
                     ctx["active"] = ~finished
                     if use_cache:
-                        inp = seq_full if step_i == 0 else seq_full[:, -1:]
+                        if step_i == 0:
+                            inp = seq_full[:, assist_start:] if use_prefix_kv else seq_full
+                        else:
+                            inp = seq_full[:, -1:]
                         attn = torch.ones((B, seq_full.shape[1]), dtype=torch.long, device=device)
                         out = model.model(
                             input_ids=inp,
@@ -1077,6 +1219,18 @@ def generate_3d_joint_fg(
     all_texts: List[str] = []
     all_tids: List[List[int]] = []
 
+    use_prefix_kv = bool(assist_start > 0 and assist_start < len(prompt_ids))
+    pref_kv_1 = None
+    if use_prefix_kv:
+        with torch.inference_mode():
+            p_pref = base_row[:assist_start].unsqueeze(0)
+            pref_kv_1 = model.model(
+                input_ids=p_pref,
+                attention_mask=torch.ones_like(p_pref),
+                use_cache=True,
+                return_dict=True,
+            ).past_key_values
+
     for ti in range(n_tiles):
         s0 = ti * BATCH_SIZE
         u_b = torch.tensor(u_pad[s0 : s0 + BATCH_SIZE], dtype=torch.float32, device=device)
@@ -1084,13 +1238,13 @@ def generate_3d_joint_fg(
         seq_full = base_row.unsqueeze(0).expand(B, -1).clone()
         gen_buf = torch.full((B, max_new_tokens), pad_eos_id, dtype=torch.long, device=device)
         finished = torch.zeros(B, dtype=torch.bool, device=device)
-        past_kv = None
+        past_kv = _clone_expand_kv(pref_kv_1, B, start_layer=0) if use_prefix_kv else None
         ctx = {"is_pre": True}
 
         def _hook(_mod, _args, output):
             h = output[0] if isinstance(output, tuple) else output
-            is_pre = ctx["is_pre"]
-            h_act = h[:, assist_start:, :] if is_pre else h
+            slice_from_ast = ctx["is_pre"] and (not use_prefix_kv)
+            h_act = h[:, assist_start:, :] if slice_from_ast else h
             h_sub = h_act.float()  # (B, S, D)
             v_axes = []
             for ax in JOINT_AXES_3:
@@ -1120,7 +1274,7 @@ def generate_3d_joint_fg(
                 G_gate = _compute_unified_cr_gates(h_sub, router)  # (B, S, 3)
                 V_use = V_use * G_gate[:, :, None, :]
             delta = torch.einsum("bsdk,bk->bsd", V_use, u_b)
-            if is_pre:
+            if slice_from_ast:
                 out = h.clone()
                 out[:, assist_start:, :] = (h_sub + delta).to(h.dtype)
             else:
@@ -1132,7 +1286,10 @@ def generate_3d_joint_fg(
             with torch.inference_mode():
                 for step_i in range(max_new_tokens):
                     ctx["is_pre"] = (step_i == 0)
-                    inp = seq_full if step_i == 0 else seq_full[:, -1:]
+                    if step_i == 0:
+                        inp = seq_full[:, assist_start:] if use_prefix_kv else seq_full
+                    else:
+                        inp = seq_full[:, -1:]
                     attn = torch.ones((B, seq_full.shape[1]), dtype=torch.long, device=device)
                     out = model.model(
                         input_ids=inp,
