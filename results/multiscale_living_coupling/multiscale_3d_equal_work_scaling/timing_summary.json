@@ -1,0 +1,66 @@
+{
+  "benchmark_mode": "single_threaded_serial_interleaved",
+  "checks": [
+    {
+      "detail": {
+        "all_strictly_increasing": true,
+        "mean_speedup_32": 4.2967203390277575,
+        "mean_speedup_48": 12.262266320681288,
+        "mean_speedup_64": 24.563366795996277,
+        "min_speedup_64": 16.153446620190707
+      },
+      "name": "t1_wall_speedup_monotone_and_64cube_gain",
+      "passed": true
+    },
+    {
+      "detail": {
+        "all_strictly_increasing": true,
+        "mean_tm_ratio_32": 5.418934219701063,
+        "mean_tm_ratio_48": 16.49490162621788,
+        "mean_tm_ratio_64": 30.643613160557216,
+        "min_tm_ratio_64": 30.127452867131797
+      },
+      "name": "t2_tracemalloc_heap_monotone_and_64cube_gain",
+      "passed": true
+    },
+    {
+      "detail": {
+        "all_fullcover_slower": false,
+        "mean_fc_vs_ad_ratio": 1.2992354821031693,
+        "mean_wall_ad_48": 1.7455254060332663,
+        "mean_wall_fullcover_48": 2.227806176961167,
+        "mean_wall_halo_eq_48": 1.7801276044920087
+      },
+      "name": "t3_adaptive_beats_fullcover_real_wall_clock",
+      "passed": false
+    },
+    {
+      "detail": {
+        "checked_g2_arm_repetitions": 36,
+        "checked_g3_size_pairs": 12,
+        "exact_match": true
+      },
+      "name": "t4_timing_runs_match_deterministic_work_and_memory",
+      "passed": true
+    }
+  ],
+  "checks_passed": 3,
+  "checks_total": 4,
+  "experiment": "MS-6",
+  "gate2_order_scheme": "three_arm_forward_reverse_3rep_median",
+  "gate3_order_scheme": "cross_world_alternating_AB_BA_1rep",
+  "git_clean_at_run": true,
+  "git_head_at_run": "0846bf650638313b1e56d5a1cd379b42c7fce428",
+  "matched_det_summary_sha256": "d223517c955d700625743a973ce77f2df6fbad2400894a2eb1eeaaf147b93502",
+  "pre_run_bundle_sha256": "33a8767bd1416246bf517dbf974aa9614a43579de678bd0c4e4df62d6ddbe56f",
+  "slug": "multiscale_3d_equal_work_scaling",
+  "split": "sealed",
+  "thread_env": {
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "total_timing_wall_s": 356.7840917080175,
+  "verdict": "FAIL"
+}
