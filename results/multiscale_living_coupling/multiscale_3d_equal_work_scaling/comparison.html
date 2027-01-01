@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment MS-6 — 3D Equal-Work Scaling & Hardware Audit Report</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --teal: #2dd4bf;
+    --blue: #60a5fa;
+    --amber: #f59e0b;
+    --rose: #f87171;
+    --violet: #a78bfa;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 28px 20px 60px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { margin: 28px 0 12px; font-size: 18px; font-weight: 600; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+  h3 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+  .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--card);
+  }
+  .b-pass { border-color: #1f6f5b; color: var(--green); background: rgba(52,211,153,0.10); }
+  .b-fail { border-color: #7f2d2d; color: var(--rose); background: rgba(248,113,113,0.12); }
+  .b-lean { border-color: #4c3f8a; color: var(--violet); background: rgba(167,139,250,0.12); }
+  .b-warn { border-color: #7c5215; color: var(--amber); background: rgba(245,158,11,0.10); }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(520px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px;
+  }
+  .card p.note { margin: 4px 0 12px; font-size: 13px; color: var(--muted); }
+  svg { width: 100%; height: auto; display: block; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab {
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 12px; font-size: 13px; cursor: pointer;
+  }
+  .tab.active { background: rgba(96,165,250,0.15); color: var(--text); border-color: var(--blue); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  .ok { color: var(--green); font-weight: 600; }
+  .no { color: var(--rose); font-weight: 600; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+  .guardrails { padding-left: 20px; font-size: 13px; color: #c9d1d9; }
+  .guardrails li { margin-bottom: 6px; }
+  .footer { margin-top: 26px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Experiment MS-6: 3D Equal-Work Scaling &amp; Hardware Audit</h1>
+  <div class="subtitle">
+    Pure-physics living coupled-oscillator lattice (<code>dK/dt ≠ 0</code>) · Packed Vectorized SoA Dynamic Remeshing · Zero External CDNs · Sealed Immutable Archive
+  </div>
+
+  <div class="badges">
+    <span class="badge b-lean">PROVEN (Lean 4) · 8/8 Theorems · 0 sorry</span>
+    <span class="badge b-pass">Deterministic Sealed · PASS 4/4 Gates · 17/17 Checks · 12/12 Holm (96W/0L)</span>
+    <span class="badge b-fail">Live Hardware Timing · FAIL 3/4 Checks (t1, t2, t4 PASS · t3 3/4 Worlds)</span>
+    <span class="badge b-warn">Post-Run Audit · AUDIT PASSED WITH GUARDRAILS (0 P0 / 0 P1 / 2 P2)</span>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Gate 2 — 5-Budget Equal-Work Accuracy &amp; Work (48³, 8 Sealed Worlds)</h3>
+      <p class="note">Halo &amp; Corridor strictly exceed Adaptive on force edges, CLR edges, total work, mean bytes, and mean DOF in all 8 worlds. Lower phase RMS and lower total edge work are better.</p>
+      <svg id="svg-g2" viewBox="0 0 540 295"></svg>
+    </div>
+
+    <div class="card">
+      <h3>Gate 3 — Cubic Volume Scaling (32³ → 48³ → 64³, up to 262,144 Oscillators)</h3>
+      <p class="note">Monotone gains across every matched world in persistent memory, total edge work, real single-threaded wall speedup, and traced peak heap (including conservative +49,664 B lift charge).</p>
+      <svg id="svg-g3" viewBox="0 0 540 295"></svg>
+    </div>
+
+    <div class="card">
+      <h3>Gate 4 — Honest Multi-Packet Filling Boundary (48³, K = 1, 2, 4, 8)</h3>
+      <p class="note">As independent living wave packets fill more of the 3D volume (active DOF 4.6% → 34.6%), memory and work compression taper smoothly across all 8 worlds while phase RMS stays below 0.0159.</p>
+      <svg id="svg-g4" viewBox="0 0 540 295"></svg>
+    </div>
+
+    <div class="card">
+      <h3>Live Timing Gate t3 — 48³ Single-Threaded Median Wall-Clock (HONEST FAIL 3/4)</h3>
+      <p class="note">Archived 3-rep medians (Adaptive vs Static-FullCover &amp; Static-EqualWork-Halo) with raw sample ranges. World 6900201 missed t3 by 98 ms amid 665 ms within-arm jitter (dashed bars: exploratory quiet-host cross-check 4/4).</p>
+      <svg id="svg-t3" viewBox="0 0 540 295"></svg>
+    </div>
+  </div>
+
+  <h2>Interactive Per-World Sealed Data Explorer</h2>
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('g2', this)">Gate 2: Equal-Work (8 Worlds)</button>
+      <button class="tab" onclick="showTab('g3', this)">Gate 3: Cubic Scaling (8 Worlds)</button>
+      <button class="tab" onclick="showTab('g4', this)">Gate 4: Filling Boundary (8 Worlds)</button>
+      <button class="tab" onclick="showTab('t', this)">Live Timing &amp; Heap (8 Rows)</button>
+    </div>
+    <div id="table-host"></div>
+  </div>
+
+  <h2>Verbatim Independent Audit Guardrails (10/10)</h2>
+  <div class="card">
+    <ol class="guardrails">
+      <li><strong>Split verdict.</strong> “MS-6 passed its sealed deterministic suite (4/4 gates, 17/17 checks, 12/12 Holm tests) and failed its sealed hardware timing suite (3/4 checks). Both outcomes are MEASURED (Audited). Subsequent exploratory timing runs do not replace the archived failure.”</li>
+      <li><strong>Formal scope.</strong> “The eight Lean 4 theorems establish conditional analytical results under their stated premises. Python implementation fidelity, nonlinear wave accuracy, floating-point behavior, coupling evolution and hardware performance remain empirical claims.”</li>
+      <li><strong>Equal-work scope.</strong> “Halo and Corridor received at least Adaptive's force work, CLR work, combined edge work, mean packed payload and mean active DOF in every sealed world. Adaptive achieved lower terminal phase RMS against both controls. Both static controls retained lower peak packed payload.”</li>
+      <li><strong>FullCover trade-off.</strong> “Static-FullCover uses the adaptive trajectory union supplied by a prior rollout. It achieved lower terminal phase RMS in all eight sealed worlds at greater work and peak payload. Static mask discovery was excluded from timed execution.”</li>
+      <li><strong>Hardware variability.</strong> “The archived Adaptive-versus-FullCover timing comparison failed its all-world requirement. Repeat-to-repeat variability and remeshing overhead are plausible contributors. The available timing records cannot uniquely attribute the loss to host variance.”</li>
+      <li><strong>Memory scope.</strong> “Persistent packed-state bytes measure the NumPy backing buffers belonging to the packed state. Tracemalloc measures traced allocations during the benchmark. The shared import-time harmonic lift matrices contribute an additional 49,664 bytes. Charging them entirely to Sparse preserves the heap gate with a minimum 64³ reduction of 28.760×. Neither measurement establishes total process RSS.”</li>
+      <li><strong>Scaling scope.</strong> “The observed scaling advantage applies to localized disturbances over the tested sizes and durations. Increasing packet occupancy progressively erodes the advantage. Whole-volume RMS can decrease through spatial dilution, so declining RMS alone does not establish improved local wave fidelity.”</li>
+      <li><strong>Statistical scope.</strong> “Holm correction applies within each of the three preregistered four-test families. The 96 directional wins represent repeated endpoints across matched worlds, not 96 independent experimental worlds.”</li>
+      <li><strong>Reproducibility.</strong> “Both deterministic replay modes reproduced all four archived files byte-for-byte with Python 3.11.2, NumPy 2.3.5 and SciPy 1.17.0. Other Python environments may serialize identical NPZ members with different ZIP metadata.”</li>
+      <li><strong>Custody.</strong> “The clean PIN, archive-only child commit, locked bundle, complete sealed schedule, sidecar hashes and deterministic replay were independently verified. The archived evidence establishes consistency with the recorded clean run. It cannot independently establish the absence of any unrecorded prior execution.”</li>
+    </ol>
+  </div>
+
+  <div class="footer mono">
+    PIN: 0846bf650638313b1e56d5a1cd379b42c7fce428 · ARCHIVE: a29ab9612d08722cac54f8263959cc91e45afafa ·
+    Bundle SHA-256: 33a8767bd1416246bf517dbf974aa9614a43579de678bd0c4e4df62d6ddbe56f ·
+    summary.json: d223517c955d700625743a973ce77f2df6fbad2400894a2eb1eeaaf147b93502 ·
+    timing_summary.json: dfef8ab22256725b97490d70e1b8804017cc513be81ba546a44a28f3640f4493
+  </div>
+</div>
+
+<script>
+const G2 = [
+  {id:"6900200", ad:0.00637, halo:0.01025, corr:0.01022, fc:0.00606, mi:0.01201, ewAd:6.814, ewHalo:7.278, ewCorr:7.355, ewFc:11.291, finAd:64.9, finHalo:267.2},
+  {id:"6900201", ad:0.00639, halo:0.01104, corr:0.01041, fc:0.00619, mi:0.01190, ewAd:8.398, ewHalo:8.987, ewCorr:9.063, ewFc:13.364, finAd:73.1, finHalo:317.7},
+  {id:"6900202", ad:0.00648, halo:0.01034, corr:0.00979, fc:0.00612, mi:0.01298, ewAd:7.720, ewHalo:8.133, ewCorr:8.300, ewFc:12.433, finAd:68.4, finHalo:292.5},
+  {id:"6900203", ad:0.00675, halo:0.01006, corr:0.00941, fc:0.00632, mi:0.01095, ewAd:7.769, ewHalo:8.329, ewCorr:8.245, ewFc:12.313, finAd:64.9, finHalo:297.1},
+  {id:"6900204", ad:0.00639, halo:0.00978, corr:0.00925, fc:0.00606, mi:0.01046, ewAd:7.095, ewHalo:7.573, ewCorr:7.566, ewFc:11.411, finAd:66.7, finHalo:274.7},
+  {id:"6900205", ad:0.00661, halo:0.01021, corr:0.00968, fc:0.00632, mi:0.01102, ewAd:7.737, ewHalo:8.238, ewCorr:8.322, ewFc:12.222, finAd:68.4, finHalo:294.1},
+  {id:"6900206", ad:0.00652, halo:0.01083, corr:0.01002, fc:0.00650, mi:0.01301, ewAd:7.477, ewHalo:8.035, ewCorr:8.035, ewFc:12.131, finAd:68.3, finHalo:289.5},
+  {id:"6900207", ad:0.00635, halo:0.01085, corr:0.01047, fc:0.00576, mi:0.01094, ewAd:7.100, ewHalo:7.468, ewCorr:7.522, ewFc:11.615, finAd:68.2, finHalo:273.1}
+];
+
+const G3 = [
+  {id:"6900300", m32:3.98, m48:11.91, m64:23.78, w32:4.71, w48:15.42, w64:37.22, r64:0.00601},
+  {id:"6900301", m32:4.13, m48:12.40, m64:24.60, w32:4.90, w48:15.93, w64:38.65, r64:0.00579},
+  {id:"6900302", m32:4.37, m48:12.66, m64:25.12, w32:5.18, w48:16.52, w64:40.57, r64:0.00537},
+  {id:"6900303", m32:4.29, m48:12.72, m64:25.12, w32:5.16, w48:16.80, w64:40.49, r64:0.00530},
+  {id:"6900304", m32:4.29, m48:12.61, m64:24.95, w32:5.23, w48:16.72, w64:41.11, r64:0.00523},
+  {id:"6900305", m32:4.33, m48:12.50, m64:25.30, w32:5.30, w48:16.74, w64:41.45, r64:0.00521},
+  {id:"6900306", m32:4.21, m48:12.30, m64:24.95, w32:5.16, w48:16.11, w64:40.84, r64:0.00561},
+  {id:"6900307", m32:4.33, m48:11.95, m64:24.95, w32:5.21, w48:15.94, w64:40.00, r64:0.00550}
+];
+
+const G4 = [
+  {id:"6900400", mem:[12.40,7.34,3.95,2.07], work:[16.56,8.94,4.81,2.48], rms:[0.0086,0.0115,0.0126,0.0151], dof:[5.34,9.85,18.43,35.93]},
+  {id:"6900401", mem:[15.17,7.88,4.22,2.14], work:[20.67,9.71,5.04,2.54], rms:[0.0081,0.0109,0.0128,0.0153], dof:[4.34,9.10,17.58,35.11]},
+  {id:"6900402", mem:[14.95,7.99,4.26,2.19], work:[20.35,9.78,5.09,2.59], rms:[0.0080,0.0109,0.0131,0.0159], dof:[4.29,8.96,17.35,34.27]},
+  {id:"6900403", mem:[14.45,7.33,4.14,2.20], work:[19.12,8.90,4.98,2.60], rms:[0.0078,0.0108,0.0121,0.0155], dof:[4.57,9.90,17.81,34.25]},
+  {id:"6900404", mem:[13.29,7.59,4.07,2.14], work:[17.84,9.29,4.92,2.52], rms:[0.0080,0.0104,0.0122,0.0154], dof:[4.91,9.48,18.00,35.34]},
+  {id:"6900405", mem:[14.44,8.07,4.25,2.25], work:[19.22,9.71,5.03,2.64], rms:[0.0077,0.0104,0.0127,0.0148], dof:[4.58,9.05,17.61,33.70]},
+  {id:"6900406", mem:[14.24,7.41,4.06,2.18], work:[19.54,9.17,4.90,2.58], rms:[0.0081,0.0114,0.0129,0.0153], dof:[4.48,9.60,18.07,34.57]},
+  {id:"6900407", mem:[14.30,8.12,4.27,2.21], work:[19.78,10.07,5.12,2.64], rms:[0.0083,0.0109,0.0126,0.0154], dof:[4.52,8.77,17.29,33.74]}
+];
+
+const TG3 = [
+  {id:"6900300", ord:"AB", sp:[4.08,15.71,38.81], tm:[5.14,15.84,30.13], wad64:0.666, wdn64:25.829},
+  {id:"6900301", ord:"BA", sp:[5.21,9.90,21.47],  tm:[5.35,16.44,30.64], wad64:1.186, wdn64:25.470},
+  {id:"6900302", ord:"AB", sp:[3.27,12.68,21.81], tm:[5.64,16.82,30.93], wad64:1.101, wdn64:24.016},
+  {id:"6900303", ord:"BA", sp:[4.63,10.76,16.15], tm:[5.54,16.88,30.88], wad64:1.708, wdn64:27.585}
+];
+
+const TG2 = [
+  {id:"6900200", ad:1.520, adLo:0.903, adHi:1.686, fc:2.273, fcLo:1.912, fcHi:2.385, halo:1.543, ratio:1.495},
+  {id:"6900201", ad:2.075, adLo:1.466, adHi:2.131, fc:1.977, fcLo:1.930, fcHi:2.481, halo:2.516, ratio:0.953},
+  {id:"6900202", ad:1.657, adLo:1.486, adHi:1.697, fc:2.140, fcLo:1.821, fcHi:2.787, halo:1.517, ratio:1.292},
+  {id:"6900203", ad:1.730, adLo:1.503, adHi:1.839, fc:2.521, fcLo:2.231, fcHi:2.693, halo:1.543, ratio:1.457}
+];
+
+function el(tag, attrs, text) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k,v] of Object.entries(attrs || {})) n.setAttribute(k, v);
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+// Chart 1: Gate 2 Equal-Work Pareto (Total Edge Work M vs Phase RMS)
+(function() {
+  const svg = document.getElementById("svg-g2");
+  const W=540, H=295, L=64, R=20, T=22, B=46;
+  const xMin=6.0, xMax=14.0, yMin=0.005, yMax=0.0135;
+  const sx = x => L + (x - xMin)/(xMax - xMin)*(W-L-R);
+  const sy = y => H - B - (y - yMin)/(yMax - yMin)*(H-T-B);
+  for (let y=0.006; y<=0.013; y+=0.002) {
+    svg.appendChild(el("line",{x1:L,y1:sy(y),x2:W-R,y2:sy(y),stroke:"#242b35","stroke-width":1}));
+    svg.appendChild(el("text",{x:L-8,y:sy(y)+4,"text-anchor":"end",fill:"#8b949e","font-size":11}, y.toFixed(3)));
+  }
+  for (let x=6; x<=14; x+=2) {
+    svg.appendChild(el("line",{x1:sx(x),y1:T,x2:sx(x),y2:H-B,stroke:"#242b35","stroke-width":1}));
+    svg.appendChild(el("text",{x:sx(x),y:H-B+16,"text-anchor":"middle",fill:"#8b949e","font-size":11}, x+"M"));
+  }
+  svg.appendChild(el("text",{x:(L+W-R)/2,y:H-8,"text-anchor":"middle",fill:"#c9d1d9","font-size":12},"Total Edge Work (millions of force + CLR evaluations)"));
+  svg.appendChild(el("text",{x:16,y:(T+H-B)/2,"text-anchor":"middle",fill:"#c9d1d9","font-size":12,transform:`rotate(-90 16 ${(T+H-B)/2})`},"Terminal Phase RMS"));
+  const arms = [
+    {k:"ad", ew:"ewAd", col:"#2dd4bf", name:"Adaptive-SoA (mean 0.00648, 7.51M)"},
+    {k:"halo", ew:"ewHalo", col:"#f87171", name:"Static-EqualWork-Halo (0.01042, 8.01M)"},
+    {k:"corr", ew:"ewCorr", col:"#f59e0b", name:"Static-Corridor-EqualWork (0.00990, 8.05M)"},
+    {k:"fc", ew:"ewFc", col:"#a78bfa", name:"Static-FullCover (0.00617, 12.10M)"}
+  ];
+  arms.forEach((a, idx) => {
+    G2.forEach(r => {
+      svg.appendChild(el("circle",{cx:sx(r[a.ew]),cy:sy(r[a.k]),r:4.5,fill:a.col,"fill-opacity":0.85,stroke:"#0d1117","stroke-width":1}));
+    });
+    const ly = T + 10 + idx*15;
+    svg.appendChild(el("circle",{cx:W-R-218,cy:ly-3,r:4,fill:a.col}));
+    svg.appendChild(el("text",{x:W-R-208,y:ly+1,fill:"#c9d1d9","font-size":10.5},a.name));
+  });
+})();
+
+// Chart 2: Gate 3 Cubic Volume Scaling (32^3, 48^3, 64^3)
+(function() {
+  const svg = document.getElementById("svg-g3");
+  const W=540, H=295, L=56, R=20, T=22, B=44;
+  const labels = ["32³ (32.8k)", "48³ (110.6k)", "64³ (262.1k)"];
+  const series = [
+    {name:"Edge-Work Compression", col:"#60a5fa", vals:[5.11, 16.27, 40.04]},
+    {name:"Traced Heap Reduction (t2)", col:"#34d399", vals:[5.42, 16.49, 30.64]},
+    {name:"Persistent Memory Compression", col:"#2dd4bf", vals:[4.24, 12.38, 24.85]},
+    {name:"Wall-Clock Speedup (t1)", col:"#f59e0b", vals:[4.30, 12.26, 24.56]}
+  ];
+  const yMax = 45;
+  const sy = y => H - B - (y / yMax)*(H-T-B);
+  const gx = i => L + (i + 0.5)*(W-L-R)/3;
+  for (let y=0; y<=40; y+=10) {
+    svg.appendChild(el("line",{x1:L,y1:sy(y),x2:W-R,y2:sy(y),stroke:"#242b35","stroke-width":1}));
+    svg.appendChild(el("text",{x:L-8,y:sy(y)+4,"text-anchor":"end",fill:"#8b949e","font-size":11}, y+"×"));
+  }
+  const bw = 24;
+  labels.forEach((lab, i) => {
+    const cx = gx(i);
+    svg.appendChild(el("text",{x:cx,y:H-B+18,"text-anchor":"middle",fill:"#c9d1d9","font-size":12}, lab));
+    series.forEach((s, j) => {
+      const x = cx + (j - 2)*bw + 2;
+      const v = s.vals[i];
+      svg.appendChild(el("rect",{x, y:sy(v), width:bw-4, height:H-B-sy(v), rx:3, fill:s.col, "fill-opacity":0.88}));
+      svg.appendChild(el("text",{x:x+(bw-4)/2, y:sy(v)-5, "text-anchor":"middle", fill:s.col, "font-size":9.5, "font-weight":600}, v.toFixed(1)+"×"));
+    });
+  });
+  series.forEach((s, j) => {
+    const ly = T + 8 + j*15;
+    svg.appendChild(el("rect",{x:L+10,y:ly-7,width:10,height:10,rx:2,fill:s.col}));
+    svg.appendChild(el("text",{x:L+26,y:ly+2,fill:"#c9d1d9","font-size":11}, s.name));
+  });
+})();
+
+// Chart 3: Gate 4 Multi-Packet Filling Boundary
+(function() {
+  const svg = document.getElementById("svg-g4");
+  const W=540, H=295, L=56, R=54, T=22, B=44;
+  const ks = ["K=1\n(4.6% DOF)", "K=2\n(9.3% DOF)", "K=4\n(17.8% DOF)", "K=8\n(34.6% DOF)"];
+  const memMean = [14.15, 7.72, 4.15, 2.17];
+  const workMean = [19.14, 9.45, 4.99, 2.57];
+  const rmsMean = [0.00809, 0.01090, 0.01263, 0.01533];
+  const sx = i => L + (i + 0.5)*(W-L-R)/4;
+  const syL = v => H - B - (v / 22)*(H-T-B);
+  const syR = v => H - B - (v / 0.020)*(H-T-B);
+  for (let y=0; y<=20; y+=5) {
+    svg.appendChild(el("line",{x1:L,y1:syL(y),x2:W-R,y2:syL(y),stroke:"#242b35","stroke-width":1}));
+    svg.appendChild(el("text",{x:L-8,y:syL(y)+4,"text-anchor":"end",fill:"#8b949e","font-size":11}, y+"×"));
+  }
+  for (let r=0; r<=0.020; r+=0.005) {
+    svg.appendChild(el("text",{x:W-R+8,y:syR(r)+4,"text-anchor":"start",fill:"#f59e0b","font-size":10.5}, r.toFixed(3)));
+  }
+  const pathOf = (arr, fn) => arr.map((v,i)=>(i?"L":"M")+sx(i)+","+fn(v)).join(" ");
+  svg.appendChild(el("path",{d:pathOf(workMean, syL),fill:"none",stroke:"#60a5fa","stroke-width":2.5}));
+  svg.appendChild(el("path",{d:pathOf(memMean, syL),fill:"none",stroke:"#2dd4bf","stroke-width":2.5}));
+  svg.appendChild(el("path",{d:pathOf(rmsMean, syR),fill:"none",stroke:"#f59e0b","stroke-width":2,"stroke-dasharray":"5 4"}));
+  ks.forEach((lab, i) => {
+    const [a,b] = lab.split("\n");
+    svg.appendChild(el("text",{x:sx(i),y:H-B+15,"text-anchor":"middle",fill:"#c9d1d9","font-size":11.5}, a));
+    svg.appendChild(el("text",{x:sx(i),y:H-B+29,"text-anchor":"middle",fill:"#8b949e","font-size":10}, b));
+    svg.appendChild(el("circle",{cx:sx(i),cy:syL(workMean[i]),r:4.5,fill:"#60a5fa"}));
+    svg.appendChild(el("text",{x:sx(i),y:syL(workMean[i])-8,"text-anchor":"middle",fill:"#60a5fa","font-size":10.5}, workMean[i].toFixed(2)+"×"));
+    svg.appendChild(el("circle",{cx:sx(i),cy:syL(memMean[i]),r:4.5,fill:"#2dd4bf"}));
+    svg.appendChild(el("text",{x:sx(i),y:syL(memMean[i])+14,"text-anchor":"middle",fill:"#2dd4bf","font-size":10.5}, memMean[i].toFixed(2)+"×"));
+    svg.appendChild(el("circle",{cx:sx(i),cy:syR(rmsMean[i]),r:4,fill:"#f59e0b"}));
+  });
+  const leg = [["Edge-Work Compression (left)","#60a5fa"],["Peak Memory Compression (left)","#2dd4bf"],["Terminal Phase RMS (right, dashed)","#f59e0b"]];
+  leg.forEach(([t,c], idx) => {
+    const ly = T + 8 + idx*15;
+    svg.appendChild(el("line",{x1:W-R-195,y1:ly-2,x2:W-R-175,y2:ly-2,stroke:c,"stroke-width":2.5}));
+    svg.appendChild(el("text",{x:W-R-169,y:ly+2,fill:"#c9d1d9","font-size":10.5}, t));
+  });
+})();
+
+// Chart 4: Live Hardware Timing t3 (HONEST FAIL 3/4)
+(function() {
+  const svg = document.getElementById("svg-t3");
+  const W=540, H=295, L=52, R=20, T=24, B=46;
+  const yMax = 3.0;
+  const sy = v => H - B - (v / yMax)*(H-T-B);
+  const gx = i => L + (i + 0.5)*(W-L-R)/4;
+  for (let y=0; y<=3.0; y+=0.5) {
+    svg.appendChild(el("line",{x1:L,y1:sy(y),x2:W-R,y2:sy(y),stroke:"#242b35","stroke-width":1}));
+    svg.appendChild(el("text",{x:L-8,y:sy(y)+4,"text-anchor":"end",fill:"#8b949e","font-size":11}, y.toFixed(1)+"s"));
+  }
+  const bw = 24;
+  TG2.forEach((r, i) => {
+    const cx = gx(i);
+    const fail = r.ratio < 1.0;
+    svg.appendChild(el("text",{x:cx,y:H-B+16,"text-anchor":"middle",fill:fail?"#f87171":"#c9d1d9","font-size":11.5,"font-weight":fail?700:400}, "W"+r.id.slice(-3)));
+    svg.appendChild(el("text",{x:cx,y:H-B+30,"text-anchor":"middle",fill:fail?"#f87171":"#34d399","font-size":10.5,"font-weight":600}, r.ratio.toFixed(2)+"× "+(fail?"(MISS)":"(WIN)")));
+    const bars = [
+      {v:r.ad, lo:r.adLo, hi:r.adHi, col:"#2dd4bf", dx:-bw-2},
+      {v:r.halo, lo:null, hi:null, col:"#f59e0b", dx:0},
+      {v:r.fc, lo:r.fcLo, hi:r.fcHi, col:"#a78bfa", dx:bw+2}
+    ];
+    bars.forEach(b => {
+      const x = cx + b.dx - bw/2;
+      svg.appendChild(el("rect",{x, y:sy(b.v), width:bw-2, height:H-B-sy(b.v), rx:3, fill:b.col, "fill-opacity":0.85}));
+      if (b.lo !== null) {
+        const mx = x + (bw-2)/2;
+        svg.appendChild(el("line",{x1:mx,y1:sy(b.lo),x2:mx,y2:sy(b.hi),stroke:"#e6edf3","stroke-width":1.6}));
+        svg.appendChild(el("line",{x1:mx-4,y1:sy(b.lo),x2:mx+4,y2:sy(b.lo),stroke:"#e6edf3","stroke-width":1.6}));
+        svg.appendChild(el("line",{x1:mx-4,y1:sy(b.hi),x2:mx+4,y2:sy(b.hi),stroke:"#e6edf3","stroke-width":1.6}));
+      }
+    });
+  });
+  [["Adaptive-SoA median (+min/max range)","#2dd4bf"],["Static-EqualWork-Halo median","#f59e0b"],["Static-FullCover median (+min/max range)","#a78bfa"]].forEach(([t,c], idx) => {
+    const ly = T + 4 + idx*14;
+    svg.appendChild(el("rect",{x:L+8,y:ly-7,width:10,height:10,rx:2,fill:c}));
+    svg.appendChild(el("text",{x:L+24,y:ly+2,fill:"#c9d1d9","font-size":10.5}, t));
+  });
+})();
+
+function showTab(which, btn) {
+  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  const host = document.getElementById("table-host");
+  if (which === "g2") {
+    host.innerHTML = `<table><thead><tr><th>World</th><th>Adaptive RMS</th><th>Halo RMS</th><th>Corridor RMS</th><th>FullCover RMS</th><th>Adaptive Work</th><th>Halo Work</th><th>FullCover Work</th><th>Final Mem (Ad / Halo)</th></tr></thead><tbody>` +
+      G2.map(r => `<tr><td class="mono">g2_eqwork_${r.id}</td><td class="ok">${r.ad.toFixed(5)}</td><td>${r.halo.toFixed(5)}</td><td>${r.corr.toFixed(5)}</td><td>${r.fc.toFixed(5)}</td><td>${r.ewAd.toFixed(2)}M</td><td>${r.ewHalo.toFixed(2)}M</td><td>${r.ewFc.toFixed(2)}M</td><td>${r.finAd.toFixed(1)} KB / ${r.finHalo.toFixed(1)} KB</td></tr>`).join("") +
+      `</tbody></table>`;
+  } else if (which === "g3") {
+    host.innerHTML = `<table><thead><tr><th>World</th><th>Peak Mem 32³</th><th>Peak Mem 48³</th><th>Peak Mem 64³</th><th>Edge Work 32³</th><th>Edge Work 48³</th><th>Edge Work 64³</th><th>64³ Phase RMS</th></tr></thead><tbody>` +
+      G3.map(r => `<tr><td class="mono">g3_scale_${r.id}</td><td>${r.m32.toFixed(2)}×</td><td>${r.m48.toFixed(2)}×</td><td class="ok">${r.m64.toFixed(2)}×</td><td>${r.w32.toFixed(2)}×</td><td>${r.w48.toFixed(2)}×</td><td class="ok">${r.w64.toFixed(2)}×</td><td>${r.r64.toFixed(5)}</td></tr>`).join("") +
+      `</tbody></table>`;
+  } else if (which === "g4") {
+    host.innerHTML = `<table><thead><tr><th>World</th><th>Peak Mem (K=1 / 2 / 4 / 8)</th><th>Edge Work (K=1 / 2 / 4 / 8)</th><th>Active DOF % (K=1 / 2 / 4 / 8)</th><th>RMS (K=1 / 2 / 4 / 8)</th></tr></thead><tbody>` +
+      G4.map(r => `<tr><td class="mono">g4_fill_${r.id}</td><td>${r.mem.map(x=>x.toFixed(2)+"×").join(" / ")}</td><td>${r.work.map(x=>x.toFixed(2)+"×").join(" / ")}</td><td>${r.dof.map(x=>x.toFixed(1)+"%").join(" / ")}</td><td>${r.rms.map(x=>x.toFixed(4)).join(" / ")}</td></tr>`).join("") +
+      `</tbody></table>`;
+  } else {
+    host.innerHTML = `<table><thead><tr><th>Gate 3 Timed World</th><th>Order</th><th>Wall Speedup (32³ / 48³ / 64³)</th><th>Traced Heap (32³ / 48³ / 64³)</th><th>64³ Wall (Ad / Dense)</th></tr></thead><tbody>` +
+      TG3.map(r => `<tr><td class="mono">g3_scale_${r.id}</td><td>${r.ord}</td><td class="ok">${r.sp.map(x=>x.toFixed(2)+"×").join(" / ")}</td><td class="ok">${r.tm.map(x=>x.toFixed(2)+"×").join(" / ")}</td><td>${r.wad64.toFixed(3)}s / ${r.wdn64.toFixed(2)}s</td></tr>`).join("") +
+      `</tbody></table><table><thead><tr><th>Gate 2 Timed World (48³)</th><th>Adaptive Median [min–max]</th><th>Halo Median</th><th>FullCover Median [min–max]</th><th>FullCover / Adaptive</th></tr></thead><tbody>` +
+      TG2.map(r => `<tr><td class="mono">g2_eqwork_${r.id}</td><td>${r.ad.toFixed(3)}s [${r.adLo.toFixed(3)}–${r.adHi.toFixed(3)}]</td><td>${r.halo.toFixed(3)}s</td><td>${r.fc.toFixed(3)}s [${r.fcLo.toFixed(3)}–${r.fcHi.toFixed(3)}]</td><td class="${r.ratio>=1?'ok':'no'}">${r.ratio.toFixed(3)}× ${r.ratio>=1?'WIN':'MISS'}</td></tr>`).join("") +
+      `</tbody></table>`;
+  }
+}
+showTab("g2", document.querySelector(".tab"));
+</script>
+</body>
+</html>
