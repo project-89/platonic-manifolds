@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NA-1 Sealed Confirmatory Results — Non-Abelian Symmetry &amp; Living Lattice</title>
+<style>
+  :root {
+    --na-bg: transparent;
+    --na-card: var(--card, rgba(128, 128, 140, 0.08));
+    --na-border: var(--border, rgba(128, 128, 140, 0.24));
+    --na-fg: var(--foreground, #1a1d24);
+    --na-muted: var(--muted-foreground, #5a6270);
+    --na-c1: var(--chart-1, #2563eb);
+    --na-c2: var(--chart-2, #0d9488);
+    --na-c3: var(--chart-3, #d97706);
+    --na-c4: var(--chart-4, #7c3aed);
+    --na-c5: var(--chart-5, #64748b);
+    --na-ok: var(--success, #16a34a);
+    --na-warn: var(--warning, #d97706);
+    --na-bad: var(--destructive, #dc2626);
+    --na-radius: var(--radius, 10px);
+    --na-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    --na-mono: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --na-fg: var(--foreground, #e8ecf2);
+      --na-muted: var(--muted-foreground, #9aa3b2);
+      --na-card: var(--card, rgba(255, 255, 255, 0.04));
+      --na-border: var(--border, rgba(255, 255, 255, 0.14));
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--na-fg);
+    font-family: var(--na-sans);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 728px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .kpi {
+    background: var(--na-card);
+    border: 1px solid var(--na-border);
+    border-radius: var(--na-radius);
+    padding: 10px 12px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--na-muted);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .kpi-val {
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--na-muted);
+    margin-top: 2px;
+  }
+  .badge {
+    display: inline-block;
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+  .b-pass { background: rgba(22, 163, 74, 0.16); color: var(--na-ok); }
+  .b-fail { background: rgba(220, 38, 38, 0.16); color: var(--na-bad); }
+  .b-warn { background: rgba(217, 119, 6, 0.16); color: var(--na-warn); }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .panel {
+    background: var(--na-card);
+    border: 1px solid var(--na-border);
+    border-radius: var(--na-radius);
+    padding: 14px 16px;
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--na-muted);
+    margin: 0 0 10px 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: var(--na-muted);
+    margin-bottom: 8px;
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  svg.chart {
+    width: 100%;
+    display: block;
+    overflow: visible;
+  }
+  .foot-note {
+    font-size: 11px;
+    color: var(--na-muted);
+    font-family: var(--na-mono);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    padding-top: 2px;
+  }
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Sealed Verdict</div>
+      <div class="kpi-val" style="color:var(--na-warn)">3 / 4 Gates</div>
+      <div class="kpi-sub">22/23 checks · 10/12 Holm</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 2 · Clean 4-Hop</div>
+      <div class="kpi-val" style="color:var(--na-c1)">95.1%</div>
+      <div class="kpi-sub">vs 29.1% Abelian · 0% Lookup</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 3 · Corrupt 4-Hop</div>
+      <div class="kpi-val" style="color:var(--na-c2)">93.0%</div>
+      <div class="kpi-sub">vs 27.3% Matched-K · 8.6x CLR</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 4A · Cross-Factor</div>
+      <div class="kpi-val" style="color:var(--na-fg)">91.3%</div>
+      <div class="kpi-sub">7/8 at 100% · 1/8 miss (30%)</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Panel 1: Gate 2 Clean Composition -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Gate 2 · Clean Order-Dependent Composition</h3>
+        <span class="badge b-pass">PASS · 4/4 Holm</span>
+      </div>
+      <p class="panel-sub">Zero-shot accuracy across 8 sealed worlds (A₄, S₄, S₃×S₃, S₃×D₄; Direct Lookup = 0%)</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c1)"></span>Living Non-Abelian</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c3)"></span>Living Abelian U(1)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c5)"></span>Static Spectral</span>
+      </div>
+      <svg id="svg-g2" class="chart" height="175" viewBox="0 0 330 175" aria-label="Gate 2 clean composition comparison"></svg>
+    </div>
+
+    <!-- Panel 2: Gate 3 Living Adaptation Under Corruption -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Gate 3 · Self-Purification Under ~26% Outliers</h3>
+        <span class="badge b-pass">PASS · 4/4 Holm</span>
+      </div>
+      <p class="panel-sub">Living CliffordCLR (K_clean 1.59 vs K_corrupt 0.19, 83.1% melted) vs frozen controls</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c2)"></span>Living Non-Abelian</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c4)"></span>Frozen Non-Abelian</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c3)"></span>Frozen Matched-K</span>
+      </div>
+      <svg id="svg-g3" class="chart" height="175" viewBox="0 0 330 175" aria-label="Gate 3 corrupted adaptation comparison"></svg>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <!-- Panel 3: Gate 4A Per-World Cross-Factor + Honest Single Miss -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Gate 4A · Unseen Cross-Factor Per World</h3>
+        <span class="badge b-fail">FAIL · 7W/1L</span>
+      </div>
+      <p class="panel-sub">7/8 worlds hit 100% (xcomm ≤ 0.0051); S₃×D₅ #3 missed (30%, xcomm = 2.72)</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c1)"></span>Living (clean)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--na-bad)"></span>Living (xcomm=2.72)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c3)"></span>Abelian U(1)</span>
+      </div>
+      <svg id="svg-g4a" class="chart" height="195" viewBox="0 0 330 195" aria-label="Gate 4A per-world unseen cross-factor accuracy"></svg>
+    </div>
+
+    <!-- Panel 4: Gate 4B Within-World Corruption Breakdown + Gate 1 Q8 Obstruction -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Gate 4B · Within-World Corruption Sweep (S₄)</h3>
+        <span class="badge b-pass">8/8 Nested</span>
+      </div>
+      <p class="panel-sub">Paired nested outliers (0, 17, 51, 153); Q₈ Gate 1 inset: O(3) 51.6% vs O(4) 100%</p>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c2)"></span>Living CliffordCLR</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c5)"></span>Frozen (dK/dt = 0)</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--na-c4)"></span>Q₈ O(3) → O(4)</span>
+      </div>
+      <svg id="svg-g4b" class="chart" height="195" viewBox="0 0 330 195" aria-label="Gate 4B corruption sweep and Gate 1 Q8 obstruction"></svg>
+    </div>
+  </div>
+
+  <div class="foot-note">
+    <span>NA-1 SEALED (60 worlds · 8/8 Lean 4 PROVEN · AUDIT PASSED WITH GUARDRAILS)</span>
+    <span>PIN f98de0eb · ARCHIVE 98dba9cf</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const node = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function drawGroupedBars(svgId, categories, series) {
+    const svg = document.getElementById(svgId);
+    const W = 330, H = 175, padL = 32, padR = 8, padT = 16, padB = 28;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const yOf = (v) => padT + plotH * (1 - v / 100);
+
+    for (const tick of [0, 25, 50, 75, 100]) {
+      const y = yOf(tick);
+      svg.appendChild(el("line", {
+        x1: padL, x2: W - padR, y1: y, y2: y,
+        stroke: "var(--na-border)", "stroke-width": tick === 0 ? 1 : 0.7,
+        "stroke-dasharray": tick === 0 ? "" : "2,2"
+      }));
+      svg.appendChild(el("text", {
+        x: padL - 5, y: y + 3.5, "text-anchor": "end",
+        fill: "var(--na-muted)", "font-size": 9.5
+      }, tick + "%"));
+    }
+
+    const groupW = plotW / categories.length;
+    const barGap = 4;
+    const innerW = groupW - 18;
+    const barW = (innerW - barGap * (series.length - 1)) / series.length;
+
+    categories.forEach((cat, ci) => {
+      const gx = padL + ci * groupW + 9;
+      series.forEach((s, si) => {
+        const val = s.values[ci];
+        const x = gx + si * (barW + barGap);
+        const y = yOf(val);
+        const h = Math.max(1, padT + plotH - y);
+        svg.appendChild(el("rect", {
+          x: x.toFixed(1), y: y.toFixed(1), width: barW.toFixed(1), height: h.toFixed(1),
+          rx: 3, fill: s.color
+        }));
+        svg.appendChild(el("text", {
+          x: (x + barW / 2).toFixed(1), y: (y - 4).toFixed(1),
+          "text-anchor": "middle", fill: "var(--na-fg)", "font-size": 9, "font-weight": 600
+        }, val.toFixed(0) + "%"));
+      });
+      svg.appendChild(el("text", {
+        x: (gx + innerW / 2).toFixed(1), y: H - 8,
+        "text-anchor": "middle", fill: "var(--na-muted)", "font-size": 10
+      }, cat));
+    });
+  }
+
+  // Gate 2 exact sealed means
+  drawGroupedBars("svg-g2", ["Held Atomic", "Strict 2-Hop", "Strict 4-Hop"], [
+    { color: "var(--na-c1)", values: [97.99, 96.21, 95.12] },
+    { color: "var(--na-c3)", values: [48.71, 27.09, 29.12] },
+    { color: "var(--na-c5)", values: [22.41, 18.35, 14.75] }
+  ]);
+
+  // Gate 3 exact sealed means
+  drawGroupedBars("svg-g3", ["Held Atomic", "Strict 2-Hop", "Strict 4-Hop"], [
+    { color: "var(--na-c2)", values: [97.02, 96.04, 93.00] },
+    { color: "var(--na-c4)", values: [40.69, 25.17, 26.75] },
+    { color: "var(--na-c3)", values: [38.43, 26.17, 27.25] }
+  ]);
+
+  // Gate 4A per-world horizontal paired bar chart
+  (function drawG4A() {
+    const svg = document.getElementById("svg-g4a");
+    const rows = [
+      { label: "S₃×D₄ #0", liv: 100.0, ab: 25.0, miss: false },
+      { label: "S₃×D₄ #1", liv: 100.0, ab: 25.0, miss: false },
+      { label: "S₃×D₅ #2", liv: 100.0, ab: 37.5, miss: false },
+      { label: "S₃×D₅ #3*", liv: 30.0, ab: 58.0, miss: true },
+      { label: "D₄×D₄ #4", liv: 100.0, ab: 18.0, miss: false },
+      { label: "D₄×D₄ #5", liv: 100.0, ab: 20.0, miss: false },
+      { label: "D₄×D₅ #6", liv: 100.0, ab: 29.6, miss: false },
+      { label: "D₄×D₅ #7", liv: 100.0, ab: 42.5, miss: false }
+    ];
+    const W = 330, H = 195, padL = 62, padR = 32, padT = 8, padB = 22;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const xOf = (v) => padL + plotW * (v / 100);
+    const rowH = plotH / rows.length;
+
+    for (const tick of [0, 50, 100]) {
+      const x = xOf(tick);
+      svg.appendChild(el("line", {
+        x1: x, x2: x, y1: padT, y2: padT + plotH,
+        stroke: "var(--na-border)", "stroke-width": tick === 0 ? 1 : 0.7,
+        "stroke-dasharray": tick === 0 ? "" : "2,2"
+      }));
+      svg.appendChild(el("text", {
+        x: x, y: H - 6, "text-anchor": "middle",
+        fill: "var(--na-muted)", "font-size": 9.5
+      }, tick + "%"));
+    }
+
+    rows.forEach((r, i) => {
+      const y0 = padT + i * rowH + 2;
+      svg.appendChild(el("text", {
+        x: padL - 6, y: y0 + 11, "text-anchor": "end",
+        fill: r.miss ? "var(--na-bad)" : "var(--na-fg)",
+        "font-size": 9.5, "font-weight": r.miss ? 700 : 500
+      }, r.label));
+      // Living bar
+      svg.appendChild(el("rect", {
+        x: padL, y: y0, width: Math.max(1, plotW * r.liv / 100).toFixed(1), height: 7,
+        rx: 2, fill: r.miss ? "var(--na-bad)" : "var(--na-c1)"
+      }));
+      // Abelian bar
+      svg.appendChild(el("rect", {
+        x: padL, y: y0 + 8.5, width: Math.max(1, plotW * r.ab / 100).toFixed(1), height: 5.5,
+        rx: 2, fill: "var(--na-c3)", opacity: 0.85
+      }));
+      svg.appendChild(el("text", {
+        x: (xOf(r.liv) + 4).toFixed(1), y: y0 + 7,
+        fill: r.miss ? "var(--na-bad)" : "var(--na-muted)",
+        "font-size": 8.5, "font-weight": 600
+      }, r.liv.toFixed(0) + "%"));
+      if (r.miss) {
+        svg.appendChild(el("text", {
+          x: (xOf(r.ab) + 4).toFixed(1), y: y0 + 14.5,
+          fill: "var(--na-c3)", "font-size": 8.5, "font-weight": 600
+        }, r.ab.toFixed(0) + "%"));
+      }
+    });
+  })();
+
+  // Gate 4B within-world corruption sweep + Gate 1 Q8 obstruction inset
+  (function drawG4B() {
+    const svg = document.getElementById("svg-g4b");
+    const W = 330, H = 195, padL = 34, padR = 14, padT = 16, padB = 26;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const xs = [0, 25, 50, 75];
+    const liv = [100.0, 100.0, 26.786, 4.762];
+    const frz = [100.0, 18.452, 6.548, 3.571];
+    const xOf = (p) => padL + plotW * (p / 75);
+    const yOf = (v) => padT + plotH * (1 - v / 100);
+
+    for (const tick of [0, 25, 50, 75, 100]) {
+      const y = yOf(tick);
+      svg.appendChild(el("line", {
+        x1: padL, x2: W - padR, y1: y, y2: y,
+        stroke: "var(--na-border)", "stroke-width": tick === 0 ? 1 : 0.7,
+        "stroke-dasharray": tick === 0 ? "" : "2,2"
+      }));
+      svg.appendChild(el("text", {
+        x: padL - 5, y: y + 3.5, "text-anchor": "end",
+        fill: "var(--na-muted)", "font-size": 9.5
+      }, tick + "%"));
+    }
+
+    xs.forEach((p) => {
+      const x = xOf(p);
+      svg.appendChild(el("text", {
+        x: x, y: H - 7, "text-anchor": "middle",
+        fill: "var(--na-muted)", "font-size": 9.5
+      }, "p=" + (p / 100).toFixed(2)));
+    });
+
+    function drawLine(vals, color, dashed) {
+      const pts = xs.map((p, i) => xOf(p).toFixed(1) + "," + yOf(vals[i]).toFixed(1)).join(" ");
+      svg.appendChild(el("polyline", {
+        points: pts, fill: "none", stroke: color, "stroke-width": 2.4,
+        "stroke-dasharray": dashed ? "5,3" : ""
+      }));
+      xs.forEach((p, i) => {
+        const cx = xOf(p), cy = yOf(vals[i]);
+        svg.appendChild(el("circle", { cx: cx.toFixed(1), cy: cy.toFixed(1), r: 3.8, fill: color }));
+        const dy = (i === 0) ? -7 : (dashed ? 13 : (i === 2 ? -9 : -8));
+        const dx = (i === 0) ? 12 : (i === 2 && !dashed ? 14 : (i === 3 ? -10 : 0));
+        if (!(dashed && i === 0)) {
+          svg.appendChild(el("text", {
+            x: (cx + dx).toFixed(1), y: (cy + dy).toFixed(1),
+            "text-anchor": "middle", fill: color, "font-size": 9, "font-weight": 700
+          }, vals[i].toFixed(1) + "%"));
+        }
+      });
+    }
+    drawLine(frz, "var(--na-c5)", true);
+    drawLine(liv, "var(--na-c2)", false);
+
+    // Compact Gate 1 Q8 obstruction callout box in upper-right empty space
+    const bx = 200, by = 22, bw = 116, bh = 58;
+    svg.appendChild(el("rect", {
+      x: bx, y: by, width: bw, height: bh, rx: 6,
+      fill: "var(--na-card)", stroke: "var(--na-border)", "stroke-width": 1
+    }));
+    svg.appendChild(el("text", {
+      x: bx + 8, y: by + 14, fill: "var(--na-fg)", "font-size": 9, "font-weight": 700
+    }, "Gate 1 · Q₈ 2-Hop"));
+    svg.appendChild(el("text", {
+      x: bx + 8, y: by + 30, fill: "var(--na-muted)", "font-size": 9
+    }, "O(3): 51.6%"));
+    svg.appendChild(el("rect", { x: bx + 65, y: by + 23, width: 22, height: 7, rx: 2, fill: "var(--na-c5)" }));
+    svg.appendChild(el("text", {
+      x: bx + 8, y: by + 47, fill: "var(--na-c4)", "font-size": 9, "font-weight": 700
+    }, "O(4): 100%"));
+    svg.appendChild(el("rect", { x: bx + 65, y: by + 40, width: 43, height: 7, rx: 2, fill: "var(--na-c4)" }));
+  })();
+})();
+</script>
+</body>
+</html>
