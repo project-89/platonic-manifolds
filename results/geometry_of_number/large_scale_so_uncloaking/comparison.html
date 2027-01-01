@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment R-J22 — Large-Scale SO(D) Uncloaking, Spectral Occlusion &amp; Girth-6 Diamond</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif);
+    color: var(--foreground, #111827);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap { width: 100%; max-width: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 620px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr !important; }
+  }
+  .kpi {
+    background: var(--card, rgba(128,128,128,0.08));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted-foreground, #6b7280); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 20px; font-weight: 700; margin-top: 3px; font-family: var(--font-mono, ui-monospace, monospace); }
+  .kpi-sub { font-size: 11px; color: var(--muted-foreground, #6b7280); margin-top: 2px; }
+  .ok { color: var(--success, #16a34a); }
+  .warn { color: var(--warning, #d97706); }
+  .bad { color: var(--destructive, #dc2626); }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab {
+    appearance: none;
+    border: 1px solid var(--border, rgba(128,128,128,0.3));
+    background: var(--secondary, rgba(128,128,128,0.12));
+    color: var(--secondary-foreground, inherit);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .tab.active {
+    background: var(--accent-surface, rgba(56, 189, 248, 0.18));
+    border-color: var(--accent, #0ea5e9);
+    color: var(--foreground, inherit);
+  }
+  .panel {
+    background: var(--card, rgba(128,128,128,0.08));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .panel-title { font-size: 14px; font-weight: 700; }
+  .panel-note { font-size: 11.5px; color: var(--muted-foreground, #6b7280); }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .chart-box {
+    width: 100%;
+    height: 245px;
+    position: relative;
+  }
+  .chart-box-tall {
+    width: 100%;
+    height: 265px;
+    position: relative;
+  }
+  svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .callout {
+    background: var(--warning-surface, rgba(245, 158, 11, 0.14));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+    border-left: 3px solid var(--warning, #d97706);
+    border-radius: var(--radius, 10px);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--foreground, inherit);
+    margin-top: 10px;
+  }
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  th, td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border, rgba(128,128,128,0.25));
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; font-family: var(--font-sans, sans-serif); font-weight: 600; }
+  th { color: var(--muted-foreground, #6b7280); font-family: var(--font-sans, sans-serif); font-weight: 600; font-size: 11px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Sealed Verdict</div>
+      <div class="kpi-val ok">36 / 36</div>
+      <div class="kpi-sub">4/4 gates · 5/5 invariants · 112 worlds</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">vs. Spectral (≤256)</div>
+      <div class="kpi-val ok">56 / 56</div>
+      <div class="kpi-sub">p = 1.39e-17 · 0W/35T/21L vs sq4/hex6</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">4k &amp; 8k Multi-Shards</div>
+      <div class="kpi-val ok">197 → 0</div>
+      <div class="kpi-sub">Pulse wipes 135+62 shards · interior dark</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Audit &amp; Replay</div>
+      <div class="kpi-val ok">4 / 4 Exact</div>
+      <div class="kpi-sub">Opus 5.6 CERTIFIED PASS · Lean 6/6</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="occlusion">1. Atlas Occlusion</button>
+    <button class="tab" data-tab="scale">2. 1k → 8k &amp; Leaf Shield</button>
+    <button class="tab" data-tab="sod">3. SO(D) 4×–5× &amp; T₂</button>
+    <button class="tab" data-tab="diamond">4. Girth-6 Diamond</button>
+  </div>
+
+  <!-- TAB 1: Two-Band Spectral Occlusion -->
+  <div id="tab-occlusion" class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Two-Band Spectral Occlusion on Scrambled N = 1,024 Atlas (Manifold A 2D d=8 + Manifold B 3D d=6)</div>
+      <div class="panel-note">192 Band-A eigenvalues sit strictly above λ = 6.0 (Lean Thm 1)</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Clean Gauge (σ = 0, n = 8): Manifold B (3D) &amp; Overall F1</div>
+        <div class="chart-box" id="chart-occ-clean"></div>
+      </div>
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Noisy Gauge (σ = 0.30, n = 8): Manifold B (3D) &amp; Overall F1</div>
+        <div class="chart-box" id="chart-occ-noisy"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Living Pulse (ManB &amp; All = 1.000, 64/64 cracks ≤ 1.3e-4)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Spectral Proj (All F1)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>Spectral Proj (Occluded ManB 3D F1)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>sq4 = 1.000 (static) · tri ManB = 0.309 (blind)</span>
+    </div>
+    <div class="callout">
+      <strong>Honest Boundary:</strong> Fixed-rank projectors up to rank 128 stay occluded on Manifold B (<code>0.468</code> clean / <code>0.449</code> noisy), and rank 256 still trails <code>living_pulse</code> on 16/16 worlds (<code>0.929 / 0.902</code> vs <code>1.000</code>, Holm <code>p = 0.0391</code>). Once projector rank reaches <code>384–512</code>, spectral un-occlusion climbs to <code>0.995–0.999</code>; girth-4 <code>sq4</code> hits <code>1.000</code> statically without altering conductivity.
+    </div>
+  </div>
+
+  <!-- TAB 2: Large-Scale 3D Sharding Rescue & Interior Leaf Shield -->
+  <div id="tab-scale" class="panel hidden">
+    <div class="panel-head">
+      <div class="panel-title">Large-Scale Zero-Triangle 3D Crystal Ladder (N = 1,024 → 4,096 → 8,192, σ = 0.30, dc = 12)</div>
+      <div class="panel-note">Causal blind pulse vs. matched-horizon T = 300 no-pulse control</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Detached Vertices &amp; Multi-Site Shards (per world mean)</div>
+        <div class="chart-box" id="chart-scale-shards"></div>
+      </div>
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Crack Conductance G/G_hom (log₁₀ scale): Outer Rim vs. Interior Leaf Shield</div>
+        <div class="chart-box" id="chart-scale-cond"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>No-Pulse Detached / Outer Rim G</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Living-Pulse Detached / Interior Port G</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>No-Pulse Multi-Site Shards</span>
+    </div>
+    <div class="callout">
+      <strong>Honest Boundary (P2-1, P2-3, P2-4):</strong> Multi-site shards drop from <code>51 → 1</code> (1k), <code>135 → 0</code> (4k), and <code>62 → 0</code> (8k), but large-scale uncloaking is <strong>interior-only</strong>: outer rims leak on <code>3/3</code> 4k worlds (<code>0.090–0.535</code>) and <code>1/1</code> 8k world (<code>0.353</code>), while <code>4k_r1</code> also leaks interior (<code>0.080</code>). On raw edge F1, <code>proj_128</code> (<code>0.9943</code>) beats <code>living_pulse</code> (<code>0.9933</code>, fixed <code>0.9786</code>) on 2/3 4k worlds, and <code>8k</code> is <code>n = 1</code>.
+    </div>
+  </div>
+
+  <!-- TAB 3: SO(D) Scaling Law & T2 Exponential Decay -->
+  <div id="tab-sod" class="panel hidden">
+    <div class="panel-head">
+      <div class="panel-title">Cracking 3D 4×–5× &amp; Heavy Diamond via SO(D) Scaling + T₂ Exponential Tail</div>
+      <div class="panel-note">1/D² Haar clutter concentration (Lean Thm 2) vs. D-independent BBP surrogate</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Mean F1: Low-D Collapse → High-D Rescue vs. Best Projector (≤256)</div>
+        <div class="chart-box" id="chart-sod-f1"></div>
+      </div>
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Post-Pulse Conductance Decay T₂ = 180 → 360 vs. No-Pulse (log₁₀ median G)</div>
+        <div class="chart-box" id="chart-t2-decay"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>Low-D Collapse (D=8 or D=12)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Per-World Best Spectral Proj (32..256)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>High-D Living Pulse (D=16 or D=20)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-5)"></span>T₂ = 360 Extended Settling (10⁻⁸–10⁻⁹)</span>
+    </div>
+    <div class="callout">
+      <strong>Honest Boundary (P2-2, P2-7):</strong> Every Gate 3 Holm test clears <code>p = 0.0273</code>; <code>3D 4×</code> noisy (<code>8/8</code> dark interiors <code>≤ 7.8e-6</code>) still leaks outer rims on <code>5/8</code> worlds (<code>med 0.248</code>). Static <code>sq4</code> hits <code>1.000</code> on all cubic arms. The <code>≥ 100×</code> T₂ decay holds in <code>8/8</code> 2D 4× worlds and <code>6/8</code> 3D 2× worlds (<code>r0: 94×</code>, <code>r2: 15.7×</code>); at <code>T₂ = 180</code>, continuous <code>nopulse</code> is <code>~760×</code> darker in <code>4×</code> 2D until <code>pulse360</code> overtakes it.
+    </div>
+  </div>
+
+  <!-- TAB 4: Girth-6 Diamond & Complete Scoreboard -->
+  <div id="tab-diamond" class="panel hidden">
+    <div class="panel-head">
+      <div class="panel-title">Girth-6 3D (111)-Diamond (n₃ = n₄ = n₅ = 0) &amp; (100) Cleavage Contrast</div>
+      <div class="panel-note">Both 3-cycle (tri) and 4-cycle (sq4) holonomies collapse to chance (AUROC ≈ 0.49)</div>
+    </div>
+    <div class="chart-box-tall" id="chart-dia"></div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>tri / sq4 Holonomy (Blind, AUROC ≈ 0.49)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Per-World Best Spectral Proj (32..256)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Living Pulse (D=16 or D=20)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>hex6 6-Cycle Oracle (1.000 static)</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sealed Arm (n)</th>
+            <th>Pulse F1 (Fix)</th>
+            <th>ProjBest</th>
+            <th>sq4 / hex6</th>
+            <th>Rim ≤1e-3 (med)</th>
+            <th>Int ≤1e-3 (med)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Dia111 Clean (8)</td><td class="ok">1.000 (1.000)</td><td>0.967</td><td>sq4 blind / hex6 1.000</td><td class="ok">8/8 (4.0e-7)</td><td class="ok">8/8 (2.9e-7)</td></tr>
+          <tr><td>Dia111 Noisy (8)</td><td class="ok">0.998 (0.997)</td><td>0.939</td><td>sq4 blind / hex6 1.000</td><td class="warn">5/8 (1.3e-6)</td><td>6/8 (4.2e-7)</td></tr>
+          <tr><td>Dia111 Heavy dc=6 (8)</td><td class="ok">0.985 (0.981)</td><td>0.856</td><td>D=12 0.625 / hex6 1.000</td><td class="warn">4/8 (0.014)</td><td>5/8 (1.1e-4)</td></tr>
+          <tr><td>Dia100 Trap d_seam=2 (4)</td><td class="warn">0.964 (0.959)</td><td>—</td><td>med seamK = 0.155</td><td class="bad">1/4 (0.536)</td><td>3/4 (3.0e-6)</td></tr>
+          <tr><td>Pooled Primary (56)</td><td class="ok">56/56 vs ≤256</td><td>p=1.4e-17</td><td>0W/35T/21L vs loops</td><td>med seamK 2.0e-9</td><td>max seamK 0.031</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>Honest Boundary (P2-5, P2-6):</strong> On clean <code>Dia111</code>, unpulsed evolution is already <code>1.0000</code> and <code>450–3,600×</code> darker than pulsed settling; on <code>(100)</code> diamond, trapped seam bonds form before the pulse on detached surface atoms and survive it rather than healing the bulk crack.
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ns = "http://www.w3.org/2000/svg";
+  const css = (v, fb) => {
+    const val = getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    return val || fb;
+  };
+  const el = (tag, attrs, parent) => {
+    const node = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (parent) parent.appendChild(node);
+    return node;
+  };
+  const txt = (str, attrs, parent) => {
+    const node = el("text", attrs, parent);
+    node.textContent = str;
+    return node;
+  };
+
+  function drawLineChart(containerId, labels, series, yMin, yMax, refLines) {
+    const host = document.getElementById(containerId);
+    const W = 340, H = 235, ml = 38, mr = 14, mt = 14, mb = 30;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, host);
+    const fg = css("--muted-foreground", "#6b7280");
+    const bd = css("--border", "rgba(128,128,128,0.3)");
+    const yMap = (v) => mt + ph * (1 - (v - yMin) / (yMax - yMin));
+    const xMap = (i) => ml + (labels.length > 1 ? (pw * i) / (labels.length - 1) : pw / 2);
+
+    const ticks = 4;
+    for (let t = 0; t <= ticks; t++) {
+      const val = yMin + ((yMax - yMin) * t) / ticks;
+      const y = yMap(val);
+      el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: bd, "stroke-width": 1 }, svg);
+      txt(val.toFixed(2), { x: ml - 5, y: y + 3.5, fill: fg, "font-size": 9.5, "text-anchor": "end", "font-family": "var(--font-mono)" }, svg);
+    }
+    labels.forEach((lab, i) => {
+      txt(lab, { x: xMap(i), y: H - 10, fill: fg, "font-size": 9.5, "text-anchor": "middle", "font-family": "var(--font-mono)" }, svg);
+    });
+    (refLines || []).forEach((rf) => {
+      const y = yMap(rf.y);
+      el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: rf.color, "stroke-width": 1.6, "stroke-dasharray": rf.dash || "4 3" }, svg);
+      txt(rf.label, { x: ml + 4, y: y - 5, fill: rf.color, "font-size": 9, "text-anchor": "start", "font-weight": 600 }, svg);
+    });
+    series.forEach((s) => {
+      const pts = s.vals.map((v, i) => `${xMap(i).toFixed(1)},${yMap(v).toFixed(1)}`).join(" ");
+      el("polyline", { points: pts, fill: "none", stroke: s.color, "stroke-width": 2.2 }, svg);
+      s.vals.forEach((v, i) => {
+        el("circle", { cx: xMap(i), cy: yMap(v), r: 3.4, fill: s.color }, svg);
+        if (s.labelIdx && s.labelIdx.includes(i)) {
+          txt(v.toFixed(3), { x: xMap(i), y: yMap(v) + (s.dy || -7), fill: s.color, "font-size": 8.8, "text-anchor": "middle", "font-family": "var(--font-mono)", "font-weight": 700 }, svg);
+        }
+      });
+    });
+  }
+
+  function drawGroupedBars(containerId, groups, bars, yMin, yMax, opts) {
+    const host = document.getElementById(containerId);
+    const W = opts && opts.wide ? 680 : 340;
+    const H = opts && opts.tall ? 255 : 235;
+    const ml = opts && opts.ml ? opts.ml : 42, mr = 12, mt = 18, mb = 32;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, host);
+    const fg = css("--muted-foreground", "#6b7280");
+    const bd = css("--border", "rgba(128,128,128,0.3)");
+    const yMap = (v) => mt + ph * (1 - (v - yMin) / (yMax - yMin));
+
+    const nTicks = (opts && opts.ticks) || 4;
+    for (let t = 0; t <= nTicks; t++) {
+      const val = yMin + ((yMax - yMin) * t) / nTicks;
+      const y = yMap(val);
+      el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: bd, "stroke-width": 1 }, svg);
+      const lab = opts && opts.fmtY ? opts.fmtY(val) : val.toFixed(2);
+      txt(lab, { x: ml - 5, y: y + 3.5, fill: fg, "font-size": 9.5, "text-anchor": "end", "font-family": "var(--font-mono)" }, svg);
+    }
+    if (opts && opts.refY !== undefined) {
+      const yr = yMap(opts.refY);
+      const wc = css("--warning", "#f59e0b");
+      el("line", { x1: ml, x2: W - mr, y1: yr, y2: yr, stroke: wc, "stroke-width": 1.3, "stroke-dasharray": "4 3" }, svg);
+      if (opts.refLabel) txt(opts.refLabel, { x: W - mr - 2, y: yr - 4, fill: wc, "font-size": 9, "text-anchor": "end" }, svg);
+    }
+
+    const gw = pw / groups.length;
+    const bw = Math.min(28, (gw * 0.78) / bars.length);
+    const baseY = opts && opts.fromTop ? mt : yMap(yMin);
+
+    groups.forEach((gLabel, gi) => {
+      const gx = ml + gi * gw + gw / 2;
+      const totalW = bw * bars.length + 3 * (bars.length - 1);
+      const x0 = gx - totalW / 2;
+      bars.forEach((b, bi) => {
+        const val = b.vals[gi];
+        if (val === null || val === undefined) return;
+        const bx = x0 + bi * (bw + 3);
+        const yv = yMap(val);
+        const yTop = Math.min(yv, baseY);
+        const h = Math.max(2, Math.abs(baseY - yv));
+        el("rect", { x: bx, y: yTop, width: bw, height: h, rx: 3, fill: b.color }, svg);
+        const labelStr = b.fmt ? b.fmt(val) : val.toFixed(3);
+        txt(labelStr, {
+          x: bx + bw / 2,
+          y: (opts && opts.fromTop) ? yTop + h + 10 : yTop - 4,
+          fill: b.color,
+          "font-size": opts && opts.wide ? 9.5 : 8.5,
+          "text-anchor": "middle",
+          "font-family": "var(--font-mono)",
+          "font-weight": 700,
+        }, svg);
+      });
+      txt(gLabel, { x: gx, y: H - 10, fill: fg, "font-size": opts && opts.wide ? 10.5 : 9.5, "text-anchor": "middle", "font-weight": 600 }, svg);
+    });
+  }
+
+  const c1 = css("--chart-1", "#10b981");
+  const c2 = css("--chart-2", "#3b82f6");
+  const c3 = css("--chart-3", "#f59e0b");
+  const c4 = css("--chart-4", "#ef4444");
+  const c5 = css("--chart-5", "#8b5cf6");
+
+  // 1. Spectral Occlusion (Atlas Clean & Noisy)
+  const ranks = ["p32", "p64", "p128", "p256", "p384", "p512"];
+  drawLineChart("chart-occ-clean", ranks, [
+    { color: c2, vals: [0.725, 0.725, 0.727, 0.970, 0.998, 0.999], labelIdx: [2, 3, 5], dy: -7 },
+    { color: c4, vals: [0.321, 0.350, 0.468, 0.929, 0.995, 0.998], labelIdx: [0, 2, 3], dy: 12 },
+  ], 0.25, 1.05, [
+    { y: 1.0, color: c1, label: "Living Pulse = 1.000", dash: "5 3" },
+  ]);
+  drawLineChart("chart-occ-noisy", ranks, [
+    { color: c2, vals: [0.724, 0.725, 0.725, 0.958, 0.995, 0.998], labelIdx: [2, 3, 5], dy: -7 },
+    { color: c4, vals: [0.318, 0.338, 0.449, 0.902, 0.988, 0.995], labelIdx: [0, 2, 3], dy: 12 },
+  ], 0.25, 1.05, [
+    { y: 1.0, color: c1, label: "Living Pulse = 1.000", dash: "5 3" },
+  ]);
+
+  // 2. Large-Scale Sharding Rescue & Interior Conductance
+  drawGroupedBars("chart-scale-shards", ["1k (n=8)", "4k (n=3)", "8k (n=1)"], [
+    { color: c4, vals: [52.5, 337.7, 420], fmt: (v) => Math.round(v).toString() },
+    { color: c1, vals: [1.6, 25.7, 27], fmt: (v) => v < 10 ? v.toFixed(1) : Math.round(v).toString() },
+    { color: c3, vals: [6.4, 45.0, 62], fmt: (v) => Math.round(v).toString() },
+  ], 0, 480, { fmtY: (v) => Math.round(v).toString(), ml: 36 });
+
+  drawGroupedBars("chart-scale-cond", ["1k (n=8)", "4k (n=3)", "8k (n=1)"], [
+    { color: c4, vals: [Math.log10(3.07e-5), Math.log10(0.1364), Math.log10(0.3531)], fmt: (v) => "1e" + v.toFixed(1) },
+    { color: c1, vals: [Math.log10(2.66e-5), Math.log10(2.90e-5), Math.log10(1.89e-4)], fmt: (v) => "1e" + v.toFixed(1) },
+  ], -5.5, 0.5, { fromTop: false, refY: -3, refLabel: "1e-3 dark bar", fmtY: (v) => "1e" + v.toFixed(0), ml: 42 });
+
+  // 3. SO(D) Scaling & T2 Decay
+  drawGroupedBars("chart-sod-f1", ["3D 4× cln", "3D 4× nsy", "3D 5× cln", "Dia dc=6"], [
+    { color: c4, vals: [0.433, null, 0.558, 0.625], fmt: (v) => v.toFixed(2) },
+    { color: c2, vals: [0.926, 0.892, 0.899, 0.856], fmt: (v) => v.toFixed(2) },
+    { color: c1, vals: [0.999, 0.987, 0.993, 0.985], fmt: (v) => v.toFixed(3) },
+  ], 0.35, 1.06, { ticks: 4, ml: 36 });
+
+  drawGroupedBars("chart-t2-decay", ["2D 4× (n=8)", "3D 2× Noisy (n=8)"], [
+    { color: c3, vals: [Math.log10(5.21e-5), Math.log10(5.77e-5)], fmt: (v) => "1e" + v.toFixed(1) },
+    { color: c5, vals: [Math.log10(4.84e-9), Math.log10(5.40e-8)], fmt: (v) => "1e" + v.toFixed(1) },
+    { color: c2, vals: [Math.log10(6.87e-8), Math.log10(2.90e-4)], fmt: (v) => "1e" + v.toFixed(1) },
+  ], -9.5, -2.5, { refY: -7, refLabel: "1e-7 target", fmtY: (v) => "1e" + v.toFixed(0), ml: 42 });
+
+  // 4. Girth-6 Diamond
+  drawGroupedBars("chart-dia", ["Dia111 Clean (dc=4, D=16)", "Dia111 Noisy (σ=0.25, D=16)", "Dia111 Heavy (dc=6, D=20)"], [
+    { color: c4, vals: [0.486, 0.489, 0.501], fmt: (v) => "AUC " + v.toFixed(2) },
+    { color: c2, vals: [0.967, 0.939, 0.856], fmt: (v) => v.toFixed(3) },
+    { color: c1, vals: [1.000, 0.998, 0.985], fmt: (v) => v.toFixed(3) },
+    { color: c3, vals: [1.000, 1.000, 1.000], fmt: (v) => v.toFixed(3) },
+  ], 0.35, 1.08, { wide: true, tall: true, ticks: 4, ml: 40 });
+
+  // Tab switching
+  const tabs = document.querySelectorAll(".tab");
+  const panels = {
+    occlusion: document.getElementById("tab-occlusion"),
+    scale: document.getElementById("tab-scale"),
+    sod: document.getElementById("tab-sod"),
+    diamond: document.getElementById("tab-diamond"),
+  };
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabs.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      Object.values(panels).forEach((p) => p.classList.add("hidden"));
+      panels[btn.dataset.tab].classList.remove("hidden");
+    });
+  });
+})();
+</script>
+</body>
+</html>
