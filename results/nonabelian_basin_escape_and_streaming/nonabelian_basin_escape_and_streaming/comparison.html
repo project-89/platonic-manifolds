@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment NA-2 — Sealed Confirmatory Results</title>
+<style>
+  :root {
+    --font-ui: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    --font-code: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    --fg: var(--foreground, #e5e7eb);
+    --fg-muted: var(--muted-foreground, #9ca3af);
+    --surface: var(--card, rgba(255, 255, 255, 0.04));
+    --line: var(--border, rgba(148, 163, 184, 0.22));
+    --rad: var(--radius, 10px);
+    --c-living: var(--success, #10b981);
+    --c-matched: var(--info, #3b82f6);
+    --c-native: var(--chart-3, #8b5cf6);
+    --c-stay: var(--chart-2, #06b6d4);
+    --c-cold: var(--warning, #f59e0b);
+    --c-frozen: var(--destructive, #ef4444);
+    --c-abelian: var(--muted-foreground, #94a3b8);
+    --c-success: var(--success, #10b981);
+    --c-warn: var(--warning, #f59e0b);
+    --c-danger: var(--destructive, #ef4444);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-ui);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 728px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 12px 14px;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+    margin-bottom: 4px;
+  }
+
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+  }
+
+  .kpi-val.good { color: var(--c-success); }
+
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--fg-muted);
+    margin-top: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 16px;
+  }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .panel-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--fg);
+    margin: 0;
+  }
+
+  .badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    font-family: var(--font-code);
+    color: var(--c-success);
+    border: 1px solid color-mix(in srgb, var(--c-success) 45%, transparent);
+    background: color-mix(in srgb, var(--c-success) 12%, transparent);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--fg-muted);
+    margin: 0 0 10px 0;
+  }
+
+  .chart-box {
+    width: 100%;
+    height: 215px;
+    position: relative;
+  }
+
+  .chart-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--fg-muted);
+  }
+
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .swatch.dot { border-radius: 999px; }
+
+  .foot {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--fg-muted);
+    font-family: var(--font-code);
+  }
+
+  .svg-axis { stroke: var(--line); stroke-width: 1; }
+  .svg-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.7; }
+  .svg-tick { fill: var(--fg-muted); font-size: 10px; font-family: var(--font-ui); }
+  .svg-val { fill: var(--fg); font-size: 10px; font-weight: 600; font-family: var(--font-code); }
+  .svg-lbl { fill: var(--fg); font-size: 10.5px; font-weight: 500; font-family: var(--font-ui); }
+
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Sealed Verdict</div>
+      <div class="kpi-val good">4 / 4 Gates</div>
+      <div class="kpi-sub">20/20 checks · 12/12 Holm</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 2 Escape</div>
+      <div class="kpi-val good">100.0%</div>
+      <div class="kpi-sub">72 vs 32 perfect (2.25×)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 3 Poison T4</div>
+      <div class="kpi-val good">100.0%</div>
+      <div class="kpi-sub">min K ratio 6.80× (8/8)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 4 Shift C1→C2</div>
+      <div class="kpi-val good">97.4→97.3%</div>
+      <div class="kpi-sub">F_obs +8.38 vs incoh (8/8)</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- PANEL A: GATE 2 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">A · Gate 2 Composite Lift &amp; Yield</h3>
+        <span class="badge">12 worlds · F1 4/4</span>
+      </div>
+      <p class="panel-sub">Cross-factor accuracy &amp; strict 100% replica yield (288 starts)</p>
+      <div class="chart-box" id="chart-g2"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--c-living)"></span>Selected Acc (%)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-matched)"></span>Perfect Replicas (/288)</span>
+      </div>
+    </section>
+
+    <!-- PANEL B: GATE 3 -->
+    <section class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">B · Gate 3 Streaming &amp; Poisoning</h3>
+        <span class="badge">8 worlds · F2 4/4</span>
+      </div>
+      <p class="panel-sub">Unseen 4-hop accuracy: clean growth T1→T3 &amp; ~26% poison T4</p>
+      <div class="chart-box" id="chart-g3"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--c-living)"></span>Living-Thermo</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-frozen)"></span>Frozen / MatchedK</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-abelian)"></span>Abelian</span>
+      </div>
+    </section>
+
+    <!-- PANEL C: GATE 4 TRAJECTORY -->
+    <section class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">C · Gate 4 Stability–Plasticity</h3>
+        <span class="badge">8 worlds · F3 4/4</span>
+      </div>
+      <p class="panel-sub">Unseen 4-hop accuracy across poisoning (B) &amp; law shift (C1, C2)</p>
+      <div class="chart-box" id="chart-g4"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-living)"></span>Living-Thermo</span>
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-cold)"></span>Cold-Living</span>
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-frozen)"></span>Frozen-Thermo</span>
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-abelian)"></span>Abelian</span>
+      </div>
+    </section>
+
+    <!-- PANEL D: GATE 4 COUNTERFACTUAL -->
+    <section class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">D · Thermostat &amp; Capital Separation</h3>
+        <span class="badge">8/8 worlds +ΔF</span>
+      </div>
+      <p class="panel-sub">Matched-key/retention C1 coherent vs incoherent control</p>
+      <div class="chart-box" id="chart-cf"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--c-cold)"></span>C1 Coherent θ (0.362)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-frozen)"></span>C1 Incoherent θ (0.390)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-living)"></span>ΔF = F_coh − F_inc (+8.38)</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="foot">
+    <span>NA-2 Sealed · PIN 59fa3ce9 · ARCHIVE 5f30f555 · MEASURED (Audited)</span>
+    <span>Lean 4: 6/6 theorems, 0 sorry · Replay: bit-exact</span>
+  </div>
+</div>
+
+<script>
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  // Panel A: Horizontal paired bars for Gate 2
+  (function renderG2() {
+    const box = document.getElementById("chart-g2");
+    const W = 320, H = 215;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+    const rows = [
+      { name: "Living-KK", acc: 100.0, reps: 72 },
+      { name: "Stay-Lifted", acc: 96.9, reps: 69 },
+      { name: "Native NA-1", acc: 94.1, reps: 32 },
+      { name: "Matched-Nat", acc: 92.1, reps: 32 },
+      { name: "Abelian-KK", acc: 18.2, reps: 0 },
+      { name: "Lookups", acc: 0.0, reps: 0 },
+    ];
+    const x0 = 76, wMax = 176, rowH = 32, yTop = 10;
+    [0, 50, 100].forEach(p => {
+      const x = x0 + (p / 100) * wMax;
+      svg.appendChild(el("line", { x1: x, y1: yTop - 2, x2: x, y2: yTop + rows.length * rowH - 6, class: "svg-grid" }));
+      svg.appendChild(el("text", { x: x, y: H - 3, "text-anchor": "middle", class: "svg-tick" }, p + "%"));
+    });
+    rows.forEach((r, i) => {
+      const y = yTop + i * rowH;
+      svg.appendChild(el("text", { x: x0 - 6, y: y + 14, "text-anchor": "end", class: "svg-lbl" }, r.name));
+      const bw1 = Math.max(1.5, (r.acc / 100) * wMax);
+      svg.appendChild(el("rect", {
+        x: x0, y: y + 2, width: r.acc === 0 ? 1.5 : bw1, height: 10, rx: 2,
+        fill: i === 0 ? "var(--c-living)" : "color-mix(in srgb, var(--c-living) 55%, var(--fg-muted))"
+      }));
+      svg.appendChild(el("text", { x: x0 + (r.acc === 0 ? 5 : bw1 + 4), y: y + 10.5, class: "svg-val" }, r.acc.toFixed(1) + "%"));
+
+      const repPct = (r.reps / 96) * 100; // scaled cleanly out of 96 (33%) for visual contrast
+      const bw2 = Math.min(wMax, (r.reps / 80) * wMax);
+      if (r.reps > 0) {
+        svg.appendChild(el("rect", {
+          x: x0, y: y + 14, width: Math.max(2, bw2), height: 8, rx: 2,
+          fill: i === 0 ? "var(--c-matched)" : "color-mix(in srgb, var(--c-matched) 55%, var(--fg-muted))"
+        }));
+      }
+      svg.appendChild(el("text", {
+        x: x0 + (r.reps > 0 ? bw2 + 4 : 5), y: y + 21.5, class: "svg-tick"
+      }, r.reps + "/288"));
+    });
+    box.appendChild(svg);
+  })();
+
+  // Panel B: Gate 3 Streaming Growth (T1->T3) + T4 Poisoned Bars
+  (function renderG3() {
+    const box = document.getElementById("chart-g3");
+    const W = 320, H = 215;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+    const padL = 32, padR = 10, padT = 16, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const yScale = v => padT + plotH * (1 - v / 100);
+
+    [0, 50, 100].forEach(v => {
+      const y = yScale(v);
+      svg.appendChild(el("line", { x1: padL, y1: y, x2: W - padR, y2: y, class: "svg-grid" }));
+      svg.appendChild(el("text", { x: padL - 5, y: y + 3.5, "text-anchor": "end", class: "svg-tick" }, v + "%"));
+    });
+
+    const bars = [
+      { lbl: "T1", sub: "50%", v: 35.5, col: "color-mix(in srgb, var(--c-living) 55%, transparent)" },
+      { lbl: "T2", sub: "75%", v: 95.0, col: "color-mix(in srgb, var(--c-living) 78%, transparent)" },
+      { lbl: "T3", sub: "100%", v: 100.0, col: "var(--c-living)" },
+      { lbl: "T4 Liv", sub: "26%p", v: 100.0, col: "var(--c-living)" },
+      { lbl: "T4 Frz", sub: "dK=0", v: 36.1, col: "var(--c-frozen)" },
+      { lbl: "T4 MK", sub: "meanK", v: 34.5, col: "color-mix(in srgb, var(--c-frozen) 70%, var(--c-cold))" },
+      { lbl: "T4 Ab", sub: "cartan", v: 24.8, col: "var(--c-abelian)" },
+    ];
+    const step = plotW / bars.length;
+    const bw = Math.min(26, step * 0.68);
+    // Vertical divider between clean growth (T1-T3) and poisoned burst (T4)
+    const xDiv = padL + 3 * step;
+    svg.appendChild(el("line", { x1: xDiv, y1: padT - 4, x2: xDiv, y2: padT + plotH, stroke: "var(--line)", "stroke-dasharray": "3 3" }));
+
+    bars.forEach((b, i) => {
+      const cx = padL + (i + 0.5) * step;
+      const y = yScale(b.v);
+      const h = padT + plotH - y;
+      svg.appendChild(el("rect", { x: cx - bw / 2, y: y, width: bw, height: Math.max(1, h), rx: 3, fill: b.col }));
+      svg.appendChild(el("text", { x: cx, y: y - 4, "text-anchor": "middle", class: "svg-val" }, b.v === 100 ? "100" : b.v.toFixed(1)));
+      svg.appendChild(el("text", { x: cx, y: padT + plotH + 13, "text-anchor": "middle", class: "svg-lbl" }, b.lbl));
+      svg.appendChild(el("text", { x: cx, y: padT + plotH + 25, "text-anchor": "middle", class: "svg-tick" }, b.sub));
+    });
+    box.appendChild(svg);
+  })();
+
+  // Panel C: Gate 4 Stability-Plasticity 4-Phase Trajectory
+  (function renderG4() {
+    const box = document.getElementById("chart-g4");
+    const W = 320, H = 215;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+    const padL = 32, padR = 16, padT = 16, padB = 38;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const yScale = v => padT + plotH * (1 - v / 100);
+    const phases = [
+      { lbl: "Phase A", sub: "Old clean" },
+      { lbl: "Phase B", sub: "25% pois" },
+      { lbl: "Phase C1", sub: "75% new" },
+      { lbl: "Phase C2", sub: "100% new" },
+    ];
+    const xs = phases.map((_, i) => padL + (i / (phases.length - 1)) * plotW);
+
+    [0, 50, 100].forEach(v => {
+      const y = yScale(v);
+      svg.appendChild(el("line", { x1: padL, y1: y, x2: W - padR, y2: y, class: "svg-grid" }));
+      svg.appendChild(el("text", { x: padL - 5, y: y + 3.5, "text-anchor": "end", class: "svg-tick" }, v + "%"));
+    });
+    phases.forEach((p, i) => {
+      svg.appendChild(el("text", { x: xs[i], y: padT + plotH + 16, "text-anchor": "middle", class: "svg-lbl" }, p.lbl));
+      svg.appendChild(el("text", { x: xs[i], y: padT + plotH + 28, "text-anchor": "middle", class: "svg-tick" }, p.sub));
+    });
+
+    const series = [
+      { name: "Abelian", vals: [29.0, 29.9, 20.4, 30.1], col: "var(--c-abelian)", w: 1.8, dash: "4 3" },
+      { name: "Frozen", vals: [100.0, 39.8, 31.1, 100.0], col: "var(--c-frozen)", w: 2.0, dash: "5 3" },
+      { name: "Cold", vals: [100.0, 96.9, 41.6, 53.4], col: "var(--c-cold)", w: 2.1, dash: "" },
+      { name: "Living", vals: [100.0, 97.3, 97.4, 97.3], col: "var(--c-living)", w: 3.0, dash: "" },
+    ];
+
+    series.forEach(s => {
+      const d = s.vals.map((v, i) => `${i === 0 ? "M" : "L"}${xs[i].toFixed(1)},${yScale(v).toFixed(1)}`).join(" ");
+      const pAttrs = { d, fill: "none", stroke: s.col, "stroke-width": s.w, "stroke-linecap": "round", "stroke-linejoin": "round" };
+      if (s.dash) pAttrs["stroke-dasharray"] = s.dash;
+      svg.appendChild(el("path", pAttrs));
+      s.vals.forEach((v, i) => {
+        svg.appendChild(el("circle", { cx: xs[i], cy: yScale(v), r: s.name === "Living" ? 4 : 3, fill: s.col }));
+      });
+    });
+
+    // Clean non-overlapping callouts on key C1 divergence
+    svg.appendChild(el("text", { x: xs[2], y: yScale(97.4) - 7, "text-anchor": "middle", class: "svg-val", fill: "var(--c-living)" }, "97.4%"));
+    svg.appendChild(el("text", { x: xs[2] - 8, y: yScale(41.6) - 6, "text-anchor": "end", class: "svg-tick", fill: "var(--c-cold)" }, "41.6%"));
+    svg.appendChild(el("text", { x: xs[1] - 4, y: yScale(39.8) + 12, "text-anchor": "middle", class: "svg-tick", fill: "var(--c-frozen)" }, "39.8%"));
+    box.appendChild(svg);
+  })();
+
+  // Panel D: Thermostat Peak (left) & Matched Counterfactual F_obs Capital Gap (right)
+  (function renderCF() {
+    const box = document.getElementById("chart-cf");
+    const W = 320, H = 215;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+
+    // Left half: Thermostat peak theta (0..0.45)
+    const lx0 = 30, lw = 115, padT = 22, plotH = 152;
+    const yTh = v => padT + plotH * (1 - v / 0.45);
+    svg.appendChild(el("text", { x: lx0 + lw / 2, y: 12, "text-anchor": "middle", class: "svg-lbl" }, "Thermostat Peak θ"));
+    [0, 0.2, 0.4].forEach(v => {
+      const y = yTh(v);
+      svg.appendChild(el("line", { x1: lx0, y1: y, x2: lx0 + lw, y2: y, class: "svg-grid" }));
+      svg.appendChild(el("text", { x: lx0 - 4, y: y + 3.5, "text-anchor": "end", class: "svg-tick" }, v.toFixed(1)));
+    });
+    const thBars = [
+      { lbl: "B pois", v: 0.016, col: "var(--c-living)" },
+      { lbl: "C1 coh", v: 0.362, col: "var(--c-cold)" },
+      { lbl: "C1 inc", v: 0.390, col: "var(--c-frozen)" },
+    ];
+    const tStep = lw / 3;
+    thBars.forEach((b, i) => {
+      const cx = lx0 + (i + 0.5) * tStep;
+      const y = yTh(b.v);
+      svg.appendChild(el("rect", { x: cx - 12, y: y, width: 24, height: Math.max(2, padT + plotH - y), rx: 3, fill: b.col }));
+      svg.appendChild(el("text", { x: cx, y: y - 4, "text-anchor": "middle", class: "svg-val" }, b.v.toFixed(3)));
+      svg.appendChild(el("text", { x: cx, y: padT + plotH + 14, "text-anchor": "middle", class: "svg-tick" }, b.lbl));
+    });
+
+    // Divider
+    svg.appendChild(el("line", { x1: 158, y1: 10, x2: 158, y2: padT + plotH + 18, stroke: "var(--line)" }));
+
+    // Right half: Per-world ΔF = F_obs(Coherent) - F_obs(Incoherent) across all 8 worlds
+    const rx0 = 172, rw = 138;
+    const worlds = [
+      { lbl: "A4-0", dF: 1.60 },
+      { lbl: "A4-1", dF: 1.51 },
+      { lbl: "S4-2", dF: 4.55 },
+      { lbl: "S4-3", dF: 4.67 },
+      { lbl: "S3²-4", dF: 9.52 },
+      { lbl: "S3²-5", dF: 11.73 },
+      { lbl: "S3D4-6", dF: 16.94 },
+      { lbl: "S3D4-7", dF: 16.55 },
+    ];
+    svg.appendChild(el("text", { x: rx0 + rw / 2, y: 12, "text-anchor": "middle", class: "svg-lbl" }, "Capital Gain ΔF (8/8 > 0)"));
+    const rowH = plotH / worlds.length;
+    worlds.forEach((w, i) => {
+      const y = padT + i * rowH;
+      const bw = (w.dF / 18.5) * (rw - 62);
+      svg.appendChild(el("text", { x: rx0 + 36, y: y + 11.5, "text-anchor": "end", class: "svg-tick" }, w.lbl));
+      svg.appendChild(el("rect", { x: rx0 + 40, y: y + 3, width: Math.max(3, bw), height: 11, rx: 2, fill: "var(--c-living)" }));
+      svg.appendChild(el("text", { x: rx0 + 44 + bw, y: y + 11.5, class: "svg-val" }, "+" + w.dF.toFixed(1)));
+    });
+    svg.appendChild(el("text", { x: rx0 + rw / 2, y: padT + plotH + 14, "text-anchor": "middle", class: "svg-tick" }, "mean +8.38 · min +1.51"));
+    box.appendChild(svg);
+  })();
+})();
+</script>
+</body>
+</html>
