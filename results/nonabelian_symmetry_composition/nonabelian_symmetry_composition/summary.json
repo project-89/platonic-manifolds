@@ -1,0 +1,383 @@
+{
+  "checks_passed": 22,
+  "checks_total": 23,
+  "config": {
+    "K_init": 1.5,
+    "T_anneal": 0.22,
+    "anneal_steps": 110,
+    "beta_sep": 10.0,
+    "dt_v": 0.14,
+    "eta_K": 0.06,
+    "gamma_v": 0.15,
+    "lam_pr": 1.2,
+    "lam_sep": 2.6,
+    "n_restarts": 24,
+    "r_clr": 5.2,
+    "rotor_blend": 0.6,
+    "steps": 950,
+    "warmup_steps": 260
+  },
+  "experiment": "NA-1",
+  "gates": {
+    "gate1_formal_and_obstruction": {
+      "checks": {
+        "continuous_and_production_perm_equivariance_le_1e10": true,
+        "gauge_invariance_both_det_signs_le_1e12": true,
+        "q8_o3_obstructed_mean_le_0p55_max_le_0p65": true,
+        "q8_o4_crystallized_ge_0p95": true,
+        "theorem_witnesses_8_of_8": true
+      },
+      "metrics": {
+        "max_continuous_step_perm_equivariance_err": 3.552713678800501e-15,
+        "max_gauge_invariance_neg_err": 1.7763568394002505e-14,
+        "max_gauge_invariance_pos_err": 1.7763568394002505e-14,
+        "max_production_perm_equivariance_err": 7.105427357601002e-15,
+        "q8_o3_max_noncomm_2hop": 0.5833333333333334,
+        "q8_o3_max_unseen_4hop": 0.57,
+        "q8_o3_mean_noncomm_2hop": 0.515625,
+        "q8_o4_mean_held_atomic": 1.0,
+        "q8_o4_min_held_atomic": 1.0,
+        "q8_o4_min_noncomm_2hop": 1.0,
+        "q8_o4_min_unseen_4hop": 1.0,
+        "witness_pass_count": 8,
+        "witness_total": 8
+      },
+      "pass": true
+    },
+    "gate2_clean_composition": {
+      "checks": {
+        "commutator_separation_8_of_8": true,
+        "direct_lookup_all_strict_queries_eq_0": true,
+        "holm_family1_all_4_pass": true,
+        "living_mean_held_atomic_ge_0p90": true,
+        "living_mean_noncomm_2hop_ge_0p90": true,
+        "living_mean_unseen_4hop_ge_0p85": true
+      },
+      "holm_family1": [
+        {
+          "id": "F1_1_living_vs_abelian_held_atomic",
+          "losses": 0,
+          "max_diff": 1.0,
+          "mean_a": 0.9799107142857143,
+          "mean_b": 0.4870806277056277,
+          "mean_diff": 0.4928300865800866,
+          "min_diff": 0.25,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        },
+        {
+          "id": "F1_2_living_vs_abelian_noncomm_2hop",
+          "losses": 0,
+          "max_diff": 1.0,
+          "mean_a": 0.9620535714285714,
+          "mean_b": 0.2708829365079365,
+          "mean_diff": 0.691170634920635,
+          "min_diff": 0.3571428571428571,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        },
+        {
+          "id": "F1_3_living_vs_abelian_unseen_4hop",
+          "losses": 0,
+          "max_diff": 0.99,
+          "mean_a": 0.9512499999999999,
+          "mean_b": 0.29124999999999995,
+          "mean_diff": 0.66,
+          "min_diff": 0.26999999999999996,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        },
+        {
+          "id": "F1_4_living_vs_spectral_unseen_4hop",
+          "losses": 0,
+          "max_diff": 0.99,
+          "mean_a": 0.9512499999999999,
+          "mean_b": 0.1475,
+          "mean_diff": 0.80375,
+          "min_diff": 0.57,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        }
+      ],
+      "metrics": {
+        "abelian_max_commutator_norm": 7.850462293418876e-17,
+        "abelian_mean_held_atomic": 0.4870806277056277,
+        "abelian_mean_noncomm_2hop": 0.2708829365079365,
+        "abelian_mean_unseen_4hop": 0.29124999999999995,
+        "direct_lookup_max_held_atomic": 0.0,
+        "direct_lookup_max_noncomm_2hop": 0.0,
+        "direct_lookup_max_unseen_4hop": 0.0,
+        "living_mean_held_atomic": 0.9799107142857143,
+        "living_mean_noncomm_2hop": 0.9620535714285714,
+        "living_mean_unseen_4hop": 0.9512499999999999,
+        "living_min_commutator_norm": 1.733828389420487,
+        "spectral_mean_held_atomic": 0.22409361471861472,
+        "spectral_mean_unseen_4hop": 0.1475
+      },
+      "pass": true
+    },
+    "gate3_corrupted_living": {
+      "checks": {
+        "clr_corrupt_melt_frac_mean_ge_0p70": true,
+        "clr_purification_ratio_ge_2p5_all_8": true,
+        "holm_family2_all_4_pass": true,
+        "living_mean_held_atomic_ge_0p85": true,
+        "living_mean_unseen_4hop_ge_0p80": true
+      },
+      "holm_family2": [
+        {
+          "id": "F2_1_living_vs_frozen_held_atomic",
+          "losses": 0,
+          "max_diff": 0.9523809523809523,
+          "mean_a": 0.9701704545454546,
+          "mean_b": 0.4069264069264069,
+          "mean_diff": 0.5632440476190477,
+          "min_diff": 0.1964285714285714,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        },
+        {
+          "id": "F2_2_living_vs_matchedK_held_atomic",
+          "losses": 0,
+          "max_diff": 0.9523809523809523,
+          "mean_a": 0.9701704545454546,
+          "mean_b": 0.3843344155844155,
+          "mean_diff": 0.585836038961039,
+          "min_diff": 0.1785714285714286,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        },
+        {
+          "id": "F2_3_living_vs_matchedK_unseen_4hop",
+          "losses": 0,
+          "max_diff": 0.94,
+          "mean_a": 0.9299999999999999,
+          "mean_b": 0.2725,
+          "mean_diff": 0.6575,
+          "min_diff": 0.26000000000000006,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        },
+        {
+          "id": "F2_4_living_vs_abelian_noncomm_2hop",
+          "losses": 0,
+          "max_diff": 0.9761904761904762,
+          "mean_a": 0.9604037267080745,
+          "mean_b": 0.202160143600361,
+          "mean_diff": 0.7582435831077137,
+          "min_diff": 0.43478260869565216,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        }
+      ],
+      "metrics": {
+        "K_clean_mean": 1.5904026949341799,
+        "K_corrupt_mean": 0.18505840463526796,
+        "abelian_mean_noncomm_2hop": 0.202160143600361,
+        "corrupt_melt_frac_mean": 0.8309027777777778,
+        "frozen_mean_held_atomic": 0.4069264069264069,
+        "frozen_mean_unseen_4hop": 0.2675,
+        "living_mean_held_atomic": 0.9701704545454546,
+        "living_mean_noncomm_2hop": 0.9604037267080745,
+        "living_mean_unseen_4hop": 0.9299999999999999,
+        "matchedK_mean_held_atomic": 0.3843344155844155,
+        "matchedK_mean_unseen_4hop": 0.2725,
+        "min_K_clean_to_corrupt_ratio": 3.6051787673468954,
+        "spectral_mean_held_atomic": 0.10436958874458874
+      },
+      "pass": true
+    },
+    "gate4_g2_and_phase_boundary": {
+      "checks": {
+        "boundary_p25_living_ge_0p85_and_beats_frozen_by_0p25": true,
+        "boundary_p75_honest_breakdown_le_0p45": true,
+        "boundary_within_world_nesting_verified": true,
+        "g2_direct_and_commuting_lookup_eq_0": true,
+        "g2_living_cross_factor_ge_0p85": true,
+        "g2_living_quadrant_atomic_ge_0p85": true,
+        "holm_family3_all_4_pass": false
+      },
+      "holm_family3": [
+        {
+          "id": "F3_1_g2_living_vs_abelian_quadrant_atomic",
+          "losses": 1,
+          "max_diff": 0.7857142857142857,
+          "mean_a": 0.9196428571428571,
+          "mean_b": 0.4822358630952381,
+          "mean_diff": 0.437406994047619,
+          "min_diff": -0.37499999999999994,
+          "n": 8,
+          "p_holm": 0.0703125,
+          "p_raw": 0.03515625,
+          "pass": false,
+          "ties": 0,
+          "wins": 7
+        },
+        {
+          "id": "F3_2_g2_living_vs_spectral_quadrant_atomic",
+          "losses": 0,
+          "max_diff": 0.9285714285714286,
+          "mean_a": 0.9196428571428571,
+          "mean_b": 0.16610863095238093,
+          "mean_diff": 0.7535342261904762,
+          "min_diff": 0.07142857142857145,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        },
+        {
+          "id": "F3_3_g2_living_vs_abelian_cross_factor",
+          "losses": 1,
+          "max_diff": 0.8200000000000001,
+          "mean_a": 0.9125,
+          "mean_b": 0.319537037037037,
+          "mean_diff": 0.5929629629629629,
+          "min_diff": -0.27999999999999997,
+          "n": 8,
+          "p_holm": 0.0703125,
+          "p_raw": 0.03515625,
+          "pass": false,
+          "ties": 0,
+          "wins": 7
+        },
+        {
+          "id": "F3_4_boundary_living_p25_vs_p75_within_world",
+          "losses": 0,
+          "max_diff": 1.0,
+          "mean_a": 1.0,
+          "mean_b": 0.047619047619047616,
+          "mean_diff": 0.9523809523809523,
+          "min_diff": 0.8571428571428572,
+          "n": 8,
+          "p_holm": 0.015625,
+          "p_raw": 0.00390625,
+          "pass": true,
+          "ties": 0,
+          "wins": 8
+        }
+      ],
+      "metrics": {
+        "g2_abelian_mean_cross_factor": 0.319537037037037,
+        "g2_abelian_mean_quadrant_atomic": 0.4822358630952381,
+        "g2_commuting_lookup_max_cross_factor": 0.0,
+        "g2_direct_lookup_max_cross_factor": 0.0,
+        "g2_direct_lookup_max_quadrant_atomic": 0.0,
+        "g2_living_max_cross_block_defect_norm": 6.589089347594001,
+        "g2_living_max_cross_commutator_norm": 2.7236886031373806,
+        "g2_living_mean_cross_factor": 0.9125,
+        "g2_living_mean_quadrant_atomic": 0.9196428571428571,
+        "g2_spectral_mean_quadrant_atomic": 0.16610863095238093,
+        "phase_boundary_frozen": {
+          "p00": 1.0,
+          "p25": 0.1845238095238095,
+          "p50": 0.06547619047619047,
+          "p75": 0.03571428571428571
+        },
+        "phase_boundary_living": {
+          "p00": 1.0,
+          "p25": 1.0,
+          "p50": 0.26785714285714285,
+          "p75": 0.047619047619047616
+        }
+      },
+      "pass": false
+    }
+  },
+  "gates_passed": 3,
+  "gates_total": 4,
+  "git_dirty": false,
+  "git_head": "f98de0ebfe613c1ad1e7a3e8e3be43ceb7c0e530",
+  "holm_passed": 10,
+  "holm_total": 12,
+  "name": "nonabelian_symmetry_composition",
+  "overall_pass": false,
+  "split": "sealed",
+  "theorem_witnesses": {
+    "checks": {
+      "T1_abelian_commutator_collapse": {
+        "max_err": 0.0,
+        "pass": true
+      },
+      "T2_nonabelian_foldr_and_separation": {
+        "foldr_err": 0.0,
+        "pass": true,
+        "sep_norm": 1.3627702877384937
+      },
+      "T3_global_orthogonal_gauge_invariance": {
+        "det_neg": -1.0000000000000009,
+        "det_pos": 1.0000000000000009,
+        "err_neg": 7.105427357601002e-15,
+        "err_pos": 0.0,
+        "pass": true
+      },
+      "T4_polar_procrustes_optimality": {
+        "opt_minus_best_random": 2.989032100155205,
+        "pass": true,
+        "svd_trace_err": 3.552713678800501e-15
+      },
+      "T5_joint_nonabelian_ascent_law": {
+        "exact_rate": 222.37075801124516,
+        "fd_rate": 222.37075800290995,
+        "min_step_dF_40steps": 0.3346954309026948,
+        "pass": true,
+        "rel_rate_err": 3.7483374061816376e-11
+      },
+      "T6_clr_expulsion_vs_survival": {
+        "K_star_c1_r5p2": 1.6284047847193848,
+        "drift_at_star": 0.0,
+        "drift_c0p3": -0.2506983948464242,
+        "drift_cm0p4": -0.5631713709739984,
+        "fc_gain_melting_corrupt": 0.7830167069261652,
+        "pass": true
+      },
+      "T7_welch_and_boltzmann_barriers": {
+        "gram_sq": 44.85788799996938,
+        "pass": true,
+        "sep_minus_bound": 0.0,
+        "welch_lb": 36.0
+      },
+      "T8_g2_factored_transport_and_norm": {
+        "norm_err": 0.0,
+        "pass": true,
+        "transport_err": 1.5218182408308987e-16
+      }
+    },
+    "n_passed": 8,
+    "n_total": 8
+  }
+}
