@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment NA-3 — Sealed Confirmatory Results</title>
+<style>
+  :root {
+    --font-ui: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+    --font-code: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    --fg: var(--foreground, #e5e7eb);
+    --fg-muted: var(--muted-foreground, #9ca3af);
+    --surface: var(--card, rgba(255, 255, 255, 0.04));
+    --line: var(--border, rgba(148, 163, 184, 0.22));
+    --rad: var(--radius, 10px);
+    --c-living: var(--success, #10b981);
+    --c-stay: var(--info, #3b82f6);
+    --c-native: var(--chart-3, #8b5cf6);
+    --c-natso: var(--chart-4, #06b6d4);
+    --c-cold: var(--warning, #f59e0b);
+    --c-frozen: var(--destructive, #ef4444);
+    --c-abelian: var(--muted-foreground, #94a3b8);
+    --c-success: var(--success, #10b981);
+    --c-warn: var(--warning, #f59e0b);
+    --c-danger: var(--destructive, #ef4444);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--fg);
+    font-family: var(--font-ui);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 728px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 12px 14px;
+  }
+
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--fg-muted);
+    margin-bottom: 4px;
+  }
+
+  .kpi-val {
+    font-size: 19px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg);
+  }
+
+  .kpi-val.good { color: var(--c-success); }
+  .kpi-val.mixed { color: var(--c-warn); }
+
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--fg-muted);
+    margin-top: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--rad);
+    padding: 16px;
+  }
+
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .panel-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--fg);
+    margin: 0;
+  }
+
+  .badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    font-family: var(--font-code);
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .badge.pass {
+    color: var(--c-success);
+    border: 1px solid color-mix(in srgb, var(--c-success) 45%, transparent);
+    background: color-mix(in srgb, var(--c-success) 12%, transparent);
+  }
+
+  .badge.mixed {
+    color: var(--c-warn);
+    border: 1px solid color-mix(in srgb, var(--c-warn) 45%, transparent);
+    background: color-mix(in srgb, var(--c-warn) 12%, transparent);
+  }
+
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--fg-muted);
+    margin: 0 0 10px 0;
+  }
+
+  .chart-box {
+    width: 100%;
+    height: 220px;
+    position: relative;
+  }
+
+  .chart-box svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--fg-muted);
+  }
+
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .swatch.dot { border-radius: 999px; }
+
+  .foot {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 10.5px;
+    color: var(--fg-muted);
+    font-family: var(--font-code);
+  }
+
+  .svg-axis { stroke: var(--line); stroke-width: 1; }
+  .svg-grid { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 3; opacity: 0.7; }
+  .svg-tick { fill: var(--fg-muted); font-size: 10px; font-family: var(--font-ui); }
+  .svg-val { fill: var(--fg); font-size: 9.8px; font-weight: 600; font-family: var(--font-code); }
+  .svg-lbl { fill: var(--fg); font-size: 10px; font-weight: 500; font-family: var(--font-ui); }
+
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Sealed Verdict</div>
+      <div class="kpi-val mixed">1 / 5 Gates</div>
+      <div class="kpi-sub">Honest mixed · 19/25 checks</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Holm–Bonferroni</div>
+      <div class="kpi-val good">15 / 16 Pass</div>
+      <div class="kpi-sub">15 at 8W/0L · F4_2 6W/2L</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Gate 4 Quarantine</div>
+      <div class="kpi-val good">86.9% F1</div>
+      <div class="kpi-sub">5/5 PASS · 14.7× K ratio</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Lean 4 + Replay</div>
+      <div class="kpi-val good">6 / 6 · Exact</div>
+      <div class="kpi-sub">0 sorry · dual-mode bit-exact</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Panel 1: Pillar I Double Dissociation (Gate 2 Yield vs Gate 3 4-hop) -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Pillar I · Expansion vs. Compactification</h3>
+        <span class="badge mixed">G2 4/5 · G3 3/5</span>
+      </div>
+      <p class="panel-sub">G2 clean yield (× native SO) vs. G3 corrupted 4-hop (%)</p>
+      <div class="chart-box" id="c-p1"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--c-living)"></span>KK Living</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-stay)"></span>Stay-Lifted</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-native)"></span>Native O(r)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-natso)"></span>Native SO(r)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-frozen)"></span>Frozen KK</span>
+      </div>
+    </div>
+
+    <!-- Panel 2: Gate 1 Dimensional Phase-Boundary Sweep -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Gate 1 · Over-Expansion Phase Boundary</h3>
+        <span class="badge mixed">4 / 5 checks</span>
+      </div>
+      <p class="panel-sub">4-hop accuracy across lift dim k = 0, 4, N/2−r (18% replacement)</p>
+      <div class="chart-box" id="c-g1"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-living)"></span>KK Compactified</span>
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-stay)"></span>Stay-Lifted (collapses at N/2)</span>
+      </div>
+    </div>
+
+    <!-- Panel 3: Gate 4 Partial Factor Quarantine (5/5 PASS) -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Gate 4 · Partial Factor Quarantine &amp; Shift</h3>
+        <span class="badge pass">5 / 5 PASS</span>
+      </div>
+      <p class="panel-sub">B1 Factor-1 retention under Factor-2 poison · B2 coherent shift</p>
+      <div class="chart-box" id="c-g4"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--c-living)"></span>Living</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-cold)"></span>Cold Living</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-stay)"></span>End-of-A Matched-K</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-frozen)"></span>Frozen</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--c-abelian)"></span>Abelian</span>
+      </div>
+    </div>
+
+    <!-- Panel 4: Gate 5 Non-Isomorphic Cross-Group Streaming -->
+    <div class="panel">
+      <div class="panel-head">
+        <h3 class="panel-title">Gate 5 · Order-24 Cross-Group Streaming</h3>
+        <span class="badge mixed">3/5 · 3/4 Holm</span>
+      </div>
+      <p class="panel-sub">S₄ ↔ A₄×Z₂ ↔ D₁₂ 4-hop accuracy (both C1 losses on S₄→A₄×Z₂)</p>
+      <div class="chart-box" id="c-g5"></div>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-living)"></span>Living Thermo</span>
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-cold)"></span>Cold Living</span>
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-frozen)"></span>Frozen Thermo</span>
+        <span class="leg-item"><span class="swatch dot" style="background:var(--c-abelian)"></span>Abelian</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>NA-3 SEALED [9.2M, 9.3M) · PIN 595befab · ARCHIVE 553a1814</span>
+    <span>AUDIT PASSED WITH GUARDRAILS · 0 P0 / 0 P1</span>
+  </div>
+</div>
+
+<script>
+(function() {
+  const NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+
+  // Panel 1: Dual-axis grouped bars (G2 Yield 0-4x on left axis, G3 4-hop 0-100% on right axis)
+  function drawPillar1() {
+    const box = document.getElementById("c-p1");
+    const W = 315, H = 220, L = 24, R = 30, T = 20, B = 32;
+    const pw = W - L - R, ph = H - T - B;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+
+    // Grid lines + left (0x..4x) and right (0%..100%) axes
+    [0, 25, 50, 75, 100].forEach((p, idx) => {
+      const y = T + ph * (1 - p / 100);
+      svg.appendChild(el("line", { x1: L, x2: W - R, y1: y, y2: y, class: p === 0 ? "svg-axis" : "svg-grid" }));
+      svg.appendChild(el("text", { x: L - 4, y: y + 3, "text-anchor": "end", class: "svg-tick" }, `${idx}×`));
+      svg.appendChild(el("text", { x: W - R + 4, y: y + 3, "text-anchor": "start", class: "svg-tick" }, `${p}%`));
+    });
+    // Vertical separator between G2 and G3
+    const midX = L + pw * 0.50;
+    svg.appendChild(el("line", { x1: midX, x2: midX, y1: T, y2: T + ph, class: "svg-grid" }));
+
+    // Left cluster: G2 perfect-replica yield (0x..4x)
+    const g2Bars = [
+      { v: 3.25 / 4 * 100, lbl: "3.25×", col: "var(--c-living)" },
+      { v: 3.67 / 4 * 100, lbl: "3.67×", col: "var(--c-stay)" },
+      { v: 1.17 / 4 * 100, lbl: "1.17×", col: "var(--c-native)" },
+      { v: 1.00 / 4 * 100, lbl: "1.00×", col: "var(--c-natso)" }
+    ];
+    const bw = 20, gap = 9;
+    const start1 = L + 9;
+    g2Bars.forEach((b, i) => {
+      const x = start1 + i * (bw + gap);
+      const h = ph * (b.v / 100);
+      const y = T + ph - h;
+      svg.appendChild(el("rect", { x, y, width: bw, height: h, rx: 3, fill: b.col }));
+      svg.appendChild(el("text", { x: x + bw / 2, y: y - 4, "text-anchor": "middle", class: "svg-val", style: "font-size:9px" }, b.lbl));
+    });
+    svg.appendChild(el("text", { x: start1 + 53, y: H - 10, "text-anchor": "middle", class: "svg-lbl" }, "G2 Yield (× SO)"));
+
+    // Right cluster: G3 4-hop accuracy (0%..100%)
+    const g3Bars = [
+      { v: 72.8, lbl: "73%", col: "var(--c-living)" },
+      { v: 29.4, lbl: "29%", col: "var(--c-stay)" },
+      { v: 83.8, lbl: "84%", col: "var(--c-native)" },
+      { v: 42.4, lbl: "42%", col: "var(--c-frozen)" }
+    ];
+    const start2 = midX + 12;
+    g3Bars.forEach((b, i) => {
+      const x = start2 + i * (bw + gap);
+      const h = ph * (b.v / 100);
+      const y = T + ph - h;
+      svg.appendChild(el("rect", { x, y, width: bw, height: h, rx: 3, fill: b.col }));
+      svg.appendChild(el("text", { x: x + bw / 2, y: y - 4, "text-anchor": "middle", class: "svg-val", style: "font-size:9px" }, b.lbl));
+    });
+    svg.appendChild(el("text", { x: start2 + 53, y: H - 10, "text-anchor": "middle", class: "svg-lbl" }, "G3 Corrupt 4-hop"));
+
+    box.appendChild(svg);
+  }
+
+  // Panel 2: Gate 1 Dimensional Sweep Line Chart (k = 0, 4, N/2-r)
+  function drawGate1() {
+    const box = document.getElementById("c-g1");
+    const W = 315, H = 220, L = 34, R = 22, T = 20, B = 32;
+    const pw = W - L - R, ph = H - T - B;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+
+    [0, 25, 50, 75, 100].forEach(p => {
+      const y = T + ph * (1 - p / 100);
+      svg.appendChild(el("line", { x1: L, x2: W - R, y1: y, y2: y, class: p === 0 ? "svg-axis" : "svg-grid" }));
+      svg.appendChild(el("text", { x: L - 5, y: y + 3, "text-anchor": "end", class: "svg-tick" }, `${p}%`));
+    });
+
+    const xs = [L + 16, L + pw * 0.50, W - R - 16];
+    const xLbls = ["k = 0 (native)", "k = 4 (safe)", "k = N/2−r (over)"];
+    xs.forEach((x, i) => {
+      svg.appendChild(el("text", { x, y: H - 10, "text-anchor": "middle", class: "svg-lbl" }, xLbls[i]));
+    });
+
+    const kkVals = [88.3, 99.8, 73.3];
+    const stVals = [88.3, 99.3, 43.5];
+
+    function poly(vals, col, dash) {
+      const pts = vals.map((v, i) => `${xs[i]},${T + ph * (1 - v / 100)}`).join(" ");
+      const attr = { points: pts, fill: "none", stroke: col, "stroke-width": 2.4 };
+      if (dash) attr["stroke-dasharray"] = dash;
+      svg.appendChild(el("polyline", attr));
+    }
+    poly(stVals, "var(--c-stay)", "5 3");
+    poly(kkVals, "var(--c-living)");
+
+    // Points & non-overlapping labels
+    const kkOffsets = [-9, -10, -10];
+    const stOffsets = [15, 19, 15];
+    kkVals.forEach((v, i) => {
+      const y = T + ph * (1 - v / 100);
+      svg.appendChild(el("circle", { cx: xs[i], cy: y, r: 4, fill: "var(--c-living)" }));
+      svg.appendChild(el("text", { x: xs[i], y: y + kkOffsets[i], "text-anchor": "middle", class: "svg-val" }, `${v.toFixed(1)}%`));
+    });
+    stVals.forEach((v, i) => {
+      const y = T + ph * (1 - v / 100);
+      svg.appendChild(el("circle", { cx: xs[i], cy: y, r: 3.8, fill: "var(--c-stay)" }));
+      if (i > 0) {
+        svg.appendChild(el("text", { x: xs[i], y: y + stOffsets[i], "text-anchor": "middle", class: "svg-val" }, `${v.toFixed(1)}%`));
+      }
+    });
+
+    box.appendChild(svg);
+  }
+
+  // Panel 3: Gate 4 Partial Factor Quarantine (B1 F1 preservation + B2 shift)
+  function drawGate4() {
+    const box = document.getElementById("c-g4");
+    const W = 315, H = 220, L = 34, R = 10, T = 20, B = 32;
+    const pw = W - L - R, ph = H - T - B;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+
+    [0, 25, 50, 75, 100].forEach(p => {
+      const y = T + ph * (1 - p / 100);
+      svg.appendChild(el("line", { x1: L, x2: W - R, y1: y, y2: y, class: p === 0 ? "svg-axis" : "svg-grid" }));
+      svg.appendChild(el("text", { x: L - 5, y: y + 3, "text-anchor": "end", class: "svg-tick" }, `${p}%`));
+    });
+
+    const sepX = L + pw * 0.64;
+    svg.appendChild(el("line", { x1: sepX, x2: sepX, y1: T, y2: T + ph, class: "svg-grid" }));
+
+    // B1 preserved F1 across 5 arms
+    const b1 = [
+      { v: 86.9, col: "var(--c-living)" },
+      { v: 91.6, col: "var(--c-cold)" },
+      { v: 50.6, col: "var(--c-stay)" },
+      { v: 36.8, col: "var(--c-frozen)" },
+      { v: 40.5, col: "var(--c-abelian)" }
+    ];
+    const bw = 24, gap = 7;
+    const s1 = L + 10;
+    b1.forEach((b, i) => {
+      const x = s1 + i * (bw + gap);
+      const h = ph * (b.v / 100);
+      const y = T + ph - h;
+      svg.appendChild(el("rect", { x, y, width: bw, height: h, rx: 3, fill: b.col }));
+      svg.appendChild(el("text", { x: x + bw / 2, y: y - 4, "text-anchor": "middle", class: "svg-val" }, `${Math.round(b.v)}%`));
+    });
+    svg.appendChild(el("text", { x: s1 + 74, y: H - 10, "text-anchor": "middle", class: "svg-lbl" }, "B1 Poison · F1 Retained"));
+
+    // B2 coherent partial shift (Living F1 & F2_new)
+    const b2 = [
+      { v: 93.3, lbl: "93%", sub: "F1", col: "var(--c-living)" },
+      { v: 88.4, lbl: "88%", sub: "F2'", col: "var(--c-living)" }
+    ];
+    const s2 = sepX + 16;
+    b2.forEach((b, i) => {
+      const x = s2 + i * (bw + 12);
+      const h = ph * (b.v / 100);
+      const y = T + ph - h;
+      svg.appendChild(el("rect", { x, y, width: bw, height: h, rx: 3, fill: b.col, opacity: i === 1 ? "0.72" : "1" }));
+      svg.appendChild(el("text", { x: x + bw / 2, y: y - 4, "text-anchor": "middle", class: "svg-val" }, b.lbl));
+      svg.appendChild(el("text", { x: x + bw / 2, y: H - 10, "text-anchor": "middle", class: "svg-lbl" }, `B2 ${b.sub}`));
+    });
+
+    box.appendChild(svg);
+  }
+
+  // Panel 4: Gate 5 Non-Isomorphic Cross-Group Streaming Trajectories (A -> B -> C1 -> C2)
+  function drawGate5() {
+    const box = document.getElementById("c-g5");
+    const W = 315, H = 220, L = 34, R = 34, T = 20, B = 32;
+    const pw = W - L - R, ph = H - T - B;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` });
+
+    [0, 25, 50, 75, 100].forEach(p => {
+      const y = T + ph * (1 - p / 100);
+      svg.appendChild(el("line", { x1: L, x2: W - R, y1: y, y2: y, class: p === 0 ? "svg-axis" : "svg-grid" }));
+      svg.appendChild(el("text", { x: L - 5, y: y + 3, "text-anchor": "end", class: "svg-tick" }, `${p}%`));
+    });
+
+    const xs = [L + 14, L + pw * 0.37, L + pw * 0.68, W - R - 4];
+    const xl = ["A clean", "B poison", "C1 75/25", "C2 new"];
+    xs.forEach((x, i) => svg.appendChild(el("text", { x, y: H - 10, "text-anchor": "middle", class: "svg-lbl" }, xl[i])));
+
+    const series = [
+      { name: "Living", vals: [98.3, 95.1, 69.1, 89.4], col: "var(--c-living)", w: 2.5, dash: "" },
+      { name: "Cold",   vals: [97.4, 91.8, 61.1, 82.9], col: "var(--c-cold)",   w: 1.8, dash: "3 3" },
+      { name: "Frozen", vals: [98.5, 45.6, 48.8, 93.1], col: "var(--c-frozen)", w: 2.0, dash: "5 3" },
+      { name: "Abelian",vals: [39.1, 29.0, 27.6, 42.3], col: "var(--c-abelian)",w: 1.8, dash: "2 3" }
+    ];
+
+    series.forEach(s => {
+      const pts = s.vals.map((v, i) => `${xs[i]},${T + ph * (1 - v / 100)}`).join(" ");
+      const a = { points: pts, fill: "none", stroke: s.col, "stroke-width": s.w };
+      if (s.dash) a["stroke-dasharray"] = s.dash;
+      svg.appendChild(el("polyline", a));
+      s.vals.forEach((v, i) => {
+        const y = T + ph * (1 - v / 100);
+        svg.appendChild(el("circle", { cx: xs[i], cy: y, r: s.name === "Living" ? 3.8 : 2.8, fill: s.col }));
+      });
+    });
+
+    // Non-overlapping labels on key milestones + clean right-edge C2 labels
+    [
+      { x: xs[1], y: T + ph * (1 - 0.951) - 8, t: "95%", anc: "middle" },
+      { x: xs[1], y: T + ph * (1 - 0.456) + 14, t: "46%", anc: "middle" },
+      { x: xs[2], y: T + ph * (1 - 0.691) - 8, t: "69%", anc: "middle" },
+      { x: xs[2], y: T + ph * (1 - 0.488) + 14, t: "49%", anc: "middle" },
+      { x: xs[3] + 6, y: T + ph * (1 - 0.931) + 0, t: "93%", anc: "start", col: "var(--c-frozen)" },
+      { x: xs[3] + 6, y: T + ph * (1 - 0.894) + 5, t: "89%", anc: "start", col: "var(--c-living)" },
+      { x: xs[3] + 6, y: T + ph * (1 - 0.829) + 6, t: "83%", anc: "start", col: "var(--c-cold)" },
+      { x: xs[3] + 6, y: T + ph * (1 - 0.423) + 3, t: "42%", anc: "start", col: "var(--c-abelian)" }
+    ].forEach(l => {
+      const attrs = { x: l.x, y: l.y, "text-anchor": l.anc, class: "svg-val", style: "font-size:9.3px" };
+      if (l.col) attrs.fill = l.col;
+      svg.appendChild(el("text", attrs, l.t));
+    });
+
+    box.appendChild(svg);
+  }
+
+  drawPillar1();
+  drawGate1();
+  drawGate4();
+  drawGate5();
+})();
+</script>
+</body>
+</html>
