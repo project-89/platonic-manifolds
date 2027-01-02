@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Experiment R-J23 — Zero-Knob Equilibrium Reset, Girth-8 Symplectic Uncloaking, High-Noise Survival &amp; Dynamic Crack Tracking</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif);
+    color: var(--foreground, #111827);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap { width: 100%; max-width: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 620px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .two-col { grid-template-columns: 1fr !important; }
+  }
+  .kpi {
+    background: var(--card, rgba(128,128,128,0.08));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted-foreground, #6b7280); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-val { font-size: 20px; font-weight: 700; margin-top: 3px; font-family: var(--font-mono, ui-monospace, monospace); }
+  .kpi-sub { font-size: 11px; color: var(--muted-foreground, #6b7280); margin-top: 2px; }
+  .ok { color: var(--success, #16a34a); }
+  .warn { color: var(--warning, #d97706); }
+  .bad { color: var(--destructive, #dc2626); }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tab {
+    appearance: none;
+    border: 1px solid var(--border, rgba(128,128,128,0.3));
+    background: var(--secondary, rgba(128,128,128,0.12));
+    color: var(--secondary-foreground, inherit);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .tab.active {
+    background: var(--accent-surface, rgba(56, 189, 248, 0.18));
+    border-color: var(--accent, #0ea5e9);
+    color: var(--foreground, inherit);
+  }
+  .panel {
+    background: var(--card, rgba(128,128,128,0.08));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .panel-title { font-size: 14px; font-weight: 700; }
+  .panel-note { font-size: 11.5px; color: var(--muted-foreground, #6b7280); }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .chart-box {
+    width: 100%;
+    height: 245px;
+    position: relative;
+  }
+  .chart-box-tall {
+    width: 100%;
+    height: 265px;
+    position: relative;
+  }
+  svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: var(--muted-foreground, #6b7280);
+  }
+  .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .callout {
+    background: var(--warning-surface, rgba(245, 158, 11, 0.14));
+    border: 1px solid var(--border, rgba(128,128,128,0.25));
+    border-left: 3px solid var(--warning, #d97706);
+    border-radius: var(--radius, 10px);
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--foreground, inherit);
+    margin-top: 10px;
+  }
+  .table-wrap { overflow-x: auto; margin-top: 10px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  th, td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border, rgba(128,128,128,0.25));
+    text-align: right;
+    white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; font-family: var(--font-sans, sans-serif); font-weight: 600; }
+  th { color: var(--muted-foreground, #6b7280); font-family: var(--font-sans, sans-serif); font-weight: 600; font-size: 11px; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="kpi-label">Sealed Verdict</div>
+      <div class="kpi-val ok">32 / 32</div>
+      <div class="kpi-sub">4/4 gates · 5/5 invariants · 88 worlds</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Reset vs R-J22 Floor</div>
+      <div class="kpi-val ok">165 → 0</div>
+      <div class="kpi-sub">Detached verts (28 pairs) · p = 1.91e-6</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Girth-8 Symplectic</div>
+      <div class="kpi-val ok">1.000 F1</div>
+      <div class="kpi-sub">tri3/sq4/hex6 ≈ 0.49 · 16/16 vs proj₁₆</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Dynamic Tracking</div>
+      <div class="kpi-val ok">16 / 16</div>
+      <div class="kpi-sub">Heals A + cuts B · 0 false heals · Lean 6/6</div>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-tab="rim">1. Rim Rescue &amp; 4k/8k</button>
+    <button class="tab" data-tab="girth8">2. Girth-8 Symplectic</button>
+    <button class="tab" data-tab="highnoise">3. High-Noise r_eff = 7</button>
+    <button class="tab" data-tab="dynamic">4. Dynamic Cracks &amp; Table</button>
+  </div>
+
+  <!-- TAB 1: Zero-Knob Equilibrium Reset (K <- K*) Rim Rescue & 4k/8k -->
+  <div id="tab-rim" class="panel">
+    <div class="panel-head">
+      <div class="panel-title">Zero-Knob Uniform Equilibrium Reset (K ← K*) vs. R-J22 Floor (0.35 K*) &amp; No-Pulse</div>
+      <div class="panel-note">0 detached vertices &amp; 0 multi-site shards across all 31/31 Gate 2 reset worlds (incl. 4× 4k &amp; 3× 8k)</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Detached Vertices (median per world; Reset = 0 everywhere)</div>
+        <div class="chart-box" id="chart-rim-det"></div>
+      </div>
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Outer-Rim Crack Conductance G_rim / G_hom (log₁₀ median)</div>
+        <div class="chart-box" id="chart-rim-cond"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>No-Pulse Living Control</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>R-J22 Floor Pulse (max(K, 0.35 K*)) — 165 detached total</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>R-J23 Zero-Knob Reset (K ← K*) — 0 detached total, 31/31 dark rims</span>
+    </div>
+    <div class="callout">
+      <strong>Physical Mechanism (Lean Thm 1):</strong> Forensics on R-J22 showed 100% (104/104) of residual 4k/8k detached sites were single-site clutter pendants. Lifting dead crystal bonds only to <code>0.35 K*</code> left the rogue clutter bond at <code>1.00 K*</code>; uniform reset <code>K ← K*</code> puts crystal and clutter on equal footing (<code>d_s : 1</code> crystal majority), slashing escape threshold to <code>q &gt; 1/d_s</code> with zero tuning knobs.
+    </div>
+  </div>
+
+  <!-- TAB 2: Girth-8 Symplectic Generalized Quadrangles -->
+  <div id="tab-girth8" class="panel hidden">
+    <div class="panel-head">
+      <div class="panel-title">Exact Girth-8 Symplectic Generalized Quadrangles W(4) &amp; W(5): Total Short-Cycle Collapse</div>
+      <div class="panel-note">Zero 3-, 4-, 5-, 6-, and 7-cycles (Lean Thm 2) — tri3, sq4, AND compiled C++ hex6 collapse simultaneously to chance</div>
+    </div>
+    <div class="chart-box-tall" id="chart-girth8"></div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>tri3 / sq4 / hex6 Local Cycles (all ≈ 0.495 F1, AUROC 0.483–0.498)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-5)"></span>polar_D Spectral</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Best Spectral Projector (proj₁₆..₂₅₆)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>R-J23 Zero-Knob Living Reset (1.000 F1 &amp; 1.000 Fixed F1 on 16/16)</span>
+    </div>
+    <div class="callout">
+      <strong>Exact Controls &amp; Natural-Rank Fairness:</strong> On two-component cracked <code>2 × W(4)</code> (<code>N = 340, dc = 10, D = 16</code>), living reset uncloaks the scrambled seam to <code>3.10e-7</code> (vs <code>0.945</code> on intact <code>2 × W(4)</code>) and beats <code>spec_best</code> (<code>0.889</code>) by <code>+0.111</code>. On single-component <code>W(5)</code> (<code>N = 312, dc = 12, D = 16</code>), adding exact natural-rank <code>proj₁₆</code> lifts spectral F1 to <code>0.989</code> (max <code>0.992</code>), still strictly beaten <code>8/8</code> by living reset (<code>1.000</code>, Holm <code>p = 0.0391</code>).
+    </div>
+  </div>
+
+  <!-- TAB 3: Quenched High-Noise 3D Crystal Survival (r_eff = 7 vs 5) -->
+  <div id="tab-highnoise" class="panel hidden">
+    <div class="panel-head">
+      <div class="panel-title">Quenched High-Noise 3D Crystal Survival (8×8×4, σ = 0.85, dc = 6, D = 16, n = 8)</div>
+      <div class="panel-note">q₁ ≈ 0.68 sits between c_crit(5) = 0.80 and c_crit(7) = 0.571 (Lean Thm 3)</div>
+    </div>
+    <div class="two-col">
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Physical Crystal Survival: r_eff = 5.0 (Melts) vs. r_eff = 7.0 (Survives)</div>
+        <div class="chart-box" id="chart-hn-surv"></div>
+      </div>
+      <div>
+        <div class="panel-note" style="margin-bottom:4px;">Edge Classification F1 Across All Methods (σ = 0.85, n = 8)</div>
+        <div class="chart-box" id="chart-hn-f1"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>r_eff = 5.0 (Melted: K_sig/K* = 0.109, Fixed F1 = 0.605) / polar_D</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Spectral proj₁₆ / spec_best (0.941)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>sq4 Holonomy (0.990)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Living Reset r_eff = 7.0 (K_sig/K* = 0.708, Fixed F1 = 0.968, F1 = 1.000)</span>
+    </div>
+    <div class="callout">
+      <strong>Honest Scope:</strong> On cubic 3D lattices, <code>sq4</code> does <em>not</em> collapse to chance because each bond belongs to 4 squares (<code>sq4</code> scores <code>0.9905</code> median F1); <code>r_eff = 7.0</code> wins a modest but unanimous <code>8/8</code> edge (<code>1.0000</code> vs <code>0.9905</code>, Holm <code>p = 0.0391</code>) while keeping crystal bonds physically alive (<code>0.708 K*</code> vs <code>0.109 K*</code> at <code>r_eff = 5.0</code>) and dark across all <code>8/8</code> worlds (<code>max int_g = 4.78e-3</code>).
+    </div>
+  </div>
+
+  <!-- TAB 4: Dynamic Non-Stationary Crack Tracking & Full Scoreboard -->
+  <div id="tab-dynamic" class="panel hidden">
+    <div class="panel-head">
+      <div class="panel-title">Non-Stationary Crack Tracking (Crack A Heals + Crack B Opens) &amp; Complete Sealed Scoreboard</div>
+      <div class="panel-note">Single uniform reset K ← K* at epoch switch beats both frozen bonds and unpulsed dead-bond traps (16/16, p_holm = 0.0234)</div>
+    </div>
+    <div class="chart-box-tall" id="chart-dyn"></div>
+    <div class="legend">
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>Epoch-2 No-Pulse G_A (Dead-Bond Trap ≤ 6.3e-10)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>Epoch-2 Frozen G_B (Blind to New Crack B ≈ 0.93)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Epoch-2 Reset G_A (Healed 0.916 / 0.943; Stationary 7.8e-4)</span>
+      <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Epoch-2 Reset G_B (Cut 2.3e-5 / 2.6e-7; Stationary 0.914)</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sealed Arm (n)</th>
+            <th>Reset F1 (Fix)</th>
+            <th>Key Baseline / Control</th>
+            <th>Crack / Rim G (med)</th>
+            <th>Det / Shards</th>
+            <th>Holm p</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>G2 · 3D 4× Noisy (8)</td><td class="ok">1.000 (1.000)</td><td>Floor 0.990 (2.5 det)</td><td class="ok">1.40e-6 (8/8)</td><td class="ok">0 / 0</td><td>1.91e-6*</td></tr>
+          <tr><td>G2 · Dia111 Noisy (8)</td><td class="ok">1.000 (1.000)</td><td>Floor 1.000 (max 0.397)</td><td class="ok">2.19e-6 (8/8)</td><td class="ok">0 / 0</td><td>1.91e-6*</td></tr>
+          <tr><td>G2 · Dia111 Heavy (8)</td><td class="ok">1.000 (1.000)</td><td>NoP 0.934 / Flr 0.984</td><td class="ok">1.48e-6 (8/8)</td><td class="ok">0 / 0</td><td>7.81e-3</td></tr>
+          <tr><td>G2 · Scale 4k (4)</td><td class="ok">1.000 (0.994)</td><td>Floor 0.995 (21.5 det)</td><td class="ok">8.67e-5 (4/4)</td><td class="ok">0 / 0</td><td>1.91e-6*</td></tr>
+          <tr><td>G2 · Scale 8k (3)</td><td class="ok">1.000 (0.995)</td><td>R-J22 rim 0.353 (n=1)</td><td class="ok">2.04e-4 (3/3)</td><td class="ok">0 / 0</td><td>PASS</td></tr>
+          <tr><td>G3 · 2×W(4) Girth-8 (8)</td><td class="ok">1.000 (1.000)</td><td>hex6 0.496 / spec 0.889</td><td class="ok">3.10e-7 (8/8)</td><td class="ok">0 / 0</td><td>0.0391</td></tr>
+          <tr><td>G3 · W(5) Girth-8 (8)</td><td class="ok">1.000 (1.000)</td><td>hex6 0.500 / proj₁₆ 0.989</td><td class="ok">kclut 1.1e-7</td><td class="ok">0 / 0</td><td>0.0391</td></tr>
+          <tr><td>G3 · 3D High-Noise (8)</td><td class="ok">1.000 (0.968)</td><td>r5 0.605 fix / sq4 0.990</td><td class="ok">6.94e-4 (8/8)</td><td class="ok">0 / 0</td><td>0.0391</td></tr>
+          <tr><td>G4 · Dynamic D=8/16 (16)</td><td class="ok">1.000 (1.000)</td><td>NoP 0.977 / Frz 0.955</td><td class="ok">A 0.93 / B 1e-6</td><td class="ok">0 / 0</td><td>0.0234</td></tr>
+          <tr><td>G4 · Stationary Ctrl (4)</td><td class="ok">1.000 (1.000)</td><td>Persistent Crack A</td><td class="ok">A 7.8e-4 / B 0.91</td><td class="ok">0 / 0</td><td>PASS</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>Honest Boundaries &amp; Audit Guardrails (Opus 5.6: AUDIT PASSED WITH GUARDRAILS):</strong> (1) "Zero-knob" covers reset amplitude only; Gate 4 reset is blind to crack location but timed to the known epoch switch (no cold-restart control; only static one-pass baselines tested). (2) Pre-PIN DEV probes exposed a <code>~2.5–4%</code> single-bond re-bridging tail (0/32 sealed high-noise/dynamic worlds exceeded <code>0.01</code>, sample too small to rule it out); stationary reset slightly bumps <code>ga</code> to <code>max 0.0047</code> while <code>kA_mean ≤ 5.3e-7</code>. (3) Protocol replay deviation: no full 88-world replay was completed; <code>7</code> worlds across Gates 1–4 were independently replayed bit-exactly under <code>-B</code>, while <code>4k</code>/<code>8k</code> rest on <code>1,702/1,702</code> raw-array recomputations. (*Pooled 28-pair Gate 2 reset-vs-floor sign tests.)
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const ns = "http://www.w3.org/2000/svg";
+  const css = (v, fb) => {
+    const val = getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+    return val || fb;
+  };
+  const el = (tag, attrs, parent) => {
+    const node = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, String(v));
+    if (parent) parent.appendChild(node);
+    return node;
+  };
+  const txt = (str, attrs, parent) => {
+    const node = el("text", attrs, parent);
+    node.textContent = str;
+    return node;
+  };
+
+  function drawGroupedBars(containerId, groups, bars, yMin, yMax, opts) {
+    const host = document.getElementById(containerId);
+    const W = opts && opts.wide ? 680 : 340;
+    const H = opts && opts.tall ? 255 : 235;
+    const ml = opts && opts.ml ? opts.ml : 42, mr = 12, mt = 20, mb = 32;
+    const pw = W - ml - mr, ph = H - mt - mb;
+    const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, host);
+    const fg = css("--muted-foreground", "#6b7280");
+    const bd = css("--border", "rgba(128,128,128,0.3)");
+    const yMap = (v) => mt + ph * (1 - (v - yMin) / (yMax - yMin));
+
+    const nTicks = (opts && opts.ticks) || 4;
+    for (let t = 0; t <= nTicks; t++) {
+      const val = yMin + ((yMax - yMin) * t) / nTicks;
+      const y = yMap(val);
+      el("line", { x1: ml, x2: W - mr, y1: y, y2: y, stroke: bd, "stroke-width": 1 }, svg);
+      const lab = opts && opts.fmtY ? opts.fmtY(val) : val.toFixed(2);
+      txt(lab, { x: ml - 5, y: y + 3.5, fill: fg, "font-size": 9.5, "text-anchor": "end", "font-family": "var(--font-mono)" }, svg);
+    }
+    if (opts && opts.refY !== undefined) {
+      const yr = yMap(opts.refY);
+      const wc = css("--warning", "#f59e0b");
+      el("line", { x1: ml, x2: W - mr, y1: yr, y2: yr, stroke: wc, "stroke-width": 1.3, "stroke-dasharray": "4 3" }, svg);
+      if (opts.refLabel) {
+        txt(opts.refLabel, { x: ml + 4, y: yr - 5, fill: wc, "font-size": 9, "text-anchor": "start", "font-weight": 600 }, svg);
+      }
+    }
+
+    const gw = pw / groups.length;
+    const bw = Math.min(opts && opts.wide ? 34 : 24, (gw * 0.78) / bars.length);
+    const baseY = yMap(yMin);
+
+    groups.forEach((gLabel, gi) => {
+      const gx = ml + gi * gw + gw / 2;
+      const totalW = bw * bars.length + 3 * (bars.length - 1);
+      const x0 = gx - totalW / 2;
+      bars.forEach((b, bi) => {
+        const val = b.vals[gi];
+        if (val === null || val === undefined) return;
+        const bx = x0 + bi * (bw + 3);
+        const yv = yMap(val);
+        const yTop = Math.min(yv, baseY);
+        const h = Math.max(2, Math.abs(baseY - yv));
+        el("rect", { x: bx, y: yTop, width: bw, height: h, rx: 3, fill: b.color }, svg);
+        const labelStr = b.fmt ? b.fmt(val) : val.toFixed(3);
+        txt(labelStr, {
+          x: bx + bw / 2,
+          y: yTop - 4,
+          fill: b.color,
+          "font-size": opts && opts.wide ? 9.2 : 8.2,
+          "text-anchor": "middle",
+          "font-family": "var(--font-mono)",
+          "font-weight": 700,
+        }, svg);
+      });
+      txt(gLabel, { x: gx, y: H - 10, fill: fg, "font-size": opts && opts.wide ? 10.5 : 9.2, "text-anchor": "middle", "font-weight": 600 }, svg);
+    });
+  }
+
+  const c1 = css("--chart-1", "#10b981");
+  const c2 = css("--chart-2", "#3b82f6");
+  const c3 = css("--chart-3", "#f59e0b");
+  const c4 = css("--chart-4", "#ef4444");
+  const c5 = css("--chart-5", "#8b5cf6");
+
+  // Tab 1: Rim Rescue (Detached & log10 Outer-Rim G)
+  drawGroupedBars("chart-rim-det", ["3D 4×", "Dia nsy", "Dia hvy", "4k (n=4)"], [
+    { color: c4, vals: [170.5, 0.5, 19.5, null], fmt: (v) => v.toFixed(1) },
+    { color: c3, vals: [2.5, 0.0, 4.0, 21.5], fmt: (v) => v === 0 ? "0" : v.toFixed(1) },
+    { color: c1, vals: [0, 0, 0, 0], fmt: () => "0" },
+  ], 0, 200, { fmtY: (v) => Math.round(v).toString(), ml: 36 });
+
+  drawGroupedBars("chart-rim-cond", ["3D 4×", "Dia hvy", "4k", "8k"], [
+    { color: c3, vals: [Math.log10(1.05e-6), Math.log10(0.301), Math.log10(0.186), null], fmt: (v) => v > -1 ? Math.pow(10, v).toFixed(2) : "1e" + v.toFixed(1) },
+    { color: c1, vals: [Math.log10(1.40e-6), Math.log10(1.48e-6), Math.log10(8.67e-5), Math.log10(2.04e-4)], fmt: (v) => "1e" + v.toFixed(1) },
+  ], -7.0, 0.0, { ticks: 7, refY: -3, refLabel: "1e-3 dark bar", fmtY: (v) => "1e" + Math.round(v).toString(), ml: 42 });
+
+  // Tab 2: Girth-8 Symplectic
+  drawGroupedBars("chart-girth8", ["2 × W(4) Cracked (N=340, girth=8, n=8)", "W(5) Over F₅ (N=312, girth=8, n=8)"], [
+    { color: c4, vals: [0.495, 0.500], fmt: (v) => "tri " + v.toFixed(2) },
+    { color: c4, vals: [0.495, 0.500], fmt: (v) => "sq4 " + v.toFixed(2) },
+    { color: c4, vals: [0.496, 0.500], fmt: (v) => "hex6 " + v.toFixed(2) },
+    { color: c5, vals: [0.775, 0.980], fmt: (v) => v.toFixed(3) },
+    { color: c2, vals: [0.889, 0.989], fmt: (v) => v.toFixed(3) },
+    { color: c1, vals: [1.000, 1.000], fmt: (v) => v.toFixed(3) },
+  ], 0.40, 1.08, { wide: true, tall: true, ticks: 4, ml: 40, refY: 0.50, refLabel: "chance (0.50)" });
+
+  // Tab 3: High-Noise 3D (r_eff = 7 vs 5)
+  drawGroupedBars("chart-hn-surv", ["K_sig / K*", "Fixed F1", "Oracle F1"], [
+    { color: c4, vals: [0.109, 0.605, 0.997], fmt: (v) => v.toFixed(3) },
+    { color: c1, vals: [0.708, 0.968, 1.000], fmt: (v) => v.toFixed(3) },
+  ], 0.0, 1.12, { ticks: 4, ml: 38 });
+
+  drawGroupedBars("chart-hn-f1", ["polar_D", "proj₁₆", "spec_best", "sq4", "r_eff=7"], [
+    { color: c1, vals: [0.717, 0.797, 0.941, 0.990, 1.000], fmt: (v) => v.toFixed(3) },
+  ], 0.65, 1.04, { ticks: 4, ml: 38 });
+
+  // Recolor individual bars in chart-hn-f1
+  const hnRects = document.querySelectorAll("#chart-hn-f1 rect");
+  const hnColors = [c4, c2, c2, c3, c1];
+  hnRects.forEach((r, idx) => { if (hnColors[idx]) r.setAttribute("fill", hnColors[idx]); });
+
+  // Tab 4: Dynamic Crack Tracking (log10 Conductance)
+  drawGroupedBars("chart-dyn", ["Dynamic D=8 (n=8)", "Dynamic D=16 (n=8)", "Stationary Ctrl (n=4)"], [
+    { color: c4, vals: [Math.log10(6.35e-10), Math.log10(6.51e-11), Math.log10(5.35e-8)], fmt: (v) => "1e" + v.toFixed(0) },
+    { color: c3, vals: [Math.log10(0.918), Math.log10(0.943), Math.log10(0.914)], fmt: (v) => Math.pow(10, v).toFixed(2) },
+    { color: c1, vals: [Math.log10(0.916), Math.log10(0.943), Math.log10(7.76e-4)], fmt: (v) => v > -1 ? Math.pow(10, v).toFixed(2) : "1e" + v.toFixed(1) },
+    { color: c2, vals: [Math.log10(2.28e-5), Math.log10(2.58e-7), Math.log10(0.914)], fmt: (v) => v > -1 ? Math.pow(10, v).toFixed(2) : "1e" + v.toFixed(1) },
+  ], -12.0, 0.0, { wide: true, tall: true, ticks: 4, ml: 44, refY: -3, refLabel: "1e-3 dark cut bar", fmtY: (v) => "1e" + Math.round(v).toString() });
+
+  // Tab switching
+  const tabs = document.querySelectorAll(".tab");
+  const panels = {
+    rim: document.getElementById("tab-rim"),
+    girth8: document.getElementById("tab-girth8"),
+    highnoise: document.getElementById("tab-highnoise"),
+    dynamic: document.getElementById("tab-dynamic"),
+  };
+  tabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabs.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      Object.values(panels).forEach((p) => p.classList.add("hidden"));
+      panels[btn.dataset.tab].classList.remove("hidden");
+    });
+  });
+})();
+</script>
+</body>
+</html>
