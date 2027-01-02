@@ -1,0 +1,442 @@
+{
+  "checks_passed": 11,
+  "checks_total": 11,
+  "gates": {
+    "G1_compact_factoring_and_carry_quantization": {
+      "checks": {
+        "g1_factor_rate_10b_12b": {
+          "living_mem_dual": "2/2",
+          "living_reset": "2/2",
+          "passed": true
+        },
+        "g1_factor_rate_16b": {
+          "passed": true,
+          "threshold": ">= 1/1",
+          "value": "1/1"
+        },
+        "g1_quantized_beats_free_carry": {
+          "med_ratio": 1.4755592377796187,
+          "p_holm": 0.25,
+          "p_raw": 0.25,
+          "passed": true,
+          "wins": "2/4"
+        }
+      },
+      "passed": true
+    },
+    "G2_living_clr_beats_frozen_solve_rate": {
+      "checks": {
+        "g2_autonomous_bit_softening": {
+          "med_kbit_min_pre": 2.8782557524692445e-05,
+          "passed": true,
+          "value": "6/6"
+        },
+        "g2_living_mem_dual_beats_frozen": {
+          "mean_ratio": 4.666666666666667,
+          "p_holm": 0.125,
+          "p_raw": 0.125,
+          "passed": true,
+          "wins": "3/4"
+        },
+        "g2_living_reset_beats_frozen": {
+          "mean_ratio": 2.176470588235294,
+          "p_holm": 0.125,
+          "p_raw": 0.0625,
+          "passed": true,
+          "wins": "4/4"
+        }
+      },
+      "passed": true
+    },
+    "G3_clause_starvation_reset_and_dual_memory": {
+      "checks": {
+        "g3_dual_memory_eliminates_starvation": {
+          "kcol_amplified": "3/3",
+          "med_res_ratio_vs_no_reset": 0.42105263157894735,
+          "p_holm": 0.375,
+          "p_raw": 0.125,
+          "passed": true
+        },
+        "g3_reset_rescues_starvation": {
+          "kcol_lifted": "3/3",
+          "med_res_ratio_vs_no_reset": 0.8,
+          "p_holm": 0.375,
+          "p_raw": 0.125,
+          "passed": true
+        },
+        "g3_unreset_clause_starvation": {
+          "kcol_starved": "3/3",
+          "med_res_ratio_vs_frozen": 2.375,
+          "p_holm": 0.375,
+          "p_raw": 0.125,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    "G4_honest_exponential_spin_glass_wall": {
+      "checks": {
+        "g4_continuous_exponential_collapse": {
+          "mean_solve_24b_mem_dual": 0.0,
+          "mean_solve_24b_reset": 0.0,
+          "passed": true,
+          "slope_log2_living_mem_dual": -0.9097287952758523,
+          "slope_log2_living_reset": -0.8481073553939407
+        },
+        "g4_discrete_sa_overhead_and_collapse": {
+          "passed": true,
+          "sa_10b": 1.0,
+          "sa_16b": 0.4287109375,
+          "sa_24b": 0.0078125,
+          "sa_24b_to_10b_ratio": 0.0078125,
+          "sa_vs_mem_ratio_16b": 109.75
+        }
+      },
+      "passed": true
+    }
+  },
+  "gates_passed": 4,
+  "gates_total": 4,
+  "invariants": {
+    "inv_continuous_capital_lyapunov": true,
+    "inv_cpp_vs_python_parity": true,
+    "inv_exact_factors_and_carries": true,
+    "inv_primality_distinct_and_nbit": true,
+    "inv_provenance_and_split_seal": true
+  },
+  "invariants_passed": 5,
+  "invariants_total": 5,
+  "mode": "smoke",
+  "overall": "PASS",
+  "per_arm": {
+    "bit_10b": {
+      "bits": 10,
+      "methods": {
+        "discrete_sa": {
+          "factored_count": 1,
+          "mean_kcol_end": null,
+          "mean_solve_rate": 1.0,
+          "med_ham": 0.0,
+          "med_res_l1": null
+        },
+        "free_carry_abl": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.5408673921349247,
+          "mean_solve_rate": 0.138671875,
+          "med_ham": 3.0,
+          "med_res_l1": 4.0
+        },
+        "frozen_K": {
+          "factored_count": 1,
+          "mean_kcol_end": 1.474269969456868,
+          "mean_solve_rate": 0.01953125,
+          "med_ham": 3.0,
+          "med_res_l1": 3.0
+        },
+        "living_mem_dual": {
+          "factored_count": 1,
+          "mean_kcol_end": 3.385596182518745,
+          "mean_solve_rate": 0.380859375,
+          "med_ham": 2.0,
+          "med_res_l1": 3.0
+        },
+        "living_no_reset": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.3344652708756074,
+          "mean_solve_rate": 0.1796875,
+          "med_ham": 3.0,
+          "med_res_l1": 4.0
+        },
+        "living_reset": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.5163047312312544,
+          "mean_solve_rate": 0.107421875,
+          "med_ham": 3.0,
+          "med_res_l1": 4.0
+        }
+      },
+      "n": 5,
+      "n_osc": 15,
+      "n_worlds": 1
+    },
+    "bit_12b": {
+      "bits": 12,
+      "methods": {
+        "discrete_sa": {
+          "factored_count": 1,
+          "mean_kcol_end": null,
+          "mean_solve_rate": 0.80078125,
+          "med_ham": 0.0,
+          "med_res_l1": null
+        },
+        "free_carry_abl": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.6306451831028533,
+          "mean_solve_rate": 0.033203125,
+          "med_ham": 5.0,
+          "med_res_l1": 5.0
+        },
+        "frozen_K": {
+          "factored_count": 1,
+          "mean_kcol_end": 1.4742699694568506,
+          "mean_solve_rate": 0.05859375,
+          "med_ham": 4.0,
+          "med_res_l1": 4.0
+        },
+        "living_mem_dual": {
+          "factored_count": 1,
+          "mean_kcol_end": 3.0532846527964157,
+          "mean_solve_rate": 0.056640625,
+          "med_ham": 4.0,
+          "med_res_l1": 5.0
+        },
+        "living_no_reset": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.45571712916911244,
+          "mean_solve_rate": 0.052734375,
+          "med_ham": 4.0,
+          "med_res_l1": 5.0
+        },
+        "living_reset": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.6110288268540337,
+          "mean_solve_rate": 0.072265625,
+          "med_ham": 4.0,
+          "med_res_l1": 4.0
+        }
+      },
+      "n": 6,
+      "n_osc": 19,
+      "n_worlds": 1
+    },
+    "bit_14b": {
+      "bits": 14,
+      "methods": {
+        "discrete_sa": {
+          "factored_count": 1,
+          "mean_kcol_end": null,
+          "mean_solve_rate": 0.41015625,
+          "med_ham": 1.0,
+          "med_res_l1": null
+        },
+        "free_carry_abl": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.6486705424738305,
+          "mean_solve_rate": 0.01171875,
+          "med_ham": 6.0,
+          "med_res_l1": 6.0
+        },
+        "frozen_K": {
+          "factored_count": 1,
+          "mean_kcol_end": 1.474269969456845,
+          "mean_solve_rate": 0.021484375,
+          "med_ham": 6.0,
+          "med_res_l1": 5.0
+        },
+        "living_mem_dual": {
+          "factored_count": 1,
+          "mean_kcol_end": 2.8767948557279444,
+          "mean_solve_rate": 0.0234375,
+          "med_ham": 6.0,
+          "med_res_l1": 6.0
+        },
+        "living_no_reset": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.4764069068639016,
+          "mean_solve_rate": 0.021484375,
+          "med_ham": 6.0,
+          "med_res_l1": 7.0
+        },
+        "living_reset": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.6175272602329572,
+          "mean_solve_rate": 0.03515625,
+          "med_ham": 6.0,
+          "med_res_l1": 6.0
+        }
+      },
+      "n": 7,
+      "n_osc": 23,
+      "n_worlds": 1
+    },
+    "bit_16b": {
+      "bits": 16,
+      "methods": {
+        "discrete_sa": {
+          "factored_count": 1,
+          "mean_kcol_end": null,
+          "mean_solve_rate": 0.4287109375,
+          "med_ham": 2.0,
+          "med_res_l1": null
+        },
+        "free_carry_abl": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.6599191308522728,
+          "mean_solve_rate": 0.0029296875,
+          "med_ham": 7.0,
+          "med_res_l1": 8.0
+        },
+        "frozen_K": {
+          "factored_count": 0,
+          "mean_kcol_end": 1.474269969456842,
+          "mean_solve_rate": 0.0,
+          "med_ham": 6.0,
+          "med_res_l1": 6.0
+        },
+        "living_mem_dual": {
+          "factored_count": 1,
+          "mean_kcol_end": 2.7045698617767613,
+          "mean_solve_rate": 0.00390625,
+          "med_ham": 6.0,
+          "med_res_l1": 7.0
+        },
+        "living_no_reset": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.49313287378731196,
+          "mean_solve_rate": 0.0009765625,
+          "med_ham": 7.0,
+          "med_res_l1": 12.0
+        },
+        "living_reset": {
+          "factored_count": 1,
+          "mean_kcol_end": 0.6129337239925231,
+          "mean_solve_rate": 0.001953125,
+          "med_ham": 6.0,
+          "med_res_l1": 10.0
+        }
+      },
+      "n": 8,
+      "n_osc": 27,
+      "n_worlds": 1
+    },
+    "bit_20b": {
+      "bits": 20,
+      "methods": {
+        "discrete_sa": {
+          "factored_count": 1,
+          "mean_kcol_end": null,
+          "mean_solve_rate": 0.0625,
+          "med_ham": 3.0,
+          "med_res_l1": null
+        },
+        "free_carry_abl": {
+          "factored_count": 0,
+          "mean_kcol_end": 0.6981014475397457,
+          "mean_solve_rate": 0.0,
+          "med_ham": 9.0,
+          "med_res_l1": 11.0
+        },
+        "frozen_K": {
+          "factored_count": 0,
+          "mean_kcol_end": 1.474269969456868,
+          "mean_solve_rate": 0.0,
+          "med_ham": 8.0,
+          "med_res_l1": 8.0
+        },
+        "living_mem_dual": {
+          "factored_count": 0,
+          "mean_kcol_end": 2.47597338916405,
+          "mean_solve_rate": 0.0,
+          "med_ham": 9.0,
+          "med_res_l1": 8.0
+        },
+        "living_no_reset": {
+          "factored_count": 0,
+          "mean_kcol_end": 0.5321678620806194,
+          "mean_solve_rate": 0.0,
+          "med_ham": 9.0,
+          "med_res_l1": 19.0
+        },
+        "living_reset": {
+          "factored_count": 0,
+          "mean_kcol_end": 0.637934116400735,
+          "mean_solve_rate": 0.0,
+          "med_ham": 9.0,
+          "med_res_l1": 15.0
+        }
+      },
+      "n": 10,
+      "n_osc": 35,
+      "n_worlds": 1
+    },
+    "bit_24b": {
+      "bits": 24,
+      "methods": {
+        "discrete_sa": {
+          "factored_count": 1,
+          "mean_kcol_end": null,
+          "mean_solve_rate": 0.0078125,
+          "med_ham": 4.0,
+          "med_res_l1": null
+        },
+        "free_carry_abl": {
+          "factored_count": 0,
+          "mean_kcol_end": 0.7193477624881791,
+          "mean_solve_rate": 0.0,
+          "med_ham": 11.0,
+          "med_res_l1": 18.0
+        },
+        "frozen_K": {
+          "factored_count": 0,
+          "mean_kcol_end": 1.4742699694568506,
+          "mean_solve_rate": 0.0,
+          "med_ham": 10.0,
+          "med_res_l1": 11.0
+        },
+        "living_mem_dual": {
+          "factored_count": 0,
+          "mean_kcol_end": 2.3210001334941723,
+          "mean_solve_rate": 0.0,
+          "med_ham": 11.0,
+          "med_res_l1": 11.0
+        },
+        "living_no_reset": {
+          "factored_count": 0,
+          "mean_kcol_end": 0.5282494031388741,
+          "mean_solve_rate": 0.0,
+          "med_ham": 11.0,
+          "med_res_l1": 30.0
+        },
+        "living_reset": {
+          "factored_count": 0,
+          "mean_kcol_end": 0.6443691183920893,
+          "mean_solve_rate": 0.0,
+          "med_ham": 11.0,
+          "med_res_l1": 24.0
+        }
+      },
+      "n": 12,
+      "n_osc": 43,
+      "n_worlds": 1
+    }
+  },
+  "provenance": {
+    "cpp_vs_python_parity": {
+      "batch_size": 64,
+      "max_kcol_end_diff": 4.440892098500626e-16,
+      "max_med_res_diff": 0.0,
+      "passed": true,
+      "solved_count_match": true
+    },
+    "experiment": "R-J25",
+    "git_clean": false,
+    "git_head": "44cf160e0cd97ccebc7f32f663928f94e68f25d1",
+    "kstar_r5": 1.4742699694568588,
+    "pre_run_bundle_files": {
+      "experiments/geometry_of_number/bit_oscillator_factoring/PROTOCOL.md": "646e83b846545af8fd150a6b0cca6a7da5cdaa25ed652a12ec376d49095e7d4f",
+      "experiments/geometry_of_number/bit_oscillator_factoring/bit_osc_core.py": "d6c5766b1210fb67542da53c13f437ef1fcd3f47bc563f66dfd61f12b0d4c32b",
+      "experiments/geometry_of_number/bit_oscillator_factoring/bit_osc_kernel.cpp": "4854ff98f031afdf372978afe927c0768a1f35de82d6fc0c64293ae02c87d82e",
+      "experiments/geometry_of_number/bit_oscillator_factoring/run.py": "2ff079142260d3b7eb524d8d5f0d1f1971f36dca3e1d9355d1b235d6138acf1b",
+      "experiments/geometry_of_number/bit_oscillator_factoring/score.py": "046e3c8a62d690632f8e51e99ee4b800bf2da455d7db80a409ddc040e32c18f6",
+      "experiments/geometry_of_number/bit_oscillator_factoring/test_bit_oscillator_factoring.py": "71a818e4796a198dd7ad2cba20dd1630e84f8be33ef07b4b4714de96a6167f6d",
+      "experiments/geometry_of_number/bit_oscillator_factoring_proof/BitOscillatorFactoring.lean": "96ab47eb422fb3d952c7e11fe60c059f1ab765b63c01d2901603677f8c2cee4d",
+      "experiments/geometry_of_number/bit_oscillator_factoring_proof/README.md": "906a46c0dd5fecb966b8581370fec7fb097ee9e1ad2054f9cc4f59b4a4ab8d74",
+      "experiments/geometry_of_number/bit_oscillator_factoring_proof/check.py": "c91427960e89072023bbe69f39574df6a2eec64b56592f1959fa049c32d73297",
+      "experiments/geometry_of_number/bit_oscillator_factoring_proof/receipt.json": "fd5cc4300a8f51ac703f4a465599c26b5333b340a51021323a776238de2655a3"
+    },
+    "pre_run_bundle_sha256": "7767fa02449c0c2f12482ee2fd32da083aea40a201b16d2541307f9ab46e4a60",
+    "python_optimize_flag": 0,
+    "total_wall_time_s": 265.401998833986
+  },
+  "worlds": 6
+}
